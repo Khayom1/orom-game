@@ -23,3 +23,26 @@ All six matched captured views rendered in Godot 4.6.3 Compatibility. The
 night control image was byte-identical with and without the new daytime
 skyline. The skyline is clearest behind the orchard; neither this nor the
 ground detail establishes the remaining visual acceptance or handset fps.
+
+## Current-session close art pass
+
+Real-scale photographed CC0 material detail replaces the generated-only close
+plaster and earth response while preserving the authored color and all
+positions. Existing mapped contacts now darken at walls and terrain paths
+wear in place, the eastern open frontage gains original low planting beds,
+near-road seed heads receive actual shadows, and the near trees retain their
+positions with original high-resolution leaf silhouettes. The existing
+opt-in High setting has native viewport resolution and 4× geometry AA for
+the private district; other presets are not forced into that option.
+
+Matched camera comparisons at the lane, eastern yards, roofs, field overview
+and night control were rendered on desktop Godot 4.6.3. Native stock
+High visit 25/25, lighting 22/22, all 145 fence contacts and 40/40 native
+gate/approach supports were checked. This does not establish a phone FPS
+or a village-wide 80+ grade. Live geometry, motion, interiors and landmark
+continuity still must clear the full comparison gate above.
+
+Six authored public-side garden pockets passed the existing location/approach
+clearance, without adding collision. Raw photos and reference screenshots
+are not included in the repository; only the documented CC0 material maps,
+the original leaf artwork, and derived masks are shipped.

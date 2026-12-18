@@ -17,16 +17,44 @@ func _blade(surface:SurfaceTool, root:Vector3, a:float, h:float, w:float, lean:f
 		surface.set_color(color.lerp(color.lightened(.16),factor))
 		surface.add_vertex(v)
 
+func _seed(surface:SurfaceTool,p:Vector3,h:float,a:float,w:float,col:Color)->void:
+	var sides:=[Vector3(cos(a),0,sin(a)),Vector3(sin(a),0,-cos(a))]
+	for side:Vector3 in sides:
+		var lo:=p-side*w*.38
+		var hi:=p+Vector3.UP*h
+		var ml:=p+Vector3.UP*h*.43-side*w
+		var mr:=p+Vector3.UP*h*.43+side*w
+		for v:Vector3 in [lo,ml,mr,ml,hi,mr]:
+			surface.set_normal((Vector3.UP*.64+side*.22).normalized())
+			surface.set_color(col.lerp(col.lightened(.15),clampf((v.y-p.y)/h,0.,1.)))
+			surface.add_vertex(v)
+
 func _grass_mesh(seed:int)->ArrayMesh:
 	var rr:=RandomNumberGenerator.new();rr.seed=seed
 	var st:=SurfaceTool.new();st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var hues:=[Color(.45,.44,.24),Color(.50,.46,.29),Color(.39,.43,.23),Color(.56,.49,.31)]
-	for i in 14:
+	# Mixed low bitter herbs and dried seed-head grasses, not uniform spikes.
+	var hues:=[Color(.35,.38,.19),Color(.43,.42,.23),Color(.30,.37,.19),Color(.53,.46,.26)]
+	var brush:=seed%3==0
+	for i in 24:
 		var a:=rr.randf()*TAU
-		var d:=rr.randf_range(.012,.22)
-		var rp:=Vector3(cos(a)*d,-.033,sin(a)*d)
-		var h:=rr.randf_range(.12,.41)*(1.-d*1.0)
-		_blade(st,rp,a+rr.randf_range(-1.1,1.1),h,rr.randf_range(.014,.026),rr.randf_range(.04,.30),hues[i%hues.size()])
+		var d:=rr.randf_range(.018,.32)
+		var rp:=Vector3(cos(a)*d,-.035,sin(a)*d)
+		var h:=rr.randf_range(.19,.61)*(1.-d*.92)
+		var w:=rr.randf_range(.012,.028)*(1.5 if brush else 1.)
+		var lean:=rr.randf_range(.08,.38)
+		var pigment:Color=hues[i%hues.size()]
+		_blade(st,rp,a+rr.randf_range(-.70,.70),h,w,lean,pigment)
+	for i in (8 if brush else 5):
+		var a:=rr.randf()*TAU
+		var d:=rr.randf_range(.10,.28)
+		var rp:=Vector3(cos(a)*d,-.035,sin(a)*d)
+		var h:=rr.randf_range(.33,.66)
+		var lean:=rr.randf_range(.05,.13)
+		var dir:=Vector3(cos(a),0.,sin(a))
+		_blade(st,rp,a,h,.013,lean,hues[1])
+		var head:=rp+Vector3.UP*h*.89+dir*lean
+		var husk:=Color(.54,.47,.28).lerp(Color(.64,.54,.32),rr.randf())
+		_seed(st,head,rr.randf_range(.07,.135),a,.024 if brush else .017,husk)
 	var mesh:=st.commit()
 	var mat:=ShaderMaterial.new();mat.shader=MAT;mesh.surface_set_material(0,mat)
 	return mesh
@@ -61,9 +89,9 @@ func build(roads:Array,elevation:Callable,safe_plant:Callable)->int:
 					var broad:=sin(join.x*.043+join.y*.013)*.5+sin(join.y*.082-join.x*.009)*.5
 					# Small colonies grouped along the margin rather than a planted fence.
 					if rng.randf()>.57+.30*broad:continue
-					for k in rng.randi_range(2,5):
-						var p:Vector2=join+heading*rng.randf_range(-2.1,2.1)+n*(half+rng.randf_range(1.9,5.7))
-						if total>=1600 or not safe_plant.call(p,3):continue
+					for k in rng.randi_range(3,6):
+						var p:Vector2=join+heading*rng.randf_range(-2.1,2.1)+n*(half+rng.randf_range(1.75,5.8))
+						if total>=2080 or not safe_plant.call(p,3):continue
 						var spacing:=Vector2i(floori(p.x/.86),floori(p.y/.86))
 						if taken.has(spacing):continue
 						taken[spacing]=true
@@ -76,7 +104,7 @@ func build(roads:Array,elevation:Callable,safe_plant:Callable)->int:
 						if not sums.has(key):sums[key]=[]
 						sums[key].append(Transform3D(basis,local))
 						total+=1
-				t+=rng.randf_range(4.1,8.9)
+				t+=rng.randf_range(3.6,8.2)
 	for key:Vector3i in sums:
 		var bunch:=MultiMeshInstance3D.new()
 		var mm:=MultiMesh.new();mm.transform_format=MultiMesh.TRANSFORM_3D;mm.mesh=variants[key.z]
@@ -86,6 +114,6 @@ func build(roads:Array,elevation:Callable,safe_plant:Callable)->int:
 		bunch.position=Vector3(float(key.x)*CELL,0.,float(key.y)*CELL)
 		bunch.visibility_range_end=116.
 		bunch.visibility_range_end_margin=8.
-		bunch.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		bunch.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 		add_child(bunch)
 	return total

@@ -382,5 +382,7 @@ func _make_meshes()->void:
 	_leaf_material.cull_mode=BaseMaterial3D.CULL_DISABLED
 	_leaf_material.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
 	_leaf_material.alpha_scissor_threshold=.27
+	_leaf_material.alpha_antialiasing_mode=BaseMaterial3D.ALPHA_ANTIALIASING_ALPHA_TO_COVERAGE
+	_leaf_material.alpha_antialiasing_edge=.17
 	_leaf_material.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	for k in 5:_near.append(_tree(k,false));_far.append(_tree(k,true) if k<3 else null)

@@ -1,5 +1,8 @@
 shader_type spatial;
 render_mode diffuse_burley, specular_disabled;
+#include "res://assets/yozgand_real/materials/normal_frame.gdshaderinc"
+uniform sampler2D ground_contacts : hint_default_black,filter_linear_mipmap,repeat_disable;
+uniform sampler2D dirt_study : hint_default_white,filter_linear_mipmap_anisotropic,repeat_enable;
 uniform sampler2D macro_image : source_color, filter_linear_mipmap, repeat_disable;
 uniform sampler2D detail_image : hint_default_white, filter_linear_mipmap, repeat_enable;
 uniform sampler2D garden_cover : hint_default_black, filter_linear_mipmap, repeat_disable;
@@ -80,6 +83,27 @@ void fragment() {
 		vec3 verge=mix(vec3(.383,.383,.232),vec3(.514,.493,.335),grain);
 		soil=mix(soil,sandy,inner*.72);
 		soil=mix(soil,verge,grass_verge*.58);
+	}
+	// Photographic contact and stone facets inform the dry-earth finish, not its colour.
+	vec2 dirt_uv=rotated/2.8+vec2(body,lens)*.038;
+	vec4 dirt=texture(dirt_study,dirt_uv);
+	float dirt_read=guard*(1.-smoothstep(.028,.42,foot));
+	float grit_band=smoothstep(.25,.66,dirt.r);
+	soil=mix(soil,soil*mix(.77,1.20,grit_band),dirt_read*.78);
+	AO=mix(1.,max(.53,dirt.a),dirt_read*.60);
+	AO_LIGHT_AFFECT=.16;
+	NORMAL=layered_normal(VERTEX,NORMAL,dirt_uv,dirt.gb*2.-1.,dirt_read*.67);
+	vec2 contact_uv=(ground_m-vec2(-412.,-462.))/1024.;
+	if(min(contact_uv.x,contact_uv.y)>0.0 && max(contact_uv.x,contact_uv.y)<1.0){
+		vec3 scene_edges=texture(ground_contacts,contact_uv).rgb;
+		float plant_fragment=smoothstep(.32,.66,.64*body+.36*lens);
+		float shade=scene_edges.r;
+		vec3 silt=vec3(.555,.478,.356)*mix(.84,1.16,dirt.r);
+		vec3 low_growth=mix(vec3(.37,.38,.23),vec3(.46,.45,.26),fine);
+		soil=mix(soil,silt,scene_edges.g*.54);
+		soil=mix(soil,low_growth,scene_edges.b*plant_fragment*.58);
+		soil*=1.-shade*(.155+.10*body);
+		AO=min(AO,1.-shade*.27);
 	}
 	if (!OUTPUT_IS_SRGB) { soil = pow(soil, vec3(2.2)); }
 	ALBEDO = soil * mix(0.94, 1.06, grain);

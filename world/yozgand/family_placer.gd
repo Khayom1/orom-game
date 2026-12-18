@@ -97,6 +97,8 @@ func make_approaches(placements:Array, height_at:Callable)->bool:
 	widths.resize(vertices.size());widths.fill(Vector2(.36,.69));arrays[Mesh.ARRAY_TEX_UV]=coords;arrays[Mesh.ARRAY_TEX_UV2]=widths
 	var mesh:=ArrayMesh.new();mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
 	var mat:=ShaderMaterial.new();mat.shader=preload("res://assets/yozgand_real/streets_surface.gdshader");mat.set_shader_parameter("aggregate_tile",preload("res://assets/yozgand_real/road_aggregate.webp"))
+	mat.set_shader_parameter("dirt_study",preload("res://assets/yozgand_real/materials/packed_ground.webp"))
+	mat.set_shader_parameter("dirt_study_ready",true)
 	mesh.surface_set_material(0,mat)
 	var renderer:=MeshInstance3D.new();renderer.name="StreetGateWalks";renderer.mesh=mesh;add_child(renderer)
 	var shape:=ConcavePolygonShape3D.new();shape.backface_collision=true;shape.set_faces(vertices)

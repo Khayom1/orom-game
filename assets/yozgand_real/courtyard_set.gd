@@ -18,6 +18,7 @@ const CLAY := [Color("937158"),Color("a17152"),Color("9a7c63"),Color("a67e60")]
 var placements: Array[Dictionary] = []
 var _cells := {}
 var _arrival_edges := {}
+var _yard_gardens := {}
 var _mat := ShaderMaterial.new()
 var _v := PackedVector3Array()
 var _n := PackedVector3Array()
@@ -120,6 +121,18 @@ func build_village(data: Dictionary, frontage: Dictionary, lots: Array, trees: A
 		var k:=Vector2i(floori(midpoint.x/CHUNK),floori(midpoint.y/CHUNK))
 		if not _arrival_edges.has(k):_arrival_edges[k]=[]
 		_arrival_edges[k].append([a,b,seed==106709684])
+	# Original landscaped patches in the open eastern neighborhood. Deliberate
+	# foreground/midground cadence; every patch must still pass live site and
+	# approach clearance. These are plant beds, not new sites or household uses.
+	var pockets:=[Vector2(38.,28.),Vector2(33.,24.),Vector2(31.,16.),Vector2(26.,19.),
+		Vector2(22.,13.),Vector2(19.,20.),Vector2(36.,11.),Vector2(15.,12.)]
+	for i in pockets.size():
+		var p:Vector2=pockets[i]
+		var radius:=1.96 if i%2==0 else 1.56
+		if not _clear(p,radius,blocked,lanes,trees) or not _safe_grade(p,radius):continue
+		var cell:=Vector2i(floori(p.x/CHUNK),floori(p.y/CHUNK))
+		if not _yard_gardens.has(cell):_yard_gardens[cell]=[]
+		_yard_gardens[cell].append([p,radius,12631+i*113])
 	return _finish()
 
 func build_panj(legacy_origin: Vector3, roads: Array, walks: Array, listed: Array) -> Dictionary:
@@ -152,9 +165,11 @@ func _reset(ground: Callable) -> void:
 	placements.clear()
 	_cells.clear()
 	_arrival_edges.clear()
+	_yard_gardens.clear()
 	_ground=ground
 	_mat.shader=FINISH
 	_mat.set_shader_parameter("surface_relief",TILE)
+	_mat.set_shader_parameter("plaster_study",preload("res://assets/yozgand_real/materials/lime_plaster.webp"))
 
 func _begin(center: Vector3) -> void:
 	_center=center
@@ -167,7 +182,9 @@ func _finish() -> Dictionary:
 		_cells[k].append(site)
 	for k in _arrival_edges:
 		if not _cells.has(k):_cells[k]=[]
-	var triangles:=0;var vertices:=0
+	for k in _yard_gardens:
+		if not _cells.has(k):_cells[k]=[]
+	var triangles:=0;var vertices:=0;var garden_count:=0
 	for k in _cells:
 		_begin(Vector3(k.x*CHUNK,0,k.y*CHUNK))
 		for site in _cells[k]:
@@ -180,6 +197,9 @@ func _finish() -> Dictionary:
 			_fixture(t,int(site.kind),int(site.seed))
 		for edge in _arrival_edges.get(k,[]):
 			_arrival_garden_edge(edge[0],edge[1],edge[2])
+		for garden in _yard_gardens.get(k,[]):
+			_eastern_garden(garden[0],garden[1],garden[2])
+			garden_count+=1
 		var m:=ArrayMesh.new()
 		var ar:=[];ar.resize(Mesh.ARRAY_MAX)
 		ar[Mesh.ARRAY_VERTEX]=_v;ar[Mesh.ARRAY_NORMAL]=_n;ar[Mesh.ARRAY_COLOR]=_c
@@ -196,7 +216,7 @@ func _finish() -> Dictionary:
 		triangles+=_idx.size()/3
 		vertices+=_v.size()
 	_begin(Vector3.ZERO)
-	return {"sites":placements.size(),"batches":_cells.size(),"triangles":triangles,"vertices":vertices,"texture_bytes_added":0,"collision_shapes_added":0}
+	return {"sites":placements.size(),"garden_pockets":garden_count,"batches":_cells.size(),"triangles":triangles,"vertices":vertices,"texture_bytes_added":0,"collision_shapes_added":0}
 
 func _face(a:Vector3,b:Vector3,c:Vector3,d:Vector3,n:Vector3,pigment:Color,tag:float) -> void:
 	var normal:Vector3=(b-a).cross(c-a).normalized()
@@ -435,6 +455,39 @@ func _arrival_garden_edge(a:Vector2,b:Vector2,arbor:bool)->void:
 			if j==0 or j==5 or i==0:
 				_face(t*spine,t*tip,t*l,t*stem,Vector3.DOWN,col.darkened(.15),0.)
 				_face(t*stem,t*r,t*tip,t*spine,Vector3.DOWN,col.darkened(.19),0.)
+
+
+func _live_ground(q:Vector2,lift:float)->Vector3:
+	return Vector3(q.x,float(_ground.call(q.x,q.y))+lift,q.y)
+
+func _eastern_garden(center:Vector2,r:float,seed:int)->void:
+	var rr:=RandomNumberGenerator.new();rr.seed=seed
+	var origin:=_live_ground(center,.01)
+	var soil:=Color(.51,.45,.35)
+	var outline:=PackedVector3Array()
+	for i in 13:
+		var ang:=TAU*float(i)/13.
+		var rad:=r*rr.randf_range(.69,.91)
+		var q:=center+Vector2(cos(ang),sin(ang))*rad
+		outline.append(_live_ground(q,.016))
+	for i in outline.size():
+		var a:=outline[i];var b:=outline[(i+1)%outline.size()]
+		var ab:=origin.lerp(a,.56);var bb:=origin.lerp(b,.56)
+		_face(origin,ab,bb,origin,Vector3.UP,soil.darkened(rr.randf_range(.08,.18)),8.13)
+		_face(ab,a,b,bb,Vector3.UP,soil.lightened(rr.randf_range(.0,.10)),8.09)
+	# Mixed drought-tolerant leaf silhouettes and stone cover. Nothing here is
+	# taller than existing grass/low border dressing or acts as an obstruction.
+	for j in 17:
+		var a:=rr.randf()*TAU
+		var q:=center+Vector2(cos(a),sin(a))*sqrt(rr.randf())*r*.66
+		var origin_grass:=_live_ground(q,.018)
+		var t:=Transform3D(Basis(Vector3.UP,a),origin_grass)
+		var h:=rr.randf_range(.14,.58)*(1.0 if j%4!=0 else 1.27)
+		_leaves(t,Vector3.ZERO,seed+j*71,rr.randi_range(5,10),h)
+		if j%3==0:
+			var wid:=rr.randf_range(.14,.28)
+			var sc:=Color(.57,.53,.44).lerp(Color(.68,.64,.51),rr.randf())
+			_box(t,Vector3(wid*.18,.035,.17),Vector3(wid,.09,wid*.71),sc,0.0)
 
 func _soil_point(t:Transform3D,x:float,z:float,lift:float)->Vector3:
 	var at:=t*Vector3(x,0,z)

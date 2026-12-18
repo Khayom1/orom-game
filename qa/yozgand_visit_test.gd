@@ -63,6 +63,10 @@ func _run() -> void:
 	var visit: CanvasLayer = game.yozgand_visit
 	var actual := "--actual" in OS.get_cmdline_user_args()
 	if not actual: visit.show_scene = FIXTURE
+	var high_art := actual and "--high-art" in OS.get_cmdline_user_args()
+	var original_scale:float=root.scaling_3d_scale
+	var original_msaa:int=root.msaa_3d
+	if high_art: game.settings.quality=2
 	var original_mode := game.process_mode
 	var player: CharacterBody3D = game.player
 	var initial_position := player.position
@@ -99,6 +103,11 @@ func _run() -> void:
 	if not opened:
 		quit(1)
 		return
+	if high_art:
+		_check("stock High preset resolves visit at native scale",is_equal_approx(visit.viewport.scaling_3d_scale,1.0))
+		_check("High visit opts into 4x geometry antialiasing and 8x anisotropy",
+			visit.viewport.msaa_3d==Viewport.MSAA_4X and visit.viewport.anisotropic_filtering_level==Viewport.ANISOTROPY_8X)
+		_check("visit quality does not modify the main viewport",is_equal_approx(root.scaling_3d_scale,original_scale) and root.msaa_3d==original_msaa)
 	var paused_clock: float = game.clock_seconds
 	await _wait(24)
 	var body: CharacterBody3D = visit.visitor

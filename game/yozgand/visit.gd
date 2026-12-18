@@ -155,6 +155,12 @@ func _open(source: PackedScene) -> void:
 	viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	viewport.scaling_3d_scale = game.get_viewport().scaling_3d_scale
 	viewport.msaa_3d = game.get_viewport().msaa_3d
+	# The existing High setting is opt-in: resolve the real district at native
+	# size and retain thin roof/wire silhouettes, not a capture-only override.
+	if world.has_method("valid_visit_position") and int(game.settings.quality)>=2:
+		viewport.scaling_3d_scale=1.0
+		viewport.msaa_3d=Viewport.MSAA_4X
+		viewport.anisotropic_filtering_level=Viewport.ANISOTROPY_8X
 	container.add_child(viewport)
 	world.name = "Yozgand"
 	viewport.add_child(world)

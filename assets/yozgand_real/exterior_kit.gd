@@ -956,6 +956,7 @@ func build(records:Array,elevation:Callable=Callable(),excluded_ids:Array=[],yar
 	for e in excluded_ids: excluded[str(e)]=true
 	_mat.shader=SHADER
 	_mat.set_shader_parameter("surface_relief",SURFACE_TILE)
+	_mat.set_shader_parameter("plaster_study",preload("res://assets/yozgand_real/materials/lime_plaster.webp"))
 	var bins={}
 	for row in records:
 		if typeof(row)!=TYPE_DICTIONARY or not row.has("id"): _stats.skipped_invalid+=1;continue

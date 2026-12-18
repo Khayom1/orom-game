@@ -1,5 +1,8 @@
 shader_type spatial;
 render_mode cull_disabled;
+#include "res://assets/yozgand_real/materials/normal_frame.gdshaderinc"
+uniform sampler2D dirt_study : hint_default_white,filter_linear_mipmap_anisotropic,repeat_enable;
+uniform bool dirt_study_ready=false;
 uniform sampler2D aggregate_tile : hint_default_white, filter_linear_mipmap_anisotropic, repeat_enable;
 // Linear data in a local 1024-m square. Original authored rotation; not surveyed crops.
 uniform sampler2D field_seasons : hint_default_black, filter_linear_mipmap, repeat_disable;
@@ -131,6 +134,16 @@ void fragment(){
 			rough=mix(rough,.87-.27*damp,fade);
 			spec=mix(spec,.12+.06*damp,fade);
 		}
+	}
+	if(dirt_study_ready && style>=.18 && style<.55){
+		vec2 road_tex=warp/2.8+vec2(body,stone)*.040;
+		vec4 photo=texture(dirt_study,road_tex);
+		float detail_strength=oblique*(style<.39 ? .77 : .59);
+		float pebble=smoothstep(.33,.78,photo.r);
+		soil=mix(soil,soil*mix(.70,1.24,pebble),detail_strength);
+		NORMAL=layered_normal(VERTEX,NORMAL,road_tex,photo.gb*2.-1.,detail_strength*.70);
+		AO=mix(1.,max(.53,photo.a),detail_strength*.54);
+		AO_LIGHT_AFFECT=.16;
 	}
 	ALBEDO=to_working(clamp(soil,vec3(.025),vec3(.92)));
 	ROUGHNESS=rough;SPECULAR=spec;

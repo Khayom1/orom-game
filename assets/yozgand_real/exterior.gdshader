@@ -1,5 +1,7 @@
 shader_type spatial;
 render_mode diffuse_burley, specular_schlick_ggx;
+#include "res://assets/yozgand_real/materials/normal_frame.gdshaderinc"
+uniform sampler2D plaster_study : hint_default_white,filter_linear_mipmap_anisotropic,repeat_enable;
 // Shared exterior material. Tags: corrugate 1, limewash 2, plinth 3, timber 4, pane 5, tin 7, apron 8.
 uniform sampler2D surface_relief : filter_linear_mipmap, repeat_enable;
 varying vec3 world_m;
@@ -88,6 +90,23 @@ void fragment(){
 			v-=.034*eave*smoothstep(.13,.62,skim.g);
 			ROUGHNESS=max(ROUGHNESS,.89);
 		}
+		// Real weathered lime-coat microstructure with the village's own paint.
+		// Use a metric vertical plane, not the mesh's screen-space derivatives.
+		vec3 n_world=mat3(INV_VIEW_MATRIX)*NORMAL;
+		vec2 face_m=vec2(abs(n_world.x)>.707 ? world_m.z : world_m.x,world_m.y);
+		vec2 uv_photo=face_m/1.38;
+		vec4 coat_a=texture(plaster_study,uv_photo);
+		vec4 coat_b=texture(plaster_study,uv_photo+vec2(.431,.679));
+		vec4 plaster=mix(coat_a,coat_b,smoothstep(.25,.68,broad.b));
+		float readable=1.-smoothstep(.020,.164,length(fwidth(uv_photo)));
+		float exposure=mix(.62,.90,max(damp,eave));
+		float wear=(plaster.r-.50)*(.42+.20*exposure)*readable;
+		float scar=smoothstep(.60,.82,skim.g)*(1.-smoothstep(.14,.72,abs(UV.y-.57)));
+		c=mix(c,vec3(.42,.355,.272),scar*(1.-plaster.a)*.22*readable);
+		v+=wear;
+		AO=mix(1.,max(plaster.a,.64),readable*.60);
+		AO_LIGHT_AFFECT=.21;
+		NORMAL=layered_normal(VERTEX,NORMAL,uv_photo,plaster.gb*2.-1.,readable*.58);
 	}else if(tag>2.5 && tag<3.5){
 		// Dusty plinth and courtyard masonry: irregular offsets and recessed mortar,
 		// with derivative coverage to prevent fizzy distant courses.
@@ -118,7 +137,11 @@ void fragment(){
 	}else if(tag>3.5 && tag<4.5){
 		float streak=grain(vec2(UV.x*16.,UV.y*.58));
 		float joints=sig(abs(fract(UV.x*4.75)-.5),.02,fwidth(UV.x)*4.75);
-		v=.89+.16*streak-.19*joints*nearf;
+		float fibers=texture(surface_relief,UV*vec2(4.9,.84)).r;
+		float marks=smoothstep(.52,.78,streak*.66+fibers*.34);
+		float bare_edge=smoothstep(.33,.72,joints+streak*.18);
+		c=mix(c,vec3(.405,.300,.208),(marks*.13+bare_edge*.36)*nearf);
+		v=.89+.16*streak-.19*joints*nearf+.12*(fibers-.5)*nearf;
 	}else if(tag>4.5 && tag<5.5){
 		// The light and dark parts belong to the opaque pane: upper sky, a muted
 		// horizon, and occasional fabric visible through the glass, no interior mesh.

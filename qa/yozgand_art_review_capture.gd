@@ -18,6 +18,10 @@ func _tick(n:int)->void:
 func run()->void:
 	view=SubViewport.new();view.own_world_3d=true;view.size=Vector2i(800,500)
 	view.render_target_update_mode=SubViewport.UPDATE_DISABLED
+	if OS.get_environment("OROM_ART_HIGH")=="1":
+		view.scaling_3d_scale=1.0
+		view.msaa_3d=Viewport.MSAA_4X
+		view.anisotropic_filtering_level=Viewport.ANISOTROPY_8X
 	root.add_child(view)
 	area=AREA.instantiate();view.add_child(area)
 	var spawn:Vector3=area.arrival_marker()
@@ -52,7 +56,9 @@ func pictures(folder:String)->void:
 		["day-fields",Vector3(85,580,523),Vector3(80,0,-12),850.0,0],
 		["night-control",Vector3(-148,1.68,-17),Vector3(-61,2.05,-21),0.0,2],
 	]
+	var only:=OS.get_environment("OROM_ART_VIEWS").split(",",false)
 	for sample: Array in samples:
+		if not only.is_empty() and str(sample[0]) not in only:continue
 		var pos:Vector3=sample[1]
 		var target:Vector3=sample[2]
 		var overview:float=sample[3]
