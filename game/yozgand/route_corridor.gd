@@ -4,6 +4,7 @@ extends Node3D
 ## Source coordinates are never scaled to make a nominal distance.
 const ROADSIDE_PROPS = preload("roadside_props.gd")
 const ROAD_SHADER = preload("route_surface.gdshader")
+const POST_SHADER = preload("route_post_reflector.gdshader")
 const GROUND_SHADER = preload("route_ground.gdshader")
 const NATIVE_HALF := 960.0
 const ROAD_CELL := 155.0
@@ -358,12 +359,13 @@ func _post_source()->ArrayMesh:
 			var c:=Vector3(v.x*float(bands[i+1][1]),bands[i+1][0],v.y*float(bands[i+1][1]))
 			var d:=Vector3(u.x*float(bands[i+1][1]),bands[i+1][0],u.y*float(bands[i+1][1]))
 			for q in [a,b,c,a,c,d]:
-				s.set_color(bands[i+1][2]);s.set_normal(Vector3(u.x+v.x,.05,u.y+v.y).normalized());s.add_vertex(q)
+				var paint:Color=bands[i+1][2];paint.a=1.0 if i==3 else 0.0
+				s.set_color(paint);s.set_normal(Vector3(u.x+v.x,.05,u.y+v.y).normalized());s.add_vertex(q)
 			if i==bands.size()-2:
 				for q in [d,c,Vector3(0.,bands[i+1][0],0.)]:
-					s.set_color(bands[i+1][2]);s.set_normal(Vector3.UP);s.add_vertex(q)
-	var mat:=StandardMaterial3D.new();mat.vertex_color_use_as_albedo=true;mat.vertex_color_is_srgb=true
-	mat.cull_mode=BaseMaterial3D.CULL_DISABLED;mat.roughness=1.;s.set_material(mat);s.index();return s.commit()
+					var paint:Color=bands[i+1][2];paint.a=0.0
+					s.set_color(paint);s.set_normal(Vector3.UP);s.add_vertex(q)
+	var mat:=ShaderMaterial.new();mat.shader=POST_SHADER;s.set_material(mat);s.index();return s.commit()
 
 func _add_delimiters(parent:MeshInstance3D,interval:Vector2i)->void:
 	var tr:Array[Transform3D]=[];var first:=ceili(station[interval.x]/56.);var last:=ceili(station[interval.y]/56.)

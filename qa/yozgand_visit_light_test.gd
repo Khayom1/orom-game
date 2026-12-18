@@ -1,0 +1,59 @@
+extends SceneTree
+## Stock OROM settings/frozen main >> independent lighting preview >> safe return.
+var count:=0
+var failed:=0
+func _initialize()->void:
+	call_deferred("_run")
+func check(ok:bool, why:String)->void:
+	count+=1
+	if not ok:
+		failed+=1
+		printerr("FAIL ",why)
+func _run()->void:
+	var game:Node3D=load("res://game/main.tscn").instantiate()
+	game.inspection=true
+	root.add_child(game)
+	for i in 10:await physics_frame
+	var key:=InputEventKey.new()
+	key.physical_keycode=KEY_ESCAPE
+	key.pressed=true
+	Input.parse_input_event(key)
+	Input.flush_buffered_events()
+	await process_frame
+	var visit:CanvasLayer=game.yozgand_visit
+	check(game.settings_panel.visible,"stock GUI")
+	visit.start_button.pressed.emit()
+	for i in 1400:
+		if visit.active():break
+		await process_frame
+	check(visit.active(),"actual visit")
+	if not visit.active():quit(1);return
+	var before:float=game.clock_seconds
+	var setup:Node=visit.layer_ui.get_node_or_null("DistrictLightingPreview")
+	if setup==null: check(false,"lighting UI");quit(1);return
+	check(setup.mode==0 and not setup.torch.visible,"original daylight, no torch by default")
+	var sun:DirectionalLight3D=setup._sun
+	var env:Environment=setup._env
+	var day_energy:=sun.light_energy
+	var day_sky:Color=setup._sky.sky_top_color
+	var day_ambient:=env.ambient_light_energy
+	var pos:Vector3=game.player.global_position
+	setup.mode_button.pressed.emit()
+	check(setup.mode==1 and sun.light_energy<day_energy and env.ambient_light_energy<day_ambient,"dusk changes only private lighting")
+	setup.mode_button.pressed.emit()
+	check(setup.mode==2 and sun.light_energy<.1 and not sun.shadow_enabled,"dark night, no directional shadows")
+	setup.torch_button.set_pressed(true)
+	check(setup.torch.visible and not setup.torch.shadow_enabled and setup.torch.spot_range<=55.0,"one local projector only")
+	check(setup.torch.get_parent()==visit.visitor.camera,"torch follows live camera")
+	setup.torch_button.set_pressed(false)
+	check(not setup.torch.visible,"torch turns fully off")
+	setup.mode_button.pressed.emit()
+	check(setup.mode==0 and is_equal_approx(sun.light_energy,day_energy) and setup._sky.sky_top_color==day_sky and is_equal_approx(env.ambient_light_energy,day_ambient),"exact daylight restoration")
+	for i in 6:await physics_frame
+	check(is_equal_approx(game.clock_seconds,before) and game.player.global_position.is_equal_approx(pos),"no main position or clock effects")
+	var actual:SpotLight3D=setup.torch
+	visit.close_visit()
+	for i in 3:await process_frame
+	check(not visit.active() and not is_instance_valid(actual) and game.visible,"isolated lighting freed on return")
+	print("YOZGAND_LIGHTING_PREVIEW ",count-failed,"/",count)
+	quit(0 if failed==0 else 1)

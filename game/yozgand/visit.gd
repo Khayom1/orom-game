@@ -182,6 +182,12 @@ func _open(source: PackedScene) -> void:
 		guidance.name = "PanjRouteWayfinder"
 		layer_ui.add_child(guidance)
 		guidance.setup(world.corridor, visitor, world.panj)
+	if world.has_method("valid_visit_position"):
+		var light_preview: Node = preload("res://game/yozgand/visit_lighting.gd").new()
+		light_preview.name = "DistrictLightingPreview"
+		layer_ui.add_child(light_preview)
+		if not light_preview.setup(viewport, layer_ui, visitor):
+			light_preview.queue_free()
 	_suspend_main_world()
 	if world.has_method("set_visit_focus"):
 		_last_focus = visitor.global_position
