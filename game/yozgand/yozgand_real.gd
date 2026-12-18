@@ -16,6 +16,7 @@ const DISTRICT_CONTEXT: JSON = preload(BASE + "corridor-context.json")
 const CONTEXT: Script = preload(BASE + "corridor_context.gd")
 const HYDRO: Script = preload(BASE + "roadside_hydrology.gd")
 const HYDRO_DATA: JSON = preload(BASE + "roadside_hydrology.json")
+const SCHOOL_THRESHOLD: Script = preload("res://assets/yozgand_real/school_threshold.gd")
 var hydro_count: Dictionary = {}
 var route_context: Node3D
 var corridor: Node3D
@@ -92,6 +93,7 @@ func _ready() -> void:
 	var civic_layer := Node3D.new()
 	civic_layer.name = "CivicDestinations"
 	add_child(civic_layer)
+	var threshold_report := {}
 	for site in civic:
 		var instance: Node3D = (load(site["scene"]) as PackedScene).instantiate()
 		var p: Array = site["position"]
@@ -102,6 +104,11 @@ func _ready() -> void:
 		instance.rotation.y = site["yaw"]
 		instance.name = site["id"]
 		civic_layer.add_child(instance)
+		if site["id"] == "school":
+			var threshold := SCHOOL_THRESHOLD.new() as Node3D
+			threshold.name = "SchoolGroundThreshold"
+			civic_layer.add_child(threshold)
+			threshold_report = threshold.build(site, roads, elevation)
 	# OSM and the non-survey open roof dataset disagree in a few places.
 	# Fit only the reviewed exterior-only proxies to the game street; never
 	# mutate the underlying source, locked families, civic assets or slots.
@@ -148,6 +155,7 @@ func _ready() -> void:
 	counts["panj_destination"] = is_instance_valid(panj)
 	counts["roadside_candidates"] = route_context.admitted if is_instance_valid(route_context) else 0
 	counts["side_water"] = hydro_count
+	counts["school_threshold"] = threshold_report
 	build_ok = true
 
 func height_local(x: float, z: float) -> float:
