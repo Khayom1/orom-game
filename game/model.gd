@@ -1,10 +1,13 @@
 extends RefCounted
 ## Original metre-scale geometry. Static details are merged per material and
 ## per moving assembly so a board, stitch or hinge never needs a draw call.
-const TEXTURES := {
-	"cedar": preload("res://assets/surfaces/japanese_cedar_planks.jpg"),
-	"deck": preload("res://assets/surfaces/wood_floor_deck.jpg"),
-	"slate": preload("res://assets/surfaces/roof_slates_02.jpg")
+# Always used by the active Panj public realm. Deck and slate are only
+# requested by the older coast/settlement world; keep them lazy so an
+# Android district export need not ship those untouched texture files.
+const CEDAR = preload("res://assets/surfaces/japanese_cedar_planks.jpg")
+const LEGACY_TEXTURES := {
+	"deck": "res://assets/surfaces/wood_floor_deck.jpg",
+	"slate": "res://assets/surfaces/roof_slates_02.jpg"
 }
 var cached_mesh: ArrayMesh
 var bake_path := ""
@@ -17,9 +20,14 @@ func material(kind: String) -> StandardMaterial3D:
 	mat.vertex_color_use_as_albedo = true
 	mat.roughness = 0.79
 	mat.metallic_specular = 0.24
-	if kind in TEXTURES:
-		mat.albedo_texture = TEXTURES[kind]
-		mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+	if kind=="cedar":
+		mat.albedo_texture=CEDAR
+	elif kind in LEGACY_TEXTURES:
+		var texture_path:String=LEGACY_TEXTURES[kind]
+		if ResourceLoader.exists(texture_path,"Texture2D"):
+			mat.albedo_texture=load(texture_path) as Texture2D
+	if mat.albedo_texture!=null:
+		mat.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
 	match kind:
 		"plaster":
 			mat.albedo_texture=preload("res://assets/rural/plaster.tres")

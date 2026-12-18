@@ -14,7 +14,6 @@ DYNAMIC = (
     "assets/school/*_near.scn", "assets/hospital/*_near.scn",
     "assets/reception/*_near.scn", "assets/storefronts/*_near.scn",
     "assets/storefronts/*_far.scn", "assets/bazaar/*_near.glb",
-    "assets/vehicles/audio/*.ogg", "assets/vehicles/audio/*.wav",
     "assets/phone/music/*.ogg", "assets/phone/icons/*.svg",
     "assets/yozgand_sound/*.ogg", "assets/yozgand_sound/*.wav",
     "assets/yozgand_astra_audio/*.ogg",
@@ -33,6 +32,10 @@ ARCHIVED_MODELS = {"assets/vehicles/sarband_4x4.glb"}
 EXCLUDED = {
     "game/main.tscn", "game/main.gd", "game/product_world.gd",
     "game/rural_life.gd", "game/village_residents.gd",
+    # Lazy, older-map materials. Panj still uses cedar and pebbles.
+    "assets/surfaces/wood_floor_deck.jpg", "assets/surfaces/roof_slates_02.jpg",
+    # Offline proof records, never game data.
+    "game/yozgand/corridor-ditch-assessment.json",
 }
 
 def manifest(path):
@@ -46,6 +49,7 @@ def main():
     files.update(row["scene"].removeprefix("res://") for row in manifest("game/yozgand/civic.json"))
     for pattern in DYNAMIC:
         files.update(p.relative_to(ROOT).as_posix() for p in ROOT.glob(pattern) if p.is_file())
+    files.difference_update(EXCLUDED)
     todo=list(files)
     while todo:
         file=todo.pop()
@@ -60,7 +64,7 @@ def main():
             if not dep.is_relative_to(ROOT) or not dep.is_file():
                 continue
             relative=dep.relative_to(ROOT).as_posix()
-            if relative not in files and relative not in LEGACY_ACTORS and relative not in ARCHIVED_MODELS:
+            if relative not in files and relative not in EXCLUDED and relative not in LEGACY_ACTORS and relative not in ARCHIVED_MODELS:
                 files.add(relative)
                 todo.append(relative)
     assert files.isdisjoint(EXCLUDED | LEGACY_ACTORS | ARCHIVED_MODELS), files & (EXCLUDED | LEGACY_ACTORS | ARCHIVED_MODELS)

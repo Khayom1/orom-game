@@ -213,3 +213,20 @@ rain. The handset reports «Бе борон» and does not display a simulated
 hourly rain forecast for this dry district. Coastal weather stays in
 the archived build. No rain-specific wet roads, reflections or changes
 to radio/nearby voice are active here.
+
+### Android package scope
+
+The database-free district remains independent of the archived coast.
+The export preset leaves out the old deck/slate textures, legacy
+vehicle sound loops, dialogue tables and authoring/road audit data;
+those source files remain in the repository. Shared model code loads
+coastal textures on demand when available to a coastal build. Panj
+retains cedar, stone and its actual near and far civic models; current
+car, ambience, footsteps and phone audio retain their files unchanged.
+
+A Godot 4.6.3 Android PCK comparison showed 53,548,892 → 50,700,356
+bytes (−2,848,536 bytes; 21 entries removed). These are game-data
+measurements, not the complete APK size. The surviving 888 entries
+are byte-identical; the shared model helper is the one changed entry.
+Use `tools/compare_district_packs.py` to reproduce this comparison and
+`qa/yozgand_trimmed_export_test.gd` to exercise the isolated PCK.

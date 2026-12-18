@@ -1,0 +1,53 @@
+extends SceneTree
+## Run as an external script against the actual Android PCK (not the checkout).
+var passed:=0
+var checks:=0
+func _initialize()->void:run.call_deferred()
+func check(ok:bool,label:String)->void:
+	checks+=1
+	if ok:passed+=1
+	else:printerr("DISTRICT_TRIM_FAIL ",label)
+func frames(n:int)->void:
+	for i in n:await process_frame
+func run()->void:
+	root.size=Vector2i(1280,720)
+	for path in [
+		"res://assets/surfaces/wood_floor_deck.jpg","res://assets/surfaces/roof_slates_02.jpg",
+		"res://assets/vehicles/audio/engine.ogg","res://assets/vehicles/audio/horn.ogg",
+		"res://assets/vehicles/audio/latch.ogg","res://assets/vehicles/audio/open.ogg","res://assets/vehicles/audio/tyres.ogg",
+		"res://assets/dialogue/tg.json","res://assets/audio/speech.json",
+		"res://assets/vehicles/instruments/model_patch.json","res://assets/vehicles/instruments/rim_patch.json",
+		"res://game/yozgand/corridor-ditch-assessment.json"]:
+		check(not FileAccess.file_exists(path) and not ResourceLoader.exists(path),"%s absent from PCK"%path)
+	change_scene_to_file(ProjectSettings.get_setting("application/run/main_scene"))
+	await frames(3)
+	var game:Node3D=current_scene
+	var solo:=game.find_child("SoloButton",true,false) as Button
+	check(is_instance_valid(solo),"actual shipped start scene")
+	if solo==null:quit(2);return
+	solo.pressed.emit()
+	await frames(12)
+	var session:CanvasLayer=game.session
+	check(is_instance_valid(session) and session.active(),"solo gameplay loads")
+	if not is_instance_valid(session):quit(2);return
+	var world:Node3D=session.world
+	check(world.build_ok and world.family_layer.houses.size()==20,"20 native houses and village geometry")
+	check(is_instance_valid(world.corridor) and world.corridor.length_m>7000.,"original passable path to Panj remains mounted")
+	check(session.fleet.cars.size()==2,"two current cars load")
+	check(is_instance_valid(session.district_sound) and session.district_sound.get_node("InlandWind").playing,"district ambience still plays")
+	var panj:Node3D=world.panj
+	check(is_instance_valid(panj) and panj.build_now(),"active Panj plaza and public realm build on arrival")
+	check(panj.art.size()==6 and panj.gates.size()==6,"all six civic buildings and entrances")
+	for kind:String in panj.art:
+		var site:Node3D=panj.art[kind]
+		site.update_for_observer(site.global_position)
+		var found:=false
+		for i in 180:
+			if is_instance_valid(site.get("_near")):found=true;break
+			await process_frame
+		check(found,kind+" full close geometry lands from the Android pack")
+	check(ResourceLoader.exists("res://assets/surfaces/japanese_cedar_planks.jpg") 		and ResourceLoader.exists("res://assets/surfaces/dry_river_pebbles_normal.jpg"),"Panj textures retained")
+	print("DISTRICT_TRIMMED_EXPORT ",passed,"/",checks)
+	game.queue_free()
+	await frames(30)
+	quit(0 if passed==checks else 1)
