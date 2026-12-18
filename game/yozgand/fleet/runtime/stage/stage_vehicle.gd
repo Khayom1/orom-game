@@ -154,7 +154,12 @@ func _bridge(state: PhysicsDirectBodyState3D) -> void:
  if not manual and wanted == -1 and current_range != -1:
   brake = maxf(brake,.22) # Explicit interlock sample; no direct velocity override.
  if manual:
-  var pedal_open: bool = wanted != current or wanted == 0 or brake>.5 and absf(speed)<2.0 or override_starter
+  # The touch HUD has no clutch pedal. Service braking can lock the wheels
+  # while the body still slides quickly; shaft speed, not body speed alone,
+  # must determine low-RPM decoupling. Full brake immediately opens the pedal.
+  var crank_at_wheels := absf(shaft * _power.ratio_for(current)) * Powertrain.TO_RPM
+  var protecting_idle := (brake > .04 or desired == 0) and crank_at_wheels < float(_drivetrain.idle_rpm) * 1.18
+  var pedal_open: bool = wanted != current or wanted == 0 or brake >= .5 or protecting_idle or override_starter
   if pedal_open:
    _clutch = 0.0
   else:

@@ -14,6 +14,19 @@ var _peer_target:=Transform3D.IDENTITY
 var _has_peer_target:=false
 var _pending_peer_parking:=false
 var _voice_enabled:=true
+var _lan:Node
+var _peer_car_velocity:=Vector3.ZERO
+var _peer_car_updated:=-1
+var _friend_seat:=-1 # In local owner's car; never driver.
+var _friend_seat_ticket:=0
+var _join_ticket:=0
+var _join_serial:=0
+var _join_seat:=-1
+var _join_deadline:=0
+var _passenger_ticket:=0
+var _boarding_foot:=Vector3.INF
+var _last_passenger_foot:=Vector3.INF
+var _next_passenger_foot:=0
 const MODELS:={"opel_astra_g":"Opel Astra G","mercedes_s_class_1999":"Mercedes S320","lada_niva_4x4":"Niva 4×4","toyota_prado_120":"Prado 120","vaz_2107":"ВАЗ‑2107","vaz_2110":"ВАЗ‑2110","vaz_2106":"ВАЗ‑2106","daewoo_nexia":"Daewoo Nexia"}
 const WORLD_MASK:=1|2|4|8|16
 const LAND_MASK:=1
@@ -110,18 +123,87 @@ func tick(delta:float,legacy:Node)->void:
 		_lod_elapsed=0.
 		_update_visible_detail()
 	_update_peer_car(delta)
+	if _join_ticket>0 and Time.get_ticks_msec()>=_join_deadline:
+		if is_instance_valid(_lan):_lan.release_passenger(_join_ticket)
+		_clear_join()
+		_message("Ҷавоб аз мошини дӯст нарасид.")
 	if aboard:
 		if is_driver():
 			_sync_seat(delta)
 			_drive(delta)
 		else:
-			# Seated in a static body. Only the camera needs updating: no powertrain
-			# inputs, skeleton animation ticks or per-frame occupancy writes.
+			# Remote chassis is a frozen visual proxy, never driven here.
+			# Keep the authored feet/hips attached to the moving seat.
+			if is_friend_passenger():
+				_sync_seat(delta,true)
+				_remember_passenger_exit()
 			_update_camera(delta)
 	elif (not is_instance_valid(legacy) or not legacy.aboard and legacy._phase>=2):
 		_update_near(is_instance_valid(legacy))
 	_notice=maxf(0.,_notice-delta)
 	_alert.visible=_notice>0. and controls.hud_visible and not controls.menu_open
+
+func bind_lan(link:Node)->void:
+	_lan=link
+
+func _peer_proxy()->RigidBody3D:
+	var own:=_own_lan_car()
+	return cars[1-own] if own>=0 and cars.size()==2 else null
+
+func is_friend_passenger()->bool:
+	return aboard and _passenger_ticket>0
+
+func passenger_resume_position()->Vector3:
+	if not is_friend_passenger():return actor.global_position
+	return _last_passenger_foot if _last_passenger_foot.is_finite() else _boarding_foot
+
+func _remember_passenger_exit()->void:
+	var now:=Time.get_ticks_msec()
+	if now<_next_passenger_foot or current.global_basis.y.y<.70:return
+	_next_passenger_foot=now+900
+	if _last_passenger_foot.distance_to(current.global_position)<2.7:return
+	var stop:=_safe_exit(current,seat_index)
+	if not stop.is_empty():_last_passenger_foot=stop.at
+
+func _peer_car_can_board()->bool:
+	return is_instance_valid(_lan) and _lan.phone_ready() and _has_peer_target and not _pending_peer_parking and Time.get_ticks_msec()-_peer_car_updated<2500 and _peer_car_velocity.length_squared()<=.70*.70
+
+func authorize_friend_passenger(ticket:int, seat:int, foot:Vector3)->bool:
+	var own:=_own_lan_car()
+	if ticket<=0 or seat<1 or seat>3 or _friend_seat>=0 or own<0 or cars.size()!=2:return false
+	var car:=cars[own]
+	if (aboard and car==current and seat_index==seat) or car.linear_velocity.length_squared()>.70*.70 or car.global_basis.y.y<.70:return false
+	if not _can_reach_handle(car,seat,foot,.14):return false
+	_friend_seat=seat;_friend_seat_ticket=ticket
+	return true
+
+func release_friend_passenger(ticket:int)->void:
+	if ticket!=_friend_seat_ticket:return
+	_friend_seat=-1;_friend_seat_ticket=0
+
+func friend_passenger_anchor()->Transform3D:
+	var own:=_own_lan_car()
+	if _friend_seat<1 or own<0 or cars.size()!=2:return Transform3D(Basis.IDENTITY,Vector3.INF)
+	var car:=cars[own]
+	var y:=car.global_rotation.y
+	return Transform3D(Basis(Vector3.UP,y),car.to_global(_seat_local(car,_friend_seat)+SEATED_VISUAL_OFFSET))
+
+func _clear_join()->void:
+	_join_ticket=0;_join_seat=-1;_join_deadline=0
+
+func accept_passenger_result(ticket:int,seat:int,accepted:bool)->void:
+	if ticket!=_join_ticket:return
+	var matches:=seat==_join_seat
+	_clear_join()
+	var car:=_peer_proxy()
+	if not accepted or not matches:
+		_message("Ин ҷой ҳоло дастрас нест.")
+		return
+	if aboard or _paused or controls.menu_open or controls.phone_focus or not is_instance_valid(car) or not _peer_car_can_board() or not _can_reach_handle(car,seat,actor.global_position):
+		_lan.release_passenger(ticket)
+		return
+	_board(car,seat,ticket)
+	if not is_friend_passenger():_lan.release_passenger(ticket)
 
 func _view_cameras()->Array[Camera3D]:
 	var out:Array[Camera3D]=[]
@@ -311,6 +393,21 @@ func _park_peer_if_clear(proxy:RigidBody3D,own_car:RigidBody3D)->void:
 	_pending_peer_parking=false
 
 func clear_peer_car_state()->void:
+	_clear_join()
+	_friend_seat=-1;_friend_seat_ticket=0
+	_peer_car_updated=-1;_peer_car_velocity=Vector3.ZERO
+	if is_friend_passenger() and is_instance_valid(current) and current.is_inside_tree() and is_instance_valid(actor) and actor.is_inside_tree():
+		var step:=_safe_exit(current,seat_index) if current.global_basis.y.y>.70 else {}
+		var foot:Vector3=step.get("at",Vector3.INF)
+		if not foot.is_finite():
+			# Recheck saved floor/capsule; a person or car may have parked there.
+			for candidate in [_last_passenger_foot,_boarding_foot,land.arrival_marker()]:
+				if not candidate.is_finite():continue
+				var hit:=_ground(Vector2(candidate.x,candidate.z),[actor.get_rid(),current.get_rid()])
+				if not hit.is_empty() and _standing_check(hit.position):foot=hit.position+Vector3.UP*.04;break
+		if not foot.is_finite():foot=land.arrival_marker()
+		_complete_leave(foot,seat_index)
+		_message("Пайваст қатъ шуд. Аз мошини дӯст фаромадед.")
 	_has_peer_target=false
 	_pending_peer_parking=false
 	var own:=_own_lan_car()
@@ -341,6 +438,11 @@ func apply_peer_car_state(value:Dictionary)->void:
 	var yaw:=float(value.get("yaw",0.))
 	if not at.is_finite() or not is_finite(yaw) or not land.valid_visit_position(at):return
 	_peer_target=Transform3D(Basis(Vector3.UP,yaw),at)
+	_peer_car_velocity=value.get("velocity",Vector3.ZERO)
+	_peer_car_updated=Time.get_ticks_msec()
+	if is_friend_passenger():
+		var sound:Node3D=_sound_by_car.get(current)
+		if is_instance_valid(sound):sound.update_peer_engine(value)
 	if not _has_peer_target:
 		var proxy:=cars[1-own] if cars.size()==2 else null
 		if not is_instance_valid(proxy):return
@@ -437,26 +539,35 @@ func door_position(car:RigidBody3D,seat:int)->Vector3:
 func _exit_point(car:RigidBody3D,side:float)->Vector3:
 	return _door_point(car,0 if side<0. else 1)
 
+func _can_reach_handle(car:RigidBody3D,seat:int,foot:Vector3,leeway:=0.0)->bool:
+	if not foot.is_finite() or seat<0 or seat>3 or not car.visible:return false
+	var datum:Vector3=car.get_visual_datum_local_m()
+	var at:Vector3=car.to_local(foot)-datum
+	var dims:Vector3=car.get_meta("hull_dims")
+	var h:=_handle_local(seat)
+	# No entry through the cabin, bumper, opposite side, or upper floor.
+	if at.x*_side(seat)<dims.x*.5-.04 or absf(at.y)>.85 or absf(at.z-h.z)>.74+leeway:return false
+	if Vector2(at.x-h.x,at.z-h.z).length_squared()>pow(MAX_DOOR_REACH+leeway,2.):return false
+	var ray:=PhysicsRayQueryParameters3D.create(foot+Vector3.UP*.93,car.to_global(datum+h),WORLD_MASK,[actor.get_rid(),car.get_rid()])
+	return get_world_3d().direct_space_state.intersect_ray(ray).is_empty()
+
 func _find_near()->void:
 	selected=null;selected_seat=-1
+	if _join_ticket>0:return
+	var own:=_own_lan_car()
 	var nearest:=INF
 	for car in cars:
-		if _own_lan_car()>=0 and int(car.get_meta("initial_slot",-1))!=_own_lan_car():continue
+		var peer:=own>=0 and int(car.get_meta("initial_slot",-1))!=own
 		if car.model_key!="opel_astra_g" or not car.freeze or actor.global_position.distance_squared_to(car.global_position)>16.:continue
+		if peer and not _peer_car_can_board():continue
 		var datum:Vector3=car.get_visual_datum_local_m()
 		var at:Vector3=car.to_local(actor.global_position)-datum
-		var dims:Vector3=car.get_meta("hull_dims")
-		# A tap through the cabin, bumper, opposite door, or upper floor cannot board.
-		if absf(at.x)<dims.x*.5-.04 or absf(at.y)>.85:continue
 		var front:=0 if at.x<0. else 1
 		for seat:int in [front,front+2]:
+			if (peer and seat==0) or (not peer and seat==_friend_seat):continue
 			var h:=_handle_local(seat)
-			if absf(at.z-h.z)>.74:continue
 			var reach:=Vector2(at.x-h.x,at.z-h.z).length_squared()
-			if reach>=MAX_DOOR_REACH*MAX_DOOR_REACH or reach>=nearest:continue
-			# Check the visible handle, not the opposite side of a bounding box.
-			var ray:=PhysicsRayQueryParameters3D.create(actor.global_position+Vector3.UP*.93,car.to_global(datum+h),WORLD_MASK,[actor.get_rid(),car.get_rid()])
-			if not get_world_3d().direct_space_state.intersect_ray(ray).is_empty():continue
+			if reach>=nearest or not _can_reach_handle(car,seat,actor.global_position):continue
 			nearest=reach;selected=car;selected_seat=seat
 
 func _update_near(legacy_exists:bool)->void:
@@ -484,7 +595,13 @@ func input_action(action:StringName)->bool:
 			var shown_seat:=selected_seat
 			_find_near()
 			if is_instance_valid(shown) and shown==selected and shown_seat==selected_seat:
-				_board(shown,shown_seat)
+				if _own_lan_car()>=0 and shown==_peer_proxy():
+					_join_serial=1+_join_serial%0x3ffffffe
+					if is_instance_valid(_lan) and _lan.request_passenger(_join_serial,shown_seat):
+						_join_ticket=_join_serial;_join_seat=shown_seat
+						_join_deadline=Time.get_ticks_msec()+3200
+						_context(&"","")
+				else:_board(shown,shown_seat)
 			else:_update_near(false)
 			return true
 		return false
@@ -507,14 +624,21 @@ func input_action(action:StringName)->bool:
 func pause_inputs(paused:bool)->void:
 	if paused==_paused:return
 	_paused=paused
-	if is_instance_valid(current) and paused:
+	if is_driver() and is_instance_valid(current) and paused:
 		current.request_control(0.,1.,0.,true,0.)
 
 func _message(s:String)->void:
 	_alert.text=s;_notice=3.
 
-func _board(car:RigidBody3D,seat:int)->void:
-	if controls.menu_open or controls.phone_focus or aboard:return
+func _board(car:RigidBody3D,seat:int,ticket:=0)->void:
+	if controls.menu_open or controls.phone_focus or aboard or seat<0 or seat>3:return
+	var peer:=_own_lan_car()>=0 and car==_peer_proxy()
+	if peer and (ticket<=0 or seat==0):return
+	if not peer and (seat==_friend_seat or not car.freeze):return
+	_passenger_ticket=ticket if peer else 0
+	_boarding_foot=actor.global_position if peer else Vector3.INF
+	_last_passenger_foot=_boarding_foot
+	_next_passenger_foot=Time.get_ticks_msec()+900
 	if is_instance_valid(session.handset):session.handset.pocket()
 	current=car;seat_index=seat;aboard=true;selected=null;selected_seat=-1
 	car_sound=_sound_by_car.get(car)
@@ -524,8 +648,10 @@ func _board(car:RigidBody3D,seat:int)->void:
 		current.freeze=false
 		current.sleeping=false
 		current.set_process(true)
-	else:
+	elif not peer:
+		# Local-only parked passenger retains the original handbrake setup.
 		current.request_control(0.,1.,0.,true,0.)
+	# Remote passengers never write inputs or toggle the owner's chassis.
 	_saved=current.global_transform
 	_bad_ticks=0;_look=Vector2.ZERO;_interior=false
 	_first_person=actor.first_person
@@ -550,35 +676,56 @@ func _board(car:RigidBody3D,seat:int)->void:
 	_message(str(current.get_meta("map_name")))
 
 func _leave()->void:
-	if not aboard or current.linear_velocity.length()>.70 or current.global_basis.y.dot(Vector3.UP)<.70:
+	if not aboard:return
+	var speed:=_peer_car_velocity if is_friend_passenger() else current.linear_velocity
+	if speed.length_squared()>.70*.70 or current.global_basis.y.y<.70 or (is_friend_passenger() and Time.get_ticks_msec()-_peer_car_updated>=2500):
 		_message("Пеш аз фаромадан мошинро боздоред.");return
+	var place:=_safe_exit(current,seat_index)
+	if place.is_empty():
+		_message("Барои фаромадан ҷои бехатар нест.");return
+	_complete_leave(place.at,place.door)
+
+func _standing_check(floor:Vector3)->bool:
+	if not land.valid_visit_position(floor):return false
+	var capsule:=CapsuleShape3D.new();capsule.radius=.28;capsule.height=1.68
+	var q:=PhysicsShapeQueryParameters3D.new();q.shape=capsule;q.collision_mask=WORLD_MASK;q.exclude=[actor.get_rid()]
+	q.transform.origin=floor+Vector3.UP*.88
+	return get_world_3d().direct_space_state.intersect_shape(q,1).is_empty()
+
+func _safe_exit(car:RigidBody3D,seat:int)->Dictionary:
 	var at:=Vector3.INF
 	var chosen:=-1
 	var capsule:=CapsuleShape3D.new();capsule.radius=.28;capsule.height=1.68
 	var q:=PhysicsShapeQueryParameters3D.new();q.shape=capsule;q.collision_mask=WORLD_MASK;q.exclude=[actor.get_rid()]
 	var space:=get_world_3d().direct_space_state
-	for door:int in [seat_index,seat_index^1]:
+	var doors:=[seat] if car==_peer_proxy() else [seat,seat^1]
+	for door:int in doors:
 		# Try three short alternatives at this door (never the adjacent row)
 		# before considering the opposite side. A wall between door and free
 		# patch cannot be jumped through: check the path as well as the capsule.
-		var anchor:=_door_point(current,door)
-		var datum:Vector3=current.get_visual_datum_local_m()
-		var handle:Vector3=current.to_global(datum+_handle_local(door))
+		var anchor:=_door_point(car,door)
+		var datum:Vector3=car.get_visual_datum_local_m()
+		var handle:Vector3=car.to_global(datum+_handle_local(door))
+		if door!=seat and car!=_peer_proxy() and door==_friend_seat:continue
 		for offset:Vector2 in [Vector2.ZERO,Vector2(.25,0.),Vector2(.15,-.27),Vector2(.15,.27)]:
-			var point:=anchor+current.global_basis*Vector3(_side(door)*offset.x,0.,offset.y)
-			var hit:=_ground(Vector2(point.x,point.z),[actor.get_rid(),current.get_rid()])
+			var point:=anchor+car.global_basis*Vector3(_side(door)*offset.x,0.,offset.y)
+			var hit:=_ground(Vector2(point.x,point.z),[actor.get_rid(),car.get_rid()])
 			if hit.is_empty() or not land.valid_visit_position(hit.position):continue
 			q.transform.origin=hit.position+Vector3.UP*.88
 			if not space.intersect_shape(q,1).is_empty():continue
-			var path:=PhysicsRayQueryParameters3D.create(handle,q.transform.origin,WORLD_MASK,[actor.get_rid(),current.get_rid()])
+			var path:=PhysicsRayQueryParameters3D.create(handle,q.transform.origin,WORLD_MASK,[actor.get_rid(),car.get_rid()])
 			if not space.intersect_ray(path).is_empty():continue
 			at=hit.position+Vector3.UP*.04;chosen=door;break
 		if chosen!=-1:break
-	if not at.is_finite():
-		_message("Барои фаромадан ҷои бехатар нест.");return
-	current.request_control(0.,1.,0.,true,0.)
-	current.linear_velocity=Vector3.ZERO;current.angular_velocity=Vector3.ZERO
-	current.freeze=true;current.set_process(false)
+	return {"at":at,"door":chosen} if at.is_finite() else {}
+
+func _complete_leave(at:Vector3,chosen:int)->void:
+	if is_driver():
+		current.request_control(0.,1.,0.,true,0.)
+		current.linear_velocity=Vector3.ZERO;current.angular_velocity=Vector3.ZERO
+		current.freeze=true;current.set_process(false)
+	if is_friend_passenger() and is_instance_valid(_lan):_lan.release_passenger(_passenger_ticket)
+	_passenger_ticket=0;_boarding_foot=Vector3.INF;_last_passenger_foot=Vector3.INF
 	actor.global_position=at;actor.last_safe_position=at
 	actor.yaw=current.global_rotation.y
 	actor.enabled=true;actor.first_person=_first_person

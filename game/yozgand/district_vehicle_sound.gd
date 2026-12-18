@@ -17,6 +17,8 @@ var _app_active:=true
 var _seat:=-1
 var _managed_parking:=false
 var _engine_live:=false
+var _peer_engine:Dictionary={}
+var _peer_engine_at:=-1
 var _horn_wait:=0.
 var _impact_wait:=0.
 var _brake_wait:=0.
@@ -114,7 +116,12 @@ func start_parked()->void:
 	_managed_parking=true
 	set_process(false)
 
+func update_peer_engine(value:Dictionary)->void:
+	_peer_engine=value
+	_peer_engine_at=Time.get_ticks_msec()
+
 func left(at:Vector3)->void:
+	_peer_engine={};_peer_engine_at=-1
 	_seat=-1
 	_play("door_open",at,-9.,1.)
 	_horn_wait=0.
@@ -158,8 +165,9 @@ func _process(delta:float)->void:
 		_impact(hit)
 	# Idle-parked Astra consumes no wheel/engine readback. Finish any departing
 	# fade without doing a second physics state update.
-	var s:Dictionary=vehicle.get_vehicle_audio_state() if _seat==0 else {}
-	var running:bool=_seat==0 and bool(s.get("engine",false)) and not vehicle.freeze
+	var live_peer:=_seat>0 and _peer_engine_at>=0 and Time.get_ticks_msec()-_peer_engine_at<1100
+	var s:Dictionary=vehicle.get_vehicle_audio_state() if _seat==0 else (_peer_engine if live_peer else {})
+	var running:bool=bool(s.get("engine",false)) and ((_seat==0 and not vehicle.freeze) or live_peer)
 	var rpm:float=float(s.get("rpm",0.))
 	var load_factor:=clampf(float(s.get("load",0.)),0.,1.)
 	var overrun:=clampf(float(s.get("overrun",0.)),0.,1.)
@@ -173,6 +181,7 @@ func _process(delta:float)->void:
 	_engine_layer("engine_mid",middle,rpm/1350.,running,-21.+5.*load_factor-4.*overrun,delta)
 	_engine_layer("engine_load",high,rpm/2610.,running,-21.+4.5*load_factor-3.*overrun,delta)
 	var speed:float=float(s.get("speed",0.))
+	if live_peer and s.get("velocity") is Vector3:speed=s.velocity.slide(Vector3.UP).length()
 	var touching:bool=int(s.get("grounded",0))>=2
 	var brake:float=float(s.get("brake",0.))
 	var slip:float=float(s.get("slip",0.))

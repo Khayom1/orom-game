@@ -35,6 +35,9 @@ static func capture(actor:CharacterBody3D,fleet:Node)->Array:
 	var car:Array=[]
 	if is_instance_valid(fleet) and fleet.has_method("checkpoint_guest_car"):
 		car=fleet.checkpoint_guest_car()
-	return [actor.global_position,float(actor.get("yaw")),float(actor.get("pitch")) if "pitch" in actor else 0.0,actor.velocity,bool(actor.get("sitting")),
+	var at:Vector3=actor.global_position
+	if is_instance_valid(fleet) and fleet.has_method("passenger_resume_position"):
+		at=fleet.passenger_resume_position()
+	return [at,float(actor.get("yaw")),float(actor.get("pitch")) if "pitch" in actor else 0.0,actor.velocity,bool(actor.get("sitting")),
 		car[0] if not car.is_empty() else -1,car[1] if not car.is_empty() else null,
 		car[2] if not car.is_empty() else Vector3.ZERO,car[3] if not car.is_empty() else Vector3.ZERO]

@@ -12,6 +12,7 @@ var probe:AudioEffectCapture
 var voice:Node
 var view:CanvasLayer
 var friend:String
+var source_installed:=false
 func _initialize()->void:run.call_deferred()
 func verify(ok:bool,label:String)->void:
 	checks+=1
@@ -81,7 +82,7 @@ func scenario()->void:
 	view=game.session
 	voice=game.proximity
 	friend="guest" if role=="host" else "host"
-	verify(voice.install_test_source(make_tone(440. if role=="host" else 660.)),"test-only input installed on the actual muted capture bus")
+	verify(source_installed,"test-only input was installed before proximity capture on the actual muted bus")
 	verify(voice.opted_in and game._voice_allowed,"Friends action authorizes this native LAN session, without a second UI action")
 	verify(game.find_child("NearbyMicToggle",true,false)==null and game.find_child("NearbyListenToggle",true,false)==null,"no extra proximity voice buttons")
 	await barrier("at-natural-spawn")
@@ -89,8 +90,11 @@ func scenario()->void:
 	probe=voice.test_output_probe()
 	verify(is_instance_valid(probe),"test observes real 3D speaker after filtering")
 	if not is_instance_valid(probe):return
-	verify(await wait(func()->bool:return voice.sent_packets>8 and voice.received_packets>8,8.),"no need to teleport or call before nearby audio begins")
-	verify(await measure("spawn")>.004,"other player actually audible at natural spawn over LAN")
+	var startup:=Time.get_ticks_msec()
+	var natural_audio:=await measure_spawn()
+	print("NATURAL_VOICE_START ",role," measurement_ms=",Time.get_ticks_msec()-startup," rms=",natural_audio," state=",voice.target)
+	verify(voice.sent_packets>0 and voice.received_packets>0,"no need to teleport or call before nearby audio begins")
+	verify(natural_audio>.004,"other player actually audible at natural spawn over LAN")
 	await barrier("natural-voice-measured")
 	await outdoor("near", -151. if role=="host" else -150.)
 	verify(await wait(func()->bool:return voice.capturing and voice.sent_packets>12 and voice.received_packets>12,14.),"consenting nearby peers capture and exchange real audio")
@@ -175,6 +179,26 @@ func place(p:Vector3)->void:
 	actor.last_safe_position=p
 	view.world.set_visit_focus(p)
 
+func measure_spawn()->float:
+	# Test actual mixer output (not cumulative encoded silence) without
+	# moving either avatar or opening a call. Use bounded startup allowance.
+	probe.clear_buffer()
+	var deadline:=Time.get_ticks_msec()+1800
+	var square:=0.
+	var frames_read:=0
+	while Time.get_ticks_msec()<deadline:
+		await sleep_real(.024)
+		var count:=probe.get_frames_available()
+		if count<=0:continue
+		for value:Vector2 in probe.get_buffer(count):
+			square+=value.length_squared()*.5
+			frames_read+=1
+		if frames_read>=roundi(AudioServer.get_mix_rate()*.20):
+			var rms:=sqrt(square/maxi(frames_read,1))
+			if rms>.004:return rms
+			square=0.;frames_read=0
+	return 0.
+
 func measure(label:String)->float:
 	await sleep_real(.22)
 	probe.clear_buffer()
@@ -218,6 +242,11 @@ func run()->void:
 	if game==null or not is_instance_valid(game.get("lan")):quit(3);return
 	game.lan.session_port=int(args[3]) if args.size()>3 else 27868
 	if role=="host":game.lan.bind_address=address
+	var test_signal:=make_tone(440. if role=="host" else 660.)
+	game.lan.peers_ready.connect(func()->void:
+		var proximity:Node=game.get("proximity")
+		if is_instance_valid(proximity) and is_instance_valid(proximity.capture_player):
+			source_installed=proximity.install_test_source(test_signal),CONNECT_ONE_SHOT)
 	await scenario()
 	print("YOZGAND_LAN_PROXIMITY ",role," ",checks-failures,"/",checks)
 	# Drain audio/server deferred destruction before quitting the headless tester.

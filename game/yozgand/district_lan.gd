@@ -26,7 +26,7 @@ const Avatar = preload("res://game/character_visual.gd")
 const PhonePose = preload("res://game/phone.gd")
 const PhoneModel = preload("res://game/phone_model.gd")
 const PORT := 27842
-const VERSION := "orom-panj-yozgand/8"
+const VERSION := "orom-panj-yozgand/9"
 const Resume = preload("res://game/yozgand/district_resume.gd")
 const RESUME_PATH := "user://yozgand-panj-lan-ticket.cfg"
 const FINAL_ACK_MS := 650
@@ -76,6 +76,7 @@ var _guest_loading := false
 var _peer_live := false
 var _world:Node3D
 var _fleet:Node
+var _seat_request_ms := -10000
 var _car_tx_ms := -1
 var _car_rx_ms := -1
 var _car_rx_seq := -1
@@ -205,7 +206,7 @@ func _drop_peer() -> void:
 	_peer_live=false
 	_reset_call()
 	_reset_ping()
-	_last_offer=-10000
+	_last_offer=-10000;_seat_request_ms=-10000
 	_friend=0; _compatible=false; _other_mounted=false; _guest_loading=false; _until=0
 	_checkpoint_seq=-1;_checkpoint_ms=-1;_condition_rx_at=-1;_condition_tx_due=0
 	_rx_time=-1; _rx_seq=-1; _tx_seq=0; _tx_time=0.0; received_snapshots=0
@@ -392,10 +393,14 @@ func _process(delta:float) -> void:
 		_send_state()
 	if _rx_seq<0: return
 	var alpha:=1.0-exp(-clampf(delta,0.0,0.25)*19.0)
-	remote_actor.global_position=remote_actor.global_position.lerp(_goal,alpha)
+	var passenger:=Transform3D(Basis.IDENTITY,Vector3.INF)
+	if (_flags&16)!=0 and is_instance_valid(_fleet):passenger=_fleet.friend_passenger_anchor()
+	var anchored:=passenger.origin.is_finite()
+	remote_actor.global_position=passenger.origin if anchored else remote_actor.global_position.lerp(_goal,alpha)
 	var motion:=_speed if now-_rx_time<400 else Vector3.ZERO
 	_remote_ear_dt=delta
-	remote_visual.call("update_motion",delta,motion,bool(_flags&1),bool(_flags&2),bool(_flags&4),_facing,false)
+	var yaw:=passenger.basis.get_euler().y if anchored else _facing
+	remote_visual.call("update_motion",delta,Vector3.ZERO if anchored else motion,bool(_flags&1),bool(_flags&2),bool(_flags&4),yaw,false)
 
 func _remote_phone_frame()->void:
 	# Same accepted call already exists on both peers; do not send an extra
@@ -435,7 +440,8 @@ func _send_state() -> void:
 		var vis:=_actor.get("avatar") as Node3D
 		if is_instance_valid(vis): p=vis.global_position # actual cushion + authored body offset
 		facing=float(_actor.get("yaw"))
-	var flags:=int(sitting or in_car) | (int(water)<<1) | (int(_actor.is_on_floor() or in_car)<<2) | (int(in_car)<<3)
+	var passenger:bool=in_car and is_instance_valid(_fleet) and _fleet.is_friend_passenger()
+	var flags:=int(sitting or in_car) | (int(water)<<1) | (int(_actor.is_on_floor() or in_car)<<2) | (int(in_car)<<3) | (int(passenger)<<4)
 	_tx_seq+=1
 	if role=="host": _host_pose.rpc_id(_friend,_tx_seq,p,facing,v,flags)
 	else:
@@ -454,14 +460,14 @@ func _host_pose(seq:int,p:Vector3,yaw:float,v:Vector3,flags:int) -> void:
 func _accept_pose(seq:int,p:Vector3,yaw:float,v:Vector3,flags:int) -> void:
 	if not _peer_live or phase!="playing" or not _mounted or not is_instance_valid(_world) or not is_instance_valid(remote_actor): return
 	if seq<=_rx_seq or seq<=0 or not p.is_finite() or not v.is_finite() or not is_finite(yaw): return
-	if absf(p.x)>20000.0 or absf(p.z)>20000.0 or absf(p.y)>4000.0 or v.length_squared()>22500.0 or flags<0 or flags>15: return
+	if absf(p.x)>20000.0 or absf(p.z)>20000.0 or absf(p.y)>4000.0 or v.length_squared()>22500.0 or flags<0 or flags>31 or ((flags&16)!=0 and (flags&8)==0): return
 	var now:=Time.get_ticks_msec()
 	if _rx_time>=0 and now-_rx_time<20: return
 	if _world.has_method("valid_visit_position") and not bool(_world.call("valid_visit_position",p)): return
 	if _rx_seq<0:
 		remote_actor.global_position=p
 		remote_actor.visible=true
-	if bool(flags&8)!=bool(_flags&8): remote_visual.call("set_instant_vehicle_pose",bool(flags&8))
+	if (flags&24)!=(_flags&24): remote_visual.call("set_instant_vehicle_pose",bool(flags&8),bool(flags&16))
 	if bool(flags&2)!=bool(_flags&2): remote_visual.call("set_swimming",bool(flags&2))
 	_goal=p; _facing=wrapf(yaw,-PI,PI); _speed=v; _flags=flags
 	_rx_seq=seq; _rx_time=now; _until=now+IDLE_MS; received_snapshots+=1
@@ -471,6 +477,40 @@ func _accept_pose(seq:int,p:Vector3,yaw:float,v:Vector3,flags:int) -> void:
 func mount_fleet(fleet:Node) -> void:
 	if _mounted and is_instance_valid(fleet) and fleet.has_method("owned_car_state") and fleet.has_method("apply_peer_car_state"):
 		_fleet=fleet
+		_fleet.bind_lan(self)
+
+# A ride request can reserve only a numbered passenger seat in the recipient's
+# own Astra. No vehicle ID, transform, authority, or controls cross this RPC.
+func request_passenger(ticket:int,seat:int)->bool:
+	if not phone_ready() or seat<1 or seat>3 or ticket<=0 or not is_instance_valid(_actor):return false
+	_ride_request.rpc_id(_friend,ticket,seat,_actor.global_position)
+	return true
+
+func release_passenger(ticket:int)->void:
+	if phone_ready() and ticket>0:_ride_release.rpc_id(_friend,ticket)
+
+@rpc("any_peer","call_remote","reliable",0)
+func _ride_request(ticket:int,seat:int,foot:Vector3)->void:
+	if not _good_phone_sender() or not is_instance_valid(_fleet) or not is_instance_valid(_world):return
+	if ticket<=0 or ticket>=0x40000000 or seat<1 or seat>3 or not foot.is_finite():return
+	var now:=Time.get_ticks_msec()
+	if now-_seat_request_ms<220:return
+	_seat_request_ms=now
+	# Both the previous accepted on-foot snapshot AND the proposed position
+	# must be nearby; owner rechecks the visible handle and its own speed.
+	var valid:bool=_rx_time>=0 and now-_rx_time<850 and (_flags&8)==0 and _goal.distance_squared_to(foot)<1.25 and _world.valid_visit_position(foot)
+	var accepted:bool=valid and _fleet.authorize_friend_passenger(ticket,seat,foot)
+	_ride_result.rpc_id(_friend,ticket,seat,accepted)
+
+@rpc("any_peer","call_remote","reliable",0)
+func _ride_result(ticket:int,seat:int,accepted:bool)->void:
+	if _good_phone_sender() and is_instance_valid(_fleet):
+		_fleet.accept_passenger_result(ticket,seat,accepted)
+
+@rpc("any_peer","call_remote","reliable",0)
+func _ride_release(ticket:int)->void:
+	if _good_phone_sender() and is_instance_valid(_fleet) and ticket>0:
+		_fleet.release_friend_passenger(ticket)
 
 func _send_car(car:Dictionary) -> void:
 	if not (car.get("position") is Vector3 and car.get("velocity") is Vector3): return
