@@ -25,15 +25,28 @@ void fragment(){
 		bool tin=tag>6.5;
 		float a=UV.x*(tin?4.47:4.12);
 		float nx=max(fwidth(a),.004);
-		float ripple=cos(a*6.283185);
-		float laps=sig(abs(fract(UV.y/(tin?2.40:1.52))-.49),.010,fwidth(UV.y)/2.5);
-		float soot=grain(world_m.xz*1.28);
-		float patch=grain(world_m.xz*.34);
-		float aa=1.-smoothstep(.14,.48,nx);
-		float lines=nearf*(.112*ripple*aa-.067*laps);
-		v=.88+lines+.16*patch-.16*smoothstep(.60,.85,soot)*nearf;
-		c=mix(c,vec3(.43,.40,.34),.17*smoothstep(.49,.83,patch));
-		ROUGHNESS=tin?.59:.95;METALLIC=tin?.23:0.;SPECULAR=tin?.34:.23;
+		// The mesh has metric UVs but no tangent attribute. Its U surface gradient
+		// gives a corrugation direction even on clipped hips or rotated awnings.
+		vec3 du=cross(dFdy(VERTEX),NORMAL)*dFdx(UV.x)
+			+cross(NORMAL,dFdx(VERTEX))*dFdy(UV.x);
+		float orient=sign(dot(dFdx(VERTEX),cross(dFdy(VERTEX),NORMAL)));
+		vec3 across=du*(orient*inversesqrt(max(dot(du,du),1e-12)));
+		float resolvable=nearf*(1.-smoothstep(.14,.46,nx));
+		float rib=sin(a*6.283185);
+		NORMAL=normalize(NORMAL+across*(rib*resolvable*(tin?.37:.25)));
+
+		// A single filtered sample replaces eight procedural corner hashes.
+		// Rolled tin carries a soft lap and dust; cement has no metallic glint.
+		vec3 patina=texture(surface_relief,UV*vec2(.21,.075)).rgb;
+		float dust=smoothstep(.38,.70,patina.g);
+		float weathered=smoothstep(.48,.73,patina.b)*dust;
+		float panel=UV.y/(tin?2.40:1.52);
+		float laps=sig(abs(fract(panel)-.49),.010,fwidth(panel));
+		float lap_resolved=1.-smoothstep(.07,.27,fwidth(panel));
+		v=.94+.10*(patina.r-.5)-.095*weathered-.083*laps*lap_resolved;
+		c=mix(c,vec3(.50,.44,.35),(tin?.13:.18)*dust);
+		ROUGHNESS=tin?mix(.45,.76,dust):.94;
+		METALLIC=tin?mix(.26,.10,dust):0.;SPECULAR=tin?.35:.22;
 	}else if(tag>1.5 && tag<2.5){
 		// Washed lime plaster: broad mineral mottling, a soft capillary tide mark
 		// tied to the plinth, weak rain drag under eaves. No colony of dark dots.

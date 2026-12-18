@@ -9,7 +9,6 @@ varying vec2 kind_width;
 void vertex(){
 	ground_uv=VERTEX.xz; physical_uv=UV; kind_width=UV2; tint=COLOR;
 }
-float h(vec2 p){return fract(sin(dot(mod(p,4096.0),vec2(127.1,311.7)))*43758.5453);}
 vec3 to_working(vec3 rgb) {return OUTPUT_IS_SRGB?rgb:pow(max(rgb,vec3(0.0001)),vec3(2.2));}
 void fragment(){
 	vec2 p=ground_uv;
@@ -69,18 +68,17 @@ void fragment(){
 		// Coarser angular aggregate and silt on the shoulder/rill bed, no decals.
 		soil=vec3(.462,.404,.309)+vec3(1.,.94,.82)*(g*.74+stone*.16+body*.16+cloud*.16);
 	}else if(style<.75){
-		float row_fade=1.-smoothstep(.15,1.,max(fwidth(physical_uv.x),.001));
-		float row=.5+.5*cos(x*5.2+.7*sin(physical_uv.y*.032));
-		float belt=.5+.5*cos(x*.29+.16*sin(physical_uv.y*.042));
-		vec2 strip=vec2(x/15., physical_uv.y/95.);strip.y+=h(vec2(floor(strip.x),5.5))*.78;
-		float choice=h(floor(strip));
-		vec3 crop=mix(vec3(.53,.59,.36),vec3(.36,.445,.245),smoothstep(.12,.48,choice));
-		crop=mix(crop,vec3(.61,.523,.33),smoothstep(.46,.76,choice));
-		crop=mix(crop,vec3(.45,.383,.277),smoothstep(.80,.94,choice));
-		vec2 margin=min(fract(strip),1.-fract(strip))*vec2(15.,95.);
-		float seam=(1.-smoothstep(.16,.76,min(margin.x,margin.y)))*(1.-smoothstep(.4,2.5,dd));
-		soil=mix(crop,vec3(.47,.419,.307),seam*.55);
-		soil*=.95+.32*cloud+.16*body+.11*(row-.5)*row_fade+.07*(belt-.5)+.19*g;
+		// Keep each plot's authored crop identity, not synthetic high-contrast
+		// 15×95 m painted rectangles. The existing three mipmapped samples
+		// give continuous crop/soil variation, including in an elevated view.
+		float footprint=max(fwidth(physical_uv.x),.001);
+		float row_fade=1.-smoothstep(.16,.84,footprint);
+		float row=.5+.5*cos(x*5.2+body*.51);
+		float exposed=smoothstep(.49,.80,coarse.g*.55+broad.g*.45);
+		vec3 loam=vec3(.515,.455,.351);
+		vec3 plot=mix(loam,tint.rgb,.53);
+		soil=mix(plot,loam,exposed*.54);
+		soil*=.985+.22*cloud+.14*body+.10*(row-.5)*row_fade+.15*g*oblique;
 	}else if(style<.85){
 		// Shallow, silt-fringed water reads as a rill, not a painted cyan stripe.
 		float bank=smoothstep(.40,1.01,edge+body*.65);
