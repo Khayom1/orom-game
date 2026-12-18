@@ -25,6 +25,16 @@ float lane_x(float s,float side){
 	if(s<13.0)return mix(v.y,v.z,(s-8.)/5.);
 	return mix(v.z,v.w,clamp((s-13.)/6.,0.,1.));
 }
+// Site-authored landscaped margins. Shapes match the in-game public
+// plaza and the eight replaced ground footprints of the installed grove.
+float civic_lawn(vec2 m, vec2 at, vec2 half_span) {
+	vec2 t=(m-at)/half_span;
+	return 1.-smoothstep(.69,1.31,dot(t,t));
+}
+float ground_duff(vec2 m, vec2 at, float r) {
+	vec2 t=m-at;
+	return 1.-smoothstep(.31,1.0,dot(t,t)/(r*r));
+}
 void fragment(){
 	vec2 p=street_m;
 	float ahead=max(p.y,0.);
@@ -55,9 +65,31 @@ void fragment(){
 	result=mix(result,earth,soft_shoulder);
 	float op_rough=.93;
 	if(ground_only){
-		// Replaces the acres of one flat tan vertex tone around reused buildings.
-		float mellow=clamp(.64+bed*.85+weather*.6,.24,.92);
+		// Tended lawn flanks the public promenade. The outer banks stay
+		// drier and bridge into the district's silt; no duplicated turf mesh.
+		float mellow=clamp(.72+bed*.90+weather*.6,.23,.94);
 		result=mix(gravel,earth,mellow);
+		float median=max(civic_lawn(p,vec2(-5.65,25.5),vec2(4.35,17.0)),
+			civic_lawn(p,vec2(6.05,26.2),vec2(4.57,16.4)));
+		float outer=max(civic_lawn(p,vec2(-23.9,19.0),vec2(10.2,12.3)),
+			civic_lawn(p,vec2(26.7,25.2),vec2(9.7,13.4)));
+		float grows=smoothstep(.10,.84,max(median,.84*outer)+.50*bed+.28*weather);
+		grows*=smoothstep(1.9,6.4,ahead)*smoothstep(1.55,2.97,absx);
+		vec3 stubble=mix(vec3(.338,.366,.225),vec3(.468,.462,.299),
+			smoothstep(.37,.61,mid.g+.37*weather));
+		stubble+=vec3(1.,1.02,.78)*(.37*chip+.12*grit+.18*weather);
+		result=mix(result,stubble,grows*.96);
+		float roots=0.;
+		if(ahead>2.9 && ahead<31. && absx<25.){
+			// Exact in-game grove bases from legacy 280 east, 1572 north.
+			roots=max(ground_duff(p,vec2(-20.,5.38),1.64),ground_duff(p,vec2(-12.93,5.63),1.39));
+			roots=max(roots,max(ground_duff(p,vec2(14.20,6.11),1.54),ground_duff(p,vec2(22.22,5.90),1.82)));
+			roots=max(roots,max(ground_duff(p,vec2(-6.91,17.91),1.46),ground_duff(p,vec2(8.15,18.73),1.30)));
+			roots=max(roots,max(ground_duff(p,vec2(-6.45,25.66),1.61),ground_duff(p,vec2(6.67,24.65),1.47)));
+		}
+		float soil_leaf=smoothstep(.2,.91,roots+.30*bed+.15*chip);
+		vec3 bark_soil=vec3(.363,.314,.234)+vec3(1.,.92,.72)*(.48*chip+.19*grit+.14*bed);
+		result=mix(result,bark_soil,soil_leaf*.86);
 	}else{
 		// Feather the hand-off into pre-existing pavement in metres. It is a
 		// depth-tested opaque transfer, not transparent road stacked on the level.
@@ -93,9 +125,20 @@ void fragment(){
 		float block_var=fract(dot(floor(grout),vec2(.481,.613)));
 		float joint=smoothstep(.44,.50,max(cuts.x,cuts.y))*(1.-smoothstep(.024,.12,max(aa.x,aa.y)));
 		vec3 paving=vec3(.545,.506,.426)+vec3(chip*.29+bed*.18+(block_var-.5)*.078-.115*joint);
-		float curb=smoothstep(hw+.10,hw+.19,d)*(1.-smoothstep(hw+.27,hw+.31,d))*curb_gate*(1.-crossing);
+		// Continuous worn stone over a dark, visually recessed gutter seam;
+		// both stop at the two true zebra landings, not at random intervals.
+		float border=smoothstep(hw+.065,hw+.15,d)*(1.-smoothstep(hw+.26,hw+.325,d));
+		float lip=smoothstep(hw-.095,hw-.025,d)*(1.-smoothstep(hw+.07,hw+.12,d));
+		float curb=border*curb_gate*(1.-crossing);
+		float swale=lip*curb_gate*(1.-crossing);
+		float curb_coord=ahead*1.23+max(0.,absx-.15)*.4;
+		float section=(1.-smoothstep(.01,.048,abs(fract(curb_coord+.22)-.5)))*(1.-smoothstep(.035,.15,aa.y));
+		float scuff=smoothstep(.56,.78,fine.g+bed*.18);
+		vec3 coping=vec3(.631,.595,.506)+vec3(chip*.27-bed*.07-.116*section-.083*scuff);
+		vec3 gutter=vec3(.395,.367,.315)+vec3(chip*.40+bed*.16);
 		result=mix(result,paving,max(verge_strip,path_area));
-		result=mix(result,vec3(.714,.667,.550)+vec3(chip*.29-bed*.05),curb);
+		result=mix(result,gutter,swale*.59);
+		result=mix(result,coping,curb);
 		float tile=area(p,vec2(-16.,s-.85),vec2(16.,s+.85),aa)*smoothstep(hw+.08,hw+.15,d)*(1.-smoothstep(hw+.59,hw+.70,d));
 		float pips=smoothstep(.26,.61,length(fract(p*9.)-.5));
 		result=mix(result,vec3(.621,.482,.257)+vec3(-.038*pips+chip*.17),tile*.86);

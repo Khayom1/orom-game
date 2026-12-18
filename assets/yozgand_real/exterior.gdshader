@@ -52,6 +52,29 @@ void fragment(){
 		v=.865+texture_val-.073*damp-eave*(.036+.060*rear)*(.62+.38*rain)-.029*damp*(skim.b-.2)-.031*streak;
 		c=mix(c,vec3(.47,.415,.332),damp*(.11+.052*rear));
 		ROUGHNESS=mix(.94,.86,damp);
+		if(UV2.y>.5){
+			// A low band is a plausible washable lime/plaster finish, not a vinyl stripe.
+			// Band changes follow the building profile and moisture softens the lower edge.
+			float cool=step(.5,1.-abs(UV2.y-2.));
+			float plain=step(2.5,UV2.y);
+			float girt=mix(.65,.91,cool)+.09*plain;
+			float chipped=texture(surface_relief,vec2(plane.x*2.65,UV.y*6.1)).r;
+			float edge_y=girt+(skim.g-.51)*.067+(chipped-.54)*.034;
+			float antialias=max(fwidth(UV.y)*.68,.008);
+			float band=(1.-smoothstep(edge_y-antialias,edge_y+antialias,UV.y))*(1.-gable);
+			vec3 top=mix(vec3(.805,.749,.641),vec3(.764,.773,.732),cool);
+			vec3 ground_primer=mix(vec3(.640,.571,.455),vec3(.503,.586,.565),cool);
+			ground_primer=mix(ground_primer,vec3(.609,.480,.372),plain);
+			vec3 finish=mix(top,ground_primer,band*.74);
+			c=mix(c,finish,.66);
+			// Narrow repairs vary along the length. Texture follows UV metres, not each triangle.
+			float repair=smoothstep(.60,.735,broad.g)*smoothstep(.41,.73,skim.b)
+				*(1.-smoothstep(.28,.57,abs(UV.y-1.37)));
+			float scuff=(chipped-.52)*(.031+.017*nearf)+(broad.b-.5)*.041;
+			v+=scuff+.034*repair;
+			v-=.034*eave*smoothstep(.13,.62,skim.g);
+			ROUGHNESS=max(ROUGHNESS,.89);
+		}
 	}else if(tag>2.5 && tag<3.5){
 		// Dusty plinth and courtyard masonry: irregular offsets and recessed mortar,
 		// with derivative coverage to prevent fizzy distant courses.
@@ -63,6 +86,18 @@ void fragment(){
 		float f=max(fwidth(UV.y)*3.28,.007);
 		float mortar=1.-smoothstep(.010,.025+f,d);
 		float stone=hash21(floor(cell));
+		if(UV2.y>.5){
+			// Heavier river-stone foundation for the lane, continuous around corners.
+			float large_course=floor(UV.y*4.26);
+			vec2 rnd=texture(surface_relief,vec2(UV.x*.86,UV.y*1.13)).gb-.50;
+			vec2 p=UV*vec2(1.73,4.26)+rnd*.18;
+			p.x+=.5*mod(large_course,2.);
+			vec2 e=.5-abs(fract(p)-.5);
+			mortar=1.-smoothstep(.014,.041+f,min(e.x*.84,e.y));
+			stone=hash21(floor(p)+vec2(3.,0.));
+			c=mix(c,vec3(.557,.521,.463),.46);
+			c*=.84+.26*stone;
+		}
 		vec3 mat=texture(surface_relief,UV*.84+vec2(stone*.32)).rgb;
 		c*=.963+.068*(stone-.47)+.094*(mat.g-.47)+.073*(mat.r-.5);
 		c=mix(c,c*.79+vec3(.021,.021,.020),mortar*nearf);

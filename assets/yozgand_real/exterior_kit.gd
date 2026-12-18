@@ -5,6 +5,12 @@ const SURFACE_TILE = preload("surface_relief.png")
 const CELL = 44.0
 const NEAR_DISTANCE = 95.0
 const EPS = .001
+# Curated plaster families for one coherent OROM lane. IDs bind existing
+# background envelopes only; this is not a record of real facade treatments.
+const EAST_LANE_FINISH := {
+	"049f5939745882":1.0,"480e0338d3bd69":2.0,"484f42ef1ae18b":1.0,
+	"581c7fb728df9f":3.0,"5f09f670b910dd":2.0,"e39d797170d74c":3.0,"fccd89829c74a3":1.0
+}
 const WALL = ["b2a184","b6ab91","a9977e","b3ab9c","a68873","bdb197","a5a794","b19a87","b1a496"]
 const ROOF = ["526463","858980","4b6670","764f42","828479","627671","777d78","616c72","715d4e"]
 const TRIM = ["608084","879682","7a6251","55727b","668b86","8a6960","6d797e"]
@@ -14,6 +20,7 @@ var _mat := ShaderMaterial.new()
 var _center := Vector3.ZERO
 var _surfs: Array
 var _slot := 0
+var _art_profile := 0.
 var _solid := false
 var _phys := PackedVector3Array()
 var _yard_options := {}
@@ -38,7 +45,7 @@ func _tri(a:Vector3,b:Vector3,c:Vector3,hint:Vector3,col:Color,tag:float,uv:Pack
 	var order=[0,2,1] if swap else [0,1,2]
 	for k in order:
 		var p:Vector3=pp[k]-_center
-		bag.ix.append(bag.v.size()); bag.v.append(p); bag.n.append(normal); bag.c.append(col); bag.u.append(uv[k]); bag.t.append(Vector2(tag,0))
+		bag.ix.append(bag.v.size()); bag.v.append(p); bag.n.append(normal); bag.c.append(col); bag.u.append(uv[k]); bag.t.append(Vector2(tag,_art_profile))
 		if _solid: _phys.append(p)
 
 func _quad(a:Vector3,b:Vector3,c:Vector3,d:Vector3,hint:Vector3,col:Color,tag:float=0.,u0:Vector2=Vector2.ZERO,u1:Vector2=Vector2.ZERO):
@@ -57,7 +64,7 @@ func _quad(a:Vector3,b:Vector3,c:Vector3,d:Vector3,hint:Vector3,col:Color,tag:fl
 	var bag:Dictionary=_surfs[_slot]
 	var first=bag.v.size();var pp=[a-_center,b-_center,c-_center,d-_center]
 	for i in 4:
-		bag.v.append(pp[i]);bag.n.append(normal);bag.c.append(col);bag.u.append(t[i]);bag.t.append(Vector2(tag,0))
+		bag.v.append(pp[i]);bag.n.append(normal);bag.c.append(col);bag.u.append(t[i]);bag.t.append(Vector2(tag,_art_profile))
 	for i in ([0,2,1,0,3,2] if swap else [0,1,2,0,2,3]):
 		bag.ix.append(first+i)
 		if _solid:_phys.append(pp[i])
@@ -211,6 +218,7 @@ func _one(row:Dictionary,elevation:Callable,zkey:Vector2i)->bool:
 	var zone=_zone(zkey)
 	_surfs=zone.bags
 	_phys=PackedVector3Array()
+	_art_profile=float(EAST_LANE_FINISH.get(str(row.id),0.0))
 	var seed=absi(int(row.get("seed",str(row.get("id","")).hash())))
 	var axis=(pp[(facade+1)%pp.size()]-pp[facade]).normalized();var perp=Vector2(-axis.y,axis.x)
 	var xlo=INF;var xhi=-INF;var zlo=INF;var zhi=-INF
@@ -451,6 +459,7 @@ func _xz_for(a:Array)->Vector2: return Vector2(float(a[0]),float(a[1]))
 func _yard_height(e:Callable,q:Vector2)->float:
 	return float(e.call(q.x,q.y)) if e.is_valid() else 0.
 func _yard_add(item:Dictionary,k:Vector2i,elevation:Callable,apron:bool):
+	_art_profile=0.
 	var a=_xz_for(item.points[0]);var b=_xz_for(item.points[1])
 	if a.distance_to(b)<1.: return
 	var t2=(b-a).normalized();var n2=Vector2(t2.y,-t2.x)

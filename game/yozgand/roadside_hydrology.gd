@@ -3,9 +3,11 @@ extends Node3D
 ## calibrated discharge, direction of flow, access or buried crossing asserted.
 const CHANNEL_SHADER: Shader = preload("roadside_hydrology.gdshader")
 const WET_BANK_PROFILE := [-1.07,-.76,-.44,-.30,-.21,.00,.21,.30,.44,.76,1.07]
-const EDGE_LIFT := [.018,.07,.36,.22,.10,.072,.10,.22,.36,.07,.018]
-const PIGMENT := [0.,.16,.24,.39,.82,1.,.82,.39,.24,.16,0.]
+const EDGE_LIFT := [.0,.026,.151,.126,.050,.014,.052,.130,.156,.023,.0]
+const PIGMENT := [0.,.07,.27,.45,.84,1.,.84,.45,.27,.07,0.]
 const MIN_DRIVELINE_M := 11.75
+var reed_sprays:=0
+var gravel_groups:=0
 var route: Node3D
 var placements: Array[Dictionary] = []
 var shown := 0
@@ -14,7 +16,7 @@ func setup(records: Array, road: Node3D) -> Dictionary:
 	route=road
 	var shader := ShaderMaterial.new()
 	shader.shader=CHANNEL_SHADER
-	shader.set_shader_parameter("aggregate", preload("res://assets/yozgand_real/road_aggregate.webp"))
+	shader.set_shader_parameter("aggregate_tile", preload("res://assets/yozgand_real/road_aggregate.webp"))
 	var rejected := 0
 	for raw in records:
 		var d: Dictionary = raw
@@ -37,7 +39,7 @@ func setup(records: Array, road: Node3D) -> Dictionary:
 		d["geometry_triangles"]=art.mesh.surface_get_array_len(0)/3
 		placements.append(d)
 		shown+=1
-	return {"decorated_reaches":shown, "rejected_unsafe":rejected, "render_surfaces":shown, "colliders_added":0}
+	return {"decorated_reaches":shown, "rejected_unsafe":rejected, "render_surfaces":shown, "colliders_added":0, "reed_sprays":reed_sprays, "gravel_groups":gravel_groups}
 
 func _can_fit(points: PackedVector2Array) -> bool:
 	for i in range(points.size()-1):
@@ -60,6 +62,7 @@ func _make_channel(points:PackedVector2Array, material:Material,wetness:float) -
 	var last_fade:=0.0
 	var last_s:=0.0
 	var reached:=0.0
+	var rng:=RandomNumberGenerator.new();rng.seed=583294+roundi(points[0].x*7.)
 	var length:=0.0
 	for i in range(points.size()-1):
 		length+=points[i].distance_to(points[i+1])
@@ -74,17 +77,32 @@ func _make_channel(points:PackedVector2Array, material:Material,wetness:float) -
 			if i>0 and j==0:continue
 			var at:=a.lerp(b,float(j)/cuts)
 			var s:=reached+float(j)/cuts*span
-			var fade:=smoothstep(0.,1.6,minf(s,length-s))
+			var fade:=smoothstep(0.,2.85,minf(s,length-s))
+			var center:=.078*sin(s*.94)*pow(sin(PI*float(j)/cuts),2.0)
+			var swell:=.94+.050*sin(s*1.04)+.029*sin(s*2.87-.7)
 			var row:PackedVector3Array=[]
 			for c in WET_BANK_PROFILE.size():
-				var bpt:Vector2=at+side*float(WET_BANK_PROFILE[c])
+				var off:=clampf(center+float(WET_BANK_PROFILE[c])*swell,-1.07,1.07)
+				var bpt:Vector2=at+side*off
 				var y:float=route.base_height(bpt)
 				if not is_finite(y):return null
-				row.append(Vector3(bpt.x,y+.018+float(EDGE_LIFT[c])*fade,bpt.y))
+				var crest:float=float(EDGE_LIFT[c])*(.81+.16*sin(s*1.35+c*.53))
+				row.append(Vector3(bpt.x,y+.010+crest*fade,bpt.y))
 			if not last.is_empty():
 				for c in range(row.size()-1):
 					_put(st,last,c,last_s,last_fade,wetness);_put(st,row,c,s,fade,wetness);_put(st,row,c+1,s,fade,wetness)
 					_put(st,last,c,last_s,last_fade,wetness);_put(st,row,c+1,s,fade,wetness);_put(st,last,c+1,last_s,last_fade,wetness)
+			if fade>.68:
+				for shoulder in [2,8]:
+					# Short intermittent tufts keep the shoulders soft without
+					# drawing a false linear riparian belt beyond the mapped points.
+					var chance:=.075 if wetness<.5 else .36
+					if rng.randf()<chance:
+						_make_tuft(st,row[shoulder],rng,wetness)
+						reed_sprays+=1
+					if rng.randf()<(.22 if wetness>.5 else .095):
+						_make_gravel(st,row[shoulder],rng)
+						gravel_groups+=1
 			last=row;last_fade=fade;last_s=s
 		reached+=span
 	st.generate_normals()
@@ -97,3 +115,44 @@ func _put(st:SurfaceTool, row:PackedVector3Array,i:int,s:float,fade:float,wetnes
 	st.set_uv(Vector2(WET_BANK_PROFILE[i],s))
 	st.set_color(Color(PIGMENT[i],fade,clampf(wetness,0.,1.)))
 	st.add_vertex(row[i])
+
+func _small_tri(st:SurfaceTool,a:Vector3,b:Vector3,c:Vector3,t:Color,u:Color,v:Color)->void:
+	st.set_uv(Vector2.ZERO);st.set_color(t);st.add_vertex(a)
+	st.set_color(u);st.add_vertex(b)
+	st.set_color(v);st.add_vertex(c)
+
+func _make_tuft(st:SurfaceTool,base:Vector3,rng:RandomNumberGenerator,wet:float)->void:
+	var stages:=4 if wet<.5 else rng.randi_range(5,9)
+	var shade:=.24+.58*rng.randf()
+	for _n in stages:
+		var direction:=rng.randf()*TAU
+		var foot:=Vector3(cos(direction),0,sin(direction))
+		var side:=foot.cross(Vector3.UP)
+		var p:=base+foot*rng.randf_range(.02,.12)-Vector3.UP*.015
+		var height:=rng.randf_range(.22,.49) if wet>.5 else rng.randf_range(.09,.22)
+		var weight:=rng.randf_range(.023,.045)
+		var spread:=rng.randf_range(.055,.23)
+		var hinge:=p+Vector3.UP*height*.67+foot*spread*.33
+		var tip:=p+Vector3.UP*height+foot*spread
+		var p0:=p-side*weight;var p1:=p+side*weight
+		var q0:=hinge-side*weight*.49;var q1:=hinge+side*weight*.49
+		var bottom:=Color(.06,shade,.42 if wet>.5 else .82,.48)
+		var middle:=Color(.71,shade,.47 if wet>.5 else .85,.48)
+		var high:=Color(.95,shade,.61 if wet>.5 else .92,.48)
+		_small_tri(st,p0,p1,q0,bottom,bottom,middle);_small_tri(st,p1,q1,q0,bottom,middle,middle)
+		_small_tri(st,q0,q1,tip,middle,middle,high)
+
+func _make_gravel(st:SurfaceTool,base:Vector3,rng:RandomNumberGenerator)->void:
+	for _n in rng.randi_range(2,4):
+		var p:=base+Vector3(rng.randf_range(-.105,.105),-.009,rng.randf_range(-.11,.11))
+		var r:=rng.randf_range(.025,.067)
+		var peak:=p+Vector3(r*.12,r*.55,0)
+		var shade:=rng.randf()
+		for i in 5:
+			var a:=float(i)*TAU/5.
+			var b:=float(i+1)*TAU/5.
+			var c:=p+Vector3(cos(a)*r,0,sin(a)*r*.74)
+			var d:=p+Vector3(cos(b)*r,0,sin(b)*r*.74)
+			var low:=Color(.38+.47*shade,.13,.02,.17)
+			var high:=Color(.56+.37*shade,.50,.02,.17)
+			_small_tri(st,c,d,peak,low,low,high)

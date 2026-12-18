@@ -5,6 +5,7 @@ const SOURCE = preload("grid.gd")
 const MICRO = preload("micro.webp")
 const MACRO = preload("fields.webp")
 const COVER = preload("garden_cover.webp")
+const LANE_CONTACT = preload("lane_contact.png")
 const GROUND_SHADER = preload("earth.gdshader")
 const HALF := 960.0
 const STEP := 30.0
@@ -145,6 +146,7 @@ func _rebuild() -> void:
 	mat.set_shader_parameter("macro_image", MACRO)
 	mat.set_shader_parameter("detail_image", MICRO)
 	mat.set_shader_parameter("garden_cover", COVER)
+	mat.set_shader_parameter("lane_contact", LANE_CONTACT)
 	chunk_count=0
 	tri_count=0
 	for rz in range(0,COUNT-1,CHUNK_CELLS):
