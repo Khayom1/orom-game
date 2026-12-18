@@ -135,12 +135,14 @@ func scenario()->void:
 	if role=="host":game.lan.call_hangup()
 	verify(await wait(func()->bool:return str(game.lan.call_state)=="idle",6.),"phone call cancelled without mixing the audio paths")
 	await barrier("bye")
-	if role=="guest":game.return_to_menu()
+	if role=="guest":
+		game.return_to_menu()
+		verify(not voice.capturing and not voice.opted_in,"the guest microphone stops immediately at the exit tap, before the checkpoint ACK")
 	else:
 		verify(await wait(func()->bool:return is_instance_valid(game.session) and not game.menu.visible and not game.lan.phone_ready() and not voice.capturing,10.),"disconnect releases microphone without ending host play")
 		verify(voice.opted_in and not voice.capturing,"host retains room permission without transmitting after guest leaves")
 		game.return_to_menu()
-	verify(not voice.opted_in and not voice.capturing,"closing the local room clears proximity mic consent")
+	verify(await wait(func()->bool:return game.session==null and game.menu.visible and not voice.opted_in and not voice.capturing,5.),"closing the local room clears proximity mic consent")
 
 func barrier(stage:String)->void:
 	mark(role+"-"+stage,true)

@@ -168,7 +168,12 @@ func _network_ended(reason:String)->void:
 	return_to_menu(reason)
 
 func return_to_menu(reason:String="")->void:
-	if reason.is_empty() and is_instance_valid(lan) and lan.finish_guest_departure():return
+	if reason.is_empty() and is_instance_valid(lan) and lan.finish_guest_departure():
+		# The final position receipt may take a fraction of a second. The
+		# user's microphone and call end at the exit tap, not at the ACK.
+		lan.call_hangup()
+		if is_instance_valid(proximity):proximity.reset_session()
+		return
 	_exit_to_title(reason)
 
 func _exit_to_title(reason:String="")->void:
