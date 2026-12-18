@@ -21,8 +21,10 @@ const CALL_RING_MS := 24000
 const ANDROID_MIC := "android.permission.RECORD_AUDIO"
 
 const Avatar = preload("res://game/character_visual.gd")
+const PhonePose = preload("res://game/phone.gd")
+const PhoneModel = preload("res://game/phone_model.gd")
 const PORT := 27842
-const VERSION := "orom-panj-yozgand/3"
+const VERSION := "orom-panj-yozgand/4"
 const INTERVAL := 0.08 # At most 12.5 pose messages/sec, not a physics stream.
 const CONNECT_MS := 15000
 const LOAD_MS := 120000
@@ -35,10 +37,14 @@ var role := ""
 var phase := "idle"
 var remote_actor:Node3D
 var remote_visual:Node3D
+var remote_ear_phone:Node3D
+var _remote_ear_mix:=0.0
+var _remote_ear_dt:=0.0
 var received_snapshots := 0
 var voice:Node
 var call_state := "idle"
 var call_muted := false
+var _handset_answer_gate:Callable
 var voice_sent_packets := 0
 var voice_received_packets := 0
 var _call_id := 0
@@ -160,6 +166,7 @@ func _begin_transport(peer:ENetMultiplayerPeer,side:String,stage:String) -> void
 	set_process(true)
 
 func leave() -> void:
+	_handset_answer_gate=Callable()
 	_reset_call()
 	_reset_ping()
 	_last_offer=-10000
@@ -169,7 +176,7 @@ func leave() -> void:
 	_world=null; _actor=null; _fleet=null
 	_car_tx_ms=-1; _car_rx_ms=-1; _car_rx_seq=-1; _last_parked=false; received_car_snapshots=0
 	if is_instance_valid(remote_actor): remote_actor.queue_free()
-	remote_actor=null; remote_visual=null
+	remote_actor=null; remote_visual=null; remote_ear_phone=null; _remote_ear_mix=0.0
 	if _api!=null: _api.multiplayer_peer=null
 	if _enet!=null: _enet.close()
 	_enet=null
@@ -258,6 +265,7 @@ func mount_world(world:Node3D,actor:CharacterBody3D) -> void:
 	var vis:=Avatar.new()
 	vis.name="AuthoredFriendHuman"; vis.model_index=PLAYER_MODEL
 	remote_actor.add_child(vis); remote_visual=vis
+	vis.phone_ear_pose_update=_remote_phone_frame
 	if role=="guest": _mounted_guest.rpc_id(1)
 	else: _both_ready()
 
@@ -298,7 +306,30 @@ func _process(delta:float) -> void:
 	var alpha:=1.0-exp(-clampf(delta,0.0,0.25)*19.0)
 	remote_actor.global_position=remote_actor.global_position.lerp(_goal,alpha)
 	var motion:=_speed if now-_rx_time<400 else Vector3.ZERO
+	_remote_ear_dt=delta
 	remote_visual.call("update_motion",delta,motion,bool(_flags&1),bool(_flags&2),bool(_flags&4),_facing,false)
+
+func _remote_phone_frame()->void:
+	# Same accepted call already exists on both peers; do not send an extra
+	# pose RPC or instantiate the far player's UI, camera or microphone.
+	var at_ear:=call_state=="active" and not bool(_flags&10)
+	if not at_ear and not is_instance_valid(remote_ear_phone):return
+	if not is_instance_valid(remote_ear_phone):
+		remote_ear_phone=Node3D.new()
+		remote_ear_phone.name="PeerCallHandset"
+		remote_actor.add_child(remote_ear_phone)
+		PhoneModel.build(remote_ear_phone)
+	if not at_ear and _remote_ear_mix<=0.0:return
+	_remote_ear_mix=move_toward(_remote_ear_mix,1.0 if at_ear else 0.0,minf(_remote_ear_dt,0.1)/.32)
+	var xform:Transform3D=PhonePose.ear_phone_transform(remote_visual)
+	var lowered:Vector3=remote_visual.global_position+remote_visual.global_basis*Vector3(-.15,1.04,.26)
+	xform.origin=lowered.lerp(xform.origin,smoothstep(0.0,1.0,_remote_ear_mix))
+	remote_ear_phone.global_transform=xform
+	remote_ear_phone.visible=_remote_ear_mix>.01
+	var grip:=xform*PhoneModel.player_grip_frame(true)
+	remote_visual.set_phone_ear_blend(_remote_ear_mix)
+	remote_visual.set_phone_pose(grip*PhoneModel.GRIP_OFFSET,_remote_ear_mix,grip.basis,true)
+
 
 func _send_state() -> void:
 	if not _actor.global_position.is_finite(): return
@@ -404,8 +435,14 @@ func dial() -> bool:
 	_call_wire.rpc_id(_friend,_call_id,CALL_OFFER)
 	return true
 
+func set_handset_answer_gate(gate:Callable) -> void:
+	_handset_answer_gate=gate
+
 func call_answer(accept:bool) -> bool:
 	if not phone_ready() or call_state!="incoming":return false
+	# A ring is only a notification. Accept requires the local, visible,
+	# focused handset screen, never the HUD or a network message alone.
+	if accept and (not _handset_answer_gate.is_valid() or not bool(_handset_answer_gate.call())):return false
 	_call_wire.rpc_id(_friend,_call_id,CALL_ACCEPT if accept else CALL_DECLINE)
 	if accept:_begin_call()
 	else:_reset_call()

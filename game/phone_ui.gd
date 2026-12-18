@@ -811,19 +811,21 @@ func _district_calls() -> void:
 		_label(content,str(labels.get(state,"Занг")),Rect2(36,299,408,65),26,Color("566e84"),true)
 		_district_ping=_label(content,"",Rect2(40,380,400,52),22,Color("566e84"),true)
 		if state=="incoming":
-			_button(content,"Қабул",Rect2(44,510,176,80),phone.accept_call,Color("c9e9d5"),26).name="DistrictPhoneAnswer"
+			_button(content,"Қабул",Rect2(44,510,176,80),_take_district_call,Color("c9e9d5"),26).name="DistrictPhoneAnswer"
 			_button(content,"Рад",Rect2(260,510,176,80),phone.end_call,Color("f3cbd0"),26).name="DistrictPhoneReject"
+		elif state=="outgoing":
+			_button(content,"Бекор кардан",Rect2(57,547,366,74),phone.end_call,Color("f3cbd0"),24).name="DistrictPhoneEnd"
 		else:
-			_button(content,"Қатъи занг",Rect2(57,547,366,74),phone.end_call,Color("f3cbd0"),24).name="DistrictPhoneEnd"
-			if state=="active":
-				var mute := _button(content,"",Rect2(42,451,396,81),func():
-					phone.toggle_district_mute()
-					open_app.call_deferred("phone"),Color("dfeaf0"),21)
-				mute.name="DistrictPhoneMute"
-				mute.text="Микрофон: хомӯш" if phone.district_muted() else "Микрофон: фаъол"
+			# The screen is normally hidden when the player moves the phone
+			# to their ear; controls then belong to the gameplay call card.
+			_label(content,"Телефон назди гӯш аст",Rect2(40,501,400,69),24,Color("566e84"),true)
 		_refresh_district_latency()
 	if not phone.district_voice_status.is_empty():
 		_paragraph(content,phone.district_voice_status,Rect2(43,680,394,143),21,Color("53697b"))
+
+func _take_district_call() -> void:
+	if current_app=="phone" and phone.is_open and phone.focus_mode and phone.screen_on and is_visible_in_tree():
+		phone.accept_call()
 
 func _refresh_district_latency() -> void:
 	if not is_instance_valid(_district_ping):return

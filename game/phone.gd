@@ -36,6 +36,10 @@ var flashlight: SpotLight3D
 var flashlight_enabled:=false
 var is_open:=false
 var focus_mode:=false
+var call_to_ear:=false
+var call_ear_weight:=0.0
+var _call_started_in_first_person:=false
+var _call_view_pose:=Transform3D.IDENTITY
 var screen_on:=true
 var hold_weight:=0.0
 var grip_weight:=0.0
@@ -139,6 +143,7 @@ func toggle() -> void:
 		state_changed.emit(is_open,focus_mode)
 
 func put_away() -> void:
+	if call_to_ear:return
 	if recording:stop_recording()
 	_cancel_photo_capture()
 	set_focus(false)
@@ -150,6 +155,7 @@ func put_away() -> void:
 	state_changed.emit(is_open,focus_mode)
 
 func set_focus(focused: bool) -> void:
+	if focused and (call_to_ear or call_ear_weight>.001):return
 	if focused and not is_open:toggle()
 	if focused==focus_mode:return
 	focus_mode=focused
@@ -161,6 +167,59 @@ func set_focus(focused: bool) -> void:
 		elif is_instance_valid(player) and player.get("camera")!=null:player.camera.current=true
 		_drop_pointer_owners()
 	state_changed.emit(is_open,focus_mode)
+
+func set_call_to_ear(active:bool)->void:
+	if call_to_ear==active or not is_instance_valid(player) or not is_district():return
+	var avatar:Node3D=player.get("avatar")
+	if not is_instance_valid(avatar):return
+	call_to_ear=active
+	if active:
+		if recording:stop_recording()
+		_cancel_photo_capture()
+		gallery_stop()
+		if call_ear_weight<=.001:_call_started_in_first_person=bool(player.first_person)
+		if player.first_person:
+			player.first_person=false
+		avatar.phone_ear_pose_update=_apply_call_pose
+		if not is_open:toggle()
+		if focus_mode:set_focus(false)
+		else:state_changed.emit(is_open,false)
+	_update_viewports()
+
+
+static func ear_phone_transform(avatar:Node3D)->Transform3D:
+	# Imported Bip01 Head: +X is up the skull, +Y towards the face, and
+	# +Z left. Align the physical top earpiece to the player mesh's right ear.
+	var head:Transform3D=avatar.phone_head_frame()
+	var normal:Vector3=(head.basis.z-head.basis.x*.08).normalized()
+	var up:Vector3=(head.basis.x*.78-head.basis.y*.63).slide(normal).normalized()
+	var frame:=Basis(up.cross(normal),up,normal).orthonormalized()
+	var ear:Vector3=head*Vector3(.094,-.029,-.115)
+	var speaker:=Vector3(0,.0776,.0041)
+	return Transform3D(frame,ear-frame*speaker)
+
+
+func _apply_call_pose()->void:
+	var avatar:Node3D=player.get("avatar")
+	avatar.set_phone_ear_blend(call_ear_weight)
+	if call_ear_weight<=.0:
+		if not call_to_ear:
+			avatar.phone_ear_pose_update=Callable()
+			if _call_started_in_first_person:player.first_person=true
+			_call_started_in_first_person=false
+			_update_viewports()
+		return
+	var ear:=ear_phone_transform(avatar)
+	var ease:=smoothstep(.0,1.,call_ear_weight)
+	var position:=_call_view_pose.origin.lerp(ear.origin,ease)
+	# Arc a few centimetres out around the cheek instead of cutting through it.
+	var out:Vector3=-ear.basis.z
+	position+=out*(.077*sin(PI*ease))
+	var basis:=_call_view_pose.basis.slerp(ear.basis,ease).orthonormalized()
+	model.global_transform=Transform3D(basis,position)
+	model.visible=true
+	avatar.set_phone_pose(hand_target(),grip_weight,grip_basis(),true)
+
 
 func back() -> void:
 	if not screen_on:set_screen(true)
@@ -198,8 +257,8 @@ func on_app_changed(_app: String) -> void:
 
 func _update_viewports() -> void:
 	if screen_viewport==null:return
-	screen_viewport.render_target_update_mode=SubViewport.UPDATE_ALWAYS if is_open and screen_on and not _background else SubViewport.UPDATE_DISABLED
-	camera_viewport.render_target_update_mode=SubViewport.UPDATE_ALWAYS if is_open and screen_on and ui!=null and ui.current_app=="camera" and not _background else SubViewport.UPDATE_DISABLED
+	screen_viewport.render_target_update_mode=SubViewport.UPDATE_ALWAYS if is_open and screen_on and not _background and not call_to_ear and call_ear_weight<=.001 else SubViewport.UPDATE_DISABLED
+	camera_viewport.render_target_update_mode=SubViewport.UPDATE_ALWAYS if is_open and screen_on and ui!=null and ui.current_app=="camera" and not _background and not call_to_ear and call_ear_weight<=.001 else SubViewport.UPDATE_DISABLED
 
 func sync_held_pose(delta: float, facing: float, can_lift:=true) -> bool:
 	# The player's evaluated body rotation, handset transform and wrist target
@@ -240,6 +299,14 @@ func _update_pose(delta: float) -> bool:
 	model.global_position=pose*(pocket.lerp(held,ease)+Vector3(0,sin(_clock*1.55)*0.0008*ease,0))
 	model.global_basis=rotation_basis*Basis(Vector3.UP,-.27*ease)*Basis(Vector3.RIGHT,lerpf(-.90,-.58,ease))*Basis(Vector3.FORWARD,lerpf(-.36,.015,ease))
 	model.visible=hold_weight>0.006
+	_call_view_pose=model.global_transform
+	if call_to_ear or call_ear_weight>.0:
+		# Finish the draw from a pocket before lifting to the ear. On the
+		# return, retrace the same path to the chest before putting it away.
+		var goal:=1.0 if call_to_ear and hold_weight>=.999 else 0.0
+		call_ear_weight=move_toward(call_ear_weight,goal,delta/(.40 if goal>0. else .32))
+		flashlight.visible=false
+		return true
 	if lens!=null:
 		lens.global_position=model.to_global(PhoneModel.FRONT_LENS if selfie else PhoneModel.REAR_LENS)
 		if selfie:
@@ -737,7 +804,8 @@ func call_peer(peer_id: int) -> void:
 
 func accept_call() -> void:
 	if is_district():
-		if connected():district_voice.call_answer(true)
+		if connected() and is_open and focus_mode and screen_on and not _background and not call_to_ear:
+			district_voice.call_answer(true)
 		return
 	if lan!=null:lan.accept_call();lan.set_microphone_enabled(true)
 

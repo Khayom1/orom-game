@@ -22,12 +22,14 @@ var _app_focused:=true
 var _shown_state:="idle"
 var _observed_voice_state:="idle"
 var _mute_button:Button
+var _pocket_after_call:=false
 
 func setup(owner:CanvasLayer,player:CharacterBody3D,land:Node3D,input:Control,path:String,voice:Node=null)->void:
 	session=owner;actor=player;district=land;controls=input;directory=path
 	set_physics_process(false)
 	if is_instance_valid(voice):
 		_voice=voice
+		_voice.set_handset_answer_gate(focused_call_recipient)
 		_build_voice_hud()
 		_voice.peers_ready.connect(_voice_ready)
 		_voice.call_state_changed.connect(_voice_changed)
@@ -51,21 +53,38 @@ func toggle()->void:
 	if phone.is_open:
 		pocket()
 		return
+	_pocket_after_call=false
 	_focus_requested=true
 	# The pose callback runs after the body turns and before its wrist/digits
 	# solve, so even an abrupt turn cannot leave the phone in last tick's hand.
 	actor.avatar.held_pose_update=_sync_grip
 	phone.toggle()
+	if _incoming():_present_incoming.call_deferred()
 	set_physics_process(true)
 
 func pocket()->void:
+	if _voice_is_active():return
 	_focus_requested=false
+	_pocket_after_call=false
 	if is_out():phone.put_away()
 
 func is_out()->bool:return is_instance_valid(phone) and phone.is_open
 
+func focused_call_recipient()->bool:
+	return not _app_paused and _app_focused and _incoming() and is_out() and phone.focus_mode and phone.screen_on and not bool(phone.call_to_ear) and is_instance_valid(phone.ui) and phone.ui.current_app=="phone"
+
+func _voice_is_active()->bool:
+	return is_instance_valid(_voice) and _voice.phone_ready() and _voice.call_state=="active"
+
+func _incoming()->bool:
+	return is_instance_valid(_voice) and _voice.phone_ready() and _voice.call_state=="incoming"
+
+func _present_incoming()->void:
+	if _incoming() and is_out() and not _app_paused and _app_focused:
+		phone.open_app("phone")
+
 func _changed(open:bool,focused:bool)->void:
-	controls.phone_focus=open
+	controls.phone_focus=open and not bool(phone.call_to_ear)
 	controls.reset_input()
 	controls.queue_redraw()
 	actor.avatar.set_phone_camera_active(focused,actor.first_person)
@@ -77,7 +96,9 @@ func _sync_grip(delta:float)->void:
 
 func _physics_process(_delta:float)->void:
 	if not is_instance_valid(phone):return
-	if _focus_requested and phone.is_open and phone.hold_weight>=.999:
+	if _pocket_after_call and not _voice_is_active() and float(phone.call_ear_weight)<=.001:
+		pocket()
+	if _focus_requested and phone.is_open and not bool(phone.call_to_ear) and phone.hold_weight>=.999:
 		if actor.avatar.phone_contact_ready(phone.hand_target(),phone.model.global_transform):
 			phone.set_focus(true)
 			_focus_requested=false
@@ -161,7 +182,25 @@ func _voice_changed(state:String)->void:
 	if state!=_observed_voice_state and state!="idle":
 		_notice_generation+=1
 		_call_note=""
+	var previous:=_observed_voice_state
 	_observed_voice_state=state
+	if state=="incoming" and previous!="incoming":
+		_present_incoming.call_deferred()
+	if state=="active" and previous!="active":
+		# The caller may have lowered the phone while waiting. A connected
+		# call always raises it for both players, never switching to speaker.
+		if not is_out():toggle()
+		if is_instance_valid(phone):
+			_focus_requested=false
+			_pocket_after_call=false
+			phone.set_call_to_ear(true)
+			_changed(true,false)
+			set_physics_process(true)
+	elif previous=="active" and state!="active" and is_instance_valid(phone):
+		_focus_requested=false
+		phone.set_call_to_ear(false)
+		_pocket_after_call=is_out()
+		set_physics_process(true)
 	_poll_voice()
 	_refresh_phone_voice()
 
@@ -190,11 +229,15 @@ func _poll_voice()->void:
 	var ready:bool=is_instance_valid(_voice) and _voice.phone_ready()
 	var state:String=str(_voice.call_state) if ready else "idle"
 	var controls_in_hand:bool=is_out() and phone.focus_mode and phone.screen_on and phone.ui.current_app=="phone"
-	_voice_hud.visible=ready and not controls_in_hand and not _app_paused and _app_focused and (state!="idle" or not _call_note.is_empty())
+	_voice_hud.visible=ready and (state=="active" or not controls_in_hand) and not _app_paused and _app_focused and (state!="idle" or not _call_note.is_empty())
 	if not _voice_hud.visible:return
 	_voice_heading.text=str({"incoming":"Дӯсти бозӣ занг мезанад","outgoing":"Ба дӯст занг зада истодааст…","active":"Занги овозӣ бо дӯст"}.get(state,"Занги бозӣ"))
-	_voice_status.text=_call_note
-	_voice_status.visible=not _call_note.is_empty()
+	var note:=_call_note
+	if state=="incoming":
+		note="Телефонро аз ҷайб бароред, то ба занг ҷавоб диҳед." if not is_out() else "Барои ҷавоб додан «Зангҳо»-ро дар телефон кушоед."
+	_voice_status.text=note
+	_voice_status.visible=not note.is_empty()
+	_voice_hud.mouse_filter=Control.MOUSE_FILTER_IGNORE if state=="incoming" else Control.MOUSE_FILTER_STOP
 	_voice_latency(_voice.phone_ping_ms())
 	if _shown_state!=state:
 		_shown_state=state
@@ -203,15 +246,12 @@ func _poll_voice()->void:
 			item.queue_free()
 		_mute_button=null
 		match state:
-			"incoming":
-				_voice_button("DistrictCallAnswer","Қабул",func():_voice.call_answer(true),Color("#295e48"))
-				_voice_button("DistrictCallReject","Рад",func():_voice.call_answer(false),Color("#763d43"))
 			"outgoing":
 				_voice_button("DistrictCallHangup","Бекор кардан",_voice.call_hangup,Color("#763d43"))
 			"active":
 				_mute_button=_voice_button("DistrictCallMute","",_toggle_mute,Color("#2e5360"))
 				_voice_button("DistrictCallHangup","Қатъи занг",_voice.call_hangup,Color("#763d43"))
-		_voice_actions.visible=state!="idle"
+		_voice_actions.visible=state in ["outgoing","active"]
 	if is_instance_valid(_mute_button):
 		_mute_button.text="Микрофон: хомӯш" if _voice.call_muted else "Микрофон: фаъол"
 

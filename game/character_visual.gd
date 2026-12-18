@@ -59,6 +59,8 @@ var _blink_meshes: Array[Dictionary] = []
 var _rng := RandomNumberGenerator.new()
 const PhoneModel = preload("res://game/phone_model.gd")
 var held_pose_update: Callable
+var phone_ear_pose_update: Callable
+var _phone_ear_blend:=0.0
 var _phone_target := Vector3.ZERO
 var _phone_weight := 0.0
 var _phone_desired := 0.0
@@ -193,6 +195,17 @@ func set_phone_camera_active(active:bool, regular_first_person:bool) -> void:
 	if _phone_camera_active==active:return
 	_phone_camera_active=active
 	set_first_person(regular_first_person and not active)
+
+func phone_head_frame() -> Transform3D:
+	var head:int=_bones.get("Head",-1)
+	if head<0:return Transform3D(global_basis,global_position+Vector3.UP*1.59)
+	var pose:Transform3D=skeleton.global_transform*skeleton.get_bone_global_pose(head)
+	return Transform3D(pose.basis.orthonormalized(),pose.origin)
+
+
+func set_phone_ear_blend(amount:float)->void:
+	_phone_ear_blend=clampf(amount,0.,1.)
+
 
 func set_phone_pose(target: Vector3, weight: float, grip_basis:=Basis.IDENTITY, relaxed_grip:=false) -> void:
 	_phone_relaxed_grip=relaxed_grip
@@ -398,7 +411,7 @@ func update_motion(delta: float, velocity: Vector3, sitting: bool, in_water: boo
 		elif not on_floor:
 			_play("idle",0.16)
 		elif _phone_weight > 0.2 and speed < 0.1:
-			_play("phone_text",0.3)
+			_play("idle_breathe" if _phone_ear_blend>.02 else "phone_text",0.3)
 		elif speed > 2.7 and not in_water:
 			_play("run", 0.18, clampf(speed / 3.3, 0.85, 1.45))
 		elif speed > 0.10:
@@ -471,6 +484,8 @@ func _apply_additive(rig: Skeleton3D, bones: Dictionary, delta: float,
 	# Free limbs follow the physical stroke first. Explicit held-object and
 	# release poses below retain final authority over the occupied right arm.
 	swim_pose.apply_arms(self,rig,bones)
+	# Rebase the prop to the just-evaluated ear before solving the hand.
+	if phone_ear_pose_update.is_valid():phone_ear_pose_update.call()
 	_support_steering_reach(rig,bones,delta,sitting)
 	if _drive_weight > 0.01 and _drive_targets.size() == 2:
 		_reach_hand(rig,bones,"R",_drive_targets[0],_drive_weight)
@@ -484,7 +499,8 @@ func _apply_additive(rig: Skeleton3D, bones: Dictionary, delta: float,
 			_steering_finger_contacts(rig,bones,"R",_drive_weight)
 			_steering_finger_contacts(rig,bones,"L",_drive_weight)
 	elif _phone_weight > 0.01:
-		_reach_hand(rig,bones,"R",_phone_target,_phone_weight,Vector3(-0.48,-1.0,0.08))
+		var elbow_hint:=Vector3(-.48,-1.,.08).lerp(Vector3(-.35,-1.,.38),_phone_ear_blend)
+		_reach_hand(rig,bones,"R",_phone_target,_phone_weight,elbow_hint)
 		# Actual weighted skin calibration: hand X follows the fingers, hand Y
 		# is the palm normal. The palm faces the case; fingers cross its back.
 		var wrist: int=bones.get("R Hand",-1)

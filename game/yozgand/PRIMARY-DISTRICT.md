@@ -155,9 +155,14 @@ playtest across two physical Android devices.
 
 In a connected two-player session, take out the phone and open
 «Зангҳо» (Phone) or «Тамосҳо» (Contacts). Tap «Занг задан» next to
-«Дӯсти бозӣ». The friend can accept or decline from the visible game
-notification even with the phone pocketed. Once connected, either player
-can mute their microphone or end the call. The displayed «Таъхир», in
+«Дӯсти бозӣ». The friend hears a ringtone and sees a prompt to take
+out the phone. The pocketed HUD cannot accept a ring. The unlocked,
+focused handset opens the incoming call page with Accept and Decline.
+Declining stops the ringtone on both ends without enabling a microphone.
+After acceptance both characters bring their phone up to the right ear,
+and the control card provides microphone mute and hang-up without
+switching to the handset camera. Hanging up lowers and pockets the phone.
+The displayed «Таъхир», in
 milliseconds, measures the round trip to the other game, not the time
 for microphone audio to reach the listener. Solo play shows no contact.
 

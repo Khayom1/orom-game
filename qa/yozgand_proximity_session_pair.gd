@@ -134,7 +134,8 @@ func scenario()->void:
 	else:
 		verify(await wait(func()->bool:return game.lan.call_state=="incoming",8.),"incoming phone")
 		verify(not svc.capturing and not svc.heard_recently(),"incoming call never doubles proximity")
-		verify(game.lan.call_answer(true),"phone accepted")
+		verify(not game.lan.call_answer(true),"pocketed accept is denied")
+		verify(await answer_on_phone(s),"answered from the physical handset")
 		mark("guest-answered",true)
 	verify(await wait(func()->bool:return game.lan.call_state=="idle" and svc.capturing,10.),"nearby resumes only after phone hangup")
 	if role=="guest":
@@ -189,6 +190,28 @@ func make_tone(frequency:float)->AudioStreamWAV:
 		pcm.encode_s16(i*2,roundi(sin(TAU*frequency*float(i)/16000.)*11000.))
 	clip.data=pcm
 	return clip
+
+func answer_on_phone(s:CanvasLayer)->bool:
+	var centers:Dictionary=s.visit_controls.action_centers()
+	if not centers.has(&"phone"):return false
+	var point:Vector2=centers[&"phone"]
+	for down in [true,false]:
+		var e:=InputEventScreenTouch.new()
+		e.position=point;e.index=0;e.pressed=down
+		Input.parse_input_event(e);Input.flush_buffered_events()
+		await frames(2)
+	if not await wait(func()->bool:return s.handset.focused_call_recipient(),6.):return false
+	var ph:Node3D=s.handset.phone
+	var b:=ph.ui.find_child("DistrictPhoneAnswer",true,false) as BaseButton
+	if b==null or b.disabled:return false
+	point=ph.focus_camera.unproject_position(ph.screen_to_global(b.get_global_rect().get_center()))
+	for down in [true,false]:
+		var e:=InputEventScreenTouch.new()
+		e.position=point;e.index=0;e.pressed=down
+		Input.parse_input_event(e);Input.flush_buffered_events()
+		await frames(2)
+	return await wait(func()->bool:return game.lan.call_state=="active",3.)
+
 
 func run()->void:
 	var args:=OS.get_cmdline_user_args()

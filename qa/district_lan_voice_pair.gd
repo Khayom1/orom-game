@@ -92,6 +92,9 @@ func run()->void:
 	DirAccess.make_dir_recursive_absolute(proof)
 	network=Lan.new();network.name="DistrictLAN"
 	root.add_child(network)
+	# This wire/mixer fixture mounts no player phone. The real district peer
+	# test verifies the local screen permission through projected touches.
+	network.set_handset_answer_gate(func()->bool:return true)
 	network.bind_address="127.0.0.1"
 	network.session_port=27866
 	network.lobby_ready.connect(func(start:bool):if start:network.start_game.call_deferred())
