@@ -1,7 +1,8 @@
-[gd_scene load_steps=150 format=3]
+[gd_scene load_steps=151 format=3]
 
 [ext_resource type="PackedScene" path="res://assets/panj_yozgand/small_school/school.glb" id="1"]
 [ext_resource type="Script" path="res://assets/panj_yozgand/small_school/detail_range.gd" id="2"]
+[ext_resource type="Script" path="res://assets/panj_yozgand/small_school/courtyard_arrival.gd" id="3_arrival"]
 
 [sub_resource type="BoxShape3D" id="box0"]
 size = Vector3(48.0000, 0.2000, 31.0000)
@@ -1151,3 +1152,6 @@ position = Vector3(-19.0230, 0.5111, 2.0520)
 
 [node name="SeatB12" type="Marker3D" parent="Seats"]
 position = Vector3(-18.1970, 0.5111, 2.0520)
+
+[node name="CourtyardArrivalSurface" type="MeshInstance3D" parent="."]
+script = ExtResource("3_arrival")
