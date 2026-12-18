@@ -2,6 +2,8 @@ extends Control
 ## Offline district title screen. Only the owner creates peers or loads the world.
 signal solo_requested
 signal friends_requested
+signal code_host_requested
+signal code_join_requested(code:String)
 signal host_requested
 signal join_requested(address: String)
 signal back_requested
@@ -13,6 +15,7 @@ const SOFT := Color("#b6cbbf")
 const GOLD := Color("#edd199")
 const TEAL := Color("#223e38")
 const CONFIG := "user://district-start.cfg"
+const RoomProtocol=preload("res://game/yozgand/district_room_protocol.gd")
 
 var page := "home"
 var mobile_startup_profile := false
@@ -85,10 +88,11 @@ func _fit() -> void:
 	var edge := minf(42.0, size.x * 0.045)
 	var frame_w := minf(494.0, (size.x * 0.48 if wide else size.x - 2.0 * edge))
 	var left := size.x - edge - frame_w if wide else (size.x - frame_w) * 0.5
-	var page_height := 328.0
+	var page_height := 380.0
 	match page:
 		"friends": page_height = 530.0 if wide else 625.0
 		"settings": page_height = 440.0
+		"code", "code_lobby": page_height = 540.0
 		"lobby": page_height = 510.0 if wide else 550.0
 	var frame_h := minf(page_height, maxf(100.0, size.y - 2.0 * minf(edge, size.y * 0.04)))
 	_card.position = Vector2(left, (size.y - frame_h) * 0.5)
@@ -161,7 +165,7 @@ func _button(key: String, caption: String, action: Callable, primary := false) -
 	return button
 
 func _begin(next: String, title: String) -> void:
-	if is_instance_valid(_address):
+	if page=="friends" and is_instance_valid(_address):
 		_last_ip = _address.text
 	page = next
 	_busy = false
@@ -188,6 +192,9 @@ func show_home() -> void:
 	_begin("home", "Оғози бозӣ")
 	_button("SoloButton", "Танҳо бозӣ кардан", func(): solo_requested.emit(), true)
 	_button("FriendButton", "Бо дӯст бозӣ кардан", _friend_pressed)
+	_button("CodeFriendButton","Бо дӯст аз интернет",func():
+		show_code_room()
+		friends_requested.emit())
 	_button("SettingsButton", "Танзимот", _show_settings)
 	_feedback()
 
@@ -220,6 +227,64 @@ func show_friends() -> void:
 	_join = _button("JoinButton", "Ба бозии дӯст пайвастан", _join_pressed)
 	_feedback()
 	_button("MenuBack", "Бозгашт", _back)
+
+func show_code_room()->void:
+	_begin("code","Бо дӯст аз интернет")
+	var endpoint:=RoomProtocol.signaling_endpoint()
+	if RoomProtocol.valid_wss_endpoint(endpoint):
+		_label(_body,"Бо рамзи хусусӣ пайваст шавед. Рамзро танҳо ба дӯстатон диҳед. VPN ё барномаи дигар лозим нест.",17,SOFT)
+	else:
+		_label(_body,"Пайвастшавӣ аз интернет дар ин версия ҳанӯз фаъол нест. Бозии Wi‑Fi ҳамон тавр кор мекунад.",17,SOFT)
+	_host=_button("CodeHostButton","Ҳуҷра сохтан",func():
+		if not _busy:
+			set_connecting(true)
+			show_status("Ҳуҷра сохта мешавад…")
+			code_host_requested.emit(),true)
+	_address=LineEdit.new()
+	_address.name="CodeJoinField"
+	_address.placeholder_text="Рамзи пурра: OR2-…"
+	_address.max_length=44
+	_address.secret=true
+	_address.custom_minimum_size.y=51
+	_address.text_submitted.connect(func(_value:String):_join_code_pressed())
+	_body.add_child(_address)
+	_join=_button("CodeJoinButton","Бо рамз пайвастан",_join_code_pressed)
+	_button("CodePasteInvite","Гузоштани рамз",func():
+		if not _busy and DisplayServer.has_feature(DisplayServer.FEATURE_CLIPBOARD):
+			var code:=RoomProtocol.canonical(DisplayServer.clipboard_get())
+			if not code.is_empty():_address.text=code)
+	_feedback()
+	_button("MenuBack","Бозгашт",_back)
+	if endpoint.is_empty():
+		_host.disabled=true
+		_join.disabled=true
+
+func _join_code_pressed()->void:
+	if _busy or not is_instance_valid(_address) or RoomProtocol.signaling_endpoint().is_empty():return
+	var code:=RoomProtocol.canonical(_address.text)
+	if code.is_empty():
+		show_status("Рамзи пурраи OR2-…-ро аз мизбон гир.",true)
+		return
+	_address.release_focus()
+	set_connecting(true)
+	show_status("Ҳуҷра ҷустуҷӯ мешавад…")
+	code_join_requested.emit(code)
+
+func show_code_lobby(code:String,capacity:int=1)->void:
+	_begin("code_lobby","Ҳуҷраи рамздор")
+	_label(_body,"Рамзро танҳо ба дӯстонат фирист. То %d меҳмон."%clampi(capacity,1,2),18,SOFT)
+	var field:=LineEdit.new()
+	field.name="CodeLobbyInvite";field.text=code;field.editable=false
+	field.custom_minimum_size.y=51
+	_body.add_child(field)
+	_start=_button("LobbyStartButton","Ҳозир оғоз кардан",func():lobby_start_requested.emit(),true)
+	_button("CodeCopyInvite","Нусхаи рамз",func():
+		if DisplayServer.has_feature(DisplayServer.FEATURE_CLIPBOARD):
+			DisplayServer.clipboard_set(code)
+			show_status("Рамз нусхабардорӣ шуд.")
+		else:field.grab_focus();field.select_all())
+	_feedback()
+	_button("MenuBack","Бозгашт",_back)
 
 func _host_pressed() -> void:
 	if _busy:

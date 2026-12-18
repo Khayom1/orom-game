@@ -239,6 +239,7 @@ func _process(delta:float)->void:
 	if playback!=null and _can_receive():pcm.pump(playback,delta)
 
 func _send_captured()->void:
+	if not lan.realtime_channel_ready(int(lan._friend),5):return
 	for data in pcm.captured_packets(capture_effect):
 		_seq+=1
 		# Transmit quiet speech as well as loud speech. Peak is only used

@@ -8,6 +8,7 @@ signal peers_ready()
 signal peer_presence_changed(present:bool)
 signal guest_departure_ready()
 signal session_ended(reason: String)
+signal code_room_created(code:String,capacity:int)
 signal call_state_changed(state:String)
 signal call_status_changed(message:String)
 signal ping_changed(ms:int)
@@ -27,6 +28,9 @@ const PhonePose = preload("res://game/phone.gd")
 const PhoneModel = preload("res://game/phone_model.gd")
 const PORT := 27842
 const VERSION := "orom-panj-yozgand/10"
+const RTCLink = preload("res://game/yozgand/district_webrtc_room.gd")
+const RoomProtocol = preload("res://game/yozgand/district_room_protocol.gd")
+const CODE_RESUME_PATH := "user://yozgand-panj-room-ticket.cfg"
 const Resume = preload("res://game/yozgand/district_resume.gd")
 const RESUME_PATH := "user://yozgand-panj-lan-ticket.cfg"
 const FINAL_ACK_MS := 650
@@ -77,6 +81,9 @@ var _ping_token := 0
 var _ping_started_us := 0
 var _api:SceneMultiplayer
 var _enet:ENetMultiplayerPeer
+var _room_peer:WebRTCMultiplayerPeer
+var _rtc_room:Node
+var room_mode:=false
 var _friend := 0
 var _compatible := false
 var _mounted := false
@@ -189,6 +196,71 @@ func join(address:String) -> Error:
 	status_changed.emit("Ба мизбон пайваст шуда истодааст…")
 	return OK
 
+func _make_rtc_link()->Node:
+	return RTCLink.new()
+
+func host_room()->Error:
+	return _begin_code_room("host","")
+
+func join_room(raw:String)->Error:
+	var token:=RoomProtocol.canonical(raw)
+	return _begin_code_room("guest",token) if not token.is_empty() else ERR_INVALID_PARAMETER
+
+func _begin_code_room(side:String,token:String)->Error:
+	if role!="":return ERR_ALREADY_IN_USE
+	var link:=_make_rtc_link()
+	add_child(link)
+	# On fast local WSS the socket remains polled only after these lifecycle
+	# fields are set, and no gameplay world mounts until a valid game welcome.
+	link.prepared.connect(_room_started)
+	link.failed.connect(_end)
+	link.pending_peer_failed.connect(_room_peer_failed)
+	var err:Error=link.begin(side,token)
+	if err!=OK:
+		link.queue_free()
+		return err
+	_rtc_room=link;room_mode=true;role=side;phase="connecting"
+	if side=="guest":_guest_endpoint="room:"+token.sha256_text()
+	else:local_slot=0
+	set_process(true)
+	return OK
+
+func _room_started(peer:WebRTCMultiplayerPeer,invite:String,_slot:int,capacity:int)->void:
+	if not room_mode or role.is_empty():return
+	_room_peer=peer
+	if role=="guest":_until=Time.get_ticks_msec()+CONNECT_MS
+	_api.multiplayer_peer=peer
+	if role=="host":
+		phase="lobby"
+		code_room_created.emit(invite,capacity)
+
+func _room_peer_failed(id:int,message:String)->void:
+	if not room_mode or role!="host":return
+	_peer_disconnected(id)
+	status_changed.emit(message+" Ҳуҷраи дигарон боз аст.")
+
+func room_invite_code()->String:
+	return str(_rtc_room.code) if room_mode and role=="host" and is_instance_valid(_rtc_room) else ""
+
+func room_capacity()->int:
+	return int(_rtc_room.capacity) if room_mode and is_instance_valid(_rtc_room) else 2
+
+func _active_transport()->MultiplayerPeer:
+	return _room_peer if room_mode else _enet
+
+func _net_connected()->bool:
+	var transport:=_active_transport()
+	return is_instance_valid(transport) and transport.get_connection_status()==MultiplayerPeer.CONNECTION_CONNECTED
+
+func realtime_channel_ready(id:int,channel:int)->bool:
+	if not room_mode:return true
+	return is_instance_valid(_rtc_room) and _rtc_room.channel_open(id,channel)
+
+func _disconnect_link(id:int)->void:
+	if room_mode and is_instance_valid(_rtc_room):
+		_rtc_room.discard_peer(id)
+	elif is_instance_valid(_enet):_enet.disconnect_peer(id)
+
 func _begin_transport(peer:ENetMultiplayerPeer,side:String,stage:String) -> void:
 	role=side; phase=stage; _enet=peer
 	_api.multiplayer_peer=peer
@@ -208,6 +280,10 @@ func leave() -> void:
 	_mounted=false
 	_world=null; _actor=null; _fleet=null
 	if _api!=null: _api.multiplayer_peer=null
+	if is_instance_valid(_rtc_room):
+		_rtc_room.close()
+		_rtc_room.queue_free()
+	_rtc_room=null;_room_peer=null;room_mode=false
 	if _enet!=null: _enet.close()
 	_enet=null
 	set_process(false)
@@ -241,17 +317,23 @@ func _end(reason:String) -> void:
 	session_ended.emit(reason)
 
 func _failed() -> void:
-	_end("Ба мизбон пайваст нашуд. Суроға ва шабакаи Wi-Fi-ро санҷ.")
+	_end("Ба ҳуҷраи интернетӣ пайваст нашуд. Рамз ва интернетро санҷ." if room_mode else "Ба мизбон пайваст нашуд. Суроға ва шабакаи Wi-Fi-ро санҷ.")
 
 func _server_gone() -> void:
 	_end("Пайваст бо мизбон қатъ шуд.")
 
 func _peer_connected(id:int) -> void:
 	if role!="host":return
-	var link := _enet.get_peer(id)
-	var ip := link.get_remote_address().trim_prefix("::ffff:") if link!=null else ""
-	if _links.size()>=2 or phase not in ["lobby","loading","playing"] or not _local_ipv4(ip):
-		_enet.disconnect_peer(id);return
+	if _links.size()>=room_capacity() or phase not in ["lobby","loading","playing"]:
+		_disconnect_link(id);return
+	if room_mode:
+		if not is_instance_valid(_rtc_room) or not _rtc_room.has_room_peer(id):return
+	else:
+		if not is_instance_valid(_enet):return
+		var link := _enet.get_peer(id)
+		var ip := link.get_remote_address().trim_prefix("::ffff:") if link!=null else ""
+		if not _local_ipv4(ip):
+			_disconnect_link(id);return
 	_links[id]={"slot":-1,"deadline":Time.get_ticks_msec()+CONNECT_MS,"state":"joining","epoch":0,"pose_seq":-1,"pose_ms":-1,"car_seq":-1,"car_ms":-1,"checkpoint_seq":-1,"checkpoint_ms":-1,"condition_ms":-1}
 
 func _connected() -> void:
@@ -278,7 +360,7 @@ func _hello(version:String,ticket:String)->void:
 	if role!="host" or not _links.has(sender) or _links[sender].state!="joining":return
 	var member:Dictionary=_links[sender]
 	if version!=VERSION:
-		_enet.disconnect_peer(sender);return
+		_disconnect_link(sender);return
 	var slot:=-1
 	for idx in [1,2]:
 		if _invites.has(idx) and Resume.token_ok(ticket) and _invites[idx].ticket==ticket:
@@ -289,6 +371,8 @@ func _hello(version:String,ticket:String)->void:
 			if not _invites.has(idx):
 				slot=idx
 				var new_ticket:=Crypto.new().generate_random_bytes(32).hex_encode()
+				if not Resume.token_ok(new_ticket):
+					_disconnect_link(sender);return
 				_invites[idx]={"ticket":new_ticket,"checkpoint":[],"condition":PackedByteArray()}
 				break
 	if slot<0:
@@ -299,7 +383,7 @@ func _hello(version:String,ticket:String)->void:
 	_welcome.rpc_id(sender,VERSION,_invites[slot].ticket,slot)
 	if phase=="lobby":
 		lobby_ready.emit(true)
-		status_changed.emit("Меҳмонон: %d аз 2."%guest_count())
+		status_changed.emit("Меҳмонон: %d аз %d."%[guest_count(),room_capacity()])
 	else:_begin_guest_load(sender)
 
 @rpc("authority","call_remote","reliable",0)
@@ -433,12 +517,12 @@ func _set_roster(epochs:Vector3i)->void:
 	if role=="host" and _peer_live and old_actor!=remote_actor:peers_ready.emit()
 
 func player_ready(slot:int)->bool:
-	return is_instance_valid(_enet) and phase=="playing" and slot!=local_slot and _groups.has(slot)
+	return _net_connected() and phase=="playing" and slot!=local_slot and _groups.has(slot)
 
 func room_player_count()->int:return _groups.size()
 
 func _has_host_link()->bool:
-	return role=="guest" and _peer_live and phase=="playing" and is_instance_valid(_enet) and _enet.get_connection_status()==MultiplayerPeer.CONNECTION_CONNECTED
+	return role=="guest" and _peer_live and phase=="playing" and _net_connected()
 
 func _process(delta:float) -> void:
 	var now:=Time.get_ticks_msec()
@@ -448,7 +532,7 @@ func _process(delta:float) -> void:
 		for peer:int in _links.keys():
 			var limit:int=_links[peer].deadline
 			if limit>0 and limit<=now:
-				_peer_disconnected(peer);_enet.disconnect_peer(peer)
+				_peer_disconnected(peer);_disconnect_link(peer)
 	elif _until>0 and now>=_until:
 		_end("Пайваст қатъ шуд. Аз меню дубора кӯшиш кун.");return
 	if not _peer_live or phase!="playing" or not is_instance_valid(_actor):return
@@ -710,7 +794,7 @@ func _accept_car_slot(slot:int,seq:int,p:Vector3,yaw:float,v:Vector3,flags:int,r
 # Phone calls use the existing one-friend connection. The phone never dials a
 # real number, address, chat room or public service.
 func phone_ready() -> bool:
-	return _groups.size()==2 and _peer_live and phase=="playing" and _friend>0 and is_instance_valid(_enet) and _enet.get_connection_status()==MultiplayerPeer.CONNECTION_CONNECTED
+	return _groups.size()==2 and _peer_live and phase=="playing" and _friend>0 and _net_connected()
 
 func phone_ping_ms() -> int:
 	return _ping if phone_ready() else -1
@@ -849,7 +933,7 @@ func _notification(what:int) -> void:
 		call_set_muted(true)
 
 func _send_voice(data:PackedByteArray) -> void:
-	if call_state!="active" or call_muted or not phone_ready() or data.size()!=Voice.BYTES:return
+	if call_state!="active" or call_muted or not phone_ready() or data.size()!=Voice.BYTES or not realtime_channel_ready(_friend,3):return
 	_voice_seq_out+=1
 	_phone_pcm.rpc_id(_friend,_call_id,_voice_seq_out,data)
 	voice_sent_packets+=1
@@ -911,7 +995,7 @@ func _reset_ping() -> void:
 # rooms; the host erases its local key and saved state on room closure.
 func _load_ticket()->String:
 	var cfg:=ConfigFile.new()
-	if _guest_endpoint.is_empty() or cfg.load(RESUME_PATH)!=OK:return ""
+	if _guest_endpoint.is_empty() or cfg.load(CODE_RESUME_PATH if room_mode else RESUME_PATH)!=OK:return ""
 	var id:=str(cfg.get_value("room","ticket",""))
 	return id if str(cfg.get_value("room","endpoint",""))==_guest_endpoint and Resume.token_ok(id) else ""
 
@@ -920,7 +1004,7 @@ func _store_ticket(ticket:String)->void:
 	var cfg:=ConfigFile.new()
 	cfg.set_value("room","endpoint",_guest_endpoint)
 	cfg.set_value("room","ticket",ticket)
-	cfg.save(RESUME_PATH)
+	cfg.save(CODE_RESUME_PATH if room_mode else RESUME_PATH)
 
 @rpc("authority","call_remote","reliable",0)
 func _join_refused()->void:
@@ -930,7 +1014,7 @@ func _join_refused()->void:
 @rpc("authority","call_remote","reliable",0)
 func _room_closed()->void:
 	if role!="guest" or _api.get_remote_sender_id()!=1:return
-	if not _load_ticket().is_empty():DirAccess.remove_absolute(RESUME_PATH)
+	if not _load_ticket().is_empty():DirAccess.remove_absolute(CODE_RESUME_PATH if room_mode else RESUME_PATH)
 	_end("Мизбон ҳуҷраро баст.")
 
 @rpc("any_peer","call_remote","unreliable_ordered",6)

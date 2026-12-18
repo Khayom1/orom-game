@@ -267,7 +267,7 @@ func _process(delta:float)->void:
 	for data in encoder.captured_packets(_capture):
 		_seq+=1;encoded_packets+=1
 		if lan.role=="host":_forward_voice(0,_epoch,_seq,dest,data)
-		else:_member_voice.rpc_id(1,_epoch,_seq,dest,data)
+		elif lan.realtime_channel_ready(1,5):_member_voice.rpc_id(1,_epoch,_seq,dest,data)
 	if encoder.fallback_needed():_start_capture_bus()
 
 func _quota_allows(slot:int)->bool:
@@ -298,7 +298,7 @@ func _forward_voice(slot:int,epoch:int,seq:int,mask:int,data:PackedByteArray)->v
 		if target==0:_receive_voice(slot,_lane_gen(slot),epoch,seq,data)
 		else:
 			var id:int=lan._link_for(target)
-			if id>0 and lan.player_ready(target):_host_voice.rpc_id(id,slot,_lane_gen(slot),epoch,seq,data)
+			if id>0 and lan.player_ready(target) and lan.realtime_channel_ready(id,5):_host_voice.rpc_id(id,slot,_lane_gen(slot),epoch,seq,data)
 
 @rpc("authority","call_remote","unreliable",5)
 func _host_voice(slot:int,generation:int,epoch:int,seq:int,data:PackedByteArray)->void:

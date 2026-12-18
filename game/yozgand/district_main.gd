@@ -29,6 +29,7 @@ var _closing:=false
 var _loading:=false
 var _mic_requested:=false
 var _voice_allowed:=false
+var _last_code_room:=false
 
 func _ready()->void:
 	mobile_startup_profile=OS.get_name()=="Android" or ((OS.has_feature("editor") or OS.has_feature("debug") or DisplayServer.get_name()=="headless") and "--android-safe-profile" in OS.get_cmdline_user_args())
@@ -36,9 +37,8 @@ func _ready()->void:
 	var recovered_from:=_previous_startup_stage() if mobile_startup_profile else ""
 	# One stable absolute RPC node path on both peers. LAN is never created or
 	# bound on its own: buttons explicitly allocate it or leave it offline.
-	var script:=load(LAN_PATH) as Script if ResourceLoader.exists(LAN_PATH,"Script") else null
-	if script!=null:
-		lan=script.new()
+	lan=_make_network_node()
+	if lan!=null:
 		lan.name="DistrictLAN"
 		add_child(lan)
 		proximity=preload("res://game/yozgand/district_proximity_voice.gd").new()
@@ -52,6 +52,7 @@ func _ready()->void:
 		lan.session_ended.connect(_network_ended)
 		lan.game_requested.connect(_network_game)
 		lan.guest_departure_ready.connect(_exit_to_title)
+		lan.code_room_created.connect(menu_code_ready)
 	var overlay:=CanvasLayer.new()
 	overlay.name="DistrictTitleLayer"
 	overlay.layer=125
@@ -65,6 +66,8 @@ func _ready()->void:
 	get_tree().on_request_permissions_result.connect(_mic_result)
 	menu.host_requested.connect(_host)
 	menu.join_requested.connect(_join)
+	menu.code_host_requested.connect(_host_code_room)
+	menu.code_join_requested.connect(_join_code_room)
 	menu.back_requested.connect(_cancel_lobby)
 	menu.lobby_start_requested.connect(_host_start_game)
 	menu.settings_changed.connect(_settings_changed)
@@ -72,6 +75,10 @@ func _ready()->void:
 	_settings_changed(menu.get_settings())
 	menu.show_home()
 	if not recovered_from.is_empty():menu.show_status("Оғози пешина қатъ шуд (%s). Ҳоло графика дар ҳолати сабук аст."%recovered_from)
+
+func _make_network_node()->Node:
+	var script:=load(LAN_PATH) as Script if ResourceLoader.exists(LAN_PATH,"Script") else null
+	return script.new() if script!=null else null
 
 func _settings_changed(values:Dictionary)->void:
 	quality=clampi(int(values.get("quality",2)),0,2)
@@ -106,6 +113,7 @@ func _solo()->void:
 
 func _host()->void:
 	if _loading or is_instance_valid(session):return
+	_last_code_room=false
 	if not is_instance_valid(lan):
 		menu.show_status("Пайвасти маҳаллӣ дастрас нест.",true)
 		return
@@ -121,6 +129,7 @@ func _host()->void:
 
 func _join(address:String)->void:
 	if _loading or is_instance_valid(session):return
+	_last_code_room=false
 	if not is_instance_valid(lan):
 		menu.show_status("Пайвасти маҳаллӣ дастрас нест.",true)
 		return
@@ -130,13 +139,32 @@ func _join(address:String)->void:
 		menu.set_connecting(false)
 		menu.show_status("Пайваст шудан муяссар нашуд (%s)."%error_string(result),true)
 
+func _host_code_room()->void:
+	if _loading or is_instance_valid(session) or not is_instance_valid(lan):return
+	_last_code_room=true
+	if lan.host_room()!=OK:
+		menu.set_connecting(false)
+		menu.show_status("Пайвасти интернетии бозӣ дар ин версия дастрас нест.",true)
+
+func _join_code_room(code:String)->void:
+	if _loading or is_instance_valid(session) or not is_instance_valid(lan):return
+	_last_code_room=true
+	if lan.join_room(code)!=OK:
+		menu.set_connecting(false)
+		menu.show_status("Рамз ё дастрасии сервери бозиро санҷ.",true)
+
+func menu_code_ready(code:String,capacity:int)->void:
+	if is_instance_valid(menu) and not is_instance_valid(session):
+		menu.show_code_lobby(code,capacity)
+		menu.set_lobby_start_available(true)
+
 func _lobby_ready(can_start:bool)->void:
 	_lobby_can_start=can_start
 	if not is_instance_valid(menu) or is_instance_valid(session):return
 	if lan.role=="host":
 		menu.set_lobby_start_available(true)
 		if menu.has_method("set_lobby_peer_present"):menu.set_lobby_peer_present(can_start)
-		if can_start:menu.show_status("Меҳмонон: %d аз 2. «Якҷоя оғоз кардан»-ро зер кунед."%lan.guest_count())
+		if can_start:menu.show_status("Меҳмонон: %d аз %d. «Якҷоя оғоз кардан»-ро зер кунед."%[lan.guest_count(),lan.room_capacity()])
 	else:
 		menu.set_connecting(true)
 		menu.show_status("Пайваст шудед. Оғози бозиро интизор шавед.")
@@ -281,7 +309,8 @@ func _exit_to_title(reason:String="")->void:
 	if reason.is_empty():
 		menu.show_home()
 	else:
-		menu.show_friends()
+		if _last_code_room:menu.show_code_room()
+		else:menu.show_friends()
 		menu.set_connecting(false)
 		menu.show_status(reason,true)
 
