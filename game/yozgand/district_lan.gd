@@ -24,7 +24,7 @@ const Avatar = preload("res://game/character_visual.gd")
 const PhonePose = preload("res://game/phone.gd")
 const PhoneModel = preload("res://game/phone_model.gd")
 const PORT := 27842
-const VERSION := "orom-panj-yozgand/4"
+const VERSION := "orom-panj-yozgand/5"
 const INTERVAL := 0.08 # At most 12.5 pose messages/sec, not a physics stream.
 const CONNECT_MS := 15000
 const LOAD_MS := 120000
@@ -50,8 +50,6 @@ var voice_received_packets := 0
 var _call_id := 0
 var _ring_timeout := 0
 var _last_offer := -10000
-var _permission_for := 0
-var _permission_due := 0
 var _peer_muted := false
 var _voice_seq_out := 0
 var _voice_seq_in := 0
@@ -92,7 +90,6 @@ func _ready() -> void:
 	voice.name="DistrictPhoneVoice"
 	add_child(voice)
 	voice.packet_ready.connect(_send_voice)
-	get_tree().on_request_permissions_result.connect(_voice_permission_answered)
 	_api = SceneMultiplayer.new()
 	_api.allow_object_decoding = false
 	_api.server_relay = false
@@ -456,8 +453,6 @@ func call_hangup() -> void:
 func call_set_muted(muted:bool) -> void:
 	if call_state!="active" or muted==call_muted:return
 	call_muted=muted
-	_permission_for=0
-	_permission_due=0
 	if muted:
 		voice.capture(false)
 		if phone_ready():_call_wire.rpc_id(_friend,_call_id,CALL_MUTED)
@@ -527,8 +522,6 @@ func _set_call_state(state:String) -> void:
 func _reset_call() -> void:
 	_call_id=0
 	_ring_timeout=0
-	_permission_due=0
-	_permission_for=0
 	_peer_muted=false
 	call_muted=false
 	_voice_seq_out=0
@@ -539,10 +532,7 @@ func _reset_call() -> void:
 func _enable_mic_if_allowed() -> void:
 	if call_state!="active" or call_muted or not phone_ready():return
 	if OS.get_name()=="Android" and ANDROID_MIC not in OS.get_granted_permissions():
-		_permission_for=_call_id
-		_permission_due=Time.get_ticks_msec()+18000
-		call_status_changed.emit("Барои суҳбат ба микрофон иҷозат деҳ.")
-		if OS.request_permission(ANDROID_MIC):_voice_permission_answered(ANDROID_MIC,true)
+		_deny_mic()
 		return
 	_mic_ready()
 
@@ -552,16 +542,7 @@ func _mic_ready() -> void:
 	_call_wire.rpc_id(_friend,_call_id,CALL_UNMUTED)
 	call_status_changed.emit("")
 
-func _voice_permission_answered(permission:String,granted:bool) -> void:
-	if permission!=ANDROID_MIC or _permission_for==0 or _permission_for!=_call_id or call_state!="active":return
-	_permission_for=0
-	_permission_due=0
-	if granted and ANDROID_MIC in OS.get_granted_permissions():_mic_ready()
-	else:_deny_mic()
-
 func _deny_mic() -> void:
-	_permission_for=0
-	_permission_due=0
 	if call_state!="active":return
 	call_muted=true
 	voice.capture(false)
@@ -572,11 +553,11 @@ func _deny_mic() -> void:
 func _notification(what:int) -> void:
 	# Never keep the hardware capturing if Android backgrounds OROM. A
 	# permission dialog can pause the app before capture exists.
-	if what==NOTIFICATION_APPLICATION_PAUSED and call_state=="active" and _permission_for==0:
+	if what==NOTIFICATION_APPLICATION_PAUSED and call_state=="active":
 		call_set_muted(true)
 
 func _send_voice(data:PackedByteArray) -> void:
-	if call_state!="active" or call_muted or _permission_for!=0 or not phone_ready() or data.size()!=Voice.BYTES:return
+	if call_state!="active" or call_muted or not phone_ready() or data.size()!=Voice.BYTES:return
 	_voice_seq_out+=1
 	_phone_pcm.rpc_id(_friend,_call_id,_voice_seq_out,data)
 	voice_sent_packets+=1
@@ -597,9 +578,6 @@ func _tick_phone(now:int) -> void:
 	if _ring_timeout>0 and now>=_ring_timeout:
 		call_hangup()
 		call_status_changed.emit("Ба занг ҷавоб надоданд.")
-	if _permission_due>0:
-		if ANDROID_MIC in OS.get_granted_permissions():_voice_permission_answered(ANDROID_MIC,true)
-		elif now>=_permission_due:_deny_mic()
 	if _ping_last>=0 and now-_ping_last>5000:_set_ping(-1)
 	if now>=_ping_next and phone_ready():
 		_ping_token=(randi() & 0x3fffffff)+1

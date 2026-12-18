@@ -4,6 +4,7 @@ extends Node3D
 const District = preload("res://game/yozgand/yozgand_real.tscn")
 const Session = preload("res://game/yozgand/visit.gd")
 const StartMenu = preload("res://game/yozgand/district_start_menu.gd")
+const ANDROID_MIC := "android.permission.RECORD_AUDIO"
 const LAN_PATH := "res://game/yozgand/district_lan.gd"
 var session: CanvasLayer
 var menu:Control
@@ -14,6 +15,8 @@ var handset_directory:="user://yozgand-panj/phone"
 var _lobby_can_start:=false
 var _closing:=false
 var _loading:=false
+var _mic_requested:=false
+var _voice_allowed:=false
 
 func _ready()->void:
 	# One stable absolute RPC node path on both peers. LAN is never created or
@@ -37,6 +40,8 @@ func _ready()->void:
 	menu=StartMenu.new()
 	menu.name="DistrictStartMenu"
 	menu.solo_requested.connect(_solo)
+	menu.friends_requested.connect(_friends_selected)
+	get_tree().on_request_permissions_result.connect(_mic_result)
 	menu.host_requested.connect(_host)
 	menu.join_requested.connect(_join)
 	menu.back_requested.connect(_cancel_lobby)
@@ -49,6 +54,24 @@ func _ready()->void:
 func _settings_changed(values:Dictionary)->void:
 	quality=clampi(int(values.get("quality",2)),0,2)
 	get_viewport().scaling_3d_scale=[.72,.85,1.][quality]
+
+func _friends_selected()->void:
+	# One system prompt, only after the real Friends button was tapped.
+	# No input stream exists in this menu or while a lobby is waiting.
+	_voice_allowed=OS.get_name()!="Android" or ANDROID_MIC in OS.get_granted_permissions()
+	if not _voice_allowed:
+		if not _mic_requested:
+			_mic_requested=true
+			OS.request_permission(ANDROID_MIC)
+		else:
+			menu.show_status("Бе иҷозати микрофон ҳам бозӣ кардан мумкин аст.")
+
+func _mic_result(permission:String,granted:bool)->void:
+	if permission!=ANDROID_MIC or not _mic_requested:return
+	_voice_allowed=granted and ANDROID_MIC in OS.get_granted_permissions()
+	if is_instance_valid(proximity):proximity.set_mic_permission(_voice_allowed)
+	if not _voice_allowed and is_instance_valid(menu) and menu.visible:
+		menu.show_status("Микрофон иҷозат надорад. Метавонӣ бе фиристодани овоз бозӣ кунӣ.")
 
 func _solo()->void:
 	if _loading or is_instance_valid(session):return
@@ -120,7 +143,7 @@ func _mount(networked:bool)->void:
 	if networked:
 		lan.mount_world(session.world,session.visitor)
 		if lan.has_method("mount_fleet"):lan.mount_fleet(session.fleet)
-		proximity.mount_session(session)
+		proximity.mount_session(session,_voice_allowed)
 
 func _cancel_lobby()->void:
 	if is_instance_valid(proximity):proximity.reset_session()

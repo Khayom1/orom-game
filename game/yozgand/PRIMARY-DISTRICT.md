@@ -166,7 +166,7 @@ The displayed «Таъхир», in
 milliseconds, measures the round trip to the other game, not the time
 for microphone audio to reach the listener. Solo play shows no contact.
 
-Android may ask for microphone permission. Declining permission does
+Android asks for microphone permission when entering «Бо дӯст бозӣ кардан». Declining permission does
 not require Internet or another account; no microphone samples are
 sent without microphone access. Calls use the existing direct LAN
 connection and do not record conversations. Use a trusted local network
@@ -182,13 +182,14 @@ two-device playtest.
 
 ### Nearby conversation
 
-The «Микрофони наздикӣ» option in the in-game menu lets the paired
-friend hear you when nearby. It starts off each session and does not
-turn on in solo play. «Шунидани атроф» lets you stop receiving nearby
-speech independently. The HUD indicates when the microphone is
-transmitting. The phone has priority: while it rings or during a call,
-the nearby audio path is paused. Leaving gameplay clears microphone
-opt-in; backgrounding stops the microphone.
+Selecting «Бо дӯст бозӣ кардан» requests Android microphone permission
+if it has not yet been granted. Declining still permits playing and
+listening. There are no separate gameplay buttons for nearby voice.
+Once granted, speech is available automatically while a connected friend
+is in range and the app is in the foreground. Solo and lobbies do not
+capture. While the phone rings, nearby voice pauses; once a call is
+accepted it uses a separate microphone route. No extra permission prompt
+opens during a call. When the call ends, nearby voice resumes.
 
 Speech is positioned at the other character, noticeably weaker at
 10 m than at 1 m, and fades out by 28 m. Actual collision geometry

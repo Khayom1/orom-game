@@ -83,12 +83,12 @@ func scenario()->void:
 	voice=game.proximity
 	friend="guest" if role=="host" else "host"
 	verify(voice.install_test_source(make_tone(440. if role=="host" else 660.)),"test-only input installed on the actual muted capture bus")
-	verify(not voice.opted_in and not voice.capturing and voice.sent_packets==0,"fresh gameplay does not activate the mic")
+	verify(voice.opted_in and game._voice_allowed,"Friends action authorizes this native LAN session, without a second UI action")
+	verify(game.find_child("NearbyMicToggle",true,false)==null and game.find_child("NearbyListenToggle",true,false)==null,"no extra proximity voice buttons")
 	await outdoor("near", -151. if role=="host" else -150.)
 	probe=voice.test_output_probe()
 	verify(is_instance_valid(probe),"test observes real 3D speaker after filtering")
 	if not is_instance_valid(probe):return
-	verify(await in_settings("NearbyMicToggle"),"enabled microphone using the in-game settings button")
 	verify(await wait(func()->bool:return voice.capturing and voice.sent_packets>12 and voice.received_packets>12,14.),"consenting nearby peers capture and exchange real audio")
 	var near:=await measure("near")
 	verify(near>.025,"the other player is audible at about one metre")
@@ -116,15 +116,16 @@ func scenario()->void:
 	await barrier("wall-measured")
 	await house_pair(family,"opt-out",0.)
 	if role=="guest":
-		verify(await in_settings("NearbyListenToggle"),"listener can turn off proximity sound")
-		verify(not voice.listening,"hear-nearby toggle explicitly disabled")
-		mark("guest-deaf",true)
+		voice.set_mic_permission(false)
+		verify(not voice.capturing and not voice.opted_in,"denied permission stops the microphone immediately")
+		mark("guest-mic-denied",true)
 	else:
-		verify(await wait(func()->bool:return has_mark("guest-deaf"),8.),"friend explicitly disabled nearby listening")
-		verify(await wait(func()->bool:return not voice.capturing,6.),"friend's opt-out stops local transmission")
-	await barrier("opt-out")
-	if role=="guest":verify(await in_settings("NearbyListenToggle"),"listener can re-enable proximity sound")
-	verify(await wait(func()->bool:return voice.capturing,8.),"capture resumes only when both opts allow it")
+		verify(await wait(func()->bool:return has_mark("guest-mic-denied"),8.),"other peer denied microphone permission")
+		await sleep_real(.65)
+		verify(await measure("peer microphone denied")<.001,"peer stays silent after microphone denial")
+	await barrier("permission-denied")
+	if role=="guest":voice.set_mic_permission(true) # Simulate Android's granted callback in native regression.
+	verify(await wait(func()->bool:return voice.capturing,8.),"capture resumes only with system-equivalent permission and nearby peer")
 	await barrier("restored")
 	if role=="host":verify(bool(game.lan.dial()),"begin ordinary phone call to the same peer")
 	verify(await wait(func()->bool:return str(game.lan.call_state) in ["incoming","outgoing"],6.),"phone ringing is distinct from nearby speech")
@@ -141,20 +142,6 @@ func scenario()->void:
 func barrier(stage:String)->void:
 	mark(role+"-"+stage,true)
 	verify(await wait(func()->bool:return has_mark(friend+"-"+stage),15.),"other player reached "+stage)
-
-func in_settings(name:String)->bool:
-	if not await tap_any("VisitMenu"):return false
-	await frames(4)
-	var ok:=await tap_any(name)
-	await frames(3)
-	var back:=await tap_any("ResumeVisit")
-	return ok and back
-
-func tap_any(name:String)->bool:
-	var b:=game.find_child(name,true,false) as BaseButton
-	if not is_instance_valid(b) or not b.is_visible_in_tree() or b.disabled:return false
-	await touch_at(b.get_global_rect().get_center())
-	return true
 
 func outdoor(stage:String,x:float)->void:
 	var spot:=Vector3(x,view.world.height_local(x,-18.)+.11,-18.)

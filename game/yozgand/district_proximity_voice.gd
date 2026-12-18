@@ -1,7 +1,6 @@
 extends Node
 ## Proximity chat is ephemeral, private to the active LAN peer and opt-in to send.
 ## A phone call owns the microphone before ringing and until it ends.
-const UI=preload("res://game/yozgand/district_proximity_controls.gd")
 const AC_PATH:="res://game/yozgand/district_proximity_acoustics.gd"
 const PERMISSION:="android.permission.RECORD_AUDIO"
 const RATE:=16000
@@ -14,14 +13,12 @@ const GEO_PERIOD:=0.16
 var opted_in:=false
 var listening:=true
 var capturing:=false
-var notice:=""
 var sent_packets:=0
 var received_packets:=0
 var target:Dictionary={}
 var filtered:Dictionary={}
 var session:CanvasLayer
 var lan:Node
-var ui:Node
 var acoustics:Node
 var speaker:AudioStreamPlayer3D
 var capture_player:AudioStreamPlayer
@@ -45,7 +42,7 @@ var _last_rx:=-10000
 var _quota:=8.
 var _quota_ms:=0
 var _warm:=false
-var _auth_wait:=0
+var _foreground:=true
 var _ready_once:=false
 var _last_geo_ms:=-10000
 var _was_receiver:=false
@@ -56,12 +53,12 @@ func _ready()->void:
 	lan=get_parent()
 	set_physics_process(false);set_process(false)
 	lan.call_state_changed.connect(_on_call)
-	get_tree().on_request_permissions_result.connect(_permission_result)
 
-func mount_session(s:CanvasLayer)->void:
+func mount_session(s:CanvasLayer, mic_allowed:bool=false)->void:
 	reset_session()
 	if s==null or not is_instance_valid(s.world) or str(lan.role).is_empty():return
 	session=s
+	set_mic_permission(mic_allowed)
 	var acoustic_script:=load(AC_PATH) as Script if ResourceLoader.exists(AC_PATH) else null
 	if acoustic_script==null:return
 	acoustics=acoustic_script.new();acoustics.name="ProximityAcoustics";s.world.add_child(acoustics)
@@ -72,7 +69,6 @@ func mount_session(s:CanvasLayer)->void:
 	speaker.volume_db=-80
 	s.world.add_child(speaker)
 	capture_player=AudioStreamPlayer.new();capture_player.name="OptInNearbyMic";add_child(capture_player)
-	ui=UI.new();s.layer_ui.add_child(ui);ui.mount(s,self)
 	s.world.tree_exiting.connect(_world_exit.bind(s.world.get_instance_id()),CONNECT_ONE_SHOT)
 	set_physics_process(true);set_process(true)
 
@@ -85,12 +81,11 @@ func reset_session()->void:
 	_ready_once=false;_was_receiver=false;_warm=false
 	opted_in=false; listening=true; _peer_listens=false; _peer_talking=false
 	_epoch=0;_peer_epoch=-1;_seq=0;_last_seq=-1
-	_auth_wait=0;notice="";_ui_time=0.;_time_since_geo=GEO_PERIOD
+	_ui_time=0.;_time_since_geo=GEO_PERIOD
 	_last_tx=-10000;_last_rx=-10000;_last_geo_ms=-10000;_level_frames=0
 	sent_packets=0;received_packets=0;_quota=8.;_quota_ms=Time.get_ticks_msec()
 	target={};filtered={}
-	if is_instance_valid(ui):ui.queue_free()
-	ui=null;session=null
+	session=null
 	if is_instance_valid(speaker):speaker.queue_free()
 	if is_instance_valid(acoustics):acoustics.queue_free()
 	if is_instance_valid(capture_player):capture_player.queue_free()
@@ -118,54 +113,37 @@ func _near()->bool:
 	return p.is_finite() and q.is_finite() and p.distance_squared_to(q)<MAX_REACH*MAX_REACH
 
 func _can_send()->bool:
-	return ready_for_voice() and _warm and opted_in and _auth_wait==0 and _peer_listens and str(lan.call_state)=="idle" and _near() and bool(target.get("audible",false))
+	return ready_for_voice() and _warm and opted_in and _peer_listens and str(lan.call_state)=="idle" and _near() and bool(target.get("audible",false))
 
 func _can_receive()->bool:
 	return _receiver_ok() and _near() and bool(target.get("audible",false))
 
-func set_mic_enabled(yes:bool)->void:
-	if not ready_for_voice():return
-	if not yes:
-		opted_in=false;_auth_wait=0;notice="";_stop_mic();_refresh();return
-	if OS.get_name()=="Android" and PERMISSION not in OS.get_granted_permissions():
-		if _auth_wait!=0:return
-		_auth_wait=Time.get_ticks_msec()+20000;notice="Барои суҳбати наздикӣ ба микрофон иҷозат деҳ."
-		if OS.request_permission(PERMISSION):_permission_result(PERMISSION,true)
-		_refresh();return
-	opted_in=true;notice="";_refresh_gate();_refresh()
-
-func _permission_result(permission:String, granted:bool)->void:
-	if permission!=PERMISSION or _auth_wait==0 or not ready_for_voice():return
-	_auth_wait=0
-	opted_in=granted and PERMISSION in OS.get_granted_permissions()
-	notice="" if opted_in else "Микрофон иҷозат надорад; овози дӯстатро шунида метавонӣ."
-	_refresh_gate();_refresh()
-
-func set_listening(yes:bool)->void:
-	if not ready_for_voice():return
-	listening=yes;notice=""
-	if not yes:_stop_output()
-	_notify_mode();_refresh()
+func set_mic_permission(allowed:bool)->void:
+	if not is_instance_valid(session):return
+	opted_in=allowed and (OS.get_name()!="Android" or PERMISSION in OS.get_granted_permissions())
+	_refresh_gate()
 
 func _on_call(state:String)->void:
 	if not is_instance_valid(session):return
 	if state!="idle":_stop_mic();_stop_output()
-	_notify_mode();_refresh()
+	_notify_mode()
 
 func _notification(what:int)->void:
 	if what==NOTIFICATION_APPLICATION_PAUSED:
-		# Runtime permission may temporarily pause Android; allow permission return
-		# but require foreground and a fresh gate before accessing the microphone.
+		_foreground=false
 		_warm=false
-		if _auth_wait==0:opted_in=false
-		_stop_mic();_stop_output();_notify_mode();_refresh()
-	elif what==NOTIFICATION_APPLICATION_RESUMED and is_instance_valid(session):
-		_warm=true;_notify_mode();_refresh()
+		_stop_mic();_stop_output();_notify_mode()
+	elif what==NOTIFICATION_APPLICATION_RESUMED:
+		_foreground=true
+		if not is_instance_valid(session):return
+		if OS.get_name()=="Android":set_mic_permission(PERMISSION in OS.get_granted_permissions())
+		_warm=true
+		_notify_mode()
 
 func _physics_process(delta:float)->void:
 	if not ready_for_voice():return
 	if not _ready_once:
-		_ready_once=true;_warm=true;_notify_mode();_refresh()
+		_ready_once=true;_warm=_foreground;_notify_mode()
 	_time_since_geo+=delta
 	var acoustic_work:=target.is_empty() or opted_in or _peer_talking
 	if acoustic_work and _time_since_geo>=GEO_PERIOD and is_instance_valid(acoustics) and lan.remote_actor.visible:
@@ -185,8 +163,8 @@ func _physics_process(delta:float)->void:
 	_was_receiver=can_listen
 	_ui_time+=delta
 	if _ui_time>.25:
-		_ui_time=0.;_refresh()
-		if _auth_wait>0 and Time.get_ticks_msec()>=_auth_wait:_permission_result(PERMISSION,false)
+		_ui_time=0.
+		if opted_in and OS.get_name()=="Android" and PERMISSION not in OS.get_granted_permissions():set_mic_permission(false)
 
 func _refresh_gate()->void:
 	var enable:=_can_send()
@@ -196,7 +174,7 @@ func _refresh_gate()->void:
 func _start_mic()->void:
 	if not _can_send() or capture_player==null:return
 	if OS.get_name()=="Android" and PERMISSION not in OS.get_granted_permissions():
-		opted_in=false;notice="Иҷозати микрофон қатъ шуд.";_refresh();return
+		opted_in=false;return
 	if capture_effect==null:
 		AudioServer.add_bus();var idx:=AudioServer.bus_count-1
 		AudioServer.set_bus_name(idx,SINK_BUS);AudioServer.set_bus_mute(idx,true)
@@ -206,7 +184,7 @@ func _start_mic()->void:
 		AudioServer.add_bus_effect(idx,capture_effect)
 	capture_effect.clear_buffer();capture_player.bus=MIC_BUS
 	capture_player.stream=_test_source if _test_source!=null else AudioStreamMicrophone.new()
-	capture_player.play();capturing=true;_level_frames=0;_notify_mode();_refresh()
+	capture_player.play();capturing=true;_level_frames=0;_notify_mode()
 
 func _stop_mic(send_mode:=true)->void:
 	var was:=capturing;capturing=false;_level_frames=0
@@ -293,23 +271,12 @@ func _stop_output()->void:
 func heard_recently()->bool:return _can_receive() and Time.get_ticks_msec()-_last_rx<220
 func speaking()->bool:return capturing and Time.get_ticks_msec()-_last_tx<240
 
-func state_label()->String:
-	if not notice.is_empty():return notice
-	if not ready_for_voice():return ""
-	if str(lan.call_state)!="idle" and opted_in:return "Наздикӣ таваққуф кард: занги телефон"
-	if speaking():return "●  Наздикӣ: ту мегӯӣ"
-	if heard_recently():return "◖  Садои дӯст аз наздик"
-	if capturing:return "●  Микрофони наздикӣ фаъол"
-	if opted_in and not _near():return "Микрофон дар интизори дӯсти наздик"
-	if opted_in and not _peer_listens:return "Дӯст шунидани атрофро хомӯш кард"
-	return "Микрофони наздикӣ хомӯш"
-
-func _refresh()->void:
-	if is_instance_valid(ui):ui.update_view()
-
 func install_test_source(source:AudioStream)->bool:
-	if DisplayServer.get_name()!="headless" or OS.get_name()=="Android" or capturing:return false
-	_test_source=source;return true
+	if DisplayServer.get_name()!="headless" or OS.get_name()=="Android":return false
+	if capturing:_stop_mic()
+	_test_source=source
+	_refresh_gate()
+	return true
 
 func test_output_probe()->AudioEffectCapture:
 	if DisplayServer.get_name()!="headless" or OS.get_name()=="Android" or not is_instance_valid(speaker) or str(speaker.bus)=="Master":return null

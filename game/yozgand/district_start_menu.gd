@@ -1,6 +1,7 @@
 extends Control
 ## Offline district title screen. Only the owner creates peers or loads the world.
 signal solo_requested
+signal friends_requested
 signal host_requested
 signal join_requested(address: String)
 signal back_requested
@@ -178,9 +179,13 @@ func _feedback() -> void:
 func show_home() -> void:
 	_begin("home", "Оғози бозӣ")
 	_button("SoloButton", "Танҳо бозӣ кардан", func(): solo_requested.emit(), true)
-	_button("FriendButton", "Бо дӯст бозӣ кардан", show_friends)
+	_button("FriendButton", "Бо дӯст бозӣ кардан", _friend_pressed)
 	_button("SettingsButton", "Танзимот", _show_settings)
 	_feedback()
+
+func _friend_pressed() -> void:
+	show_friends()
+	friends_requested.emit()
 
 func show_friends() -> void:
 	_begin("friends", "Бо дӯст бозӣ кардан")
