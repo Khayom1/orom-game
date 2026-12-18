@@ -3,9 +3,9 @@ extends Node
 ## A phone call owns the microphone before ringing and until it ends.
 const AC_PATH:="res://game/yozgand/district_proximity_acoustics.gd"
 const PERMISSION:="android.permission.RECORD_AUDIO"
-const RATE:=16000
-const SAMPLES:=320
-const BYTES:=640
+const PCM=preload("res://game/yozgand/district_voice_pcm.gd")
+const BYTES:=PCM.BYTES
+var pcm:=PCM.new()
 const MIC_BUS:=&"OromNearbyMic"
 const SINK_BUS:=&"OromNearbySilent"
 const MAX_REACH:=28.0
@@ -32,9 +32,9 @@ var _epoch:=0
 var _peer_epoch:=-1
 var _seq:=0
 var _last_seq:=-1
-var _pending:Dictionary={}
-var _next:=-1
-var _started_playback:=false
+var _mode_hears:=false
+var _mode_talk:=false
+var _mode_due:=0
 var _time_since_geo:=0.
 var _ui_time:=0.
 var _last_tx:=-10000
@@ -46,8 +46,7 @@ var _foreground:=true
 var _ready_once:=false
 var _last_geo_ms:=-10000
 var _was_receiver:=false
-var _level_frames:=0
-var _test_stop:=-1
+
 
 func _ready()->void:
 	lan=get_parent()
@@ -82,8 +81,9 @@ func reset_session()->void:
 	_ready_once=false;_was_receiver=false;_warm=false
 	opted_in=false; listening=true; _peer_listens=false; _peer_talking=false
 	_epoch=0;_peer_epoch=-1;_seq=0;_last_seq=-1
+	_mode_hears=false;_mode_talk=false;_mode_due=0
 	_ui_time=0.;_time_since_geo=GEO_PERIOD
-	_last_tx=-10000;_last_rx=-10000;_last_geo_ms=-10000;_level_frames=0
+	_last_tx=-10000;_last_rx=-10000;_last_geo_ms=-10000
 	sent_packets=0;received_packets=0;_quota=8.;_quota_ms=Time.get_ticks_msec()
 	target={};filtered={}
 	session=null
@@ -132,8 +132,9 @@ func _on_peer_presence(present:bool)->void:
 	_ready_once=false;_was_receiver=false;_warm=false
 	_peer_listens=false;_peer_talking=false
 	_epoch=0;_peer_epoch=-1;_seq=0;_last_seq=-1
+	_mode_hears=false;_mode_talk=false;_mode_due=0
 	_last_tx=-10000;_last_rx=-10000;_last_geo_ms=-10000
-	_level_frames=0;_time_since_geo=GEO_PERIOD;_quota=8.;_quota_ms=Time.get_ticks_msec()
+	_time_since_geo=GEO_PERIOD;_quota=8.;_quota_ms=Time.get_ticks_msec()
 	sent_packets=0;received_packets=0
 	target={};filtered={}
 
@@ -159,7 +160,7 @@ func _physics_process(delta:float)->void:
 	if not _ready_once:
 		_ready_once=true;_warm=_foreground;_notify_mode()
 	_time_since_geo+=delta
-	var acoustic_work:=target.is_empty() or opted_in or _peer_talking
+	var acoustic_work:=target.is_empty() or opted_in or _peer_talking or _near()
 	if acoustic_work and _time_since_geo>=GEO_PERIOD and is_instance_valid(acoustics) and lan.remote_actor.visible:
 		_time_since_geo=0.
 		var listener:Vector3=session.visitor.global_position+Vector3.UP*1.55
@@ -194,90 +195,79 @@ func _start_mic()->void:
 		AudioServer.set_bus_name(idx,SINK_BUS);AudioServer.set_bus_mute(idx,true)
 		AudioServer.add_bus();idx=AudioServer.bus_count-1
 		AudioServer.set_bus_name(idx,MIC_BUS);AudioServer.set_bus_send(idx,SINK_BUS)
-		capture_effect=AudioEffectCapture.new();capture_effect.buffer_length=.14
+		capture_effect=AudioEffectCapture.new();capture_effect.buffer_length=.20
 		AudioServer.add_bus_effect(idx,capture_effect)
-	capture_effect.clear_buffer();capture_player.bus=MIC_BUS
+	capturing=true
+	if _test_source!=null or not pcm.start_device():_start_bus_capture()
+	_notify_mode()
+
+func _start_bus_capture()->void:
+	pcm.reset_filter()
+	capture_effect.clear_buffer()
+	capture_player.bus=MIC_BUS
 	capture_player.stream=_test_source if _test_source!=null else AudioStreamMicrophone.new()
-	capture_player.play();capturing=true;_level_frames=0;_notify_mode()
+	capture_player.play()
 
 func _stop_mic(send_mode:=true)->void:
-	var was:=capturing;capturing=false;_level_frames=0
+	var was:=capturing;capturing=false
+	pcm.stop_device()
 	if is_instance_valid(capture_player):capture_player.stop();capture_player.stream=null
 	if capture_effect!=null:capture_effect.clear_buffer()
 	if was and send_mode:_notify_mode()
 
 func _notify_mode()->void:
 	if not ready_for_voice():return
-	_epoch+=1
-	_nearby_mode.rpc_id(int(lan._friend),_epoch,_receiver_ok(),capturing and _can_send())
+	var hears:=_receiver_ok()
+	var talking:=capturing and _can_send()
+	if _epoch<=0 or _mode_hears!=hears or _mode_talk!=talking:
+		_epoch+=1
+		_mode_hears=hears;_mode_talk=talking
+	_nearby_mode.rpc_id(int(lan._friend),_epoch,_mode_hears,_mode_talk)
+	_mode_due=Time.get_ticks_msec()+850
 
 @rpc("any_peer","call_remote","reliable",0)
-func _nearby_mode(epoch:int, hears:bool, talking:bool)->void:
+func _nearby_mode(epoch:int,hears:bool,talking:bool)->void:
 	if not ready_for_voice() or multiplayer.get_remote_sender_id()!=int(lan._friend) or epoch<=_peer_epoch:return
 	_peer_epoch=epoch;_peer_listens=hears;_peer_talking=talking
 	_stop_output()
 	_refresh_gate()
 
-func _process(_delta:float)->void:
+func _process(delta:float)->void:
 	if not ready_for_voice():return
+	if Time.get_ticks_msec()>=_mode_due:_notify_mode()
 	if capturing and _can_send():_send_captured()
-	if not _can_receive() or _pending.is_empty():return
-	if _next<0 or _last_rx<0:return
-	if Time.get_ticks_msec()-_last_rx>220:_stop_output();return
-	if playback==null:
-		if _pending.size()<3:return
-		var g:=AudioStreamGenerator.new();g.mix_rate=RATE;g.buffer_length=.17
-		speaker.stream=g;speaker.play()
-		playback=speaker.get_stream_playback() as AudioStreamGeneratorPlayback
-	if playback==null:return
-	for n in 4:
-		if playback.get_frames_available()<roundi(RATE*.115) or _next>_last_seq:break
-		var pcm:PackedByteArray=_pending.get(_next,PackedByteArray())
-		var frames:=PackedVector2Array();frames.resize(SAMPLES)
-		if not pcm.is_empty():
-			for k in SAMPLES:
-				var a:=float(pcm.decode_s16(k*2))/32768.
-				frames[k]=Vector2(a,a)
-		_pending.erase(_next);_next+=1;playback.push_buffer(frames)
+	if playback!=null and _can_receive():pcm.pump(playback,delta)
 
 func _send_captured()->void:
-	var n:=maxi(1,roundi(AudioServer.get_mix_rate()*.02))
-	var available:=capture_effect.get_frames_available()
-	if available>n*5:capture_effect.get_buffer(available-n*3)
-	for _i in 4:
-		if not capture_effect.can_get_buffer(n):break
-		var src:=capture_effect.get_buffer(n)
-		var pcm:=PackedByteArray();pcm.resize(BYTES)
-		var peak:=0.
-		for i in SAMPLES:
-			var a0:=mini(int(float(i)*n/SAMPLES),n-1)
-			var a1:=mini(n,maxi(a0+1,int(float(i+1)*n/SAMPLES)))
-			var level:=0.
-			for j in range(a0,a1):level+=(src[j].x+src[j].y)*.5
-			level/=a1-a0;peak=maxf(peak,absf(level))
-			pcm.encode_s16(i*2,roundi(clampf(level,-1.,1.)*32767.))
-		# Do not send dead air continuously. Hangover avoids chopping soft word endings.
-		if peak>.002:_level_frames=14
-		if _level_frames<=0:continue
-		_level_frames-=1;_seq+=1
-		_nearby_pcm.rpc_id(int(lan._friend),_epoch,_seq,pcm)
-		sent_packets+=1;_last_tx=Time.get_ticks_msec()
+	for data in pcm.captured_packets(capture_effect):
+		_seq+=1
+		# Transmit quiet speech as well as loud speech. Peak is only used
+		# for local UI, never as a gate silencing a low-gain real mic.
+		_nearby_pcm.rpc_id(int(lan._friend),_epoch,_seq,data)
+		sent_packets+=1
+		if PCM.peak(data)>48:_last_tx=Time.get_ticks_msec()
+	if pcm.fallback_needed():_start_bus_capture()
 
-@rpc("any_peer","call_remote","unreliable_ordered",5)
+@rpc("any_peer","call_remote","unreliable",5)
 func _nearby_pcm(epoch:int,seq:int,data:PackedByteArray)->void:
-	if not _can_receive() or not _peer_talking or epoch!=_peer_epoch or multiplayer.get_remote_sender_id()!=int(lan._friend) or seq<=_last_seq or seq<=0 or data.size()!=BYTES:return
+	if not _can_receive() or not _peer_talking or epoch!=_peer_epoch or multiplayer.get_remote_sender_id()!=int(lan._friend) or seq<=0 or seq<_last_seq-8 or data.size()!=BYTES:return
 	var now:=Time.get_ticks_msec()
 	_quota=minf(8.0,_quota+clampf((now-_quota_ms)*.061,0.,8.))
 	_quota_ms=now
 	if _quota<1.:return
 	_quota-=1.
-	if _pending.size()>=9 or (_next>=0 and seq-_next>12) or now-_last_rx>220:_stop_output()
-	_pending[seq]=data;_last_seq=seq
-	if _next<0:_next=seq
+	if playback==null:
+		speaker.stream=PCM.generator();speaker.play()
+		playback=speaker.get_stream_playback() as AudioStreamGeneratorPlayback
+		if playback!=null:
+			pcm.rendered_gain=1.
+			pcm.start_receiver(playback)
+	if not pcm.queue_packet(seq,data):return
+	_last_seq=maxi(_last_seq,seq)
 	_last_rx=now;received_packets+=1
 
 func _stop_output()->void:
-	_pending.clear();_next=-1
+	pcm.clear_receiver()
 	if is_instance_valid(speaker) and speaker.playing:speaker.stop()
 	if is_instance_valid(speaker):speaker.stream=null
 	playback=null

@@ -73,10 +73,13 @@ func _settings_changed(values:Dictionary)->void:
 	quality=clampi(int(values.get("quality",2)),0,2)
 	get_viewport().scaling_3d_scale=([.66,.78,.88] if mobile_startup_profile else [.72,.85,1.])[quality]
 
+func _has_mic_permission()->bool:
+	return OS.get_name()!="Android" or ANDROID_MIC in OS.get_granted_permissions()
+
 func _friends_selected()->void:
 	# One system prompt, only after the real Friends button was tapped.
 	# No input stream exists in this menu or while a lobby is waiting.
-	_voice_allowed=OS.get_name()!="Android" or ANDROID_MIC in OS.get_granted_permissions()
+	_voice_allowed=_has_mic_permission()
 	if not _voice_allowed:
 		if not _mic_requested:
 			_mic_requested=true
@@ -86,7 +89,7 @@ func _friends_selected()->void:
 
 func _mic_result(permission:String,granted:bool)->void:
 	if permission!=ANDROID_MIC or not _mic_requested:return
-	_voice_allowed=granted and ANDROID_MIC in OS.get_granted_permissions()
+	_voice_allowed=granted and _has_mic_permission()
 	if is_instance_valid(proximity):proximity.set_mic_permission(_voice_allowed)
 	if not _voice_allowed and is_instance_valid(menu) and menu.visible:
 		menu.show_status("Микрофон иҷозат надорад. Метавонӣ бе фиристодани овоз бозӣ кунӣ.")
@@ -177,7 +180,6 @@ func _mount(networked:bool)->void:
 	session=scene
 	if networked:
 		scene.lan_role=lan.role
-		scene.primary_spawn_offset=Vector2(0.,-2.4) if lan.role=="guest" else Vector2.ZERO
 	add_child(scene)
 	await scene.open_primary(self,source)
 	if ticket!=_mount_sequence or not is_instance_valid(scene) or scene!=session or scene.is_queued_for_deletion():return
@@ -191,6 +193,9 @@ func _mount(networked:bool)->void:
 		if ticket!=_mount_sequence or not is_instance_valid(scene) or scene!=session or scene.is_queued_for_deletion():return
 		lan.mount_world(scene.world,scene.visitor)
 		if lan.has_method("mount_fleet"):lan.mount_fleet(scene.fleet)
+		# The Android permission dialog can complete while the guest loads.
+		# Re-read at the actual LAN mount instead of trusting a stale result.
+		_voice_allowed=_has_mic_permission()
 		proximity.mount_session(scene,_voice_allowed)
 	record_mount_stage("view")
 	scene.viewport.render_target_update_mode=SubViewport.UPDATE_WHEN_VISIBLE

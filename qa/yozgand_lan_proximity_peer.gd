@@ -62,16 +62,15 @@ func scenario()->void:
 		verify(await tap("HostButton"),"actual touch creates LAN host")
 		verify(game.lan.role=="host" and game.lan.phase=="lobby","host waits on title rather than auto-start")
 		verify(is_instance_valid(button("LobbyStartButton")) and not button("LobbyStartButton").disabled,"host can start without waiting for a friend")
-		mark("host-bound.json",{"at":game.lan.local_address_text()})
-		var ready:=await wait(func()->bool:
-			var b:=button("LobbyStartButton")
-			return is_instance_valid(b) and not b.disabled and b.text=="Якҷоя оғоз кардан",40.)
-		verify(ready,"second real process confirms the existing start-together path")
+		verify(await tap("LobbyStartButton"),"host presses Start without waiting for the friend")
+		var ready:=await wait(func()->bool:return is_instance_valid(game.session) and game.session.active() and not game.menu.visible,50.)
+		verify(ready,"host is already in the real map before the friend joins")
 		if not ready:return
-		verify(await tap("LobbyStartButton"),"host presses the real Start button")
+		verify(not game.lan.phone_ready() and not game.proximity.capturing,"waiting host microphone does not broadcast")
+		mark("host-started.json",{"at":game.lan.local_address_text()})
 	else:
-		var ready:=await wait(func()->bool:return has_mark("host-bound.json"),30.)
-		verify(ready,"host's real LAN lobby prepared")
+		var ready:=await wait(func()->bool:return has_mark("host-started.json"),60.)
+		verify(ready,"friend waits until host is already playing")
 		if not ready:return
 		var input:=game.menu.find_child("HostAddress",true,false) as LineEdit
 		input.text=address
@@ -85,10 +84,15 @@ func scenario()->void:
 	verify(voice.install_test_source(make_tone(440. if role=="host" else 660.)),"test-only input installed on the actual muted capture bus")
 	verify(voice.opted_in and game._voice_allowed,"Friends action authorizes this native LAN session, without a second UI action")
 	verify(game.find_child("NearbyMicToggle",true,false)==null and game.find_child("NearbyListenToggle",true,false)==null,"no extra proximity voice buttons")
-	await outdoor("near", -151. if role=="host" else -150.)
+	await barrier("at-natural-spawn")
+	verify(await wait(func()->bool:return is_instance_valid(voice.speaker) and str(voice.speaker.bus)!="Master",5.),"natural spawns set up actual outdoor audio")
 	probe=voice.test_output_probe()
 	verify(is_instance_valid(probe),"test observes real 3D speaker after filtering")
 	if not is_instance_valid(probe):return
+	verify(await wait(func()->bool:return voice.sent_packets>8 and voice.received_packets>8,8.),"no need to teleport or call before nearby audio begins")
+	verify(await measure("spawn")>.004,"other player actually audible at natural spawn over LAN")
+	await barrier("natural-voice-measured")
+	await outdoor("near", -151. if role=="host" else -150.)
 	verify(await wait(func()->bool:return voice.capturing and voice.sent_packets>12 and voice.received_packets>12,14.),"consenting nearby peers capture and exchange real audio")
 	var near:=await measure("near")
 	verify(near>.025,"the other player is audible at about one metre")
@@ -119,6 +123,7 @@ func scenario()->void:
 		voice.set_mic_permission(false)
 		verify(not voice.capturing and not voice.opted_in,"denied permission stops the microphone immediately")
 		mark("guest-mic-denied",true)
+		verify(await measure("receive without own mic")>.009,"denial never stops a guest hearing the consenting friend")
 	else:
 		verify(await wait(func()->bool:return has_mark("guest-mic-denied"),8.),"other peer denied microphone permission")
 		await sleep_real(.65)
@@ -134,6 +139,8 @@ func scenario()->void:
 	await barrier("ring-checked")
 	if role=="host":game.lan.call_hangup()
 	verify(await wait(func()->bool:return str(game.lan.call_state)=="idle",6.),"phone call cancelled without mixing the audio paths")
+	verify(await wait(func()->bool:return voice.capturing and voice.heard_recently(),8.),"hands-free sound resumes automatically after the call ends")
+	verify(await measure("after call")>.009,"friend again audible through its spatial bus")
 	await barrier("bye")
 	if role=="guest":
 		game.return_to_menu()

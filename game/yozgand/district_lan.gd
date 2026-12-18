@@ -26,7 +26,7 @@ const Avatar = preload("res://game/character_visual.gd")
 const PhonePose = preload("res://game/phone.gd")
 const PhoneModel = preload("res://game/phone_model.gd")
 const PORT := 27842
-const VERSION := "orom-panj-yozgand/7"
+const VERSION := "orom-panj-yozgand/8"
 const Resume = preload("res://game/yozgand/district_resume.gd")
 const RESUME_PATH := "user://yozgand-panj-lan-ticket.cfg"
 const FINAL_ACK_MS := 650
@@ -655,17 +655,16 @@ func _send_voice(data:PackedByteArray) -> void:
 	_phone_pcm.rpc_id(_friend,_call_id,_voice_seq_out,data)
 	voice_sent_packets+=1
 
-@rpc("any_peer","call_remote","unreliable_ordered",3)
+@rpc("any_peer","call_remote","unreliable",3)
 func _phone_pcm(id:int,seq:int,data:PackedByteArray) -> void:
-	if not _good_phone_sender() or call_state!="active" or id!=_call_id or _peer_muted or seq<=_voice_seq_in or data.size()!=Voice.BYTES:return
+	if not _good_phone_sender() or call_state!="active" or id!=_call_id or _peer_muted or seq<=0 or seq<_voice_seq_in-8 or data.size()!=Voice.BYTES:return
 	var now:=Time.get_ticks_msec()
 	_voice_quota=minf(7.0,_voice_quota+clampf((now-_voice_previous_ms)*0.060,0.0,7.0))
 	_voice_previous_ms=now
 	if _voice_quota<1.0:return
 	_voice_quota-=1.0
-	_voice_seq_in=seq
-	voice.receive(seq,data)
-	voice_received_packets+=1
+	_voice_seq_in=maxi(_voice_seq_in,seq)
+	if voice.receive(seq,data):voice_received_packets+=1
 
 func _tick_phone(now:int) -> void:
 	if _ring_timeout>0 and now>=_ring_timeout:

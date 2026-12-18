@@ -10,10 +10,10 @@ const DistrictPhone = preload("res://game/yozgand/district_handset.gd")
 const DistrictHUDMap = preload("res://game/yozgand/district_minimap.gd")
 const DistrictFleet = preload("res://game/yozgand/district_fleet.gd")
 const Resume = preload("res://game/yozgand/district_resume.gd")
+const Spawn = preload("res://game/yozgand/district_spawn.gd")
 var fleet: Node3D
 var district_sound: Node
 var primary := false
-var primary_spawn_offset:=Vector2.ZERO
 var lan_role:=""
 var handset: Node
 var district_map: Control
@@ -213,11 +213,25 @@ func _open(source: PackedScene) -> void:
 		visit_controls.left_handed = game.controls.left_handed
 	visitor = Player.new()
 	var spawn_position:=spawn.global_position
-	if primary and primary_spawn_offset!=Vector2.ZERO and world.has_method("visit_floor_at"):
-		var other:=spawn_position+Vector3(primary_spawn_offset.x,0.,primary_spawn_offset.y)
-		if world.valid_visit_position(other):
-			other.y=float(world.visit_floor_at(other.x,other.z))+.12
-			if other.is_finite():spawn_position=other
+	if primary and lan_role=="guest":
+		# Stream the real road and collision before querying the guest ground.
+		# Never spawn into a rendering-only facade from a raw X/Z offset.
+		if world.has_method("set_visit_focus"):world.set_visit_focus(spawn_position)
+		for _i in 2:
+			await get_tree().physics_frame
+			if is_queued_for_deletion() or not is_instance_valid(world):return
+		var probe:=Spawn.new()
+		probe.setup(world)
+		var safe:=probe.outdoor(spawn_position,spawn_position)
+		if not safe.is_finite():
+			# Leave the primary mount incomplete, so the title gives its
+			# existing load failure instead of publishing an unsafe actor.
+			layer_ui.queue_free()
+			layer_ui=null
+			visitor.free()
+			visitor=null
+			return
+		spawn_position=safe
 	visitor.position = spawn_position
 	visitor.last_safe_position = spawn_position
 	visitor.yaw = spawn.global_rotation.y
@@ -340,21 +354,9 @@ func restore_guest_checkpoint(receipt:Array,condition:=PackedByteArray())->void:
 
 func _resume_foot_clear(at:Vector3)->bool:
 	if not Resume.position_ok(world,at):return false
-	var space:=world.get_world_3d().direct_space_state
-	var mask:=1|2|4|8|16
-	var capsule:=CapsuleShape3D.new()
-	capsule.radius=.26;capsule.height=1.52
-	var query:=PhysicsShapeQueryParameters3D.new()
-	query.collision_mask=mask
-	query.exclude=[visitor.get_rid()]
-	query.transform.origin=at+Vector3.UP*.86
-	query.shape=capsule
-	if not space.intersect_shape(query,1).is_empty():return false
-	var support:=PhysicsRayQueryParameters3D.create(at+Vector3.UP*.2,at-Vector3.UP*2.8,mask,[visitor.get_rid()])
-	if not space.intersect_ray(support).is_empty():return true
-	# Match the actual water provider rather than trusting a previous mode bit.
-	var water:float=visitor.water_surface_at(at.x,at.z)
-	return is_finite(water) and at.y<water and at.y>water-4.
+	var probe:=Spawn.new()
+	probe.setup(world,[visitor.get_rid()])
+	return probe.can_restore(at,visitor.water_surface_at(at.x,at.z))
 
 func _setup_district_sound(visual_clock:Node)->void:
 	const SOUND_PATH = "res://game/yozgand/district_sound.gd"

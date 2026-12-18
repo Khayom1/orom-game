@@ -217,12 +217,44 @@ func read_sound(seconds:float)->Vector3:
 	print("PHONE_MIXER_AUDIO ",role," frames=",count," peak_peer_self=",result)
 	return result
 
+# Count real mixer gaps in a continuous known signal, rather than passing on
+# a peak from one surviving packet. This is not a physical mic or latency claim.
+func continuity(seconds:float)->Vector2:
+	probe.clear_buffer()
+	var total:=0
+	var biggest:=0
+	var silent:=0
+	var rate:=AudioServer.get_mix_rate()
+	var end:=Time.get_ticks_msec()+roundi(seconds*1000.)
+	while Time.get_ticks_msec()<end:
+		await process_frame
+		var available:=probe.get_frames_available()
+		if available<=0:continue
+		for frame in probe.get_buffer(available):
+			var level:=maxf(absf(frame.x),absf(frame.y))
+			if level<.003:
+				silent+=1
+				biggest=maxi(biggest,silent)
+			else:silent=0
+			total+=1
+	var result:=Vector2(float(total)/rate,1000.*float(biggest)/rate)
+	print("PHONE_MIXER_CONTINUITY ",role," fed_seconds/gap_ms=",result)
+	return result
+
 func audio_and_teardown(_s:CanvasLayer)->void:
 	verify(await wait(func()->bool:return game.lan.voice_received_packets>=12 and game.lan.voice_sent_packets>=12,12.),"actual encoded audio packets in both directions")
 	var sound:=await read_sound(.55)
 	verify(sound.x>.06 and sound.y>.012 and sound.y>sound.z*3.,"decoded friend's signal audible, no local mic loopback")
-	mark(role+"-audio-ok",true)
 	var friend:="guest" if role=="host" else "host"
+	var normal_fps:=Engine.max_fps
+	Engine.max_fps=25
+	mark(role+"-limited",true)
+	verify(await wait(func()->bool:return has_mark(friend+"-limited"),8.),"both render loops capped at 25 FPS")
+	await sleep_real(1.)
+	var stable:=await continuity(3.)
+	verify(stable.x>=2.8 and stable.y<=25., "continuous mixer speech at 25 FPS with no >25 ms gap")
+	Engine.max_fps=normal_fps
+	mark(role+"-audio-ok",true)
 	verify(await wait(func()->bool:return has_mark(friend+"-audio-ok"),8.),"both independently heard received audio")
 	if role=="host":
 		verify(await tap_overlay("DistrictCallMute"),"tapped the call HUD mute without lowering the handset")
