@@ -6,6 +6,9 @@ const Vehicle=preload("res://game/yozgand/fleet/runtime/stage/stage_vehicle.gd")
 const Condition=preload("res://game/yozgand/fleet/runtime/condition/vehicle_condition.gd")
 const Catalog=preload("res://game/yozgand/fleet/runtime/chassis/chassis_catalog.gd")
 const Roster=preload("res://game/yozgand/district_fleet_roster.json")
+const CarSound=preload("res://game/yozgand/district_vehicle_sound.gd")
+var car_sound:Node3D
+var _voice_enabled:=true
 const MODELS:={"opel_astra_g":"Opel Astra G","mercedes_s_class_1999":"Mercedes S320","lada_niva_4x4":"Niva 4×4","toyota_prado_120":"Prado 120","vaz_2107":"ВАЗ‑2107","vaz_2110":"ВАЗ‑2110","vaz_2106":"ВАЗ‑2106","daewoo_nexia":"Daewoo Nexia"}
 const WORLD_MASK:=1|2|4|8|16
 const LAND_MASK:=1
@@ -55,6 +58,7 @@ var _lod_step:=0
 
 func setup(owner:CanvasLayer,world:Node3D,player:CharacterBody3D,hud:Control,layer:Control)->void:
 	session=owner;land=world;actor=player;controls=hud
+	CarSound.tag_authored_sites(land)
 	_alert=Label.new()
 	_alert.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	_alert.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
@@ -172,6 +176,22 @@ func _place(i:int)->void:
 	car.set_process(false)
 	cars.append(car)
 	car.far_visual(true)
+	# One shared spatial emitter for the active gray Astra; no archived fleet mixers.
+	if car_sound==null:
+		car_sound=CarSound.new()
+		car_sound.name="AstraVehicleSound"
+		car.add_child(car_sound)
+		car_sound.setup(car,_road_under_car)
+		car_sound.set_enabled(_voice_enabled)
+		car_sound.start_parked()
+
+func _road_under_car(at:Vector3)->StringName:
+	var district:=session.get("district_sound") as Node
+	return district.material_at(at) if is_instance_valid(district) else &"earth"
+
+func set_voice_enabled(value:bool)->void:
+	_voice_enabled=value
+	if is_instance_valid(car_sound):car_sound.set_enabled(value)
 
 func is_driver()->bool:
 	return aboard and seat_index==0
@@ -267,6 +287,9 @@ func input_action(action:StringName)->bool:
 	if action==&"exit_vehicle":
 		_leave()
 		return true
+	if action==&"horn":
+		if is_driver() and is_instance_valid(car_sound):car_sound.horn()
+		return true
 	if action==&"camera":
 		_interior=not _interior
 		if not is_driver():actor.avatar.set_first_person(_interior)
@@ -291,6 +314,7 @@ func _board(car:RigidBody3D,seat:int)->void:
 	if is_instance_valid(session.handset):session.handset.pocket()
 	current=car;seat_index=seat;aboard=true;selected=null;selected_seat=-1
 	current.far_visual(false)
+	if is_instance_valid(car_sound):car_sound.boarded(seat,_door_point(car,seat))
 	if is_driver():
 		current.freeze=false
 		current.sleeping=false
@@ -361,6 +385,7 @@ func _leave()->void:
 	controls.vehicle_mode=false;controls.driver_controls=false;controls.reverse_selected=false
 	controls.reset_input();controls.queue_redraw()
 	if chosen!=seat_index:_message("Дар ин тараф ҷой нест. Аз дари муқобил фаромадед.")
+	if is_instance_valid(car_sound):car_sound.left(_door_point(current,chosen))
 	current=null;seat_index=-1;aboard=false;occupant_changed.emit(false)
 
 func _sync_seat(delta:float,snap:=false)->void:

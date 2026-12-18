@@ -106,3 +106,26 @@ the lower rim. The native regression measures lane order and separation,
 proximal and distal bends, preserved phalanx lengths, back-pad gaps,
 glass and lens clearance, and the retracted pocket state. The same
 gameplay avatar is photographed at a matching camera angle for comparison.
+
+## Astra vehicle sound
+
+The in-district Astra reads its own engine RPM and wheel/driver telemetry
+for recorded start, idle/mid/rev, rolling and brake sounds. Recorded
+door sounds match successful board/exit interactions; the horn belongs
+to the driver, not a passenger. The asphalt/earth mix follows authored
+road/terrain, and the rubber skid layer requires actual grounded slip.
+A parked car performs no per-frame audio mix work.
+
+The collision effect is read-only: new native hull contacts select a
+distinct metal, timber, masonry, or earth recording at the impact point,
+with loudness based on impact strength. Tagged cedar benches and the
+wire-fence upper panels retain their actual surface identity; untagged
+mixed walls use masonry rather than an arbitrary metal clang. Weak
+touches, repeated solver contacts and ordinary wheel support do not
+retrigger impact sounds. No damage logic or car handling is changed.
+
+See the shipped [recording credits](../../assets/yozgand_astra_audio/CREDITS.txt).
+The engine and door source is a real recorded Opel Astra 1.6 16V, not
+a claim to having captured the exact trim. Native Godot tests cover
+driving and passenger audio authority and real varied-material impacts
+in a separate fixture. No handset performance or speaker claim.

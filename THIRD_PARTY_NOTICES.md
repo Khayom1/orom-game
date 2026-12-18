@@ -168,3 +168,11 @@ The district includes CC0 footsteps and a shortened CC BY 3.0 inland wind
 loop. See [district recording credits](assets/yozgand_sound/CREDITS.txt) and
 [recording sources and edit provenance](assets/yozgand_sound/sources.json).
 The recordings are not presented as location recordings from Tajikistan.
+
+### Opel Astra vehicle recordings
+
+This district uses the CC BY 4.0 Opel Astra door and engine recordings
+and the CC0/CC BY vehicle effects identified in the
+[Astra recording credits](assets/yozgand_astra_audio/CREDITS.txt) and
+[source/edit manifest](assets/yozgand_astra_audio/sources.json). The
+recorded Opel Astra 1.6 16V is not asserted to be the exact trim/year.

@@ -1,0 +1,68 @@
+OROM — Opel Astra in Ёзғанд / Panj: vehicle audio credits
+
+Recorded sound, edited for the game. Excerpts, mono, filters, gain, crossfades, or layered foley; see sources.json for each output and edits.
+Sound attribution does not imply endorsement.
+
+Car Engine Ignition Running and Turn Off — qubodup (CC BY 4.0)
+https://freesound.org/people/qubodup/sounds/147243/
+https://creativecommons.org/licenses/by/4.0/
+
+Car Engine Loop — qubodup (CC BY 4.0)
+https://freesound.org/people/qubodup/sounds/147242/
+https://creativecommons.org/licenses/by/4.0/
+
+Car Door Slamming, Opening and Closing — qubodup (CC BY 4.0)
+https://freesound.org/people/qubodup/sounds/147244/
+https://creativecommons.org/licenses/by/4.0/
+
+Car rolling on asphalt .wav — orlandorizo (CC0 1.0)
+https://freesound.org/people/orlandorizo/sounds/591079/
+https://creativecommons.org/publicdomain/zero/1.0/
+
+tire_rolling_1.wav — mhad (CC0 1.0)
+https://freesound.org/people/mhad/sounds/390798/
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Tires Squeaking.aif — RutgerMuller (CC0 1.0)
+https://freesound.org/people/RutgerMuller/sounds/104026/
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Car peels off — therisingorder (CC0 1.0)
+https://freesound.org/people/therisingorder/sounds/271337/
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Car Horn Honk.wav — DeVern (CC0 1.0)
+https://freesound.org/people/DeVern/sounds/349922/
+https://creativecommons.org/publicdomain/zero/1.0/
+
+hit - metallic - trailer - metal fender 02.wav — Anthousai (CC0 1.0)
+https://freesound.org/people/Anthousai/sounds/406559/
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Dropping sheet metal — SamsterBirdies (CC0 1.0)
+https://freesound.org/people/SamsterBirdies/sounds/587442/
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Wood panel board debris sharp impact hard — LampEight (CC0 1.0)
+https://freesound.org/people/LampEight/sounds/400654/
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Wooden Thud (Mono) — Breviceps (CC0 1.0)
+https://freesound.org/people/Breviceps/sounds/449955/
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Brick Drop on Paver 1.wav — dichardson (CC0 1.0)
+https://freesound.org/people/dichardson/sounds/570964/
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Concrete Hit 2 — dslrguide (CC0 1.0)
+https://freesound.org/people/dslrguide/sounds/321478/
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Brick Drop on Grass 1.wav — dichardson (CC0 1.0)
+https://freesound.org/people/dichardson/sounds/570966/
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Single Rock hit Dirt.wav — worthahep88 (CC0 1.0)
+https://freesound.org/people/worthahep88/sounds/319222/
+https://creativecommons.org/publicdomain/zero/1.0/

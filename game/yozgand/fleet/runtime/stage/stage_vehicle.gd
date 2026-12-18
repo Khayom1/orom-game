@@ -28,6 +28,10 @@ var _art: Dictionary = {}
 var _wheel_roll := PackedFloat64Array([0,0,0,0])
 var _visual_cache: RefCounted
 var _far_visual := true
+var _impact_ticks := {}
+var _impact_event: Dictionary = {}
+var _audio_velocity := Vector3.ZERO
+var _audio_tick := 0
 
 func init_stage(row: Dictionary, catalog: RefCounted, condition: RefCounted, initial_fuel_ml: int = -1) -> bool:
  var model: String = row.model_key
@@ -83,6 +87,7 @@ func _safe(reason: String) -> void:
  set_driver_inputs(0.0,1.0,1.0)
 
 func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
+ _observe_contact_audio(state)
  _bridge(state)
  # Chassis distributes input once here; rigid body remains entirely native solver-owned.
  super(state)
@@ -254,3 +259,58 @@ func resume_after_recovery(at:Vector3)->void:
  _position_initialized=true
  _distance_remainder=0.
  _hold=""
+ _impact_ticks.clear()
+ _impact_event.clear()
+ _audio_velocity=Vector3.ZERO
+
+# Sensory readback only. No audio action, impulses or gameplay effects in
+# the physics callback. One strongest new hull contact survives a tick.
+func _observe_contact_audio(state:PhysicsDirectBodyState3D)->void:
+ _audio_tick+=1
+ var before:=_audio_velocity
+ _audio_velocity=state.linear_velocity
+ if _audio_tick%60==0:
+  for id in _impact_ticks.keys():
+   if _audio_tick-int(_impact_ticks[id])>120:_impact_ticks.erase(id)
+ for i in state.get_contact_count():
+  var id:=state.get_contact_collider_id(i)
+  if id==0:continue
+  var previous:=int(_impact_ticks.get(id,-1000))
+  _impact_ticks[id]=_audio_tick
+  if _audio_tick-previous<=12:continue
+  var up:=state.get_contact_local_normal(i)
+  if not up.is_finite() or up.is_zero_approx():continue
+  up=up.normalized()
+  # Regular wheel support is ray-based; ignore touching a flat floor except
+  # for a genuine drop/roll hit by the hull.
+  if absf(up.y)>.68 and before.y> -2.25:continue
+  var other:=state.get_contact_collider_velocity_at_position(i)
+  var at:=state.get_contact_local_velocity_at_position(i)
+  var approach:=maxf(absf((before-other).dot(up)),absf((at-other).dot(up)))
+  var change:=state.get_contact_impulse(i).length()/maxf(1.,mass)
+  if not is_finite(change) or not is_finite(approach):continue
+  if approach<.68 and change<.72:continue
+  var strength:=maxf(approach*.7,change)
+  if strength<.86 or strength<=float(_impact_event.get("speed",0.)):continue
+  _impact_event={"id":id,"shape":state.get_contact_collider_shape(i),"at":state.get_contact_local_position(i),"speed":minf(strength,15.)}
+
+func take_vehicle_audio_hit()->Dictionary:
+ var event:=_impact_event
+ _impact_event={}
+ return event
+
+func get_vehicle_audio_state()->Dictionary:
+ var state:=get_telemetry()
+ var grounded:=0
+ var slip:=0.0
+ for wheel:Dictionary in state.get("wheels",[]):
+  if not wheel.grounded:continue
+  grounded+=1
+  slip=maxf(slip,absf(float(wheel.slip_ratio)))
+ var rpm:float=float(_readback.engine_rpm) if _readback!=null else 0.
+ return {"rpm":rpm,"engine":_readback!=null and _readback.engine_running,
+  "load":float(_readback.audio_load) if _readback!=null else 0.,
+  "overrun":float(_readback.audio_overrun) if _readback!=null else 0.,
+  "gear":int(_readback.gear) if _readback!=null else 0,
+  "speed":linear_velocity.slide(Vector3.UP).length(),"grounded":grounded,
+  "slip":slip,"brake":float(_driver.y)}

@@ -286,6 +286,7 @@ func _setup_district_sound(visual_clock:Node)->void:
 	local_mix.toggle_mode=true
 	local_mix.button_pressed=true
 	local_mix.toggled.connect(district_sound.set_enabled)
+	if is_instance_valid(fleet):local_mix.toggled.connect(fleet.set_voice_enabled)
 	options_rows.add_child(local_mix)
 
 func _start_drive()->void:
