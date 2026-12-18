@@ -8,6 +8,8 @@ const Controls = preload("res://game/yozgand/visit_controls.gd")
 const Drive = preload("res://game/yozgand/visit_drive.gd")
 const DistrictPhone = preload("res://game/yozgand/district_handset.gd")
 const DistrictHUDMap = preload("res://game/yozgand/district_minimap.gd")
+const DistrictFleet = preload("res://game/yozgand/district_fleet.gd")
+var fleet: Node3D
 var primary := false
 var handset: Node
 var district_map: Control
@@ -252,6 +254,11 @@ func _open(source: PackedScene) -> void:
 		district_map.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		district_map.setup(world,visitor)
 		district_map.map_open_changed.connect(_map_focus_changed)
+		fleet=DistrictFleet.new()
+		fleet.name="YozgandParkingFleet"
+		world.add_child(fleet)
+		fleet.setup(self,world,visitor,visit_controls,layer_ui)
+		if is_instance_valid(light_preview):fleet.occupant_changed.connect(light_preview.set_vehicle_aboard)
 	_queued_drive = false
 	if is_instance_valid(visit_drive) and (_app_paused or not _app_focused):
 		visit_drive.pause_inputs()
@@ -263,6 +270,7 @@ func _open(source: PackedScene) -> void:
 	_report("")
 
 func _start_drive()->void:
+	if is_instance_valid(fleet) and fleet.aboard:return
 	if is_instance_valid(visit_drive) or not is_instance_valid(world):return
 	visit_drive=Drive.new()
 	visit_drive.name="PrivatePanjDrive"
@@ -399,9 +407,12 @@ func _input(event: InputEvent) -> void:
 
 func _physics_process(_delta: float) -> void:
 	if not active(): return
-	if is_instance_valid(visit_drive):
+	if is_instance_valid(visit_drive) and (not is_instance_valid(fleet) or not fleet.aboard):
 		visit_drive.tick(_delta)
-	var at: Vector3 = visit_drive.focus_position() if is_instance_valid(visit_drive) else visitor.global_position
+	if is_instance_valid(fleet):
+		fleet.pause_inputs(visit_controls.menu_open or _app_paused or not _app_focused)
+		fleet.tick(_delta,visit_drive)
+	var at: Vector3 = (visit_drive.focus_position() if is_instance_valid(visit_drive) and (visit_drive.aboard or visit_drive._phase==1) else visitor.global_position)
 	if at.is_finite() and at.distance_squared_to(_last_focus) >= 64.0:
 		_last_focus = at
 		world.call("set_visit_focus", _last_focus)
@@ -417,6 +428,7 @@ func _suspend_main_world() -> void:
 
 func _action(action: StringName) -> void:
 	if is_instance_valid(district_map) and district_map.is_large_open():return
+	if is_instance_valid(fleet) and fleet.input_action(action):return
 	if is_instance_valid(visit_drive) and visit_drive.input_action(action): return
 	match action:
 		&"phone":

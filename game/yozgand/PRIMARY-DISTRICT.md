@@ -44,3 +44,33 @@ input is blocked while the large map owns the screen.
 exercise the stock startup, actual viewport touch/mouse events, map
 coordinates, tap/cancel, panning, pinching, ×, and returning to gameplay.
 No physical Android multitouch test is claimed.
+
+## Spawn-area parking fleet
+
+The village now has 24 separate drivable cars, eight model families and
+three paints per family, staged 17.6–76.1 m from the walking spawn.
+The first eastbound parking bay, visible in the initial viewing
+direction, holds an Opel Astra G. Cars begin frozen and keep solid
+collision; walking up to a driver's door presents the normal context
+control. Only a boarded vehicle runs its powertrain integrator and
+animated wheels. The original optional Sarband 4×4 remains in the menu.
+
+The actual approved site layout preserves the main roads, house and
+civic approaches. Native collision/ground verification checks every
+bay, every pair of parking envelopes, and all 120 support rays. Minimum
+spacing is 1.099 m between the deliberately wider reserved envelopes;
+no scene geometry is deleted. The district's 79 runtime checks mount
+the eight trims, see 24 individual bodies, test hull clearance, and
+use the actual controls to board, move, brake and safely exit an Astra.
+The parking oracle has 662 checks and 276 pair comparisons.
+
+Shared model meshes keep all three paints efficient. The premium Astra
+uses its authored medium and distant geometry; the heaviest display
+mesh from its authoring project is not bundled. The other seven use
+the existing public LR-127 model-family geometry with its near/far
+variants. The 1.33 MB packed art is reproducible with
+`python3 tools/materialize_district_fleet_art.py`. Original car
+chassis/gearbox/condition logic is reused without the synthetic test
+yard, old identifiers, vehicle owners, LAN or external network service.
+No physical Android performance, final exterior-art approval, or APK
+release is implied by these Linux native checks.

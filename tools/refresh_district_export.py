@@ -20,6 +20,7 @@ DYNAMIC = (
     "assets/characters/player_arms.glb", "assets/vehicles/sarband_4x4.glb",
     "game/yozgand/*.gd", "game/yozgand/*.gdshader",
     "game/yozgand/*.gdshaderinc", "game/yozgand/*.json",
+    "game/yozgand/fleet/runtime/*/*.gd", "game/yozgand/fleet/runtime/*/*.json",
 )
 # This start scene selects only the player rig (model_index=0). The
 # shared avatar script still documents other rigs for the archived game.

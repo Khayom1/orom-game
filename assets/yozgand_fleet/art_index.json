@@ -1,0 +1,391 @@
+{
+  "models": {
+    "daewoo_nexia": {
+      "files": {
+        "body_far": {
+          "codec": "gzip",
+          "file": "daewoo_nexia.orom",
+          "offset": 0,
+          "packed": 14747,
+          "sha256": "a3615843c94e2b36af8bd61cdb21f5e4ce191717bcd8b5d8c87ce92bfe89b4eb",
+          "size": 73936
+        },
+        "body_near": {
+          "codec": "gzip",
+          "file": "daewoo_nexia.orom",
+          "offset": 18006,
+          "packed": 27420,
+          "sha256": "0e52c59a92c5bf54af0e26cb639e518d65ae4733001826dc6e1e02f491490e44",
+          "size": 143764
+        },
+        "interior_near": {
+          "codec": "gzip",
+          "file": "daewoo_nexia.orom",
+          "offset": 45426,
+          "packed": 4508,
+          "sha256": "3e14815dd41a089d7038fd0913834890c9b43921c19674cae94b2bfb5d53069e",
+          "size": 32020
+        },
+        "wheel_far": {
+          "codec": "gzip",
+          "file": "daewoo_nexia.orom",
+          "offset": 14747,
+          "packed": 3259,
+          "sha256": "15e200ed04f24f53bbb1a52daa1763b301be7045afb42dfccb6120225a5f6373",
+          "size": 18220
+        },
+        "wheel_near": {
+          "codec": "gzip",
+          "file": "daewoo_nexia.orom",
+          "offset": 49934,
+          "packed": 6151,
+          "sha256": "8600358d9dabf6e233f0d71f7b011c5939bf58b69b6d0155a1c15f7775fa24f7",
+          "size": 36544
+        }
+      },
+      "radius": 0.292,
+      "seat": [
+        -0.395556,
+        0.446,
+        0.022707
+      ]
+    },
+    "lada_niva_4x4": {
+      "files": {
+        "body_far": {
+          "codec": "gzip",
+          "file": "lada_niva_4x4.orom",
+          "offset": 0,
+          "packed": 14319,
+          "sha256": "5a63f3cad651f76af67ef1565801b36978c90b919be3234f423944b3c3fab533",
+          "size": 72068
+        },
+        "body_near": {
+          "codec": "gzip",
+          "file": "lada_niva_4x4.orom",
+          "offset": 17582,
+          "packed": 26565,
+          "sha256": "999860c50647d92f759e94d31e43b8490526bbf912521820e7928150baee3b2a",
+          "size": 139200
+        },
+        "interior_near": {
+          "codec": "gzip",
+          "file": "lada_niva_4x4.orom",
+          "offset": 44147,
+          "packed": 4858,
+          "sha256": "565c58cfc513a69ea8a760c98623dde7bbf2ddc492729ff6c00c51368101b11a",
+          "size": 33780
+        },
+        "wheel_far": {
+          "codec": "gzip",
+          "file": "lada_niva_4x4.orom",
+          "offset": 14319,
+          "packed": 3263,
+          "sha256": "d6810e572ceec3b1209fd8b0d6eb2be13eb4464839d00907cb8b7e5b1279b0ec",
+          "size": 18224
+        },
+        "wheel_near": {
+          "codec": "gzip",
+          "file": "lada_niva_4x4.orom",
+          "offset": 49005,
+          "packed": 6161,
+          "sha256": "cd4cdd69559615381803bedb2968622970201664a3413c1bbe676017254e2954",
+          "size": 36548
+        }
+      },
+      "radius": 0.344,
+      "seat": [
+        -0.39984,
+        0.613,
+        0.063504
+      ]
+    },
+    "mercedes_s_class_1999": {
+      "files": {
+        "body_far": {
+          "codec": "gzip",
+          "file": "mercedes_s_class_1999.orom",
+          "offset": 0,
+          "packed": 15107,
+          "sha256": "f4699daae11452fcbe9b55333ae1da3b29f6b6a0f27c140d851e167b1d4643d3",
+          "size": 76068
+        },
+        "body_near": {
+          "codec": "gzip",
+          "file": "mercedes_s_class_1999.orom",
+          "offset": 18377,
+          "packed": 29210,
+          "sha256": "c86b37b90d3493338199a06c133bf1b2178f8e535b78f8b4fddbe64bd039e7d4",
+          "size": 153552
+        },
+        "interior_near": {
+          "codec": "gzip",
+          "file": "mercedes_s_class_1999.orom",
+          "offset": 47587,
+          "packed": 4517,
+          "sha256": "8819097ed707195ff91a1a489d5ffed7bea826e7d3274cfd1856e55cd76df4fd",
+          "size": 32036
+        },
+        "wheel_far": {
+          "codec": "gzip",
+          "file": "mercedes_s_class_1999.orom",
+          "offset": 15107,
+          "packed": 3270,
+          "sha256": "1fb81d9001ae5e5ff5d95d1c1d9ea61d2258b6872d6dbbbf596eab79b5478ba7",
+          "size": 18240
+        },
+        "wheel_near": {
+          "codec": "gzip",
+          "file": "mercedes_s_class_1999.orom",
+          "offset": 52104,
+          "packed": 6251,
+          "sha256": "e78f4e1484385f12b0204bde4dd45775c2726a480b4d1871bc0a8be10aa2711a",
+          "size": 36908
+        }
+      },
+      "radius": 0.327,
+      "seat": [
+        -0.44149,
+        0.476,
+        0.187477
+      ]
+    },
+    "opel_astra_g": {
+      "files": {
+        "premium_far": {
+          "codec": "zstd",
+          "file": "astra_lod2.orom",
+          "offset": 0,
+          "packed": 265650,
+          "sha256": "6219fc8135f2a4611c3d0cbaeabbeb3ae95e4584e9772c6077096dae5f6dcf38",
+          "size": 599416
+        },
+        "premium_near": {
+          "codec": "zstd",
+          "file": "astra_lod1.orom",
+          "offset": 0,
+          "packed": 649928,
+          "sha256": "1fd5552dfc67d1d2f2f6d34199d9c7b221b5161f2e856fff107a4e4561a7ba3f",
+          "size": 1744484
+        }
+      },
+      "radius": 0.301,
+      "seat": [
+        -0.406742,
+        0.458,
+        -0.181514
+      ]
+    },
+    "toyota_prado_120": {
+      "files": {
+        "body_far": {
+          "codec": "gzip",
+          "file": "toyota_prado_120.orom",
+          "offset": 0,
+          "packed": 15187,
+          "sha256": "baa4f0889f6b3b183af8f033c155e9a3beb94cca19fa4362115c6336f172f3ee",
+          "size": 78012
+        },
+        "body_near": {
+          "codec": "gzip",
+          "file": "toyota_prado_120.orom",
+          "offset": 18449,
+          "packed": 29256,
+          "sha256": "50aa3e0de08341b05c29c819d7761ce6529276549a85e41bae78496a10abbc09",
+          "size": 156076
+        },
+        "interior_near": {
+          "codec": "gzip",
+          "file": "toyota_prado_120.orom",
+          "offset": 47705,
+          "packed": 5097,
+          "sha256": "04f8cbe8de6982b0b2d8db1ef67d9c8a0fa08ebe0257ebfb21b5b452c8662c2e",
+          "size": 34904
+        },
+        "wheel_far": {
+          "codec": "gzip",
+          "file": "toyota_prado_120.orom",
+          "offset": 15187,
+          "packed": 3262,
+          "sha256": "8f56d8ba40fe2ebfdcec262bae11232707c3ac9fec17361600e06fb6cd72d271",
+          "size": 18228
+        },
+        "wheel_near": {
+          "codec": "gzip",
+          "file": "toyota_prado_120.orom",
+          "offset": 52802,
+          "packed": 6259,
+          "sha256": "eba091ea870e0fd96f9240fe600f1dfa750334e879adad840c14a983df2c9129",
+          "size": 37240
+        }
+      },
+      "radius": 0.387,
+      "seat": [
+        -0.44625,
+        0.642,
+        0.108443
+      ]
+    },
+    "vaz_2106": {
+      "files": {
+        "body_far": {
+          "codec": "gzip",
+          "file": "vaz_2106.orom",
+          "offset": 0,
+          "packed": 16042,
+          "sha256": "ef314d59e9f6a26767bd0bc0312c589bd279db685e32e50e1489d05c47896d17",
+          "size": 80760
+        },
+        "body_near": {
+          "codec": "gzip",
+          "file": "vaz_2106.orom",
+          "offset": 19301,
+          "packed": 29928,
+          "sha256": "bdf4beb15a6a7c3790676a62cf4f2a731cd9b25176ed1aa9b5b094d71f5e4ee1",
+          "size": 157732
+        },
+        "interior_near": {
+          "codec": "gzip",
+          "file": "vaz_2106.orom",
+          "offset": 49229,
+          "packed": 4113,
+          "sha256": "17cae647403584a6cfc1ed9e7fd43d979113a6892b2aa48015f9416310d3092f",
+          "size": 28960
+        },
+        "wheel_far": {
+          "codec": "gzip",
+          "file": "vaz_2106.orom",
+          "offset": 16042,
+          "packed": 3259,
+          "sha256": "93a169caab1ea7287be5aa34250dbfc6c7d797c7a2c00fb68e3bc95245b82016",
+          "size": 18212
+        },
+        "wheel_near": {
+          "codec": "gzip",
+          "file": "vaz_2106.orom",
+          "offset": 53342,
+          "packed": 6145,
+          "sha256": "13fc678ec70d01eb871e8ec05485a48c2cbdd0cae9686db20661258a3f9da39e",
+          "size": 36536
+        }
+      },
+      "radius": 0.285,
+      "seat": [
+        -0.383418,
+        0.456,
+        -0.135804
+      ]
+    },
+    "vaz_2107": {
+      "files": {
+        "body_far": {
+          "codec": "gzip",
+          "file": "vaz_2107.orom",
+          "offset": 0,
+          "packed": 15423,
+          "sha256": "9dbdfcf27ec32a55726b36b12ee85ac0ffe68118e40eae40f24134648ece62e5",
+          "size": 77456
+        },
+        "body_near": {
+          "codec": "gzip",
+          "file": "vaz_2107.orom",
+          "offset": 18679,
+          "packed": 29475,
+          "sha256": "5b0368478845c5fd8fb1b6c7e009d08d78aeca346542c1a2949d57671e84d3ca",
+          "size": 155460
+        },
+        "interior_near": {
+          "codec": "gzip",
+          "file": "vaz_2107.orom",
+          "offset": 48154,
+          "packed": 4116,
+          "sha256": "e9876f1f2e3a287ba57a0302793c6aaa93242a76e622db7a60036b767f5beeac",
+          "size": 28956
+        },
+        "wheel_far": {
+          "codec": "gzip",
+          "file": "vaz_2107.orom",
+          "offset": 15423,
+          "packed": 3256,
+          "sha256": "9cd7d2a66dc83b79b42854d210dc9395f812d3bea835578b9e5bd55f8e2b8656",
+          "size": 18212
+        },
+        "wheel_near": {
+          "codec": "gzip",
+          "file": "vaz_2107.orom",
+          "offset": 52270,
+          "packed": 6142,
+          "sha256": "50fd0e9dbbb70802e355b673dc1479b97170758ef22f2b69ca215582a76a4044",
+          "size": 36536
+        }
+      },
+      "radius": 0.286,
+      "seat": [
+        -0.38556,
+        0.464,
+        -0.127419
+      ]
+    },
+    "vaz_2110": {
+      "files": {
+        "body_far": {
+          "codec": "gzip",
+          "file": "vaz_2110.orom",
+          "offset": 0,
+          "packed": 14382,
+          "sha256": "94cff2f64121713a5f623b5db04eeca6244ee4983d45b0d28c2f15ed716f7cf5",
+          "size": 71912
+        },
+        "body_near": {
+          "codec": "gzip",
+          "file": "vaz_2110.orom",
+          "offset": 17645,
+          "packed": 26799,
+          "sha256": "20b8667e0977dd248b45feb82ac803352289285fd39294d2653acd3132420f7c",
+          "size": 140224
+        },
+        "interior_near": {
+          "codec": "gzip",
+          "file": "vaz_2110.orom",
+          "offset": 44444,
+          "packed": 4694,
+          "sha256": "61bd66256e04c2acde0762f9877768fc926fef4595a930771ce6a16c3f062afe",
+          "size": 33012
+        },
+        "wheel_far": {
+          "codec": "gzip",
+          "file": "vaz_2110.orom",
+          "offset": 14382,
+          "packed": 3263,
+          "sha256": "f5e6bc617ced1ef1bd6c1ddda7fd342e69cd0ea3725b1a0cb2d948a2dc6fd254",
+          "size": 18212
+        },
+        "wheel_near": {
+          "codec": "gzip",
+          "file": "vaz_2110.orom",
+          "offset": 49138,
+          "packed": 6237,
+          "sha256": "5e58af3ff5668c01e12dc4045f0d3b38669214a485545fca6e8d85c3871830af",
+          "size": 36880
+        }
+      },
+      "radius": 0.289,
+      "seat": [
+        -0.39984,
+        0.453,
+        0.029351
+      ]
+    }
+  },
+  "palette_hex": {
+    "beige": "#b7a37e",
+    "black": "#272a2a",
+    "dark_blue": "#344763",
+    "dark_red": "#78453b",
+    "gray": "#747c7e",
+    "muted_green": "#536850",
+    "silver": "#adb2b7",
+    "white": "#dedbd0"
+  },
+  "schema": "orom.district.art/1"
+}
