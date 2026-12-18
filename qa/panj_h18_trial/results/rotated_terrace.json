@@ -1,0 +1,73 @@
+{
+  "authored_tree_centers_in_lot": [],
+  "authored_tree_centers_within_1m_of_access": [],
+  "bare_terrain_relief_m": 0.906448364257812,
+  "continuous_walk_ticks": 1256,
+  "continuous_waypoints_passed": [
+    "slope_ramp_toe",
+    "road_to_yard",
+    "outside_gate",
+    "inside_gate",
+    "yard",
+    "porch",
+    "entered_house",
+    "hall",
+    "elder_door",
+    "elder_bedroom"
+  ],
+  "fitted_overlay": true,
+  "flush_gate_landing_m": 1.6,
+  "gate_threshold_above_bare_terrain_m": 0.502820281982423,
+  "last_capsule_center": [
+    -124.473556518555,
+    47.3591842651367,
+    1102.09069824219
+  ],
+  "max_gap_below_slab_underside_m": 0.722968475341794,
+  "max_ground": 46.3738250732422,
+  "min_ground": 45.4673767089844,
+  "min_ground_overlap_m": 0.0600000000000023,
+  "missing_terrain_rays": 0,
+  "npc_traffic_verified": false,
+  "plinth_thickness_m": 0.782968475341797,
+  "ramp_aligned_to_road": false,
+  "ramp_crossing_grade": 0.037359745319073,
+  "ramp_run_m": 10.4,
+  "ramp_width_m": 1.6,
+  "road_id": "valley",
+  "road_to_gate_avg_grade": -0.00739491142156812,
+  "road_to_gate_max_grade": 0.0255781056147436,
+  "road_to_gate_plan_m": 39.2152481079102,
+  "road_to_toe_approach_m": 35.09228515625,
+  "road_to_toe_avg_grade": -0.00412382251040087,
+  "road_to_toe_max_native_grade": 0.0280145125158274,
+  "road_y": 46.2655181884766,
+  "sample_grid_m": 0.5,
+  "sampled_terrain_rays_total": 3303,
+  "site_adopted": false,
+  "slab_fully_supported_with_5cm_tolerance": false,
+  "terrace_overlay": true,
+  "terrain_samples": 3215,
+  "tree_centers_within_2m_of_fitted_access": [
+    [
+      -129.983993530273,
+      1071.99694824219
+    ],
+    [
+      -121.476600646973,
+      1061.19909667969
+    ]
+  ],
+  "trial_house_origin": [
+    -121.560028076172,
+    46.4483451843262,
+    1099.07055664062
+  ],
+  "world_aabb_xz": [
+    -137.059112548828,
+    1074.80480957031,
+    -105.423133850098,
+    1110.82409667969
+  ],
+  "yaw_rad": 0.240526037038292
+}

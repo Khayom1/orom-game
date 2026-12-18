@@ -24,7 +24,7 @@ with TemporaryDirectory(prefix='orom-panj-h18-') as temp:
     (root/'qa').mkdir();(root/'results').mkdir()
     for rel in ['game/rural_layout.gd','game/shore.gd','game/village_layout.gd','game/world_stream.gd','shaders/rural_terrain.gdshader','shaders/terrain_quality_projection.gdshaderinc','assets/panj_housing/H18/house.tscn','assets/panj_housing/H18/distance.gd','assets/panj_housing/H18/homestead.glb']:
         dest=root/rel;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(game/rel,dest)
-    for name in ['h18_terrain.gd','survey.gd']:shutil.copyfile(home/name,root/'qa'/name)
+    for name in ['h18_terrain.gd','survey.gd','survey_rotated.gd']:shutil.copyfile(home/name,root/'qa'/name)
     subprocess.run([sys.executable,str(home/'copy_sampler.py'),str(game/'game/rural_world.gd')],cwd=root,check=True)
     (root/'project.godot').write_text('config_version=5\n[application]\nconfig/name="OROM H18 QA"\n[physics]\n3d/physics_engine="GodotPhysics3D"\n[rendering]\nrenderer/rendering_method="mobile"\n')
     def call(label,*args):
@@ -33,12 +33,12 @@ with TemporaryDirectory(prefix='orom-panj-h18-') as temp:
         if proc.returncode or 'SCRIPT ERROR:' in proc.stdout or 'ERROR:' in proc.stdout:
             raise RuntimeError('Read '+str(out/(label+'.log')))
     call('import','--editor','--import','--quit')
-    for name,flags in [('initial',[]),('screened',['--','--screen'])]:
-        call(name+'_survey','-s','qa/survey.gd',*flags)
+    for name,flags in [('initial',[]),('screened',['--','--screen']),('rotated',['--','--screen'])]:
+        call(name+'_survey','-s','qa/survey_rotated.gd' if name=='rotated' else 'qa/survey.gd',*flags)
         shutil.copyfile(root/'results/survey.json',out/(name+'_survey.json'))
-        for fit,extra in [('bare',[]),('fitted',['--','--fitted'])]:
+        for fit,extra in [('bare',[]),('fitted',['--','--fitted'])]+([('terrace',['--','--terrace']),('aligned',['--','--aligned'])] if name=='rotated' else []):
             call(name+'_'+fit,'--fixed-fps','60','-s','qa/h18_terrain.gd',*extra)
-            path=root/'results'/('stream_trial_fitted.json' if extra else 'stream_trial.json')
+            path=root/'results'/(('stream_trial_'+fit+'.json') if extra else 'stream_trial.json')
             shutil.copyfile(path,out/(name+'_'+fit+'.json'))
             data=json.loads(path.read_text())
             print(name,fit,len(data['continuous_waypoints_passed']),data.get('blocked_at','all reached'),'road-to-bed waypoints; site adopted:',data['site_adopted'])

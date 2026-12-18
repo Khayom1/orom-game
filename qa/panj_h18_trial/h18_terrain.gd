@@ -85,7 +85,11 @@ func run():
 					approach_conflicts.append([c.x,c.z])
 	summary.merge({"road_to_gate_plan_m":length,"road_to_gate_max_grade":road_grade_max,"road_to_gate_avg_grade":(last_y-road_y)/length,"world_aabb_xz":[bounds_xz.position.x,bounds_xz.position.y,bounds_xz.end.x,bounds_xz.end.y],"authored_tree_centers_in_lot":conflicts,"authored_tree_centers_within_1m_of_access":approach_conflicts,"npc_traffic_verified":false,"sampled_terrain_rays_total":probes})
 	if missed!=0:finish(3);return
-	var fitted:=OS.get_cmdline_user_args().has("--fitted")
+	var diagonal:=OS.get_cmdline_user_args().has("--aligned")
+	var terrace:=OS.get_cmdline_user_args().has("--terrace") or diagonal
+	var ramp_road_waypoint:=Vector3.ZERO
+	var ramp_slope_waypoint:=Vector3.ZERO
+	var fitted:=OS.get_cmdline_user_args().has("--fitted") or terrace
 	summary["fitted_overlay"]=fitted
 	if fitted:
 		var base:=Node3D.new();base.transform=pose;root.add_child(base)
@@ -97,26 +101,61 @@ func run():
 		var fm:=MeshInstance3D.new();var bm:=BoxMesh.new();bm.size=box.size;fm.mesh=bm;fm.position=fc.position
 		var stone:=StandardMaterial3D.new();stone.albedo_color=Color("#a7997e");fm.material_override=stone;fill.add_child(fm)
 		# Real walkable, removable capped approach from native ground to the authored pedestrian path.
-		var z0:=-24.20;var z1:=-20.85
-		var startp:=point(pose,-.18,z0)
+		var z0:=-32.45 if terrace else -24.20;var z1:=-22.05 if terrace else -20.85
+		var normal:=Vector2(0,1)
+		var peak:=Vector2(-.18,z1)
+		if diagonal:
+			var fromroad:Vector3=pose.affine_inverse()*road
+			normal=(peak-Vector2(fromroad.x,fromroad.z)).normalized()
+		var right:=Vector2(normal.y,-normal.x)
+		var rootxz:=peak+normal*(z0-z1)
+		var startp:=point(pose,rootxz.x,rootxz.y)
+		ramp_road_waypoint=startp;ramp_slope_waypoint=point(pose, peak.x-normal.x*2.0, peak.y-normal.y*2.0)
 		var entry_h:=terrain_hit(Vector2(startp.x,startp.z))-mid.y-.025
 		var top_h:=.036
 		var corners:=PackedVector3Array()
 		for z in [z0,z1]:
 			for x in [-.98,.62]:
-				corners.append(Vector3(x,entry_h if z==z0 else top_h,z));corners.append(Vector3(x,entry_h-.17,z))
+				var w:Vector2=peak+right*(x+.18)+normal*(z-z1)
+				corners.append(Vector3(w.x,entry_h if z==z0 else top_h,w.y));corners.append(Vector3(w.x,entry_h-.17,w.y))
 		var hull:=ConvexPolygonShape3D.new();hull.points=corners
 		var rc:=CollisionShape3D.new();rc.shape=hull;fill.add_child(rc)
 		var rm:=MeshInstance3D.new();rm.mesh=build_ramp(corners);rm.material_override=stone;fill.add_child(rm)
 		summary["plinth_thickness_m"]=underside-bottom;summary["min_ground_overlap_m"]=low-(mid.y+bottom)
 		summary["ramp_crossing_grade"]=(top_h-entry_h)/(z1-z0);summary["ramp_width_m"]=1.6
 	
+		if terrace:
+			var landing:=CollisionShape3D.new();var lshape:=BoxShape3D.new()
+			lshape.size=Vector3(1.60, .15, 1.60);landing.shape=lshape
+			landing.position=Vector3(-.18, top_h-.075,z1+.80);fill.add_child(landing)
+			var lm:=MeshInstance3D.new();var lb:=BoxMesh.new();lb.size=lshape.size;lm.mesh=lb
+			lm.position=landing.position;lm.material_override=stone;fill.add_child(lm)
+			var toe:=Vector2(startp.x,startp.z)
+			var track_len:=a.distance_to(toe);var n:=ceili(track_len/.45)
+			var y_previous:=road_y;var steepest:=0.
+			for k in range(1,n+1):
+				var pk:=a.lerp(toe,k/float(n));var yk:=terrain_hit(pk)
+				steepest=maxf(steepest, absf(yk-y_previous)/(track_len/n));y_previous=yk
+			var near_path:Array=[]
+			var cap:=point(pose,peak.x,peak.y);var capxz:=Vector2(cap.x,cap.z)
+			var rect:=Rect2(a, Vector2.ZERO).expand(b).expand(toe).expand(capxz).grow(3)
+			for ix in range(floori(rect.position.x/64.),floori(rect.end.x/64.)+1):
+				for iz in range(floori(rect.position.y/64.),floori(rect.end.y/64.)+1):
+					var origin:=Vector3((ix+.5)*64.,0,(iz+.5)*64.)
+					var sd=Sampler.new(Vector2i(ix,iz),origin);sd.prepare(0)
+					for tree in sd.trees:
+						var w:Vector3=origin+tree.origin;var q:=Vector2(w.x,w.z)
+						if minf(Geometry2D.get_closest_point_to_segment(q,a,toe).distance_to(q),minf(Geometry2D.get_closest_point_to_segment(q,toe,capxz).distance_to(q),Geometry2D.get_closest_point_to_segment(q,capxz,b).distance_to(q)))<2.:near_path.append([q.x,q.y])
+			summary.merge({"ramp_run_m":z1-z0,"flush_gate_landing_m":1.6,"road_to_toe_approach_m":track_len,"road_to_toe_max_native_grade":steepest,"road_to_toe_avg_grade":(y_previous-road_y)/track_len,"tree_centers_within_2m_of_fitted_access":near_path,"terrace_overlay":true,"ramp_aligned_to_road":diagonal})
+
 	var home:Node3D=Home.instantiate();home.transform=pose;root.add_child(home)
 	actor=CharacterBody3D.new();actor.floor_snap_length=.2
 	var shape:=CollisionShape3D.new();var capsule:=CapsuleShape3D.new();capsule.radius=.28;capsule.height=1.64;shape.shape=capsule;actor.add_child(shape);root.add_child(actor)
 	actor.position=Vector3(road.x,road_y+.86,road.z)
 	var route:=[point(pose,-.18,-24),point(pose,-.18,-22),point(pose,-.18,-20.7),point(pose,0,-10),point(pose,0,-8.1),point(pose,0,-5.3),point(pose,0,.14),point(pose,-3.55,.14),point(pose,-3.55,2.28)]
 	var labels:=["road_to_yard","outside_gate","inside_gate","yard","porch","entered_house","hall","elder_door","elder_bedroom"]
+	if terrace:
+		route[0]=ramp_slope_waypoint;route.insert(0,ramp_road_waypoint);labels.insert(0,"slope_ramp_toe")
 	var passed:Array=[]
 	for i in route.size():
 		if await go(route[i]):
@@ -145,6 +184,6 @@ func go(pos:Vector3)->bool:
 	return false
 func finish(code:int):
 	print(JSON.stringify(summary))
-	var f:=FileAccess.open(("res://results/stream_trial_fitted.json" if OS.get_cmdline_user_args().has("--fitted") else "res://results/stream_trial.json"),FileAccess.WRITE);f.store_string(JSON.stringify(summary,"  "))
+	var f:=FileAccess.open(("res://results/stream_trial_aligned.json" if OS.get_cmdline_user_args().has("--aligned") else ("res://results/stream_trial_terrace.json" if OS.get_cmdline_user_args().has("--terrace") else ("res://results/stream_trial_fitted.json" if OS.get_cmdline_user_args().has("--fitted") else "res://results/stream_trial.json"))),FileAccess.WRITE);f.store_string(JSON.stringify(summary,"  "))
 	if is_instance_valid(terrain):terrain.shutdown()
 	quit(code)
