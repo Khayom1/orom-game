@@ -53,6 +53,7 @@ var _conversation_id := 0
 var _chat_content: VBoxContainer
 var _chat_scroll: ScrollContainer
 var _call_banner: Control
+var _district_ping: Label
 var _calc_display: Label
 var _calc_expression := ""
 var _calc_just_evaluated := false
@@ -141,6 +142,9 @@ func _icon(parent: Node, id: String, at: Vector2, label := true, action: Callabl
 	button.ignore_texture_size = true
 	button.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
 	button.texture_normal = _icons.get(id,_icons.folder)
+	if phone.is_district():
+		if id=="phone":button.name="DistrictPhoneHomeApp"
+		if id=="contacts":button.name="DistrictContactsHomeApp"
 	button.focus_mode = Control.FOCUS_NONE
 	parent.add_child(button)
 	button.pressed.connect(action if action.is_valid() else func(): open_app(id))
@@ -159,13 +163,13 @@ func _clear() -> void:
 	_map=null; _camera_preview=null; _music_play=null; _media_picture=null; _calc_display=null
 	_video_play=null;_video_progress=null
 	_stopwatch_label=null; _breath_label=null; _breath_orb=null; _note_editor=null
-	_chat_content=null; _record_label=null; _call_banner=null
+	_chat_content=null; _record_label=null; _call_banner=null; _district_ping=null
 	phone.gallery_stop()
 
 func _status(dark := false) -> void:
 	var color := Color.WHITE if dark else INK
 	status_time=_label(chrome,phone.world_time(),Rect2(28,8,100,45),22,color)
-	status_connection=_label(chrome,"LAN" if phone.connected() else "",Rect2(310,8,56,45),17,color,true)
+	status_connection=_label(chrome,_connection_caption(),Rect2(281,8,89,45),17,color,true)
 	status_battery=_label(chrome,phone.battery_text(),Rect2(375,13,69,33),18,color,true)
 	_panel(chrome,Rect2(373,15,72,29),Color(0.5,0.6,0.7,0.13),14)
 	var shade := _button(chrome,"",Rect2(123,0,180,56),show_quick,Color.TRANSPARENT)
@@ -591,17 +595,21 @@ func _settings() -> void:
 	_setting_slider(box,"Равшанӣ",float(phone.store.settings.brightness),0.2,phone.set_brightness)
 	_setting_slider(box,"Мусиқӣ",float(phone.store.settings.volume),0.0,phone.set_volume)
 	_setting_button(box,"Хомӯш кардани экран",func():phone.set_screen(false))
-	_setting_title(box,"Дӯстон дар Wi-Fi / Hotspot")
-	var info:=Label.new(); info.custom_minimum_size=Vector2(413,76);info.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
-	info.text=phone.lan_status_text();info.add_theme_font_size_override("font_size",19);box.add_child(info)
-	var name:=LineEdit.new();name.placeholder_text="Номи шумо";name.text=str(phone.store.settings.display_name);name.custom_minimum_size=Vector2(415,56)
-	name.add_theme_font_size_override("font_size",22);box.add_child(name)
-	name.text_changed.connect(func(value:String):phone.store.settings.display_name=value.left(24);phone.store.save())
-	_setting_button(box,"Кушодани ҷаҳон (Host)",func():phone.host_lan();open_app("settings"))
-	var address:=LineEdit.new();address.placeholder_text="IP: 192.168.x.x";address.custom_minimum_size=Vector2(415,56);address.add_theme_font_size_override("font_size",22);box.add_child(address)
-	_setting_button(box,"Пайваст шудан (Join)",func():phone.join_lan(address.text);open_app("settings"))
-	_setting_button(box,"Қатъи пайвастшавӣ",func():phone.leave_lan();open_app("settings"))
-	_setting_button(box,"Ҷойгиршавӣ: "+("муштарак" if phone.sharing_location() else "махфӣ"),func():phone.toggle_location_sharing();open_app("settings"))
+	if phone.is_district():
+		_setting_title(box,"Бозӣ бо дӯст")
+		_setting_button(box,"Тамосҳои бозӣ",func():open_app("contacts"))
+	else:
+		_setting_title(box,"Дӯстон дар Wi-Fi / Hotspot")
+		var info:=Label.new(); info.custom_minimum_size=Vector2(413,76);info.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+		info.text=phone.lan_status_text();info.add_theme_font_size_override("font_size",19);box.add_child(info)
+		var name:=LineEdit.new();name.placeholder_text="Номи шумо";name.text=str(phone.store.settings.display_name);name.custom_minimum_size=Vector2(415,56)
+		name.add_theme_font_size_override("font_size",22);box.add_child(name)
+		name.text_changed.connect(func(value:String):phone.store.settings.display_name=value.left(24);phone.store.save())
+		_setting_button(box,"Кушодани ҷаҳон (Host)",func():phone.host_lan();open_app("settings"))
+		var address:=LineEdit.new();address.placeholder_text="IP: 192.168.x.x";address.custom_minimum_size=Vector2(415,56);address.add_theme_font_size_override("font_size",22);box.add_child(address)
+		_setting_button(box,"Пайваст шудан (Join)",func():phone.join_lan(address.text);open_app("settings"))
+		_setting_button(box,"Қатъи пайвастшавӣ",func():phone.leave_lan();open_app("settings"))
+		_setting_button(box,"Ҷойгиршавӣ: "+("муштарак" if phone.sharing_location() else "махфӣ"),func():phone.toggle_location_sharing();open_app("settings"))
 	_setting_title(box,"Галерея ва маълумот")
 	_setting_button(box,"Галерея · %.1f / 96 МиБ"%(phone.store.storage_bytes()/1048576.0),func():open_app("gallery"))
 	var notice:=Label.new();notice.custom_minimum_size=Vector2(413,132);notice.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
@@ -684,6 +692,9 @@ func _flashlight() -> void:
 	_button(content,"Хомӯш" if phone.flashlight_enabled else "Равшан",Rect2(85,631,310,85),func():phone.toggle_flashlight();open_app("flashlight"),Color("dce7f1"),29)
 
 func _contacts() -> void:
+	if phone.is_district():
+		_district_contacts(false)
+		return
 	var peers: Array[Dictionary]=phone.contacts()
 	if peers.is_empty():
 		_paragraph(content,"Дӯсти пайвастшуда нест. Аз Танзимот ҷаҳон кушоед ё бо IP-и маҳаллӣ ҳамроҳ шавед.",Rect2(43,235,394,250),27)
@@ -698,6 +709,10 @@ func _contacts() -> void:
 		_button(card,"◎",Rect2(289,60,119,45),func():phone.share_location(int(peer.peer_id)),Color("f0e9db"),25)
 
 func _messages() -> void:
+	if phone.is_district():
+		_paragraph(content,"Дар Ёзғанд–Панҷ ҳоло бо занги овозӣ суҳбат кардан мумкин аст.",Rect2(43,235,394,150),24)
+		_button(content,"Кушодани Зангҳо",Rect2(60,440,360,67),func():open_app("phone"),Color("dcebe4"),22)
+		return
 	if _conversation_id==0:
 		var peers: Array[Dictionary]=phone.contacts()
 		if peers.is_empty():
@@ -735,6 +750,9 @@ func _chat_rebuild() -> void:
 	if is_instance_valid(_chat_scroll):_chat_scroll.scroll_vertical=int(_chat_scroll.get_v_scroll_bar().max_value)
 
 func _calls() -> void:
+	if phone.is_district():
+		_district_calls()
+		return
 	var state:String=phone.call_state()
 	if state in ["incoming","outgoing","active"]:
 		_label(content,phone.peer_name(phone.call_peer_id()),Rect2(40,218,400,88),39,INK,true)
@@ -750,6 +768,52 @@ func _calls() -> void:
 			var item:Dictionary=history[i]
 			var state_text: String={"ended":"Анҷом ёфт","rejected":"Рад шуд","unavailable":"Дастрас нест","active":"Пайваст шуд","outgoing":"Баромад","incoming":"Воридотӣ"}.get(str(item.state),"Занг")
 			_label(content,str(item.name)+"  ·  "+state_text,Rect2(29,321+i*76,422,66),22)
+
+func _district_contacts(from_phone:bool) -> void:
+	if not phone.connected():
+		_paragraph(content,"Ҳамроҳи пайвастшуда нест. Барои занг аз менюи асосӣ «Бо дӯст бозӣ кардан»-ро интихоб кунед.",Rect2(43,183,394,156),25)
+		return
+	_panel(content,Rect2(25,163,430,270),Color.WHITE,25)
+	_label(content,"Дӯсти бозӣ",Rect2(48,178,383,65),32)
+	_district_ping=_label(content,"",Rect2(49,250,379,58),22,Color("566e84"))
+	var action := "Занг задан" if phone.call_state()=="idle" else "Ба занг гузаштан"
+	_button(content,action,Rect2(48,327,384,78),_district_dial,Color("c9e9d5"),25).name="DistrictPhoneDial" if from_phone else "DistrictContactDial"
+	_refresh_district_latency()
+
+func _district_dial() -> void:
+	if phone.call_state()=="idle":phone.call_peer(1)
+	open_app.call_deferred("phone")
+
+func _district_calls() -> void:
+	var state:String=phone.call_state()
+	if state=="idle":
+		_district_contacts(true)
+	else:
+		_panel(content,Rect2(25,164,430,485),Color.WHITE,27)
+		_label(content,"Дӯсти бозӣ",Rect2(38,210,404,73),37,INK,true)
+		var labels := {"incoming":"Занги воридотӣ","outgoing":"Занг рафта истодааст…","active":"Занги овозӣ · Wi-Fi"}
+		_label(content,str(labels.get(state,"Занг")),Rect2(36,299,408,65),26,Color("566e84"),true)
+		_district_ping=_label(content,"",Rect2(40,380,400,52),22,Color("566e84"),true)
+		if state=="incoming":
+			_button(content,"Қабул",Rect2(44,510,176,80),phone.accept_call,Color("c9e9d5"),26).name="DistrictPhoneAnswer"
+			_button(content,"Рад",Rect2(260,510,176,80),phone.end_call,Color("f3cbd0"),26).name="DistrictPhoneReject"
+		else:
+			_button(content,"Қатъи занг",Rect2(57,547,366,74),phone.end_call,Color("f3cbd0"),24).name="DistrictPhoneEnd"
+			if state=="active":
+				var mute := _button(content,"",Rect2(42,451,396,81),func():
+					phone.toggle_district_mute()
+					open_app.call_deferred("phone"),Color("dfeaf0"),21)
+				mute.name="DistrictPhoneMute"
+				mute.text="Микрофон: хомӯш" if phone.district_muted() else "Микрофон: фаъол"
+		_refresh_district_latency()
+	if not phone.district_voice_status.is_empty():
+		_paragraph(content,phone.district_voice_status,Rect2(43,680,394,143),21,Color("53697b"))
+
+func _refresh_district_latency() -> void:
+	if not is_instance_valid(_district_ping):return
+	var ms:int=phone.district_ping()
+	_district_ping.name="DistrictPhonePing"
+	_district_ping.text=("Таъхир: %d мс" % ms) if ms>=0 else "Таъхир чен мешавад…"
 
 func _memory() -> void:
 	_memory_cards.clear()
@@ -848,7 +912,8 @@ func _refresh_live() -> void:
 	if is_instance_valid(_fleet_page): _fleet_page.refresh()
 	if is_instance_valid(status_time):status_time.text=phone.world_time()
 	if is_instance_valid(status_battery):status_battery.text=phone.battery_text()
-	if is_instance_valid(status_connection):status_connection.text="LAN" if phone.connected() else ""
+	if is_instance_valid(status_connection):status_connection.text=_connection_caption()
+	_refresh_district_latency()
 	for field in _clock_fields:
 		if is_instance_valid(field):field.text=phone.world_time()
 	for field in _battery_fields:
@@ -864,6 +929,11 @@ func _refresh_live() -> void:
 	if is_instance_valid(_music_play):
 		_music_play.text="Ⅱ" if phone.music_playing() else "▷"
 		_music_progress.text="%02d:%02d / %02d:%02d"%[int(phone.music_position())/60,int(phone.music_position())%60,int(phone.music_length())/60,int(phone.music_length())%60]
+
+func _connection_caption() -> String:
+	if not phone.connected():return ""
+	var ms:int=phone.district_ping()
+	return ("%d мс" % ms) if ms>=0 else "LAN"
 
 func network_changed() -> void:
 	if current_app=="messages" and _conversation_id!=0:_chat_rebuild()

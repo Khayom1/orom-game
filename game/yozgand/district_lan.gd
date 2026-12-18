@@ -6,10 +6,23 @@ signal lobby_ready(can_start: bool)
 signal game_requested()
 signal peers_ready()
 signal session_ended(reason: String)
+signal call_state_changed(state:String)
+signal call_status_changed(message:String)
+signal ping_changed(ms:int)
+
+const Voice = preload("res://game/yozgand/district_lan_voice.gd")
+const CALL_OFFER := 1
+const CALL_ACCEPT := 2
+const CALL_DECLINE := 3
+const CALL_END := 4
+const CALL_MUTED := 5
+const CALL_UNMUTED := 6
+const CALL_RING_MS := 24000
+const ANDROID_MIC := "android.permission.RECORD_AUDIO"
 
 const Avatar = preload("res://game/character_visual.gd")
 const PORT := 27842
-const VERSION := "orom-panj-yozgand/1"
+const VERSION := "orom-panj-yozgand/2"
 const INTERVAL := 0.08 # At most 12.5 pose messages/sec, not a physics stream.
 const CONNECT_MS := 15000
 const LOAD_MS := 120000
@@ -23,6 +36,27 @@ var phase := "idle"
 var remote_actor:Node3D
 var remote_visual:Node3D
 var received_snapshots := 0
+var voice:Node
+var call_state := "idle"
+var call_muted := false
+var voice_sent_packets := 0
+var voice_received_packets := 0
+var _call_id := 0
+var _ring_timeout := 0
+var _last_offer := -10000
+var _permission_for := 0
+var _permission_due := 0
+var _peer_muted := false
+var _voice_seq_out := 0
+var _voice_seq_in := 0
+var _voice_previous_ms := 0
+var _voice_quota := 7.0
+var _ping := -1
+var _ping_last := -1
+var _ping_echo_last := -10000
+var _ping_next := 0
+var _ping_token := 0
+var _ping_started_us := 0
 var _api:SceneMultiplayer
 var _enet:ENetMultiplayerPeer
 var _friend := 0
@@ -48,6 +82,11 @@ var _facing := 0.0
 var _flags := 0
 
 func _ready() -> void:
+	voice=Voice.new()
+	voice.name="DistrictPhoneVoice"
+	add_child(voice)
+	voice.packet_ready.connect(_send_voice)
+	get_tree().on_request_permissions_result.connect(_voice_permission_answered)
 	_api = SceneMultiplayer.new()
 	_api.allow_object_decoding = false
 	_api.server_relay = false
@@ -121,6 +160,9 @@ func _begin_transport(peer:ENetMultiplayerPeer,side:String,stage:String) -> void
 	set_process(true)
 
 func leave() -> void:
+	_reset_call()
+	_reset_ping()
+	_last_offer=-10000
 	role=""; phase="idle"; _bound_address=""; _friend=0; _compatible=false
 	_mounted=false; _other_mounted=false; _until=0
 	_rx_time=-1; _rx_seq=-1; _tx_seq=0; _tx_time=0.0; received_snapshots=0
@@ -247,6 +289,7 @@ func _process(delta:float) -> void:
 		else: _end("Пайваст қатъ шуд. Аз меню дубора кӯшиш кун.")
 		return
 	if phase!="playing" or not is_instance_valid(_actor) or not is_instance_valid(remote_actor): return
+	_tick_phone(now)
 	_tx_time+=delta
 	if _tx_time>=INTERVAL:
 		_tx_time=0.0
@@ -343,3 +386,216 @@ func _accept_car(seq:int,p:Vector3,yaw:float,v:Vector3,flags:int,rpm:float,load_
 	if _world.has_method("valid_visit_position") and not bool(_world.call("valid_visit_position",p)): return
 	_fleet.call("apply_peer_car_state",{"position":p,"yaw":wrapf(yaw,-PI,PI),"velocity":v,"active":bool(flags&1),"engine":bool(flags&2),"rpm":rpm,"load":load_value})
 	_car_rx_ms=now; _car_rx_seq=seq; received_car_snapshots+=1
+
+# Phone calls use the existing one-friend connection. The phone never dials a
+# real number, address, chat room or public service.
+func phone_ready() -> bool:
+	return phase=="playing" and _compatible and _friend>0 and is_instance_valid(_enet) and _enet.get_connection_status()==MultiplayerPeer.CONNECTION_CONNECTED
+
+func phone_ping_ms() -> int:
+	return _ping if phone_ready() else -1
+
+func dial() -> bool:
+	if not phone_ready() or call_state!="idle":return false
+	call_status_changed.emit("")
+	_call_id=(randi() & 0x3fffffff)+1
+	_ring_timeout=Time.get_ticks_msec()+CALL_RING_MS
+	_set_call_state("outgoing")
+	_call_wire.rpc_id(_friend,_call_id,CALL_OFFER)
+	return true
+
+func call_answer(accept:bool) -> bool:
+	if not phone_ready() or call_state!="incoming":return false
+	_call_wire.rpc_id(_friend,_call_id,CALL_ACCEPT if accept else CALL_DECLINE)
+	if accept:_begin_call()
+	else:_reset_call()
+	return true
+
+func call_hangup() -> void:
+	if phone_ready() and _call_id>0 and call_state!="idle":
+		_call_wire.rpc_id(_friend,_call_id,CALL_END)
+	_reset_call()
+
+func call_set_muted(muted:bool) -> void:
+	if call_state!="active" or muted==call_muted:return
+	call_muted=muted
+	_permission_for=0
+	_permission_due=0
+	if muted:
+		voice.capture(false)
+		if phone_ready():_call_wire.rpc_id(_friend,_call_id,CALL_MUTED)
+		call_status_changed.emit("Микрофон хомӯш аст.")
+	else:
+		call_status_changed.emit("")
+		_enable_mic_if_allowed()
+	call_state_changed.emit(call_state)
+
+func _good_phone_sender() -> bool:
+	return phone_ready() and _api.get_remote_sender_id()==_friend
+
+@rpc("any_peer","call_remote","reliable",0)
+func _call_wire(id:int, op:int) -> void:
+	if not _good_phone_sender() or id<=0 or id>0x40000000:return
+	if op==CALL_OFFER:
+		var now:=Time.get_ticks_msec()
+		if now-_last_offer<1100:return
+		_last_offer=now
+		# Simultaneous outgoing calls: host's offer wins. The guest still
+		# explicitly answers because its previous ID was a different call.
+		if call_state=="outgoing" and role=="guest":_reset_call()
+		if call_state!="idle":return
+		_call_id=id
+		_ring_timeout=now+CALL_RING_MS
+		call_status_changed.emit("")
+		_set_call_state("incoming")
+		return
+	if _call_id!=id:return
+	match op:
+		CALL_ACCEPT:
+			if call_state=="outgoing":_begin_call()
+		CALL_DECLINE:
+			if call_state=="outgoing":
+				_reset_call()
+				call_status_changed.emit("Дӯст зангро рад кард.")
+		CALL_END:
+			if call_state!="idle":
+				_reset_call()
+				call_status_changed.emit("Занг анҷом ёфт.")
+		CALL_MUTED,CALL_UNMUTED:
+			if call_state=="active":
+				_peer_muted=(op==CALL_MUTED)
+				voice.receive_mute(_peer_muted)
+
+func _begin_call() -> void:
+	_ring_timeout=0
+	_voice_seq_out=0
+	_voice_seq_in=0
+	_peer_muted=false
+	_voice_quota=7.0
+	_voice_previous_ms=Time.get_ticks_msec()
+	voice_sent_packets=0
+	voice_received_packets=0
+	call_muted=false
+	voice.start()
+	_set_call_state("active")
+	_enable_mic_if_allowed()
+
+func _set_call_state(state:String) -> void:
+	if call_state==state:return
+	call_state=state
+	if is_instance_valid(voice):
+		voice.ring(state if state=="incoming" or state=="outgoing" else "")
+	call_state_changed.emit(state)
+
+func _reset_call() -> void:
+	_call_id=0
+	_ring_timeout=0
+	_permission_due=0
+	_permission_for=0
+	_peer_muted=false
+	call_muted=false
+	_voice_seq_out=0
+	_voice_seq_in=0
+	if is_instance_valid(voice):voice.stop()
+	_set_call_state("idle")
+
+func _enable_mic_if_allowed() -> void:
+	if call_state!="active" or call_muted or not phone_ready():return
+	if OS.get_name()=="Android" and ANDROID_MIC not in OS.get_granted_permissions():
+		_permission_for=_call_id
+		_permission_due=Time.get_ticks_msec()+18000
+		call_status_changed.emit("Барои суҳбат ба микрофон иҷозат деҳ.")
+		if OS.request_permission(ANDROID_MIC):_voice_permission_answered(ANDROID_MIC,true)
+		return
+	_mic_ready()
+
+func _mic_ready() -> void:
+	if call_state!="active" or call_muted or not phone_ready():return
+	voice.capture(true)
+	_call_wire.rpc_id(_friend,_call_id,CALL_UNMUTED)
+	call_status_changed.emit("")
+
+func _voice_permission_answered(permission:String,granted:bool) -> void:
+	if permission!=ANDROID_MIC or _permission_for==0 or _permission_for!=_call_id or call_state!="active":return
+	_permission_for=0
+	_permission_due=0
+	if granted and ANDROID_MIC in OS.get_granted_permissions():_mic_ready()
+	else:_deny_mic()
+
+func _deny_mic() -> void:
+	_permission_for=0
+	_permission_due=0
+	if call_state!="active":return
+	call_muted=true
+	voice.capture(false)
+	if phone_ready():_call_wire.rpc_id(_friend,_call_id,CALL_MUTED)
+	call_status_changed.emit("Дастрасии микрофон нест. Ҳоло танҳо садои дӯстатро мешунавӣ.")
+	call_state_changed.emit(call_state)
+
+func _notification(what:int) -> void:
+	# Never keep the hardware capturing if Android backgrounds OROM. A
+	# permission dialog can pause the app before capture exists.
+	if what==NOTIFICATION_APPLICATION_PAUSED and call_state=="active" and _permission_for==0:
+		call_set_muted(true)
+
+func _send_voice(data:PackedByteArray) -> void:
+	if call_state!="active" or call_muted or _permission_for!=0 or not phone_ready() or data.size()!=Voice.BYTES:return
+	_voice_seq_out+=1
+	_phone_pcm.rpc_id(_friend,_call_id,_voice_seq_out,data)
+	voice_sent_packets+=1
+
+@rpc("any_peer","call_remote","unreliable_ordered",3)
+func _phone_pcm(id:int,seq:int,data:PackedByteArray) -> void:
+	if not _good_phone_sender() or call_state!="active" or id!=_call_id or _peer_muted or seq<=_voice_seq_in or data.size()!=Voice.BYTES:return
+	var now:=Time.get_ticks_msec()
+	_voice_quota=minf(7.0,_voice_quota+clampf((now-_voice_previous_ms)*0.060,0.0,7.0))
+	_voice_previous_ms=now
+	if _voice_quota<1.0:return
+	_voice_quota-=1.0
+	_voice_seq_in=seq
+	voice.receive(seq,data)
+	voice_received_packets+=1
+
+func _tick_phone(now:int) -> void:
+	if _ring_timeout>0 and now>=_ring_timeout:
+		call_hangup()
+		call_status_changed.emit("Ба занг ҷавоб надоданд.")
+	if _permission_due>0:
+		if ANDROID_MIC in OS.get_granted_permissions():_voice_permission_answered(ANDROID_MIC,true)
+		elif now>=_permission_due:_deny_mic()
+	if _ping_last>=0 and now-_ping_last>5000:_set_ping(-1)
+	if now>=_ping_next and phone_ready():
+		_ping_token=(randi() & 0x3fffffff)+1
+		_ping_started_us=Time.get_ticks_usec()
+		_ping_next=now+1800
+		_ping_offer.rpc_id(_friend,_ping_token)
+
+@rpc("any_peer","call_remote","unreliable_ordered",4)
+func _ping_offer(token:int) -> void:
+	if not _good_phone_sender() or token<=0 or token>0x40000000:return
+	var now:=Time.get_ticks_msec()
+	if now-_ping_echo_last<250:return
+	_ping_echo_last=now
+	_ping_reply.rpc_id(_friend,token)
+
+@rpc("any_peer","call_remote","unreliable_ordered",4)
+func _ping_reply(token:int) -> void:
+	if not _good_phone_sender() or token!=_ping_token or _ping_started_us<=0:return
+	var elapsed:=Time.get_ticks_usec()-_ping_started_us
+	_ping_started_us=0
+	if elapsed<0 or elapsed>3500000:return
+	_ping_last=Time.get_ticks_msec()
+	_set_ping(roundi(float(elapsed)/1000.0))
+
+func _set_ping(ms:int) -> void:
+	if ms==_ping:return
+	_ping=ms
+	ping_changed.emit(ms)
+
+func _reset_ping() -> void:
+	_ping_next=0
+	_ping_last=-1
+	_ping_echo_last=-10000
+	_ping_token=0
+	_ping_started_us=0
+	_set_ping(-1)

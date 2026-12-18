@@ -2,6 +2,8 @@ extends Node3D
 ## In-world handset, real offscreen world camera, local media and app services.
 signal state_changed(open: bool, focused: bool)
 signal notification_requested(text: String)
+signal app_changed(app: String)
+signal screen_changed(enabled: bool)
 const PhoneModel = preload("res://game/phone_model.gd")
 const PhoneUI = preload("res://game/phone_ui.gd")
 const PhoneStore = preload("res://game/phone_store.gd")
@@ -17,6 +19,8 @@ var soundscape: Node
 var life: Node
 var lodges: Node
 var lan: Node
+var district_voice: Node
+var district_voice_status := ""
 var rural_life: Node
 var products: Node
 var store:=PhoneStore.new()
@@ -166,6 +170,7 @@ func back() -> void:
 func set_screen(enabled: bool) -> void:
 	screen_on=enabled
 	ui.visible=enabled
+	screen_changed.emit(enabled)
 	if not enabled:
 		if is_instance_valid(ui._map):_drop_pointer_owners()
 		_cancel_photo_capture()
@@ -185,6 +190,7 @@ func open_app(id: String) -> void:
 	ui.open_app(id)
 
 func on_app_changed(_app: String) -> void:
+	app_changed.emit(_app)
 	if _app!="camera":
 		_cancel_photo_capture()
 		if recording:stop_recording()
@@ -626,18 +632,43 @@ func set_lan(service: Node) -> void:
 		ui.network_changed();_notify("Паёми нав · "+str(message.get("sender_name","Дӯст"))))
 	lan.call_changed.connect(_call_changed)
 
-func connected() -> bool:return lan!=null and str(lan.state) in ["hosting","connected"]
+func is_district() -> bool:
+	return is_instance_valid(district_world)
+
+func connected() -> bool:
+	if is_district():return is_instance_valid(district_voice) and district_voice.phone_ready()
+	return is_instance_valid(lan) and str(lan.state) in ["hosting","connected"]
+
+func district_ping() -> int:
+	return int(district_voice.phone_ping_ms()) if is_district() and connected() else -1
+
+func district_muted() -> bool:
+	return is_district() and connected() and district_voice.call_muted
+
+func toggle_district_mute() -> void:
+	if is_district() and connected() and call_state()=="active":
+		district_voice.call_set_muted(not district_voice.call_muted)
+
+func set_district_voice_status(text:String) -> void:
+	district_voice_status=text
+	if is_instance_valid(ui):ui.network_changed.call_deferred()
 func sharing_location() -> bool:return lan!=null and bool(lan.sharing_location)
 func contacts() -> Array[Dictionary]:
 	var result: Array[Dictionary]=[]
-	if lan!=null:result.assign(lan.list_contacts())
+	if is_district():
+		if connected():result.append({"peer_id":1,"name":"Дӯсти бозӣ","sharing_location":false})
+	elif lan!=null:result.assign(lan.list_contacts())
 	return result
 func conversation(peer_id:int) -> Array[Dictionary]:
 	var result: Array[Dictionary]=[]
 	if lan!=null:result.assign(lan.conversation(peer_id))
 	return result
-func call_state() -> String:return str(lan.call_state) if lan!=null else "idle"
-func call_peer_id() -> int:return int(lan.call_peer) if lan!=null else 0
+func call_state() -> String:
+	if is_district():return str(district_voice.call_state) if connected() else "idle"
+	return str(lan.call_state) if lan!=null else "idle"
+func call_peer_id() -> int:
+	if is_district():return 1 if connected() and call_state()!="idle" else 0
+	return int(lan.call_peer) if lan!=null else 0
 
 func peer_name(peer_id: int) -> String:
 	for peer in contacts():
@@ -695,15 +726,27 @@ func take_map_focus() -> Variant:
 	return at
 
 func call_peer(peer_id: int) -> void:
+	if is_district():
+		if peer_id==1 and connected():
+			if not district_voice.dial():_notify("Занг оғоз нашуд.")
+		return
 	if lan==null:return
 	var result:Error=lan.request_call(peer_id)
 	if result!=OK:_notify("Занги овозӣ дастрас нест.")
 	else:lan.set_microphone_enabled(true)
 
 func accept_call() -> void:
+	if is_district():
+		if connected():district_voice.call_answer(true)
+		return
 	if lan!=null:lan.accept_call();lan.set_microphone_enabled(true)
 
 func end_call() -> void:
+	if is_district():
+		if connected():
+			if call_state()=="incoming":district_voice.call_answer(false)
+			else:district_voice.call_hangup()
+		return
 	if lan==null:return
 	if lan.call_state=="incoming":lan.reject_call()
 	else:lan.end_call()

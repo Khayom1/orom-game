@@ -256,7 +256,7 @@ func _open(source: PackedScene) -> void:
 		handset=DistrictPhone.new()
 		handset.name="DistrictHandset"
 		viewport.add_child(handset)
-		handset.setup(self,visitor,world,visit_controls,game.handset_directory)
+		handset.setup(self,visitor,world,visit_controls,game.handset_directory,game.get("lan") if not lan_role.is_empty() else null)
 		district_map=DistrictHUDMap.new()
 		district_map.name="DistrictHUDMap"
 		layer_ui.add_child(district_map)

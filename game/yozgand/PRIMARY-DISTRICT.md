@@ -150,3 +150,27 @@ Run `qa/district_start_menu_test.gd` for touch and layout checks. Run
 separate profiles and the same evidence directory to test room creation,
 join, walking, driving and disconnect. This does not substitute for a
 playtest across two physical Android devices.
+
+### In-game phone calls
+
+In a connected two-player session, take out the phone and open
+«Зангҳо» (Phone) or «Тамосҳо» (Contacts). Tap «Занг задан» next to
+«Дӯсти бозӣ». The friend can accept or decline from the visible game
+notification even with the phone pocketed. Once connected, either player
+can mute their microphone or end the call. The displayed «Таъхир», in
+milliseconds, measures the round trip to the other game, not the time
+for microphone audio to reach the listener. Solo play shows no contact.
+
+Android may ask for microphone permission. Declining permission does
+not require Internet or another account; no microphone samples are
+sent without microphone access. Calls use the existing direct LAN
+connection and do not record conversations. Use a trusted local network
+and headphones if the physical speakers cause feedback.
+
+For packaged regression testing, launch
+`qa/yozgand_lan_phone_peer.gd` in two Godot processes with separate
+profiles and a shared evidence directory. It exercises the handset,
+accept/reject, measured RTT, audio on the receiving mixer, mute and
+hangup. The headless microphone input is a test signal; physical
+Android permissions and microphone/speaker acoustics require a
+two-device playtest.
