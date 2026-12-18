@@ -1,0 +1,431 @@
+{
+  "reference_pin": "3865ebd288784983e529bf129bcb42704f5474de",
+  "status": "PASS_FEATURE_ONLY_SCHEMA_AND_SURVEY__HOLD_PRODUCTION",
+  "current_bounds_xz_half_open": [
+    [
+      -768.0,
+      -24.0
+    ],
+    [
+      768.0,
+      2152.0
+    ]
+  ],
+  "common_route_origin_xyz": [
+    268.0,
+    92.0,
+    1530.0
+  ],
+  "road_target_per_arm_m": 3000,
+  "query_limit": "Existing source terrain VALID ONLY inside streamed rectangle. Never call analytic terrain beyond old limits as a survey. Old alignments and landmarks remain in place.",
+  "village_arm_and_gate_assignments": null,
+  "options": [
+    {
+      "id": "valley_west_turnout",
+      "arm": "toward_decreasing_z",
+      "status": "HOLD_UNSURVEYED_TAIL_AND_NO_BUILT_ROAD",
+      "authored_tie_xyz": [
+        -125,
+        18,
+        465
+      ],
+      "existing_route_to_tie_3d_m": 1318.54,
+      "test_window_nominal_centerline_xz_m": 573.97,
+      "nominal_budget_from_tie_m": 1681.46,
+      "nominal_tail_budget_after_boundary_m": 1107.49,
+      "tail_budget_limit": "Planning budget only. Existing source length 3D, proposed leg XZ; grade, curves and true 3D length of the new road do not exist.",
+      "test_window_centerline_xz": [
+        [
+          -125,
+          465
+        ],
+        [
+          -189,
+          433
+        ],
+        [
+          -259,
+          349
+        ],
+        [
+          -315,
+          265
+        ],
+        [
+          -340,
+          164
+        ],
+        [
+          -345,
+          -24
+        ]
+      ],
+      "in_bounds_test_window": {
+        "sample_stations": 290,
+        "unmeasured_center_stations": 0,
+        "unmeasured_verge_probes": 0,
+        "raw_ground_y_range_m": [
+          11.95,
+          30.32
+        ],
+        "max_raw_center_grade_percent": 38.56,
+        "minimum_existing_track_offset_after_junction_m": 19.19,
+        "minimum_stream_center_distance_m": 11.84,
+        "maximum_polyline_heading_change_deg_not_turn_design": 23.63,
+        "screening_flags": {
+          "raw_center_grade_over_planning_threshold": {
+            "count": 32,
+            "first": {
+              "at_xz": [
+                -144.55555555555554,
+                455.22222222222223
+              ],
+              "grade_percent": 37.1
+            }
+          }
+        }
+      },
+      "tail_world_coordinates": null,
+      "future_gate_world_coordinates": null,
+      "missing_before_production": [
+        "terrain",
+        "water_and_drainage",
+        "grade_and_final_carriageway",
+        "whole_pad_and_gate",
+        "streaming"
+      ]
+    },
+    {
+      "id": "ridge_end_contour",
+      "arm": "toward_increasing_z",
+      "status": "HOLD_UNSURVEYED_TAIL_AND_NO_BUILT_ROAD",
+      "authored_tie_xyz": [
+        -136,
+        111,
+        1874
+      ],
+      "existing_route_to_tie_3d_m": 1131.08,
+      "test_window_nominal_centerline_xz_m": 465.45,
+      "nominal_budget_from_tie_m": 1868.92,
+      "nominal_tail_budget_after_boundary_m": 1403.47,
+      "tail_budget_limit": "Planning budget only. Existing source length 3D, proposed leg XZ; grade, curves and true 3D length of the new road do not exist.",
+      "test_window_centerline_xz": [
+        [
+          -136,
+          1874
+        ],
+        [
+          -172,
+          1850
+        ],
+        [
+          -219,
+          1839
+        ],
+        [
+          -279,
+          1859
+        ],
+        [
+          -321,
+          1913
+        ],
+        [
+          -344,
+          1997
+        ],
+        [
+          -347,
+          2082
+        ],
+        [
+          -343,
+          2152
+        ]
+      ],
+      "in_bounds_test_window": {
+        "sample_stations": 237,
+        "unmeasured_center_stations": 0,
+        "unmeasured_verge_probes": 0,
+        "raw_ground_y_range_m": [
+          102.25,
+          158.72
+        ],
+        "max_raw_center_grade_percent": 27.94,
+        "minimum_existing_track_offset_after_junction_m": 19.67,
+        "minimum_stream_center_distance_m": 643.69,
+        "maximum_polyline_heading_change_deg_not_turn_design": 33.69,
+        "screening_flags": {
+          "near_preserved_landmark": {
+            "count": 6,
+            "first": {
+              "at_xz": [
+                -136.0,
+                1874.0
+              ],
+              "landmark_id": "ridge_trailhead",
+              "distance_m": 10.2
+            }
+          },
+          "raw_center_grade_over_planning_threshold": {
+            "count": 199,
+            "first": {
+              "at_xz": [
+                -154.0,
+                1862.0
+              ],
+              "grade_percent": 27.94
+            }
+          }
+        }
+      },
+      "tail_world_coordinates": null,
+      "future_gate_world_coordinates": null,
+      "missing_before_production": [
+        "terrain",
+        "water_and_drainage",
+        "grade_and_final_carriageway",
+        "whole_pad_and_gate",
+        "streaming"
+      ]
+    },
+    {
+      "id": "ridge_fork_alternate",
+      "arm": "toward_increasing_z",
+      "status": "HOLD_UNSURVEYED_TAIL_AND_NO_BUILT_ROAD",
+      "authored_tie_xyz": [
+        -82,
+        107,
+        1910
+      ],
+      "existing_route_to_tie_3d_m": 1066.06,
+      "test_window_nominal_centerline_xz_m": 287.98,
+      "nominal_budget_from_tie_m": 1933.94,
+      "nominal_tail_budget_after_boundary_m": 1645.97,
+      "tail_budget_limit": "Planning budget only. Existing source length 3D, proposed leg XZ; grade, curves and true 3D length of the new road do not exist.",
+      "test_window_centerline_xz": [
+        [
+          -82,
+          1910
+        ],
+        [
+          -109,
+          1934
+        ],
+        [
+          -148,
+          1970
+        ],
+        [
+          -190,
+          2030
+        ],
+        [
+          -213,
+          2110
+        ],
+        [
+          -218,
+          2152
+        ]
+      ],
+      "in_bounds_test_window": {
+        "sample_stations": 147,
+        "unmeasured_center_stations": 0,
+        "unmeasured_verge_probes": 0,
+        "raw_ground_y_range_m": [
+          99.52,
+          127.11
+        ],
+        "max_raw_center_grade_percent": 18.59,
+        "minimum_existing_track_offset_after_junction_m": 16.87,
+        "minimum_stream_center_distance_m": 600.98,
+        "maximum_polyline_heading_change_deg_not_turn_design": 18.95,
+        "screening_flags": {
+          "raw_center_grade_over_planning_threshold": {
+            "count": 70,
+            "first": {
+              "at_xz": [
+                -97.63157894736842,
+                1923.8947368421052
+              ],
+              "grade_percent": 16.06
+            }
+          }
+        }
+      },
+      "tail_world_coordinates": null,
+      "future_gate_world_coordinates": null,
+      "missing_before_production": [
+        "terrain",
+        "water_and_drainage",
+        "grade_and_final_carriageway",
+        "whole_pad_and_gate",
+        "streaming"
+      ]
+    }
+  ],
+  "whole_village_reservations": {
+    "yozgand": {
+      "lot_count": 20,
+      "lot_ids": [
+        "yozgand-01",
+        "yozgand-02",
+        "yozgand-03",
+        "yozgand-04",
+        "yozgand-05",
+        "yozgand-06",
+        "yozgand-07",
+        "yozgand-08",
+        "yozgand-09",
+        "yozgand-10",
+        "yozgand-11",
+        "yozgand-12",
+        "yozgand-13",
+        "yozgand-14",
+        "yozgand-15",
+        "yozgand-16",
+        "yozgand-17",
+        "yozgand-18",
+        "yozgand-19",
+        "yozgand-20"
+      ],
+      "lot_extents_local_m": [
+        6.25,
+        -32.0,
+        158.25,
+        114.0
+      ],
+      "reservation_local_m": [
+        -20.75,
+        -47.0,
+        195.25,
+        129.0
+      ],
+      "reservation_width_depth_m": [
+        216.0,
+        176.0
+      ],
+      "street_width_m": 6,
+      "artery_local_z_m": [
+        0,
+        78
+      ],
+      "local_entry_gate_xz_m": [
+        -4,
+        0
+      ],
+      "lot_gates_checked_in_local_plan": 20,
+      "gate_to_carriageway_edge_local_offset_m": [
+        2.0,
+        2.0
+      ],
+      "planned_west_connector_line_xz_m": [
+        [
+          -4,
+          0
+        ],
+        [
+          -4,
+          78
+        ]
+      ],
+      "unbuilt_school_reserved_local_m": null,
+      "world_anchor": null,
+      "pad_terrain_status": "UNMEASURED",
+      "required_tests": [
+        "whole-reservation topographic grid",
+        "water/drainage and setbacks",
+        "walkable house gates to both streets",
+        "turning and emergency access",
+        "school service and safe pedestrian access where reserved"
+      ]
+    },
+    "debland": {
+      "lot_count": 20,
+      "lot_ids": [
+        "debland-01",
+        "debland-02",
+        "debland-03",
+        "debland-04",
+        "debland-05",
+        "debland-06",
+        "debland-07",
+        "debland-08",
+        "debland-09",
+        "debland-10",
+        "debland-11",
+        "debland-12",
+        "debland-13",
+        "debland-14",
+        "debland-15",
+        "debland-16",
+        "debland-17",
+        "debland-18",
+        "debland-19",
+        "debland-20"
+      ],
+      "lot_extents_local_m": [
+        6.25,
+        -35.75,
+        159.5,
+        123.75
+      ],
+      "reservation_local_m": [
+        -20.75,
+        -50.75,
+        230.5,
+        138.75
+      ],
+      "reservation_width_depth_m": [
+        251.25,
+        189.5
+      ],
+      "street_width_m": 5.5,
+      "artery_local_z_m": [
+        0,
+        88
+      ],
+      "local_entry_gate_xz_m": [
+        -4,
+        0
+      ],
+      "lot_gates_checked_in_local_plan": 20,
+      "gate_to_carriageway_edge_local_offset_m": [
+        2.0,
+        2.0
+      ],
+      "planned_west_connector_line_xz_m": [
+        [
+          -4,
+          0
+        ],
+        [
+          -4,
+          88
+        ]
+      ],
+      "unbuilt_school_reserved_local_m": [
+        166.5,
+        6.75,
+        210.5,
+        42.75
+      ],
+      "world_anchor": null,
+      "pad_terrain_status": "UNMEASURED",
+      "required_tests": [
+        "whole-reservation topographic grid",
+        "water/drainage and setbacks",
+        "walkable house gates to both streets",
+        "turning and emergency access",
+        "school service and safe pedestrian access where reserved"
+      ]
+    }
+  },
+  "production_gates": [
+    "choose and survey tails in actual new terrain incl. both banks and groundwater",
+    "fit both whole village pads with access and verify all 40 gates",
+    "verify dry routes and 3D travel lengths, no overlap with old protected uses",
+    "prove old and new terrain seam, streaming, collision and resident/device budgets without loading entire district"
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "status": "feature_only_no_world_transforms",
+  "reference_pin": "3865ebd288784983e529bf129bcb42704f5474de",
+  "target_gate_road_m": 3000,
+  "distance_tolerance_m_for_future_review": 150,
+  "future_gate_world_xyz": {"yozgand": null, "debland": null},
+  "village_to_arm": {"yozgand": null, "debland": null},
+  "preserve_existing": ["chashmasor civic site", "Panj school, hospital and bazaar", "old village and lakeshore", "ridge trail/rest points", "existing roads and facilities", "temporary H18 candidate is not Yozgand"],
+  "screening_thresholds_only": {
+    "sample_interval_m": 2,
+    "road_verge_offset_m": 6,
+    "socket_tie_probe_ignore_m": 18,
+    "road_center_grade_limit": 0.10,
+    "junction_widening_and_curvature_review": "No certified car turning geometry; maintain existing motor passage and slow junction.",
+    "water_buffer_m": 8,
+    "existing_carriageway_clearance_m": 10,
+    "landmark_clearance_m": 12,
+    "pad_max_initial_grade": 0.08,
+    "pad_dry_area_fraction": 1,
+    "pad_grid_m": 4,
+    "footway_gate_grade_review": 0.05
+  },
+  "corridors": [
+    {
+      "id": "valley_west_turnout",
+      "opposite_arm": "toward_decreasing_z",
+      "tie_road": "valley",
+      "tie_vertex_xyz": [-125, 18, 465],
+      "survey_landmark": "valley_to_lakeshore_link",
+      "test_centerline_xz_offsets_from_tie_m": [[0,0],[-64,-32],[-134,-116],[-190,-200],[-215,-301],[-220,-489]],
+      "tail_direction_after_current_boundary_xz": [0,-1],
+      "tail_world_points": null,
+      "why_test": "Use the valley branch upstream of the legacy village and coast, west of existing lakeshore not through the original motor loop.",
+      "unmeasured_tail_blockers": ["terrain", "water_and_drainage", "grade_and_final_carriageway", "whole_pad_and_gate", "streaming"]
+    },
+    {
+      "id": "ridge_end_contour",
+      "opposite_arm": "toward_increasing_z",
+      "tie_road": "upper_watershed",
+      "tie_vertex_xyz": [-136,111,1874],
+      "survey_landmark": "upper_ridge_motor_end",
+      "test_centerline_xz_offsets_from_tie_m": [[0,0],[-36,-24],[-83,-35],[-143,-15],[-185,39],[-208,123],[-211,208],[-207,278]],
+      "tail_direction_after_current_boundary_xz": [0,1],
+      "tail_world_points": null,
+      "why_test": "Follow the last motor segment tangent out of the terminal before curling away from the old crest; screen against the nearby trailhead.",
+      "unmeasured_tail_blockers": ["terrain", "water_and_drainage", "grade_and_final_carriageway", "whole_pad_and_gate", "streaming"]
+    },
+    {
+      "id": "ridge_fork_alternate",
+      "opposite_arm": "toward_increasing_z",
+      "tie_road": "upper_watershed",
+      "tie_vertex_xyz": [-82,107,1910],
+      "survey_landmark": "upper_ridge_motor_end",
+      "test_centerline_xz_offsets_from_tie_m": [[0,0],[-27,24],[-66,60],[-108,120],[-131,200],[-136,242]],
+      "tail_direction_after_current_boundary_xz": [0,1],
+      "tail_world_points": null,
+      "why_test": "Branch from the penultimate ridge motor node as an alternative if the terminal has trailhead or grade conflicts; retain access to the old terminal.",
+      "unmeasured_tail_blockers": ["terrain", "water_and_drainage", "grade_and_final_carriageway", "whole_pad_and_gate", "streaming"]
+    }
+  ],
+  "whole_village_reservations": {
+    "yozgand": {"expected_lots": 20, "outer_verge_each_edge_m": 15, "lane_mouth_extra_west_m": 12, "east_future_services_depth_m": 22, "local_entry_street_gate_only": [-4,0]},
+    "debland": {"expected_lots": 20, "outer_verge_each_edge_m": 15, "lane_mouth_extra_west_m": 12, "east_future_services_depth_m": 56, "local_entry_street_gate_only": [-4,0], "planning_school_lot_wh_m": [44,36]}
+  }
+}
