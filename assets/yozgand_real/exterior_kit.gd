@@ -23,6 +23,17 @@ const WEST_ENTRY_FIT := {
 	"d1eb2dce327af9":Vector2(2,2),"da0956fd7949f6":Vector2(3,3)
 }
 const WEST_GATE_MARK := 195835003
+# Approved eastern envelope edges chosen opposite their existing local approach,
+# based on game footprints. motif / edge index / existing plaster family.
+# Five dwellings and two auxiliary shells. No factual claim that these courts
+# or fixtures are found at any specific real home.
+const REAR_COURT_FINISH := {
+	"4604dd8934c19f":Vector3i(1,2,1),"18a1642be16dce":Vector3i(2,2,2),
+	"ecfa3991771358":Vector3i(2,3,3),"1213cf83c01998":Vector3i(1,1,1),
+	"88986bb4b04748":Vector3i(2,0,2),"58a16e6556d158":Vector3i(3,0,3),
+	"87d87e3d104dc7":Vector3i(3,2,3)
+}
+const REAR_BOUNDARY_FINISH := [73420248,25826882,248488857,18955512,143230651]
 var _cells := {}
 var _stats := {}
 var _mat := ShaderMaterial.new()
@@ -228,7 +239,9 @@ func _one(row:Dictionary,elevation:Callable,zkey:Vector2i)->bool:
 	_surfs=zone.bags
 	_phys=PackedVector3Array()
 	var west:Vector2=WEST_ENTRY_FIT.get(str(row.id),Vector2.ZERO)
+	var east:Vector3i=REAR_COURT_FINISH.get(str(row.id),Vector3i.ZERO)
 	_art_profile=west.y if west.y>.5 else float(EAST_LANE_FINISH.get(str(row.id),0.0))
+	if east.x>0:_art_profile=east.z
 	var seed=absi(int(row.get("seed",str(row.get("id","")).hash())))
 	var axis=(pp[(facade+1)%pp.size()]-pp[facade]).normalized();var perp=Vector2(-axis.y,axis.x)
 	var xlo=INF;var xhi=-INF;var zlo=INF;var zhi=-INF
@@ -337,6 +350,9 @@ func _one(row:Dictionary,elevation:Callable,zkey:Vector2i)->bool:
 		_slot=1;_solid=false
 		var mid=_point((pp[i]+pp[j])*.5,base)
 		if le<1.55: continue
+		# Storage is an applied exterior kit, never a room or a path.
+		if east.x>0 and east.y==i and i!=entry_face and le>3.24:
+			_rear_work_strip(mid,t,n,le,east.x,paint,tone,roofcol,seed)
 		# Keeping decoration close to the shell avoids projecting fictional land parcels onto roads.
 		var depth=.105
 		# Folded drip edge and shaded soffit over the street elevations; no extra draw call.
@@ -558,6 +574,74 @@ func _west_open_gate(court:Vector2,toward:Vector2,elevation:Callable):
 		var knob=root+t*side*1.63+n*.04+Vector3.UP*.76
 		_shell_rect(knob,t,n,.128,.059,.048,rail.lightened(.14))
 
+## Low depth wall-limited workshop strips: corrugated ridge, bracket shadow and
+## coherent side/rear treatment. Source edge and roof contour remain where they were.
+func _rear_work_strip(mid:Vector3,t:Vector3,n:Vector3,length:float,kind:int,paint:Color,lime:Color,roof:Color,seed:int):
+	var w=minf(length*.68,3.61 if kind==1 else (2.63 if kind==2 else 1.79))
+	var place=mid+t*minf(.37,(length-w)*.23)*(1.0 if seed%2==0 else -1.0)
+	var board=Color("786958").lerp(paint,.34)
+	var iron=Color("635f53")
+	var fascia=Color("8b8579").lerp(lime,.28)
+	if kind==3:
+		# Raised opaque slats, only on a service shell with no fitted interior.
+		var panel=place+Vector3.UP*1.22+n*.065
+		_applied(panel,t,n,w,.79,.095,board.darkened(.12),4.)
+		for x in [-.44,.44]:
+			_applied(panel+t*x*w+n*.062,t,n,.093,.87,.061,board.lightened(.06),4.)
+		for y in [-.29,.29]:
+			_applied(panel+Vector3.UP*y+n*.064,t,n,w+.06,.063,.074,iron,10.)
+		var hood=place+Vector3.UP*1.72
+		var lip=hood+n*.259-Vector3.UP*.07
+		_quad(hood-t*w*.59,hood+t*w*.59,lip+t*w*.59,lip-t*w*.59,Vector3.UP,roof,7.)
+		_applied(lip-Vector3.UP*.034,t,n,w*1.18,.068,.031,iron,10.)
+		return
+	# Narrow rear eave protects work shelf/air drying. Fascia and brackets create
+	# a legible silhouette without imposing porch columns on useful paths.
+	var deck=place+Vector3.UP*(2.385 if kind==1 else 2.355)+n*.018
+	var front=deck+n*(.515 if kind==1 else .396)-Vector3.UP*.11
+	_quad(deck-t*w*.5,deck+t*w*.5,front+t*w*.5,front-t*w*.5,Vector3.UP,roof.lightened(.043),7.)
+	_quad(front-t*w*.49,front+t*w*.49,deck+t*w*.49,deck-t*w*.49,Vector3.DOWN,iron.darkened(.13),4.)
+	_applied(front-Vector3.UP*.053,t,n,w+.052,.099,.053,fascia,10.)
+	_face(front+n*.033-Vector3.UP*.068,t,n,w+.05,.027,iron,10.)
+	for side in [-1.,1.]:
+		var hoist=place+t*side*(w*.50-.11)+Vector3.UP*(1.98 if kind==1 else 1.935)+n*.018
+		var foot=hoist+Vector3.UP*.38+n*(.47 if kind==1 else .353)
+		_quad(hoist,hoist+Vector3.UP*.086,foot+Vector3.UP*.129,foot,t,board,4.)
+		_quad(foot,foot+Vector3.UP*.129,hoist+Vector3.UP*.086,hoist,-t,board.darkened(.12),4.)
+		_applied(hoist-Vector3.UP*.023,t,n,.085,.115,.09,iron,10.)
+	if kind==1:
+		# Low cap and a pair of lidded, sealed storage panels with framed edges.
+		var shelf=place+Vector3.UP*.72+n*.228
+		_applied(shelf,t,n,w*.827,.104,.40,board.lightened(.085),10.)
+		for side in [-1.,1.]:
+			var panel=place+t*side*w*.20+Vector3.UP*.896+n*.085
+			_applied(panel,t,n,w*.382,.594,.095,board,10.)
+			_face(panel+n*.063,t,n,w*.291,.43,board.lightened(.115),10.)
+			for x in [-.146,.146]:
+				_face(panel+t*x*w+n*.067,t,n,.051,.488,board.darkened(.26),10.)
+			_face(panel+t*side*.17+n*.081,t,n,.035,.118,iron,10.)
+		for side in [-1.,1.]:
+			var ledger=place+t*side*w*.31
+			var heel=ledger+n*.044+Vector3.UP*.29
+			var toe=ledger+n*.377+Vector3.UP*.669
+			_applied(heel+Vector3.UP*.071,t,n,.181,.25,.075,iron,10.)
+			_applied(toe,t,n,.106,.092,.087,iron,10.)
+			_quad(heel,heel+Vector3.UP*.098,toe+Vector3.UP*.041,toe-Vector3.UP*.044,t,iron,10.)
+			_quad(toe-Vector3.UP*.044,toe+Vector3.UP*.041,heel+Vector3.UP*.098,heel,-t,iron.darkened(.13),10.)
+
+	else:
+		# Narrow two-height lath rack for airing tools or drying a small harvest.
+		# It reads as a built-in light structure, not an arrangement of loose props.
+		for y in [.51,.88]:
+			var tray=place+Vector3.UP*y+n*.177
+			_applied(tray,t,n,w*.741,.067,.314,board,4.)
+			_face(tray+n*.168-Vector3.UP*.020,t,n,w*.708,.035,iron,10.)
+		for side in [-1.,1.]:
+			var frame=place+t*side*w*.356+Vector3.UP*.716+n*.109
+			_applied(frame,t,n,.078,.835,.142,board.darkened(.14),4.)
+			for x in [0.100,0.239]:
+				_face(frame+n*x+Vector3.UP*.039,t,n,.056,.611,board,4.)
+
 func _xz_for(a:Array)->Vector2: return Vector2(float(a[0]),float(a[1]))
 func _yard_height(e:Callable,q:Vector2)->float:
 	return float(e.call(q.x,q.y)) if e.is_valid() else 0.
@@ -632,6 +716,18 @@ func _yard_add(item:Dictionary,k:Vector2i,elevation:Callable,apron:bool):
 	z.phys.append_array(_phys)
 	_solid=false;_stats.yard_borders+=1
 	_stats.yard_border_m+=length
+	# Flashing of the courtyard boundary uses the exact existing cap edges.
+	# No wall height or border collider changes. Dry cap top turns down
+	# on the inside, where the weathered lime drips are visible at eye height.
+	if key in REAR_BOUNDARY_FINISH and design!="rail":
+		_slot=1
+		var fa=_point(a,ys+height+.060)-n*(thick+.020)
+		var fb=_point(b,ye+height+.060)-n*(thick+.020)
+		_quad(fb,fa,fa-Vector3.UP*.102,fb-Vector3.UP*.102,-n,wall.darkened(.15),10.)
+		for x in [.21,.79]:
+			var p=a.lerp(b,x)
+			var face=_point(p,_yard_height(elevation,p)+height*.64)-n*(thick+.009)
+			_face(face,t,-n,.076,.26,wall.darkened(.10),10.)
 	# A few near-only rusted brackets on street-facing concrete caps.
 	if key%3==0:
 		_slot=1
