@@ -129,6 +129,10 @@ func _ready() -> void:
 	rural.name = "UtilitiesVineyardsAndFarmLife"
 	add_child(rural)
 	var rural_report: Variant = rural.build(elevation, plants.placed)
+	var west_orchard:Node3D=preload("res://assets/yozgand_real/western_orchard.gd").new()
+	west_orchard.name="WesternOrchardAndWindbreak"
+	add_child(west_orchard)
+	var orchard_report:Dictionary = west_orchard.build(plants,elevation,rural.pole_positions,preload("res://assets/yozgand_real/rural_sites.json").data.pole_runs)
 	var yards: Node3D = preload("res://assets/yozgand_real/courtyard_set.gd").new()
 	yards.name = "YozgandStreetCourts"
 	add_child(yards)
@@ -139,6 +143,7 @@ func _ready() -> void:
 		"public_sites": civic.size(), "streets": streets_report, "exteriors": shell_report, "foliage": foliage_report, "rural_details": rural_report, "street_courts": yard_report,
 	}
 	counts["route_fitted_exterior_proxies"] = route_fit_count
+	counts["western_orchard"] = orchard_report
 	counts["corridor_m"] = corridor.length_m if is_instance_valid(corridor) else 0.0
 	counts["panj_destination"] = is_instance_valid(panj)
 	counts["roadside_candidates"] = route_context.admitted if is_instance_valid(route_context) else 0
