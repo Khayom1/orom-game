@@ -10,6 +10,7 @@ uniform vec4 sun_tint : source_color = vec4(1.,.89,.7,1.);
 uniform vec3 sun_position = vec3(.42,.75,.5);
 uniform float cloud_strength=.54;
 uniform float sun_strength=.46;
+uniform bool clear_day=false;
 
 float shash(vec2 p){
 	vec3 q=fract(vec3(p.xyx)*vec3(.1031,.11369,.13787));
@@ -21,13 +22,54 @@ float field(vec2 p){
 	f=f*f*(3.-2.*f);
 	return mix(mix(shash(i),shash(i+vec2(1.,0.)),f.x),mix(shash(i+vec2(0.,1.)),shash(i+vec2(1.,1.)),f.x),f.y);
 }
-void sky(){
-	float h=EYEDIR.y;
+// Two fixed, world-oriented layers. Projecting a plane against the eye
+// direction gives natural foreshortening instead of sticking clouds to the
+// camera. The sky cache only needs the smooth gradient for its radiance.
+float daylight_banks(vec2 p) {
+	vec2 bend=vec2(field(p*.52+vec2(14.0,8.0)),field(p*.62-vec2(6.0,1.5)));
+	vec2 q=p+(bend-.5)*.66;
+	return field(q)*.54+field(q*2.09+vec2(3.0,-7.0))*.27
+		+field(q*4.28+11.3)*.13+field(q*8.7-5.2)*.06;
+}
+
+vec3 daylight_atmosphere(vec3 ray, bool background_pass) {
+	float y=max(ray.y,0.);
+	float altitude=1.-exp(-3.75*y);
+	float sun_angle=max(dot(normalize(sun_position),ray),0.);
+	vec3 horizon_glow=mix(sky_in_mist.rgb,vec3(1.,.91,.77),.18*pow(sun_angle,7.));
+	vec3 c=mix(horizon_glow,sky_zenith.rgb,altitude);
+	c=mix(c,soil_horizon.rgb*.82,smoothstep(-.014,.24,-ray.y));
+	if (background_pass && y>.026) {
+		vec2 axes=vec2(dot(ray.xz,vec2(.92,-.39)),dot(ray.xz,vec2(.39,.92)));
+		// Faint upper veils break the large blue areas without veiling detail.
+		vec2 upper=axes/max(.15,y+.19)*vec2(1.75,3.55)+vec2(-9.4,7.17);
+		float veil=field(upper)*.74+field(upper*2.2+15.1)*.26;
+		float cirrus=smoothstep(.57,.78,veil)*smoothstep(.08,.34,y);
+		c=mix(c,mix(c,cloud_lit.rgb,.7),cirrus*.21);
+		// Broken lower banks: tightly lit feathered edges, soft cool bases.
+		vec2 lower=axes/max(.13,y+.09)*vec2(1.17,1.89)+vec2(17.15,-9.40);
+		float thick=daylight_banks(lower);
+		float dense=smoothstep(.525,.690,thick);
+		float edge=smoothstep(.504,.591,thick);
+		float low_mask=smoothstep(.06,.20,y);
+		float rim=edge*(1.-dense)*pow(sun_angle,3.);
+		vec3 cloud=mix(cloud_under.rgb,cloud_lit.rgb,smoothstep(.09,.60,y)*.29 + dense*.55 + rim*.23);
+		c=mix(c,cloud,edge*low_mask*cloud_strength);
+	}
+	if (background_pass && ray.y>-.10){
+		// Narrow solar disk inside a broader, faint sky glow.
+		c+=sun_tint.rgb*sun_strength*(.16*pow(sun_angle,25.)+.73*smoothstep(.99976,.99994,sun_angle));
+	}
+	return c;
+}
+
+vec3 twilight_atmosphere(vec3 ray, bool background_pass) {
+	float h=ray.y;
 	vec3 c=mix(sky_in_mist.rgb,sky_zenith.rgb,pow(clamp(h,0.,1.),.67));
 	c=mix(c,mix(soil_horizon.rgb,soil_horizon.rgb*.77,smoothstep(.0,1.,-h)),smoothstep(-.015,.16,-h));
-	if (!AT_CUBEMAP_PASS) {
+	if (background_pass) {
 		if (h>.098 && cloud_strength>.01) {
-			vec2 p=EYEDIR.xz/max(.20,h+.17);
+			vec2 p=ray.xz/max(.20,h+.17);
 			p=p*vec2(1.81,2.64)+vec2(12.1,-16.9);
 			float thick=field(p)*.65+field(vec2(p.x+p.y*.17,p.y)*2.1+vec2(9.2,5.1))*.25+field(p*4.5+15.2)*.10;
 			float cloud=smoothstep(.56,.74,thick)*smoothstep(.098,.29,h)*cloud_strength;
@@ -35,9 +77,17 @@ void sky(){
 			c=mix(c,shift,cloud);
 		}
 		if (sun_strength>.001 && h>-.10){
-			float d=clamp(dot(normalize(sun_position),EYEDIR),0.,1.);
+			float d=clamp(dot(normalize(sun_position),ray),0.,1.);
 			c+=sun_tint.rgb*sun_strength*(.18*pow(d,60.)+.74*smoothstep(.99972,.99991,d));
 		}
 	}
-	COLOR=max(c,vec3(0.));
+	return c;
+}
+
+void sky(){
+	if (clear_day) {
+		COLOR=max(daylight_atmosphere(EYEDIR,!AT_CUBEMAP_PASS),vec3(0.));
+	} else {
+		COLOR=max(twilight_atmosphere(EYEDIR,!AT_CUBEMAP_PASS),vec3(0.));
+	}
 }

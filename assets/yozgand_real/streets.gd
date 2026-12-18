@@ -3,6 +3,8 @@ extends Node3D
 ## have no duplicate coplanar bodies, gutters have no invisible walls, and nav is not guessed.
 const SURFACE = preload("res://assets/yozgand_real/streets_surface.gdshader")
 const AGGREGATE = preload("res://assets/yozgand_real/road_aggregate.webp")
+const FIELD_SEASONS = preload("res://assets/yozgand_real/field_seasons.png")
+const VALLEY_MACRO = preload("res://assets/panj_yozgand_real/terrain/fields.webp")
 var stats:Dictionary={}
 var _field_cache:Dictionary={}
 var _height:Callable
@@ -222,7 +224,10 @@ func build(roads:Array,fields:Array,elevation_callable:Callable,options:Dictiona
 	stats.vertices=_v.size();stats.triangles=_ind.size()/3;stats.surfaces=0
 	if not _v.is_empty():
 		var mesh:=ArrayMesh.new();mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arr)
-		var mat:=ShaderMaterial.new();mat.shader=SURFACE;mat.set_shader_parameter("aggregate_tile",AGGREGATE);mesh.surface_set_material(0,mat)
+		var mat:=ShaderMaterial.new();mat.shader=SURFACE;mat.set_shader_parameter("aggregate_tile",AGGREGATE)
+		mat.set_shader_parameter("field_seasons",FIELD_SEASONS)
+		mat.set_shader_parameter("valley_macro",VALLEY_MACRO)
+		mesh.surface_set_material(0,mat)
 		_m=MeshInstance3D.new();_m.mesh=mesh;_m.name="RoadFieldSurface";_m.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF;add_child(_m)
 		stats.surfaces=1
 	_v.clear();_color.clear();_uv.clear();_uv2.clear();_ind.clear()

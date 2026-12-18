@@ -1,6 +1,9 @@
 shader_type spatial;
 render_mode cull_disabled;
 uniform sampler2D aggregate_tile : hint_default_white, filter_linear_mipmap_anisotropic, repeat_enable;
+// Linear data in a local 1024-m square. Original authored rotation; not surveyed crops.
+uniform sampler2D field_seasons : hint_default_black, filter_linear_mipmap, repeat_disable;
+uniform sampler2D valley_macro : source_color, filter_linear_mipmap, repeat_disable;
 uniform bool north_verge_finish = true;
 varying vec2 ground_uv;
 varying vec2 physical_uv;
@@ -68,17 +71,36 @@ void fragment(){
 		// Coarser angular aggregate and silt on the shoulder/rill bed, no decals.
 		soil=vec3(.462,.404,.309)+vec3(1.,.94,.82)*(g*.74+stone*.16+body*.16+cloud*.16);
 	}else if(style<.75){
-		// Keep each plot's authored crop identity, not synthetic high-contrast
-		// 15×95 m painted rectangles. The existing three mipmapped samples
-		// give continuous crop/soil variation, including in an elevated view.
-		float footprint=max(fwidth(physical_uv.x),.001);
-		float row_fade=1.-smoothstep(.16,.84,footprint);
-		float row=.5+.5*cos(x*5.2+body*.51);
-		float exposed=smoothstep(.49,.80,coarse.g*.55+broad.g*.45);
-		vec3 loam=vec3(.515,.455,.351);
-		vec3 plot=mix(loam,tint.rgb,.53);
-		soil=mix(plot,loam,exposed*.54);
-		soil*=.985+.22*cloud+.14*body+.10*(row-.5)*row_fade+.15*g*oblique;
+		// Long fallow, stubble and planted beds follow locally warped cultivation runs.
+		// Texture only on existing field geometry; no new parcels, paths or physics.
+		vec3 season=texture(field_seasons,(p-vec2(-384.,-576.))/1024.).rgb;
+		float interior=smoothstep(.04,.96,season.b+body*.16+cloud*.15);
+		float crop=smoothstep(.03,.97,season.r+.24*cloud+.12*body);
+		float turn=season.g*(.73+.21*coarse.g);
+		vec3 dry=vec3(.512,.452,.327);
+		vec3 planted=vec3(.366,.409,.237);
+		vec3 plot=mix(mix(dry,planted,crop),tint.rgb,.14);
+		vec3 headland=vec3(.521,.466,.353);
+		plot=mix(plot,headland,turn);
+		float footprint=max(fwidth(x),.001);
+		float row_fade=1.-smoothstep(.16,.81,footprint);
+		float row=cos(x*5.2+body*.60+cloud*1.33);
+		float windrow=sin(x*.68+cloud*.84+physical_uv.y*.0054);
+		float broad_row_fade=1.-smoothstep(.68,4.1,footprint);
+		float stalk=(.35+.65*crop)*(1.-turn);
+		plot*=.995+.112*cloud+.099*body+.154*g*oblique+
+			(.061*row*row_fade+.026*windrow*broad_row_fade)*stalk;
+		// Sample the same terrain macro at the feather, not generic tan paint.
+		// Feather itself changes no opacity or draw-order/depth behaviour.
+		if(interior<.998){
+			vec3 source=texture(valley_macro,p/1920.+.5).rgb;
+			vec3 display_rgb=OUTPUT_IS_SRGB?source:pow(max(source,vec3(0.)),vec3(1./2.2));
+			vec3 loam=vec3(.505,.440,.345);
+			vec3 under=mix(loam,clamp(display_rgb,loam*.74,loam*1.22),.72);
+			plot=mix(under*(1.+.085*g),plot,interior);
+		}
+		soil=plot;
+		rough=.98;spec=.07;
 	}else if(style<.85){
 		// Shallow, silt-fringed water reads as a rill, not a painted cyan stripe.
 		float bank=smoothstep(.40,1.01,edge+body*.65);

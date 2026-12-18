@@ -222,6 +222,117 @@ func _door(base:Vector3,t:Vector3,n:Vector3,w:float,h:float,paint:Color,service:
 	_applied(base+t*w*.31+Vector3.UP*1.03+n*.07,t,n,.045,.13,.065,Color("c8b694"))
 
 func _roof_uv(p:Vector2,axis:Vector2,perp:Vector2)->Vector2: return Vector2(p.dot(axis),p.dot(perp))
+# Folded ridge/hip caps are clipped to the same existing roof facet polygons.
+# A distance band is bisected against adjacent bands at hip intersections;
+# overlay triangles stay on the source footprint and never become colliders.
+func _roof_caps(seg:PackedVector2Array, planes:Array, fi:int, origin:Vector2, axis:Vector2,
+		perp:Vector2, eave:float, slope:float, roof:Color, metal:bool) -> void:
+	var f:Vector3=planes[fi]
+	var bands:Array[Vector3]=[]
+	for fj in planes.size():
+		if fj==fi: continue
+		var g:Vector3=planes[fj]-f
+		bands.append(g/Vector2(g.x,g.y).length())
+	var width:=.118 if metal else .145
+	var cap:=roof.lerp(Color("7e8177"),.30).darkened(.13)
+	_slot=1;_solid=false
+	for band in bands:
+		var strip:=_clip(seg,-Vector2(band.x,band.y),width-band.z)
+		if strip.size()<3:continue
+		for other in bands:
+			if band==other:continue
+			var d:=other-band
+			strip=_clip(strip,Vector2(d.x,d.y),d.z)
+			if strip.size()<3:break
+		for k in range(1,strip.size()-1):
+			var positions:=PackedVector3Array()
+			var uv:=PackedVector2Array()
+			for q in [strip[0],strip[k],strip[k+1]]:
+				var bend:=1.-clampf(_value(band,q)/width,0.,1.)
+				var y:=eave+.13+_top(planes,q,slope)+.018+.037*bend
+				positions.append(_point(q+origin,y))
+				uv.append(_roof_uv(q,axis,perp))
+			_tri(positions[0],positions[1],positions[2],Vector3.UP,cap,10.,uv)
+	_slot=0;_solid=true
+
+# A metal trough reads as a separate part under the sheet edge. The soffit,
+# timber, and rolled front use the existing near batch; all are visual only.
+func _eave_assembly(c0:Vector3,c1:Vector3,t:Vector3,n:Vector3,roof:Color,rooftag:float,
+		trim:Color,service:bool,seed:int, with_gutter:bool) -> Vector3:
+	var lip:=.145 if service else .235
+	var lead0:=c0+n*lip-Vector3.UP*.055
+	var lead1:=c1+n*lip-Vector3.UP*.055
+	var lower0:=lead0-Vector3.UP*.081
+	var lower1:=lead1-Vector3.UP*.081
+	var fascia:=trim.lerp(Color("827565"),.40)
+	_quad(c0,c1,lead1,lead0,Vector3.UP,roof,rooftag)
+	_quad(lower0,lower1,lead1,lead0,n,fascia,10.)
+	_quad(c1-Vector3.UP*.097,c0-Vector3.UP*.097,lower0,lower1,Vector3.DOWN,fascia.darkened(.31),4.)
+	# The first few visible rafter tails keep a real shadow line at eye level;
+	# short utilitarian roofs retain a plain fascia.
+	if not service:
+		var span:=c0.distance_to(c1)
+		var count:=clampi(floori(span/.94),2,14)
+		for j in count:
+			var p:=c0.lerp(c1,(float(j)+.5)/count)-Vector3.UP*.112
+			var o:=p+n*(lip-.077)
+			var d:=t*.035
+			var wood:=fascia.lightened(.045 if (seed+j)%3==1 else .0)
+			_quad(p-d,p+d,o+d-Vector3.UP*.036,o-d-Vector3.UP*.036,Vector3.DOWN,wood,4.)
+			_quad(o-d-Vector3.UP*.036,o+d-Vector3.UP*.036,o+d+Vector3.UP*.037,o-d+Vector3.UP*.037,n,wood.darkened(.12),10.)
+	if not with_gutter:return Vector3.INF
+	# Four sloping strips: inner back wall, recessed bowl, front lip and hem.
+	# The rolled lip ends at the old visual eave projection; nothing hangs
+	# lower than the existing tall eave except the reused wall-side downpipe.
+	var metal:=Color("747a72") if seed%3!=0 else Color("766b5c")
+	var profile:=PackedVector2Array([Vector2(-.123,-.068),Vector2(-.116,-.143),
+		Vector2(-.064,-.188),Vector2(-.019,-.169),Vector2(-.003,-.093),Vector2(.006,-.087)])
+	var tones:=[metal.darkened(.17),metal.darkened(.34),metal.darkened(.06),metal,metal.lightened(.25)]
+	for i in range(profile.size()-1):
+		var a:=profile[i];var b:=profile[i+1]
+		var u:=n*a.x+Vector3.UP*a.y;var v:=n*b.x+Vector3.UP*b.y
+		var normal:=Vector3.UP if i<=1 else n
+		_quad(lead0+u,lead1+u,lead1+v,lead0+v,normal,tones[i],10.)
+	# The real gutter termination has a small stop-end, not an open gap.
+	for end in [0,1]:
+		var p:=lead0 if end==0 else lead1
+		var close:=-t if end==0 else t
+		for j in range(1,profile.size()-1):
+			var a:=profile[0];var b:=profile[j];var c:=profile[j+1]
+			var pts:=PackedVector2Array([a,b,c])
+			_tri(p+n*a.x+Vector3.UP*a.y,p+n*b.x+Vector3.UP*b.y,
+				p+n*c.x+Vector3.UP*c.y,close,metal.darkened(.13),10.,pts)
+	return lead0+t*.20-n*.077-Vector3.UP*.174
+
+func _rainpipe(top:Vector3,foot:Vector3,t:Vector3,n:Vector3,trim:Color,seed:int) -> void:
+	var pipe:=trim.lerp(Color("757b73"),.53).darkened(.09)
+	var length:=top.y-foot.y
+	if length<1.8:return
+	# Coupled roof elbow, wall-side pipe and kicked toe above the old apron.
+	var stem:=top-n*.079-Vector3.UP*.19
+	var low:=Vector3(stem.x,foot.y+.35,stem.z)
+	var toe:=low+n*.112-Vector3.UP*.115
+	var centers:=PackedVector3Array([top,top-Vector3.UP*.055,stem,low,toe])
+	for j in range(centers.size()-1):
+		var a:=centers[j];var b:=centers[j+1]
+		for i in 6:
+			var angle0:=float(i)*TAU/6.;var angle1:=float(i+1)*TAU/6.
+			var u:=t*cos(angle0)+n*sin(angle0);var v:=t*cos(angle1)+n*sin(angle1)
+			_quad(a+u*.039,b+u*.039,b+v*.039,a+v*.039,(u+v).normalized(),pipe,10.)
+	# A socket collar below the elbow and two shallow wall clips.
+	var high_y:=lerpf(low.y,stem.y,.78)
+	var ring:=Vector3(stem.x,high_y,stem.z)
+	for i in 6:
+		var angle0:=float(i)*TAU/6.;var angle1:=float(i+1)*TAU/6.
+		var u:=t*cos(angle0)+n*sin(angle0);var v:=t*cos(angle1)+n*sin(angle1)
+		_quad(ring+u*.049,ring+v*.049,ring+v*.049+Vector3.UP*.046,
+			ring+u*.049+Vector3.UP*.046,(u+v).normalized(),pipe.lightened(.21),10.)
+	var clamp_color:=pipe.lightened(.12 if seed%2==0 else .18)
+	for pct in [.31,.68]:
+		var mount:=low.lerp(stem,pct)+n*.020
+		_applied(mount,t,n,.142,.046,.05,clamp_color,10.)
+	_face(toe+n*.018-Vector3.UP*.012,t,n,.067,.033,pipe.darkened(.38))
+
 func _one(row:Dictionary,elevation:Callable,zkey:Vector2i)->bool:
 	var pp:=PackedVector2Array()
 	for item in row.get("footprint",[]):
@@ -325,6 +436,8 @@ func _one(row:Dictionary,elevation:Callable,zkey:Vector2i)->bool:
 					v.append(_point(knot+origin,eave+.13+_top(planes,knot,slope)))
 					uv.append(_roof_uv(knot,axis,perp))
 				_tri(v[0],v[1],v[2],Vector3.UP,roofcol,rooftag,uv)
+			if not shed and seg.size()>=3:
+				_roof_caps(seg,planes,fi,origin,axis,perp,eave,slope,roofcol,metal)
 	for i in pp.size():
 		var j=(i+1)%pp.size();var a=lp[i];var b=lp[j]
 		var t2=(b-a).normalized();var t=Vector3(t2.x,0,t2.y)
@@ -357,6 +470,14 @@ func _one(row:Dictionary,elevation:Callable,zkey:Vector2i)->bool:
 			_quad(s0,s1,top1,top0,n,tone.darkened(.039),2.33)
 			_solid=false
 			_quad(top0+n*.035-Vector3.UP*.11,top1+n*.035-Vector3.UP*.11,top1+n*.035,top0+n*.035,n,trim)
+			if absf(top0.y-top1.y)>.075:
+				# A bargeboard follows the gable rake through the existing cuts.
+				_slot=1
+				var r0:Vector3=top0+n*.056-Vector3.UP*.03
+				var r1:Vector3=top1+n*.056-Vector3.UP*.03
+				_quad(r0-Vector3.UP*.114,r1-Vector3.UP*.114,r1,r0,n,trim.darkened(.21),10.)
+				_quad(r0,r1,top1,top0,Vector3.UP,trim.lightened(.13),10.)
+				_slot=0
 			_solid=true
 		_slot=1;_solid=false
 		var mid=_point((pp[i]+pp[j])*.5,base)
@@ -369,16 +490,15 @@ func _one(row:Dictionary,elevation:Callable,zkey:Vector2i)->bool:
 			_rear_work_strip(mid,t,n,le,east.x,paint,tone,roofcol,seed)
 		# Keeping decoration close to the shell avoids projecting fictional land parcels onto roads.
 		var depth=.105
-		# Folded drip edge and shaded soffit over the street elevations; no extra draw call.
+		# Drain only where a genuinely low roof edge discharges; no detached
+		# pipes on a raked gable or decorative wall without a gutter above it.
 		if absf(t2.dot(axis))>.92 and not shed:
-			var lip=.235 if not service else .145
-			var c0=_point(pp[i],eave+.13+_top(planes,a,slope));var c1=_point(pp[j],eave+.13+_top(planes,b,slope))
-			# Hip facets may crease within the edge, so restrict to true horizontal eaves.
+			var c0:=_point(pp[i],eave+.13+_top(planes,a,slope))
+			var c1:=_point(pp[j],eave+.13+_top(planes,b,slope))
 			if absf(c0.y-c1.y)<.035 and maxf(c0.y,c1.y)<eave+.18:
-				var drip0=c0+n*lip-Vector3.UP*.055;var drip1=c1+n*lip-Vector3.UP*.055
-				_quad(c0,c1,drip1,drip0,Vector3.UP,roofcol,rooftag)
-				_quad(drip0-Vector3.UP*.062,drip1-Vector3.UP*.062,drip1,drip0,n,trim.darkened(.16))
-				_quad(c1-Vector3.UP*.09,c0-Vector3.UP*.09,drip0-Vector3.UP*.062,drip1-Vector3.UP*.062,Vector3.DOWN,trim.darkened(.26))
+				var drains:=le>4.5 and not service
+				var outlet:=_eave_assembly(c0,c1,t,n,roofcol,rooftag,trim,service,seed,drains)
+				if drains:_rainpipe(outlet,q0,t,n,trim,seed)
 		var band=mid+Vector3.UP*(wall_h*floors-.14)+n*.065
 		_applied(band,t,n,le,.15,depth,trim)
 		if floors>1:
@@ -386,15 +506,6 @@ func _one(row:Dictionary,elevation:Callable,zkey:Vector2i)->bool:
 			_face(fascia,t,n,le,.105,wall.lightened(.12),10.)
 			_quad(fascia-t*le*.5-Vector3.UP*.047,fascia+t*le*.5-Vector3.UP*.047,
 				fascia+t*le*.5-Vector3.UP*.062-n*.05,fascia-t*le*.5-Vector3.UP*.062-n*.05,Vector3.DOWN,trim.darkened(.09))
-		if le>4.5 and not service and (i==entry_face or (rear and (seed+i)%3==0)):
-			var gutter=q0+t*.20+n*.077
-			var length=wall_h*floors
-			_applied(gutter+Vector3.UP*(length*.50+.09),t,n,.064,length-.25,.084,trim.darkened(.15))
-			_face(gutter+Vector3.UP*(length*.74)+n*.047,t,n,.104,.037,Color("858578"))
-			# Downpipe toe bends away from the wall. Its end falls above grade, not on a walk route.
-			var toe=gutter+Vector3.UP*.36
-			_quad(toe-t*.033,toe+t*.033,toe+t*.033+n*.115-Vector3.UP*.20,toe-t*.033+n*.115-Vector3.UP*.20,n,trim.darkened(.18),10.)
-			_face(toe+n*.113-Vector3.UP*.224,t,n,.070,.067,trim.darkened(.31))
 		if rear and not service and le>=5.5:
 			# Believable maintenance of adobe/plaster: shallow exposed masonry along
 			# the wet courtyard base, broken up by slight height and colour variation.

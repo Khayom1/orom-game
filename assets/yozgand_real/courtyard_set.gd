@@ -17,6 +17,7 @@ const CLAY := [Color("937158"),Color("a17152"),Color("9a7c63"),Color("a67e60")]
 
 var placements: Array[Dictionary] = []
 var _cells := {}
+var _arrival_edges := {}
 var _mat := ShaderMaterial.new()
 var _v := PackedVector3Array()
 var _n := PackedVector3Array()
@@ -106,6 +107,19 @@ func build_village(data: Dictionary, frontage: Dictionary, lots: Array, trees: A
 				break
 			if found:break
 		if placements.size()>=MAX_SITES:break
+	# Two stock, fixed boundary runs on the western approach. Retain the
+	# gate break: this is a garden behind the wall, never across an entrance.
+	for row in frontage.borders:
+		var seed:=int(row.seed)
+		if seed!=106709684 and seed!=195835003:continue
+		var a:=_xz(row.points[0]);var b:=_xz(row.points[1])
+		# Reject a relocated/reversed border instead of guessing its parcel side.
+		var anchor:=Vector2(-140.64,-13.49) if seed==106709684 else Vector2(-150.83,-12.76)
+		if a.distance_to(anchor)>.04 or (b-a).normalized().dot(Vector2.RIGHT)<.99:continue
+		var midpoint:=(a+b)*.5
+		var k:=Vector2i(floori(midpoint.x/CHUNK),floori(midpoint.y/CHUNK))
+		if not _arrival_edges.has(k):_arrival_edges[k]=[]
+		_arrival_edges[k].append([a,b,seed==106709684])
 	return _finish()
 
 func build_panj(legacy_origin: Vector3, roads: Array, walks: Array, listed: Array) -> Dictionary:
@@ -137,6 +151,7 @@ func _reset(ground: Callable) -> void:
 		mesh.free()
 	placements.clear()
 	_cells.clear()
+	_arrival_edges.clear()
 	_ground=ground
 	_mat.shader=FINISH
 	_mat.set_shader_parameter("surface_relief",TILE)
@@ -150,6 +165,8 @@ func _finish() -> Dictionary:
 		var k:=Vector2i(floori(site.p.x/CHUNK),floori(site.p.y/CHUNK))
 		if not _cells.has(k):_cells[k]=[]
 		_cells[k].append(site)
+	for k in _arrival_edges:
+		if not _cells.has(k):_cells[k]=[]
 	var triangles:=0;var vertices:=0
 	for k in _cells:
 		_begin(Vector3(k.x*CHUNK,0,k.y*CHUNK))
@@ -161,6 +178,8 @@ func _finish() -> Dictionary:
 			var x:=Vector3(z.z,0.,-z.x)
 			var t:=Transform3D(Basis(x,Vector3.UP,z),Vector3(p.x,y,p.y))
 			_fixture(t,int(site.kind),int(site.seed))
+		for edge in _arrival_edges.get(k,[]):
+			_arrival_garden_edge(edge[0],edge[1],edge[2])
 		var m:=ArrayMesh.new()
 		var ar:=[];ar.resize(Mesh.ARRAY_MAX)
 		ar[Mesh.ARRAY_VERTEX]=_v;ar[Mesh.ARRAY_NORMAL]=_n;ar[Mesh.ARRAY_COLOR]=_c
@@ -302,3 +321,130 @@ func _leaves(t:Transform3D,p:Vector3,seed:int,count:int,h:float) -> void:
 		var col:=Color("6c7947") if k%2==0 else Color("485b35")
 		_face(t*p,t*(mid+b),t*tip,t*(mid-b),Vector3.UP,col,0.)
 		_face(t*p,t*(mid-b),t*tip,t*(mid+b),Vector3.DOWN,col.darkened(.09),0.)
+
+# Landscape dressing, not a new walkable wall, food source, or irrigation sim.
+# x follows the surveyed game border, +z faces inside its existing parcel.
+func _arrival_garden_edge(a:Vector2,b:Vector2,arbor:bool)->void:
+	var mid:=(a+b)*.5
+	var line:=(b-a).normalized()
+	var along:=Vector3(line.x,0,line.y)
+	var inside:=Vector3(-line.y,0,line.x)
+	var t:=Transform3D(Basis(along,Vector3.UP,inside),Vector3(mid.x,0,mid.y))
+	var span:=a.distance_to(b)-(.69 if arbor else 1.55)
+	# Individual partly buried fieldstones, rather than tile-shaped bricks.
+	# Top follows the actual local terrain; outer toe projects <.37 m.
+	var count:=ceili(span/.67)
+	for i in count:
+		var l:=-span*.5+span*i/count+.014
+		var r:=-span*.5+span*(i+1)/count-.015
+		var tone:=Color("817764").lerp(Color("9c9179"),float((i*13+1)%7)/7.)
+		var z0:=-.30-.012*((3*i)%5)
+		var q0:=_soil_point(t,l+.043,z0+.027,.009)
+		var q1:=_soil_point(t,r-.064,z0,.012)
+		var q2:=_soil_point(t,r-.102,z0+.042,.126+float(i%3)*.014)
+		var q3:=_soil_point(t,l+.077,z0+.068,.105+float((i+1)%4)*.014)
+		var q4:=_soil_point(t,l,-.115,.142)
+		var q5:=_soil_point(t,r,-.115,.151)
+		_face(q0,q1,q2,q3,-inside,tone.darkened(.12),0.)
+		_face(q3,q2,q5,q4,Vector3.UP,tone,0.)
+		_face(q0,q3,q4,_soil_point(t,l,-.115,.009),-along,tone.darkened(.14),0.)
+	if not arbor:return
+	# A shallow irregular strip of turned earth below the established vines.
+	# Fade from brown earth at the stems to the existing sand at its edges.
+	for j in 4:
+		var x0:=-1.73+float(j)*.86
+		var x1:=x0+.86
+		var rim0:=1.81+.14*sin(float(j)*1.91)
+		var rim1:=1.81+.14*sin(float(j+1)*1.91)
+		var lo:=_soil_point(t,x0,.23,.016);var hi:=_soil_point(t,x1,.23,.016)
+		var u:=_soil_point(t,x0,rim0,.023);var v:=_soil_point(t,x1,rim1,.023)
+		_face(lo,hi,v,u,Vector3.UP,Color("73684e"),8.)
+		_face(u,v,_soil_point(t,x1,rim1+.15,.014),_soil_point(t,x0,rim0+.15,.014),Vector3.UP,Color("928168"),8.)
+	# A small timber-and-vine tok (grape bower). Posts, overhang, and
+	# canopy remain behind this *solid* wall, shy of either end post.
+	var base:=_soil_point(t,0.,1.02,0.)
+	t.origin.y=base.y
+	var dark:=Color("5a4835");var sapwood:=Color("807055")
+	for x in [-1.48,1.47]:
+		for z in [.43,1.98]:
+			var at:=t*Vector3(x,0,z)
+			var y:=float(_ground.call(at.x,at.z))-base.y
+			_box(t,Vector3(x,(2.24+y)*.5,z),Vector3(.122,2.24-y,.122),dark,4.)
+		_garden_limb(t,Vector3(x,1.74,.43),Vector3(x,2.17,.88),.043,sapwood)
+	for z in [.43,1.98]:
+		_box(t,Vector3(0,2.23,z),Vector3(3.42,.14,.133),dark,4.)
+	for j in 7:
+		var x:=-1.62+j*.54
+		_box(t,Vector3(x,2.345,1.22),Vector3(.078,.081,1.93-.04*(j%3)),sapwood,4.)
+	# Branches rise out of different corners and fork onto open laths.
+	for j in 2:
+		var x:=-1.42 if j==0 else 1.43
+		var z:=.50 if j==0 else 1.85
+		var sign_x:=1. if j==0 else -1.
+		var start:=Vector3(x-.09,.08,z+.12)
+		var knot:=Vector3(x+.13,1.08,z)
+		var elbow:=Vector3(x,1.72,z+.19)
+		var head:=Vector3(x+sign_x*.26,2.36,z+.04)
+		_garden_limb(t,start,knot,.069,dark)
+		_garden_limb(t,knot,elbow,.055,dark)
+		_garden_limb(t,elbow,head,.045,dark)
+		_garden_limb(t,head,Vector3(x+sign_x*1.64,2.40,z+.21),.031,sapwood)
+	# Canes drape over the street-side lintel. These leaves have a folded
+	# plane, not a crossed billboard; the wider clumps break the roof line.
+	for j in 4:
+		var x0:=-1.27+j*.79
+		var x1:=x0+.13*sin(float(j)*1.91)
+		var h:=1.58+.13*((j+1)%3)
+		var head:=Vector3(x0,2.40,.40)
+		var foot:=Vector3(x1,h,.34)
+		_garden_limb(t,head,foot,.015,dark)
+		for step in 4:
+			var pt:=head.lerp(foot,.16+step*.22)
+			var sign_x:=1. if (step+j)%2==0 else -1.
+			var ridge:=pt+Vector3(sign_x*.11,-.094,-.044)
+			var shoulder:=pt+Vector3(sign_x*.007,-.125,-.011)
+			var tip:=pt+Vector3(sign_x*.19,-.19,-.034)
+			var lip:=pt+Vector3(sign_x*.19,-.015,-.017)
+			var leaf:=Color("576b3c").lerp(Color("777d45"),float((step+2*j)%4)*.19)
+			_face(t*pt,t*shoulder,t*tip,t*ridge,-t.basis.z,leaf,0.)
+			_face(t*ridge,t*tip,t*lip,t*pt,-t.basis.z,leaf.lightened(.07),0.)
+	# Broken, porous silhouette with visible slots between leaf trains. Each
+	# drooping leaf has two folded facets and muted daylight-only pigment.
+	var tones:=[Color("45553a"),Color("50633c"),Color("647344"),Color("78804c"),Color("52683f")]
+	for j in 6:
+		for i in 7:
+			if (i+3*j)%8==0:continue
+			var key:=i*17+j*29
+			var x:=-1.46+i*.48+.087*sin(float(key))
+			var z:=.48+j*.283+.043*cos(float(key))
+			var fall:=.16+float((key>>1)%5)*.032
+			var y:=2.50+.065*sin(float(key)*1.21)-(.09 if j==0 else 0.)
+			var stem:=Vector3(x,y,z)
+			var angle:=float(key)*1.72+.38
+			var dir:=Vector3(cos(angle),0,sin(angle))
+			var side:=Vector3(-dir.z,0,dir.x)
+			var reach:=.25+float(key%4)*.036
+			var spine:=stem+dir*.13+Vector3.UP*.032
+			var tip:=stem+dir*reach-Vector3.UP*fall
+			var l:=stem+dir*.055+side*.205-Vector3.UP*.042
+			var r:=stem+dir*.083-side*.204-Vector3.UP*.059
+			var col:Color=tones[key%5]
+			_face(t*stem,t*l,t*tip,t*spine,Vector3.UP,col,0.)
+			_face(t*spine,t*tip,t*r,t*stem,Vector3.UP,col.darkened(.065),0.)
+			# At grazing eye angles the nearer hanging edge exposes the undersides.
+			if j==0 or j==5 or i==0:
+				_face(t*spine,t*tip,t*l,t*stem,Vector3.DOWN,col.darkened(.15),0.)
+				_face(t*stem,t*r,t*tip,t*spine,Vector3.DOWN,col.darkened(.19),0.)
+
+func _soil_point(t:Transform3D,x:float,z:float,lift:float)->Vector3:
+	var at:=t*Vector3(x,0,z)
+	at.y=float(_ground.call(at.x,at.z))+lift
+	return at
+
+func _garden_limb(t:Transform3D,a:Vector3,b:Vector3,r:float,col:Color)->void:
+	var axis:=(b-a).normalized()
+	var side:=axis.cross(Vector3.FORWARD).normalized()
+	var across:=axis.cross(side)
+	var basis:=Basis(side,across,axis)
+	var frame:=t*Transform3D(basis,(a+b)*.5)
+	_box(frame,Vector3.ZERO,Vector3(r*2,r*1.55,a.distance_to(b)),col,4.)
