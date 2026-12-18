@@ -58,7 +58,17 @@ var _bad_ticks:=0
 var _interior:=false
 var _alert:Label
 var _notice:=0.
-var _lod_step:=0
+const DETAIL_M:=26.0
+const VIEW_PADDING_M:=4.0
+const WALKUP_M:=4.5
+const DETAIL_HOLD_S:=1.1
+const DETAIL_CACHE_TAIL_S:=4.0
+var _lod_elapsed:=0.075
+var _visual_clock:=0.0
+var _detail_until:Dictionary={}
+var _shared_detail_at:=0.0
+var detail_promotions:=0
+var detail_releases:=0
 
 func setup(owner:CanvasLayer,world:Node3D,player:CharacterBody3D,hud:Control,layer:Control)->void:
 	session=owner;land=world;actor=player;controls=hud
@@ -93,13 +103,11 @@ func tick(delta:float,legacy:Node)->void:
 			_place(_index)
 			_index+=1
 		else:parking_ready=true
-	_lod_step+=1
-	if _lod_step>=12:
-		_lod_step=0
-		var eye:=actor.global_position
-		if is_instance_valid(camera) and aboard:eye=camera.global_position
-		for car in cars:
-			car.far_visual(car!=current and eye.distance_squared_to(car.global_position)>26.0*26.0)
+	_visual_clock+=minf(delta,.15)
+	_lod_elapsed+=delta
+	if _lod_elapsed>=.075:
+		_lod_elapsed=0.
+		_update_visible_detail()
 	_update_peer_car(delta)
 	if aboard:
 		if is_driver():
@@ -113,6 +121,66 @@ func tick(delta:float,legacy:Node)->void:
 		_update_near(is_instance_valid(legacy))
 	_notice=maxf(0.,_notice-delta)
 	_alert.visible=_notice>0. and controls.hud_visible and not controls.menu_open
+
+func _view_cameras()->Array[Camera3D]:
+	var out:Array[Camera3D]=[]
+	var active:=get_viewport().get_camera_3d()
+	if is_instance_valid(active):out.append(active)
+	# A live Camera app sees the shared world through its own lens too.
+	var handset:Node=session.get("handset")
+	if is_instance_valid(handset):
+		var phone:Node3D=handset.get("phone")
+		if is_instance_valid(phone):
+			var lens_view:SubViewport=phone.get("camera_viewport")
+			var lens:Camera3D=phone.get("lens")
+			if is_instance_valid(lens_view) and is_instance_valid(lens) and lens_view.render_target_update_mode!=SubViewport.UPDATE_DISABLED:
+				out.append(lens)
+	return out
+
+static func sphere_may_be_seen(view:Camera3D,planes:Array[Plane],center:Vector3,radius:float,near_limit:float)->bool:
+	if view.global_position.distance_squared_to(center)>(near_limit+radius)*(near_limit+radius):
+		return false
+	# Test a padded volume, not only the midpoint. Edge pixels and a small
+	# turn are prepared without requesting cars directly behind the camera.
+	for plane:Plane in planes:
+		if plane.distance_to(center)>radius:return false
+	return true
+
+func _update_visible_detail()->void:
+	var views:=_view_cameras()
+	var frusta:Array=[]
+	for view in views:frusta.append(view.get_frustum())
+	var best:RigidBody3D
+	var best_distance:=INF
+	for car:RigidBody3D in cars:
+		var center:=car.global_position+Vector3.UP*.72
+		var dist:=actor.global_position.distance_squared_to(center)
+		var direct:=car==current or dist<=WALKUP_M*WALKUP_M
+		if not direct:
+			for i in views.size():
+				if sphere_may_be_seen(views[i],frusta[i],center,VIEW_PADDING_M,DETAIL_M):
+					direct=true
+					break
+		if direct or (views.is_empty() and dist<=DETAIL_M*DETAIL_M):
+			_detail_until[car]=_visual_clock+DETAIL_HOLD_S
+			if not car.has_near_visual() and dist<best_distance:
+				best=car;best_distance=dist
+		elif car.has_near_visual() and _visual_clock>=float(_detail_until.get(car,0.0)):
+			car.far_visual(true)
+			if not car.has_near_visual():detail_releases+=1
+	# Even a hard 180° swing can trigger only one car upgrade per check.
+	# The far model remains visible until its replacement succeeds.
+	if is_instance_valid(best):
+		best.far_visual(false)
+		if best.has_near_visual():detail_promotions+=1
+	for car:RigidBody3D in cars:
+		if car.has_near_visual():
+			_shared_detail_at=_visual_clock
+			return
+	# A brief shared cache is cheaper than decoding on every quick left/right
+	# glance. It contains no scene-tree instances and is bounded to one model.
+	if visual!=null and _visual_clock-_shared_detail_at>DETAIL_CACHE_TAIL_S:
+		visual.discard_astra_detail_cache()
 
 func _ground(xz:Vector2,excluded:Array[RID]=[])->Dictionary:
 	var height:float=land.visit_floor_at(xz.x,xz.y)

@@ -230,3 +230,28 @@ measurements, not the complete APK size. The surviving 888 entries
 are byte-identical; the shared model helper is the one changed entry.
 Use `tools/compare_district_packs.py` to reproduce this comparison and
 `qa/yozgand_trimmed_export_test.gd` to exercise the isolated PCK.
+
+### Camera-aware detail
+
+The road, terrain, horizon, nearby gameplay collision and positional
+audio do not depend on the viewing direction. The renderer's ordinary
+frustum culling remains enabled. Additional CPU-side rules govern
+the **residency of expensive detail**, not whether a destination exists:
+
+- Panj's six civic sites retain low-cost facades. High detail is
+  requested before a padded view edge arrives, and released after a
+  sustained look away. A nearby occupied entrance and the live phone
+  lens are considered alongside the active gameplay camera.
+- The route retains coarse canopy as a continuous fallback. Higher
+  detail is prepared ahead and a bounded number of foliage batches
+  can upgrade per frame, including when only the camera turns.
+- The Opel bodies, seats and audio remain active as before. Their
+  full cabin and wheels only instantiate when near and potentially
+  visible (or being entered/driven); the lightweight model persists
+  until the detailed one is ready. A short shared cache avoids
+  decoding repeatedly on rapid left/right turns.
+
+This is not an occlusion system that predicts whether every object is
+behind a solid wall. Background audio, collisions, interactive physics
+and previously invisible geographic detail must remain functional. No
+Galaxy A35 frame-rate guarantee follows from the native test counts.

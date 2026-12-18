@@ -38,9 +38,14 @@ func run()->void:
 	var panj:Node3D=world.panj
 	check(is_instance_valid(panj) and panj.build_now(),"active Panj plaza and public realm build on arrival")
 	check(panj.art.size()==6 and panj.gates.size()==6,"all six civic buildings and entrances")
+	var view:=Camera3D.new()
+	session.viewport.add_child(view)
+	view.current=true
 	for kind:String in panj.art:
 		var site:Node3D=panj.art[kind]
-		site.update_for_observer(site.global_position)
+		view.global_position=site.global_position+Vector3(0.,2.4,13.)
+		view.look_at(site.global_position+Vector3.UP*1.7)
+		site.update_for_observer(view.global_position)
 		var found:=false
 		for i in 180:
 			if is_instance_valid(site.get("_near")):found=true;break

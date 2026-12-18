@@ -6,6 +6,15 @@ const FOLIAGE:=preload("res://assets/yozgand_real/foliage.gd")
 const CELL:=82.0
 const RANGES:=[Vector2(128,365),Vector2(139,385),Vector2(82,0),Vector2(78,0),Vector2(107,0)]
 const MAX_RESIDENT:=34
+# Only optional detail is streamed by view. Terrain, road support, exterior
+# shells and the old far-canopy footprint never participate in this gate.
+const VIEW_POLL:=0.10
+const VIEW_GRACE_SECONDS:=.85
+const LOAD_PER_FRAME:=4
+const SAFE_CENTER_M:=95.0
+const BOUNDS_RADIUS_M:=68.0 # 82m cell diagonal / 2 + crown/placement margin
+const RANGE_PREFETCH_M:=32.0
+const VIEW_MARGIN_DEG:=26.0
 var stats:= {}
 var spots:= {}
 var range_bins:Array=[]
@@ -20,9 +29,23 @@ var _surface:SurfaceTool
 var _coverage:Array=[]
 var _cells:Array=[]
 var _random:=RandomNumberGenerator.new()
+var _view:Vector4=Vector4.ZERO
+var _view_clock:=0.0
+var _grace_clock:=0.0
+var _want:Dictionary={}
+var _age:Dictionary={}
+var _high:Dictionary={}
+var _asked:Array=[]
+var _build_frame:=-1
+var _budget:=0
+var _coarse_built:=0
+var _detail_built:=0
+var _detail_discarded:=0
+var _max_detail_in_frame:=0
 
 func setup(corridor:Node3D)->void:
 	_route=corridor
+	set_process(false)
 	var recipe:Dictionary=SITES.data
 	_coverage=recipe.tree_windows
 	var coverage:Dictionary={}
@@ -66,91 +89,268 @@ func replaces_stock(station:float)->bool:
 
 func set_enabled(enabled:bool,at:Vector3)->void:
 	visible=enabled
-	if not enabled:_drop_all()
+	if not enabled:_drop_all();set_process(false)
 	else:
 		_last=Vector3.INF;update_focus(at)
 
 func update_focus(at:Vector3)->void:
-	if not visible or not at.is_finite() or at.distance_squared_to(_last)<10.0*10.0:return
+	if not visible or not at.is_finite() or at.distance_squared_to(_last)<100.0:return
 	_last=at
-	var work:=Vector2(at.x,at.z);var need:Array=[]
-	for key in active.keys():
+	set_process(true)
+	_refresh_coarse(Vector2(at.x,at.z))
+	_plan(_camera_view())
+	_pump()
+
+func _process(delta:float)->void:
+	if not visible or not _last.is_finite():return
+	_view_clock+=delta
+	# Render stalls must not use up the warm return grace in a single
+	# displayed frame. At healthy rates this is normal process time.
+	_grace_clock+=clampf(delta,0.,.05)
+	if _view_clock>=VIEW_POLL:
+		_view_clock=fmod(_view_clock,VIEW_POLL)
+		var view:=_camera_view()
+		if view!=_view:_plan(view)
+		_collect_expired()
+	_pump()
+
+func _camera_view()->Vector4:
+	var cam:=get_viewport().get_camera_3d()
+	# Unknown, detached, orthographic, top-down and photo views fall back
+	# to distance-only (legacy) selection. This favors content over savings.
+	if not is_instance_valid(cam) or cam.projection!=Camera3D.PROJECTION_PERSPECTIVE:return Vector4.ZERO
+	# The in-game phone lens draws a second World3D view. Its picture may
+	# face the other way (selfie); retain stock distance selection for both.
+	if cam.name==&"PhoneFocus":return Vector4.ZERO
+	var handset:=get_viewport().get_node_or_null("DistrictHandset")
+	if is_instance_valid(handset):
+		var phone:=handset.get("phone") as Node3D
+		if is_instance_valid(phone):
+			var lens:=phone.get("camera_viewport") as SubViewport
+			if is_instance_valid(lens) and lens.render_target_update_mode!=SubViewport.UPDATE_DISABLED:return Vector4.ZERO
+	var view:=cam.get_camera_transform()
+	if view.origin.distance_squared_to(_last)>900.:return Vector4.ZERO
+	var direction:=Vector2(-view.basis.z.x,-view.basis.z.z)
+	if direction.length_squared()<.32:return Vector4.ZERO
+	var rect:=get_viewport().get_visible_rect().size
+	if rect.x<=0 or rect.y<=0:return Vector4.ZERO
+	var hfov:=deg_to_rad(cam.fov)*.5
+	if cam.keep_aspect==Camera3D.KEEP_HEIGHT:hfov=atan(tan(hfov)*rect.x/rect.y)
+	var origin:=Vector2(view.origin.x,view.origin.z)
+	var d:=direction.normalized()
+	# Buckets prevent a tiny continuous camera bob from rebuilding work lists.
+	# Margin covers the half step in both angle and horizontal position.
+	var angle:=snappedf(d.angle(),deg_to_rad(4.))
+	var bearing:=Vector2.from_angle(angle)
+	# FOV encoded into length; zero only means no trusted view.
+	bearing*=hfov+deg_to_rad(VIEW_MARGIN_DEG)
+	return Vector4(snappedf(origin.x,4.),snappedf(origin.y,4.),bearing.x,bearing.y)
+
+func _safely_behind(center:Vector2,gap:float,view:Vector4)->bool:
+	if gap<SAFE_CENTER_M or view==Vector4.ZERO:return false
+	var direction_and_angle:=Vector2(view.z,view.w)
+	var delta:=center-Vector2(view.x,view.y)
+	var distance:=delta.length()
+	if distance<=BOUNDS_RADIUS_M:return false
+	var bound_angle:=asin(BOUNDS_RADIUS_M/distance)
+	var tolerance:=minf(PI,direction_and_angle.length()+bound_angle)
+	return direction_and_angle.normalized().dot(delta/distance)<cos(tolerance)
+
+func _refresh_coarse(work:Vector2)->void:
+	for key:Vector2i in active.keys():
 		var live:Array=active[key]
-		for typ in live.size():
-			if live[typ]==null:continue
-			var gap:=_center(key).distance_to(work)
-			if gap>(440.0 if typ<2 else 172.0):
-				var node:Node3D=live[typ]
-				remove_child(node);node.queue_free();live[typ]=null
-		if live.count(null)==5:active.erase(key)
-	for key in _cells:
 		var gap:=_center(key).distance_to(work)
-		if gap<420.0:need.append([gap,key])
-	need.sort_custom(func(a:Array,b:Array)->bool:return a[0]<b[0])
-	for option in need:
-		if active.size()>=MAX_RESIDENT and not active.has(option[1]):continue
-		var key:Vector2i=option[1];var gap:float=option[0]
-		if not active.has(key):active[key]=[null,null,null,null,null]
-		var live:Array=active[key]
-		for kind in 5:
-			if live[kind]==null and not spots[key][kind].is_empty() and (kind<2 or gap<154.0):
-				live[kind]=_batch(key,kind,spots[key][kind])
+		for typ in 5:
+			if live[typ]==null:continue
+			if gap>(440.0 if typ<2 else 172.0):
+				_drop_detail(Vector3i(key.x,key.y,typ))
+				_remove(live[typ]);live[typ]=null
 		if live.count(null)==5:active.erase(key)
+	var need:Array=[]
+	for key:Vector2i in _cells:
+		var gap:=_center(key).distance_to(work)
+		if gap<420.0 and (not spots[key][0].is_empty() or not spots[key][1].is_empty()):need.append([gap,key])
+	need.sort_custom(_closer)
+	for option:Array in need:
+		var key:Vector2i=option[1]
+		if active.size()>=MAX_RESIDENT and not active.has(key):continue
+		var live:Array=_ensure_cell(key)
+		for kind in 2:
+			if live[kind]!=null or spots[key][kind].is_empty():continue
+			live[kind]=_batch(key,kind,spots[key][kind],true)
+			_coarse_built+=1
+
+func _plan(view:Vector4)->void:
+	_view=view
+	var work:=Vector2(_last.x,_last.z)
+	var next:Dictionary={}
+	var asked:Array=[]
+	for key:Vector2i in _cells:
+		var gap:=_center(key).distance_to(work)
+		if gap>=420. or _safely_behind(_center(key),gap,view):continue
+		for kind in 5:
+			if spots[key][kind].is_empty():continue
+			if kind<2:
+				# The old script built near canopy objects all the way to
+				# 420m although never drawn there. Preserve exactly that
+				# set when the camera is unknown for baseline/A-B use.
+				if view!=Vector4.ZERO and gap>RANGES[kind].x+RANGE_PREFETCH_M:continue
+				if not active.has(key) or active[key][kind]==null:continue
+			elif gap>=154.:continue
+			var id:=Vector3i(key.x,key.y,kind)
+			next[id]=true
+			if not _high.has(id):asked.append([gap,id])
+	for id:Vector3i in _high.keys():
+		if next.has(id):_age.erase(id)
+		elif not _age.has(id):_age[id]=_grace_clock+VIEW_GRACE_SECONDS
+	_want=next
+	asked.sort_custom(_closer)
+	_asked=asked
+	_collect_expired()
+
+func _closer(a:Array,b:Array)->bool:return a[0]<b[0]
+
+func _ensure_cell(key:Vector2i)->Array:
+	if not active.has(key):active[key]=[null,null,null,null,null]
+	return active[key]
+
+func _pump()->void:
+	if _asked.is_empty():return
+	var frame:=Engine.get_process_frames()
+	if frame!=_build_frame:_build_frame=frame;_budget=LOAD_PER_FRAME
+	while _budget>0 and not _asked.is_empty():
+		var id:Vector3i=_asked.pop_front()[1]
+		if _high.has(id) or not _want.has(id):continue
+		var key:=Vector2i(id.x,id.y)
+		var parent:Node3D
+		if id.z<2:
+			if not active.has(key) or active[key][id.z]==null:continue
+			parent=active[key][id.z]
+			var coarse:=parent.get_node("Far") as MultiMeshInstance3D
+			var mm:=_cloned_detail(coarse,id.z)
+			var vp:=_model(mm,coarse.custom_aabb,RANGES[id.z],false,true)
+			vp.name="Near"
+			parent.add_child(vp)
+			# Coarse is always visible until its full-quality twin exists.
+			coarse.visibility_range_begin=RANGES[id.z].x
+			_high[id]=vp
+		else:
+			if active.size()>=MAX_RESIDENT and not active.has(key):continue
+			var cell:=_ensure_cell(key)
+			parent=_batch(key,id.z,spots[key][id.z],false)
+			cell[id.z]=parent
+			_high[id]=parent
+		_detail_built+=1
+		_budget-=1
+		_max_detail_in_frame=maxi(_max_detail_in_frame,LOAD_PER_FRAME-_budget)
+
+func _collect_expired()->void:
+	for id:Vector3i in _age.keys():
+		if _grace_clock>=float(_age[id]):_drop_detail(id)
+
+func _drop_detail(id:Vector3i)->void:
+	_age.erase(id)
+	if not _high.has(id):return
+	var node:Node3D=_high[id]
+	_high.erase(id);_detail_discarded+=1
+	if id.z<2:
+		var parent:=node.get_parent()
+		if parent!=null:
+			var far:=parent.get_node_or_null("Far") as MultiMeshInstance3D
+			if is_instance_valid(far):far.visibility_range_begin=0.
+	elif active.has(Vector2i(id.x,id.y)):
+		var live:Array=active[Vector2i(id.x,id.y)]
+		live[id.z]=null
+		if live.count(null)==5:active.erase(Vector2i(id.x,id.y))
+	_remove(node)
+
+func _remove(n:Node)->void:
+	if not is_instance_valid(n):return
+	if n.get_parent()!=null:n.get_parent().remove_child(n)
+	n.queue_free()
 
 func _drop_all()->void:
-	for n in get_children():remove_child(n);n.queue_free()
-	active.clear()
+	for n in get_children():_remove(n)
+	active.clear();_high.clear();_age.clear();_want.clear();_asked.clear()
 
 func _center(key:Vector2i)->Vector2:return (Vector2(key)+Vector2.ONE*.5)*CELL
 
 func usage()->Dictionary:
-	var batches:=0;var maximum_triangles:=0
+	var batches:=0;var maximum_triangles:=0;var detailed_triangles:=0;var fallback_trees:=0
 	for parent in get_children():
 		var most:=0
-		for node in parent.get_children():
-			var m:MultiMeshInstance3D=node
+		for node:MultiMeshInstance3D in parent.get_children():
 			batches+=1
-			most=maxi(most,m.multimesh.instance_count*_cost(m.multimesh.mesh))
+			var triangles:=node.multimesh.instance_count*_cost(node.multimesh.mesh)
+			if node.name!=&"Far":detailed_triangles+=triangles
+			elif node.visibility_range_begin==0.:fallback_trees+=node.multimesh.instance_count
+			most=maxi(most,triangles)
 		maximum_triangles+=most
 	return {"active_type_chunks":get_child_count(),"live_batches":batches,
-		"upper_bound_simultaneous_triangles_before_frustum":maximum_triangles}
+		"upper_bound_simultaneous_triangles_before_frustum":maximum_triangles,
+		"near_triangle_capacity":detailed_triangles,"fallback_canopy_instances":fallback_trees,
+		"coarse_built":_coarse_built,"detail_built":_detail_built,"detail_discarded":_detail_discarded,
+		"resident_near_batches":_high.size(),"max_near_builds_per_process_frame":_max_detail_in_frame}
 
-func _batch(cell:Vector2i,k:int,records:Array)->Node3D:
+func _cloned_detail(coarse:MultiMeshInstance3D,kind:int)->MultiMesh:
+	var source:=coarse.multimesh
+	var out:=MultiMesh.new()
+	out.transform_format=MultiMesh.TRANSFORM_3D
+	out.use_colors=true
+	out.mesh=near_mesh[kind]
+	out.instance_count=source.instance_count
+	# Render-server buffer reads can stall mobile; reuse CPU-side transforms
+	# instead of reading back a GPU buffer or sampling the terrain twice.
+	var authored:Array=coarse.get_meta("AuthoredInstances")
+	for i in out.instance_count:
+		out.set_instance_transform(i,authored[0][i])
+		out.set_instance_color(i,authored[1][i])
+	return out
+
+func _model(mm:MultiMesh,bounds:AABB,ranges:Vector2,coarse:bool,tree:bool)->MultiMeshInstance3D:
+	var model:=MultiMeshInstance3D.new()
+	model.multimesh=mm
+	model.visibility_range_end=ranges.y if coarse else ranges.x
+	model.visibility_range_begin_margin=0.
+	model.visibility_range_end_margin=0.
+	model.custom_aabb=bounds
+	model.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_ON if tree and not coarse else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return model
+
+func _batch(cell:Vector2i,k:int,records:Array,coarse:bool)->Node3D:
 	var sector:=Node3D.new()
 	sector.name="%s_%d_%d"%[SITES.data.types[k],cell.x,cell.y]
 	var center:=_center(cell)
 	sector.position=Vector3(center.x,0,center.y)
 	add_child(sector)
-	var transforms:Array[Transform3D]=[]
-	var tint:=PackedColorArray()
+	var mm:=MultiMesh.new()
+	mm.transform_format=MultiMesh.TRANSFORM_3D
+	mm.use_colors=true
+	mm.mesh=far_mesh[k] if coarse else near_mesh[k]
+	mm.instance_count=records.size()
 	var low:=INF;var high:=-INF
-	for row in records:
+	var transform_source:Array[Transform3D]=[]
+	var color_source:=PackedColorArray()
+	for i in records.size():
+		var row:Array=records[i]
 		var p:=Vector2(row[1],row[2])
 		var y:float=_route.base_height(p)-.035
 		low=minf(low,y);high=maxf(high,y)
 		var s:=float(row[3])*.01;var q:=float(row[5])/16.0
 		var sy:=s*(.84+q*.34)
 		var xz:=p-center
-		var tr:=Transform3D(Basis(Vector3.UP,float(row[4])*.01).scaled_local(Vector3(s,sy,s)),Vector3(xz.x,y,xz.y))
-		transforms.append(tr)
+		var transform:=Transform3D(Basis(Vector3.UP,float(row[4])*.01).scaled_local(Vector3(s,sy,s)),Vector3(xz.x,y,xz.y))
 		var a:=Color(.88,.89,.81) if k<2 else Color(.62,.65,.59)
 		var b:=Color(.97,1.,.99) if k<2 else Color(1.,.98,.9)
-		tint.append(a.lerp(b,q))
-	for lod in (2 if k<2 else 1):
-		var mm:=MultiMesh.new()
-		mm.transform_format=MultiMesh.TRANSFORM_3D;mm.use_colors=true
-		mm.mesh=near_mesh[k] if lod==0 else far_mesh[k];mm.instance_count=transforms.size()
-		for i in transforms.size():
-			mm.set_instance_transform(i,transforms[i]);mm.set_instance_color(i,tint[i])
-		var model:=MultiMeshInstance3D.new();model.multimesh=mm
-		var range_pair:Vector2=RANGES[k]
-		model.visibility_range_begin=range_pair.x if lod!=0 else 0.
-		model.visibility_range_end=range_pair.y if lod!=0 else range_pair.x
-		model.visibility_range_begin_margin=0.
-		model.visibility_range_end_margin=0.
-		model.custom_aabb=AABB(Vector3(-CELL*.5-6,low-1,-CELL*.5-6),Vector3(CELL+12,high-low+15,CELL+12))
-		model.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_ON if lod==0 and k<2 else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		sector.add_child(model)
+		mm.set_instance_transform(i,transform)
+		var tint:=a.lerp(b,q)
+		mm.set_instance_color(i,tint)
+		if coarse:transform_source.append(transform);color_source.append(tint)
+	var bounds:=AABB(Vector3(-CELL*.5-6,low-1,-CELL*.5-6),Vector3(CELL+12,high-low+15,CELL+12))
+	var model:=_model(mm,bounds,RANGES[k],coarse,false)
+	model.name="Far" if coarse else "Understory"
+	if coarse:model.set_meta("AuthoredInstances",[transform_source,color_source])
+	sector.add_child(model)
 	return sector
 
 func _cost(mesh:Mesh)->int:

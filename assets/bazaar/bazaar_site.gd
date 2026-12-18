@@ -17,6 +17,7 @@ var _loading := false
 var _want_near := false
 var _load_failed := false
 var _timer := 0.0
+var near_policy: RefCounted
 var _body: StaticBody3D
 
 func _ready() -> void:
@@ -64,18 +65,21 @@ func under_roof(point: Vector3) -> bool:
 	return x >= 1.77 and x <= 10.23 and z >= 1.55 and z <= 6.45 and p.y <= 4.09 - .41 * slope
 
 func _update_observer() -> void:
-	var dist2 := global_position.distance_squared_to(_observer) if _observer.is_finite() else INF
-	var active := get_viewport().get_camera_3d()
-	if is_instance_valid(active):
-		dist2 = minf(dist2, global_position.distance_squared_to(active.global_position))
-	for camera_ref in _cameras:
-		var camera := camera_ref.get_ref() as Camera3D
-		if is_instance_valid(camera) and camera.is_inside_tree():
-			dist2 = minf(dist2, global_position.distance_squared_to(camera.global_position))
-	if dist2 <= NEAR_IN * NEAR_IN:
-		_want_near = true
-	elif dist2 > NEAR_OUT * NEAR_OUT:
-		_want_near = false
+	if near_policy != null and is_instance_valid(_far):
+		_want_near = near_policy.wants(self, _far, _observer, is_instance_valid(_near), _want_near, NEAR_IN, NEAR_OUT)
+	else:
+		var dist2 := global_position.distance_squared_to(_observer) if _observer.is_finite() else INF
+		var active := get_viewport().get_camera_3d()
+		if is_instance_valid(active):
+			dist2 = minf(dist2, global_position.distance_squared_to(active.global_position))
+		for camera_ref in _cameras:
+			var camera := camera_ref.get_ref() as Camera3D
+			if is_instance_valid(camera) and camera.is_inside_tree():
+				dist2 = minf(dist2, global_position.distance_squared_to(camera.global_position))
+		if dist2 <= NEAR_IN * NEAR_IN:
+			_want_near = true
+		elif dist2 > NEAR_OUT * NEAR_OUT:
+			_want_near = false
 	if not _want_near:
 		if _near != null:
 			_far.show()
@@ -94,11 +98,16 @@ func _update_observer() -> void:
 # The inexpensive shell stays visible until the requested model is available.
 static func _request_near(tree: SceneTree, owner_ref: WeakRef, path: String) -> void:
 	var model: PackedScene
-	var result := ResourceLoader.load_threaded_request(path, "PackedScene")
-	if result == OK:
-		while ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
-			await tree.process_frame
-		model = ResourceLoader.load_threaded_get(path) as PackedScene
+	# The headless Dummy renderer has no threaded mesh storage. Keep native
+	# source/PCK tests deterministic without changing normal device streaming.
+	if DisplayServer.get_name()=="headless":
+		model=load(path) as PackedScene
+	else:
+		var result := ResourceLoader.load_threaded_request(path, "PackedScene")
+		if result == OK:
+			while ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+				await tree.process_frame
+			model = ResourceLoader.load_threaded_get(path) as PackedScene
 	var site: Variant = owner_ref.get_ref()
 	if is_instance_valid(site) and site.is_inside_tree() and not site.is_queued_for_deletion():
 		site._finish_near(model)
@@ -109,6 +118,8 @@ func _finish_near(model: PackedScene) -> void:
 		_load_failed = true
 		push_warning("Bazaar close model unavailable; retaining the distant exterior.")
 		return
+	if near_policy != null and is_instance_valid(_far):
+		_want_near = near_policy.wants(self, _far, _observer, false, _want_near, NEAR_IN, NEAR_OUT)
 	if not _want_near:
 		return
 	_near = model.instantiate() as Node3D

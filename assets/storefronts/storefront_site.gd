@@ -17,6 +17,7 @@ var _wanted := false
 var _loading := false
 var _failed := false
 var _interval := 0.0
+var near_policy: RefCounted
 
 func _init(kind: String = "grocery") -> void:
 	assert(SHOP_TYPES.has(kind))
@@ -60,20 +61,23 @@ func _process(delta: float) -> void:
 		_refresh()
 
 func _refresh() -> void:
-	var d2 := INF
-	if _observer.is_finite():
-		d2 = global_position.distance_squared_to(_observer)
-	var active := get_viewport().get_camera_3d()
-	if is_instance_valid(active):
-		d2 = minf(d2, global_position.distance_squared_to(active.global_position))
-	for ref in _sources:
-		var camera := ref.get_ref() as Camera3D
-		if is_instance_valid(camera) and camera.is_inside_tree():
-			d2 = minf(d2, global_position.distance_squared_to(camera.global_position))
-	if d2 <= NEAR_IN * NEAR_IN:
-		_wanted = true
-	elif d2 > NEAR_OUT * NEAR_OUT:
-		_wanted = false
+	if near_policy != null and is_instance_valid(_far):
+		_wanted = near_policy.wants(self, _far, _observer, is_instance_valid(_near), _wanted, NEAR_IN, NEAR_OUT)
+	else:
+		var d2 := INF
+		if _observer.is_finite():
+			d2 = global_position.distance_squared_to(_observer)
+		var active := get_viewport().get_camera_3d()
+		if is_instance_valid(active):
+			d2 = minf(d2, global_position.distance_squared_to(active.global_position))
+		for ref in _sources:
+			var camera := ref.get_ref() as Camera3D
+			if is_instance_valid(camera) and camera.is_inside_tree():
+				d2 = minf(d2, global_position.distance_squared_to(camera.global_position))
+		if d2 <= NEAR_IN * NEAR_IN:
+			_wanted = true
+		elif d2 > NEAR_OUT * NEAR_OUT:
+			_wanted = false
 	if not _wanted:
 		if is_instance_valid(_near):
 			_far.show()
@@ -89,7 +93,10 @@ func _refresh() -> void:
 
 static func _stream(tree: SceneTree, owner_ref: WeakRef, path: String) -> void:
 	var model: PackedScene
-	if ResourceLoader.load_threaded_request(path, "PackedScene") == OK:
+	# Dummy/headless has no threaded mesh storage; Android retains async I/O.
+	if DisplayServer.get_name()=="headless":
+		model=load(path) as PackedScene
+	elif ResourceLoader.load_threaded_request(path, "PackedScene") == OK:
 		while ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
 			await tree.process_frame
 		model = ResourceLoader.load_threaded_get(path) as PackedScene
@@ -103,6 +110,8 @@ func _finish(model: PackedScene) -> void:
 		_failed = true
 		push_warning("Unable to stream %s; keeping optical shell." % shop_kind)
 		return
+	if near_policy != null and is_instance_valid(_far):
+		_wanted = near_policy.wants(self, _far, _observer, false, _wanted, NEAR_IN, NEAR_OUT)
 	if _wanted:
 		_near = model.instantiate() as Node3D
 		_near.name = shop_kind.capitalize() + "Near"

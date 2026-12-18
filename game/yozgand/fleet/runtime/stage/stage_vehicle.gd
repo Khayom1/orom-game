@@ -71,9 +71,11 @@ func request_control(throttle: float, brake: float, steer: float, park: bool, ra
  return true
 
 func far_visual(far: bool) -> void:
- if not _art.is_empty() and far!=_far_visual:
-  _visual_cache.set_far(_art,far)
+ if not _art.is_empty() and far!=_far_visual and _visual_cache.set_far(_art,far):
   _far_visual=far
+
+func has_near_visual() -> bool:
+ return not _art.is_empty() and not _far_visual
 
 func seat_marker_local() -> Vector3:
  if _art.is_empty():

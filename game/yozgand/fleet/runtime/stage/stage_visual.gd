@@ -196,12 +196,17 @@ func attach(car: RigidBody3D, row: Dictionary) -> Dictionary:
 		return {}
 	return parts
 
-func set_far(parts: Dictionary, far: bool) -> void:
+func set_far(parts: Dictionary, far: bool) -> bool:
 	var requested: Array = parts.far if far else parts.near
 	if not requested.is_empty():
-		return
+		return true
 	if not _populate(parts, far):
 		_release(requested)
 		push_error("District vehicle LOD unavailable: " + str(parts.model))
-		return
+		return false
 	_release(parts.near if far else parts.far)
+	return true
+
+func discard_astra_detail_cache() -> void:
+	# Called only when no district car retains its full visual.
+	if _cache.erase("premium_near"):_paint_cache.clear()

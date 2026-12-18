@@ -2,6 +2,7 @@ extends Node3D
 ## Original OROM civic art reused in an isolated, read-only district visit.
 ## Not a surveyed copy of actual Panj building placements or a save destination.
 const Rural = preload("res://game/rural_layout.gd")
+const CivicNearPolicy = preload("civic_near_policy.gd")
 const Town = preload("res://game/chashmasor_town.gd")
 const School = preload("res://assets/school/school_site.gd")
 const Reception = preload("res://assets/reception/reception_site.gd")
@@ -24,8 +25,9 @@ var buildings: Array[Node3D] = [] # Optional legacy house proxies are absent in 
 var gates := {}
 var arrival_surface_min := -0.005
 var yard_report: Dictionary = {}
-# Visit-local copies: do not mutate the shared main-map PackedScenes.
-var _civic_filtered: Dictionary = {}
+# Primary district detected by its handset owner; standalone tests may opt in.
+# The old private visit/archived host deliberately remains radius-based.
+var camera_aware_civic := false
 
 func _ready()->void:
 	set_process(false)
@@ -72,7 +74,23 @@ func _current_cameras() -> Array[Camera3D]:
 	var c: Camera3D = get_viewport().get_camera_3d()
 	if is_instance_valid(c):
 		list.append(c)
+	var handset := get_viewport().get_node_or_null("DistrictHandset")
+	if is_instance_valid(handset):
+		var phone := handset.get("phone") as Node
+		if is_instance_valid(phone):
+			var lens := phone.get("lens") as Camera3D
+			var feed := phone.get("camera_viewport") as SubViewport
+			if is_instance_valid(lens) and is_instance_valid(feed) and feed.render_target_update_mode != SubViewport.UPDATE_DISABLED and lens != c:
+				list.append(lens)
 	return list
+
+func _live_viewer_position() -> Vector3:
+	var handset := get_viewport().get_node_or_null("DistrictHandset")
+	if is_instance_valid(handset):
+		var actor := handset.get("actor") as Node3D
+		if is_instance_valid(actor):
+			return actor.global_position
+	return Vector3.INF
 
 func build_now() -> bool:
 	if not prepared or built or not is_inside_tree() or _requested:
@@ -151,6 +169,8 @@ func _place(building: Node3D, d: Dictionary) -> Node3D:
 	building.name = str(d.kind).capitalize().replace(" ", "")
 	building.position = d.position - LEGACY_ARRIVAL
 	building.rotation.y = float(d.yaw)
+	if camera_aware_civic or is_instance_valid(get_viewport().get_node_or_null("DistrictHandset")):
+		building.near_policy = CivicNearPolicy.new(_current_cameras, _live_viewer_position)
 	building.set_camera_sources(_current_cameras())
 	building.child_entered_tree.connect(_filter_near_model)
 	add_child(building)
@@ -167,6 +187,9 @@ func _filter_near_model(model: Node) -> void:
 	var meshes: Array[Node] = model.find_children("*", "MeshInstance3D", true, false)
 	if model is MeshInstance3D:
 		meshes.push_front(model)
+	# Only this live scene retains copies. A district-wide material dictionary
+	# would pin the near scene's shared textures after the mesh is evicted.
+	var civic_filtered: Dictionary = {}
 	for n: Node in meshes:
 		var mesh := n as MeshInstance3D
 		if mesh.mesh == null: continue
@@ -174,11 +197,11 @@ func _filter_near_model(model: Node) -> void:
 			var authored := mesh.get_active_material(k) as StandardMaterial3D
 			if authored == null or authored.albedo_texture == null: continue
 			if authored.texture_filter != BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS: continue
-			if not _civic_filtered.has(authored):
+			if not civic_filtered.has(authored):
 				var finish := authored.duplicate() as StandardMaterial3D
 				finish.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
-				_civic_filtered[authored] = finish
-			mesh.set_surface_override_material(k, _civic_filtered[authored])
+				civic_filtered[authored] = finish
+			mesh.set_surface_override_material(k, civic_filtered[authored])
 
 func _half_width(s: float) -> float:
 	# Full civic pad beyond first metres; small landing seam does not block either lane.
