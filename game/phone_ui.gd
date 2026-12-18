@@ -786,6 +786,9 @@ func _calls() -> void:
 			_label(content,str(item.name)+"  ·  "+state_text,Rect2(29,321+i*76,422,66),22)
 
 func _district_contacts(from_phone:bool) -> void:
+	if phone.district_room_size()>=3:
+		_paragraph(content,"Се бозигар пайвастанд. Дар наздикӣ метавонед суҳбат кунед. Занги телефонӣ ҳоло танҳо дар бозии дунафара кор мекунад.",Rect2(43,183,394,188),25)
+		return
 	if not phone.connected():
 		var address: String=phone.district_host_address()
 		if not address.is_empty():

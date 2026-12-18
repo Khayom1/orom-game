@@ -275,7 +275,7 @@ func show_status(message: String, is_error: bool = false) -> void:
 
 func show_lobby(host_address: String) -> void:
 	_begin("lobby", "Ҳуҷраи бозӣ")
-	_label(_body, "Метавонӣ ҳозир оғоз кунӣ. Дӯстат баъдтар аз ҳамон Wi-Fi бо ин IP ҳамроҳ мешавад:", 18, SOFT)
+	_label(_body, "Метавонӣ ҳозир оғоз кунӣ. То ду дӯст аз ҳамин Wi-Fi бо ин IP ҳамроҳ мешаванд:", 18, SOFT)
 	var ip := _label(_body, host_address if not host_address.is_empty() else "IP ёфт нашуд. Пайвасти Wi-Fi-ро санҷед.", 27, GOLD)
 	ip.name = "LobbyAddress"
 	_start = _button("LobbyStartButton", "Ҳозир оғоз кардан", func(): lobby_start_requested.emit(), true)

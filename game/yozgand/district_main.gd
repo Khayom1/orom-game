@@ -10,6 +10,7 @@ var session: CanvasLayer
 var menu:Control
 var lan:Node
 var proximity:Node
+var three_proximity:Node
 var quality:=2
 var mobile_startup_profile:=false
 var mount_stage:=""
@@ -43,6 +44,9 @@ func _ready()->void:
 		proximity=preload("res://game/yozgand/district_proximity_voice.gd").new()
 		proximity.name="NearbyVoice"
 		lan.add_child(proximity)
+		three_proximity=preload("res://game/yozgand/district_three_voice.gd").new()
+		three_proximity.name="ThreeNearbyVoice"
+		lan.add_child(three_proximity)
 		lan.lobby_ready.connect(_lobby_ready)
 		lan.status_changed.connect(_network_status)
 		lan.session_ended.connect(_network_ended)
@@ -91,6 +95,7 @@ func _mic_result(permission:String,granted:bool)->void:
 	if permission!=ANDROID_MIC or not _mic_requested:return
 	_voice_allowed=granted and _has_mic_permission()
 	if is_instance_valid(proximity):proximity.set_mic_permission(_voice_allowed)
+	if is_instance_valid(three_proximity):three_proximity.set_mic_permission(_voice_allowed)
 	if not _voice_allowed and is_instance_valid(menu) and menu.visible:
 		menu.show_status("Микрофон иҷозат надорад. Метавонӣ бе фиристодани овоз бозӣ кунӣ.")
 
@@ -131,7 +136,7 @@ func _lobby_ready(can_start:bool)->void:
 	if lan.role=="host":
 		menu.set_lobby_start_available(true)
 		if menu.has_method("set_lobby_peer_present"):menu.set_lobby_peer_present(can_start)
-		if can_start:menu.show_status("Дӯст пайваст шуд. «Якҷоя оғоз кардан»-ро зер кунед.")
+		if can_start:menu.show_status("Меҳмонон: %d аз 2. «Якҷоя оғоз кардан»-ро зер кунед."%lan.guest_count())
 	else:
 		menu.set_connecting(true)
 		menu.show_status("Пайваст шудед. Оғози бозиро интизор шавед.")
@@ -180,6 +185,7 @@ func _mount(networked:bool)->void:
 	session=scene
 	if networked:
 		scene.lan_role=lan.role
+		scene.lan_car_slot=lan.local_slot
 	add_child(scene)
 	await scene.open_primary(self,source)
 	if ticket!=_mount_sequence or not is_instance_valid(scene) or scene!=session or scene.is_queued_for_deletion():return
@@ -197,6 +203,7 @@ func _mount(networked:bool)->void:
 		# Re-read at the actual LAN mount instead of trusting a stale result.
 		_voice_allowed=_has_mic_permission()
 		proximity.mount_session(scene,_voice_allowed)
+		three_proximity.mount_session(scene,_voice_allowed)
 	record_mount_stage("view")
 	scene.viewport.render_target_update_mode=SubViewport.UPDATE_WHEN_VISIBLE
 	await get_tree().process_frame
@@ -237,6 +244,7 @@ func _clear_startup_journal()->void:
 
 func _cancel_lobby()->void:
 	if is_instance_valid(proximity):proximity.reset_session()
+	if is_instance_valid(three_proximity):three_proximity.reset_session()
 	if not is_instance_valid(lan) or lan.role.is_empty():return
 	_closing=true
 	lan.leave()
@@ -254,6 +262,7 @@ func return_to_menu(reason:String="")->void:
 		# user's microphone and call end at the exit tap, not at the ACK.
 		lan.call_hangup()
 		if is_instance_valid(proximity):proximity.reset_session()
+		if is_instance_valid(three_proximity):three_proximity.reset_session()
 		return
 	_exit_to_title(reason)
 

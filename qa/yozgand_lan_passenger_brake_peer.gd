@@ -69,8 +69,8 @@ func scenario()->void:
 	verify(open,"both native district scenes loaded and exchanged transforms")
 	if not open:return
 	verify(await wait(func()->bool:
-		return game.session.fleet.parking_ready and game.session.fleet.cars.size()==2 and game.lan.received_car_snapshots>0,25.),"two production Astra cars and real ENet snapshots")
-	if game.session.fleet.cars.size()!=2:return
+		return game.session.fleet.parking_ready and game.session.fleet.cars.size()==3 and game.lan.received_car_snapshots>0,25.),"three physical Astras and the live peer's vehicle snapshots")
+	if game.session.fleet.cars.size()!=3:return
 	mark(role+"-init.json",true)
 	if not await wait(func()->bool:return has_mark(other()+"-init.json"),12.):verify(false,"both worlds ready");return
 	for owner in ["host","guest"]:
@@ -82,7 +82,7 @@ func disconnect_round()->void:
 	var f:Node3D=game.session.fleet
 	var car:RigidBody3D=f.cars[1] # guest owned
 	if role=="host":
-		if not await wait(func()->bool:return has_mark("disconnect-guest-ready") and f._peer_car_can_board(),8.):
+		if not await wait(func()->bool:return has_mark("disconnect-guest-ready") and f._peer_car_can_board(1 if role=="host" else 0),8.):
 			verify(false,"disconnect rider test setup");return
 		await approach(f,car,3)
 		verify(f.selected==car and f.selected_seat==3,"rear-right passenger prompt before peer departure")
@@ -98,7 +98,7 @@ func disconnect_round()->void:
 		verify(not game.menu.visible and game.lan.phase=="playing","live host world continues on foot")
 	else:
 		mark("disconnect-guest-ready",true)
-		verify(await wait(func()->bool:return has_mark("disconnect-host-rides") and f._friend_seat==3,8.),"guest sees host before disconnecting")
+		verify(await wait(func()->bool:return has_mark("disconnect-host-rides") and int(f._friend_passengers.get(0,{}).get("seat",-1))==3,8.),"guest sees host before disconnecting")
 		game.return_to_menu()
 		verify(await wait(func()->bool:return game.menu.visible and not game.lan.phone_ready(),8.),"real guest leaves via current session departure")
 		await wait(func()->bool:return has_mark("host-verified.json"),11.)
@@ -155,10 +155,10 @@ func car_round(owner:String,seat:int)->void:
 		verify(started,"native crank starts automatically")
 		mark(phase_index+"-owner-seated",{"at":[at.x,at.y,at.z]})
 		if not await wait(func()->bool:return has_mark(phase_index+"-rider-seated"),12.):verify(false,"rider confirmation");return
-		verify(f._friend_seat==seat,"authority reserved exact passenger seat while driving")
+		verify(int(f._friend_passengers.get(1 if role=="host" else 0,{}).get("seat",-1))==seat,"authority reserved exact passenger seat while driving")
 		verify(f.is_driver() and not vehicle.freeze,"passenger did not freeze or take owner's controls")
 		verify(await wait(func()->bool:
-			var anchor:Transform3D=f.friend_passenger_anchor()
+			var anchor:Transform3D=f.friend_passenger_anchor(1 if role=="host" else 0)
 			return game.lan.remote_actor.global_position.distance_to(anchor.origin)<.15 and (game.lan._flags&16)!=0,6.),"other device sees the passenger on the owner chassis's exact cushion")
 		var began:Vector3=vehicle.global_position
 		verify(control_touch(&"accelerate",true,11),"owner uses actual accelerator touch")
@@ -180,7 +180,7 @@ func car_round(owner:String,seat:int)->void:
 		verify(uninterrupted and min_rpm>500. and max_brake>.95,"engine stays running through hard touch braking to idle")
 		verify(vehicle.linear_velocity.length()<.70 and began.distance_to(vehicle.global_position)>.65,"braked to safe stop after actual motion")
 		mark(phase_index+"-stopped",true)
-		if not await wait(func()->bool:return has_mark(phase_index+"-rider-left") and f._friend_seat<0,10.):verify(false,"reservation released on exit");return
+		if not await wait(func()->bool:return has_mark(phase_index+"-rider-left") and f._friend_passengers.is_empty(),10.):verify(false,"reservation released on exit");return
 		verify(f.is_driver() and not vehicle.freeze and vehicle.global_position.distance_to(began)>.65,"rider exit leaves owner and car unchanged (no snap-back)")
 		control_touch(&"brake",false,12)
 		verify(await control_tap(&"exit_vehicle"),"driver uses native exit touch")
@@ -189,7 +189,7 @@ func car_round(owner:String,seat:int)->void:
 		if not await wait(func()->bool:return has_mark(phase_index+"-owner-seated"),16.):verify(false,"driver ready");return
 		var target:Dictionary=JSON.parse_string(FileAccess.get_file_as_string(directory.path_join(phase_index+"-owner-seated")))
 		var aim:=Vector3(target.at[0],target.at[1],target.at[2])
-		verify(await wait(func()->bool:return vehicle.global_position.distance_to(aim)<.3 and f._peer_car_can_board(),5.),"actual friend's parked position streamed")
+		verify(await wait(func()->bool:return vehicle.global_position.distance_to(aim)<.3 and f._peer_car_can_board(1 if role=="host" else 0),5.),"actual friend's parked position streamed")
 		await approach(f,vehicle,0)
 		verify(f.selected!=vehicle or f.selected_seat!=0,"friend cannot claim the driver door/slot")
 		var reservation_test:bool=game.lan.request_passenger(810,0)
@@ -206,14 +206,14 @@ func car_round(owner:String,seat:int)->void:
 		verify(checkpoint[5]==-1 and checkpoint[0].distance_to(f._boarding_foot)<.02,"reconnect checkpoints safe ground, not other owner's seat/vehicle")
 		var begin:Vector3=vehicle.global_position
 		mark(phase_index+"-rider-seated",true)
-		if await wait(func()->bool:return has_mark(phase_index+"-moving") and f._peer_car_velocity.length()>1.0,8.):
+		if await wait(func()->bool:return has_mark(phase_index+"-moving") and (f._peer_cars.get(1 if role=="host" else 0,{}).get("velocity",Vector3.ZERO) as Vector3).length()>1.0,8.):
 			await control_tap(&"exit_vehicle")
 			verify(f.aboard,"unsafe moving exit denied through real touch")
 			mark(phase_index+"-blocked-exit",true)
 		verify(await wait(func()->bool:return vehicle.global_position.distance_to(begin)>.65,10.),"rides in moving friend's native proxy")
 		var anchor:Vector3=vehicle.to_global(f._seat_local(vehicle,seat))
 		verify(game.session.visitor.global_position.distance_to(anchor)<.15,"local passenger travels with the correct cushion")
-		verify(await wait(func()->bool:return has_mark(phase_index+"-stopped") and f._peer_car_can_board(),10.),"friend stops at safe exit speed")
+		verify(await wait(func()->bool:return has_mark(phase_index+"-stopped") and f._peer_car_can_board(1 if role=="host" else 0),10.),"friend stops at safe exit speed")
 		await sleep_real(.38)
 		verify(await control_tap(&"exit_vehicle"),"passenger uses native exit touch")
 		verify(not f.aboard and game.session.visitor.enabled and not hud.vehicle_mode,"exits safely to on-foot input with owner still driving")

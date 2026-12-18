@@ -15,6 +15,7 @@ var fleet: Node3D
 var district_sound: Node
 var primary := false
 var lan_role:=""
+var lan_car_slot:=-1
 var handset: Node
 var district_map: Control
 var game: Node3D
@@ -222,7 +223,7 @@ func _open(source: PackedScene) -> void:
 			if is_queued_for_deletion() or not is_instance_valid(world):return
 		var probe:=Spawn.new()
 		probe.setup(world)
-		var safe:=probe.outdoor(spawn_position,spawn_position)
+		var safe:=probe.outdoor(spawn_position,spawn_position,lan_car_slot)
 		if not safe.is_finite():
 			# Leave the primary mount incomplete, so the title gives its
 			# existing load failure instead of publishing an unsafe actor.

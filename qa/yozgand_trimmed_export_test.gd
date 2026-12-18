@@ -33,7 +33,7 @@ func run()->void:
 	var world:Node3D=session.world
 	check(world.build_ok and world.family_layer.houses.size()==20,"20 native houses and village geometry")
 	check(is_instance_valid(world.corridor) and world.corridor.length_m>7000.,"original passable path to Panj remains mounted")
-	check(session.fleet.cars.size()==2,"two current cars load")
+	check(session.fleet.cars.size()==3,"three current cars load")
 	check(is_instance_valid(session.district_sound) and session.district_sound.get_node("InlandWind").playing,"district ambience still plays")
 	var panj:Node3D=world.panj
 	check(is_instance_valid(panj) and panj.build_now(),"active Panj plaza and public realm build on arrival")

@@ -222,7 +222,9 @@ func _voice_latency(ms:int)->void:
 		_voice_ping.text=("%d мс" % ms) if ms>=0 else "LAN"
 
 func _refresh_phone_voice()->void:
-	if is_instance_valid(phone):phone.set_district_voice_status(_call_note)
+	if is_instance_valid(phone):
+		var three:bool=is_instance_valid(_voice) and _voice.has_method("room_player_count") and _voice.room_player_count()>2
+		phone.set_district_voice_status("Занги телефонӣ ҳоло танҳо барои ду бозигар дастрас аст. Дар наздикӣ ҳар се метавонанд суҳбат кунанд." if three else _call_note)
 
 func _poll_voice()->void:
 	if not is_instance_valid(_voice_hud):return

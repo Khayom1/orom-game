@@ -727,6 +727,9 @@ func district_host_address() -> String:
 		return ""
 	return str(district_voice.local_address_text())
 
+func district_room_size() -> int:
+	return int(district_voice.room_player_count()) if is_district() and is_instance_valid(district_voice) and district_voice.has_method("room_player_count") else 0
+
 func district_ping() -> int:
 	return int(district_voice.phone_ping_ms()) if is_district() and connected() else -1
 

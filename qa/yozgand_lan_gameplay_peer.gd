@@ -93,8 +93,8 @@ func scenario()->void:
 		verify(await wait(func()->bool:return rem.global_position.distance_to(other)<.6,4.),"remote avatar converges on friend's sampled position")
 	mark(role+"-walk-verified.json",true)
 	verify(await wait(func()->bool:return has_mark(friend+"-walk-verified.json"),10.),"both peers finish observing walk before reaching cars")
-	verify(await wait(func()->bool:return s.fleet.cars.size()==2 and game.lan.received_car_snapshots>0,6.),"two independent Astra bodies and peer vehicle snapshots received")
-	if s.fleet.cars.size()==2:
+	verify(await wait(func()->bool:return s.fleet.cars.size()==3 and game.lan.received_car_snapshots>0,6.),"three physical Astras and the live peer's vehicle snapshots")
+	if s.fleet.cars.size()==3:
 		var own:=0 if role=="host" else 1
 		var car:RigidBody3D=s.fleet.cars[own]
 		var other_car:RigidBody3D=s.fleet.cars[1-own]

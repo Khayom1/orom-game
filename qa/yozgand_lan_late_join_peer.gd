@@ -275,7 +275,7 @@ func wait_for_host_shutdown() -> void:
 
 func vehicle_round(stage: String, requested_seat: int) -> bool:
 	var fleet: Node=game.session.fleet
-	if not check(await wait_for(func()->bool:return fleet.parking_ready and fleet.cars.size()==2,8.),"assigned Opel is live before "+stage+" test"):return false
+	if not check(await wait_for(func()->bool:return fleet.parking_ready and fleet.cars.size()==3,8.),"assigned Opel is live before "+stage+" test"):return false
 	var car:RigidBody3D=fleet.cars[1]
 	var actor:CharacterBody3D=game.session.visitor
 	# Deterministic QA approach only. The normal real exterior-door raycast

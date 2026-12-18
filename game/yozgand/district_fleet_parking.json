@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "description": "Two separate grey Astra bays near the original walking start, metrically authored X/Z and yaw.",
+  "description": "Three separate grey Astra bays near the original walking start, metrically authored X/Z and yaw.",
   "slots": [
     {
       "x": -133.158,
@@ -10,6 +10,11 @@
     {
       "x": -165.475,
       "z": -9.554,
+      "yaw_deg": 4.095
+    },
+    {
+      "x": -128.37,
+      "z": -12.211,
       "yaw_deg": 4.095
     }
   ]

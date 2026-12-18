@@ -1,5 +1,5 @@
 extends Node
-## An invite-only, two-player district. Only this node has a network API.
+## A private district for one host and up to two guests. Only this node has a network API.
 ## RPCs exchange fixed primitives, not scene paths, objects, or resource names.
 signal status_changed(message: String)
 signal lobby_ready(can_start: bool)
@@ -26,7 +26,7 @@ const Avatar = preload("res://game/character_visual.gd")
 const PhonePose = preload("res://game/phone.gd")
 const PhoneModel = preload("res://game/phone_model.gd")
 const PORT := 27842
-const VERSION := "orom-panj-yozgand/9"
+const VERSION := "orom-panj-yozgand/10"
 const Resume = preload("res://game/yozgand/district_resume.gd")
 const RESUME_PATH := "user://yozgand-panj-lan-ticket.cfg"
 const FINAL_ACK_MS := 650
@@ -39,6 +39,15 @@ var bind_address := "" # Optional explicit local address (e.g. QA); UI uses actu
 var _bound_address := ""
 var session_port := PORT # Both endpoints use the fixed default; QA can isolate simultaneous sessions.
 var role := ""
+var local_slot := -1
+var _links: Dictionary = {} # Host-only: authenticated transport ID -> logical slot.
+var _invites: Dictionary = {} # Host-only: stable logical slot -> private ticket and checkpoint.
+var _groups: Dictionary = {} # Public live roster: logical slot -> transport generation.
+var _avatars: Dictionary = {}
+var _seat_requests: Dictionary = {} # Host-only: one current ride per rider slot.
+var _group_epoch := 0
+var _car_seq: Dictionary = {}
+var _voice_presence := false
 var phase := "idle"
 var remote_actor:Node3D
 var remote_visual:Node3D
@@ -159,9 +168,10 @@ func host() -> Error:
 	if addr.is_empty(): return ERR_UNAVAILABLE
 	var peer := ENetMultiplayerPeer.new()
 	peer.set_bind_ip(addr)
-	var err := peer.create_server(session_port,1,0)
+	var err := peer.create_server(session_port,2,0)
 	if err!=OK: return err
 	_bound_address=addr
+	local_slot=0
 	_begin_transport(peer,"host","lobby")
 	status_changed.emit("Мизбон омода аст. Суроғаи Wi-Fi-ро ба дӯстат деҳ.")
 	return OK
@@ -185,9 +195,12 @@ func _begin_transport(peer:ENetMultiplayerPeer,side:String,stage:String) -> void
 	set_process(true)
 
 func leave() -> void:
-	if role=="host" and _peer_live and _friend>0:_room_closed.rpc_id(_friend)
+	if role=="host":
+		for id:int in _links:_room_closed.rpc_id(id)
 	_drop_peer()
 	_room_ticket="";_reserve_ticket=false;_guest_saved=[];_resume_in=[]
+	_links.clear();_invites.clear();_groups.clear();_car_seq.clear();_seat_requests.clear()
+	local_slot=-1;_group_epoch=0
 	_guest_condition.clear();_resume_condition.clear()
 	_guest_endpoint="";_departing=false;_departure_max=0
 	_handset_answer_gate=Callable()
@@ -212,9 +225,11 @@ func _drop_peer() -> void:
 	_rx_time=-1; _rx_seq=-1; _tx_seq=0; _tx_time=0.0; received_snapshots=0
 	_car_tx_ms=-1; _car_rx_ms=-1; _car_rx_seq=-1; _last_parked=false; received_car_snapshots=0
 	_goal=Vector3.ZERO; _speed=Vector3.ZERO; _facing=0.0; _flags=0
-	if is_instance_valid(remote_actor):
-		remote_actor.hide()
-		remote_actor.queue_free()
+	for row:Dictionary in _avatars.values():
+		if is_instance_valid(row.actor):
+			row.actor.hide();row.actor.queue_free()
+	_avatars.clear()
+	_voice_presence=false
 	remote_actor=null; remote_visual=null; remote_ear_phone=null; _remote_ear_mix=0.0; _remote_ear_dt=0.0
 	if is_instance_valid(_fleet) and _fleet.has_method("clear_peer_car_state"):
 		_fleet.clear_peer_car_state()
@@ -232,74 +247,93 @@ func _server_gone() -> void:
 	_end("Пайваст бо мизбон қатъ шуд.")
 
 func _peer_connected(id:int) -> void:
-	if role!="host": return
-	if _friend!=0 or phase not in ["lobby","loading","playing"]:
-		_enet.disconnect_peer(id)
-		return
+	if role!="host":return
 	var link := _enet.get_peer(id)
 	var ip := link.get_remote_address().trim_prefix("::ffff:") if link!=null else ""
-	if not _local_ipv4(ip):
-		_enet.disconnect_peer(id)
-		return
-	_friend=id
-	_until=Time.get_ticks_msec()+CONNECT_MS
+	if _links.size()>=2 or phase not in ["lobby","loading","playing"] or not _local_ipv4(ip):
+		_enet.disconnect_peer(id);return
+	_links[id]={"slot":-1,"deadline":Time.get_ticks_msec()+CONNECT_MS,"state":"joining","epoch":0,"pose_seq":-1,"pose_ms":-1,"car_seq":-1,"car_ms":-1,"checkpoint_seq":-1,"checkpoint_ms":-1,"condition_ms":-1}
 
 func _connected() -> void:
-	if role!="guest": return
-	_friend=1
-	_hello.rpc_id(1,VERSION,_load_ticket())
+	if role=="guest":_hello.rpc_id(1,VERSION,_load_ticket())
+
+func guest_count()->int:
+	var result:=0
+	for row:Dictionary in _links.values():
+		if int(row.slot)>0:result+=1
+	return result
+
+func _link_for(slot:int)->int:
+	for peer:int in _links:
+		if _links[peer].slot==slot:return peer
+	return 0
+
+func _active_source(id:int)->int:
+	if role!="host" or not _links.has(id) or _links[id].state!="live":return -1
+	return int(_links[id].slot)
 
 @rpc("any_peer","call_remote","reliable",0)
-func _hello(version:String,ticket:String) -> void:
+func _hello(version:String,ticket:String)->void:
 	var sender:=_api.get_remote_sender_id()
-	if role!="host" or phase not in ["lobby","loading","playing"] or sender!=_friend or _compatible: return
+	if role!="host" or not _links.has(sender) or _links[sender].state!="joining":return
+	var member:Dictionary=_links[sender]
 	if version!=VERSION:
-		_enet.disconnect_peer(sender)
+		_enet.disconnect_peer(sender);return
+	var slot:=-1
+	for idx in [1,2]:
+		if _invites.has(idx) and Resume.token_ok(ticket) and _invites[idx].ticket==ticket:
+			if _link_for(idx)==0:slot=idx
+			break
+	if slot<0 and not (Resume.token_ok(ticket) and (_invites.get(1,{}).get("ticket")==ticket or _invites.get(2,{}).get("ticket")==ticket)):
+		for idx in [1,2]:
+			if not _invites.has(idx):
+				slot=idx
+				var new_ticket:=Crypto.new().generate_random_bytes(32).hex_encode()
+				_invites[idx]={"ticket":new_ticket,"checkpoint":[],"condition":PackedByteArray()}
+				break
+	if slot<0:
+		_join_refused.rpc_id(sender);member.state="refused";member.deadline=Time.get_ticks_msec()+900
 		return
-	if _reserve_ticket and (not Resume.token_ok(ticket) or ticket!=_room_ticket):
-		_join_refused.rpc_id(sender)
-		# A little time for the ordered explanation to arrive before release.
-		_until=Time.get_ticks_msec()+900
-		return
-	if not _reserve_ticket:
-		_room_ticket=Crypto.new().generate_random_bytes(32).hex_encode()
-		if not Resume.token_ok(_room_ticket):_enet.disconnect_peer(sender);return
-	_compatible=true; _until=0
-	_welcome.rpc_id(sender,VERSION,_room_ticket)
+	_group_epoch+=1
+	member.slot=slot;member.epoch=_group_epoch;member.state="lobby";member.deadline=0
+	_welcome.rpc_id(sender,VERSION,_invites[slot].ticket,slot)
 	if phase=="lobby":
 		lobby_ready.emit(true)
-		status_changed.emit("Дӯст пайваст шуд. Метавонӣ бозиро оғоз кунӣ.")
-	else:
-		_begin_guest_load()
+		status_changed.emit("Меҳмонон: %d аз 2."%guest_count())
+	else:_begin_guest_load(sender)
 
 @rpc("authority","call_remote","reliable",0)
-func _welcome(version:String,ticket:String) -> void:
-	if role!="guest" or phase!="connecting" or _api.get_remote_sender_id()!=1: return
-	if version!=VERSION or not Resume.token_ok(ticket):
-		_end("Версияи бозӣ мувофиқ нест.")
-		return
+func _welcome(version:String,ticket:String,slot:int) -> void:
+	if role!="guest" or phase!="connecting" or _api.get_remote_sender_id()!=1:return
+	if version!=VERSION or not Resume.token_ok(ticket) or slot<1 or slot>2:
+		_end("Версияи бозӣ мувофиқ нест.");return
 	_store_ticket(ticket)
-	_compatible=true; phase="lobby"; _until=0
+	local_slot=slot;_friend=1;_compatible=true;phase="lobby";_until=0
 	lobby_ready.emit(false)
 	status_changed.emit("Пайваст шудӣ. Интизори оғози мизбон.")
 
 func _peer_disconnected(id:int) -> void:
-	if role!="host" or id!=_friend: return
-	_drop_peer()
-	if phase=="lobby":lobby_ready.emit(false)
-	status_changed.emit("Дӯст баромад. Ҳуҷра боз аст, ӯ метавонад аз нав пайваст шавад.")
+	if role!="host" or not _links.has(id):return
+	var slot:int=_links[id].slot
+	_links.erase(id)
+	if slot>0:
+		_forget_rides(slot)
+		if phase=="playing":_publish_roster()
+	if phase=="lobby":lobby_ready.emit(guest_count()>0)
+	status_changed.emit("Як меҳмон баромад. Ҷойяш барои бозгашт нигоҳ дошта шуд.")
 
 func start_game() -> bool:
-	if role!="host" or phase!="lobby": return false
-	if _compatible:_begin_guest_load()
+	if role!="host" or phase!="lobby":return false
+	for id:int in _links.keys():_begin_guest_load(id)
 	_start()
 	return true
 
-func _begin_guest_load() -> void:
-	if role!="host" or not _compatible or _friend==0 or _guest_loading:return
-	_guest_loading=true
-	_until=Time.get_ticks_msec()+LOAD_MS
-	_start_remote.rpc_id(_friend,_safe_resume_for_join(),_guest_condition)
+func _begin_guest_load(id:int) -> void:
+	var row:Dictionary=_links[id]
+	if role!="host" or row.state!="lobby":return
+	row.state="loading";row.deadline=Time.get_ticks_msec()+LOAD_MS
+	var data:Dictionary=_invites[row.slot]
+	_start_remote.rpc_id(id,_safe_resume_for_join(row.slot),data.condition)
 
 @rpc("authority","call_remote","reliable",0)
 func _start_remote(receipt:Array,condition:PackedByteArray) -> void:
@@ -324,83 +358,120 @@ func _start() -> void:
 	game_requested.emit()
 
 func mount_world(world:Node3D,actor:CharacterBody3D) -> void:
-	if phase!="loading" or _mounted or not is_instance_valid(world) or not is_instance_valid(actor): return
-	if not world.is_ancestor_of(actor) and world.get_world_3d()!=actor.get_world_3d(): return
-	_world=world; _actor=actor; _mounted=true
-	if role=="guest":
-		_mounted_guest.rpc_id(1)
+	if phase!="loading" or _mounted or not is_instance_valid(world) or not is_instance_valid(actor):return
+	if not world.is_ancestor_of(actor) and world.get_world_3d()!=actor.get_world_3d():return
+	_world=world;_actor=actor;_mounted=true
+	if role=="guest":_mounted_guest.rpc_id(1)
 	else:
-		# Normal local world starts now, whether a friend is loading or absent.
-		# Only the peer readiness barrier uses the guest timeout, not this world.
 		phase="playing"
-		_both_ready()
-
-func _create_remote() -> bool:
-	if is_instance_valid(remote_actor):return true
-	if not is_instance_valid(_world):return false
-	remote_actor=Node3D.new(); remote_actor.name="FriendAvatar"; remote_actor.visible=false
-	_world.add_child(remote_actor)
-	var vis:=Avatar.new()
-	vis.name="AuthoredFriendHuman"; vis.model_index=PLAYER_MODEL
-	remote_actor.add_child(vis); remote_visual=vis
-	vis.phone_ear_pose_update=_remote_phone_frame
-	return true
+		for id:int in _links.keys():
+			if _links[id].state=="mounted":_make_live(id)
+		_publish_roster()
 
 @rpc("any_peer","call_remote","reliable",0)
 func _mounted_guest() -> void:
-	if role!="host" or phase not in ["loading","playing"] or not _compatible or not _guest_loading or _other_mounted or _api.get_remote_sender_id()!=_friend: return
-	_other_mounted=true
-	_reserve_ticket=true
-	_both_ready()
+	var id:=_api.get_remote_sender_id()
+	if role!="host" or not _links.has(id) or _links[id].state!="loading":return
+	_links[id].state="mounted"
+	if _mounted and phase=="playing":
+		_make_live(id)
+		_publish_roster()
 
-func _both_ready() -> void:
-	if not (_mounted and _other_mounted and _guest_loading and _compatible) or _peer_live or phase!="playing": return
-	if not _create_remote():return
-	_activate_remote.rpc_id(_friend)
-	_activate()
+func _make_live(id:int)->void:
+	_links[id].state="live"
+	_links[id].deadline=Time.get_ticks_msec()+IDLE_MS
+
+func _publish_roster()->void:
+	if not _mounted:return
+	var epochs:=Vector3i(1,0,0)
+	for row:Dictionary in _links.values():
+		if row.state=="live":epochs[int(row.slot)]=int(row.epoch)
+	_set_roster(epochs)
+	for id:int in _links:
+		if _links[id].state=="live":_room_roster.rpc_id(id,epochs)
 
 @rpc("authority","call_remote","reliable",0)
-func _activate_remote() -> void:
-	if role=="guest" and phase=="loading" and _compatible and _api.get_remote_sender_id()==1 and _mounted and _create_remote(): _activate()
+func _room_roster(epochs:Vector3i)->void:
+	if role!="guest" or not _mounted or _api.get_remote_sender_id()!=1 or local_slot<1 or epochs.x!=1 or epochs[local_slot]<=0:return
+	var first:=phase=="loading"
+	phase="playing";_until=Time.get_ticks_msec()+IDLE_MS
+	_set_roster(epochs)
+	if first:peers_ready.emit()
 
-func _activate() -> void:
-	phase="playing"; _peer_live=true; _until=Time.get_ticks_msec()+IDLE_MS; _tx_time=INTERVAL
-	peer_presence_changed.emit(true)
-	peers_ready.emit()
+func _set_roster(epochs:Vector3i)->void:
+	for slot in [0,1,2]:
+		var previous:=int(_groups.get(slot,0))
+		if previous>0 and previous!=epochs[slot]:
+			_groups.erase(slot);_car_seq.erase(slot)
+			if _avatars.has(slot):
+				_avatars[slot].actor.hide();_avatars[slot].actor.queue_free();_avatars.erase(slot)
+			if is_instance_valid(_fleet):_fleet.clear_peer_car_state(slot)
+		if epochs[slot]<=0:continue
+		_groups[slot]=epochs[slot]
+		if slot==local_slot or _avatars.has(slot):continue
+		var actor:=Node3D.new();actor.name="FriendSlot%d"%slot;actor.visible=false
+		_world.add_child(actor)
+		var vis:=Avatar.new();vis.name="AuthoredFriendHuman";vis.model_index=PLAYER_MODEL
+		actor.add_child(vis)
+		_avatars[slot]={"actor":actor,"visual":vis,"seq":-1,"ms":-1,"goal":Vector3.ZERO,"velocity":Vector3.ZERO,"yaw":0.,"flags":0}
+	var primary:=0 if role=="guest" else (1 if _avatars.has(1) else 2)
+	var old_actor:=remote_actor
+	if _avatars.has(primary):
+		remote_actor=_avatars[primary].actor;remote_visual=_avatars[primary].visual
+		remote_visual.phone_ear_pose_update=_remote_phone_frame
+		_friend=1 if role=="guest" else _link_for(primary)
+	else:
+		remote_actor=null;remote_visual=null;_friend=0
+	if old_actor!=remote_actor:
+		remote_ear_phone=null;_remote_ear_mix=0.;_rx_seq=-1;_rx_time=-1;_goal=Vector3.ZERO;_flags=0
+		if is_instance_valid(old_actor) and old_actor.get_child_count()>0:old_actor.get_child(0).phone_ear_pose_update=Callable()
+	_peer_live=not _avatars.is_empty();_tx_time=INTERVAL;_car_tx_ms=-1
+	var ready:=phone_ready()
+	if ready!=_voice_presence or old_actor!=remote_actor:
+		_reset_call();_reset_ping();_voice_presence=ready
+		peer_presence_changed.emit(ready)
+	if role=="host" and _peer_live and old_actor!=remote_actor:peers_ready.emit()
+
+func player_ready(slot:int)->bool:
+	return is_instance_valid(_enet) and phase=="playing" and slot!=local_slot and _groups.has(slot)
+
+func room_player_count()->int:return _groups.size()
+
+func _has_host_link()->bool:
+	return role=="guest" and _peer_live and phase=="playing" and is_instance_valid(_enet) and _enet.get_connection_status()==MultiplayerPeer.CONNECTION_CONNECTED
 
 func _process(delta:float) -> void:
 	var now:=Time.get_ticks_msec()
 	if _departure_max>0 and now>=_departure_max:
-		_departure_max=0
-		guest_departure_ready.emit()
-		return
-	if _until>0 and now>=_until:
-		if role=="host" and _friend!=0:
-			var id:=_friend
-			_peer_disconnected(id)
-			_enet.disconnect_peer(id)
-		else: _end("Пайваст қатъ шуд. Аз меню дубора кӯшиш кун.")
-		return
-	if not _peer_live or phase!="playing" or not is_instance_valid(_actor) or not is_instance_valid(remote_actor): return
-	_tick_phone(now)
+		_departure_max=0;guest_departure_ready.emit();return
+	if role=="host":
+		for peer:int in _links.keys():
+			var limit:int=_links[peer].deadline
+			if limit>0 and limit<=now:
+				_peer_disconnected(peer);_enet.disconnect_peer(peer)
+	elif _until>0 and now>=_until:
+		_end("Пайваст қатъ шуд. Аз меню дубора кӯшиш кун.");return
+	if not _peer_live or phase!="playing" or not is_instance_valid(_actor):return
+	if phone_ready():_tick_phone(now)
 	if role=="guest" and not _departing and now>=_condition_tx_due:
 		_condition_tx_due=now+4000
 		var condition:=_capture_condition()
 		if not condition.is_empty():_guest_condition_frame.rpc_id(1,condition)
 	_tx_time+=delta
 	if _tx_time>=INTERVAL:
-		_tx_time=0.0
-		_send_state()
-	if _rx_seq<0: return
+		_tx_time=0.0;_send_state()
 	var alpha:=1.0-exp(-clampf(delta,0.0,0.25)*19.0)
-	var passenger:=Transform3D(Basis.IDENTITY,Vector3.INF)
-	if (_flags&16)!=0 and is_instance_valid(_fleet):passenger=_fleet.friend_passenger_anchor()
-	var anchored:=passenger.origin.is_finite()
-	remote_actor.global_position=passenger.origin if anchored else remote_actor.global_position.lerp(_goal,alpha)
-	var motion:=_speed if now-_rx_time<400 else Vector3.ZERO
-	_remote_ear_dt=delta
-	var yaw:=passenger.basis.get_euler().y if anchored else _facing
-	remote_visual.call("update_motion",delta,Vector3.ZERO if anchored else motion,bool(_flags&1),bool(_flags&2),bool(_flags&4),yaw,false)
+	for slot:int in _avatars:
+		var row:Dictionary=_avatars[slot]
+		if row.seq<0:continue
+		var passenger:=Transform3D(Basis.IDENTITY,Vector3.INF)
+		if (row.flags&16)!=0 and is_instance_valid(_fleet):passenger=_fleet.friend_passenger_anchor(slot)
+		var anchored:=passenger.origin.is_finite()
+		row.actor.global_position=passenger.origin if anchored else row.actor.global_position.lerp(row.goal,alpha)
+		var motion:Vector3=row.velocity if now-row.ms<400 else Vector3.ZERO
+		if row.actor==remote_actor:_remote_ear_dt=delta
+		var yaw:float=passenger.basis.get_euler().y if anchored else row.yaw
+		row.visual.call("update_motion",delta,Vector3.ZERO if anchored else motion,bool(row.flags&1),bool(row.flags&2),bool(row.flags&4),yaw,false)
 
 func _remote_phone_frame()->void:
 	# Same accepted call already exists on both peers; do not send an extra
@@ -443,115 +514,203 @@ func _send_state() -> void:
 	var passenger:bool=in_car and is_instance_valid(_fleet) and _fleet.is_friend_passenger()
 	var flags:=int(sitting or in_car) | (int(water)<<1) | (int(_actor.is_on_floor() or in_car)<<2) | (int(in_car)<<3) | (int(passenger)<<4)
 	_tx_seq+=1
-	if role=="host": _host_pose.rpc_id(_friend,_tx_seq,p,facing,v,flags)
+	if role=="host":_relay_pose(0,_tx_seq,p,facing,v,flags)
 	else:
 		_guest_pose.rpc_id(1,_tx_seq,p,facing,v,flags)
 		if not _departing:_guest_checkpoint.rpc_id(1,_tx_seq,Resume.capture(_actor,_fleet))
 	if not car.is_empty(): _send_car(car)
 
 @rpc("any_peer","call_remote","unreliable_ordered",1)
-func _guest_pose(seq:int,p:Vector3,yaw:float,v:Vector3,flags:int) -> void:
-	if role=="host" and _api.get_remote_sender_id()==_friend: _accept_pose(seq,p,yaw,v,flags)
+func _guest_pose(seq:int,p:Vector3,yaw:float,v:Vector3,flags:int)->void:
+	var id:=_api.get_remote_sender_id()
+	var slot:=_active_source(id)
+	if slot<1 or not _pose_valid(p,yaw,v,flags):return
+	var link:Dictionary=_links[id]
+	var now:=Time.get_ticks_msec()
+	if seq<=int(link.pose_seq) or seq<=0 or (link.pose_ms>=0 and now-link.pose_ms<20):return
+	link.pose_seq=seq;link.pose_ms=now;link.deadline=now+IDLE_MS
+	if (flags&16)!=0 and not bool(_seat_requests.get(slot,{}).get("accepted",false)):flags &= ~25
+	_accept_pose_slot(slot,seq,p,yaw,v,flags)
+	_relay_pose(slot,seq,p,yaw,v,flags)
+
+func _relay_pose(slot:int,seq:int,p:Vector3,yaw:float,v:Vector3,flags:int)->void:
+	for id:int in _links:
+		var row:Dictionary=_links[id]
+		if row.state=="live" and row.slot!=slot:_host_pose.rpc_id(id,slot,int(_groups[slot]),seq,p,yaw,v,flags)
 
 @rpc("authority","call_remote","unreliable_ordered",1)
-func _host_pose(seq:int,p:Vector3,yaw:float,v:Vector3,flags:int) -> void:
-	if role=="guest" and _api.get_remote_sender_id()==1: _accept_pose(seq,p,yaw,v,flags)
+func _host_pose(slot:int,epoch:int,seq:int,p:Vector3,yaw:float,v:Vector3,flags:int)->void:
+	if role!="guest" or int(_groups.get(slot,0))!=epoch or not _pose_valid(p,yaw,v,flags):return
+	_until=Time.get_ticks_msec()+IDLE_MS
+	_accept_pose_slot(slot,seq,p,yaw,v,flags)
 
-func _accept_pose(seq:int,p:Vector3,yaw:float,v:Vector3,flags:int) -> void:
-	if not _peer_live or phase!="playing" or not _mounted or not is_instance_valid(_world) or not is_instance_valid(remote_actor): return
-	if seq<=_rx_seq or seq<=0 or not p.is_finite() or not v.is_finite() or not is_finite(yaw): return
-	if absf(p.x)>20000.0 or absf(p.z)>20000.0 or absf(p.y)>4000.0 or v.length_squared()>22500.0 or flags<0 or flags>31 or ((flags&16)!=0 and (flags&8)==0): return
-	var now:=Time.get_ticks_msec()
-	if _rx_time>=0 and now-_rx_time<20: return
-	if _world.has_method("valid_visit_position") and not bool(_world.call("valid_visit_position",p)): return
-	if _rx_seq<0:
-		remote_actor.global_position=p
-		remote_actor.visible=true
-	if (flags&24)!=(_flags&24): remote_visual.call("set_instant_vehicle_pose",bool(flags&8),bool(flags&16))
-	if bool(flags&2)!=bool(_flags&2): remote_visual.call("set_swimming",bool(flags&2))
-	_goal=p; _facing=wrapf(yaw,-PI,PI); _speed=v; _flags=flags
-	_rx_seq=seq; _rx_time=now; _until=now+IDLE_MS; received_snapshots+=1
+func _pose_valid(p:Vector3,yaw:float,v:Vector3,flags:int)->bool:
+	if not p.is_finite() or not v.is_finite() or not is_finite(yaw) or not is_instance_valid(_world):return false
+	if absf(p.x)>20000.0 or absf(p.z)>20000.0 or absf(p.y)>4000.0 or v.length_squared()>22500.0 or flags<0 or flags>31 or ((flags&16)!=0 and (flags&8)==0):return false
+	return not _world.has_method("valid_visit_position") or _world.valid_visit_position(p)
 
-## The fleet chooses the owned car solely from its local role: remote data
-## carries no car index/path. Parking snapshots are a low-rate heartbeat.
+func _accept_pose_slot(slot:int,seq:int,p:Vector3,yaw:float,v:Vector3,flags:int)->void:
+	if not _avatars.has(slot):return
+	var row:Dictionary=_avatars[slot]
+	if seq<=int(row.seq) or seq<=0:return
+	if row.seq<0:
+		row.actor.global_position=p;row.actor.visible=true
+	if (flags&24)!=(int(row.flags)&24):row.visual.set_instant_vehicle_pose(bool(flags&8),bool(flags&16))
+	if (flags&2)!=(int(row.flags)&2):row.visual.set_swimming(bool(flags&2))
+	row.goal=p;row.yaw=wrapf(yaw,-PI,PI);row.velocity=v;row.flags=flags;row.seq=seq;row.ms=Time.get_ticks_msec()
+	if row.actor==remote_actor:
+		_goal=p;_facing=row.yaw;_speed=v;_flags=flags;_rx_seq=seq;_rx_time=row.ms
+	received_snapshots+=1
+
 func mount_fleet(fleet:Node) -> void:
-	if _mounted and is_instance_valid(fleet) and fleet.has_method("owned_car_state") and fleet.has_method("apply_peer_car_state"):
-		_fleet=fleet
-		_fleet.bind_lan(self)
+	if _mounted and is_instance_valid(fleet) and fleet.has_method("owned_car_state"):
+		_fleet=fleet;_fleet.bind_lan(self)
 
-# A ride request can reserve only a numbered passenger seat in the recipient's
-# own Astra. No vehicle ID, transform, authority, or controls cross this RPC.
-func request_passenger(ticket:int,seat:int)->bool:
-	if not phone_ready() or seat<1 or seat>3 or ticket<=0 or not is_instance_valid(_actor):return false
-	_ride_request.rpc_id(_friend,ticket,seat,_actor.global_position)
+# Host routes authenticated peers by stable logical slot. Vehicle owner
+# verifies the actual exterior handle, speed and its seat availability.
+func request_passenger(ticket:int,seat:int,owner_slot:int=-1)->bool:
+	if owner_slot<0:owner_slot=0 if role=="guest" else (1 if player_ready(1) else 2)
+	if not player_ready(owner_slot) or seat<1 or seat>3 or ticket<=0 or not is_instance_valid(_actor):return false
+	var foot:=_actor.global_position
+	if role=="host":_reserve_ride.call_deferred(local_slot,owner_slot,ticket,seat,foot)
+	else:_ride_request.rpc_id(1,owner_slot,ticket,seat,foot)
 	return true
 
-func release_passenger(ticket:int)->void:
-	if phone_ready() and ticket>0:_ride_release.rpc_id(_friend,ticket)
+func release_passenger(ticket:int,owner_slot:int=-1)->void:
+	if owner_slot<0:owner_slot=0 if role=="guest" else (1 if player_ready(1) else 2)
+	if ticket<=0:return
+	if role=="host":_release_ride(0,owner_slot,ticket)
+	elif _has_host_link():_ride_release.rpc_id(1,owner_slot,ticket)
 
 @rpc("any_peer","call_remote","reliable",0)
-func _ride_request(ticket:int,seat:int,foot:Vector3)->void:
-	if not _good_phone_sender() or not is_instance_valid(_fleet) or not is_instance_valid(_world):return
-	if ticket<=0 or ticket>=0x40000000 or seat<1 or seat>3 or not foot.is_finite():return
+func _ride_request(owner:int,ticket:int,seat:int,foot:Vector3)->void:
+	var rider:=_active_source(_api.get_remote_sender_id())
+	if rider<1 or not _avatars.has(rider):return
+	var row:Dictionary=_avatars[rider]
 	var now:=Time.get_ticks_msec()
-	if now-_seat_request_ms<220:return
-	_seat_request_ms=now
-	# Both the previous accepted on-foot snapshot AND the proposed position
-	# must be nearby; owner rechecks the visible handle and its own speed.
-	var valid:bool=_rx_time>=0 and now-_rx_time<850 and (_flags&8)==0 and _goal.distance_squared_to(foot)<1.25 and _world.valid_visit_position(foot)
-	var accepted:bool=valid and _fleet.authorize_friend_passenger(ticket,seat,foot)
-	_ride_result.rpc_id(_friend,ticket,seat,accepted)
+	if now-int(row.get("last_ride",-10000))<220:return
+	row.last_ride=now
+	if row.ms<0 or now-int(row.ms)>=850 or (int(row.flags)&8)!=0 or not foot.is_finite() or foot.distance_squared_to(row.goal)>=1.25:
+		_return_ride(rider,owner,ticket,seat,false);return
+	_reserve_ride(rider,owner,ticket,seat,foot)
+
+func _reserve_ride(rider:int,owner:int,ticket:int,seat:int,foot:Vector3)->void:
+	if rider==owner or not _groups.has(rider) or not _groups.has(owner) or ticket<=0 or ticket>=0x40000000 or seat<1 or seat>3 or not foot.is_finite():return
+	if _seat_requests.has(rider) or not _world.valid_visit_position(foot):
+		_return_ride(rider,owner,ticket,seat,false);return
+	_seat_requests[rider]={"owner":owner,"ticket":ticket,"seat":seat,"accepted":false}
+	if owner==0:
+		var accepted:bool=is_instance_valid(_fleet) and _fleet.authorize_friend_passenger(ticket,seat,foot,rider)
+		_finish_ride(rider,owner,ticket,seat,accepted)
+	else:_ride_owner_offer.rpc_id(_link_for(owner),rider,ticket,seat,foot)
+
+@rpc("authority","call_remote","reliable",0)
+func _ride_owner_offer(rider:int,ticket:int,seat:int,foot:Vector3)->void:
+	if not _has_host_link() or not player_ready(rider):return
+	var accepted:bool=is_instance_valid(_fleet) and _fleet.authorize_friend_passenger(ticket,seat,foot,rider)
+	_ride_owner_reply.rpc_id(1,rider,ticket,seat,accepted)
 
 @rpc("any_peer","call_remote","reliable",0)
-func _ride_result(ticket:int,seat:int,accepted:bool)->void:
-	if _good_phone_sender() and is_instance_valid(_fleet):
-		_fleet.accept_passenger_result(ticket,seat,accepted)
+func _ride_owner_reply(rider:int,ticket:int,seat:int,accepted:bool)->void:
+	var owner:=_active_source(_api.get_remote_sender_id())
+	if owner>0:_finish_ride(rider,owner,ticket,seat,accepted)
+
+func _finish_ride(rider:int,owner:int,ticket:int,seat:int,accepted:bool)->void:
+	var row:Dictionary=_seat_requests.get(rider,{})
+	if row.get("owner")!=owner or row.get("ticket")!=ticket or row.get("seat")!=seat:return
+	if accepted:row.accepted=true
+	else:_seat_requests.erase(rider)
+	_return_ride(rider,owner,ticket,seat,accepted)
+
+func _return_ride(rider:int,owner:int,ticket:int,seat:int,accepted:bool)->void:
+	if rider==0:
+		if is_instance_valid(_fleet):_fleet.accept_passenger_result(ticket,seat,accepted,owner)
+	else:
+		var id:=_link_for(rider)
+		if id>0:_ride_result.rpc_id(id,owner,ticket,seat,accepted)
+
+@rpc("authority","call_remote","reliable",0)
+func _ride_result(owner:int,ticket:int,seat:int,accepted:bool)->void:
+	if _has_host_link() and is_instance_valid(_fleet):_fleet.accept_passenger_result(ticket,seat,accepted,owner)
 
 @rpc("any_peer","call_remote","reliable",0)
-func _ride_release(ticket:int)->void:
-	if _good_phone_sender() and is_instance_valid(_fleet) and ticket>0:
-		_fleet.release_friend_passenger(ticket)
+func _ride_release(owner:int,ticket:int)->void:
+	var rider:=_active_source(_api.get_remote_sender_id())
+	if rider>0:_release_ride(rider,owner,ticket)
+
+func _release_ride(rider:int,owner:int,ticket:int)->void:
+	var row:Dictionary=_seat_requests.get(rider,{})
+	if row.get("owner")!=owner or row.get("ticket")!=ticket:return
+	_seat_requests.erase(rider)
+	if owner==0:
+		if is_instance_valid(_fleet):_fleet.release_friend_passenger(ticket,rider)
+	else:
+		var target:=_link_for(owner)
+		if target>0:_ride_owner_release.rpc_id(target,rider,ticket)
+
+@rpc("authority","call_remote","reliable",0)
+func _ride_owner_release(rider:int,ticket:int)->void:
+	if _has_host_link() and is_instance_valid(_fleet):_fleet.release_friend_passenger(ticket,rider)
+
+func _forget_rides(slot:int)->void:
+	for rider:int in _seat_requests.keys():
+		var row:Dictionary=_seat_requests[rider]
+		if rider==slot or row.owner==slot:_release_ride(rider,row.owner,row.ticket)
 
 func _send_car(car:Dictionary) -> void:
-	if not (car.get("position") is Vector3 and car.get("velocity") is Vector3): return
+	if not (car.get("position") is Vector3 and car.get("velocity") is Vector3):return
 	var p:Vector3=car.position
 	var v:Vector3=car.velocity
-	var yaw:=float(car.get("yaw",0.0))
-	var rpm:=float(car.get("rpm",0.0))
-	var load_value:=float(car.get("load",0.0))
-	if not p.is_finite() or not v.is_finite() or not is_finite(yaw) or not is_finite(rpm) or not is_finite(load_value): return
+	var yaw:=float(car.get("yaw",0.))
+	var rpm:=float(car.get("rpm",0.))
+	var load_value:=float(car.get("load",0.))
+	if not p.is_finite() or not v.is_finite() or not is_finite(yaw) or not is_finite(rpm) or not is_finite(load_value):return
 	var flags:=int(bool(car.get("active",false))) | (int(bool(car.get("engine",false)))<<1)
 	var parked:=flags==0 and v.length_squared()<0.01
 	var now:=Time.get_ticks_msec()
-	if parked and _last_parked and now-_car_tx_ms<1000: return
-	_last_parked=parked; _car_tx_ms=now
-	yaw=wrapf(yaw,-PI,PI); rpm=clampf(rpm,0.0,12000.0); load_value=clampf(load_value,0.0,1.0)
-	if role=="host": _host_car.rpc_id(_friend,_tx_seq,p,yaw,v,flags,rpm,load_value)
-	else: _guest_car.rpc_id(1,_tx_seq,p,yaw,v,flags,rpm,load_value)
+	if parked and _last_parked and _car_tx_ms>=0 and now-_car_tx_ms<1000:return
+	_last_parked=parked;_car_tx_ms=now
+	yaw=wrapf(yaw,-PI,PI);rpm=clampf(rpm,0.0,12000.0);load_value=clampf(load_value,0.0,1.0)
+	if role=="host":_relay_car(0,_tx_seq,p,yaw,v,flags,rpm,load_value)
+	else:_guest_car.rpc_id(1,_tx_seq,p,yaw,v,flags,rpm,load_value)
+
+func _relay_car(slot:int,seq:int,p:Vector3,yaw:float,v:Vector3,flags:int,rpm:float,load_value:float)->void:
+	for id:int in _links:
+		var row:Dictionary=_links[id]
+		if row.state=="live" and row.slot!=slot:_host_car.rpc_id(id,slot,int(_groups[slot]),seq,p,yaw,v,flags,rpm,load_value)
 
 @rpc("authority","call_remote","unreliable_ordered",2)
-func _host_car(seq:int,p:Vector3,yaw:float,v:Vector3,flags:int,rpm:float,load_value:float) -> void:
-	if role=="guest" and _api.get_remote_sender_id()==1: _accept_car(seq,p,yaw,v,flags,rpm,load_value)
+func _host_car(slot:int,epoch:int,seq:int,p:Vector3,yaw:float,v:Vector3,flags:int,rpm:float,load_value:float)->void:
+	if role=="guest" and int(_groups.get(slot,0))==epoch and _car_valid(p,yaw,v,flags,rpm,load_value):
+		_accept_car_slot(slot,seq,p,yaw,v,flags,rpm,load_value)
 
 @rpc("any_peer","call_remote","unreliable_ordered",2)
-func _guest_car(seq:int,p:Vector3,yaw:float,v:Vector3,flags:int,rpm:float,load_value:float) -> void:
-	if role=="host" and _api.get_remote_sender_id()==_friend: _accept_car(seq,p,yaw,v,flags,rpm,load_value)
-
-func _accept_car(seq:int,p:Vector3,yaw:float,v:Vector3,flags:int,rpm:float,load_value:float) -> void:
-	if not _peer_live or phase!="playing" or not is_instance_valid(_world) or not is_instance_valid(_fleet): return
-	if seq<=0 or seq<=_car_rx_seq or not p.is_finite() or not v.is_finite() or not is_finite(yaw) or not is_finite(rpm) or not is_finite(load_value): return
-	if flags<0 or flags>3 or rpm<0.0 or rpm>12000.0 or load_value<0.0 or load_value>1.0 or v.length_squared()>15625.0: return
-	if absf(p.x)>20000.0 or absf(p.z)>20000.0 or absf(p.y)>4000.0: return
+func _guest_car(seq:int,p:Vector3,yaw:float,v:Vector3,flags:int,rpm:float,load_value:float)->void:
+	var id:=_api.get_remote_sender_id()
+	var slot:=_active_source(id)
+	if slot<1 or not _car_valid(p,yaw,v,flags,rpm,load_value):return
+	var link:Dictionary=_links[id]
 	var now:=Time.get_ticks_msec()
-	if _car_rx_ms>=0 and now-_car_rx_ms<20: return
-	if _world.has_method("valid_visit_position") and not bool(_world.call("valid_visit_position",p)): return
-	_fleet.call("apply_peer_car_state",{"position":p,"yaw":wrapf(yaw,-PI,PI),"velocity":v,"active":bool(flags&1),"engine":bool(flags&2),"rpm":rpm,"load":load_value})
-	_car_rx_ms=now; _car_rx_seq=seq; received_car_snapshots+=1
+	if seq<=int(link.car_seq) or seq<=0 or (link.car_ms>=0 and now-link.car_ms<20):return
+	link.car_seq=seq;link.car_ms=now
+	_accept_car_slot(slot,seq,p,yaw,v,flags,rpm,load_value)
+	_relay_car(slot,seq,p,yaw,v,flags,rpm,load_value)
+
+func _car_valid(p:Vector3,yaw:float,v:Vector3,flags:int,rpm:float,load_value:float)->bool:
+	if not is_instance_valid(_world) or not p.is_finite() or not v.is_finite() or not is_finite(yaw) or not is_finite(rpm) or not is_finite(load_value):return false
+	if flags<0 or flags>3 or rpm<0.0 or rpm>12000.0 or load_value<0.0 or load_value>1.0 or v.length_squared()>15625.0:return false
+	if absf(p.x)>20000.0 or absf(p.z)>20000.0 or absf(p.y)>4000.0:return false
+	return not _world.has_method("valid_visit_position") or _world.valid_visit_position(p)
+
+func _accept_car_slot(slot:int,seq:int,p:Vector3,yaw:float,v:Vector3,flags:int,rpm:float,load_value:float)->void:
+	if slot==local_slot or seq<=int(_car_seq.get(slot,-1)) or not is_instance_valid(_fleet):return
+	_fleet.apply_peer_car_state({"position":p,"yaw":wrapf(yaw,-PI,PI),"velocity":v,"active":bool(flags&1),"engine":bool(flags&2),"rpm":rpm,"load":load_value},slot)
+	_car_seq[slot]=seq;received_car_snapshots+=1
 
 # Phone calls use the existing one-friend connection. The phone never dials a
 # real number, address, chat room or public service.
 func phone_ready() -> bool:
-	return _peer_live and phase=="playing" and _compatible and _friend>0 and is_instance_valid(_enet) and _enet.get_connection_status()==MultiplayerPeer.CONNECTION_CONNECTED
+	return _groups.size()==2 and _peer_live and phase=="playing" and _friend>0 and is_instance_valid(_enet) and _enet.get_connection_status()==MultiplayerPeer.CONNECTION_CONNECTED
 
 func phone_ping_ms() -> int:
 	return _ping if phone_ready() else -1
@@ -776,26 +935,29 @@ func _room_closed()->void:
 
 @rpc("any_peer","call_remote","unreliable_ordered",6)
 func _guest_checkpoint(seq:int,receipt:Array)->void:
-	if _good_phone_sender() and role=="host":_accept_guest_checkpoint(seq,receipt,false)
+	var id:=_api.get_remote_sender_id()
+	if _active_source(id)>0:_accept_guest_checkpoint(id,seq,receipt,false)
 
 @rpc("any_peer","call_remote","reliable",0)
 func _guest_final_checkpoint(seq:int,receipt:Array,condition:PackedByteArray)->void:
-	if not _good_phone_sender() or role!="host":return
-	_accept_guest_checkpoint(seq,receipt,true)
-	_accept_guest_condition(condition,true)
-	_guest_final_ack.rpc_id(_friend,seq)
+	var id:=_api.get_remote_sender_id()
+	if _active_source(id)<1:return
+	_accept_guest_checkpoint(id,seq,receipt,true)
+	_accept_guest_condition(id,condition,true)
+	_guest_final_ack.rpc_id(id,seq)
 
-func _accept_guest_checkpoint(seq:int,receipt:Array,final:bool)->void:
-	if seq<=_checkpoint_seq or seq<=0:return
+func _accept_guest_checkpoint(id:int,seq:int,receipt:Array,final:bool)->void:
+	var row:Dictionary=_links[id]
+	if seq<=int(row.checkpoint_seq) or seq<=0:return
 	var now:=Time.get_ticks_msec()
-	if not final and _checkpoint_ms>=0 and now-_checkpoint_ms<40:return
+	if not final and row.checkpoint_ms>=0 and now-row.checkpoint_ms<40:return
 	var checked:=Resume.read(_world,receipt)
 	if checked.is_empty():return
-	_checkpoint_seq=seq;_checkpoint_ms=now
-	_guest_saved=checked
+	row.checkpoint_seq=seq;row.checkpoint_ms=now
+	_invites[row.slot].checkpoint=checked
 
 func finish_guest_departure()->bool:
-	if role!="guest" or not phone_ready() or not is_instance_valid(_actor) or _departing:return false
+	if not _has_host_link() or not is_instance_valid(_actor) or _departing:return false
 	_departing=true;_departure_max=Time.get_ticks_msec()+FINAL_ACK_MS
 	_tx_seq+=1
 	_guest_final_checkpoint.rpc_id(1,_tx_seq,Resume.capture(_actor,_fleet),_capture_condition())
@@ -804,26 +966,29 @@ func finish_guest_departure()->bool:
 @rpc("authority","call_remote","reliable",0)
 func _guest_final_ack(_seq:int)->void:
 	if role!="guest" or not _departing or _departure_max<=0 or _api.get_remote_sender_id()!=1:return
-	_departure_max=0
-	guest_departure_ready.emit()
+	_departure_max=0;guest_departure_ready.emit()
 
-func _safe_resume_for_join()->Array:
-	if _guest_saved.is_empty() or not is_instance_valid(_actor) or not is_instance_valid(_world):return []
-	var receipt:=Resume.read(_world,_guest_saved)
+func _safe_resume_for_join(slot:int)->Array:
+	var saved:Array=_invites[slot].checkpoint
+	if saved.is_empty() or not is_instance_valid(_actor) or not is_instance_valid(_world):return []
+	var receipt:=Resume.read(_world,saved)
 	if receipt.is_empty():return []
-	# A returning player never overlaps a live host. A blocked vehicle still
-	# allows the exact foot point if separately clear on the rejoining device.
 	var p:Vector3=receipt[0]
-	var hp:=_actor.global_position
-	if p.distance_squared_to(hp)<1.0:return []
+	var occupants:Array[Vector3]=[_actor.global_position]
+	for other:int in _avatars:
+		if other!=slot and _avatars[other].seq>=0:occupants.append(_avatars[other].goal)
+	for location:Vector3 in occupants:
+		if p.distance_squared_to(location)<1.0:return []
 	if receipt[6]!=null:
 		var t:Transform3D=receipt[6]
-		var hostcar:Dictionary=_fleet.owned_car_state() if is_instance_valid(_fleet) else {}
-		var hostcar_at:Vector3=hostcar.get("position",Vector3.INF)
-		if t.origin.distance_squared_to(hp)<6.25 or (hostcar_at.is_finite() and t.origin.distance_squared_to(hostcar_at)<9.61):
-			receipt[5]=-1;receipt[6]=null;receipt[7]=Vector3.ZERO;receipt[8]=Vector3.ZERO
+		for location:Vector3 in occupants:
+			if t.origin.distance_squared_to(location)<6.25:
+				receipt[5]=-1;receipt[6]=null;receipt[7]=Vector3.ZERO;receipt[8]=Vector3.ZERO;break
+		if receipt[6]!=null and is_instance_valid(_fleet):
+			for car:RigidBody3D in _fleet.cars:
+				if int(car.get_meta("initial_slot",-1))!=slot and t.origin.distance_squared_to(car.global_position)<9.61:
+					receipt[5]=-1;receipt[6]=null;receipt[7]=Vector3.ZERO;receipt[8]=Vector3.ZERO;break
 	return receipt
-
 
 func _capture_condition()->PackedByteArray:
 	if not is_instance_valid(_fleet) or not _fleet.has_method("checkpoint_guest_condition"):return PackedByteArray()
@@ -832,11 +997,13 @@ func _capture_condition()->PackedByteArray:
 
 @rpc("any_peer","call_remote","unreliable_ordered",7)
 func _guest_condition_frame(condition:PackedByteArray)->void:
-	if _good_phone_sender() and role=="host":_accept_guest_condition(condition,false)
+	var id:=_api.get_remote_sender_id()
+	if _active_source(id)>0:_accept_guest_condition(id,condition,false)
 
-func _accept_guest_condition(data:PackedByteArray,final:bool)->void:
-	if data.is_empty() or data.size()>1200 or not is_instance_valid(_fleet) or not _fleet.has_method("valid_guest_condition"):return
+func _accept_guest_condition(id:int,data:PackedByteArray,final:bool)->void:
+	if data.is_empty() or data.size()>1200 or not is_instance_valid(_fleet):return
+	var row:Dictionary=_links[id]
 	var now:=Time.get_ticks_msec()
-	if not final and _condition_rx_at>=0 and now-_condition_rx_at<2200:return
-	_condition_rx_at=now
-	if _fleet.valid_guest_condition(data):_guest_condition=data
+	if not final and row.condition_ms>=0 and now-row.condition_ms<2200:return
+	row.condition_ms=now
+	if _fleet.valid_guest_condition(data,row.slot):_invites[row.slot].condition=data

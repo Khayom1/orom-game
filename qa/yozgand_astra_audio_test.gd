@@ -76,7 +76,7 @@ func run()->void:
 	if current_scene==null:quit(2);return
 	var s:CanvasLayer=current_scene.session
 	var fleet:Node3D=s.fleet
-	if fleet==null or fleet.cars.size()!=2 or fleet.car_sound==null:quit(3);return
+	if fleet==null or fleet.cars.size()!=3 or fleet.car_sound==null:quit(3);return
 	var source:Node3D=fleet.car_sound
 	require(int(source.diagnostic().asset_voices)==15,"complete actual vehicle bank")
 	require(source.diagnostic().events.is_empty(),"parked unoccupied engine and tires stay quiet")

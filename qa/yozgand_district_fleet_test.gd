@@ -26,7 +26,7 @@ func run()->void:
 	var s:CanvasLayer=current_scene.get("session")
 	var f:Node3D=s.fleet
 	if f==null:quit(2);return
-	ok(f.parking_ready and f.cars.size()==2 and f.failures.is_empty(),"two gray Astra bodies: "+str(f.failures))
+	ok(f.parking_ready and f.cars.size()==3 and f.failures.is_empty(),"three gray Astra bodies: "+str(f.failures))
 	var tallies:Dictionary={}
 	var ids:Dictionary={}
 	var actor: Node3D=s.visitor
@@ -46,7 +46,7 @@ func run()->void:
 			ok(s.world.get_world_3d().direct_space_state.intersect_shape(q,1).is_empty(),"hull is clear of scene and other cars "+car.instance_id)
 	ok(ids.size()==2 and tallies.get("opel_astra_g",0)==2 and f.cars.all(func(c:RigidBody3D):return c.get_meta("paint_id","")=="gray"),"two distinct Astra bodies with shared gray paint")
 	var cars:Array=f.cars
-	if cars.size()!=2:quit(1);return
+	if cars.size()!=3:quit(1);return
 	var car:RigidBody3D=cars[0]
 	var target:Vector3=f.door_position(car,0)
 	actor.global_position=target+Vector3.UP*.06

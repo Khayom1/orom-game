@@ -71,8 +71,9 @@ func _open_lane(at:Vector3,metres:int)->bool:
 			if viable>=2:return true
 	return false
 
-func outdoor(reference:Vector3,host_start:Vector3)->Vector3:
-	for offset:Vector2 in OFFSETS:
+func outdoor(reference:Vector3,host_start:Vector3,slot:=1)->Vector3:
+	var offsets:=OFFSETS if slot!=2 else [Vector2(0,5.6),Vector2(4.6,4.9),Vector2(-4.6,4.9),Vector2(0,8.4)]
+	for offset:Vector2 in offsets:
 		var p:=_outdoor_candidate(reference,offset,host_start)
 		if p.is_finite():return p
 	# Deterministic narrow ring fallback; no arbitrary teleports deep in map.

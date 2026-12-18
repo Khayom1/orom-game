@@ -1,5 +1,5 @@
 extends Node3D
-## Parked district vehicles, with one driver or passenger at a time. Does not use the
+## Parked district vehicles, with one owner driver and separate rider seats. Does not use the
 ## old coast, change its save, or run the prototype's LAN/yard scene.
 signal occupant_changed(aboard:bool)
 const Vehicle=preload("res://game/yozgand/fleet/runtime/stage/stage_vehicle.gd")
@@ -9,21 +9,22 @@ const Roster=preload("res://game/yozgand/district_fleet_roster.json")
 const CarSound=preload("res://game/yozgand/district_vehicle_sound.gd")
 var car_sound:Node3D
 var _sound_by_car:Dictionary={}
-var lan_role:=""
-var _peer_target:=Transform3D.IDENTITY
-var _has_peer_target:=false
-var _pending_peer_parking:=false
-var _voice_enabled:=true
-var _lan:Node
-var _peer_car_velocity:=Vector3.ZERO
-var _peer_car_updated:=-1
-var _friend_seat:=-1 # In local owner's car; never driver.
-var _friend_seat_ticket:=0
+const FLEET_SLOTS := 3
+var lan_role := ""
+var lan_car_slot := -1
+var _voice_enabled := true
+var _lan: Node
+# Remote pose, timestamp and pending-respawn state belong to that car only.
+var _peer_cars: Dictionary = {}
+# A rider's reservation belongs to that player slot, not to a connection-wide seat.
+var _friend_passengers: Dictionary = {}
 var _join_ticket:=0
 var _join_serial:=0
 var _join_seat:=-1
+var _join_owner_slot:=-1
 var _join_deadline:=0
 var _passenger_ticket:=0
+var _passenger_owner_slot:=-1
 var _boarding_foot:=Vector3.INF
 var _last_passenger_foot:=Vector3.INF
 var _next_passenger_foot:=0
@@ -87,6 +88,7 @@ var detail_releases:=0
 func setup(owner:CanvasLayer,world:Node3D,player:CharacterBody3D,hud:Control,layer:Control)->void:
 	session=owner;land=world;actor=player;controls=hud
 	lan_role=str(owner.get("lan_role"))
+	lan_car_slot=clampi(int(owner.get("lan_car_slot")),-1,FLEET_SLOTS-1) if not lan_role.is_empty() else -1
 	CarSound.tag_authored_sites(land)
 	_alert=Label.new()
 	_alert.mouse_filter=Control.MOUSE_FILTER_IGNORE
@@ -105,7 +107,7 @@ func setup(owner:CanvasLayer,world:Node3D,player:CharacterBody3D,hud:Control,lay
 		parking_ready=true
 		return
 	_slots=parking.data.get("slots",[])
-	if _slots.size()!=Roster.data.vehicles.size() or _slots.is_empty():
+	if _slots.size()!=FLEET_SLOTS or _slots.size()!=Roster.data.vehicles.size():
 		failures.append("district stall count")
 		parking_ready=true
 		return
@@ -124,7 +126,7 @@ func tick(delta:float,legacy:Node)->void:
 		_update_visible_detail()
 	_update_peer_car(delta)
 	if _join_ticket>0 and Time.get_ticks_msec()>=_join_deadline:
-		if is_instance_valid(_lan):_lan.release_passenger(_join_ticket)
+		if is_instance_valid(_lan):_lan.release_passenger(_join_ticket,_join_owner_slot)
 		_clear_join()
 		_message("Ҷавоб аз мошини дӯст нарасид.")
 	if aboard:
@@ -146,12 +148,22 @@ func tick(delta:float,legacy:Node)->void:
 func bind_lan(link:Node)->void:
 	_lan=link
 
-func _peer_proxy()->RigidBody3D:
-	var own:=_own_lan_car()
-	return cars[1-own] if own>=0 and cars.size()==2 else null
+func _proxy_slot(car: RigidBody3D) -> int:
+	if not is_instance_valid(car) or _own_lan_car()<0:return -1
+	var slot:=int(car.get_meta("initial_slot",-1))
+	return slot if _peer_slot(slot) else -1
+
+func _peer_slot(slot:int)->bool:
+	return slot>=0 and slot<FLEET_SLOTS and _own_lan_car()>=0 and slot!=_own_lan_car()
+
+func _peer_proxy(slot:int)->RigidBody3D:
+	return cars[slot] if _peer_slot(slot) and cars.size()==FLEET_SLOTS else null
 
 func is_friend_passenger()->bool:
 	return aboard and _passenger_ticket>0
+
+func passenger_owner_slot()->int:
+	return _passenger_owner_slot if is_friend_passenger() else -1
 
 func passenger_resume_position()->Vector3:
 	if not is_friend_passenger():return actor.global_position
@@ -165,45 +177,59 @@ func _remember_passenger_exit()->void:
 	var stop:=_safe_exit(current,seat_index)
 	if not stop.is_empty():_last_passenger_foot=stop.at
 
-func _peer_car_can_board()->bool:
-	return is_instance_valid(_lan) and _lan.phone_ready() and _has_peer_target and not _pending_peer_parking and Time.get_ticks_msec()-_peer_car_updated<2500 and _peer_car_velocity.length_squared()<=.70*.70
+func _peer_car_can_board(slot:int)->bool:
+	var state:Dictionary=_peer_cars.get(slot,{})
+	var velocity:Vector3=state.get("velocity",Vector3.ZERO)
+	return _peer_slot(slot) and is_instance_valid(_lan) and _lan.player_ready(slot) and state.get("has_target",false) and not state.get("pending_parking",false) and Time.get_ticks_msec()-int(state.get("updated",-1))<2500 and velocity.length_squared()<=.70*.70
 
-func authorize_friend_passenger(ticket:int, seat:int, foot:Vector3)->bool:
+func _seat_reserved(seat:int)->bool:
+	for reservation:Dictionary in _friend_passengers.values():
+		if int(reservation.seat)==seat:return true
+	return false
+
+func authorize_friend_passenger(ticket:int, seat:int, foot:Vector3, rider_slot:int)->bool:
 	var own:=_own_lan_car()
-	if ticket<=0 or seat<1 or seat>3 or _friend_seat>=0 or own<0 or cars.size()!=2:return false
+	if ticket<=0 or seat<1 or seat>3 or not _peer_slot(rider_slot) or cars.size()!=FLEET_SLOTS:return false
+	if _friend_passengers.has(rider_slot):
+		var held:Dictionary=_friend_passengers[rider_slot]
+		# Idempotent retransmission; never move the original reservation.
+		return int(held.ticket)==ticket and int(held.seat)==seat
+	if _seat_reserved(seat):return false
 	var car:=cars[own]
 	if (aboard and car==current and seat_index==seat) or car.linear_velocity.length_squared()>.70*.70 or car.global_basis.y.y<.70:return false
 	if not _can_reach_handle(car,seat,foot,.14):return false
-	_friend_seat=seat;_friend_seat_ticket=ticket
+	_friend_passengers[rider_slot]={"seat":seat,"ticket":ticket}
 	return true
 
-func release_friend_passenger(ticket:int)->void:
-	if ticket!=_friend_seat_ticket:return
-	_friend_seat=-1;_friend_seat_ticket=0
+func release_friend_passenger(ticket:int,rider_slot:int)->void:
+	var held:Dictionary=_friend_passengers.get(rider_slot,{})
+	if ticket>0 and int(held.get("ticket",0))==ticket:_friend_passengers.erase(rider_slot)
 
-func friend_passenger_anchor()->Transform3D:
+func friend_passenger_anchor(rider_slot:int)->Transform3D:
 	var own:=_own_lan_car()
-	if _friend_seat<1 or own<0 or cars.size()!=2:return Transform3D(Basis.IDENTITY,Vector3.INF)
+	var held:Dictionary=_friend_passengers.get(rider_slot,{})
+	if held.is_empty() or own<0 or cars.size()!=FLEET_SLOTS:return Transform3D(Basis.IDENTITY,Vector3.INF)
 	var car:=cars[own]
-	var y:=car.global_rotation.y
-	return Transform3D(Basis(Vector3.UP,y),car.to_global(_seat_local(car,_friend_seat)+SEATED_VISUAL_OFFSET))
+	var yaw:=car.global_rotation.y
+	return Transform3D(Basis(Vector3.UP,yaw),car.to_global(_seat_local(car,int(held.seat))+SEATED_VISUAL_OFFSET))
 
 func _clear_join()->void:
-	_join_ticket=0;_join_seat=-1;_join_deadline=0
+	_join_ticket=0;_join_seat=-1;_join_owner_slot=-1;_join_deadline=0
 
-func accept_passenger_result(ticket:int,seat:int,accepted:bool)->void:
-	if ticket!=_join_ticket:return
+func accept_passenger_result(ticket:int,seat:int,accepted:bool,owner_slot:int)->void:
+	if ticket!=_join_ticket or owner_slot!=_join_owner_slot:return
 	var matches:=seat==_join_seat
 	_clear_join()
-	var car:=_peer_proxy()
+	var car:=_peer_proxy(owner_slot)
 	if not accepted or not matches:
+		if accepted and is_instance_valid(_lan):_lan.release_passenger(ticket,owner_slot)
 		_message("Ин ҷой ҳоло дастрас нест.")
 		return
-	if aboard or _paused or controls.menu_open or controls.phone_focus or not is_instance_valid(car) or not _peer_car_can_board() or not _can_reach_handle(car,seat,actor.global_position):
-		_lan.release_passenger(ticket)
+	if aboard or _paused or controls.menu_open or controls.phone_focus or not is_instance_valid(car) or not _peer_car_can_board(owner_slot) or not _can_reach_handle(car,seat,actor.global_position):
+		_lan.release_passenger(ticket,owner_slot)
 		return
 	_board(car,seat,ticket)
-	if not is_friend_passenger():_lan.release_passenger(ticket)
+	if not is_friend_passenger():_lan.release_passenger(ticket,owner_slot)
 
 func _view_cameras()->Array[Camera3D]:
 	var out:Array[Camera3D]=[]
@@ -334,7 +360,7 @@ func _place(i:int)->void:
 	car.set_process(false)
 	cars.append(car)
 	car.far_visual(true)
-	# Both cars share models/recordings but keep independent spatial emitters.
+	# All cars share models/recordings but keep independent spatial emitters.
 	# Their sources and mixing tick are stopped until they are actually used.
 	var sound := CarSound.new()
 	sound.name="AstraVehicleSound"
@@ -355,48 +381,52 @@ func set_voice_enabled(value:bool)->void:
 		if is_instance_valid(voice):voice.set_enabled(value)
 
 func _own_lan_car()->int:
-	return 1 if lan_role=="guest" else (0 if lan_role=="host" else -1)
+	return lan_car_slot
 
 func _update_peer_car(delta:float)->void:
-	var own:=_own_lan_car()
-	if own<0 or cars.size()!=2:return
-	var proxy:=cars[1-own]
-	if _pending_peer_parking:
-		_park_peer_if_clear(proxy,cars[own])
-		return
-	if not _has_peer_target:return
-	proxy.global_transform=proxy.global_transform.interpolate_with(_peer_target,1.-exp(-delta*12.))
-	if proxy.collision_layer==0 and _peer_position_clear(proxy.global_position,cars[own]):
-		proxy.collision_layer=16
+	if _own_lan_car()<0 or cars.size()!=FLEET_SLOTS:return
+	for slot:int in _peer_cars:
+		var proxy:=_peer_proxy(slot)
+		if not is_instance_valid(proxy):continue
+		var state:Dictionary=_peer_cars[slot]
+		if state.get("pending_parking",false):
+			_park_peer_if_clear(proxy,state)
+			continue
+		if not state.get("has_target",false):continue
+		proxy.global_transform=proxy.global_transform.interpolate_with(state.target,1.-exp(-delta*12.))
+		if proxy.collision_layer==0 and _peer_position_clear(proxy.global_position,proxy):
+			proxy.collision_layer=16
 
-func _peer_position_clear(at:Vector3,own_car:RigidBody3D)->bool:
-	# Conservative XZ bubble: never respawn or solidify a co-op car over the
-	# local player or the local car if they parked in the guest's old stall.
+func _peer_position_clear(at:Vector3,subject:RigidBody3D)->bool:
+	# Never solidify/respawn a peer car over another car or the local walker.
 	var position:=Vector2(at.x,at.z)
-	var r:=Vector2(own_car.global_position.x,own_car.global_position.z)
-	if position.distance_squared_to(r)<3.1*3.1:return false
+	for other in cars:
+		if other==subject or not is_instance_valid(other) or not other.is_inside_tree() or not other.visible or other.collision_layer==0:continue
+		var local:=Vector2(other.global_position.x,other.global_position.z)
+		if position.distance_squared_to(local)<3.1*3.1:return false
 	if is_instance_valid(actor) and actor.is_inside_tree() and not aboard:
 		var p:=Vector2(actor.global_position.x,actor.global_position.z)
 		if position.distance_squared_to(p)<2.4*2.4:return false
 	return true
 
-func _park_peer_if_clear(proxy:RigidBody3D,own_car:RigidBody3D)->void:
+func _park_peer_if_clear(proxy:RigidBody3D,state:Dictionary)->void:
 	var parked:Transform3D=proxy.get_meta("parked_transform",proxy.global_transform)
-	if not _peer_position_clear(parked.origin,own_car):
-		_pending_peer_parking=true
+	if not _peer_position_clear(parked.origin,proxy):
+		state.pending_parking=true
 		proxy.hide()
 		proxy.collision_layer=0
 		return
 	proxy.global_transform=parked
 	proxy.collision_layer=16
 	proxy.show()
-	_pending_peer_parking=false
+	state.pending_parking=false
 
-func clear_peer_car_state()->void:
-	_clear_join()
-	_friend_seat=-1;_friend_seat_ticket=0
-	_peer_car_updated=-1;_peer_car_velocity=Vector3.ZERO
-	if is_friend_passenger() and is_instance_valid(current) and current.is_inside_tree() and is_instance_valid(actor) and actor.is_inside_tree():
+func clear_peer_car_state(slot:int=-1)->void:
+	if slot!=-1 and not _peer_slot(slot):return
+	if slot==-1 or _join_owner_slot==slot:_clear_join()
+	if slot==-1:_friend_passengers.clear()
+	else:_friend_passengers.erase(slot)
+	if is_friend_passenger() and (slot==-1 or _passenger_owner_slot==slot) and is_instance_valid(current) and current.is_inside_tree() and is_instance_valid(actor) and actor.is_inside_tree():
 		var step:=_safe_exit(current,seat_index) if current.global_basis.y.y>.70 else {}
 		var foot:Vector3=step.get("at",Vector3.INF)
 		if not foot.is_finite():
@@ -406,21 +436,20 @@ func clear_peer_car_state()->void:
 				var hit:=_ground(Vector2(candidate.x,candidate.z),[actor.get_rid(),current.get_rid()])
 				if not hit.is_empty() and _standing_check(hit.position):foot=hit.position+Vector3.UP*.04;break
 		if not foot.is_finite():foot=land.arrival_marker()
-		_complete_leave(foot,seat_index)
+		_complete_leave(foot,seat_index,false)
 		_message("Пайваст қатъ шуд. Аз мошини дӯст фаромадед.")
-	_has_peer_target=false
-	_pending_peer_parking=false
-	var own:=_own_lan_car()
-	if own<0 or cars.size()!=2:return
-	var proxy:=cars[1-own]
-	var local_car:=cars[own]
-	# SceneTree teardown visits later siblings first; never access a detached
-	# rigid body's global transform while the LAN node is exiting.
-	if not is_instance_valid(proxy) or not proxy.is_inside_tree() or not is_instance_valid(local_car) or not local_car.is_inside_tree():return
-	proxy.freeze=true
-	proxy.linear_velocity=Vector3.ZERO
-	proxy.angular_velocity=Vector3.ZERO
-	_park_peer_if_clear(proxy,local_car)
+	for index in FLEET_SLOTS:
+		if (slot!=-1 and index!=slot) or not _peer_slot(index):continue
+		var proxy:=_peer_proxy(index)
+		_peer_cars.erase(index)
+		# Exit teardown can reach a detached sibling; touch only a live proxy.
+		if not is_instance_valid(proxy) or not proxy.is_inside_tree():continue
+		proxy.freeze=true
+		proxy.linear_velocity=Vector3.ZERO
+		proxy.angular_velocity=Vector3.ZERO
+		var state:Dictionary={}
+		_park_peer_if_clear(proxy,state)
+		if state.pending_parking:_peer_cars[index]=state
 
 func owned_car_state()->Dictionary:
 	var index:=_own_lan_car()
@@ -431,48 +460,53 @@ func owned_car_state()->Dictionary:
 	return {"position":car.global_position,"yaw":car.global_rotation.y,"velocity":car.linear_velocity if active else Vector3.ZERO,
 		"active":active,"rpm":float(readback.get("rpm",0.)),"load":float(readback.get("load",0.)),"engine":bool(readback.get("engine",false))}
 
-func apply_peer_car_state(value:Dictionary)->void:
-	var own:=_own_lan_car()
-	if own<0 or not value.get("position") is Vector3:return
+func apply_peer_car_state(value:Dictionary,slot:int)->void:
+	var proxy:=_peer_proxy(slot)
+	if not is_instance_valid(proxy) or not proxy.is_inside_tree() or not value.get("position") is Vector3:return
 	var at:Vector3=value.position
 	var yaw:=float(value.get("yaw",0.))
-	if not at.is_finite() or not is_finite(yaw) or not land.valid_visit_position(at):return
-	_peer_target=Transform3D(Basis(Vector3.UP,yaw),at)
-	_peer_car_velocity=value.get("velocity",Vector3.ZERO)
-	_peer_car_updated=Time.get_ticks_msec()
-	if is_friend_passenger():
+	var velocity:Vector3=value.get("velocity",Vector3.ZERO) if value.get("velocity",Vector3.ZERO) is Vector3 else Vector3.ZERO
+	if not at.is_finite() or not is_finite(yaw) or not velocity.is_finite() or not land.valid_visit_position(at):return
+	var state:Dictionary=_peer_cars.get(slot,{})
+	state.target=Transform3D(Basis(Vector3.UP,yaw),at)
+	state.velocity=velocity
+	state.updated=Time.get_ticks_msec()
+	if is_friend_passenger() and _passenger_owner_slot==slot:
 		var sound:Node3D=_sound_by_car.get(current)
 		if is_instance_valid(sound):sound.update_peer_engine(value)
-	if not _has_peer_target:
-		var proxy:=cars[1-own] if cars.size()==2 else null
-		if not is_instance_valid(proxy):return
-		# New peer/sequence: adopt its actual car, not a long lerp from the
-		# previous driver's disconnect point. Keep it non-solid if occupied.
-		proxy.global_transform=_peer_target
-		proxy.collision_layer=16 if _peer_position_clear(at,cars[own]) else 0
+	if not state.get("has_target",false):
+		# New peer/sequence: adopt its actual car, not a long lerp from an old stall.
+		proxy.global_transform=state.target
+		proxy.collision_layer=16 if _peer_position_clear(at,proxy) else 0
 		proxy.show()
-	_pending_peer_parking=false
-	_has_peer_target=true
+	state.pending_parking=false
+	state.has_target=true
+	_peer_cars[slot]=state
+
+func _guest_car(slot:int)->RigidBody3D:
+	return cars[slot] if slot in [1,2] and cars.size()==FLEET_SLOTS else null
 
 func checkpoint_guest_condition()->PackedByteArray:
-	return condition.checkpoint_one(cars[1].instance_id) if lan_role=="guest" and cars.size()==2 and is_instance_valid(cars[1]) else PackedByteArray()
+	var car:=_guest_car(_own_lan_car())
+	return condition.checkpoint_one(car.instance_id) if lan_role=="guest" and is_instance_valid(car) else PackedByteArray()
 
-func valid_guest_condition(data:PackedByteArray)->bool:
-	return cars.size()==2 and is_instance_valid(cars[1]) and condition.validate_checkpoint_one(cars[1].instance_id,data)
+func valid_guest_condition(data:PackedByteArray,slot:int=1)->bool:
+	var car:=_guest_car(slot)
+	return is_instance_valid(car) and condition.validate_checkpoint_one(car.instance_id,data)
 
 func restore_guest_condition(data:PackedByteArray)->bool:
-	return lan_role=="guest" and cars.size()==2 and is_instance_valid(cars[1]) and cars[1].restore_condition_checkpoint(data)
+	var car:=_guest_car(_own_lan_car())
+	return lan_role=="guest" and is_instance_valid(car) and car.restore_condition_checkpoint(data)
 
 func checkpoint_guest_car()->Array:
-	if lan_role!="guest" or cars.size()!=2 or not is_instance_valid(cars[1]):return []
-	var car:=cars[1]
+	var car:=_guest_car(_own_lan_car())
+	if lan_role!="guest" or not is_instance_valid(car):return []
 	return [seat_index if aboard and current==car else -1,car.global_transform,car.linear_velocity,car.angular_velocity]
 
 func restore_guest_car(receipt:Array)->bool:
-	# Local restored guest owns exactly car #1. Never transplant the host's
-	# proxy, and never resume the driver's inputs (only safe inertial motion).
-	if lan_role!="guest" or cars.size()!=2 or receipt.size()!=9 or not receipt[6] is Transform3D:return false
-	var car:=cars[1]
+	# Only the assigned guest car may resume; the other two are proxies.
+	var car:=_guest_car(_own_lan_car())
+	if lan_role!="guest" or not is_instance_valid(car) or receipt.size()!=9 or not receipt[6] is Transform3D:return false
 	var t:Transform3D=receipt[6]
 	var at:=t.origin
 	if not land.valid_visit_position(at):return false
@@ -554,17 +588,17 @@ func _can_reach_handle(car:RigidBody3D,seat:int,foot:Vector3,leeway:=0.0)->bool:
 func _find_near()->void:
 	selected=null;selected_seat=-1
 	if _join_ticket>0:return
-	var own:=_own_lan_car()
 	var nearest:=INF
 	for car in cars:
-		var peer:=own>=0 and int(car.get_meta("initial_slot",-1))!=own
+		var peer_slot:=_proxy_slot(car)
+		var peer:=peer_slot>=0
 		if car.model_key!="opel_astra_g" or not car.freeze or actor.global_position.distance_squared_to(car.global_position)>16.:continue
-		if peer and not _peer_car_can_board():continue
+		if peer and not _peer_car_can_board(peer_slot):continue
 		var datum:Vector3=car.get_visual_datum_local_m()
 		var at:Vector3=car.to_local(actor.global_position)-datum
 		var front:=0 if at.x<0. else 1
 		for seat:int in [front,front+2]:
-			if (peer and seat==0) or (not peer and seat==_friend_seat):continue
+			if (peer and seat==0) or (not peer and _seat_reserved(seat)):continue
 			var h:=_handle_local(seat)
 			var reach:=Vector2(at.x-h.x,at.z-h.z).length_squared()
 			if reach>=nearest or not _can_reach_handle(car,seat,actor.global_position):continue
@@ -595,10 +629,11 @@ func input_action(action:StringName)->bool:
 			var shown_seat:=selected_seat
 			_find_near()
 			if is_instance_valid(shown) and shown==selected and shown_seat==selected_seat:
-				if _own_lan_car()>=0 and shown==_peer_proxy():
+				var owner_slot:=_proxy_slot(shown)
+				if owner_slot>=0:
 					_join_serial=1+_join_serial%0x3ffffffe
-					if is_instance_valid(_lan) and _lan.request_passenger(_join_serial,shown_seat):
-						_join_ticket=_join_serial;_join_seat=shown_seat
+					if is_instance_valid(_lan) and _lan.request_passenger(_join_serial,shown_seat,owner_slot):
+						_join_ticket=_join_serial;_join_seat=shown_seat;_join_owner_slot=owner_slot
 						_join_deadline=Time.get_ticks_msec()+3200
 						_context(&"","")
 				else:_board(shown,shown_seat)
@@ -632,10 +667,12 @@ func _message(s:String)->void:
 
 func _board(car:RigidBody3D,seat:int,ticket:=0)->void:
 	if controls.menu_open or controls.phone_focus or aboard or seat<0 or seat>3:return
-	var peer:=_own_lan_car()>=0 and car==_peer_proxy()
+	var owner_slot:=_proxy_slot(car)
+	var peer:=owner_slot>=0
 	if peer and (ticket<=0 or seat==0):return
-	if not peer and (seat==_friend_seat or not car.freeze):return
+	if not peer and (_seat_reserved(seat) or not car.freeze):return
 	_passenger_ticket=ticket if peer else 0
+	_passenger_owner_slot=owner_slot if peer else -1
 	_boarding_foot=actor.global_position if peer else Vector3.INF
 	_last_passenger_foot=_boarding_foot
 	_next_passenger_foot=Time.get_ticks_msec()+900
@@ -677,8 +714,9 @@ func _board(car:RigidBody3D,seat:int,ticket:=0)->void:
 
 func _leave()->void:
 	if not aboard:return
-	var speed:=_peer_car_velocity if is_friend_passenger() else current.linear_velocity
-	if speed.length_squared()>.70*.70 or current.global_basis.y.y<.70 or (is_friend_passenger() and Time.get_ticks_msec()-_peer_car_updated>=2500):
+	var status:Dictionary=_peer_cars.get(_passenger_owner_slot,{})
+	var speed:Vector3=status.get("velocity",Vector3.ZERO) if is_friend_passenger() else current.linear_velocity
+	if speed.length_squared()>.70*.70 or current.global_basis.y.y<.70 or (is_friend_passenger() and Time.get_ticks_msec()-int(status.get("updated",-1))>=2500):
 		_message("Пеш аз фаромадан мошинро боздоред.");return
 	var place:=_safe_exit(current,seat_index)
 	if place.is_empty():
@@ -698,7 +736,8 @@ func _safe_exit(car:RigidBody3D,seat:int)->Dictionary:
 	var capsule:=CapsuleShape3D.new();capsule.radius=.28;capsule.height=1.68
 	var q:=PhysicsShapeQueryParameters3D.new();q.shape=capsule;q.collision_mask=WORLD_MASK;q.exclude=[actor.get_rid()]
 	var space:=get_world_3d().direct_space_state
-	var doors:=[seat] if car==_peer_proxy() else [seat,seat^1]
+	var peer:=_proxy_slot(car)>=0
+	var doors:=[seat] if peer else [seat,seat^1]
 	for door:int in doors:
 		# Try three short alternatives at this door (never the adjacent row)
 		# before considering the opposite side. A wall between door and free
@@ -706,7 +745,7 @@ func _safe_exit(car:RigidBody3D,seat:int)->Dictionary:
 		var anchor:=_door_point(car,door)
 		var datum:Vector3=car.get_visual_datum_local_m()
 		var handle:Vector3=car.to_global(datum+_handle_local(door))
-		if door!=seat and car!=_peer_proxy() and door==_friend_seat:continue
+		if door!=seat and not peer and _seat_reserved(door):continue
 		for offset:Vector2 in [Vector2.ZERO,Vector2(.25,0.),Vector2(.15,-.27),Vector2(.15,.27)]:
 			var point:=anchor+car.global_basis*Vector3(_side(door)*offset.x,0.,offset.y)
 			var hit:=_ground(Vector2(point.x,point.z),[actor.get_rid(),car.get_rid()])
@@ -719,13 +758,13 @@ func _safe_exit(car:RigidBody3D,seat:int)->Dictionary:
 		if chosen!=-1:break
 	return {"at":at,"door":chosen} if at.is_finite() else {}
 
-func _complete_leave(at:Vector3,chosen:int)->void:
+func _complete_leave(at:Vector3,chosen:int,notify_owner:=true)->void:
 	if is_driver():
 		current.request_control(0.,1.,0.,true,0.)
 		current.linear_velocity=Vector3.ZERO;current.angular_velocity=Vector3.ZERO
 		current.freeze=true;current.set_process(false)
-	if is_friend_passenger() and is_instance_valid(_lan):_lan.release_passenger(_passenger_ticket)
-	_passenger_ticket=0;_boarding_foot=Vector3.INF;_last_passenger_foot=Vector3.INF
+	if notify_owner and is_friend_passenger() and is_instance_valid(_lan):_lan.release_passenger(_passenger_ticket,_passenger_owner_slot)
+	_passenger_ticket=0;_passenger_owner_slot=-1;_boarding_foot=Vector3.INF;_last_passenger_foot=Vector3.INF
 	actor.global_position=at;actor.last_safe_position=at
 	actor.yaw=current.global_rotation.y
 	actor.enabled=true;actor.first_person=_first_person
