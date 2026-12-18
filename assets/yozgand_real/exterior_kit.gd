@@ -4,8 +4,8 @@ const SHADER = preload("exterior.gdshader")
 const CELL = 44.0
 const NEAR_DISTANCE = 95.0
 const EPS = .001
-const WALL = ["d5c69e","ddcfac","beaa88","ddd6c8","bca094","e4d7b2","c5c6ac","d4b59c","c8b9a5"]
-const ROOF = ["697c7b","adb3af","547c87","985c50","a8a9a1","788d8b","a4adad","7a868d","977864"]
+const WALL = ["b2a184","b6ab91","a9977e","b3ab9c","a68873","bdb197","a5a794","b19a87","b1a496"]
+const ROOF = ["526463","858980","4b6670","764f42","828479","627671","777d78","616c72","715d4e"]
 const TRIM = ["608084","879682","7a6251","55727b","668b86","8a6960","6d797e"]
 var _cells := {}
 var _stats := {}
@@ -15,6 +15,7 @@ var _surfs: Array
 var _slot := 0
 var _solid := false
 var _phys := PackedVector3Array()
+var _yard_options := {}
 
 func _valid_number(v) -> bool:
 	return (typeof(v) == TYPE_FLOAT or typeof(v) == TYPE_INT) and is_finite(float(v))
@@ -105,6 +106,13 @@ func _door(base:Vector3,t:Vector3,n:Vector3,w:float,h:float,paint:Color,service:
 		for val in [.25,.67]:
 			_face(base+x+Vector3.UP*h*val+n*.049,t,n,w*.38,h*.28,inset,4)
 			_face(base+x+Vector3.UP*(h*val)+n*.054,t,n,w*.28,h*.19,paint.darkened(.055),4)
+	if service and w>1.55:
+		_face(base+n*.057+Vector3.UP*h*.52,t,n,.026,h*.96,paint.darkened(.40))
+		for level in [.13,.81]:
+			_shell_rect(base+Vector3.UP*h*level+n*.07,t,n,w*.86,.062,.05,Color("56574a"))
+			for p in [-.40,-.13,.13,.40]:
+				_face(base+t*p*w+Vector3.UP*h*level+n*.1,t,n,.026,.026,Color("a79b7e"))
+
 	if not service:
 		_shell_rect(base+Vector3.UP*(h+.14)+n*.15,t,n,w+.36,.09,.36,Color("8a8674"))
 		_shell_rect(base+n*.16+Vector3.UP*.065,t,n,w+.19,.13,.32,Color("948c7a"),3)
@@ -150,6 +158,11 @@ func _one(row:Dictionary,elevation:Callable,zkey:Vector2i)->bool:
 		if not is_finite(sy): return false
 		ylo=minf(ylo,sy);yhi=maxf(yhi,sy)
 	var kind=str(row.get("kind","dwelling"));var service=kind in ["outbuilding","auxiliary","shed","barn","store"]
+	var entry_face=facade
+	if service:
+		var af:Dictionary=_yard_options.get("auxiliary_faces",{})
+		entry_face=clampi(int(af.get(str(row.id),facade)),0,pp.size()-1)
+
 	var floors=clampi(int(row.get("floors",1)),1,2)
 	var wall_h=2.34+float(seed%23)/100. if service else (2.83+float(seed%27)/100.)
 	var base=yhi+(.16 if service else .34)
@@ -164,10 +177,10 @@ func _one(row:Dictionary,elevation:Callable,zkey:Vector2i)->bool:
 		planes.append(Vector3(axis.x,axis.y,-xlo))
 		planes.append(Vector3(-axis.x,-axis.y,xhi))
 	var paint=Color(TRIM[(seed>>4)%TRIM.size()])
-	var wall=Color(WALL[seed%WALL.size()])
-	var basecol=Color("9e9683") if seed%3!=1 else Color("a48b76")
+	var wall=Color(WALL[seed%WALL.size()]).darkened(.105 if service else 0.)
+	var basecol=Color("8b826f") if seed%3!=1 else Color("9e8771")
 	var metal=seed%17==0
-	var roofcol=Color(["9caaa7","828980","95988f","aaa99c","939b91","96948b","85877e","9ca29c"][(seed>>7)%8]) if not metal else Color(ROOF[(seed>>7)%ROOF.size()])
+	var roofcol=Color(["77817c","69706c","77776f","858581","72786f","7b7669","6a6b64","80918b"][(seed>>7)%8]) if not metal else Color(ROOF[(seed>>7)%ROOF.size()])
 	var rooftag=7. if metal else 1.
 	var trim=paint.darkened(.12) if seed%3==0 else Color("887e69")
 	_slot=0;_solid=true
@@ -232,13 +245,13 @@ func _one(row:Dictionary,elevation:Callable,zkey:Vector2i)->bool:
 		var longside=(absf(t2.dot(axis))>.68)
 		var bays=clampi(floori((le-.35)/(3.15 if not service else 4.0)),1,5)
 		var doorindex=(bays>>1) if seed%2==0 else maxi(bays-2,0)
-		if not longside and le<2.8 and i!=facade: continue
+		if not longside and le<2.8 and i!=entry_face: continue
 		for fl in floors:
 			for bay in bays:
 				var along=(bay+.5)*le/bays
 				var at=_point(pp[i],base+fl*wall_h)+t*along
-				if i==facade and fl==0 and bay==doorindex:
-					_door(at,t,n,minf(1.78 if service else 1.04,le*.62),2.04 if service else 2.14,paint,service)
+				if i==entry_face and fl==0 and bay==doorindex:
+					_door(at,t,n,minf((2.1 if seed%3==0 else 1.41) if service else 1.04,le*.62),2.04 if service else 2.14,paint,service)
 					continue
 				if service:
 					if bay%2==0 and le>2.4:
@@ -297,6 +310,65 @@ func _one(row:Dictionary,elevation:Callable,zkey:Vector2i)->bool:
 	_stats["outbuildings" if service else "dwellings"]+=1
 	return true
 
+func _xz_for(a:Array)->Vector2: return Vector2(float(a[0]),float(a[1]))
+func _yard_height(e:Callable,q:Vector2)->float:
+	return float(e.call(q.x,q.y)) if e.is_valid() else 0.
+func _yard_add(item:Dictionary,k:Vector2i,elevation:Callable,apron:bool):
+	var a=_xz_for(item.points[0]);var b=_xz_for(item.points[1])
+	if a.distance_to(b)<1.: return
+	var t2=(b-a).normalized();var n2=Vector2(t2.y,-t2.x)
+	var t=Vector3(t2.x,0,t2.y);var n=Vector3(n2.x,0,n2.y)
+	var length=a.distance_to(b)
+	var key=int(item.seed)
+	var z=_zone(k)
+	_surfs=z.bags;_center=Vector3(k.x*CELL,0,k.y*CELL)
+	_slot=0;_solid=false
+	if apron:
+		var color=Color("938975") if key%3!=1 else Color("aca18b")
+		var tail=.50;var peak=.76
+		var am=a-n2*peak;var ap=a+n2*peak;var bm=b-n2*tail;var bp=b+n2*tail
+		_quad(_point(am,_yard_height(elevation,am)+.092),_point(ap,_yard_height(elevation,ap)+.092),_point(bp,_yard_height(elevation,bp)+.092),_point(bm,_yard_height(elevation,bm)+.092),Vector3.UP,color,8.)
+		_stats.yard_aprons+=1
+		return
+	var design=str(item.kind)
+	var height=.99+float((key>>3)%5)*.107
+	var wall=Color("a69875") if key%2 else Color("b0a28b")
+	var tag=2.
+	if design=="masonry":
+		wall=Color("9c9788");tag=3.
+	elif design=="brick":
+		wall=Color("95715e");tag=3.
+	elif design=="rail":
+		wall=Color("817970");tag=4.;height=.93
+	var ys=_yard_height(elevation,a);var ye=_yard_height(elevation,b)
+	var num=maxi(1,ceili(length/3.05));var thick=.135 if design!="rail" else .09
+	_phys=PackedVector3Array();_solid=true
+	for i in num:
+		var start=a.lerp(b,float(i)/num);var end=a.lerp(b,float(i+1)/num)
+		var h0=_yard_height(elevation,start);var h1=_yard_height(elevation,end)
+		var h=.94 if design=="rail" else height
+		var lip=(.50 if design=="rail" else -.05)
+		var foot0=_point(start,h0+lip);var foot1=_point(end,h1+lip)
+		var top0=_point(start,h0+h);var top1=_point(end,h1+h)
+		_quad(foot0+n*thick,foot1+n*thick,top1+n*thick,top0+n*thick,n,wall,tag)
+		_quad(foot1-n*thick,foot0-n*thick,top0-n*thick,top1-n*thick,-n,wall.darkened(.03),tag)
+		_quad(top0+n*thick,top1+n*thick,top1-n*thick,top0-n*thick,Vector3.UP,wall.darkened(.09),tag)
+		if design!="rail":
+			_quad(top0+n*.025+n*thick+Vector3.UP*.065,top1+n*.025+n*thick+Vector3.UP*.065,top1-n*.025-n*thick+Vector3.UP*.065,top0-n*.025-n*thick+Vector3.UP*.065,Vector3.UP,wall.lightened(.10))
+	# Two end posts, one closed prism each; no unseen double cap prism.
+	for q in [a,b]:
+		var q2:Vector2=q
+		var p=_point(q2,_yard_height(elevation,q2))
+		_shell_rect(p+Vector3.UP*(height*.50+.025),t,n,.27,height+.16,.32,wall.darkened(.08),tag)
+	z.phys.append_array(_phys)
+	_solid=false;_stats.yard_borders+=1
+	_stats.yard_border_m+=length
+	# A few near-only rusted brackets on street-facing concrete caps.
+	if key%3==0:
+		_slot=1
+		var p=_point(a,ys+height*.82)+n*.19
+		_face(p,t,n,.146,.058,Color("716d5e"))
+
 func _mesh(b:Dictionary)->ArrayMesh:
 	var ar=[];ar.resize(Mesh.ARRAY_MAX)
 	ar[Mesh.ARRAY_VERTEX]=PackedVector3Array(b.v)
@@ -309,12 +381,13 @@ func _mesh(b:Dictionary)->ArrayMesh:
 	m.surface_set_material(0,_mat)
 	return m
 
-func build(records:Array,elevation:Callable=Callable(),excluded_ids:Array=[])->Dictionary:
+func build(records:Array,elevation:Callable=Callable(),excluded_ids:Array=[],yard_options:Dictionary={})->Dictionary:
 	# Reentrant API: only clear children owned by this module; no effects on surrounding OROM map.
 	for ch in get_children():
 		if ch.has_meta("yoz_exterior_zone"): remove_child(ch);ch.free()
 	_cells.clear()
-	_stats={"buildings":0,"storeys_1":0,"storeys_2":0,"outbuildings":0,"dwellings":0,"skipped_excluded":0,"skipped_invalid":0,"duplicates":0,"cells":0,"base_triangles":0,"detail_triangles":0,"collision_triangles":0,"surfaces":0,"detail_distance_m":NEAR_DISTANCE}
+	_yard_options=yard_options
+	_stats={"buildings":0,"storeys_1":0,"storeys_2":0,"outbuildings":0,"dwellings":0,"skipped_excluded":0,"skipped_invalid":0,"duplicates":0,"cells":0,"base_triangles":0,"detail_triangles":0,"collision_triangles":0,"surfaces":0,"detail_distance_m":NEAR_DISTANCE,"yard_borders":0,"yard_aprons":0,"yard_border_m":0.}
 	var excluded={};var seen={}
 	for e in excluded_ids: excluded[str(e)]=true
 	_mat.shader=SHADER
@@ -335,12 +408,22 @@ func build(records:Array,elevation:Callable=Callable(),excluded_ids:Array=[])->D
 		var k=Vector2i(floori(xz.x/(nv*CELL)),floori(xz.y/(nv*CELL)))
 		if not bins.has(k):bins[k]=[]
 		bins[k].append(row)
+	var ys:={}
+	for prop in ["borders","gate_aprons"]:
+		var apron=(prop=="gate_aprons")
+		for item in _yard_options.get(prop,[]):
+			var c=(_xz_for(item.points[0])+_xz_for(item.points[1]))*.5
+			var k=Vector2i(floori(c.x/CELL),floori(c.y/CELL))
+			if not bins.has(k):bins[k]=[]
+			if not ys.has(k):ys[k]=[]
+			ys[k].append([item,apron])
 	for k in bins:
 		for row in bins[k]:
 			var id=str(row.id)
 			if seen.has(id):_stats.duplicates+=1; continue
 			if not _one(row,elevation,k):_stats.skipped_invalid+=1;continue
 			seen[id]=true
+		for entry in ys.get(k,[]): _yard_add(entry[0],k,elevation,entry[1])
 		if not _cells.has(k):continue
 		var zone=_cells[k]
 		if not zone.bags[0].v.size():continue

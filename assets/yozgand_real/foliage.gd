@@ -4,18 +4,18 @@ extends Node3D
 ## build(data, height_local_callable, excluded_polygons) returns integer diagnostics.
 const CELL := 96.0
 const SWITCH := 146.0
-const FAR := 520.0
-const SPECIES := ["poplar","willow","fruit","sedge"]
-const CLEAR := [2.6,4.5,3.5,0.85]
-const NEIGHBOR := [4.5,6.8,5.5,2.4]
-const NAMES := ["shelterbelt","ditch_willow","yard_fruit","riparian_tuft"]
-const MAT := [Color("#7e7864"),Color("#8d795a"),Color("#697448"),Color("#788956")]
+const FAR := 1030.0
+const GARDENS: JSON = preload("res://assets/yozgand_real/garden_rows.json")
+const SPECIES := ["poplar","willow","fruit","sedge","shrub"]
+const CLEAR := [2.6,4.5,3.5,0.85,1.35]
+const NEIGHBOR := [4.5,6.8,4.5,2.0,2.2]
+const NAMES := ["shelterbelt","ditch_willow","yard_fruit","riparian_tuft","hedge_shrub"]
+const MAT := [Color("#7e7864"),Color("#8d795a"),Color("#697448"),Color("#788956"),Color("#7d7950")]
 var placed:Array = []
 var stats:Dictionary = {}
 var _records:Dictionary={}
 var _blocks:Dictionary={}
 var _trails:Dictionary={}
-var _sites:Dictionary={}
 var _seen:Dictionary={}
 var _edge:=PackedVector2Array()
 var _height:Callable
@@ -94,7 +94,7 @@ func _add(p:Vector2,k:int,label:String)->void:
 	var tf:=Transform3D(Basis(Vector3.UP,angle).scaled_local(sc),pos)
 	var tint:=Color(_rng.randf_range(.88,1.0),_rng.randf_range(.90,1.0),_rng.randf_range(.81,.97),1)
 	var key:=_cell(p)
-	if not _records.has(key):_records[key]=[[],[],[],[]]
+	if not _records.has(key):_records[key]=[[],[],[],[],[]]
 	_records[key][k].append([tf,tint]);placed.append([p.x,p.y,k,label])
 	stats[NAMES[k]]=int(stats.get(NAMES[k],0))+1
 func _band(poly:PackedVector2Array,spacing:float,kind:int,sides:int,label:String)->void:
@@ -105,7 +105,11 @@ func _band(poly:PackedVector2Array,spacing:float,kind:int,sides:int,label:String
 		var u:=carry
 		while u<length:
 			var side:=1.0 if sides==1 else (-1.0 if _rng.randf()<.5 else 1.0)
-			var off:=(_rng.randf_range(3.5,6.1) if kind==1 else _rng.randf_range(2.2,4.2))*side
+			var offset:=Vector2(3.0,5.0)
+			if kind==1:offset=Vector2(4.4,7.5)
+			elif kind==4:offset=Vector2(1.8,4.5)
+			elif kind==3:offset=Vector2(2.6,4.8)
+			var off:=_rng.randf_range(offset.x,offset.y)*side
 			var q:=a+unit*u+Vector2(-unit.y,unit.x)*off
 			_add(q,kind,label)
 			u+=spacing*_rng.randf_range(.80,1.27)
@@ -125,6 +129,7 @@ func _yard(raw:Dictionary)->void:
 	if outward.length_squared()<.1:return
 	var y:=(a+b)*.5+outward.normalized()*_rng.randf_range(5.8,9.0)
 	_add(y,2,"yard")
+	if _rng.randf()<.49:_add(y+a.direction_to(b)*_rng.randf_range(2.6,4.9),4,"yard")
 	if _rng.randf()<.32:_add(y+a.direction_to(b)*_rng.randf_range(8.5,13.1),2,"yard")
 func _field(raw:Dictionary)->void:
 	var p:=_pts(raw.get("polygon",[]))
@@ -160,12 +165,53 @@ func _field(raw:Dictionary)->void:
 				var q:=a+e*d+n*(6.0+float(row)*8.7)
 				if Geometry2D.is_point_in_polygon(q,p):_add(q,2,"orchard")
 				d+=8.3
+func _garden(raw:Dictionary)->void:
+	var zz:Array=raw.get("p",[])
+	var ds:Array=raw.get("size",[])
+	if zz.size()!=2 or ds.size()!=2:return
+	var p:=Vector2(float(zz[0]),float(zz[1]))
+	var size:=Vector2(float(ds[0]),float(ds[1]))
+	var a:=deg_to_rad(float(raw.get("yaw",0.0)))
+	var ax:=Vector2.from_angle(a)
+	var az:=ax.orthogonal()
+	var orch:=str(raw.get("kind"))=="orchard"
+	# Orchard geometry follows planted bands rather than random single-axis scatter.
+	# Back gardens mostly remain open; their planted edge gives depth at lane crossings.
+	if orch:
+		var u:=-size.x*.40
+		while u<size.x*.44:
+			var v:=-size.y*.39
+			while v<size.y*.43:
+				if _rng.randf()<.82:
+					_add(p+ax*(u+_rng.randf_range(-.8,.8))+az*(v+_rng.randf_range(-1.05,1.05)),2,"orchard_rows")
+				v+=9.7
+			u+=10.5
+	else:
+		for signvalue: float in [-1.0,1.0]:
+			var hedge: Vector2=p+az*size.y*.42*signvalue
+			var u:=-size.x*.40+_rng.randf_range(0,4)
+			while u<size.x*.40:
+				if _rng.randf()<.70:
+					_add(hedge+ax*u+az*_rng.randf_range(-1.3,1.3),4,"garden_border")
+				u+=_rng.randf_range(4.6,7.5)
+			if _rng.randf()<.73:
+				var n:=maxi(2,roundi(size.x/13.0))
+				for f in n:
+					if _rng.randf()<.67:
+						var u2:=lerpf(-size.x*.41, size.x*.41,float(f)/float(n-1))
+						_add(hedge+ax*u2+az*_rng.randf_range(1.8,3.5),2,"garden_tree")
+	# Soft grasses make the edges textured at walking distance; no physical bodies.
+	var v2:=-size.y*.38
+	while v2<size.y*.41:
+		if _rng.randf()<.81:
+			_add(p+ax*size.x*.45+az*v2,3,"garden_grass")
+		v2+=_rng.randf_range(3.6,7.9)
 func build(data:Dictionary,elevation_callable:Callable, exclusions:Array=[])->Dictionary:
 	for ch in get_children():remove_child(ch);ch.queue_free()
-	placed.clear();_records.clear();_blocks.clear();_trails.clear();_sites.clear();_seen.clear()
+	placed.clear();_records.clear();_blocks.clear();_trails.clear();_seen.clear()
 	_edge=_pts(data.get("mask",[]));_height=elevation_callable;_rng.seed=52308491
 	stats={"batches_near":0,"batches_far":0,"chunks":0,"instances":0,"triangles_near_all":0,"triangles_far_all":0,
-		"shelterbelt":0,"ditch_willow":0,"yard_fruit":0,"riparian_tuft":0}
+		"shelterbelt":0,"ditch_willow":0,"yard_fruit":0,"riparian_tuft":0,"hedge_shrub":0}
 	_water=_pts(data.get("north_ditch",[]))
 	for rec in data.get("buildings",[]):_register_block(_pts(rec.get("footprint",[])))
 	for rec in exclusions:
@@ -177,21 +223,23 @@ func build(data:Dictionary,elevation_callable:Callable, exclusions:Array=[])->Di
 		_register_block(poly)
 	for road in data.get("roads",[]):_register_road(_pts(road.get("points",[])),float(road.get("width_m",5.0)))
 	if _water.size()>1:
-		_band(_water,12.8,0,2,"ditch")
-		_band(_water,17.0,1,2,"ditch")
-		_band(_water,7.4,3,2,"ditch")
+		_band(_water,8.6,0,2,"ditch")
+		_band(_water,12.6,1,2,"ditch")
+		_band(_water,4.9,4,2,"ditch_bank")
+		_band(_water,3.5,3,2,"ditch_bank")
 	for field in data.get("fields",[]):_field(field)
+	for garden in GARDENS.data:_garden(garden)
 	for rec in data.get("buildings",[]):
 		if _rng.randf()<.74:_yard(rec)
 	stats.chunks=_records.size();stats.instances=placed.size()
 	_make_meshes()
 	for key in _records:
 		var shift:=Vector3(float(key.x)*CELL,0,float(key.y)*CELL)
-		for k in 4:
+		for k in 5:
 			var a:Array=_records[key][k]
 			if a.is_empty():continue
 			_batch(a,k,key,shift,false)
-			if k!=3:_batch(a,k,key,shift,true)
+			if k<3:_batch(a,k,key,shift,true)
 	return stats.duplicate(true)
 func _batch(a:Array,k:int,key:Vector2i,shift:Vector3,far:bool)->void:
 	var mm:=MultiMesh.new()
@@ -206,9 +254,9 @@ func _batch(a:Array,k:int,key:Vector2i,shift:Vector3,far:bool)->void:
 	ins.multimesh=mm;ins.position=shift
 	# Identical cell pivot and conservative AABB per near/far pair.
 	ins.custom_aabb=AABB(Vector3(-7,lo-.8,-7),Vector3(CELL+14,hi-lo+22,CELL+14))
-	ins.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if far or k==3 else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+	ins.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if far or k>=3 else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 	ins.visibility_range_begin=SWITCH if far else 0.0
-	ins.visibility_range_end=FAR if far else (103.0 if k==3 else SWITCH)
+	ins.visibility_range_end=FAR if far else ([SWITCH,SWITCH,SWITCH,85.0,137.0][k] as float)
 	ins.visibility_range_begin_margin=0.0;ins.visibility_range_end_margin=0.0
 	add_child(ins)
 	var tris:=m.surface_get_array_len(0)/3
@@ -267,12 +315,23 @@ func _tree(k:int,far:bool)->ArrayMesh:
 	var rng:=RandomNumberGenerator.new();rng.seed=88156+712*k
 	var bark:=MAT[k] as Color
 	if k==3:
-		for j in 19:
+		for j in 11:
 			var t:=TAU*rng.randf();var e:=Vector3(cos(t),0,sin(t));var f:=Vector3(-e.z,0,e.x)
 			var p:=e*rng.randf_range(.0,.65);var h:=rng.randf_range(.34,.96);var w:=rng.randf_range(.02,.047)
 			var c:=Color("#827e46").lerp(Color("#bcc081"),rng.randf())
 			var q:=p+Vector3.UP*h+e*.27;var b:=p+e*.10+Vector3.UP*h*.56
 			_tri(p-f*w,p+f*w,b+f*w*.7,e,c);_tri(p-f*w,b+f*w*.7,b-f*w*.7,e,c);_tri(b-f*w*.7,b+f*w*.7,q,e,c.lightened(.12))
+	elif k==4:
+		for j in 9:
+			var theta:=TAU*j/9.0+rng.randf_range(-.2,.25)
+			var shift:=Vector3(cos(theta),0,sin(theta))*rng.randf_range(.07,.49)
+			var co:=Color("#586738").lerp(Color("#8c8c45"), rng.randf_range(.05,.65))
+			var q:=shift+Vector3.UP*rng.randf_range(.30,.67)
+			_sprig(q,rng.randf_range(.58,1.05),rng.randf_range(.65,1.05),theta,rng.randf_range(.02,.70),2,co)
+		for j in 4:
+			var th:=TAU*j/4.0
+			var q:=Vector3(cos(th)*.34,.38,sin(th)*.34)
+			_crown(q,Vector3(.43,.31,.40),Color("#597045"),5,2,rng)
 	else:
 		var tall:=[10.1,6.8,4.5][k] as float
 		var crown_r:=[Vector3(1.26,4.15,1.15),Vector3(3.7,2.7,3.2),Vector3(2.65,1.68,2.37)][k] as Vector3
@@ -324,4 +383,4 @@ func _make_meshes()->void:
 	_leaf_material.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
 	_leaf_material.alpha_scissor_threshold=.27
 	_leaf_material.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-	for k in 4:_near.append(_tree(k,false));_far.append(_tree(k,true) if k<3 else null)
+	for k in 5:_near.append(_tree(k,false));_far.append(_tree(k,true) if k<3 else null)

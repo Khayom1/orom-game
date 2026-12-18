@@ -32,6 +32,7 @@ func _ready() -> void:
 	add_child(terrain)
 	var elevation := Callable(terrain, "height_local")
 	$VisitSpawn.position = arrival_marker()
+	$VisitSpawn.rotation.y = -PI * 0.5
 	var roads: Array = data["roads"].duplicate(true)
 	for site in civic:
 		roads.append({"id": "service:" + str(site["id"]), "kind": "footway", "width_m": 1.7, "points": [site["gate"], site["join"]]})
@@ -67,7 +68,7 @@ func _ready() -> void:
 	var background: Node3D = SHELLS.new()
 	background.name = "ExteriorOnlyBuildings"
 	add_child(background)
-	var shell_report: Variant = background.build(data["buildings"], elevation, excluded)
+	var shell_report: Variant = background.build(data["buildings"], elevation, excluded, (preload(BASE + "frontages.json") as JSON).data)
 	var plants: Node3D = FOLIAGE.new()
 	plants.name = "OrchardsCourtyardsAndTreeLines"
 	add_child(plants)
