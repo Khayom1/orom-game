@@ -88,7 +88,7 @@ func scenario()->void:
 	await barrier("at-natural-spawn")
 	verify(await wait(func()->bool:return is_instance_valid(voice.speaker) and str(voice.speaker.bus)!="Master",5.),"natural spawns set up actual outdoor audio")
 	probe=voice.test_output_probe()
-	verify(is_instance_valid(probe),"test observes real 3D speaker after filtering")
+	verify(is_instance_valid(probe),"test observes real nearby voice mixer")
 	if not is_instance_valid(probe):return
 	var startup:=Time.get_ticks_msec()
 	var natural_audio:=await measure_spawn()
@@ -114,13 +114,20 @@ func scenario()->void:
 	if not is_instance_valid(family):return
 	await house_pair(family,"door",0.)
 	var door:=await measure("door")
-	verify(bool(voice.target.get("listener_indoors",false))==(role=="host") and bool(voice.target.get("source_indoors",false))==(role=="guest"),"real indoor/outdoor on opposite sides of the house")
-	verify(door>.009,"voice still passes through the real open doorway")
+	verify(voice.target.keys().size()==3 and voice.target.has("distance_m"),"voice has only distance, level and audibility")
+	verify(door>.009,"other player audible at the doorway")
+	var door_db:=float(voice.target.gain_db)
+	var door_distance:=float(voice.target.distance_m)
 	await barrier("door-measured")
 	await house_pair(family,"wall",1.52)
 	var wall:=await measure("wall")
-	verify(float(voice.target.get("occlusion",0.))>=.70 and float(voice.target.get("cutoff_hz",8000.))<2100.,"real closed wall muffles voice using collision and low-pass")
-	verify(wall>.0003 and wall<door*.45,"wall actually quietens the received 3D audio")
+	var wall_distance:=float(voice.target.distance_m)
+	# Collision can move either native avatar slightly while approaching;
+	# compare actual measured distance, not the nominal fixture coordinates.
+	var expected_delta:=linear_to_db(sqrt(door_distance/wall_distance))
+	verify(absf(float(voice.target.gain_db)-door_db-expected_delta)<.08,"closed wall adds no loss beyond actual distance")
+	var expected_wall:=door*db_to_linear(expected_delta)
+	verify(wall>expected_wall*.76 and wall<expected_wall*1.30,"actual output follows distance alone with and without a wall")
 	await barrier("wall-measured")
 	await house_pair(family,"opt-out",0.)
 	if role=="guest":
