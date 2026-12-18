@@ -5,3 +5,11 @@ func action_centers() -> Dictionary:
 	shown.erase(&"settings")
 	shown.erase(&"phone")
 	return shown
+
+func _begin_action(action: StringName, owner: int) -> void:
+	# This visit has one nearby driver seat, not the main game's
+	# hold-to-open/borrow menu. Reboard with one ordinary tap.
+	if action == &"context" and context_action == &"vehicle_enter":
+		_activate(action)
+		return
+	super._begin_action(action, owner)

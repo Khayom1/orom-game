@@ -5,6 +5,7 @@ const VISIT_SCENE := "res://game/yozgand/yozgand_real.tscn"
 const Player = preload("res://game/player.gd")
 const Avatar = preload("res://game/character_visual.gd")
 const Controls = preload("res://game/yozgand/visit_controls.gd")
+const Drive = preload("res://game/yozgand/visit_drive.gd")
 var game: Node3D
 var show_scene := VISIT_SCENE
 var layer_ui: Control
@@ -13,6 +14,11 @@ var visitor: CharacterBody3D
 var world: Node3D
 var back_button: Button
 var start_button: Button
+var drive_button: Button
+var visit_drive: Node
+var _queued_drive := false
+var _app_paused := false
+var _app_focused := true
 var notice: Label
 var visit_controls: Control
 var busy := false
@@ -33,12 +39,17 @@ func setup(owner_game: Node3D) -> void:
 	var rows: VBoxContainer = game.settings_panel.rows
 	rows.add_child(start_button)
 	rows.move_child(start_button, 0)
+	drive_button = _button("Ёзғанд → Панҷ бо мошин")
+	drive_button.name = "PanjDriveVisit"
+	rows.add_child(drive_button)
+	rows.move_child(drive_button, 1)
+	drive_button.pressed.connect(func(): _begin(true))
 	notice = Label.new()
 	notice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	notice.custom_minimum_size.x = 350.0
 	notice.hide()
 	rows.add_child(notice)
-	rows.move_child(notice, 1)
+	rows.move_child(notice, 2)
 	start_button.pressed.connect(_begin)
 
 func _button(label: String) -> Button:
@@ -67,14 +78,16 @@ func _report(message: String) -> void:
 		notice.text = message
 		notice.visible = not message.is_empty()
 
-func _begin() -> void:
+func _begin(wants_drive := false) -> void:
 	if busy or active(): return
 	var blocked := _blocked()
 	if not blocked.is_empty():
 		_report(blocked)
 		return
 	busy = true
+	_queued_drive = wants_drive
 	start_button.disabled = true
+	drive_button.disabled = true
 	_report("Манзара бор мешавад…")
 	var status := ResourceLoader.load_threaded_request(show_scene, "PackedScene")
 	if status != OK:
@@ -93,6 +106,7 @@ func _process(_delta: float) -> void:
 			busy = false
 			set_process(false)
 			start_button.disabled = false
+			drive_button.disabled = false
 			var blocked := _blocked()
 			if not blocked.is_empty():
 				_report(blocked)
@@ -105,6 +119,8 @@ func _failed() -> void:
 	busy = false
 	set_process(false)
 	start_button.disabled = false
+	drive_button.disabled = false
+	_queued_drive = false
 	_report("Манзараи Ёзғанд кушода нашуд.")
 
 func _open(source: PackedScene) -> void:
@@ -182,12 +198,28 @@ func _open(source: PackedScene) -> void:
 		guidance.name = "PanjRouteWayfinder"
 		layer_ui.add_child(guidance)
 		guidance.setup(world.corridor, visitor, world.panj)
+	var light_preview: Node
 	if world.has_method("valid_visit_position"):
-		var light_preview: Node = preload("res://game/yozgand/visit_lighting.gd").new()
+		light_preview = preload("res://game/yozgand/visit_lighting.gd").new()
 		light_preview.name = "DistrictLightingPreview"
 		layer_ui.add_child(light_preview)
 		if not light_preview.setup(viewport, layer_ui, visitor):
 			light_preview.queue_free()
+			light_preview = null
+	if _queued_drive:
+		visit_drive = Drive.new()
+		visit_drive.name = "PrivatePanjDrive"
+		world.add_child(visit_drive)
+		if visit_drive.setup(world, visitor, visit_controls, layer_ui):
+			viewport.audio_listener_enable_3d = true
+			if is_instance_valid(light_preview):
+				visit_drive.occupant_changed.connect(light_preview.set_vehicle_aboard)
+		else:
+			visit_drive.queue_free()
+			visit_drive = null
+	_queued_drive = false
+	if is_instance_valid(visit_drive) and (_app_paused or not _app_focused):
+		visit_drive.pause_inputs()
 	_suspend_main_world()
 	if world.has_method("set_visit_focus"):
 		_last_focus = visitor.global_position
@@ -196,8 +228,12 @@ func _open(source: PackedScene) -> void:
 	_report("")
 
 func _physics_process(_delta: float) -> void:
-	if active() and visitor.global_position.distance_squared_to(_last_focus) >= 64.0:
-		_last_focus = visitor.global_position
+	if not active(): return
+	if is_instance_valid(visit_drive):
+		visit_drive.tick(_delta)
+	var at: Vector3 = visit_drive.focus_position() if is_instance_valid(visit_drive) else visitor.global_position
+	if at.is_finite() and at.distance_squared_to(_last_focus) >= 64.0:
+		_last_focus = at
 		world.call("set_visit_focus", _last_focus)
 
 func _suspend_main_world() -> void:
@@ -210,6 +246,7 @@ func _suspend_main_world() -> void:
 	game.visible = false
 
 func _action(action: StringName) -> void:
+	if is_instance_valid(visit_drive) and visit_drive.input_action(action): return
 	match action:
 		&"camera": visitor.toggle_camera()
 		&"jump": visitor.request_jump()
@@ -221,6 +258,8 @@ func _action(action: StringName) -> void:
 func close_visit() -> void:
 	if not active(): return
 	set_physics_process(false)
+	if is_instance_valid(visit_drive): visit_drive.pause_inputs()
+	viewport.audio_listener_enable_3d = false
 	visit_controls.reset_input()
 	game.controls.reset_input()
 	# Destroy the complete viewport & isolate its physics life cycle (including
@@ -231,6 +270,7 @@ func close_visit() -> void:
 	layer_ui = null
 	viewport = null
 	visitor = null
+	visit_drive = null
 	world = null
 	back_button = null
 	visit_controls = null
@@ -269,5 +309,17 @@ func _add_light() -> void:
 	viewport.add_child(light)
 
 func _notification(what: int) -> void:
-	if active() and what in [NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_APPLICATION_FOCUS_OUT]:
+	# Focus and suspend can arrive in either order on Android. Neither
+	# notification alone clears the other condition or restores stale input.
+	match what:
+		NOTIFICATION_APPLICATION_PAUSED: _app_paused = true
+		NOTIFICATION_APPLICATION_RESUMED: _app_paused = false
+		NOTIFICATION_APPLICATION_FOCUS_OUT: _app_focused = false
+		NOTIFICATION_APPLICATION_FOCUS_IN: _app_focused = true
+		_: return
+	if not active(): return
+	if _app_paused or not _app_focused:
 		visitor.reset_motion()
+		if is_instance_valid(visit_drive): visit_drive.pause_inputs()
+	elif is_instance_valid(visit_drive):
+		visit_drive.resume_inputs()

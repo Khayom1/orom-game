@@ -23,6 +23,7 @@ var panj: Node3D
 var terrain: Node3D
 var family_layer: Node3D
 var build_ok := false
+var route_fit_count := 0
 var counts: Dictionary = {}
 
 func _ready() -> void:
@@ -101,10 +102,24 @@ func _ready() -> void:
 		instance.rotation.y = site["yaw"]
 		instance.name = site["id"]
 		civic_layer.add_child(instance)
+	# OSM and the non-survey open roof dataset disagree in a few places.
+	# Fit only the reviewed exterior-only proxies to the game street; never
+	# mutate the underlying source, locked families, civic assets or slots.
+	var visual_fits: Dictionary = {}
+	for r in (preload(BASE + "route_play_clearance.json") as JSON).data.shells:
+		visual_fits[r.id] = r
+	var shelter_records: Array = data["buildings"].duplicate(true)
+	for proxy in shelter_records:
+		if proxy.id in excluded or not visual_fits.has(proxy.id):continue
+		var fit: Dictionary = visual_fits[proxy.id]
+		proxy["footprint"] = fit.outline
+		proxy["center"] = fit.center
+		proxy["area_m2"] = fit.area_after_m2
+		route_fit_count += 1
 	var background: Node3D = SHELLS.new()
 	background.name = "ExteriorOnlyBuildings"
 	add_child(background)
-	var shell_report: Variant = background.build(data["buildings"], elevation, excluded, (preload(BASE + "frontages.json") as JSON).data)
+	var shell_report: Variant = background.build(shelter_records, elevation, excluded, (preload(BASE + "frontages.json") as JSON).data)
 	var plants: Node3D = FOLIAGE.new()
 	plants.name = "OrchardsCourtyardsAndTreeLines"
 	add_child(plants)
@@ -123,6 +138,7 @@ func _ready() -> void:
 		"planned_exteriors": data["buildings"].size() - excluded.size(), "family_interiors": homes["placements"].size(),
 		"public_sites": civic.size(), "streets": streets_report, "exteriors": shell_report, "foliage": foliage_report, "rural_details": rural_report, "street_courts": yard_report,
 	}
+	counts["route_fitted_exterior_proxies"] = route_fit_count
 	counts["corridor_m"] = corridor.length_m if is_instance_valid(corridor) else 0.0
 	counts["panj_destination"] = is_instance_valid(panj)
 	counts["roadside_candidates"] = route_context.admitted if is_instance_valid(route_context) else 0

@@ -8,6 +8,7 @@ const TORCH_LENGTH := 55.0
 const TORCH_HALF_CUTOFF := 24.0
 const TORCH_INTENSITY := 2.2
 var mode := 0
+var _vehicle_aboard := false
 var mode_button: Button
 var torch_button: Button
 var torch: SpotLight3D
@@ -115,4 +116,10 @@ func set_mode(value: int) -> void:
 
 func _set_torch(enabled: bool) -> void:
 	if not is_instance_valid(torch): return
-	torch.visible=enabled
+	torch.visible=enabled and not _vehicle_aboard
+
+func set_vehicle_aboard(value: bool) -> void:
+	_vehicle_aboard=value
+	if is_instance_valid(torch_button):
+		torch_button.disabled=value
+		_set_torch(torch_button.button_pressed)
