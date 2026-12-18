@@ -8,6 +8,7 @@ The route follows the OpenStreetMap road trace for approximately **7.2 km** to t
 - [Road-art and uninterrupted fixture checks](ROAD-ART-CHECKPOINT.md)
 - [Building sides and thresholds](HOUSE-SIDES-CHECKPOINT.md)
 - [Night / optical reflector controls](NIGHT-PREVIEW.md)
+- [Panj civic arrival and street art](PANJ-STREETS.md), [route wayfinding](ORIENTATION-SOURCES.md), and [field-edge landscape](LANDSCAPE-SOURCES.md).
 - [Map and asset provenance](SOURCES.md), [OSM/DSM corridor](ROUTE-SOURCES.md), [roadside artwork](ROADSIDE-SOURCES.md), [drainage](DRAINAGE-SOURCES.md), [roadside fields/canopy and building outlines](BACKDROP-SOURCES.md). The district starts offline and does not request imagery or map APIs during play.
 
 ## Acceptance scope

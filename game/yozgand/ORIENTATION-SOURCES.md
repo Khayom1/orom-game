@@ -6,9 +6,9 @@
 
 - `orientation.json` is presentation-only data for the existing visit: 14 game gate targets, 5 approach labels, 2 planning-only station cues and one informational future zone. No second map, spawn change, new geometry, new collision, routing claim, or telemetry.
 - `region_orientation.gd` exposes `setup(JSON.data)`, `road_title_at(station_m, arrived)`, `points_for(zone_id)`, and `gate_for(id)`. Returns no pin for future areas. Show a compass bearing as a bearing to a game point, never claim pathfinding. Keep existing real route chainage logic.
-- Existing `route_wayfinder.gd` could use `road_title_at` where it chooses the caption. Only adopt after loading metadata and `setup` succeeds; fall back to current labels if validation fails. Nearby road labels are local HUD text, not an assertion of posted names, signed speed limits, or a new real-world route.
+- The integrated `route_wayfinder.gd` uses `road_title_at` after loading the metadata and successfully calling `setup`. It falls back to the earlier captions if validation fails. Nearby road labels are local HUD text, not an assertion of posted names, signed speed limits, or a new real-world route.
 - The village entries labeled mosque/school are approximate game landmarks; their mapped menu anchors are copied from the game gates, **not** measured entrances. Panj anchors are the six currently mounted legacy building gates transformed with the exact endpoint and 24 m approach vector reused from `PanjCivicArrival.prepare`.
-- `make_orientation.py` rebuilds from the existing `civic.json`, `route.json`, `panj_civic_arrival.gd`, `rural_layout.gd` and checked OSM chainage ledger. `qa_orientation.gd` is a baseline integration check; the source model assets are not changed.
+- The checked-in orientation data follows the existing `civic.json`, `route.json`, `panj_civic_arrival.gd`, `rural_layout.gd` and OSM chainage ledger. The repository test checks alignment without altering source model assets.
 
 ## Placement priorities without fictional geography claims
 
@@ -22,8 +22,7 @@
 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/): [road geometry](https://api.openstreetmap.org/api/0.6/map?bbox=69.058,37.24,69.096,37.294), [Panj place node](https://www.openstreetmap.org/node/271755152) and [Debland/Деҳбаланд name reference](https://www.openstreetmap.org/node/11339182577). [Government road list](https://mmih.adlia.tj/SEARCH/DocumentView?DocumentId=115719&compareid=115719) confirms РБ08 goes through Panj; it does not document on-site signage. See the baseline route, terrain and backdrop credits for Copernicus, ESA WorldCover and Microsoft data not repeated in this package. No satellite imagery is included.
 
 ```sh
-/usr/bin/python3 make_orientation.py /absolute/path/to/active/OROM
-OROM_ORIENTATION_PATH="$PWD" godot --headless --path /absolute/path/to/active/OROM -s "$PWD/qa_orientation.gd"
+godot --headless --path . --script res://qa/yozgand_region_orientation_test.gd
 ```
 
-Checked build reference: `e3ea863845115e48584ca92903a2519a8e22aa17`. This is a native engine alignment check, not a measured phone performance test.
+Integrated checkpoint `6a2cfdaf547702d1326ca84e9d5bbdb3a91e43fd`: 48/48 alignment checks passed. This is a native engine alignment check, not a measured phone performance test.
