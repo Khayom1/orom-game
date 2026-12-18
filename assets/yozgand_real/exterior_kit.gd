@@ -14,6 +14,15 @@ const EAST_LANE_FINISH := {
 const WALL = ["b2a184","b6ab91","a9977e","b3ab9c","a68873","bdb197","a5a794","b19a87","b1a496"]
 const ROOF = ["526463","858980","4b6670","764f42","828479","627671","777d78","616c72","715d4e"]
 const TRIM = ["608084","879682","7a6251","55727b","668b86","8a6960","6d797e"]
+# Seven already mapped exterior envelopes around the stock visitor spawn.
+# Profile: 1 = family threshold / ventilator, 2 = stronger timber canopy,
+# 3 = plain utility structure. No assertion about privately owned real houses.
+const WEST_ENTRY_FIT := {
+	"14954047143484":Vector2(3,3),"2bc751e42d6858":Vector2(1,3),"3eef72e04b411d":Vector2(1,2),
+	"59aabdeb703a97":Vector2(1,1),"bac347b8c350f3":Vector2(2,1),
+	"d1eb2dce327af9":Vector2(2,2),"da0956fd7949f6":Vector2(3,3)
+}
+const WEST_GATE_MARK := 195835003
 var _cells := {}
 var _stats := {}
 var _mat := ShaderMaterial.new()
@@ -218,7 +227,8 @@ func _one(row:Dictionary,elevation:Callable,zkey:Vector2i)->bool:
 	var zone=_zone(zkey)
 	_surfs=zone.bags
 	_phys=PackedVector3Array()
-	_art_profile=float(EAST_LANE_FINISH.get(str(row.id),0.0))
+	var west:Vector2=WEST_ENTRY_FIT.get(str(row.id),Vector2.ZERO)
+	_art_profile=west.y if west.y>.5 else float(EAST_LANE_FINISH.get(str(row.id),0.0))
 	var seed=absi(int(row.get("seed",str(row.get("id","")).hash())))
 	var axis=(pp[(facade+1)%pp.size()]-pp[facade]).normalized();var perp=Vector2(-axis.y,axis.x)
 	var xlo=INF;var xhi=-INF;var zlo=INF;var zhi=-INF
@@ -392,6 +402,7 @@ func _one(row:Dictionary,elevation:Callable,zkey:Vector2i)->bool:
 				var ww=1.14 if longside else .83
 				var sill=.89
 				var shutters=(seed+i)%4==0 and le/bays>2.15
+				if west.x==2 and front and bay%2==0 and le/bays>2.15: shutters=true
 				if rear:
 					# Only sheltered upper panes align with the front sash width.
 					wh=(1.12 if fl>0 else .97)+float(side_profile)*.075
@@ -407,8 +418,18 @@ func _one(row:Dictionary,elevation:Callable,zkey:Vector2i)->bool:
 					sill=1.26
 					shutters=false
 				_window(at+Vector3.UP*(sill+.5*wh),t,n,minf(ww,le*.54),wh,paint,shutters,not front)
+				if west.x==2 and front and bay%2==0:
+					var rails=at+Vector3.UP*(sill+.014)+n*.079
+					_face(rails,t,n,minf(ww,le*.54)+.15,.045,trim.darkened(.17),10.)
 		# Shallow timber drip canopy over a door only; no fake interior or furniture.
-		if i==facade and not service and seed%3!=0 and le>4.1 and not (le>7.3 and seed%5 in [1,2,4]):
+		var west_canopy=west.x==2 and i==entry_face and not service and le>6.6
+		if west_canopy:
+			var door_at=q0+t*((doorindex+.5)*le/bays)
+			_west_ayvan(door_at,t,n,minf(le*.44,3.91),paint,roofcol)
+		elif west.x==3 and i==entry_face and service and le>2.8:
+			var work_at=q0+t*((doorindex+.5)*le/bays)
+			_west_service(work_at,t,n,minf(2.40,le*.7),trim,roofcol)
+		elif i==facade and not service and seed%3!=0 and le>4.1 and not (le>7.3 and seed%5 in [1,2,4]):
 			var pos=q0+t*((doorindex+.5)*le/bays)+Vector3.UP*2.54+n*.08
 			var aw=1.69 if seed%2 else 1.88
 			var back=pos+Vector3.UP*.095; var fore=pos+n*.52-Vector3.UP*.055
@@ -417,7 +438,7 @@ func _one(row:Dictionary,elevation:Callable,zkey:Vector2i)->bool:
 			for s in [-1,1]:
 				var st=pos+t*s*aw*.33
 				_quad(st-Vector3.UP*.30,st+n*.43-Vector3.UP*.06,st+n*.43,st-Vector3.UP*.22,t,paint)
-		if not service and i==facade and le>7.3 and seed%5 in [1,2,4]:
+		if not west_canopy and not service and i==facade and le>7.3 and seed%5 in [1,2,4]:
 			# Timber entrance gallery: bracketed fascia, cap blocks and turned-post silhouette.
 			# An applied façade only, reaches 0.56 m from the source footprint.
 			var aw=minf(le*.48,4.0)
@@ -440,9 +461,12 @@ func _one(row:Dictionary,elevation:Callable,zkey:Vector2i)->bool:
 		if not service and not longside and le>3.9 and not hip:
 			var vm=mid+Vector3.UP*(wall_h*floors+.33)+n*.023
 			var dw=.50;var dh=.21
-			_face(vm,t,n,dw+.13,dh+.09,wall.darkened(.19))
-			_face(vm+n*.01,t,n,dw,dh,Color("524c42"))
-			_face(vm+n*.02,t,n,dw,dh,trim.darkened(.18),9.)
+			if west.x>.5 and _top(planes,(a+b)*.5,slope)>.51:
+				_west_loft(vm,t,n,tone,paint)
+			else:
+				_face(vm,t,n,dw+.13,dh+.09,wall.darkened(.19))
+				_face(vm+n*.01,t,n,dw,dh,Color("524c42"))
+				_face(vm+n*.02,t,n,dw,dh,trim.darkened(.18),9.)
 	# Modest cold-weather flue where plausible; no luxurious roof furniture or random towers.
 	if not service and seed%4==1 and absf(area)>75.:
 		var ridge_pos=lp[idx[0]].lerp(lp[idx[1]],.2).lerp(lp[idx[2]],.25)
@@ -454,6 +478,85 @@ func _one(row:Dictionary,elevation:Callable,zkey:Vector2i)->bool:
 	_stats["storeys_"+str(floors)]+=1
 	_stats["outbuildings" if service else "dwellings"]+=1
 	return true
+
+# All Western Street art is in existing FacadeNear batches, no new material,
+# collision, nav, or footprint. Roof projections here stay inside .57 m.
+func _west_ayvan(floor_point:Vector3,t:Vector3,n:Vector3,width:float,wood:Color,tin:Color):
+	var rear=floor_point+Vector3.UP*2.62+n*.018
+	var front=floor_point+Vector3.UP*2.49+n*.548
+	_quad(rear-t*width*.5,rear+t*width*.5,front+t*width*.5,front-t*width*.5,Vector3.UP,tin,7.)
+	_quad(front+t*width*.48,front-t*width*.48,rear-t*width*.48,rear+t*width*.48,Vector3.DOWN,wood.darkened(.34),4.)
+	_applied(front-Vector3.UP*.065,t,n,width+.041,.131,.038,wood.darkened(.15),4.)
+	_face(front+n*.027-Vector3.UP*.084,t,n,width+.035,.030,wood.lightened(.18),10.)
+	for j in range(1,7):
+		var offset=(float(j)/7.-.5)*width
+		var edge=front+t*offset-Vector3.UP*.152
+		# Shadow-side ends of painted rafters, no fully buried boxes.
+		_face(edge,t,n,.068,.066,wood.darkened(.26),4.)
+	for side in [-1.,1.]:
+		var x=t*side*(width*.5-.20)
+		var post=floor_point+x+n*.455
+		_shell_rect(post+Vector3.UP*1.12,t,n,.114,2.29,.124,wood.darkened(.075),4.)
+		_shell_rect(post+Vector3.UP*.115,t,n,.198,.24,.17,Color("9d927b"),3.)
+		_applied(post+Vector3.UP*2.295,t,n,.164,.121,.158,wood.lightened(.09),4.)
+		var k=post+Vector3.UP*1.95
+		var node=k-t*side*.35+Vector3.UP*.37
+		_quad(k,k+Vector3.UP*.09,node+Vector3.UP*.07,node,n,wood,4.)
+		_quad(node-n*.055,node+Vector3.UP*.07-n*.055,k+Vector3.UP*.09-n*.055,k-n*.055,-n,wood.darkened(.14),4.)
+
+func _west_service(base:Vector3,t:Vector3,n:Vector3,w:float,trim:Color,tin:Color):
+	var a=base+Vector3.UP*2.25+n*.021
+	var b=base+Vector3.UP*2.18+n*.32
+	_quad(a-t*w*.5,a+t*w*.5,b+t*w*.5,b-t*w*.5,Vector3.UP,tin,7.)
+	_applied(b-Vector3.UP*.045,t,n,w,.09,.038,trim.darkened(.12),4.)
+	# Galvanized mounting straps; rustic, not a second doorway.
+	for i in [-1.,1.]:
+		_face(base+t*i*(w*.28)+Vector3.UP*1.78+n*.083,t,n,.104,.34,trim.darkened(.38),10.)
+
+func _west_loft(at:Vector3,t:Vector3,n:Vector3,plaster:Color,paint:Color):
+	var a=at-Vector3.UP*.139
+	# Shallow pitched masonry head and deep opaque vent, not an interior cut.
+	_face(at,t,n,.67,.28,plaster.darkened(.18))
+	_face(at+n*.017,t,n,.544,.230,paint.darkened(.49),9.)
+	_applied(a+n*.060,t,n,.74,.065,.108,plaster.lightened(.05),3.)
+	var e=at+Vector3.UP*.133
+	var l=e-t*.351;var r=e+t*.351;var peak=e+Vector3.UP*.161
+	_tri(l+n*.049,r+n*.049,peak+n*.032,n,plaster.lightened(.04),0.,
+		PackedVector2Array([Vector2.ZERO,Vector2(.70,0.),Vector2(.351,.16)]))
+	for sg in [-1.,1.]:
+		_face(at+t*sg*.304+n*.030,t,n,.054,.256,paint.lightened(.052),4.)
+
+func _west_open_gate(court:Vector2,toward:Vector2,elevation:Callable):
+	# Two leaves folded back parallel to the existing inner walls. These are
+	# above-grade trim on approved border posts, not a new fence or trigger.
+	var inward=toward.normalized()
+	if inward.is_zero_approx(): return
+	var tangent=Vector2(inward.y,-inward.x)
+	var n=Vector3(-inward.x,0.,-inward.y)
+	var t=Vector3(tangent.x,0.,tangent.y)
+	var wood=Color("676a61")
+	var rail=Color("5a6767")
+	for side in [-1.,1.]:
+		var mark=court+tangent*side*2.24+inward*.10
+		var foot=_point(mark,_yard_height(elevation,mark))
+		var root=foot+Vector3.UP*.09
+		var leaf=root+t*side*.87+Vector3.UP*.70
+		# Narrow folded leaves stay beyond the opening plane (≥2.21 m from center).
+		_face(leaf,t,n,1.69,1.404,wood,4.)
+		for h in [.10,.70,1.37]:
+			_applied(root+t*side*.87+Vector3.UP*h+n*.020,t,n,1.72,.067,.038,rail,10.)
+		for x in [.038,1.69]:
+			_applied(root+t*side*x+Vector3.UP*.70+n*.015,t,n,.057,1.43,.047,rail)
+		var a=root+t*side*.08+n*.044+Vector3.UP*.18
+		var b=root+t*side*1.67+n*.044+Vector3.UP*1.27
+		_quad(a-Vector3.UP*.039,a+Vector3.UP*.039,b+Vector3.UP*.039,b-Vector3.UP*.039,n,rail.darkened(.20),10.)
+		for h in [.23,.84]:
+			_shell_rect(root+t*side*.017+n*.043+Vector3.UP*h,t,n,.094,.228,.078,Color("686356"),10.)
+		# Folded sheet and top rail catch different light; a secondary slender
+		# band aids recognition over the existing lower masonry wall.
+		_face(root+t*side*.87+Vector3.UP*1.34+n*.041,t,n,1.63,.029,rail.lightened(.19))
+		var knob=root+t*side*1.63+n*.04+Vector3.UP*.76
+		_shell_rect(knob,t,n,.128,.059,.048,rail.lightened(.14))
 
 func _xz_for(a:Array)->Vector2: return Vector2(float(a[0]),float(a[1]))
 func _yard_height(e:Callable,q:Vector2)->float:
@@ -491,6 +594,9 @@ func _yard_add(item:Dictionary,k:Vector2i,elevation:Callable,apron:bool):
 					_quad(p0,p1,p2,p3,Vector3.UP,color,8.1,Vector2(0.,x*length),Vector2(.50,(y-x)*length))
 				else:
 					_quad(p1,p0,p3,p2,Vector3.UP,color,8.1,Vector2(.50,x*length),Vector2(.50,(y-x)*length))
+		if key==WEST_GATE_MARK:
+			_slot=1
+			_west_open_gate(a,b-a,elevation)
 		_stats.yard_aprons+=1
 		return
 	var design=str(item.kind)
