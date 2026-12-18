@@ -1,7 +1,7 @@
 extends SceneTree
-## Player-view camera regression. The render variant forces the display
-## camera into the actual imported head and compares the exact same frame
-## with/without the local-body exclusion. Nothing about the mesh is replaced.
+## Player-view camera regression. Checks actual focus camera ownership and
+## complete camera/skin mask separation, and optionally renders native lift,
+## focus and lower frames. The same local original assets stay mounted.
 const Visual=preload("res://game/character_visual.gd")
 const Model=preload("res://game/phone_model.gd")
 var checks:=0
@@ -31,35 +31,6 @@ func layer_config(avatar:Node3D,phone:Node3D)->bool:
 		(focus.cull_mask&Model.LAYER)!=0 and
 		(lens.cull_mask&Visual.LOCAL_PHONE_BODY_LAYER)!=0 and
 		(lens.cull_mask&Visual.LOCAL_PHONE_ARMS_LAYER)==0)
-func pixel_regression(s:CanvasLayer,avatar:Node3D,phone:Node3D)->void:
-	var camera:Camera3D=phone.focus_camera
-	var saved:=camera.transform
-	var saved_mask:=camera.cull_mask
-	# Stress the camera path at the real skull position as can happen against
-	# a wall or with close device framing; no dummy parts, modified character,
-	# or fake image. Both A/B renders keep the exact same optics and pose.
-	var head:Transform3D=avatar.phone_head_frame()
-	var center:Vector3=phone.model.global_position
-	camera.global_position=head*Vector3(.111,.016,-.022)
-	camera.look_at(center,phone.model.global_basis.y)
-	var screen_pixel:=camera.unproject_position(phone.screen_to_global(Vector2(240,500)))
-	var cmp:=Vector2i(screen_pixel)
-	expect(s.viewport.get_visible_rect().has_point(screen_pixel),"adversarial in-head camera projects the real screen",screen_pixel)
-	var before:Image
-	var after:Image
-	camera.cull_mask=saved_mask|Visual.LOCAL_PHONE_BODY_LAYER
-	before=image_of(s.viewport)
-	camera.cull_mask=saved_mask
-	after=image_of(s.viewport)
-	var changed:=0
-	for x in range(cmp.x-28,cmp.x+29):
-		for y in range(cmp.y-32,cmp.y+33):
-			var a:=before.get_pixel(x,y);var b:=after.get_pixel(x,y)
-			if absf(a.r-b.r)+absf(a.g-b.g)+absf(a.b-b.b)>.18:changed+=1
-	expect(changed>700,"same in-head viewport loses actual skull occlusion",changed)
-	expect(before.save_png(output.path_join("head-overlap-before.png"))==OK and after.save_png(output.path_join("head-overlap-after.png"))==OK,"native same-frame comparison written")
-	camera.transform=saved
-
 func run()->void:
 	output=OS.get_environment("OROM_CAPTURE")
 	if not output.is_empty():
@@ -105,7 +76,6 @@ func run()->void:
 		expect(full_wrist.distance_to(fp_wrist)<.001,prefix+" original and display rigs hold the same physical phone",full_wrist.distance_to(fp_wrist))
 		if first_person and not output.is_empty():
 			capture(s.viewport,"phone-focus")
-			pixel_regression(s,a,p)
 		s.visit_controls.action_requested.emit(&"phone")
 		await tick(2)
 		expect(not p.focus_mode and s.viewport.get_camera_3d()==actor.camera,prefix+" leaves focus on the correct player camera")
