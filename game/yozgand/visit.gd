@@ -6,6 +6,9 @@ const Player = preload("res://game/player.gd")
 const Avatar = preload("res://game/character_visual.gd")
 const Controls = preload("res://game/yozgand/visit_controls.gd")
 const Drive = preload("res://game/yozgand/visit_drive.gd")
+const DistrictPhone = preload("res://game/yozgand/district_handset.gd")
+var primary := false
+var handset: Node
 var game: Node3D
 var show_scene := VISIT_SCENE
 var layer_ui: Control
@@ -56,6 +59,18 @@ func setup(owner_game: Node3D) -> void:
 	rows.add_child(notice)
 	rows.move_child(notice, 2)
 	start_button.pressed.connect(_begin)
+
+func open_primary(owner_game:Node3D,source:PackedScene)->void:
+	primary=true
+	game=owner_game
+	layer=110
+	process_mode=Node.PROCESS_MODE_ALWAYS
+	set_process(false)
+	set_physics_process(false)
+	_open(source)
+
+func _quality()->int:
+	return clampi(int(game.quality if primary else game.settings.quality),0,2)
 
 func _button(label: String) -> Button:
 	var result := Button.new()
@@ -157,7 +172,7 @@ func _open(source: PackedScene) -> void:
 	viewport.msaa_3d = game.get_viewport().msaa_3d
 	# The existing High setting is opt-in: resolve the real district at native
 	# size and retain thin roof/wire silhouettes, not a capture-only override.
-	if world.has_method("valid_visit_position") and int(game.settings.quality)>=2:
+	if world.has_method("valid_visit_position") and _quality()>=2:
 		viewport.scaling_3d_scale=1.0
 		viewport.msaa_3d=Viewport.MSAA_4X
 		viewport.anisotropic_filtering_level=Viewport.ANISOTROPY_8X
@@ -174,8 +189,10 @@ func _open(source: PackedScene) -> void:
 	viewport.add_child(hud)
 	visit_controls = Controls.new()
 	hud.add_child(visit_controls)
-	visit_controls.touch_scale = game.controls.touch_scale
-	visit_controls.left_handed = game.controls.left_handed
+	visit_controls.has_handset=primary
+	if not primary:
+		visit_controls.touch_scale = game.controls.touch_scale
+		visit_controls.left_handed = game.controls.left_handed
 	visitor = Player.new()
 	visitor.position = spawn.global_position
 	visitor.last_safe_position = spawn.global_position
@@ -193,8 +210,9 @@ func _open(source: PackedScene) -> void:
 	viewport.add_child(visitor)
 	if is_instance_valid(world.get_node_or_null("RegionalVisualOnlyTerrain")):
 		visitor.camera.far=5200.0
-	visitor.sensitivity = game.player.sensitivity
-	visitor.invert_y = game.player.invert_y
+	if not primary:
+		visitor.sensitivity = game.player.sensitivity
+		visitor.invert_y = game.player.invert_y
 	var avatar := Avatar.new()
 	avatar.model_index = 0
 	visitor.add_child(avatar)
@@ -219,26 +237,35 @@ func _open(source: PackedScene) -> void:
 		if not light_preview.setup(viewport, layer_ui, visitor, options_rows):
 			light_preview.queue_free()
 			light_preview = null
-	if _queued_drive:
-		visit_drive = Drive.new()
-		visit_drive.name = "PrivatePanjDrive"
-		world.add_child(visit_drive)
-		if visit_drive.setup(world, visitor, visit_controls, layer_ui):
-			viewport.audio_listener_enable_3d = true
-			if is_instance_valid(light_preview):
-				visit_drive.occupant_changed.connect(light_preview.set_vehicle_aboard)
-		else:
-			visit_drive.queue_free()
-			visit_drive = null
+	if _queued_drive: _start_drive()
+	if primary:
+		viewport.audio_listener_enable_3d=true
+		handset=DistrictPhone.new()
+		handset.name="DistrictHandset"
+		viewport.add_child(handset)
+		handset.setup(self,visitor,world,visit_controls,game.handset_directory)
 	_queued_drive = false
 	if is_instance_valid(visit_drive) and (_app_paused or not _app_focused):
 		visit_drive.pause_inputs()
-	_suspend_main_world()
+	if not primary: _suspend_main_world()
 	if world.has_method("set_visit_focus"):
 		_last_focus = visitor.global_position
 		world.call("set_visit_focus", _last_focus)
 		set_physics_process(true)
 	_report("")
+
+func _start_drive()->void:
+	if is_instance_valid(visit_drive) or not is_instance_valid(world):return
+	visit_drive=Drive.new()
+	visit_drive.name="PrivatePanjDrive"
+	world.add_child(visit_drive)
+	if not visit_drive.setup(world,visitor,visit_controls,layer_ui):
+		visit_drive.queue_free()
+		visit_drive=null
+		return
+	viewport.audio_listener_enable_3d=true
+	var lighting:=layer_ui.get_node_or_null("DistrictLightingPreview")
+	if is_instance_valid(lighting):visit_drive.occupant_changed.connect(lighting.set_vehicle_aboard)
 
 func _build_options() -> void:
 	menu_button = _button("⋯")
@@ -290,6 +317,15 @@ func _build_options() -> void:
 		_show_options(false)
 		_set_clean_view(true))
 	rows.add_child(photo)
+	if primary:
+		var drive := _button("Сафар бо мошин аз Ёзғанд")
+		drive.name="StartDistrictDrive"
+		drive.pressed.connect(func():
+			_show_options(false)
+			_start_drive())
+		rows.add_child(drive)
+		options_panel.hide()
+		return
 	back_button = _button("Бозгашт аз Ёзғанд")
 	back_button.name = "ReturnFromYozgand"
 	rows.add_child(back_button)
@@ -304,6 +340,7 @@ func _size_options() -> void:
 
 func _show_options(value: bool) -> void:
 	if not active(): return
+	if value and is_instance_valid(handset):handset.pocket()
 	options_panel.visible = value
 	if value: _size_options()
 	visit_controls.menu_open = value
@@ -355,13 +392,20 @@ func _suspend_main_world() -> void:
 func _action(action: StringName) -> void:
 	if is_instance_valid(visit_drive) and visit_drive.input_action(action): return
 	match action:
-		&"camera": visitor.toggle_camera()
+		&"phone":
+			if is_instance_valid(handset):
+				if is_instance_valid(visit_drive) and (visit_drive.aboard or visit_drive._phase<2):
+					visit_drive._message_for("Телефонро баъди фаромадан аз мошин истифода баред.")
+				else:handset.toggle()
+		&"camera":
+			if is_instance_valid(handset) and handset.is_out():handset.pocket()
+			else:visitor.toggle_camera()
 		&"jump": visitor.request_jump()
 		&"settings": close_visit.call_deferred()
 		&"photo": _set_clean_view(visit_controls.hud_visible)
 
 func close_visit() -> void:
-	if not active(): return
+	if not active() or primary: return
 	set_physics_process(false)
 	if is_instance_valid(visit_drive): visit_drive.pause_inputs()
 	viewport.audio_listener_enable_3d = false
@@ -414,8 +458,8 @@ func _add_light() -> void:
 	light.rotation_degrees = Vector3(-54.0, 115.0, 0.0)
 	light.light_energy = 1.0
 	light.light_color = Color(1.0, 0.93, 0.80)
-	light.shadow_enabled = int(game.settings.quality) > 0
-	light.directional_shadow_max_distance = [22.0, 42.0, 64.0][int(game.settings.quality)]
+	light.shadow_enabled = _quality() > 0
+	light.directional_shadow_max_distance = [22.0, 42.0, 64.0][_quality()]
 	viewport.add_child(light)
 
 func _notification(what: int) -> void:

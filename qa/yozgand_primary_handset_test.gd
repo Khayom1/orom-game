@@ -1,0 +1,68 @@
+extends SceneTree
+var checks:=0
+var errors:=0
+func _initialize()->void:go.call_deferred()
+func check(ok:bool,label:String)->void:
+	checks+=1
+	if not ok: errors+=1;printerr("PRIMARY_HANDSET_FAIL ",label)
+func ticks(n:int)->void:
+	for _i in n:await physics_frame
+func go()->void:
+	check(ProjectSettings.get_setting("application/run/main_scene").ends_with("/district_main.tscn"),"default district")
+	if OS.get_environment("OROM_DISTRICT_PACK_ONLY")=="1":
+		check(not ResourceLoader.exists("res://game/main.tscn"),"coast omitted from Android pack")
+		check(not ResourceLoader.exists("res://game/product_world.gd"),"old vehicle/NPC services omitted")
+		check(not ResourceLoader.exists("res://game/rural_life.gd"),"old resident runtime omitted")
+		check(not ResourceLoader.exists("res://assets/characters/companion.glb"),"unused coastal actor art omitted")
+	change_scene_to_file(ProjectSettings.get_setting("application/run/main_scene"))
+	await process_frame
+	await process_frame
+	await ticks(4)
+	var game:=current_scene as Node3D
+	if game==null or not is_instance_valid(game.get("session")):quit(2);return
+	var s:CanvasLayer=game.session
+	check(s.primary and s.active() and s.world.build_ok,"cold playable village")
+	check(s.visitor.global_position.distance_to(s.world.arrival_marker())<2.,"walk from authored village spawn")
+	check(root.find_children("RuralLives","",true,false).is_empty() and root.find_children("WorldSystems","",true,false).is_empty(),"no suspended old world")
+	check(s.world.family_layer.get_child_count()>=20,"houses still mounted")
+	check(s.back_button==null,"no menu link to old world")
+	check(s.visit_controls.action_centers().has(&"phone"),"native phone button")
+	check(s.handset.phone==null,"no handset initialization on ordinary walk")
+	s.handset.directory="user://qa-primary-handset"
+	s.visit_controls.action_requested.emit(&"phone")
+	await ticks(100)
+	var ph:Node3D=s.handset.phone
+	if ph==null:quit(2);return
+	check(ph.is_open and ph.model.visible and ph.screen_mesh.mesh!=null,"real 3D handset")
+	check(ph.focus_mode and s.viewport.get_camera_3d()==ph.focus_camera,"focus camera after physical grip")
+	check(ph.camera_viewport.world_3d==s.viewport.world_3d,"camera sees district not coast")
+	check(ph.store.root=="user://qa-primary-handset","isolated media path")
+	ph.open_app("maps")
+	await ticks(3)
+	var map:Control=ph.ui._district_map
+	check(is_instance_valid(map) and map.land==s.world and map.route_points.size()>200,"real district route in phone")
+	check(map.distance_text().contains("Панҷ"),"district route distance")
+	ph.open_app("camera")
+	check(ph.camera_viewport.render_target_update_mode==SubViewport.UPDATE_ALWAYS,"actual district camera app")
+	ph.open_app("gallery")
+	check(ph.camera_viewport.render_target_update_mode==SubViewport.UPDATE_DISABLED,"idle lens paused")
+	ph.open_app("notes")
+	check(ph.ui.current_app=="notes","native notes app")
+	s.visit_controls.action_requested.emit(&"phone")
+	await ticks(55)
+	check(not ph.is_open and not ph.focus_mode and not ph.model.visible,"reversible pocket gesture")
+	check(s.viewport.get_camera_3d()==s.visitor.camera and not s.visit_controls.phone_focus,"camera and touch returned")
+	check(ph.camera_viewport.render_target_update_mode==SubViewport.UPDATE_DISABLED and ph.screen_viewport.render_target_update_mode==SubViewport.UPDATE_DISABLED,"no handset rendering when pocketed")
+	var choose:=s.options_rows.get_node("StartDistrictDrive") as Button
+	choose.pressed.emit()
+	await ticks(65)
+	check(is_instance_valid(s.visit_drive) and is_instance_valid(s.visit_drive.car),"optional stock car still loads in the independent district")
+	check(s.visit_drive.aboard,"stock drive preserved under primary menu")
+	s.visit_drive.input_action(&"exit_vehicle")
+	await ticks(5)
+	check(not s.visit_drive.aboard,"stock safe seat exit")
+	print("YOZGAND_PRIMARY_HANDSET ",checks-errors,"/",checks)
+	game.queue_free()
+	await process_frame
+	await process_frame
+	quit(1 if errors else 0)

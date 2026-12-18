@@ -1,0 +1,70 @@
+#!/usr/bin/env python3
+"""List the district's bundled files; do not export the entire coastal game."""
+from pathlib import Path
+import json
+import re
+
+ROOT = Path(__file__).resolve().parent.parent
+ENTRY = "game/yozgand/district_main.tscn"
+TEXT = {".gd", ".gdshader", ".gdshaderinc", ".tscn", ".tres"}
+REFERENCES = re.compile(r'["\']res://([^"\'\r\n]+)["\']')
+RELATIVE = re.compile(r'\b(?:preload|load)\(["\']([^"\'\r\n]+)["\']\)')
+# These are streamed by service type, not hard-referenced by the PackedScene.
+DYNAMIC = (
+    "assets/school/*_near.scn", "assets/hospital/*_near.scn",
+    "assets/reception/*_near.scn", "assets/storefronts/*_near.scn",
+    "assets/storefronts/*_far.scn", "assets/bazaar/*_near.glb",
+    "assets/vehicles/audio/*.ogg", "assets/vehicles/audio/*.wav",
+    "assets/phone/music/*.ogg", "assets/phone/icons/*.svg",
+    "assets/phone/wallpaper.svg", "assets/characters/player.glb",
+    "assets/characters/player_arms.glb", "assets/vehicles/sarband_4x4.glb",
+    "game/yozgand/*.gd", "game/yozgand/*.gdshader",
+    "game/yozgand/*.gdshaderinc", "game/yozgand/*.json",
+)
+# This start scene selects only the player rig (model_index=0). The
+# shared avatar script still documents other rigs for the archived game.
+LEGACY_ACTORS = {"assets/characters/"+name+".glb" for name in (
+    "companion", "visitor", "manizha", "kamol", "nilufar", "firuz")}
+EXCLUDED = {
+    "game/main.tscn", "game/main.gd", "game/product_world.gd",
+    "game/rural_life.gd", "game/village_residents.gd",
+}
+
+def manifest(path):
+    return json.loads((ROOT / path).read_text())
+
+def main():
+    files={ENTRY}
+    addresses={row["address"] for row in manifest("world/yozgand/family_sites.json")["placements"]}
+    files.update(row["scene"].removeprefix("res://") for row in
+                 manifest("world/yozgand/family_catalog.json")["households"] if row["address"] in addresses)
+    files.update(row["scene"].removeprefix("res://") for row in manifest("game/yozgand/civic.json"))
+    for pattern in DYNAMIC:
+        files.update(p.relative_to(ROOT).as_posix() for p in ROOT.glob(pattern) if p.is_file())
+    todo=list(files)
+    while todo:
+        file=todo.pop()
+        path=ROOT/file
+        if path.suffix not in TEXT:
+            continue
+        source=path.read_text()
+        found=set(REFERENCES.findall(source))
+        found.update((Path(file).parent/p).as_posix() for p in RELATIVE.findall(source) if not p.startswith("res://"))
+        for dep in found:
+            dep=(ROOT/dep).resolve()
+            if not dep.is_relative_to(ROOT) or not dep.is_file():
+                continue
+            relative=dep.relative_to(ROOT).as_posix()
+            if relative not in files and relative not in LEGACY_ACTORS:
+                files.add(relative)
+                todo.append(relative)
+    assert files.isdisjoint(EXCLUDED | LEGACY_ACTORS), files & (EXCLUDED | LEGACY_ACTORS)
+    cfg=ROOT/"export_presets.cfg"
+    new="export_files=PackedStringArray("+", ".join(json.dumps("res://"+p) for p in sorted(files))+")"
+    source,count=re.subn(r"^export_files=.*$",lambda _:new,cfg.read_text(),count=1,flags=re.MULTILINE)
+    assert count==1
+    cfg.write_text(source)
+    print(f"{len(files)} explicit district resources")
+
+if __name__=="__main__":
+    main()

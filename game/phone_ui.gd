@@ -2,6 +2,7 @@ extends Control
 ## Original OROM phone shell. Separate, functioning apps share one 2D viewport
 ## on the physical handset. All labels and saved content belong to the game.
 const MapView = preload("res://game/phone_map.gd")
+const DistrictMap = preload("res://game/yozgand/district_phone_map.gd")
 const VehicleDirectory = preload("res://game/vehicle_directory.gd")
 const APPS := {
 	"phone":{"name":"Зангҳо","color":"16b85c"}, "messages":{"name":"Паёмҳо","color":"278ad4"},
@@ -37,6 +38,7 @@ var _swipe_pointer := -99
 var _fleet_page: Control
 var _map: Control
 var _map_distance: Label
+var _district_map: Control
 var _camera_preview: TextureRect
 var _camera_mode_label: Label
 var _camera_record: Button
@@ -444,6 +446,14 @@ func _confirm_delete(item: Dictionary) -> void:
 	_button(card,"Ҳазф",Rect2(226,173,181,65),func():phone.store.delete_media(item.file); open_app("gallery"),Color("9f4c63"),23,Color.WHITE)
 
 func _maps() -> void:
+	if is_instance_valid(phone.district_world):
+		_district_map=DistrictMap.new()
+		_district_map.position=Vector2(15,128)
+		_district_map.size=Vector2(450,650)
+		content.add_child(_district_map)
+		_district_map.setup(phone.district_world,phone.player)
+		_map_distance=_paragraph(content,_district_map.distance_text(),Rect2(25,804,430,90),24)
+		return
 	_map=MapView.new(); _map.position=Vector2(0,128); _map.size=Vector2(480,668)
 	content.add_child(_map)
 	_map.selected.connect(func(_id:String):_update_map())
@@ -471,6 +481,10 @@ func _toggle_town_plan() -> void:
 	_update_map()
 
 func _update_map() -> void:
+	if is_instance_valid(_district_map) and not _district_map.is_queued_for_deletion() and current_app=="maps":
+		_district_map.queue_redraw()
+		_map_distance.text=_district_map.distance_text()
+		return
 	if not is_instance_valid(_map): return
 	var places: Array[Dictionary]=phone.map_points()
 	VehicleDirectory.resolve_owner(phone,_map,places)

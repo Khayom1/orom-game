@@ -1,9 +1,10 @@
 extends "res://game/touch_controls.gd"
-## Retain native movement/look/jump/camera; save/LAN phone is not part of a visit.
+## Old optional visits remain isolated; the primary district has its own handset.
+var has_handset:=false
 func action_centers() -> Dictionary:
 	var shown := super.action_centers()
 	shown.erase(&"settings")
-	shown.erase(&"phone")
+	if not has_handset:shown.erase(&"phone")
 	return shown
 
 func _begin_action(action: StringName, owner: int) -> void:

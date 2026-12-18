@@ -11,6 +11,7 @@ const SCREEN_SIZE := Vector2i(480,1000)
 const CAMERA_SIZE := Vector2i(360,640)
 const RECORD_LIMIT := 12.0
 var player: Node3D
+var district_world: Node3D
 var climate: RefCounted
 var soundscape: Node
 var life: Node
