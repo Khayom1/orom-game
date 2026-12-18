@@ -1,4 +1,4 @@
-[gd_scene load_steps=91 format=3]
+[gd_scene load_steps=93 format=3]
 [ext_resource type="Script" path="res://assets/panj_housing/H02/lod.gd" id="lod"]
 [ext_resource type="PackedScene" path="res://assets/panj_housing/H02/house.glb" id="house"]
 [ext_resource type="PackedScene" path="res://assets/panj_housing/H02/interior.glb" id="interior"]
@@ -151,28 +151,32 @@ size = Vector3(0.43, 0.54, 0.64)
 [sub_resource type="BoxShape3D" id="B73"]
 size = Vector3(21, 0.28, 27)
 [sub_resource type="BoxShape3D" id="B74"]
-size = Vector3(0.2, 1.26, 27)
+size = Vector3(0.098, 1.26, 26.996)
 [sub_resource type="BoxShape3D" id="B75"]
-size = Vector3(0.2, 1.4, 27)
+size = Vector3(0.098, 1.4, 26.996)
 [sub_resource type="BoxShape3D" id="B76"]
-size = Vector3(21, 1.4, 0.2)
+size = Vector3(20.996, 1.4, 0.098)
 [sub_resource type="BoxShape3D" id="B77"]
-size = Vector3(11.2, 1.38, 0.2)
+size = Vector3(11.198, 1.38, 0.098)
 [sub_resource type="BoxShape3D" id="B78"]
-size = Vector3(6.76, 1.38, 0.2)
+size = Vector3(6.758, 1.38, 0.098)
 [sub_resource type="BoxShape3D" id="B79"]
-size = Vector3(0.33, 1.6, 0.37)
+size = Vector3(0.193, 1.6, 0.37)
 [sub_resource type="BoxShape3D" id="B80"]
-size = Vector3(0.12, 1.36, 1.45)
+size = Vector3(0.33, 1.6, 0.37)
 [sub_resource type="BoxShape3D" id="B81"]
-size = Vector3(0.17, 2.17, 0.17)
+size = Vector3(0.223, 1.6, 0.37)
 [sub_resource type="BoxShape3D" id="B82"]
-size = Vector3(4.6, 2.12, 0.13)
+size = Vector3(0.12, 1.36, 1.45)
 [sub_resource type="BoxShape3D" id="B83"]
-size = Vector3(2.66, 0.09, 0.8)
+size = Vector3(0.17, 2.17, 0.17)
 [sub_resource type="BoxShape3D" id="B84"]
-size = Vector3(0.54, 0.28, 0.31)
+size = Vector3(4.6, 2.12, 0.13)
 [sub_resource type="BoxShape3D" id="B85"]
+size = Vector3(2.66, 0.09, 0.8)
+[sub_resource type="BoxShape3D" id="B86"]
+size = Vector3(0.54, 0.28, 0.31)
+[sub_resource type="BoxShape3D" id="B87"]
 size = Vector3(0.11, 1.98, 0.11)
 [node name="H02_122_Yozgand" type="Node3D"]
 script = ExtResource("lod")
@@ -443,80 +447,80 @@ shape = SubResource("B72")
 position = Vector3(1.800000,-0.150000,-5.300000)
 shape = SubResource("B73")
 [node name="C86" type="CollisionShape3D" parent="Static"]
-position = Vector3(-8.700000,0.630000,-5.300000)
+position = Vector3(-8.649000,0.630000,-5.300000)
 shape = SubResource("B74")
 [node name="C87" type="CollisionShape3D" parent="Static"]
-position = Vector3(12.300000,0.700000,-5.300000)
+position = Vector3(12.249000,0.700000,-5.300000)
 shape = SubResource("B75")
 [node name="C88" type="CollisionShape3D" parent="Static"]
-position = Vector3(1.800000,0.700000,8.200000)
+position = Vector3(1.800000,0.700000,8.149000)
 shape = SubResource("B76")
 [node name="C89" type="CollisionShape3D" parent="Static"]
-position = Vector3(-3.100000,0.690000,-18.800000)
+position = Vector3(-3.099000,0.690000,-18.749000)
 shape = SubResource("B77")
 [node name="C90" type="CollisionShape3D" parent="Static"]
-position = Vector3(8.920000,0.690000,-18.800000)
+position = Vector3(8.919000,0.690000,-18.749000)
 shape = SubResource("B78")
 [node name="C91" type="CollisionShape3D" parent="Static"]
-position = Vector3(-8.670000,0.800000,-18.800000)
+position = Vector3(-8.601500,0.800000,-18.548000)
 shape = SubResource("B79")
 [node name="C92" type="CollisionShape3D" parent="Static"]
-position = Vector3(-5.060000,0.800000,-18.800000)
-shape = SubResource("B79")
+position = Vector3(-5.060000,0.800000,-18.548000)
+shape = SubResource("B80")
 [node name="C93" type="CollisionShape3D" parent="Static"]
-position = Vector3(-1.510000,0.800000,-18.800000)
-shape = SubResource("B79")
+position = Vector3(-1.510000,0.800000,-18.548000)
+shape = SubResource("B80")
 [node name="C94" type="CollisionShape3D" parent="Static"]
-position = Vector3(2.500000,0.800000,-18.800000)
-shape = SubResource("B79")
+position = Vector3(2.500000,0.800000,-18.548000)
+shape = SubResource("B80")
 [node name="C95" type="CollisionShape3D" parent="Static"]
-position = Vector3(5.540000,0.800000,-18.800000)
-shape = SubResource("B79")
+position = Vector3(5.540000,0.800000,-18.548000)
+shape = SubResource("B80")
 [node name="C96" type="CollisionShape3D" parent="Static"]
-position = Vector3(8.930000,0.800000,-18.800000)
-shape = SubResource("B79")
+position = Vector3(8.930000,0.800000,-18.548000)
+shape = SubResource("B80")
 [node name="C97" type="CollisionShape3D" parent="Static"]
-position = Vector3(12.240000,0.800000,-18.800000)
-shape = SubResource("B79")
+position = Vector3(12.186500,0.800000,-18.548000)
+shape = SubResource("B81")
 [node name="C98" type="CollisionShape3D" parent="Static"]
-position = Vector3(2.620000,0.680000,-18.100000)
-shape = SubResource("B80")
+position = Vector3(2.620000,0.680000,-18.055000)
+shape = SubResource("B82")
 [node name="C99" type="CollisionShape3D" parent="Static"]
-position = Vector3(5.390000,0.680000,-18.100000)
-shape = SubResource("B80")
+position = Vector3(5.390000,0.680000,-18.055000)
+shape = SubResource("B82")
 [node name="C100" type="CollisionShape3D" parent="Static"]
 position = Vector3(6.610000,1.090000,-7.850000)
-shape = SubResource("B81")
+shape = SubResource("B83")
 [node name="C101" type="CollisionShape3D" parent="Static"]
 position = Vector3(6.610000,1.090000,-4.170000)
-shape = SubResource("B81")
+shape = SubResource("B83")
 [node name="C102" type="CollisionShape3D" parent="Static"]
 position = Vector3(11.000000,1.090000,-7.850000)
-shape = SubResource("B81")
+shape = SubResource("B83")
 [node name="C103" type="CollisionShape3D" parent="Static"]
 position = Vector3(11.000000,1.090000,-4.170000)
-shape = SubResource("B81")
+shape = SubResource("B83")
 [node name="C104" type="CollisionShape3D" parent="Static"]
 position = Vector3(8.800000,1.060000,-3.980000)
-shape = SubResource("B82")
+shape = SubResource("B84")
 [node name="C105" type="CollisionShape3D" parent="Static"]
 position = Vector3(8.800000,0.865000,-5.110000)
-shape = SubResource("B83")
+shape = SubResource("B85")
 [node name="C106" type="CollisionShape3D" parent="Static"]
 position = Vector3(9.350000,1.080000,-5.120000)
-shape = SubResource("B84")
+shape = SubResource("B86")
 [node name="C107" type="CollisionShape3D" parent="Static"]
 position = Vector3(-6.720000,0.990000,-11.700000)
-shape = SubResource("B85")
+shape = SubResource("B87")
 [node name="C108" type="CollisionShape3D" parent="Static"]
 position = Vector3(-6.720000,0.990000,-9.150000)
-shape = SubResource("B85")
+shape = SubResource("B87")
 [node name="C109" type="CollisionShape3D" parent="Static"]
 position = Vector3(-3.080000,0.990000,-11.700000)
-shape = SubResource("B85")
+shape = SubResource("B87")
 [node name="C110" type="CollisionShape3D" parent="Static"]
 position = Vector3(-3.080000,0.990000,-9.150000)
-shape = SubResource("B85")
+shape = SubResource("B87")
 [node name="Gate" type="Marker3D" parent="."]
 position = Vector3(3.8,0,-18.8)
 [node name="Entry" type="Marker3D" parent="."]

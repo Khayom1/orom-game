@@ -337,10 +337,10 @@ size = Vector3(0.5700, 0.6300, 0.6500)
 size = Vector3(0.5900, 0.7800, 0.4900)
 
 [sub_resource type="BoxShape3D" id="box111"]
-size = Vector3(0.2500, 1.5600, 27.0000)
+size = Vector3(0.2500, 1.5600, 26.9200)
 
 [sub_resource type="BoxShape3D" id="box112"]
-size = Vector3(0.2500, 1.5600, 27.0000)
+size = Vector3(0.2500, 1.5600, 26.9200)
 
 [sub_resource type="BoxShape3D" id="box113"]
 size = Vector3(21.0000, 1.5600, 0.2500)
@@ -352,13 +352,13 @@ size = Vector3(11.2800, 1.6500, 0.2500)
 size = Vector3(7.2800, 1.6500, 0.2500)
 
 [sub_resource type="BoxShape3D" id="box116"]
-size = Vector3(0.4800, 2.0400, 0.5400)
+size = Vector3(0.4800, 2.0400, 0.4600)
 
 [sub_resource type="BoxShape3D" id="box117"]
 size = Vector3(0.0870, 1.7100, 1.0400)
 
 [sub_resource type="BoxShape3D" id="box118"]
-size = Vector3(0.4800, 2.0400, 0.5400)
+size = Vector3(0.4800, 2.0400, 0.4600)
 
 [sub_resource type="BoxShape3D" id="box119"]
 size = Vector3(0.0870, 1.7100, 1.0400)
@@ -876,27 +876,27 @@ position = Vector3(2.9100, 0.5900, 4.6900)
 shape = SubResource("box110")
 
 [node name="Hull111" type="CollisionShape3D" parent="Static"]
-position = Vector3(-8.7000, 0.7800, -5.2000)
+position = Vector3(-8.5250, 0.7800, -5.2000)
 shape = SubResource("box111")
 
 [node name="Hull112" type="CollisionShape3D" parent="Static"]
-position = Vector3(12.3000, 0.7800, -5.2000)
+position = Vector3(12.1250, 0.7800, -5.2000)
 shape = SubResource("box112")
 
 [node name="Hull113" type="CollisionShape3D" parent="Static"]
-position = Vector3(1.8000, 0.7800, 8.3000)
+position = Vector3(1.8000, 0.7800, 8.1240)
 shape = SubResource("box113")
 
 [node name="Hull114" type="CollisionShape3D" parent="Static"]
-position = Vector3(-3.0600, 0.8250, -18.7000)
+position = Vector3(-3.0600, 0.8250, -18.4700)
 shape = SubResource("box114")
 
 [node name="Hull115" type="CollisionShape3D" parent="Static"]
-position = Vector3(8.6600, 0.8250, -18.7000)
+position = Vector3(8.6600, 0.8250, -18.4700)
 shape = SubResource("box115")
 
 [node name="Hull116" type="CollisionShape3D" parent="Static"]
-position = Vector3(2.5400, 1.0200, -18.7000)
+position = Vector3(2.5400, 1.0200, -18.4210)
 shape = SubResource("box116")
 
 [node name="Hull117" type="CollisionShape3D" parent="Static"]
@@ -904,7 +904,7 @@ position = Vector3(2.5400, 0.9300, -17.9900)
 shape = SubResource("box117")
 
 [node name="Hull118" type="CollisionShape3D" parent="Static"]
-position = Vector3(5.0600, 1.0200, -18.7000)
+position = Vector3(5.0600, 1.0200, -18.4210)
 shape = SubResource("box118")
 
 [node name="Hull119" type="CollisionShape3D" parent="Static"]

@@ -1,0 +1,181 @@
+extends Node3D
+## Render-only streets and fields. The terrain component owns collision, so road intersections
+## have no duplicate coplanar bodies, gutters have no invisible walls, and nav is not guessed.
+const SURFACE = preload("res://assets/yozgand_real/streets_surface.gdshader")
+var stats:Dictionary={}
+var _field_cache:Dictionary={}
+var _height:Callable
+var _v:=PackedVector3Array()
+var _color:=PackedColorArray()
+var _uv:=PackedVector2Array()
+var _uv2:=PackedVector2Array()
+var _ind:=PackedInt32Array()
+var _m: MeshInstance3D
+
+func _v2(p:Variant)->Vector2:
+	if p is Vector2: return p
+	return Vector2(float(p[0]),float(p[1]))
+func _points(arr:Variant)->PackedVector2Array:
+	var out:=PackedVector2Array()
+	for p in arr:
+		var q:=_v2(p)
+		if is_finite(q.x) and is_finite(q.y) and (out.is_empty() or out[-1].distance_squared_to(q)>.00001):out.append(q)
+	return out
+func _y(p:Vector2)->float:
+	return float(_height.call(p.x,p.y)) if _height.is_valid() else 0.
+func _add(p:Vector2,dy:float,c:Color,st:float,uv:Vector2)->int:
+	var j:=_v.size()
+	_v.append(Vector3(p.x,_y(p)+dy,p.y));_uv.append(uv);_color.append(c);_uv2.append(Vector2(st,0))
+	return j
+func _tri(a:int,b:int,c:int)->void:
+	var e1:=_v[b]-_v[a];var e2:=_v[c]-_v[a]
+	_ind.append(a)
+	if e1.x*e2.z-e1.z*e2.x>=0.:_ind.append(b);_ind.append(c)
+	else:_ind.append(c);_ind.append(b)
+func _strip(p:PackedVector2Array,off:float,half:float,dy:float,col:Color,st:float,spacing:=8.)->void:
+	if p.size()<2 or half<=0.:return
+	var line:=PackedVector2Array();line.append(p[0])
+	for i in range(1,p.size()):
+		var length:=p[i].distance_to(p[i-1])
+		var n:=maxi(1,ceili(length/spacing))
+		for j in range(1,n+1):line.append(p[i-1].lerp(p[i],float(j)/n))
+	var prev:=-1
+	var dist:=0.
+	for i in line.size():
+		if i>0:dist+=line[i-1].distance_to(line[i])
+		var d0:=(line[i]-line[maxi(0,i-1)]).normalized()
+		var d1:=(line[mini(i+1,line.size()-1)]-line[i]).normalized()
+		if i==0:d0=d1
+		if i==line.size()-1:d1=d0
+		var n0:=Vector2(-d0.y,d0.x); var n1:=Vector2(-d1.y,d1.x)
+		var normal:=(n0+n1).normalized()
+		if normal.is_zero_approx():normal=n1
+		normal/=maxf(.55,normal.dot(n1))
+		var id:=_add(line[i]+normal*(off-half),dy,col,st,Vector2(-half,dist))
+		_add(line[i]+normal*(off+half),dy,col,st,Vector2(half,dist))
+		if prev>=0:
+			_tri(prev,prev+1,id+1);_tri(prev,id+1,id)
+		prev=id
+# Clip each convex DEM half-cell to the field; every vertex then lies on the
+# identical terrain plane even across a sharply changing DEM diagonal. No long
+# triangles cutting through hills, and large fields reuse the terrain resolution.
+func _field_cell(pts:PackedVector2Array,a:Vector2,b:Vector2,c:Vector2,axis:Vector2,col:Color)->void:
+	var tri:=PackedVector2Array([a,b,c])
+	for ring in Geometry2D.intersect_polygons(pts,tri):
+		var poly:PackedVector2Array=ring
+		if poly.size()<3:continue
+		var indices:=Geometry2D.triangulate_polygon(poly)
+		if indices.is_empty():continue
+		var ids:=PackedInt32Array()
+		for point:Vector2 in poly:
+			var key:=Vector2i(roundi(point.x*1000.),roundi(point.y*1000.))
+			if not _field_cache.has(key):_field_cache[key]=_add(point,.041,col,.65,Vector2(point.dot(Vector2(-axis.y,axis.x)),point.dot(axis)))
+			ids.append(_field_cache[key])
+		for i in range(0,indices.size(),3):
+			_tri(ids[indices[i]],ids[indices[i+1]],ids[indices[i+2]]);stats.field_triangles+=1
+func _field(f:Dictionary)->void:
+	_field_cache.clear()
+	var pts:=_points(f.get("polygon",f.get("points",[])))
+	if pts.size()>2 and pts[0].distance_squared_to(pts[-1])<.01:pts.resize(pts.size()-1)
+	if pts.size()<3:return
+	var polygon:=Geometry2D.triangulate_polygon(pts)
+	if polygon.is_empty():stats.invalid_fields+=1;return
+	var axis:=Vector2.RIGHT
+	var longest:=0.
+	for i in pts.size():
+		var d:=pts[(i+1)%pts.size()]-pts[i]
+		if d.length_squared()>longest:axis=d.normalized();longest=d.length_squared()
+	var idx:=absi(str(f.get("id",pts[0])).hash())
+	# Geometry and broad land use derive from OSM; hue, sowing direction and season are gameplay art.
+	var palette:=[Color("#72835c"),Color("#9a9165"),Color("#79734f"),Color("#76825a"),Color("#879366"),Color("#a89a78")]
+	var col:Color=palette[idx%palette.size()]
+	if str(f.get("kind",""))=="orchard":col=Color("#667b4c")
+	var rect:=Rect2(pts[0],Vector2.ZERO)
+	for point:Vector2 in pts:rect=rect.expand(point)
+	for i in range(floori(rect.position.x/30.),ceili(rect.end.x/30.)):
+		for j in range(floori(rect.position.y/30.),ceili(rect.end.y/30.)):
+			var nw:=Vector2(i*30.,j*30.);var ne:=nw+Vector2(30,0);var sw:=nw+Vector2(0,30);var se:=nw+Vector2(30,30)
+			_field_cell(pts,nw,ne,se,axis,col);_field_cell(pts,nw,se,sw,axis,col)
+	_field_cache.clear()
+	stats.fields+=1
+func _road(r:Dictionary,junctions:Array)->void:
+	var p:=_points(r.get("points",[]))
+	if p.size()<2:return
+	var kind:=str(r.get("kind","residential"))
+	var major:=kind in ["primary","secondary","trunk"]
+	var track:=kind in ["track","path","service","footway"]
+	var w:=clampf(float(r.get("width_m",7.4 if major else (3.1 if track else 4.5))),1.3,14.)
+	var half:=w*.5
+	var vis_p:=p.duplicate()
+	vis_p[0]+=(p[0]-p[1]).normalized()*1.35
+	vis_p[-1]+=(p[-1]-p[-2]).normalized()*1.35
+	var idx:=absi(str(r.get("id",p[0])).hash())
+	var asphalt:=Color("#656562")
+	var lanes:=[Color("#ae9e85"),Color("#a39a87"),Color("#a7a08e")]
+	var lane:Color=lanes[idx%lanes.size()]
+	_strip(vis_p,0.,half+(.85 if major else .48),.082,Color("#9e917d"),.44,4.)
+	_strip(vis_p,0.,half,.105 if major else .098,asphalt if major else lane,.12 if major else .27,3.5)
+	if major:
+		_strip(vis_p,half-.34,.052,.119,Color("#dfdbbf"),.91,3.5)
+		_strip(vis_p,-half+.34,.052,.119,Color("#dfdbbf"),.91,3.5)
+	# Offset ditches are visual features invented for gameplay, not an observed drainage survey.
+	# Gaps at intersections keep lanes visually continuous; feet and wheels use terrain collision.
+	if not major and not track:
+		var side:=1.0 if idx%2==0 else -1.0
+		var gutter:=side*(half+.68)
+		for i in range(p.size()-1):
+			var a:=p[i];var b:=p[i+1];var length:=a.distance_to(b)
+			if length<4.:continue
+			var tangent:=(b-a)/length
+			var s:=0.;var e:=length
+			for q:Vector2 in junctions:
+				if a.distance_squared_to(q)<6.5*6.5:s=maxf(s,minf(4.8,length*.31))
+				if b.distance_squared_to(q)<6.5*6.5:e=minf(e,maxf(length-4.8,length*.69))
+			if e-s<2.:continue
+			var run:=PackedVector2Array([a+tangent*s,b-tangent*(length-e)])
+			_strip(run,gutter,.25,.064,Color("#827c63"),.42)
+			_strip(run,gutter,.105,.073,Color("#536b61"),.8)
+			stats.rill_m+=e-s
+	for i in range(1,p.size()):
+		var a:=p[i-1];var b:=p[i];var length:=a.distance_to(b)
+		stats.road_m+=length
+		var steps:=maxi(1,ceili(length/4.));var last:=_y(a)
+		for k in range(1,steps+1):
+			var y:=_y(a.lerp(b,float(k)/steps))
+			stats.max_sampled_grade=maxf(stats.max_sampled_grade,absf(y-last)/maxf(.001,length/steps));last=y
+			stats.centerline_probes+=1
+	stats.roads+=1
+func build(roads:Array,fields:Array,elevation_callable:Callable,options:Dictionary={})->Dictionary:
+	if _m!=null and is_instance_valid(_m):remove_child(_m);_m.queue_free()
+	_height=elevation_callable
+	_v.clear();_color.clear();_uv.clear();_uv2.clear();_ind.clear()
+	stats={"roads":0,"fields":0,"invalid_fields":0,"field_triangles":0,"rill_m":0.,"road_m":0.,"centerline_probes":0,"max_sampled_grade":0.,"ravine_m":0.}
+	for f in fields:
+		if f is Dictionary:_field(f)
+	var junctions:Array=[]
+	var roadpoints:={}
+	for r in roads:
+		var pp:=_points(r.get("points",[]))
+		for p:Vector2 in pp:
+			var key:=Vector2i(roundi(p.x),roundi(p.y));roadpoints[key]=int(roadpoints.get(key,0))+1
+	for key in roadpoints:
+		if int(roadpoints[key])>=2:junctions.append(Vector2(key))
+	for r in roads:
+		if r is Dictionary:_road(r,junctions)
+	var water:=_points(options.get("north_ditch",[]))
+	if water.size()>=2:
+		_strip(water,0.,1.32,.064,Color("#817d64"),.44)
+		_strip(water,0.,.63,.071,Color("#57766b"),.8)
+		for i in range(1,water.size()):stats.ravine_m+=water[i].distance_to(water[i-1])
+	var arr:=[];arr.resize(Mesh.ARRAY_MAX)
+	var normals:=PackedVector3Array();normals.resize(_v.size());normals.fill(Vector3.UP)
+	arr[Mesh.ARRAY_VERTEX]=_v;arr[Mesh.ARRAY_NORMAL]=normals;arr[Mesh.ARRAY_COLOR]=_color
+	arr[Mesh.ARRAY_TEX_UV]=_uv;arr[Mesh.ARRAY_TEX_UV2]=_uv2;arr[Mesh.ARRAY_INDEX]=_ind
+	stats.vertices=_v.size();stats.triangles=_ind.size()/3;stats.surfaces=0
+	if not _v.is_empty():
+		var mesh:=ArrayMesh.new();mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arr)
+		var mat:=ShaderMaterial.new();mat.shader=SURFACE;mesh.surface_set_material(0,mat)
+		_m=MeshInstance3D.new();_m.mesh=mesh;_m.name="RoadFieldSurface";_m.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF;add_child(_m)
+		stats.surfaces=1
+	_v.clear();_color.clear();_uv.clear();_uv2.clear();_ind.clear()
+	return stats

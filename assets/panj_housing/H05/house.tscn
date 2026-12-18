@@ -378,7 +378,7 @@ size = Vector3(25.00000, 0.23000, 31.00000)
 
 [sub_resource type="BoxShape3D" id="B94"]
 
-size = Vector3(2.33000, 0.12000, 0.80000)
+size = Vector3(2.33000, 0.12000, 0.28000)
 
 [sub_resource type="BoxShape3D" id="B95"]
 
@@ -1794,7 +1794,7 @@ shape = SubResource("B93")
 
 [node name="Box165" type="CollisionShape3D" parent="Collision"]
 
-position = Vector3(0.20000, -0.06000, -23.09000)
+position = Vector3(0.20000, -0.06000, -22.56000)
 
 rotation = Vector3(0.00000, 0.00000, 0.00000)
 
@@ -1826,7 +1826,7 @@ shape = SubResource("B96")
 
 [node name="Box169" type="CollisionShape3D" parent="Collision"]
 
-position = Vector3(-7.41000, 0.64000, -22.60000)
+position = Vector3(-7.41000, 0.64000, -22.43000)
 
 rotation = Vector3(0.00000, 0.00000, 0.00000)
 
@@ -1834,7 +1834,7 @@ shape = SubResource("B97")
 
 [node name="Box170" type="CollisionShape3D" parent="Collision"]
 
-position = Vector3(3.50000, 0.64000, -22.60000)
+position = Vector3(3.50000, 0.64000, -22.43000)
 
 rotation = Vector3(0.00000, 0.00000, 0.00000)
 
@@ -1842,7 +1842,7 @@ shape = SubResource("B98")
 
 [node name="Box171" type="CollisionShape3D" parent="Collision"]
 
-position = Vector3(10.04500, 0.64000, -22.60000)
+position = Vector3(10.04500, 0.64000, -22.43000)
 
 rotation = Vector3(0.00000, 0.00000, 0.00000)
 
@@ -1850,7 +1850,7 @@ shape = SubResource("B99")
 
 [node name="Box172" type="CollisionShape3D" parent="Collision"]
 
-position = Vector3(-0.68000, 0.87000, -22.59000)
+position = Vector3(-0.68000, 0.87000, -22.43000)
 
 rotation = Vector3(0.00000, 0.00000, 0.00000)
 
@@ -1858,7 +1858,7 @@ shape = SubResource("B100")
 
 [node name="Box173" type="CollisionShape3D" parent="Collision"]
 
-position = Vector3(1.12000, 0.87000, -22.59000)
+position = Vector3(1.12000, 0.87000, -22.43000)
 
 rotation = Vector3(0.00000, 0.00000, 0.00000)
 
@@ -1866,7 +1866,7 @@ shape = SubResource("B100")
 
 [node name="Box174" type="CollisionShape3D" parent="Collision"]
 
-position = Vector3(5.93000, 0.87000, -22.59000)
+position = Vector3(5.93000, 0.87000, -22.43000)
 
 rotation = Vector3(0.00000, 0.00000, 0.00000)
 
@@ -1874,7 +1874,7 @@ shape = SubResource("B100")
 
 [node name="Box175" type="CollisionShape3D" parent="Collision"]
 
-position = Vector3(9.51000, 0.87000, -22.59000)
+position = Vector3(9.51000, 0.87000, -22.43000)
 
 rotation = Vector3(0.00000, 0.00000, 0.00000)
 

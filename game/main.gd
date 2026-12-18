@@ -30,6 +30,7 @@ const Ripple = preload("res://game/ripple.gd")
 const Stone = preload("res://game/stone.gd")
 const WATER = preload("res://shaders/water.gdshader")
 const SKY = preload("res://shaders/panorama.gdshader")
+const YozgandVisit = preload("res://game/yozgand/visit.gd")
 const VISUAL := "res://assets/visual/"
 var products: Node
 var player: CharacterBody3D
@@ -67,6 +68,7 @@ var ripple_count := 0
 var stones: Node3D
 var seats: Array[Node3D] = []
 var initialized := false
+var yozgand_visit: CanvasLayer
 var inspection := false # Set by isolated SceneTree tests before _ready.
 var smoke_test := false
 var visual_test := false
@@ -200,6 +202,10 @@ func _ready() -> void:
 	rural_world.set_render_camera_sources(get_viewport(),products.phone.camera_viewport)
 	world_save=WorldSave.new();world_save.name="WorldCheckpoint";add_child(world_save);world_save.setup(self)
 	_setup_performance_tools()
+	yozgand_visit = YozgandVisit.new()
+	yozgand_visit.name = "YozgandVisitController"
+	add_child(yozgand_visit)
+	yozgand_visit.setup(self)
 	initialized=true
 	if android_test: print("OROM_ANDROID_READY: authored scene initialized")
 	if smoke_test: _run_smoke_test.call_deferred()
@@ -869,6 +875,9 @@ func _notification(what:int) -> void:
 		return
 	if not initialized:return
 	if what in [NOTIFICATION_WM_GO_BACK_REQUEST,NOTIFICATION_WM_CLOSE_REQUEST]:
+		if is_instance_valid(yozgand_visit) and yozgand_visit.active():
+			yozgand_visit.close_visit.call_deferred()
+			return
 		if products!=null and products.phone!=null and products.phone.focus_mode: products.phone.back()
 		else: _toggle_settings()
 

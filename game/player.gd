@@ -42,6 +42,7 @@ var swim_motion := SwimMotion.new()
 var _previous_stroke_phase := 0.0
 var water_level := -INF
 var terrain_ready: Callable
+var playable_position: Callable
 var last_safe_position := Vector3(0, 1, 7)
 var collision_shape: CollisionShape3D
 var _standing_height := 1.74
@@ -208,7 +209,8 @@ func _physics_process(delta: float) -> void:
 	locomotion_speed = travelled / maxf(delta, 0.001)
 	if is_on_floor() and not in_water:
 		last_safe_position = global_position
-	if global_position.y < -15.0 or not Rural.contains_position(global_position,2.0):
+	var in_bounds := bool(playable_position.call(global_position)) if playable_position.is_valid() else Rural.contains_position(global_position, 2.0)
+	if global_position.y < -15.0 or not in_bounds:
 		global_position = last_safe_position + Vector3.UP * 0.1
 		velocity = Vector3.ZERO
 	# Releasing a run lowers the stride threshold. A partially completed
