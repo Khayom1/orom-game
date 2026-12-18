@@ -20,7 +20,7 @@ DYNAMIC = (
     "assets/yozgand_astra_audio/*.ogg",
     "assets/audio/bird_recorded.ogg", "assets/audio/bird_recorded_1.ogg", "assets/audio/step_water.ogg",
     "assets/phone/wallpaper.svg", "assets/characters/player.glb",
-    "assets/characters/player_arms.glb", "assets/characters/visitor.glb",
+    "assets/characters/player_arms.glb",
     "game/yozgand/*.gd", "game/yozgand/*.gdshader",
     "game/yozgand/*.gdshaderinc", "game/yozgand/*.json",
     "game/yozgand/fleet/runtime/*/*.gd", "game/yozgand/fleet/runtime/*/*.json",
@@ -28,7 +28,7 @@ DYNAMIC = (
 # This start scene selects only the player rig (model_index=0). The
 # shared avatar script still documents other rigs for the archived game.
 LEGACY_ACTORS = {"assets/characters/"+name+".glb" for name in (
-    "companion", "manizha", "kamol", "nilufar", "firuz")}
+    "companion", "visitor", "manizha", "kamol", "nilufar", "firuz")}
 ARCHIVED_MODELS = {"assets/vehicles/sarband_4x4.glb"}
 EXCLUDED = {
     "game/main.tscn", "game/main.gd", "game/product_world.gd",

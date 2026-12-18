@@ -139,8 +139,8 @@ creates a room; the other enters the displayed local IPv4 address
 No account, Internet relay or public server is used. Solo is unchanged
 and needs no network. Wi-Fi client isolation must be off.
 
-The guest has a distinct skinned humanoid and a separate spawn. Both
-peers see one another move. Each has one assigned Astra; only the
+Host and guest use the same character model, with separate spawns and
+independent movement. Both peers see one another move. Each has one assigned Astra; only the
 owner simulates driving, while the other player sees its replicated
 movement. Shared passenger seating and persistence are not provided.
 Leaving the session returns the peer to the menu.

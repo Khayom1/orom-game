@@ -14,8 +14,7 @@ const INTERVAL := 0.08 # At most 12.5 pose messages/sec, not a physics stream.
 const CONNECT_MS := 15000
 const LOAD_MS := 120000
 const IDLE_MS := 30000
-const HOST_MODEL := 0
-const GUEST_MODEL := 2
+const PLAYER_MODEL := 0
 var bind_address := "" # Optional explicit local address (e.g. QA); UI uses actual Wi-Fi.
 var _bound_address := ""
 var session_port := PORT # Both endpoints use the fixed default; QA can isolate simultaneous sessions.
@@ -215,7 +214,7 @@ func mount_world(world:Node3D,actor:CharacterBody3D) -> void:
 	remote_actor=Node3D.new(); remote_actor.name="FriendAvatar"; remote_actor.visible=false
 	_world.add_child(remote_actor)
 	var vis:=Avatar.new()
-	vis.name="AuthoredFriendHuman"; vis.model_index=GUEST_MODEL if role=="host" else HOST_MODEL
+	vis.name="AuthoredFriendHuman"; vis.model_index=PLAYER_MODEL
 	remote_actor.add_child(vis); remote_visual=vis
 	if role=="guest": _mounted_guest.rpc_id(1)
 	else: _both_ready()

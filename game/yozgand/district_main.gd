@@ -106,7 +106,6 @@ func _mount(networked:bool)->void:
 	session.name="DistrictSession"
 	if networked:
 		session.lan_role=lan.role
-		session.primary_avatar_index=2 if lan.role=="guest" else 0
 		session.primary_spawn_offset=Vector2(0.,-2.4) if lan.role=="guest" else Vector2.ZERO
 	add_child(session)
 	session.open_primary(self,District)

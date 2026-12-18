@@ -71,9 +71,8 @@ func scenario()->void:
 	var s:CanvasLayer=game.session
 	var actor:CharacterBody3D=s.visitor
 	var rem:Node3D=game.lan.remote_actor
-	var role_model:=0 if role=="host" else 2
-	var other_model:=2 if role=="host" else 0
-	verify(not game.menu.visible and rem.visible and actor.avatar.model_index==role_model and game.lan.remote_visual.model_index==other_model,"friend is visibly a different original humanoid rig")
+	var remote_visual:Node3D=game.lan.remote_visual
+	verify(not game.menu.visible and rem.visible and actor.avatar!=remote_visual and actor.avatar.model_index==0 and remote_visual.model_index==0,"both independent players visibly use the original player rig")
 	verify(actor.global_position.distance_to(rem.global_position)>1.35,"different spawn positions")
 	var local_begin:=actor.global_position
 	var remote_begin:=rem.global_position

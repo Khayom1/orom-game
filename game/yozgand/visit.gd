@@ -12,7 +12,6 @@ const DistrictFleet = preload("res://game/yozgand/district_fleet.gd")
 var fleet: Node3D
 var district_sound: Node
 var primary := false
-var primary_avatar_index:=0
 var primary_spawn_offset:=Vector2.ZERO
 var lan_role:=""
 var handset: Node
@@ -228,7 +227,7 @@ func _open(source: PackedScene) -> void:
 		visitor.sensitivity = game.player.sensitivity
 		visitor.invert_y = game.player.invert_y
 	var avatar := Avatar.new()
-	avatar.model_index = primary_avatar_index if primary else 0
+	avatar.model_index = 0
 	visitor.add_child(avatar)
 	visitor.avatar = avatar
 	visit_controls.action_requested.connect(_action)
