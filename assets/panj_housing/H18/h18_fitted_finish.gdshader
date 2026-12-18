@@ -3,10 +3,12 @@ render_mode diffuse_burley, specular_schlick_ggx;
 
 varying vec3 pigment;
 varying float finish;
+varying vec3 local_point;
 
 void vertex() {
 	pigment = COLOR.rgb;
 	finish = UV2.x;
+	local_point = VERTEX;
 }
 
 float line(float phase, float width) {
@@ -55,6 +57,13 @@ void fragment() {
 		tone *= 0.96 + 0.026 * tooth;
 		rough = 0.91;
 	}
+	// The reception textiles beyond the window reveal keep a diffuse, cool
+	// edge return and a darker central room. Never add a light/emission at night.
+	float guest = step(local_point.x,-1.24) * step(local_point.z,-0.73) * step(local_point.y,1.0);
+	vec2 from_front = (local_point.xz - vec2(-4.65,-5.70))*vec2(0.44,0.47);
+	vec2 from_west = (local_point.xz - vec2(-6.63,-3.0))*vec2(0.45,0.59);
+	float return_band = (1.0 - smoothstep(0.03,1.0,min(dot(from_front,from_front),dot(from_west,from_west)))) * guest;
+	tone *= vec3(1.0) + vec3(0.23,0.30,0.39) * return_band;
 	ALBEDO = clamp(tone, vec3(0.0), vec3(1.0));
 	ROUGHNESS = rough;
 	SPECULAR = 0.26;
