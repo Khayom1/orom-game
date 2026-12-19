@@ -7,6 +7,7 @@ const Condition=preload("res://game/yozgand/fleet/runtime/condition/vehicle_cond
 const Catalog=preload("res://game/yozgand/fleet/runtime/chassis/chassis_catalog.gd")
 const Roster=preload("res://game/yozgand/district_fleet_roster.json")
 const CarSound=preload("res://game/yozgand/district_vehicle_sound.gd")
+const WorldContact=preload("res://game/yozgand/world_contact.gd")
 var car_sound:Node3D
 var _sound_by_car:Dictionary={}
 const FLEET_SLOTS := 4
@@ -16,6 +17,7 @@ var lan_role := ""
 var lan_car_slot := -1
 var _voice_enabled := true
 var _lan: Node
+var _world_contact:WorldContact.Context
 # Remote pose, timestamp and pending-respawn state belong to that car only.
 var _peer_cars: Dictionary = {}
 # A rider's reservation belongs to that player slot, not to a connection-wide seat.
@@ -376,7 +378,9 @@ func _place(i:int)->void:
 	cars.append(car)
 	car.solo_ceramic_contacts=lan_role.is_empty()
 	# Don't change remote proxies, LAN authority, or archived driving fixtures.
-	if lan_role.is_empty():car.ground_surface_at=_tire_surface_under_car
+	if lan_role.is_empty():
+		if _world_contact==null:_world_contact=WorldContact.for_world(land)
+		car.ground_surface_at=_world_contact.tire_surface_at
 	car.far_visual(true)
 	# All cars share models/recordings but keep independent spatial emitters.
 	# Their sources and mixing tick are stopped until they are actually used.
@@ -392,16 +396,6 @@ func _place(i:int)->void:
 func _road_under_car(at:Vector3)->StringName:
 	var district:=session.get("district_sound") as Node
 	return district.material_at(at) if is_instance_valid(district) else &"earth"
-
-func _tire_surface_under_car(at:Vector3)->StringName:
-	var district:=session.get("district_sound") as Node
-	if not is_instance_valid(district):return &"dry_asphalt"
-	match district.outdoor_material_at(at):
-		&"earth":return &"packed_dirt"
-		&"damp_earth":return &"damp_packed_dirt"
-		&"gravel":return &"gravel"
-		&"grass":return &"grass"
-	return &"dry_asphalt"
 
 func set_voice_enabled(value:bool)->void:
 	_voice_enabled=value

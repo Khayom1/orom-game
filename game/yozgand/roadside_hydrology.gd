@@ -2,6 +2,8 @@ extends Node3D
 ## Small-scale art anchored to named public water points. No surveyed section,
 ## calibrated discharge, direction of flow, access or buried crossing asserted.
 const CHANNEL_SHADER: Shader = preload("roadside_hydrology.gdshader")
+const SHALLOW_SHADER: Shader = preload("roadside_shallow_film.gdshader")
+const SHALLOW_DEPTH_M := .123
 const WET_BANK_PROFILE := [-1.07,-.76,-.44,-.30,-.21,.00,.21,.30,.44,.76,1.07]
 const EDGE_LIFT := [.0,.026,.151,.126,.050,.014,.052,.130,.156,.023,.0]
 const PIGMENT := [0.,.07,.27,.45,.84,1.,.84,.45,.27,.07,0.]
@@ -14,6 +16,52 @@ var shown := 0
 # Contact strips are built from the same warped, height-sampled rows as the
 # visible film; do not extend a water plane along a real-world point feature.
 var _damp_reaches:Array[Dictionary]=[]
+
+# A tiny authored Solo gameplay surface, not topography or a permanent waterway.
+# Shared exact triangles drive both rendering and the X/Z point query.
+var _shallow_faces := PackedVector3Array()
+var _shallow_bounds := Rect2()
+var _shallow_mesh:MeshInstance3D
+
+func enable_solo_shallows()->void:
+	if is_instance_valid(_shallow_mesh):_shallow_mesh.show()
+
+func shallow_surface_at(x:float,z:float)->float:
+	var p:=Vector2(x,z)
+	if not _shallow_bounds.has_point(p):return -INF
+	for i in range(0,_shallow_faces.size(),3):
+		var a:=_shallow_faces[i];var b:=_shallow_faces[i+1];var c:=_shallow_faces[i+2]
+		var e:=Vector2(b.x-a.x,b.z-a.z);var f:=Vector2(c.x-a.x,c.z-a.z)
+		var d:=p-Vector2(a.x,a.z)
+		var denom:=e.cross(f)
+		if absf(denom)<.000001:continue
+		var u:=d.cross(f)/denom;var v:=e.cross(d)/denom
+		if minf(u,v)>=0. and u+v<=1.:
+			return a.y+u*(b.y-a.y)+v*(c.y-a.y)
+	return -INF
+
+func shallow_bed_at(x:float,z:float)->float:
+	var p:=Vector2(x,z)
+	return route.base_height(p) if _shallow_bounds.has_point(p) else INF
+
+func _build_shallow_mesh()->void:
+	if _shallow_faces.is_empty():return
+	var st:=SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	_shallow_bounds=Rect2(Vector2(_shallow_faces[0].x,_shallow_faces[0].z),Vector2.ZERO)
+	for p in _shallow_faces:
+		_shallow_bounds=_shallow_bounds.expand(Vector2(p.x,p.z))
+		st.set_uv(Vector2(p.x,p.z));st.add_vertex(p)
+	st.generate_normals()
+	var surface:=ShaderMaterial.new()
+	surface.shader=SHALLOW_SHADER;st.set_material(surface)
+	_shallow_mesh=MeshInstance3D.new()
+	_shallow_mesh.name="IllustrativeChorsuShallows"
+	_shallow_mesh.mesh=st.commit()
+	_shallow_mesh.visibility_range_end=80.
+	_shallow_mesh.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_shallow_mesh.hide()
+	add_child(_shallow_mesh)
 
 func damp_ground_weight(at:Vector3)->float:
 	var p:=Vector2(at.x,at.z)
@@ -50,7 +98,9 @@ func setup(records: Array, road: Node3D) -> Dictionary:
 		if points.size()<2 or not _can_fit(points):
 			rejected+=1
 			continue
-		var art := _make_channel(points, shader, float(d.get("wetness",0.0)))
+		var interval:Array=d.get("illustrative_wade_interval_m",[])
+		var wade:=Vector2(float(interval[0]),float(interval[1])) if interval.size()==2 else Vector2.ZERO
+		var art := _make_channel(points, shader, float(d.get("wetness",0.0)),wade)
 		if art==null:
 			rejected+=1
 			continue
@@ -63,7 +113,10 @@ func setup(records: Array, road: Node3D) -> Dictionary:
 		d["geometry_triangles"]=art.mesh.surface_get_array_len(0)/3
 		placements.append(d)
 		shown+=1
-	return {"decorated_reaches":shown, "rejected_unsafe":rejected, "render_surfaces":shown, "colliders_added":0, "reed_sprays":reed_sprays, "gravel_groups":gravel_groups}
+	_build_shallow_mesh()
+	return {"decorated_reaches":shown, "rejected_unsafe":rejected, "render_surfaces":shown,
+		"colliders_added":0, "reed_sprays":reed_sprays, "gravel_groups":gravel_groups,
+		"shallow_surfaces":int(is_instance_valid(_shallow_mesh)), "shallow_triangles":_shallow_faces.size()/3}
 
 func _can_fit(points: PackedVector2Array) -> bool:
 	for i in range(points.size()-1):
@@ -79,10 +132,12 @@ func _can_fit(points: PackedVector2Array) -> bool:
 					return false
 	return true
 
-func _make_channel(points:PackedVector2Array, material:Material,wetness:float) -> MeshInstance3D:
+func _make_channel(points:PackedVector2Array, material:Material,wetness:float,wade:Vector2) -> MeshInstance3D:
 	var st:=SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var last:PackedVector3Array=[]
+	var shallow_last:=PackedVector3Array()
+	var shallow_faces:=PackedVector3Array()
 	var centers:=PackedVector3Array()
 	var radii:=PackedFloat32Array()
 	var fades:=PackedFloat32Array()
@@ -126,6 +181,19 @@ func _make_channel(points:PackedVector2Array, material:Material,wetness:float) -
 				wet_bounds=row_bounds if centers.is_empty() else wet_bounds.merge(row_bounds)
 				centers.append(c);radii.append(radius)
 				fades.append(fade*smoothstep(.4,.95,wetness))
+				if s>wade.x and s<wade.y:
+					# Smooth, very shallow end caps follow the existing bank rows.
+					# Keep the water line within the central illustrative film.
+					var taper:=smoothstep(0.,.57,minf(s-wade.x,wade.y-s))
+					var y:float=route.base_height(middle)+lerpf(.027,SHALLOW_DEPTH_M,taper)
+					var half_width:=radius*lerpf(.24,.70,taper)
+					var left:=middle-side*half_width;var right:=middle+side*half_width
+					var shallow:=PackedVector3Array([Vector3(left.x,y,left.y),Vector3(right.x,y,right.y)])
+					if shallow_last.size()==2:
+						shallow_faces.append_array(PackedVector3Array([
+							shallow_last[0],shallow[0],shallow[1],shallow_last[0],shallow[1],shallow_last[1]
+						]))
+					shallow_last=shallow
 			if not last.is_empty():
 				for c in range(row.size()-1):
 					_put(st,last,c,last_s,last_fade,wetness);_put(st,row,c,s,fade,wetness);_put(st,row,c+1,s,fade,wetness)
@@ -145,6 +213,7 @@ func _make_channel(points:PackedVector2Array, material:Material,wetness:float) -
 		reached+=span
 	if centers.size()>1:
 		_damp_reaches.append({"bounds":wet_bounds,"rows":centers,"radii":radii,"fades":fades})
+	_shallow_faces.append_array(shallow_faces)
 	st.generate_normals()
 	st.set_material(material)
 	var node:=MeshInstance3D.new()

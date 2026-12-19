@@ -14,11 +14,32 @@ Near Chorsu, the central film now changes how quickly supported feet gain
 and shed horizontal speed. Contact follows the painted reach's actual warped
 mesh rows, taper and height, not a circle around the named water points.
 The broad roadside banks, traffic lane and agricultural dry motif are not
-affected. The renderer, terrain colliders and water height are unchanged:
-the film cannot initiate wading or swimming. This is a gameplay soil
+affected. The film is a gameplay soil
 response, not a claim about measured moisture or real irrigation flow.
+Most of this illustrative section remains damp soil, not walkable water.
 
 Run `qa/yozgand_soil_contact_test.gd` with a fresh Godot user-data folder.
 The stock Solo test walks along the rendered strip and the neighboring soil,
 compares their stopping distances at matched speed, then visits the
 playable end of the western dry feature.
+
+
+### Solo: illustrative ankle-deep segment
+
+One opt-in gameplay strip inside the existing Chorsu artwork uses a
+**fictional seasonal water level** near the second marker. The interval
+`[7.25, 10.8]` is measured along the existing illustrative art path. The
+narrow piece follows those pre-existing bank rows; it does not add a channel
+or assert that the OSM points currently have water. The actual modelled
+depth is at most about 12 cm, not a surveyed depth, waterway width or flow.
+
+Rendering and contact share exactly the same triangles. Away from this
+small strip the water query is dry. Display is enabled only in Solo; wading
+uses the existing supported controller and wet footstep path, not a
+teleport or a new platform. No terrain collision, road or dry-side artwork
+changes. No new swimmer route, bridge, lake, dynamic fluid or global weather
+simulation; the separate coastal map is unchanged.
+
+`qa/yozgand_solo_shallows_test.gd` uses the stock Solo title and ordinary
+movement input to enter and leave the strip lengthwise, cross it from
+either side, and check an overhead dry deck and existing dry route controls.

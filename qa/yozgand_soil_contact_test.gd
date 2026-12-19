@@ -81,6 +81,6 @@ func run()->void:
 	check(other.contacts==0 and other.start_weight==0. and not other.swam and not other.lost_floor,"native west dry field reach stays ordinary supported terrain")
 	check(sound.damp_ground_weight(bed(start)+Vector3.UP*1.)==0.,"overhead point is not wet from X/Z alone")
 	var wet_body:=drain.get_node("ChorsuDitchReach")
-	check(wet_body is MeshInstance3D and wet_body.get_child_count()==0 and not is_finite(actor.water_surface_at(start.x,start.y)),"no water volume or new collider was placed on the route")
+	check(wet_body is MeshInstance3D and wet_body.get_child_count()==0 and not is_finite(actor.water_surface_at(start.x,start.y)),"original moisture-test stretch remains damp-only with no new collider")
 	print("SOIL_CONTACT ",checks-failures,"/",checks)
 	await finish()

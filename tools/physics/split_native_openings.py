@@ -1,16 +1,18 @@
 """Asset authoring utility: separate existing textured triangles, never synthesize a new door.
-Input: the original H01/H03 GLB from 203eeb8 or a previously split one. No dependencies."""
+Input: the original H01/H02/H03 GLB from 203eeb8 or a previously split one. No dependencies."""
 import copy, hashlib, json, pathlib, struct
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 PARTS = {
     'H01': [('EntryLeaf', 0, (.505,.16,4.18), (.665,2.42,5.32)),
             ('WindowCasement', 1, (2.379,1.209,5.399), (3.181,2.471,5.401))],
+    'H02': [('EntryLeaf', 0, (-.704,.009,-5.121), (-.556,2.171,-3.999))],
     'H03': [('EntryLeaf', 0, (-1.974,.149,4.129), (-1.859,2.551,5.031))]}
 ORIGINAL_SHA256 = {
     'H01':'2fe3d2022161e5e317cedb3d2ab106f284fadd2db6c018fdccff8d16fb1804cf',
+    'H02':'9b6a5f5a04d946a84961e31c8f2652220f6e57f983b5f31bf0f1e053b32f6312',
     'H03':'a22ac0e7f950720618a911cbee16cc34121f4231d774f3124fa5ac5bdab1e04b'}
-EXPECTED = {('H01','EntryLeaf'):72,('H01','WindowCasement'):2,('H03','EntryLeaf'):84}
+EXPECTED = {('H01','EntryLeaf'):72,('H01','WindowCasement'):2,('H02','EntryLeaf'):104,('H03','EntryLeaf'):84}
 FORMATS = {5121:'B',5123:'H',5125:'I',5126:'f'}
 WIDTH = {'SCALAR':1,'VEC2':2,'VEC3':3,'VEC4':4}
 

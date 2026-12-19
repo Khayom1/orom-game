@@ -1,10 +1,13 @@
 extends Node
-## Two native entry leaves and one casement. No physics tick on idle leaves;
+## Three native entry leaves and one casement. No physics tick on idle leaves;
 ## native house streaming removes distant bodies. This controller only exists in Solo.
+# Address, original leaf, original hull, hinge pivot, end rotation, optional
+# per-asset fitting along the authored open leaf axis (local Z).
 const SPECS := [
 	[121,"EntryLeaf","Hull53",Vector3(.62,1.29,5.315),90.0],
 	[123,"EntryLeaf","Hull131",Vector3(-1.93,1.35,5.03),-90.0],
 	[121,"WindowCasement","Hull12",Vector3(2.38,1.84,5.4),-77.0],
+	[122,"EntryLeaf","C51",Vector3(-.67,1.09,-5.12),90.0,1.1786],
 ]
 const ACTION:=&"district_opening"
 const REACH:=2.0
@@ -52,6 +55,17 @@ func setup(host:CanvasLayer)->void:
 		else:
 			shape=native
 			shape.reparent(body,true)
+			# House 122's level doorway is 1.35 m between finished jamb faces.
+			# Fit the under-width baked leaf to that opening without changing
+			# the static doorway, floor or jamb: transform art and hull together.
+			if spec.size()>5:
+				var fit:=float(spec[5])
+				mesh.position.z*=fit
+				mesh.scale.z*=fit
+				shape.position.z*=fit
+				var fitted:BoxShape3D=shape.shape.duplicate()
+				fitted.size.z*=fit
+				shape.shape=fitted
 		# Door meshes were authored standing open at their hinge. Glass was closed.
 		var closed:=0.0 if is_window else deg_to_rad(float(spec[4]))
 		var opened:=deg_to_rad(float(spec[4])) if is_window else 0.0

@@ -112,6 +112,18 @@ func stock()->void:
 	var car:RigidBody3D=fleet.cars[0]
 	test(fleet.cars.size()==4 and fleet.cars.all(func(c)->bool:return c.freeze and c.get_telemetry().is_empty()),"parked fleet performs zero tire sampling")
 	test(car.ground_surface_at.is_valid(),"stock body resolver connected")
+	var contact=preload("res://game/yozgand/world_contact.gd").for_world(session.world)
+	var sound:Node=session.district_sound
+	test(car.ground_surface_at.get_object()==contact,"four-wheel solver uses the physical map directly")
+	test(is_instance_valid(sound) and sound.get("_world_contact")==contact,"sound and traction share one authored contact map")
+	if not is_instance_valid(sound):return
+	sound.set_enabled(false)
+	var point_probe:=Vector3(-122.,0.,111.575)
+	test(sound.outdoor_material_at(point_probe)==&"gravel" and car.ground_surface_at.call(point_probe)==&"gravel",
+		"muting ambience keeps ground and traction profile identical")
+	sound.set_enabled(true)
+	test(contact.tire_surface_at(Vector3.INF)==&"dry_asphalt" and contact.damp_ground_weight(Vector3.INF)==0.0,
+		"invalid coordinates cannot query roads or trigger a wet response")
 	var point:Vector3=fleet.door_position(car,0)
 	point.y=session.world.visit_floor_at(point.x,point.z)+.055
 	session.visitor.global_position=point

@@ -293,6 +293,11 @@ func _open(source: PackedScene) -> void:
 	visitor.yaw = spawn.global_rotation.y
 	visitor.controls = visit_controls
 	visitor.water_height = func(_x: float, _z: float) -> float: return -INF
+	var authored_water:=world.get_node_or_null("DocumentedWaterPoints")
+	if visitor.district_ground_motion and is_instance_valid(authored_water):
+		authored_water.enable_solo_shallows()
+		visitor.water_height=Callable(authored_water,"shallow_surface_at")
+		visitor.water_bed_height=Callable(authored_water,"shallow_bed_at")
 	# The authored area's physics decides support; the main coast's world
 	# boundary does not apply in this independent local coordinate space.
 	if world.has_method("valid_visit_position"):
@@ -349,6 +354,11 @@ func _open(source: PackedScene) -> void:
 		world.add_child(fleet)
 		fleet.setup(self,world,visitor,visit_controls,layer_ui)
 		if is_instance_valid(light_preview):fleet.occupant_changed.connect(light_preview.set_vehicle_aboard)
+		if lan_role.is_empty():
+			var verge_walk=preload("res://game/yozgand/solo_verge_walk.gd").new()
+			verge_walk.name="SoloVergeWalk"
+			world.add_child(verge_walk)
+			verge_walk.setup(self)
 		if lan_role.is_empty():
 			if world.has_method("install_solo_landscape"):world.install_solo_landscape()
 			if is_instance_valid(world.get("family_layer")):

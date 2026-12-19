@@ -1,0 +1,48 @@
+extends SceneTree
+## External probe. Only run from an empty project directory via verify_district_pck.sh.
+## Missing hard dependencies used to let the title load and leave Solo unplayable.
+
+const MAIN := "res://game/yozgand/district_main.tscn"
+const REQUIRED := {
+	"res://game/yozgand/panj_school_pavers.gdshader": "Shader",
+	"res://assets/yozgand_real/wall_root_ecology.gd": "GDScript",
+	"res://game/yozgand/panj_civic_arrival.gd": "GDScript",
+	"res://assets/yozgand_real/verge_understory.gd": "GDScript",
+	"res://game/yozgand/solo_openings.gd": "GDScript",
+	"res://game/yozgand/solid_landscape.gd": "GDScript",
+	"res://game/yozgand/world_contact.gd": "GDScript",
+	"res://game/yozgand/roadside_shallow_film.gdshader": "Shader",
+	"res://game/npc.gd": "GDScript",
+	"res://game/npc_obstacle_steering.gd": "GDScript",
+	"res://game/yozgand/solo_verge_walk.gd": "GDScript",
+	"res://game/yozgand/solo_verge_resident.gd": "GDScript",
+	"res://assets/characters/kamol.glb": "PackedScene",
+	"res://game/yozgand/yozgand_real.tscn": "PackedScene",
+	MAIN: "PackedScene",
+}
+
+func _initialize() -> void:
+	verify.call_deferred()
+
+func verify() -> void:
+	if ProjectSettings.get_setting("application/run/main_scene", "") != MAIN:
+		printerr("PCK_DEP_FAIL expected the district start scene from the mounted pack")
+		quit(1)
+		return
+	var failures := 0
+	var checked := 0
+	for path: String in REQUIRED:
+		var type: String = REQUIRED[path]
+		checked += 1
+		if not ResourceLoader.exists(path, type):
+			failures += 1
+			printerr("PCK_DEP_FAIL missing ", path)
+			continue
+		var item := ResourceLoader.load(path, type)
+		if item == null or not item.is_class(type) or (item is Script and not item.can_instantiate()):
+			failures += 1
+			printerr("PCK_DEP_FAIL cannot load ", type, " ", path)
+		else:
+			print("PCK_DEP_PASS ", path)
+	print("PCK_DEPENDENCIES ", checked - failures, "/", checked)
+	quit(0 if failures == 0 else 1)

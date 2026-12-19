@@ -26,7 +26,7 @@ func run()->void:
 	await frames(5);game=current_scene
 	if not check(await title_button("SoloButton") and await mount(),"stock Solo title touch mounts"):await finish();return
 	openings=s.solo_openings;actor=s.visitor
-	if not check(is_instance_valid(openings) and openings.leaves.size()==3,"mounted original doors 121/123 and real left casement 121"):await finish();return
+	if not check(is_instance_valid(openings) and openings.leaves.size()==4,"mounted original doors 121/122/123 and real left casement 121"):await finish();return
 	for id in [0,1]:
 		var row:Dictionary=openings.leaves[id]
 		var b:=row.body as AnimatableBody3D
@@ -66,5 +66,47 @@ func run()->void:
 	check(not b.can_process() and s.visit_controls.context_action!=openings.ACTION,"far physics sleeps and no stale action")
 	await place(h,Vector3(2.79,.31,6.76))
 	check(b.can_process() and is_equal_approx(b.rotation.y,angle),"revisit restores same hinge state")
+	await level_entry()
 	print("SOLO_OPENINGS ",checks-failures,"/",checks)
 	await finish()
+
+
+func level_entry()->void:
+	var row:Dictionary=openings.leaves[3]
+	var body:=row.body as AnimatableBody3D
+	var house:=body.get_parent_node_3d()
+	var z:=-5.12
+	await place(house,Vector3(0,.10,z-1.25))
+	check(row.address==122 and house.get_meta(&"orom_address")==122 and ray(house,0.,1.13,z)==body,"№122 original level entrance installed at its opposite-facing jamb")
+	check(ray(house,.55,1.13,z)==body,"refitted solid leaf reaches the far side of the aperture")
+	await walk(house,Vector3.BACK,45)
+	check(house.to_local(actor.global_position).z<z-.10 and actor.is_on_floor(),"closed №122 blocks the real capsule on the level approach")
+	await place(house,Vector3(0,.10,z-1.25))
+	check(openings.candidate==3 and c.context_action==openings.ACTION,"reachable №122 entry via actual HUD")
+	touch(&"context");await ticks(66)
+	check(row.goal_open and not row.blocked and ray(house,0.,1.13,z)==null,"native tap clears both mesh and contact out of the way")
+	await walk(house,Vector3.BACK,64)
+	check(house.to_local(actor.global_position).z>z+.74 and actor.is_on_floor(),"normal walking enters level home")
+	await place(house,Vector3(0,.10,z+.06))
+	var before:=actor.global_position
+	touch(&"context");await ticks(66)
+	check(row.blocked and not row.moving and actor.global_position.distance_to(before)<.045,"inside actor in arc stops closing without displacement")
+	await place(house,Vector3(.32,.10,z+1.32))
+	if not row.goal_open:touch(&"context");await ticks(66)
+	check(row.goal_open and not row.blocked and is_equal_approx(body.rotation.y,row.opened),"inside prompt can release the obstructed leaf")
+	await walk(house,Vector3.FORWARD,66)
+	check(house.to_local(actor.global_position).z<z-.72 and actor.is_on_floor(),"normal walking exits without teleport or added threshold")
+	await place(house,Vector3(0,.10,z-1.25))
+	touch(&"context");await ticks(66)
+	check(not row.goal_open and not row.blocked and ray(house,0.,1.13,z)==body,"reclosing restores physical aperture without a stuck prompt")
+	# With the shape restored, a second opening attempt must stop for real
+	# dynamic cargo; no phantom blockers from the refit or fixed jamb.
+	touch(&"context");await ticks(66)
+	var crate:=RigidBody3D.new();crate.collision_layer=8;crate.collision_mask=1;crate.freeze=true
+	var hull:=CollisionShape3D.new()
+	var box:=BoxShape3D.new();box.size=Vector3(.29,.48,.29);hull.shape=box;crate.add_child(hull)
+	house.add_child(crate);crate.position=Vector3(.0,.30,z+.43)
+	await ticks(10)
+	touch(&"context");await ticks(66)
+	check(row.blocked and crate.position.is_equal_approx(Vector3(.0,.30,z+.43)),"cargo within the sweep blocks physical door and is not pushed")
+	crate.queue_free()
