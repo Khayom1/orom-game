@@ -9,7 +9,9 @@ enum Phase { HOLSTERED, DRAWING, READY, EMPTY_PAUSE, RELOADING, LOWERING }
 
 var session: CanvasLayer
 var view: Node3D
+var loose_cargo: Node3D
 var decorative_props: Node3D
+var punch=preload("res://game/yozgand/solo_punch.gd").new()
 var phase := Phase.HOLSTERED
 var charges := CAPACITY
 var aimed := false
@@ -24,6 +26,9 @@ func setup(owner:CanvasLayer)->void:
 	decorative_props=StockProps.new()
 	decorative_props.name="DistrictCuratedProps"
 	session.world.add_child(decorative_props)
+	loose_cargo=preload("res://game/yozgand/props/solo_loose_cargo.gd").new()
+	loose_cargo.name="DistrictLooseCargo"
+	session.world.add_child(loose_cargo)
 	session.fleet.occupant_changed.connect(func(_in_car:bool):refresh_availability())
 	_anchors_valid=true
 	refresh_availability()
@@ -35,13 +40,13 @@ func _available()->bool:
 func refresh_availability()->void:
 	if not _anchors_valid:return
 	if not _available():
-		if phase!=Phase.HOLSTERED:interrupt()
+		if phase!=Phase.HOLSTERED or punch.active():interrupt()
 	_sync_hud()
 
 func _sync_hud()->void:
 	var c:Control=session.visit_controls
 	var enabled:=_available()
-	c.set_prop_hud(enabled, enabled and phase in [Phase.READY,Phase.EMPTY_PAUSE,Phase.RELOADING], enabled and phase==Phase.READY, charges,phase in [Phase.EMPTY_PAUSE,Phase.RELOADING],aimed)
+	c.set_prop_hud(enabled, enabled and phase in [Phase.READY,Phase.EMPTY_PAUSE,Phase.RELOADING], enabled and phase==Phase.READY, charges,phase in [Phase.EMPTY_PAUSE,Phase.RELOADING],aimed,enabled and phase==Phase.HOLSTERED)
 
 func _ensure_view()->void:
 	if is_instance_valid(view):return
@@ -55,12 +60,17 @@ func _ensure_view()->void:
 	view.holster_finished.connect(_holster_finished)
 
 func input_action(action:StringName)->bool:
-	if action not in [&"prop_icon",&"prop_use",&"prop_aim",&"prop_refill"]:return false
+	if action not in [&"solo_punch",&"prop_icon",&"prop_use",&"prop_aim",&"prop_refill"]:return false
 	if not _available():
 		refresh_availability()
 		return true
 	match action:
+		&"solo_punch":
+			if phase==Phase.HOLSTERED and not punch.active():
+				punch.start()
+				set_physics_process(true)
 		&"prop_icon":
+			if punch.active():punch.cancel(session.visitor)
 			if phase==Phase.HOLSTERED:
 				_ensure_view()
 				phase=Phase.DRAWING
@@ -120,6 +130,7 @@ func _holster_finished()->void:
 func interrupt()->void:
 	_set_aim(false)
 	phase=Phase.HOLSTERED
+	punch.cancel(session.visitor)
 	_pending_tap=false
 	_cooldown=0.0
 	session.visitor.avatar.accessory_contact=Callable()
@@ -129,6 +140,10 @@ func interrupt()->void:
 
 func _physics_process(delta:float)->void:
 	if not _available():interrupt();return
+	if punch.active():
+		punch.tick(delta,session,decorative_props)
+		if not punch.active():set_physics_process(false)
+		return
 	_cooldown=maxf(0.0,_cooldown-delta)
 	if phase==Phase.EMPTY_PAUSE and _cooldown<=0.0:_begin_reload();return
 	if not _pending_tap or phase!=Phase.READY:return
@@ -153,7 +168,10 @@ func _touch_decor()->void:
 	pick.hit_from_inside=true
 	var hit:=space.intersect_ray(pick)
 	var prop:=hit.get("collider") as CollisionObject3D
-	if prop==null or not prop.is_in_group(&"orom_curated_breakable") or not decorative_props.is_ancestor_of(prop) or not prop.has_method(&"try_break_prop"):return
+	if prop==null:return
+	var ceramic:=prop.is_in_group(&"orom_curated_breakable") and decorative_props.is_ancestor_of(prop) and prop.has_method(&"try_break_prop")
+	var cargo:=prop.is_in_group(&"orom_solo_reactive") and loose_cargo.is_ancestor_of(prop) and prop.has_method(&"apply_solo_impact")
+	if not ceramic and not cargo:return
 	# A chase camera can peek around a fence; do not activate through that
 	# obstruction. No iterative rays through objects and no material inference.
 	var start:Vector3=actor.pivot.global_position
@@ -163,4 +181,6 @@ func _touch_decor()->void:
 	var near_pick:=PhysicsRayQueryParameters3D.create(start,finish+to_prop.normalized()*.025,0xffffffff,excluded)
 	near_pick.hit_from_inside=true
 	var near_hit:=space.intersect_ray(near_pick)
-	if near_hit.get("collider")==prop:prop.try_break_prop()
+	if near_hit.get("collider")!=prop:return
+	if ceramic:prop.try_break_prop()
+	else:prop.call(&"apply_solo_impact",&"arcade",to_prop.normalized(),.78)

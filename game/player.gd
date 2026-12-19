@@ -40,6 +40,15 @@ var water_bed_height: Callable
 var water_height: Callable
 var swim_motion := SwimMotion.new()
 var _previous_stroke_phase := 0.0
+# Opt-in for the active Solo district only; remote, coast and ordinary water
+# locomotion keep their existing controls. All response uses existing solver
+# contacts. No extra rays, contact bodies, timer nodes or map-wide simulation.
+var district_ground_motion := false
+var footing_surface_at: Callable
+var footing_kind: StringName = &"ground"
+var _footing_at := Vector3.INF
+var _footing_wait := 0.0
+var landing_recovery := 0.0
 var water_level := -INF
 var terrain_ready: Callable
 var playable_position: Callable
@@ -122,6 +131,7 @@ func water_surface_at(x: float,z: float) -> float:
 func _physics_process(delta: float) -> void:
 	if not enabled:
 		velocity = Vector3.ZERO
+		if district_ground_motion:_clear_land_state()
 		jump_buffer = 0.0
 		_jump_prepare_time = -1.0
 		jump_preparation = 0.0
@@ -156,7 +166,13 @@ func _physics_process(delta: float) -> void:
 		direction = Vector3.ZERO
 	var acceleration := 14.0 if is_on_floor() else 6.0
 	var target := direction.normalized() * speed
-	var horizontal := Vector2(velocity.x, velocity.z).move_toward(Vector2(target.x, target.z), acceleration * delta)
+	var horizontal := Vector2(velocity.x, velocity.z)
+	if district_ground_motion and not in_water and not sitting:
+		horizontal = _land_horizontal(horizontal, Vector2(target.x,target.z), delta)
+	else:
+		horizontal = horizontal.move_toward(Vector2(target.x,target.z), acceleration * delta)
+		if district_ground_motion:
+			_clear_land_state()
 	velocity.x = horizontal.x
 	velocity.z = horizontal.y
 	swim_motion.advance(delta,horizontal.length())
@@ -206,6 +222,10 @@ func _physics_process(delta: float) -> void:
 	var supported_before := is_on_floor()
 	var impact_velocity := velocity.y
 	move_and_slide()
+	# A small curb or ordinary jump is not a heavy landing. Briefly reduce
+	# drive after a larger fall; do not lock input or synthesize camera shake.
+	if district_ground_motion and not supported_before and is_on_floor() and not in_water and not sitting:
+		landing_recovery = .24 * smoothstep(6.2,11.,-impact_velocity)
 	var travelled := Vector2(global_position.x - previous.x, global_position.z - previous.z).length()
 	locomotion_speed = travelled / maxf(delta, 0.001)
 	var restricted_visit := playable_position.is_valid()
@@ -290,7 +310,48 @@ func _update_camera(delta: float) -> void:
 	if first_person and spring_arm.spring_length < 0.015:
 		spring_arm.spring_length = 0.0
 
+func _clear_land_state() -> void:
+	_footing_wait=0.
+	_footing_at=Vector3.INF
+	footing_kind=&"ground"
+	landing_recovery=0.
+
+func _land_horizontal(current:Vector2, target:Vector2, dt:float) -> Vector2:
+	if not is_on_floor():
+		_footing_at=Vector3.INF
+		_footing_wait=0.
+		footing_kind=&"ground"
+		landing_recovery=0.
+		# Releasing the stick in mid-flight must not apply the ground brakes.
+		return current.move_toward(target, (.12 if target.is_zero_approx() else 2.4)*dt)
+	_footing_wait=maxf(0.,_footing_wait-dt)
+	landing_recovery=maxf(0.,landing_recovery-dt)
+	if target.is_zero_approx() and current.is_zero_approx():return Vector2.ZERO
+	# Ask the same authored map classifier used by footsteps, but never on
+	# every frame or at rest. It classifies roads/earth/fields/indoor slabs.
+	if footing_surface_at.is_valid() and _footing_wait<=0. and global_position.distance_squared_to(_footing_at)>=1.0:
+		footing_kind=footing_surface_at.call(global_position)
+		_footing_at=global_position
+		_footing_wait=.5
+	var grip:=1.0
+	match footing_kind:
+		&"gravel":grip=.72
+		&"earth":grip=.83
+		&"grass":grip=.88
+		&"rug":grip=1.04
+	var goal_dir:=current.normalized() if target.is_zero_approx() else target.normalized()
+	var normal:=get_floor_normal()
+	# Up the grade is opposite the horizontal component of its true normal.
+	var grade:=clampf(-Vector2(normal.x,normal.z).dot(goal_dir)/maxf(normal.y,.3),-1.,1.)
+	var pace:=clampf(1.-grade*(.43 if grade>0. else .10),.62,1.075)
+	var brake:=target.is_zero_approx() or target.dot(current)<0.
+	var effort:=(15.5 if brake else 14.)*grip
+	if brake:effort*=clampf(1.+grade*.28,.74,1.26)
+	var absorbed:=clampf(landing_recovery/.24,0.,1.)
+	return current.move_toward(target*pace*(1.-.16*absorbed),effort*(1.-.38*absorbed)*dt)
+
 func reset_motion() -> void:
+	_clear_land_state()
 	velocity = Vector3.ZERO
 	distance_since_step = 0.0
 	jump_buffer = 0.0

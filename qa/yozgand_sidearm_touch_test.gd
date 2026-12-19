@@ -169,9 +169,9 @@ func run()->void:
 	if not check(await title_button("SoloButton") and await mount(),"touch title → full stock Solo"):await finish();return
 	prop=s.get("sidearm")
 	if not check(is_instance_valid(prop),"Solo controller exists"):await finish();return
-	var baseline:Array[StringName]=[&"camera",&"phone",&"jump",&"context",&"secondary",ICON]
+	var baseline:Array[StringName]=[&"camera",&"phone",&"jump",&"context",&"secondary",ICON,&"solo_punch"]
 	var ordinary:Dictionary=c.action_centers()
-	check(ordinary.size()==baseline.size() and ordinary.has_all(baseline),"ordinary HUD retains only stock actions plus one equip icon")
+	check(ordinary.size()==baseline.size() and ordinary.has_all(baseline),"ordinary HUD retains stock actions, unarmed punch and equip icons")
 	check(no_equip() and not is_instance_valid(prop.view),"no visible, preloaded, or ready accessory at spawn")
 	if not check(ordinary.has(ICON),"equip icon available on foot"):await finish();return
 	if not s.visitor.first_person:touch(&"camera");await frames(4)
@@ -277,7 +277,8 @@ func run()->void:
 	await leave()
 	game.lan.bind_address="127.0.0.1";game.lan.session_port=27971
 	if not check(await title_button("FriendButton") and await title_button("HostButton") and await title_button("LobbyStartButton") and await mount(),"stock local host room starts"):await finish();return
-	check(s.lan_role=="host" and not is_instance_valid(s.get("sidearm")) and not c.action_centers().has(ICON),"network session cannot create Solo controller or equip icon")
+	check(s.lan_role=="host" and not is_instance_valid(s.get("sidearm")) and not c.action_centers().has(ICON) and not c.action_centers().has(&"solo_punch"),"network session cannot create Solo controller or equip icon")
 	screen(p,true);screen(p,false);await frames(4)
 	check(get_nodes_in_group(&"orom_curated_breakable").is_empty() and s.find_child("HandheldPropView",true,false)==null,"stale Solo icon touch does not spawn network effects")
+	check(get_nodes_in_group(&"orom_solo_reactive").is_empty(),"network session has no Solo loose cargo bodies")
 	await leave();await finish()

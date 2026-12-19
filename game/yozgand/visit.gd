@@ -266,6 +266,7 @@ func _open(source: PackedScene) -> void:
 		visit_controls.touch_scale = game.controls.touch_scale
 		visit_controls.left_handed = game.controls.left_handed
 	visitor = Player.new()
+	visitor.district_ground_motion = primary and lan_role.is_empty()
 	var spawn_position:=spawn.global_position
 	if primary and lan_role=="guest":
 		# Stream the real road and collision before querying the guest ground.
@@ -348,6 +349,7 @@ func _open(source: PackedScene) -> void:
 		fleet.setup(self,world,visitor,visit_controls,layer_ui)
 		if is_instance_valid(light_preview):fleet.occupant_changed.connect(light_preview.set_vehicle_aboard)
 		if lan_role.is_empty():
+			if world.has_method("install_solo_landscape"):world.install_solo_landscape()
 			sidearm=preload("res://game/yozgand/district_sidearm.gd").new()
 			sidearm.name="SoloHandheldController"
 			viewport.add_child(sidearm)
@@ -435,6 +437,7 @@ func _setup_district_sound(visual_clock:Node)->void:
 	district_sound.name="PanjDistrictSound"
 	world.add_child(district_sound)
 	district_sound.setup(world,visitor)
+	if visitor.district_ground_motion:visitor.footing_surface_at=Callable(district_sound,"material_at")
 	district_sound.set_period_source(func()->int:return int(visual_clock.mode) if is_instance_valid(visual_clock) else 0)
 	var local_mix:=_button("Садои ноҳия")
 	local_mix.name="DistrictAudio"

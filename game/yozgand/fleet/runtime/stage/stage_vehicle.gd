@@ -32,6 +32,7 @@ var _impact_ticks := {}
 var _impact_event: Dictionary = {}
 var _audio_velocity := Vector3.ZERO
 var _audio_tick := 0
+var solo_ceramic_contacts := false
 
 func init_stage(row: Dictionary, catalog: RefCounted, condition: RefCounted, initial_fuel_ml: int = -1) -> bool:
  var model: String = row.model_key
@@ -313,6 +314,12 @@ func _observe_contact_audio(state:PhysicsDirectBodyState3D)->void:
   if not is_finite(change) or not is_finite(approach):continue
   if approach<.68 and change<.72:continue
   var strength:=maxf(approach*.7,change)
+  # Same existing native contact and dedup, without an extra scan or solver change.
+  # A resting/slow overlap never breaks scenery. Leave callbacks until after the step.
+  if solo_ceramic_contacts and not freeze and before.length_squared()>=1.0 and strength>=1.05:
+   var object:=state.get_contact_collider_object(i) as Node
+   if is_instance_valid(object) and object.is_in_group(&"orom_curated_breakable") and object.has_method(&"try_break_prop"):
+    object.call_deferred(&"try_break_prop")
   if strength<.86 or strength<=float(_impact_event.get("speed",0.)):continue
   _impact_event={"id":id,"shape":state.get_contact_collider_shape(i),"at":state.get_contact_local_position(i),"speed":minf(strength,15.)}
 

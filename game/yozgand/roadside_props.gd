@@ -1,10 +1,12 @@
 extends Node3D
-## Optional visit-local road furniture. Everything is visual: no CollisionObject,
-## no lane decals, no changed widths or positions, and no road-rule assumptions.
+## Road furniture: visual by default. Solo streams solid contact on the actual
+## sign panel and individual posts, never across the open space below a panel.
 const RECIPE = preload("roadside_props.json")
 const ATLAS = preload("roadside_atlas.webp")
 const CHUNK_END_M := 190.0
 var placements: Array[Dictionary] = []
+var _contact_bodies:Dictionary={}
+var _contact_shapes:Dictionary={}
 var _builder: SurfaceTool
 var _material: StandardMaterial3D
 
@@ -70,6 +72,46 @@ func _place(route: Node3D,s: Dictionary) -> void:
 	add_child(mount)
 	placements.append({"spec":s,"local_pos":place,"front":front,"node":mount,"nearest":pos})
 
+## Positions/sizes shared by rendered art and nearby compound collision.
+func _solid_parts(s:Dictionary)->Array:
+	var w:=float(s.panel_w_m)
+	var center:=2.18 if s.style=="blue" else 1.97
+	var parts:=[ [Vector3(0.,center,-.026),Vector3(w,w*96./256.,.043)] ]
+	var feet:Array=[0.] if w<1.72 else [-w*.30,w*.30]
+	for x in feet:
+		parts.append([Vector3(x,.07,-.079),Vector3(.183,.27,.18)])
+		parts.append([Vector3(x,(center+.30)*.5-.09,-.088),Vector3(.068,center+.48,.071)])
+	return parts
+
+## Invoked only from the Solo world's existing movement-driven focus update.
+## Nine authored signs total on the entire corridor. Distance hysteresis avoids
+## chatter while visibility is still well inside the art's 190-m cull range.
+func update_solo_contacts(at:Vector3)->void:
+	if not at.is_finite():return
+	for row:Dictionary in placements:
+		var target:MeshInstance3D=row.node
+		var d:=target.global_position.distance_squared_to(at)
+		if _contact_bodies.has(target):
+			if d>72.*72.:
+				var old:StaticBody3D=_contact_bodies[target]
+				target.remove_child(old);old.queue_free()
+				_contact_bodies.erase(target)
+		elif d<55.*55.:
+			var body:=StaticBody3D.new()
+			body.name="SteelSignContact"
+			body.set_meta("impact_material",&"metal")
+			body.collision_layer=1;body.collision_mask=0
+			for part:Array in _solid_parts(row.spec):
+				var size:Vector3=part[1]
+				if not _contact_shapes.has(size):
+					var box:=BoxShape3D.new();box.size=size
+					_contact_shapes[size]=box
+				var id:=body.create_shape_owner(body)
+				body.shape_owner_set_transform(id,Transform3D(Basis.IDENTITY,part[0]))
+				body.shape_owner_add_shape(id,_contact_shapes[size])
+			target.add_child(body)
+			_contact_bodies[target]=body
+
 func _mesh(s:Dictionary)->ArrayMesh:
 	var w:=float(s.panel_w_m);var h:=w*96./256.
 	var center:=2.18 if s.style=="blue" else 1.97
@@ -78,16 +120,18 @@ func _mesh(s:Dictionary)->ArrayMesh:
 	_builder=SurfaceTool.new();_builder.begin(Mesh.PRIMITIVE_TRIANGLES)
 	_builder.set_material(_material)
 	# The solid galvanized board has a muted back and narrow edge returns.
-	_box(Vector3(0.,center,-.026),Vector3(w,h,.043),steel)
+	var solid:=_solid_parts(s)
+	_box(solid[0][0],solid[0][1],steel)
 	_front(w,h,center,sample)
 	_box(Vector3(0.,center-.20,-.059),Vector3(w*.93,.047,.037),base_tint)
 	_box(Vector3(0.,center+.20,-.059),Vector3(w*.93,.047,.037),steel)
 	var feet: Array = [0.] if w<1.72 else [-w*.30,w*.30]
-	for x in feet:
+	for i in feet.size():
+		var x:float=feet[i]
 		# A short collar, shaded groove and unpainted post. Slight base burial
 		# accommodates sub-centimetre changes along the verge.
-		_box(Vector3(x,.07,-.079),Vector3(.183,.27,.18),Color("#a19880"))
-		_box(Vector3(x,(center+.30)*.5-.09,-.088),Vector3(.068,center+.48,.071),steel)
+		_box(solid[1+i*2][0],solid[1+i*2][1],Color("#a19880"))
+		_box(solid[2+i*2][0],solid[2+i*2][1],steel)
 		_box(Vector3(x,.22,-.090),Vector3(.070,.14,.075),base_tint)
 		for y in [-.21,.21]:
 			_box(Vector3(x,center+y,.002),Vector3(.024,.024,.014),Color("#56554d"))

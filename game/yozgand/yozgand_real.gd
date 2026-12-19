@@ -18,6 +18,8 @@ const CONTEXT: Script = preload(BASE + "corridor_context.gd")
 const HYDRO: Script = preload(BASE + "roadside_hydrology.gd")
 const HYDRO_DATA: JSON = preload(BASE + "roadside_hydrology.json")
 const SCHOOL_THRESHOLD: Script = preload("res://assets/yozgand_real/school_threshold.gd")
+var solid_landscape:Node3D
+var solo_route_signs:Node3D
 var hydro_count: Dictionary = {}
 var route_context: Node3D
 var corridor: Node3D
@@ -253,7 +255,17 @@ func height_local(x: float, z: float) -> float:
 func arrival_marker() -> Vector3:
 	return Vector3(-150.0, height_local(-150.0, -18.0) + 0.12, -18.0)
 
+func install_solo_landscape()->void:
+	if is_instance_valid(solid_landscape):return
+	solid_landscape=preload("res://game/yozgand/solid_landscape.gd").new()
+	solid_landscape.name="NearbyWoodyStems"
+	add_child(solid_landscape)
+	solid_landscape.setup(self)
+	if is_instance_valid(corridor):solo_route_signs=corridor.get_node_or_null("RouteRoadsideDetails")
+
 func set_visit_focus(at: Vector3) -> void:
+	if is_instance_valid(solid_landscape):solid_landscape.update_focus(at)
+	if is_instance_valid(solo_route_signs):solo_route_signs.update_solo_contacts(at)
 	if is_instance_valid(corridor):
 		corridor.set_focus(at)
 		if is_instance_valid(visual_valley):visual_valley.sync_native_ground(corridor.fields)

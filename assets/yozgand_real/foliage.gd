@@ -432,3 +432,11 @@ func _make_meshes()->void:
 	for k in 5:
 		_near.append(_tree(k,false))
 		_far.append((_impostor(k) if _impostor_material!=null else _tree(k,true)) if k<3 else null)
+
+## The position/rotation/scale rows used for rendering, before any LOD shift.
+## Only collect woody species; never give a bush or leaf a hidden solid box.
+func collect_wood_contacts(index:Node3D)->void:
+	for rows:Array in _records.values():
+		for k in 3:
+			for item:Array in rows[k]:
+				index.record(transform*item[0],Vector3(.07,-.02,.08),Vector3(.11,[10.1,6.8,4.5][k]*.32,-.05),[.13,.22,.16][k])

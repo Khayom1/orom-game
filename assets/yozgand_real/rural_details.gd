@@ -260,3 +260,11 @@ func build(elevation:Callable,fol:Array=[])->Dictionary:
 	metrics["cable_triangles"]=sc*3*5*6;metrics["chunk_mesh_instances"]=get_child_count()
 	metrics["garden_centers"]=garden_positions
 	return metrics
+
+## The central timber, not the crossarm or overhead wires.
+func collect_wood_contacts(index:Node3D)->void:
+	for key:Array in records:
+		if key[0]!="pole":continue
+		var offset:=Transform3D(Basis.IDENTITY,cell_origin(key[1]))
+		for pose:Transform3D in records[key]:
+			index.record(transform*offset*pose,Vector3(.08,-.35,0),Vector3(0,7.7,.04),.115)

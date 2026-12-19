@@ -3,14 +3,16 @@ extends "res://game/touch_controls.gd"
 var has_handset:=false
 var prop_available:=false
 var prop_equipped:=false
+var punch_available:=false
 var prop_ready:=false
 var prop_charges:=0
 var prop_reloading:=false
 var prop_aimed:=false
 var _prop_taps:Dictionary={}
 
-func set_prop_hud(available:bool,equipped:bool,ready:bool,count:int,reloading:bool,aimed:bool)->void:
-	if prop_available==available and prop_equipped==equipped and prop_ready==ready and prop_charges==count and prop_reloading==reloading and prop_aimed==aimed:return
+func set_prop_hud(available:bool,equipped:bool,ready:bool,count:int,reloading:bool,aimed:bool,can_punch:bool=false)->void:
+	if prop_available==available and prop_equipped==equipped and prop_ready==ready and prop_charges==count and prop_reloading==reloading and prop_aimed==aimed and punch_available==can_punch:return
+	punch_available=can_punch
 	prop_available=available;prop_equipped=equipped;prop_ready=ready;prop_charges=count;prop_reloading=reloading;prop_aimed=aimed
 	queue_redraw()
 
@@ -22,6 +24,8 @@ func action_centers() -> Dictionary:
 		var f:=control_scale()
 		var screen:=viewport_size()
 		shown[&"prop_icon"]=Vector2(screen.x-41.0*f,56.0*f)
+		if punch_available:
+			shown[&"solo_punch"]=Vector2(screen.x-202.0*f,screen.y-94.0*f)
 		if prop_ready:
 			shown[&"prop_use"]=Vector2(screen.x-202.0*f,screen.y-94.0*f)
 			shown[&"prop_aim"]=Vector2(screen.x-303.0*f,screen.y-94.0*f)
@@ -42,7 +46,7 @@ func _action_at(at:Vector2)->StringName:
 func _begin_action(action: StringName, owner: int) -> void:
 	# A tap must end on its own icon. An incoming drag or Android cancellation
 	# cannot accidentally equip/use it. No keyboard/global automatic equip.
-	if action in [&"prop_icon",&"prop_use",&"prop_aim",&"prop_refill"]:
+	if action in [&"solo_punch",&"prop_icon",&"prop_use",&"prop_aim",&"prop_refill"]:
 		_prop_taps[owner]=action
 		return
 	# A district door selects its seat with a single ordinary tap.
@@ -73,6 +77,9 @@ func _activate(action: StringName) -> void:
 
 func _draw_icon(action: StringName, c: Vector2, s: float, ink: Color) -> void:
 	match action:
+		&"solo_punch":
+			_path(c,s,ink,[Vector2(-11,3),Vector2(-14,-1),Vector2(-12,-6),Vector2(-9,-6),Vector2(-9,-10),Vector2(-4,-11),Vector2(-1,-9),Vector2(2,-12),Vector2(6,-10),Vector2(8,-8),Vector2(11,-8),Vector2(14,-4),Vector2(13,3),Vector2(8,9),Vector2(7,13),Vector2(-7,13),Vector2(-8,8),Vector2(-11,3)])
+			return
 		&"prop_icon":
 			_path(c,s,ink,[Vector2(-16,-9),Vector2(13,-9),Vector2(16,-5),Vector2(14,0),Vector2(-1,0),Vector2(-4,12),Vector2(-12,11),Vector2(-9,0),Vector2(-16,0),Vector2(-16,-9)])
 			return

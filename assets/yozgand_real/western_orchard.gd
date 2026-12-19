@@ -10,6 +10,7 @@ const BARK:=Color("#b4a287")
 const SKIN:=Color("#8c7659")
 var stats:Dictionary={}
 var placed:Array=[]
+var stem_poses:Array=[]
 var _limbs:StandardMaterial3D
 var _dry:StandardMaterial3D
 var _paint:SurfaceTool
@@ -56,6 +57,7 @@ func build(stock:Node3D,elevation:Callable,poles:Array=[],wire_runs:Array=[])->D
 				var tint:=Color(.93,.93,.88).lerp(Color(1.0,.985,.96),hue)
 				buckets[namekey].append([tf,tint])
 				placed.append({"id":record.id,"point":p,"radius":radius,"form":typ})
+				stem_poses.append([Transform3D(Basis.IDENTITY,Vector3(center.x,0,center.y))*tf,kind])
 				accepted[kind]+=1
 				break
 	for key in buckets:
@@ -212,3 +214,7 @@ func _make(kind:int,near:bool)->ArrayMesh:
 	var result:=_paint.commit()
 	_format_counts[("%d_detail" if near else "%d_profile")%kind]=result.surface_get_array_index_len(0)/3
 	return result
+
+func collect_wood_contacts(index:Node3D)->void:
+	for item:Array in stem_poses:
+		index.record(transform*item[0],Vector3(0,-.19,0),Vector3(.11,2.16,.13),.18 if int(item[1])==0 else .20)

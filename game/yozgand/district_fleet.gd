@@ -374,6 +374,7 @@ func _place(i:int)->void:
 	_register_cabin(car)
 	car.set_process(false)
 	cars.append(car)
+	car.solo_ceramic_contacts=lan_role.is_empty()
 	car.far_visual(true)
 	# All cars share models/recordings but keep independent spatial emitters.
 	# Their sources and mixing tick are stopped until they are actually used.
