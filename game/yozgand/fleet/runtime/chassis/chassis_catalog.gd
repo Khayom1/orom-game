@@ -178,13 +178,17 @@ static func drive_shares(drive: String) -> PackedFloat64Array:
 	return PackedFloat64Array()
 
 static func has_surface(surface: String) -> bool:
-	return SURFACES.has(surface) or surface == "wet_asphalt" or surface == "asphalt"
+	return SURFACES.has(surface) or surface == "wet_asphalt" or surface == "asphalt" or surface == "damp_packed_dirt"
 
 static func surface_properties(surface: String, wet: float, row: Dictionary) -> Vector2:
 	var key := "dry_asphalt" if surface in ["asphalt", "wet_asphalt"] else surface
+	if key == "damp_packed_dirt":key = "packed_dirt"
 	if not SURFACES.has(key):
 		return Vector2.ZERO
 	var blend := 1.0 if surface == "wet_asphalt" else clampf(wet, 0.0, 1.0)
+	# An authored damp bed uses the existing moist compacted-earth endpoints,
+	# not deep mud or a global rain switch.
+	if surface == "damp_packed_dirt":blend = maxf(blend,0.65)
 	var pair: Vector4 = SURFACES[key]
 	var loose: float = 0.0 if key == "dry_asphalt" else row["loose_bonus"]
 	return Vector2(

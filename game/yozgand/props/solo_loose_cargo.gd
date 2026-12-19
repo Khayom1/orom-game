@@ -15,11 +15,14 @@ class Package extends RigidBody3D:
 		var flat:=Vector3(dir.x,0.,dir.z)
 		if flat.length_squared()<.0001:return false
 		var travel:=flat.normalized()
-		# Art direction only. Reject repeated taps accelerating an already moving prop.
-		var bump:=minf(clampf(strength,0.,1.)*2.4, 3.2-maxf(0.,linear_velocity.dot(travel)))
-		if bump<=.02:return false
+		# Equal gameplay input delivers equal impulse, not equal speed. A moving
+		# object cannot be accelerated without bound by repeated inputs.
+		var requested_impulse:=clampf(strength,0.,1.)*10.0
+		var speed_reserve:=maxf(0.,3.2-maxf(0.,linear_velocity.dot(travel)))
+		var impulse:=minf(requested_impulse,speed_reserve*mass)
+		if impulse<=.02*mass:return false
 		sleeping=false
-		apply_impulse(travel*bump*mass,Vector3.UP*.12)
+		apply_impulse(travel*impulse,Vector3.UP*.12)
 		return true
 
 func _ready()->void:

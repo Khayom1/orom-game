@@ -15,6 +15,7 @@ const BANK := {
 	&"earth": [preload("res://assets/yozgand_sound/earth0.wav"), preload("res://assets/yozgand_sound/earth1.wav"), preload("res://assets/yozgand_sound/earth2.wav"), preload("res://assets/yozgand_sound/earth3.wav"), preload("res://assets/yozgand_sound/earth4.wav"), preload("res://assets/yozgand_sound/earth5.wav")],
 	&"grass": [preload("res://assets/yozgand_sound/grass0.wav"), preload("res://assets/yozgand_sound/grass1.wav"), preload("res://assets/yozgand_sound/grass2.wav")],
 }
+var _hydrology:Node3D
 var _land:Node3D
 var _actor:CharacterBody3D
 var _period:Callable
@@ -23,7 +24,11 @@ var _wind:=AudioStreamPlayer.new()
 var _bird:=AudioStreamPlayer3D.new()
 var _rng:=RandomNumberGenerator.new()
 var _last:Dictionary={}
-var _streets:Array=[]
+# Fixed authored bounds: the district has long roads, but only local segments
+# participate in a footprint query. Preserve authored order for nearest ties.
+const ROAD_BIN_M := 32.0
+var _road_bins:Dictionary={}
+var _empty_road_bin:Array=[]
 var _fields:Array=[]
 var _homes:Array=[]
 var _village_civic:Array=[]
@@ -42,6 +47,7 @@ var _last_kind:StringName=&""
 func setup(land:Node3D, actor:CharacterBody3D)->void:
 	if is_instance_valid(_actor) or land==null or actor==null or not actor.has_signal("stepped"):return
 	_land=land; _actor=actor
+	_hydrology=land.get_node_or_null("DocumentedWaterPoints")
 	_rng.randomize()
 	_foot.name="ShoeContact"; _wind.name="InlandWind"; _bird.name="Sparrow"
 	add_child(_foot); add_child(_wind); add_child(_bird)
@@ -144,7 +150,7 @@ func _on_contact(at:Vector3,hint:StringName,intensity:float)->void:
 	# The short sample contains only one heel-to-toe contact. Single-voice output
 	# precludes double/layered chimes even at sprint cadence. No resonant synth.
 	_foot.pitch_scale=_rng.randf_range(.974,1.024)*(1.035 if heavy else 1.0)
-	var material_gain:float=-3.5 if kind in [&"grass",&"rug"] else (-1.6 if kind==&"earth" else 0.)
+	var material_gain:float=-3.5 if kind in [&"grass",&"rug"] else (-2.6 if kind==&"damp_earth" else (-1.6 if kind==&"earth" else 0.))
 	_foot.volume_db=lerpf(-14.,-3.,strength)+material_gain+_rng.randf_range(-.55,.55)
 	_foot.play()
 	_last_kind=kind; _events+=1
@@ -156,7 +162,18 @@ func _compile_geometry()->void:
 		var major:bool=str(r.kind) in ["primary","secondary","trunk"]
 		var track:bool=str(r.kind) in ["track","path","service","footway"]
 		for i in range(r.points.size()-1):
-			_streets.append([_vec(r.points[i]),_vec(r.points[i+1]),float(r.width_m)*.5,&"paving" if major else (&"earth" if track else &"gravel")])
+			var a:=_vec(r.points[i])
+			var b:=_vec(r.points[i+1])
+			var half:=float(r.width_m)*.5
+			var seg:=[a,b,half,&"paving" if major else (&"earth" if track else &"gravel")]
+			var padding:=Vector2.ONE*(half+.45)
+			var lo:=Vector2i(((a.min(b)-padding)/ROAD_BIN_M).floor())
+			var hi:=Vector2i(((a.max(b)+padding)/ROAD_BIN_M).floor())
+			for z in range(lo.y,hi.y+1):
+				for x in range(lo.x,hi.x+1):
+					var cell:=Vector2i(x,z)
+					if not _road_bins.has(cell):_road_bins[cell]=[]
+					_road_bins[cell].append(seg)
 	for f in VILLAGE.data.fields:
 		var polygon:=PackedVector2Array()
 		for a in f.polygon:polygon.append(_vec(a))
@@ -215,9 +232,18 @@ func _shelter_material(at:Vector3)->StringName:
 			if building.under_roof(at) and absf(float(building.floor_height_at(at))-at.y)<1.4:return &"paving"
 	return &""
 
+# Shared by grounded feet and tire contacts. No extra ray, no global rain.
+func damp_ground_weight(at:Vector3)->float:
+	return _hydrology.damp_ground_weight(at) if is_instance_valid(_hydrology) else 0.
+
 func material_at(at:Vector3)->StringName:
 	var inside:=_shelter_material(at)
 	if not inside.is_empty():return inside
+	return outdoor_material_at(at)
+
+func outdoor_material_at(at:Vector3)->StringName:
+	# Tire contacts use the same outdoor map as footsteps. No audio state,
+	# shelter-room traversal or physics query is involved.
 	var p:=Vector2(at.x,at.z)
 	var panj:=_land.get_node_or_null("PanjCivicArrival")
 	if panj and panj.contains_position(at):
@@ -232,7 +258,7 @@ func material_at(at:Vector3)->StringName:
 		if Vector2(local.x-280.,local.z-1572.).length()<4.15:return &"paving"
 		return &"grass" if place.y>1540. and absf(place.x-280.)<28. else &"earth"
 	var best:=INF; var result:StringName=&""
-	for seg in _streets:
+	for seg in _road_bins.get(Vector2i((p/ROAD_BIN_M).floor()),_empty_road_bin):
 		var d:=Geometry2D.get_closest_point_to_segment(p,seg[0],seg[1]).distance_to(p)
 		var half:float=seg[2]
 		var nd:=d/half
@@ -247,6 +273,7 @@ func material_at(at:Vector3)->StringName:
 			var i:=clampi(corridor.station.bsearch(c.x)-1,0,corridor.widths.size()-1)
 			if c.z<=float(corridor.widths[i]):return &"paving"
 			if c.z<=float(corridor.widths[i])+1.2:return &"gravel"
+	if damp_ground_weight(at)>.3:return &"damp_earth"
 	for f in _fields:
 		if f[0].has_point(p) and Geometry2D.is_point_in_polygon(p,f[1]):return &"grass"
 	return &"earth"

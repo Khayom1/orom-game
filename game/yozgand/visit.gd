@@ -12,6 +12,7 @@ const DistrictFleet = preload("res://game/yozgand/district_fleet.gd")
 const Resume = preload("res://game/yozgand/district_resume.gd")
 const Spawn = preload("res://game/yozgand/district_spawn.gd")
 var fleet: Node3D
+var solo_openings:Node
 var district_sound: Node
 var primary := false
 var lan_role:=""
@@ -350,6 +351,11 @@ func _open(source: PackedScene) -> void:
 		if is_instance_valid(light_preview):fleet.occupant_changed.connect(light_preview.set_vehicle_aboard)
 		if lan_role.is_empty():
 			if world.has_method("install_solo_landscape"):world.install_solo_landscape()
+			if is_instance_valid(world.get("family_layer")):
+				solo_openings=preload("res://game/yozgand/solo_openings.gd").new()
+				solo_openings.name="SoloNativeOpenings"
+				viewport.add_child(solo_openings)
+				solo_openings.setup(self)
 			sidearm=preload("res://game/yozgand/district_sidearm.gd").new()
 			sidearm.name="SoloHandheldController"
 			viewport.add_child(sidearm)
@@ -437,7 +443,9 @@ func _setup_district_sound(visual_clock:Node)->void:
 	district_sound.name="PanjDistrictSound"
 	world.add_child(district_sound)
 	district_sound.setup(world,visitor)
-	if visitor.district_ground_motion:visitor.footing_surface_at=Callable(district_sound,"material_at")
+	if visitor.district_ground_motion:
+		visitor.footing_surface_at=Callable(district_sound,"material_at")
+		visitor.footing_damp_at=Callable(district_sound,"damp_ground_weight")
 	district_sound.set_period_source(func()->int:return int(visual_clock.mode) if is_instance_valid(visual_clock) else 0)
 	var local_mix:=_button("Садои ноҳия")
 	local_mix.name="DistrictAudio"
@@ -606,6 +614,7 @@ func _physics_process(_delta: float) -> void:
 	if is_instance_valid(fleet):
 		fleet.pause_inputs(visit_controls.menu_open or _app_paused or not _app_focused)
 		fleet.tick(_delta,visit_drive)
+	if is_instance_valid(solo_openings):solo_openings.refresh(_delta)
 	var at: Vector3 = (visit_drive.focus_position() if is_instance_valid(visit_drive) and (visit_drive.aboard or visit_drive._phase==1) else visitor.global_position)
 	if at.is_finite() and at.distance_squared_to(_last_focus) >= 64.0:
 		_last_focus = at
@@ -633,6 +642,7 @@ func _action(action: StringName) -> void:
 		if action==&"camera" and handset.is_out():
 			handset.toggle_view()
 			return
+	if is_instance_valid(solo_openings) and solo_openings.input_action(action):return
 	if is_instance_valid(fleet) and fleet.input_action(action):return
 	if is_instance_valid(visit_drive) and visit_drive.input_action(action): return
 	match action:

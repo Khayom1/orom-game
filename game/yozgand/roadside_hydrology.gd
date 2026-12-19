@@ -11,6 +11,30 @@ var gravel_groups:=0
 var route: Node3D
 var placements: Array[Dictionary] = []
 var shown := 0
+# Contact strips are built from the same warped, height-sampled rows as the
+# visible film; do not extend a water plane along a real-world point feature.
+var _damp_reaches:Array[Dictionary]=[]
+
+func damp_ground_weight(at:Vector3)->float:
+	var p:=Vector2(at.x,at.z)
+	var weight:=0.0
+	for reach:Dictionary in _damp_reaches:
+		var bounds:Rect2=reach.bounds
+		if not bounds.has_point(p):continue
+		var rows:PackedVector3Array=reach.rows
+		var radii:PackedFloat32Array=reach.radii
+		var fades:PackedFloat32Array=reach.fades
+		for i in range(1,rows.size()):
+			var a:=rows[i-1];var b:=rows[i]
+			var offset:=p-Vector2(a.x,a.z);var edge:=Vector2(b.x-a.x,b.z-a.z)
+			var t:=clampf(offset.dot(edge)/maxf(edge.length_squared(),.00001),0.,1.)
+			var r:=lerpf(radii[i-1],radii[i],t)
+			var d2:=(offset-t*edge).length_squared()
+			if d2>=r*r:continue
+			if absf(at.y-lerpf(a.y,b.y,t))>.20:continue
+			var radial:=1.-smoothstep(.4,1.,sqrt(d2)/r)
+			weight=maxf(weight,lerpf(fades[i-1],fades[i],t)*radial)
+	return weight
 
 func setup(records: Array, road: Node3D) -> Dictionary:
 	route=road
@@ -59,6 +83,10 @@ func _make_channel(points:PackedVector2Array, material:Material,wetness:float) -
 	var st:=SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var last:PackedVector3Array=[]
+	var centers:=PackedVector3Array()
+	var radii:=PackedFloat32Array()
+	var fades:=PackedFloat32Array()
+	var wet_bounds:=Rect2()
 	var last_fade:=0.0
 	var last_s:=0.0
 	var reached:=0.0
@@ -88,6 +116,16 @@ func _make_channel(points:PackedVector2Array, material:Material,wetness:float) -
 				if not is_finite(y):return null
 				var crest:float=float(EDGE_LIFT[c])*(.81+.16*sin(s*1.35+c*.53))
 				row.append(Vector3(bpt.x,y+.010+crest*fade,bpt.y))
+			# The original shader uses the central high-pigment band only.
+			# Save that finite strip, not the entire decorative bank or dry motif.
+			if wetness>.4:
+				var c:=row[5]
+				var middle:=Vector2(c.x,c.z);var edge:=Vector2(row[6].x,row[6].z)
+				var radius:=middle.distance_to(edge)
+				var row_bounds:=Rect2(middle-Vector2.ONE*radius,Vector2.ONE*radius*2.)
+				wet_bounds=row_bounds if centers.is_empty() else wet_bounds.merge(row_bounds)
+				centers.append(c);radii.append(radius)
+				fades.append(fade*smoothstep(.4,.95,wetness))
 			if not last.is_empty():
 				for c in range(row.size()-1):
 					_put(st,last,c,last_s,last_fade,wetness);_put(st,row,c,s,fade,wetness);_put(st,row,c+1,s,fade,wetness)
@@ -105,6 +143,8 @@ func _make_channel(points:PackedVector2Array, material:Material,wetness:float) -
 						gravel_groups+=1
 			last=row;last_fade=fade;last_s=s
 		reached+=span
+	if centers.size()>1:
+		_damp_reaches.append({"bounds":wet_bounds,"rows":centers,"radii":radii,"fades":fades})
 	st.generate_normals()
 	st.set_material(material)
 	var node:=MeshInstance3D.new()

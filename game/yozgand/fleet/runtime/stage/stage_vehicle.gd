@@ -201,7 +201,7 @@ func _bridge(state: PhysicsDirectBodyState3D) -> void:
   "hard_brake":brake>.7 and absf(speed)>.35,"load_bp":roundi(clampf(_readback.engine_load,0.0,1.0)*10000.0),
   "roughness_bp":0,"coolant_deci_c":900 if active else 180,"overrev":powered and _readback.limiter,
   "towed":false,"impact_id":0,"impact_delta_v_mm_s":0,"impact_zone":"none"})
- # Environment is known smooth synthetic pavement. Coolant is an explicit fixture assumption,
+ # Rough-road wear is not inferred from tire grip. Coolant is an explicit fixture assumption,
  # not a sensed heat solver. Hull hits are NOT misattributed to the condition impact endpoint.
  if next.get("ok") != true:
   _safe("condition_"+str(next.get("code","unknown")))

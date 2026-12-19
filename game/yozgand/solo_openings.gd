@@ -1,0 +1,157 @@
+extends Node
+## Two native entry leaves and one casement. No physics tick on idle leaves;
+## native house streaming removes distant bodies. This controller only exists in Solo.
+const SPECS := [
+	[121,"EntryLeaf","Hull53",Vector3(.62,1.29,5.315),90.0],
+	[123,"EntryLeaf","Hull131",Vector3(-1.93,1.35,5.03),-90.0],
+	[121,"WindowCasement","Hull12",Vector3(2.38,1.84,5.4),-77.0],
+]
+const ACTION:=&"district_opening"
+const REACH:=2.0
+const SPEED:=105.0
+var leaves:Array[Dictionary]=[]
+var session:CanvasLayer
+var candidate:=-1
+var _refresh_time:=0.
+var _busy:Array[int]=[]
+
+func setup(host:CanvasLayer)->void:
+	session=host
+	set_physics_process(false)
+	var homes=host.world.family_layer
+	if not is_instance_valid(homes):return
+	for spec:Array in SPECS:
+		var house:=homes.houses.get(spec[0]) as Node3D
+		if not house:continue
+		var mesh:=house.find_child(spec[1],true,false) as MeshInstance3D
+		var native:=house.get_node_or_null("Static/"+str(spec[2])) as CollisionShape3D
+		if not mesh or not native or not native.shape is BoxShape3D:continue
+		var is_window:bool=spec[1]=="WindowCasement"
+		var body:=AnimatableBody3D.new()
+		body.name="Solo"+str(spec[1])+"Hinge"
+		body.sync_to_physics=false
+		body.collision_layer=1
+		body.collision_mask=0
+		body.set_meta(&"impact_material",&"glass" if is_window else &"wood")
+		house.add_child(body)
+		body.position=spec[3]
+		mesh.reparent(body,true)
+		var shape:CollisionShape3D
+		if is_window:
+			# Hull12 was one box over two panes. Keep the right half solid while
+			# the left original glass and its slim casement swing outward.
+			var original:=native.shape as BoxShape3D
+			var half:=BoxShape3D.new()
+			half.size=Vector3(original.size.x*.5,original.size.y,original.size.z)
+			var offset:=half.size.x*.5
+			native.shape=half
+			native.position.x+=offset
+			shape=CollisionShape3D.new();shape.shape=half;body.add_child(shape)
+			shape.position=Vector3(offset,0,0)
+			_window_rails(body,half.size)
+		else:
+			shape=native
+			shape.reparent(body,true)
+		# Door meshes were authored standing open at their hinge. Glass was closed.
+		var closed:=0.0 if is_window else deg_to_rad(float(spec[4]))
+		var opened:=deg_to_rad(float(spec[4])) if is_window else 0.0
+		body.rotation.y=closed
+		var query:=PhysicsShapeQueryParameters3D.new();query.shape=shape.shape
+		query.collision_mask=2|4|8|16 # actors, vehicles and movable props; not the fixed jamb.
+		query.margin=.025
+		leaves.append({"address":spec[0],"window":is_window,"body":body,"shape":shape,"query":query,
+			"closed":closed,"opened":opened,"goal_open":false,"moving":false,"blocked":false})
+
+func _window_rails(body:Node3D,s:Vector3)->void:
+	var out:=SurfaceTool.new();out.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for part:Array in [[Vector3(s.x*.5,-s.y*.5+.017,0),Vector3(s.x,.034,.035)],
+		[Vector3(s.x*.5,s.y*.5-.017,0),Vector3(s.x,.034,.035)],
+		[Vector3(.017,0,0),Vector3(.034,s.y-.068,.035)],
+		[Vector3(s.x-.017,0,0),Vector3(.034,s.y-.068,.035)]]:
+		var box:=BoxMesh.new();box.size=part[1]
+		out.append_from(box,0,Transform3D(Basis.IDENTITY,part[0]))
+	var mat:=StandardMaterial3D.new();mat.albedo_color=Color("#655344");mat.roughness=.88
+	var m:=out.commit();m.surface_set_material(0,mat)
+	var rail:=MeshInstance3D.new();rail.name="CasementJoinery";rail.mesh=m;body.add_child(rail)
+
+func _available()->bool:
+	var c=session.visit_controls
+	return is_instance_valid(session.visitor) and c.enabled and c.hud_visible and not c.menu_open and not c.phone_focus and not c.vehicle_mode and not session._app_paused and session._app_focused and (not is_instance_valid(session.handset) or not session.handset.is_out()) and (not is_instance_valid(session.district_map) or not session.district_map.is_large_open())
+
+func _nearest()->int:
+	if not _available():return -1
+	var actor:CharacterBody3D=session.visitor
+	var origin:=actor.global_position+Vector3.UP*1.37
+	var best:=REACH*REACH
+	var found:=-1
+	for i in leaves.size():
+		var row:Dictionary=leaves[i];var body:AnimatableBody3D=row.body
+		if not body.can_process():continue
+		var shape:=row.shape as CollisionShape3D
+		# First the center, then toward either upright. A fully open door is
+		# edge-on; the reachable jamb-side part must work from the front too.
+		if origin.distance_squared_to(shape.global_position)>9.:continue
+		var size:Vector3=(shape.shape as BoxShape3D).size
+		var axis:Vector3=Vector3.RIGHT*size.x if row.window else Vector3.BACK*size.z
+		for fraction in [0.,.39,-.39]:
+			var point:=shape.to_global(axis*float(fraction))
+			var d:=origin.distance_squared_to(point)
+			if d>=best:continue
+			var q:=PhysicsRayQueryParameters3D.create(origin,point+(point-origin).normalized()*.07,1|4|8|16)
+			q.exclude=[actor.get_rid()]
+			var hit:=body.get_world_3d().direct_space_state.intersect_ray(q)
+			if hit.get("collider")!=body:continue
+			found=i;best=d
+	return found
+
+func refresh(delta:float)->void:
+	_refresh_time-=delta
+	if _refresh_time>0.:return
+	_refresh_time=.10
+	var c=session.visit_controls
+	if c.context_action not in [&"",ACTION]:
+		candidate=-1;return # higher priority seats and other native actions retain the prompt
+	candidate=_nearest()
+	var action:=ACTION if candidate>=0 else &""
+	var label:=""
+	if candidate>=0:
+		var r:Dictionary=leaves[candidate]
+		label=("Тиреза" if r.window else "Дар")+(": пӯшидан" if r.goal_open else ": кушодан")
+	if c.context_action==action and c.context_label==label:return
+	c.context_action=action;c.context_label=label;c.context_icon="hand";c.queue_redraw()
+
+func input_action(action:StringName)->bool:
+	if action!=ACTION:return false
+	if session.visit_controls.context_action!=action:return true
+	var id:=_nearest()
+	if id<0 or id!=candidate:return true
+	var row:=leaves[id]
+	row.goal_open=not bool(row.goal_open)
+	row.blocked=false;row.moving=true
+	if not id in _busy:_busy.append(id)
+	_refresh_time=0.;set_physics_process(true)
+	return true
+
+func _physics_process(delta:float)->void:
+	if session.visit_controls.menu_open or session._app_paused or not session._app_focused:return
+	for j in range(_busy.size()-1,-1,-1):
+		var row:=leaves[_busy[j]]
+		var body:AnimatableBody3D=row.body
+		if not body.can_process():
+			row.moving=false;_busy.remove_at(j);continue
+		var target:float=row.opened if row.goal_open else row.closed
+		var next:=move_toward(body.rotation.y,target,deg_to_rad(SPEED)*minf(delta,.05))
+		var angle:=body.rotation.y
+		var subdivisions:=maxi(1,ceili(absf(next-angle)/deg_to_rad(1.0)))
+		for step in subdivisions:
+			var sample:=lerpf(angle,next,float(step+1)/subdivisions)
+			var tr:=Transform3D(Basis(Vector3.UP,sample),body.position)
+			row.query.transform=body.get_parent_node_3d().global_transform*tr*row.shape.transform
+			if not body.get_world_3d().direct_space_state.intersect_shape(row.query,1).is_empty():
+				# Hold on the last safe position; the next tap moves away. Never
+				# push/teleport an actor or repeatedly query a body stuck in the arc.
+				row.blocked=true;break
+			body.rotation.y=sample
+		if row.blocked or is_equal_approx(body.rotation.y,target):
+			row.moving=false;_busy.remove_at(j)
+	if _busy.is_empty():set_physics_process(false)

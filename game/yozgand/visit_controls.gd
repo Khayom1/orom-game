@@ -125,7 +125,7 @@ func _draw() -> void:
 			var center:=viewport_size()*.5
 			draw_circle(center,2.7*k,Color("#151b1f"))
 			draw_circle(center,1.4*k,Color("#f4ead7"))
-	if enabled and hud_visible and context_icon=="vehicle_door" and not context_label.is_empty() and not vehicle_mode:
+	if enabled and hud_visible and (context_icon=="vehicle_door" or context_action==&"district_opening") and not context_label.is_empty() and not vehicle_mode:
 		var centers:=action_centers()
 		if centers.has(&"context"):
 			var at:Vector2=centers[&"context"]

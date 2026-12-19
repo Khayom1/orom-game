@@ -43,6 +43,27 @@ func run()->void:
 	ck(crate.get_meta("impact_material")==&"wood" and can.get_meta("impact_material")==&"metal" and crate.mass!=can.mass,"wood and metal differ")
 	ck(crate.get_child(1).mesh==cargo.get_node("YardProduceCrate").get_child(1).mesh and can.get_child(1).mesh==cargo.get_node("YardReturnCan").get_child(1).mesh,"shared geometry")
 	ck(not crate.call("apply_solo_impact",&"forged",Vector3.RIGHT,1.) and not crate.call("apply_solo_impact",&"arcade",Vector3.INF,.7) and crate.sleeping,"no malformed impact")
+	# Mass-only controls: reuse the real native scene rigid-body implementation,
+	# with solver contact disabled for a short, repeatable equal-input comparison.
+	var calibration:Array[RigidBody3D]=[]
+	for body_mass:float in [3.8,6.2]:
+		var body:RigidBody3D=preload("res://game/yozgand/props/solo_loose_cargo.gd").Package.new()
+		body.mass=body_mass
+		body.gravity_scale=0.
+		body.collision_layer=0;body.collision_mask=0
+		s.world.add_child(body)
+		body.global_position=s.visitor.global_position+Vector3.UP*(6.+body_mass)
+		calibration.append(body)
+	await steps(3)
+	for body:RigidBody3D in calibration:
+		ck(bool(body.call("apply_solo_impact",&"punch",Vector3.RIGHT,.35)),"equal input applies to each test mass")
+	await steps(3)
+	var light_speed:float=calibration[0].linear_velocity.x
+	var heavy_speed:float=calibration[1].linear_velocity.x
+	ck(light_speed>heavy_speed*1.5 and absf(light_speed*3.8-heavy_speed*6.2)<.14,"same contact, heavier object gains less speed")
+	print("CARGO_MASS light=",light_speed," heavy=",heavy_speed)
+	for body:RigidBody3D in calibration:body.queue_free()
+	await steps(2)
 	var actor:CharacterBody3D=s.visitor
 	var c:Control=s.visit_controls
 	var start:Vector3=can.global_position+Vector3.FORWARD*2.

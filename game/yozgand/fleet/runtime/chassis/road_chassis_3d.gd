@@ -27,6 +27,13 @@ var _steer_request := 0.0
 var _steer_now := 0.0
 var _brake := 0.0
 var _handbrake := 0.0
+# Native collider tags have priority. A district may supply an authored material
+# at the existing ray contact point when a single terrain collider spans roads
+# and fields. Each wheel has ONE cached contact, no grid of visited positions.
+var ground_surface_at: Callable
+var _sampled_material := PackedStringArray(["","","",""])
+var _sampled_at := PackedVector3Array([Vector3.INF,Vector3.INF,Vector3.INF,Vector3.INF])
+var _sampled_body: Array[RID] = [RID(),RID(),RID(),RID()]
 var _surface := "dry_asphalt"
 var _wetness := 0.0
 var _telemetry: Dictionary = {}
@@ -236,15 +243,29 @@ func _find_contact(state: PhysicsDirectBodyState3D, slot: int, up: Vector3) -> D
 	var droop_weight := smoothstep(-_droop[slot], -_droop[slot] + 0.026, deflection)
 	var normal_force := clampf((base_load + _k[slot] * (deflection + 4.5 * hard_stop)
 		+ _c[slot] * compression_speed) * droop_weight, 0.0, base_load * 4.5)
-	var surface_id := _surface
-	if collider != null and collider.has_meta(&"road_surface"):
-		var tagged: Variant = collider.get_meta(&"road_surface")
-		if (tagged is String or tagged is StringName) and Catalog.has_surface(str(tagged)):
-			surface_id = str(tagged)
+	var surface_id := _contact_material(slot,wpos,hit["rid"],collider)
 	return {
 		"world_pos": wpos, "normal": normal, "collider": collider, "surface": surface_id,
 		"deflection": deflection, "normal_force": normal_force,
 	}
+
+func _contact_material(slot: int, point: Vector3, body: RID, collider: Object) -> String:
+	if collider != null and collider.has_meta(&"road_surface"):
+		var tagged: Variant = collider.get_meta(&"road_surface")
+		if (tagged is String or tagged is StringName) and Catalog.has_surface(str(tagged)):
+			return str(tagged)
+	if not ground_surface_at.is_valid():
+		return _surface
+	# First contact or changed supporting body resolves immediately. Afterwards
+	# stagger FL/FR/RL/RR: one dirty query per tick, none while stationary.
+	# Maximum moving-wheel latency on continuous support: 3 physics frames.
+	if _sampled_body[slot] != body or _sampled_material[slot].is_empty() or (
+			(_physics_sample % 4) == slot and point.distance_squared_to(_sampled_at[slot]) > 0.04):
+		var mapped := str(ground_surface_at.call(point))
+		_sampled_at[slot] = point
+		_sampled_body[slot] = body
+		_sampled_material[slot] = mapped if Catalog.has_surface(mapped) else _surface
+	return _sampled_material[slot]
 
 func _integrate_wheel(slot: int, long_speed: float, f_limit: float, normal_force: float,
 		resistance_coefficient: float, dt: float) -> float:

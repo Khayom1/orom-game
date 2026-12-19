@@ -45,6 +45,7 @@ var _previous_stroke_phase := 0.0
 # contacts. No extra rays, contact bodies, timer nodes or map-wide simulation.
 var district_ground_motion := false
 var footing_surface_at: Callable
+var footing_damp_at: Callable
 var footing_kind: StringName = &"ground"
 var _footing_at := Vector3.INF
 var _footing_wait := 0.0
@@ -336,9 +337,15 @@ func _land_horizontal(current:Vector2, target:Vector2, dt:float) -> Vector2:
 	var grip:=1.0
 	match footing_kind:
 		&"gravel":grip=.72
-		&"earth":grip=.83
+		&"earth",&"damp_earth":grip=.83
 		&"grass":grip=.88
 		&"rug":grip=1.04
+	# Film here is only a shoe-width across. The ordinary coarse material
+	# cache would miss a complete crossing; this separate exact-foot query
+	# rejects the rest of the district with one cached rectangle, no ray.
+	if footing_damp_at.is_valid():
+		var damp:=clampf(float(footing_damp_at.call(global_position)),0.,1.)
+		grip*=lerpf(1.,.76,damp)
 	var goal_dir:=current.normalized() if target.is_zero_approx() else target.normalized()
 	var normal:=get_floor_normal()
 	# Up the grade is opposite the horizontal component of its true normal.

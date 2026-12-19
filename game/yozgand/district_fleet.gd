@@ -375,6 +375,8 @@ func _place(i:int)->void:
 	car.set_process(false)
 	cars.append(car)
 	car.solo_ceramic_contacts=lan_role.is_empty()
+	# Don't change remote proxies, LAN authority, or archived driving fixtures.
+	if lan_role.is_empty():car.ground_surface_at=_tire_surface_under_car
 	car.far_visual(true)
 	# All cars share models/recordings but keep independent spatial emitters.
 	# Their sources and mixing tick are stopped until they are actually used.
@@ -390,6 +392,16 @@ func _place(i:int)->void:
 func _road_under_car(at:Vector3)->StringName:
 	var district:=session.get("district_sound") as Node
 	return district.material_at(at) if is_instance_valid(district) else &"earth"
+
+func _tire_surface_under_car(at:Vector3)->StringName:
+	var district:=session.get("district_sound") as Node
+	if not is_instance_valid(district):return &"dry_asphalt"
+	match district.outdoor_material_at(at):
+		&"earth":return &"packed_dirt"
+		&"damp_earth":return &"damp_packed_dirt"
+		&"gravel":return &"gravel"
+		&"grass":return &"grass"
+	return &"dry_asphalt"
 
 func set_voice_enabled(value:bool)->void:
 	_voice_enabled=value
