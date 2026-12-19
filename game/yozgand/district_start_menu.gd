@@ -10,6 +10,7 @@ signal back_requested
 signal lobby_start_requested
 signal settings_changed(values: Dictionary)
 
+const SafeArea=preload("res://game/yozgand/handset_safe_area.gd")
 const INK := Color("#f1eee4")
 const SOFT := Color("#b6cbbf")
 const GOLD := Color("#edd199")
@@ -84,21 +85,22 @@ func _notification(what: int) -> void:
 		_fit()
 
 func _fit() -> void:
-	var wide := size.x >= 860.0
+	var frame:=SafeArea.bounds(size)
+	var wide := frame.size.x >= 860.0
 	_hero.visible = wide
-	var edge := minf(42.0, size.x * 0.045)
-	var frame_w := minf(494.0, (size.x * 0.48 if wide else size.x - 2.0 * edge))
-	var left := size.x - edge - frame_w if wide else (size.x - frame_w) * 0.5
+	var edge := minf(42.0, frame.size.x * 0.045)
+	var frame_w := minf(494.0, (frame.size.x * 0.48 if wide else frame.size.x - 2.0 * edge))
+	var left := frame.size.x - edge - frame_w if wide else (frame.size.x - frame_w) * 0.5
 	var page_height := 380.0
 	match page:
 		"friends": page_height = 530.0 if wide else 625.0
 		"settings": page_height = 440.0
 		"code", "code_lobby": page_height = 540.0
 		"lobby": page_height = 510.0 if wide else 550.0
-	var frame_h := minf(page_height, maxf(100.0, size.y - 2.0 * minf(edge, size.y * 0.04)))
-	_card.position = Vector2(left, (size.y - frame_h) * 0.5)
+	var frame_h := minf(page_height, maxf(100.0, frame.size.y - 2.0 * minf(edge, frame.size.y * 0.04)))
+	_card.position = frame.position + Vector2(left, (frame.size.y - frame_h) * 0.5)
 	_card.size = Vector2(frame_w, frame_h)
-	_hero.position = Vector2(edge * 1.55, size.y * 0.32)
+	_hero.position = frame.position + Vector2(edge * 1.55, frame.size.y * 0.32)
 	queue_redraw()
 
 func _draw() -> void:

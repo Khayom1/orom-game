@@ -1,10 +1,29 @@
 extends "res://game/touch_controls.gd"
 ## Old optional visits remain isolated; the primary district has its own handset.
+const SafeArea=preload("res://game/yozgand/handset_safe_area.gd")
+var _safe:=Rect2()
+
+func _ready()->void:
+	super._ready()
+	get_viewport().size_changed.connect(_refresh_safe)
+	_refresh_safe()
+
+func _refresh_safe()->void:
+	_safe=SafeArea.bounds(viewport_size())
+	queue_redraw()
+
 var has_handset:=false
 func action_centers() -> Dictionary:
 	var shown := super.action_centers()
 	shown.erase(&"settings")
 	if not has_handset:shown.erase(&"phone")
+	if _safe.has_area() and _safe!=Rect2(Vector2.ZERO,viewport_size()):
+		var full:=viewport_size()
+		for key in shown:
+			var pt:Vector2=shown[key]
+			pt.x-=(full.x-_safe.end.x)
+			pt.y+=_safe.position.y if key in [&"camera",&"phone"] else _safe.end.y-full.y
+			shown[key]=pt
 	return shown
 
 func _begin_action(action: StringName, owner: int) -> void:

@@ -3,6 +3,8 @@ extends Control
 ## No camera, GPS, second world, collision query or writes to the visitor.
 signal map_open_changed(open: bool)
 
+const SafeArea=preload("res://game/yozgand/handset_safe_area.gd")
+var _safe:=Rect2()
 const Village = preload("res://game/yozgand/yozgand.json")
 const Sites = preload("res://game/yozgand/civic.json")
 const Homes = preload("res://world/yozgand/family_sites.json")
@@ -62,10 +64,11 @@ func _make_button(btn: Button, id: String, caption: String, tip: String, action:
 	btn.hide()
 
 func _layout() -> void:
+	_safe=SafeArea.bounds(size)
 	close_button.size = Vector2(62,62)
-	close_button.position = Vector2(maxf(0,size.x-76),14)
+	close_button.position = Vector2(maxf(_safe.position.x,_safe.end.x-76),_safe.position.y+14)
 	locate_button.size = Vector2(62,62)
-	locate_button.position = Vector2(maxf(0,size.x-76),maxf(84,size.y-78))
+	locate_button.position = Vector2(maxf(_safe.position.x,_safe.end.x-76),maxf(_safe.position.y+84,_safe.end.y-78))
 	if large:
 		zoom = maxf(zoom, _fit_zoom())
 		_clamp_center()
@@ -203,7 +206,7 @@ func mini_radius() -> float:
 	return clampf(minf(size.x,size.y)*.093,52,74)
 
 func mini_center() -> Vector2:
-	return Vector2.ONE*(mini_radius()+16)
+	return _safe.position+Vector2.ONE*(mini_radius()+16)
 
 func _fit_zoom() -> float:
 	var space := Vector2(maxf(50,size.x-140),maxf(50,size.y-196))

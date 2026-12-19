@@ -159,16 +159,23 @@ static func _local_ipv4(ip:String) -> bool:
 func local_address_text() -> String:
 	if not _bound_address.is_empty(): return _bound_address
 	if not bind_address.is_empty(): return bind_address if _local_ipv4(bind_address) else ""
+	return _choose_lan_address(IP.get_local_interfaces(),OS.get_name())
+
+static func _choose_lan_address(interfaces:Array,platform:String)->String:
 	# Android Wi-Fi and Wi-Fi hotspot first. Never bind the wildcard, cellular
 	# WWAN, VPN or container bridge. No DNS, STUN, UPnP, broadcast or discovery.
-	var chosen:=""; var score:=-1
-	for map:Dictionary in IP.get_local_interfaces():
+	var chosen:=""; var score:=-1000
+	for map:Dictionary in interfaces:
 		var iface:=str(map.get("name","")).to_lower()
 		if iface.begins_with("rmnet") or iface.begins_with("wwan") or iface.begins_with("pdp_ip") or iface.begins_with("tun") or iface.begins_with("utun") or iface.begins_with("tap") or iface.begins_with("docker") or iface.begins_with("veth") or iface.begins_with("br-") or iface.begins_with("wg"): continue
+		# Apple peer-to-peer interfaces are not the infrastructure Wi-Fi LAN.
+		if platform=="iOS" and (iface.begins_with("awdl") or iface.begins_with("llw")):continue
 		var wifi:=iface.begins_with("wl") or iface.begins_with("wifi") or iface.begins_with("swlan") or iface.begins_with("ap") or iface.begins_with("softap") or "wi-fi" in str(map.get("friendly","")).to_lower()
+		# Prefer Wi-Fi over other adapters; bridge100 may serve Personal Hotspot.
+		var base_rank:=(120 if iface=="en0" else 95 if iface=="bridge100" else 100 if wifi else 10) if platform=="iOS" else (100 if wifi else 10)
 		for address:String in map.get("addresses",PackedStringArray()):
 			if not _local_ipv4(address) or address.begins_with("127."): continue
-			var rank:=(100 if wifi else 10) - (2 if address.begins_with("169.254.") else 0)
+			var rank:=base_rank - ((200 if platform=="iOS" else 2) if address.begins_with("169.254.") else 0)
 			if rank>score or (rank==score and address<chosen):
 				chosen=address; score=rank
 	return chosen

@@ -4,6 +4,7 @@ extends CanvasLayer
 const VISIT_SCENE := "res://game/yozgand/yozgand_real.tscn"
 const Player = preload("res://game/player.gd")
 const Avatar = preload("res://game/character_visual.gd")
+const SafeArea=preload("res://game/yozgand/handset_safe_area.gd")
 const Controls = preload("res://game/yozgand/visit_controls.gd")
 const Drive = preload("res://game/yozgand/visit_drive.gd")
 const DistrictPhone = preload("res://game/yozgand/district_handset.gd")
@@ -427,6 +428,7 @@ func _build_options() -> void:
 	scroll.add_child(rows)
 	options_rows = rows
 	layer_ui.resized.connect(_size_options)
+	_size_options()
 	var keep_playing := _button("Идомаи бозӣ")
 	keep_playing.name = "ResumeVisit"
 	keep_playing.pressed.connect(func(): _show_options(false))
@@ -460,7 +462,10 @@ func _size_options() -> void:
 	if not is_instance_valid(options_panel) or not is_instance_valid(options_rows): return
 	var screen := layer_ui.get_rect().size
 	if screen.y <= 0: return
-	options_panel.size = Vector2(210, minf(options_rows.get_combined_minimum_size().y + 20, maxf(70, screen.y - 76)))
+	var safe:=SafeArea.bounds(screen)
+	menu_button.position=safe.position+Vector2(188 if primary else 14,12)
+	options_panel.position=safe.position+Vector2(188 if primary else 14,64)
+	options_panel.size = Vector2(210, minf(options_rows.get_combined_minimum_size().y + 20, maxf(70, safe.size.y - 76)))
 
 func _map_focus_changed(open:bool)->void:
 	if not active():return

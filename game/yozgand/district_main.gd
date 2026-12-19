@@ -31,9 +31,13 @@ var _mic_requested:=false
 var _voice_allowed:=false
 var _last_code_room:=false
 
+static func is_handset_os(name_:String)->bool:
+	return name_ in ["Android","iOS"]
+
 func _ready()->void:
-	mobile_startup_profile=OS.get_name()=="Android" or ((OS.has_feature("editor") or OS.has_feature("debug") or DisplayServer.get_name()=="headless") and "--android-safe-profile" in OS.get_cmdline_user_args())
-	if OS.get_name()=="Android":Engine.max_fps=60
+	var is_handset:=is_handset_os(OS.get_name())
+	mobile_startup_profile=is_handset or ((OS.has_feature("editor") or OS.has_feature("debug") or DisplayServer.get_name()=="headless") and "--android-safe-profile" in OS.get_cmdline_user_args())
+	if is_handset:Engine.max_fps=60
 	var recovered_from:=_previous_startup_stage() if mobile_startup_profile else ""
 	# One stable absolute RPC node path on both peers. LAN is never created or
 	# bound on its own: buttons explicitly allocate it or leave it offline.
