@@ -22,8 +22,7 @@ void fragment(){
 	float hw=max(kind_width.y,.1);
 	float x=physical_uv.x;
 	float dd=max(fwidth(p.x),fwidth(p.y));
-	// One packed tile, three filtered fetches. No per-fragment multi-octave sin/hash
-	// on streets: mip filtering handles grazing angles and distance.
+	// Three filtered reads from one packed tile.
 	vec3 grit=texture(aggregate_tile,p*.54).rgb;
 	vec2 warp=vec2(.85749*p.x+.51450*p.y,-.51450*p.x+.85749*p.y);
 	vec3 coarse=texture(aggregate_tile,warp*.092+vec2(.37,.71)).rgb;
@@ -34,14 +33,14 @@ void fragment(){
 	float oblique=1.-smoothstep(.12,.75,dd);
 	vec3 soil=vec3(.476,.408,.315);
 	float rough=.94, spec=.16;
+	float wheelbed=0.;
 	if(style>1.1){
 		if(!north_verge_finish){discard;}
 		soil=tint.rgb;
 		spec=.035;
 	}
 	else if(style<.18){
-		// Bleached asphalt base, binder repairs and dark fine crazing. The patch mask
-		// is continuous across segment ends; no repeated rectangles or decal draws.
+		// Continuous weathered binder repairs.
 		float rem=coarse.g*.66+broad.g*.34+.055*(grit.g-.5);
 		float patch=smoothstep(.608,.632,rem);
 		float lip=1.-smoothstep(.0,.014,abs(rem-.618));
@@ -54,28 +53,27 @@ void fragment(){
 		soil=mix(soil,vec3(.487,.431,.338)+vec3(g*.36),grit_bank*.65);
 		rough=mix(.90,.81,patch);
 	}else if(style<.39){
-		// Compacted fine loess between unbound gravel. Tracks lock to a real vehicle
-		// gauge rather than to world UV; at forks they disappear into the common bed.
+		// Metric tyre gauge; tracks fade at junctions.
 		float compact=tint.a;
 		float wheelpos=clamp(hw*.42,.64,.98);
-		float offset=body*.45+cloud*.65;
-		float wheel=1.-smoothstep(.12,.52,abs(abs(x+offset)-wheelpos));
-		wheel*=compact*(style<.32?1.:0.);
-		float bank=smoothstep(.58,1.03,edge+body*.53);
-		float edge_silt=smoothstep(.79,1.02,edge+stone*.24+body*.25);
-		float bare=smoothstep(.56,.68,coarse.g*.8+broad.g*.2+stone*.07);
-		soil=mix(vec3(.522,.462,.363),vec3(.634,.548,.418),clamp(.38+broad.g*.36+body*.9,0.,1.));
-		soil=mix(soil,vec3(.441,.384,.292),bare*.54);
-		soil=mix(soil,vec3(.448,.394,.305),wheel*(.34+.18*broad.r));
-		soil+=vec3(1.,.91,.78)*(g*(.44+.37*bank-.18*wheel)+.11*body+.13*cloud+.09*stone);
-		soil=mix(soil,vec3(.477,.414,.312)+vec3(g*.6+body*.10),edge_silt*.59);
-		rough=mix(.99,.86,wheel*.70);
+		float offset=body*.29+cloud*.55;
+		float lateral=abs(abs(x+offset)-wheelpos);
+		float wheel=1.-smoothstep(.15,.57,lateral);
+		wheelbed=wheel*compact*(1.-step(.32,style));
+		// Loose gravel on the crown and shoulder; fines in wheel paths.
+		float bank=smoothstep(.61,1.01,edge+body*.30);
+		float exposed=(1.-wheelbed)*(.47+.53*bank);
+		float silt=smoothstep(.45,.69,.67*coarse.g+.33*broad.g);
+		soil=mix(vec3(.513,.448,.350),vec3(.589,.515,.407),.24+silt*.52);
+		soil=mix(soil,vec3(.479,.413,.318),wheelbed*(.56+.17*broad.r));
+		soil+=vec3(1.,.94,.82)*(g*(.11+.30*exposed)+body*.11+cloud*.13+.07*stone*exposed);
+		soil=mix(soil,vec3(.490,.430,.335)+vec3(g*.37+body*.13),bank*.47);
+		rough=mix(.98,.92,wheelbed);
 	}else if(style<.55){
 		// Coarser angular aggregate and silt on the shoulder/rill bed, no decals.
 		soil=vec3(.462,.404,.309)+vec3(1.,.94,.82)*(g*.74+stone*.16+body*.16+cloud*.16);
 	}else if(style<.75){
-		// Long fallow, stubble and planted beds follow locally warped cultivation runs.
-		// Texture only on existing field geometry; no new parcels, paths or physics.
+		// Warped cultivation rows on existing parcels.
 		vec3 season=texture(field_seasons,(p-vec2(-384.,-576.))/1024.).rgb;
 		float interior=smoothstep(.04,.96,season.b+body*.16+cloud*.15);
 		float crop=smoothstep(.03,.97,season.r+.24*cloud+.12*body);
@@ -93,8 +91,7 @@ void fragment(){
 		float stalk=(.35+.65*crop)*(1.-turn);
 		plot*=.995+.112*cloud+.099*body+.154*g*oblique+
 			(.061*row*row_fade+.026*windrow*broad_row_fade)*stalk;
-		// Sample the same terrain macro at the feather, not generic tan paint.
-		// Feather itself changes no opacity or draw-order/depth behaviour.
+		// Opaque terrain-matched feather.
 		if(interior<.998){
 			vec3 source=texture(valley_macro,p/1920.+.5).rgb;
 			vec3 display_rgb=OUTPUT_IS_SRGB?source:pow(max(source,vec3(0.)),vec3(1./2.2));
@@ -105,7 +102,7 @@ void fragment(){
 		soil=plot;
 		rough=.98;spec=.07;
 	}else if(style<.85){
-		// Shallow, silt-fringed water reads as a rill, not a painted cyan stripe.
+		// Shallow silt-fringed rill.
 		float bank=smoothstep(.40,1.01,edge+body*.65);
 		float ripple=sin(physical_uv.y*7.3+x*11.+body*3.)*oblique;
 		soil=mix(vec3(.276,.346,.298),vec3(.39,.359,.267),bank);
@@ -138,7 +135,8 @@ void fragment(){
 	if(dirt_study_ready && style>=.18 && style<.55){
 		vec2 road_tex=warp/2.8+vec2(body,stone)*.040;
 		vec4 photo=texture(dirt_study,road_tex);
-		float detail_strength=oblique*(style<.39 ? .77 : .59);
+		// Traffic also flattens the stone relief.
+		float detail_strength=oblique*(style<.32 ? mix(.48,.16,wheelbed) : (style<.39 ? .77 : .59));
 		float pebble=smoothstep(.33,.78,photo.r);
 		soil=mix(soil,soil*mix(.70,1.24,pebble),detail_strength);
 		NORMAL=layered_normal(VERTEX,NORMAL,road_tex,photo.gb*2.-1.,detail_strength*.70);
