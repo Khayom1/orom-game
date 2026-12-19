@@ -42,6 +42,7 @@ var busy := false
 var _previous_mode := Node.PROCESS_MODE_INHERIT
 var _previous_visible := true
 var _last_focus := Vector3.INF
+var _frame_guard: RefCounted
 
 func setup(owner_game: Node3D) -> void:
 	game = owner_game
@@ -125,6 +126,12 @@ func _begin(wants_drive := false) -> void:
 	set_process(true)
 
 func _process(_delta: float) -> void:
+	if _frame_guard != null:
+		if game._loading or game.mount_stage != "ready" or _app_paused or not _app_focused or visit_controls.menu_open or not visible:
+			_frame_guard.interrupt()
+		else:
+			_frame_guard.observe(Time.get_ticks_usec())
+		return
 	if not busy: return
 	match ResourceLoader.load_threaded_get_status(show_scene):
 		ResourceLoader.THREAD_LOAD_LOADED:
@@ -320,6 +327,10 @@ func _open(source: PackedScene) -> void:
 		fleet.setup(self,world,visitor,visit_controls,layer_ui)
 		if is_instance_valid(light_preview):fleet.occupant_changed.connect(light_preview.set_vehicle_aboard)
 		_setup_district_sound(light_preview)
+		if game.mobile_startup_profile and _quality() > 0:
+			_frame_guard = preload("res://game/yozgand/android_frame_guard.gd").new()
+			_frame_guard.setup(viewport, _frame_guard_sun())
+			set_process(true)
 	_queued_drive = false
 	if is_instance_valid(visit_drive) and (_app_paused or not _app_focused):
 		visit_drive.pause_inputs()
@@ -329,6 +340,11 @@ func _open(source: PackedScene) -> void:
 		world.call("set_visit_focus", _last_focus)
 		set_physics_process(true)
 	_report("")
+
+func _frame_guard_sun() -> DirectionalLight3D:
+	for child in viewport.get_children():
+		if child is DirectionalLight3D: return child
+	return null
 
 func restore_guest_checkpoint(receipt:Array,condition:=PackedByteArray())->void:
 	if lan_role!="guest" or not is_instance_valid(visitor) or not is_instance_valid(world):return
@@ -658,6 +674,7 @@ func _notification(what: int) -> void:
 		NOTIFICATION_APPLICATION_FOCUS_OUT: _app_focused = false
 		NOTIFICATION_APPLICATION_FOCUS_IN: _app_focused = true
 		_: return
+	if _frame_guard != null: _frame_guard.interrupt()
 	if not active(): return
 	if _app_paused or not _app_focused:
 		visitor.reset_motion()

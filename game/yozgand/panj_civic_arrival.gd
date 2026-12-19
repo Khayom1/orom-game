@@ -142,9 +142,41 @@ func _new_realm() -> Node3D:
 
 func _build_schools() -> void:
 	var school := _place(School.new(), Rural.CHASHMASOR_SCHOOL)
-	school.add_child(SchoolApproach.build())
+	school.add_child(_school_entry_walk())
 	var police := _place(Reception.new(), Rural.CHASHMASOR_PUBLIC_RECEPTION)
 	police.add_child(SchoolApproach.build(7.84, 17.0, SCHOOL_GATE_SIZE, "ReceptionFootpath"))
+
+# A school footpath is already covered by the civic floor collider. This replaces
+# its translucent gravel shell; no collision, per-frame work, decals or extra pass.
+func _school_entry_walk() -> MeshInstance3D:
+	var mesh := SurfaceTool.new()
+	mesh.begin(Mesh.PRIMITIVE_TRIANGLES)
+	# Metre coordinates in school space. Start just beyond the bottom step; widen
+	# only at the door apron and road junction. The outer bevel returns to the soil.
+	var spans := [Vector2(6.31,1.43),Vector2(7.06,1.20),Vector2(15.82,1.20),Vector2(17.0,1.38)]
+	for j in spans.size()-1:
+		var a:Vector2=spans[j]
+		var b:Vector2=spans[j+1]
+		for i in 3:
+			var edge := [-1.0,-.978,.978,1.0]
+			for k in [Vector2i(i,0),Vector2i(i+1,0),Vector2i(i+1,1),Vector2i(i,0),Vector2i(i+1,1),Vector2i(i,1)]:
+				var t := a if k.y==0 else b
+				var x :float=t.y*float(edge[k.x])
+				var y := .008 if k.x in [0,3] else .032
+				mesh.set_uv(Vector2(x,t.x))
+				mesh.set_uv2(Vector2(t.y,0.0))
+				mesh.add_vertex(Vector3(x,y,t.x))
+	mesh.generate_normals()
+	mesh.index()
+	var surface := MeshInstance3D.new()
+	surface.name="SchoolFootpath"
+	surface.mesh=mesh.commit()
+	surface.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var finish:=ShaderMaterial.new()
+	finish.shader=preload("panj_school_pavers.gdshader")
+	finish.set_shader_parameter("stone_tile",preload("res://assets/yozgand_real/materials/packed_ground.webp"))
+	surface.material_override=finish
+	return surface
 
 func _build_hospital() -> void:
 	var hospital := _place(Hospital.new(), Rural.CHASHMASOR_HOSPITAL)

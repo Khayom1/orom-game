@@ -11,6 +11,18 @@ var models: Dictionary = {}
 var palette: Dictionary = {}
 var _cache: Dictionary = {}
 var _paint_cache: Dictionary = {}
+# The parked-lane texture is only opened for High near Astra enamel.
+var allow_lane_coat := false
+var lane_coat_day := true
+var _coat_atlas: Texture2D
+var _coat_shader: Shader
+var _coat_cache: Dictionary = {}
+
+func set_lane_day(enabled: bool) -> void:
+	lane_coat_day = enabled
+	for material: ShaderMaterial in _coat_cache.values():
+		material.set_shader_parameter("local_day", enabled)
+
 
 func _init() -> void:
 	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(ART + "art_index.json"))
@@ -84,11 +96,30 @@ func _mesh_child(parent: Node3D, mesh: Mesh, label: String) -> MeshInstance3D:
 	parent.add_child(n)
 	return n
 
-func _paint(body: MeshInstance3D, label: String, rgb: String) -> void:
+func _paint(body: MeshInstance3D, label: String, rgb: String, lane := false) -> void:
 	for i in body.mesh.get_surface_count():
 		var m := body.mesh.surface_get_material(i) as BaseMaterial3D
 		if m == null or m.resource_name != label:
 			continue
+		if lane and allow_lane_coat:
+			if _coat_atlas == null:
+				_coat_atlas = load("res://game/yozgand/fleet/runtime/stage/parking_radiance.res") as Texture2D
+				_coat_shader = load("res://game/yozgand/fleet/runtime/stage/parking_coat.gdshader") as Shader
+			if _coat_atlas != null and _coat_shader != null:
+				var coat_key := rgb + "/" + str(m.metallic) + "/" + str(m.roughness) + "/" + str(m.metallic_specular)
+				if not _coat_cache.has(coat_key):
+					var coat := ShaderMaterial.new()
+					coat.resource_name = "LaneEnamel"
+					coat.shader = _coat_shader
+					coat.set_shader_parameter("parking_environment", _coat_atlas)
+					coat.set_shader_parameter("enamel", Color(rgb))
+					coat.set_shader_parameter("roughness", m.roughness)
+					coat.set_shader_parameter("metallic", m.metallic)
+					coat.set_shader_parameter("specular", m.metallic_specular)
+					coat.set_shader_parameter("local_day", lane_coat_day)
+					_coat_cache[coat_key] = coat
+				body.set_surface_override_material(i, _coat_cache[coat_key])
+				continue
 		var key := str(m.get_instance_id()) + "/" + rgb
 		if not _paint_cache.has(key):
 			var override := m.duplicate() as BaseMaterial3D
@@ -137,7 +168,7 @@ func _populate(parts: Dictionary, is_far: bool) -> bool:
 		for m: MeshInstance3D in _meshes(shape):
 			m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			if model == ASTRA:
-				_paint(m, "Enamel", parts.rgb)
+				_paint(m, "Enamel", parts.rgb, not is_far)
 		if not is_far:
 			var instruments := {}
 			for id: String in (INSTRUMENTS if model == ASTRA else []):

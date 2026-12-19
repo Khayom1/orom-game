@@ -889,6 +889,13 @@ func _yard_add(item:Dictionary,k:Vector2i,elevation:Callable,apron:bool):
 		wall=Color("95715e");tag=3.
 	elif design=="rail":
 		wall=Color("817970");tag=4.;height=.93
+	# The village manifest already distinguishes fired brick from concrete block.
+	# Allocate the material by its authored kind, not by cardinal direction or RNG.
+	var finish=12. if design=="brick" else (13. if design=="masonry" else tag)
+	var masonry_face=finish>11.
+	if masonry_face:
+		# Different kiln lots stay consistent across the two sides of the same gate.
+		wall=wall.darkened(float((key >> 3) % 7) * .014)
 	var ys=_yard_height(elevation,a);var ye=_yard_height(elevation,b)
 	var num=maxi(1,ceili(length/3.05));var thick=.135 if design!="rail" else .09
 	_phys=PackedVector3Array();_solid=true
@@ -899,11 +906,30 @@ func _yard_add(item:Dictionary,k:Vector2i,elevation:Callable,apron:bool):
 		var lip=(.50 if design=="rail" else -.05)
 		var foot0=_point(start,h0+lip);var foot1=_point(end,h1+lip)
 		var top0=_point(start,h0+h);var top1=_point(end,h1+h)
-		_quad(foot0+n*thick,foot1+n*thick,top1+n*thick,top0+n*thick,n,wall,tag)
-		_quad(foot1-n*thick,foot0-n*thick,top0-n*thick,top1-n*thick,-n,wall.darkened(.03),tag)
+		if masonry_face:
+			# Continuous face-local metres across all splits. World-metre course heights
+			# in the shader remain horizontal as the bottom of a wall follows the ground.
+			var u=start.dot(t2)
+			var span=start.distance_to(end)
+			_quad(foot0+n*thick,foot1+n*thick,top1+n*thick,top0+n*thick,n,wall,finish,Vector2(u,0.),Vector2(span,h-lip))
+			_quad(foot1-n*thick,foot0-n*thick,top0-n*thick,top1-n*thick,-n,wall.darkened(.03),finish,Vector2(u+span,0.),Vector2(-span,h-lip))
+		else:
+			_quad(foot0+n*thick,foot1+n*thick,top1+n*thick,top0+n*thick,n,wall,tag)
+			_quad(foot1-n*thick,foot0-n*thick,top0-n*thick,top1-n*thick,-n,wall.darkened(.03),tag)
 		_quad(top0+n*thick,top1+n*thick,top1-n*thick,top0-n*thick,Vector3.UP,wall.darkened(.09),tag)
 		if design!="rail":
 			_quad(top0+n*.025+n*thick+Vector3.UP*.065,top1+n*.025+n*thick+Vector3.UP*.065,top1-n*.025-n*thick+Vector3.UP*.065,top0-n*.025-n*thick+Vector3.UP*.065,Vector3.UP,wall.lightened(.10),10.)
+		# Close the thin overhang at eye level only (95 m near batch); the far
+		# representation, visible face count at a distance and colliders stay unchanged.
+		if masonry_face:
+			var cap=wall.lightened(.04)
+			_solid=false
+			_slot=1
+			for side:float in [-1.,1.]:
+				var off=n*side*(thick+.025)
+				_quad(top0+off,top1+off,top1+off+Vector3.UP*.065,top0+off+Vector3.UP*.065,n*side,cap,10.)
+			_slot=0
+			_solid=true
 	# Two end posts, one closed prism each; no unseen double cap prism.
 	for q in [a,b]:
 		var q2:Vector2=q

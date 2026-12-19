@@ -119,6 +119,13 @@ func setup(owner:CanvasLayer,world:Node3D,player:CharacterBody3D,hud:Control,lay
 		parking_ready=true
 		return
 	visual=art.new()
+	visual.allow_lane_coat=owner.primary and int(owner.game.quality)==2
+	var lighting:Node=owner.layer_ui.get_node_or_null("DistrictLightingPreview")
+	if visual.allow_lane_coat and is_instance_valid(lighting):
+		visual.set_lane_day(lighting.mode==0)
+		lighting.lighting_mode_changed.connect(func(mode:int):visual.set_lane_day(mode==0))
+	else:
+		visual.allow_lane_coat=false
 
 func tick(delta:float,legacy:Node)->void:
 	if not parking_ready:

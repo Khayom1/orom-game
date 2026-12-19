@@ -7,6 +7,7 @@ const MODES := ["Рӯз","Шом","Шаб"]
 const TORCH_LENGTH := 55.0
 const TORCH_HALF_CUTOFF := 24.0
 const TORCH_INTENSITY := 2.2
+signal lighting_mode_changed(value:int)
 var mode := 0
 var _vehicle_aboard := false
 var mode_button: Button
@@ -82,6 +83,7 @@ func setup(view: SubViewport, ui: Control, avatar: Node3D, menu_rows: VBoxContai
 func set_mode(value: int) -> void:
 	if _sky==null or _sun==null: return
 	mode=clampi(value,0,2)
+	lighting_mode_changed.emit(mode)
 	# Keep diffuse moonlight for navigation. The night light has no shadows;
 	# its full daylight specular response otherwise catches polished tin and
 	# glass even in shelter. Preserve real local torches/fixtures and day/dusk.

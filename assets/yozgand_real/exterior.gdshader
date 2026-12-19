@@ -184,6 +184,43 @@ void fragment(){
 	}else if(tag>9.5 && tag<10.5){
 		float drift=texture(surface_relief,UV*vec2(.86,.36)).g;
 		v=.91+.13*drift;
+	}else if(tag>11.5){
+		// Measured fired-clay / block courses on the authored masonry boundary faces only.
+		// Continuous level courses don't restart at every 3 m of batched geometry.
+		float block=step(12.5,tag);
+		vec2 m=vec2(UV.x,world_m.y);
+		vec2 rate=mix(vec2(3.86,11.36),vec2(2.54,5.16),block);
+		vec3 fleck=texture(surface_relief,m*2.17).rgb;
+		vec3 age=texture(surface_relief,m*vec2(.397,.536)).rgb;
+		vec2 q=m*rate+(fleck.rg-.50)*mix(.14,.077,block);
+		float row=floor(q.y);
+		q.x+=.50*mod(row,2.)+.09*(hash21(vec2(row,8.))-.50);
+		float kiln=hash21(floor(q));
+		// Measure mortar in metres, rather than stretching the joints with each unit.
+		vec2 edge=(.5-abs(fract(q)-.5))/rate;
+		float seam=min(edge.x,edge.y);
+		float px=max(.0008,max(fwidth(m.x),fwidth(m.y))*.47);
+		float cover=1.-smoothstep(.0025-px,.006+px,seam);
+		float resolved=1.-smoothstep(.009,.050,px);
+		cover=mix(mix(.14,.087,block),cover,resolved);
+		kiln=mix(.5,kiln,resolved); // merge subpixel unit colors along the lane
+		vec3 clay=mix(vec3(.515,.327,.234),vec3(.686,.497,.359),kiln);
+		vec3 stone=mix(vec3(.513,.502,.459),vec3(.641,.625,.556),kiln*.70);
+		vec3 unit=mix(clay,stone,block)*clamp(mix(c.r/.585,c.r/.612,block),.89,1.07);
+		unit*=.93+.16*(fleck.r-.22)+.135*(age.b-.5);
+		float toe=(1.-smoothstep(.08,.67,UV.y))*(.65+.65*age.g);
+		float lime=smoothstep(.45,.68,age.g)*smoothstep(.32,.68,fleck.b);
+		unit=mix(unit,vec3(.715,.662,.541),lime*(.10+.41*toe));
+		vec3 bedding=mix(vec3(.686,.604,.487),vec3(.478,.467,.425),block);
+		c=mix(unit,bedding*(.90+.19*fleck.r),cover);
+		float lip=(smoothstep(.004,.011,seam)-smoothstep(.011,.019,seam))*resolved;
+		v=1.-.11*toe-.075*lip+.035*(age.r-.50);
+		// A fired edge rolls into the softer mortar bed. Filtered, signed bevels
+		// catch the real key light; not painted-on black seams or a new normal map.
+		vec2 axis=step(edge.xy,edge.yx)*sign(fract(q)-.5);
+		vec2 bevel=axis*(1.-smoothstep(.002,.017,seam))*resolved;
+		NORMAL=layered_normal(VERTEX,NORMAL,m,bevel,.24);
+		ROUGHNESS=.95;SPECULAR=.21;
 	}else if(tag>10.5){
 		float patch=texture(surface_relief,UV*vec2(.62,.29)).r;
 		float border=smoothstep(.20,.36,abs(fract(UV.x*.90)-.5));
