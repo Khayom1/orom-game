@@ -152,6 +152,25 @@ func _failed() -> void:
 	_queued_drive = false
 	_report("Манзараи Ёзғанд кушода нашуд.")
 
+# A stretched SubViewportContainer allocates its child in *logical* UI units.
+# On a 1080p phone a 720-high logical surface was enlarged again after 3D
+# rendering. Size only the explicitly chosen High surface in display pixels.
+# Keep HUD, camera aspect and touch coordinates in the original UI space.
+const HIGH_SHORT_EDGE := 1080
+const HIGH_MAX_PIXELS := 2592000 # 2400 x 1080; never supersample a smaller panel.
+
+func _fit_mobile_high_surface(container:SubViewportContainer)->void:
+	if not is_instance_valid(layer_ui) or not is_instance_valid(viewport) or not is_instance_valid(container):return
+	var logical:=layer_ui.size
+	var display:=Vector2(get_window().size)
+	if logical.x<2.0 or logical.y<2.0 or display.x<2.0 or display.y<2.0:return
+	var ratio:=minf(1.0,minf(float(HIGH_SHORT_EDGE)/minf(display.x,display.y),sqrt(float(HIGH_MAX_PIXELS)/(display.x*display.y))))
+	var target:=Vector2i((display*ratio).floor()).max(Vector2i(2,2))
+	container.size=Vector2(target)
+	container.scale=logical/Vector2(target)
+	viewport.size_2d_override=Vector2i(logical.round())
+	viewport.size_2d_override_stretch=true
+
 func _open(source: PackedScene) -> void:
 	var instance := source.instantiate()
 	world = instance as Node3D
@@ -183,12 +202,18 @@ func _open(source: PackedScene) -> void:
 	# size and retain thin roof/wire silhouettes, not a capture-only override.
 	if primary and game.mobile_startup_profile:
 		viewport.msaa_3d=Viewport.MSAA_DISABLED
-		viewport.anisotropic_filtering_level=Viewport.ANISOTROPY_2X
+		viewport.anisotropic_filtering_level=Viewport.ANISOTROPY_8X if _quality()==2 else Viewport.ANISOTROPY_2X
 	elif world.has_method("valid_visit_position") and _quality()>=2:
 		viewport.scaling_3d_scale=1.0
 		viewport.msaa_3d=Viewport.MSAA_4X
 		viewport.anisotropic_filtering_level=Viewport.ANISOTROPY_8X
 	container.add_child(viewport)
+	if primary and game.mobile_startup_profile and _quality()==2:
+		container.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
+		var fit:=_fit_mobile_high_surface.bind(container)
+		layer_ui.resized.connect(fit,CONNECT_DEFERRED)
+		get_window().size_changed.connect(fit,CONNECT_DEFERRED)
+		fit.call()
 	world.name = "Yozgand"
 	var staged:bool=primary and world.has_signal("initial_build_finished")
 	if staged:

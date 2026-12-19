@@ -13,7 +13,7 @@ func loading_present()->bool:
 	return game.menu.visible and game.menu.page=="loading" and str(game.mount_stage) not in ["","ready"]
 
 func run_budget()->float:
-	return float([.66,.78,.88][game.quality])
+	return float([.66,.78,1.][game.quality])
 
 func _initialize()->void:
 	run.call_deferred()

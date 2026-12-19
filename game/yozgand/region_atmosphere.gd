@@ -51,10 +51,12 @@ func apply(env: Environment, colors: ProceduralSkyMaterial, sun: DirectionalLigh
 	_material.set_shader_parameter("sun_strength", .43 if day else .27 if dusk else 0.0)
 	env.fog_enabled = true
 	env.fog_mode = Environment.FOG_MODE_DEPTH if day else Environment.FOG_MODE_EXPONENTIAL
-	env.fog_depth_begin = 38.0 if day else 10.0
-	env.fog_depth_end = 670.0 if day else 100.0
+	# Keep the playable street and its signs neutral: daytime haze belongs to
+	# the middle/far valley, not the next courtyard. Night/dusk stay exponential.
+	env.fog_depth_begin = 76.0 if day else 10.0
+	env.fog_depth_end = 850.0 if day else 100.0
 	env.fog_depth_curve = 1.1 if day else 1.0
-	env.fog_density = .58 if day else .00116 if dusk else .00067
+	env.fog_density = .49 if day else .00116 if dusk else .00067
 	env.fog_light_color = Color("#b8cbd7") if day else Color("#797985") if dusk else Color("#26354b")
 	env.fog_light_energy = .79 if day else .76
 	env.fog_sun_scatter = .07 if day else .12 if dusk else .0

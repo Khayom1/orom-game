@@ -17,6 +17,9 @@ const COLORS := [Color("#49715c"),Color("#587f87"),Color("#71877c"),Color("#9ab4
 enum Layer {FIELD, WATER, BUILDING, WALK, STREET, ROUTE}
 const MINI_SCALE := 0.48
 const MAX_SCALE := 9.0
+const SITE_LABEL_SCALE := 2.10
+const SITE_LABEL_SIZE := 19
+const SITE_LABEL_LIMIT := 14
 const MOUSE := -99
 var land: Node3D
 var visitor: Node3D
@@ -386,11 +389,15 @@ func _draw() -> void:
 				var v: Vector2=centre+(pin.p-origin)*scale_m
 				if Rect2(16,90,maxf(0,size.x-44),maxf(0,size.y-176)).has_point(v):
 					draw_circle(v,3,Color("#d3dcba"),true,-1,true)
-					if zoom>=3.5:
-						draw_string(font,v+Vector2(6,-4),pin.label,HORIZONTAL_ALIGNMENT_LEFT,-1,14,INK)
+		var town_bounds:Array[Rect2]=[]
 		if route_points.size()>1:
-			_town_name(font,centre+(route_points[0]-origin)*scale_m,"Ёзғанд")
-			_town_name(font,centre+(route_points[-1]-origin)*scale_m,"Панҷ")
+			for town:Array in [[route_points[0],"Ёзғанд"],[route_points[-1],"Панҷ"]]:
+				var point:=centre+(Vector2(town[0])-origin)*scale_m
+				_town_name(font,point,town[1])
+				town_bounds.append(Rect2(point+Vector2(-7,-32),Vector2(115,42)))
+		for row:Dictionary in _site_labels(font,centre,origin,scale_m,town_bounds):
+			draw_rect(row.box,Color("#172622ed"))
+			draw_string(font,row.at,row.label,HORIZONTAL_ALIGNMENT_LEFT,-1,SITE_LABEL_SIZE,Color("#fff5d8"))
 	var marker:=centre+(player_point()-origin)*scale_m
 	if not large or Rect2(Vector2.ZERO,size).has_point(marker):
 		_marker(marker)
@@ -405,6 +412,32 @@ func _draw() -> void:
 		draw_arc(centre,r,0,TAU,100,Color("#a8c2af"),2.2,true)
 		draw_string_outline(font,centre+Vector2(-6,-r+18),"N",HORIZONTAL_ALIGNMENT_LEFT,-1,15,3,BASE)
 		draw_string(font,centre+Vector2(-6,-r+18),"N",HORIZONTAL_ALIGNMENT_LEFT,-1,15,INK)
+
+# Fit labels in native 2D canvas space, not in the world render target.
+# Protect map chrome and already-visible labels; the tiny minimap stays quiet.
+func _site_labels(font:Font,centre:Vector2,origin:Vector2,scale_m:float,blocked:Array[Rect2])->Array[Dictionary]:
+	var result:Array[Dictionary]=[]
+	if scale_m<SITE_LABEL_SCALE:return result
+	var area:=Rect2(10,89,maxf(0,size.x-24),maxf(0,size.y-141))
+	var taken:Array[Rect2]=blocked.duplicate()
+	taken.append(locate_button.get_rect().grow(7))
+	var possible:Array[Dictionary]=[]
+	for pin in pins:
+		var p:Vector2=centre+(pin.p-origin)*scale_m
+		if area.has_point(p):possible.append({"p":p,"label":pin.label,"distance":p.distance_squared_to(centre)})
+	possible.sort_custom(func(a:Dictionary,b:Dictionary)->bool:return a.distance<b.distance)
+	for pin in possible:
+		if result.size()>=SITE_LABEL_LIMIT:break
+		var p:Vector2=pin.p
+		var width:=ceilf(font.get_string_size(pin.label,HORIZONTAL_ALIGNMENT_LEFT,-1,SITE_LABEL_SIZE).x)+14.0
+		for at:Vector2 in [p+Vector2(7,-29),p+Vector2(7,6),p+Vector2(-width-7,-29),p+Vector2(-width-7,6)]:
+			var box:=Rect2(at,Vector2(width,28))
+			if not area.encloses(box) or taken.any(func(r:Rect2)->bool:return r.intersects(box)):
+				continue
+			taken.append(box.grow(3))
+			result.append({"box":box,"at":at+Vector2(7,20),"label":pin.label})
+			break
+	return result
 
 func _town_name(font: Font,p: Vector2,label: String) -> void:
 	if not Rect2(-6,83,size.x+12,maxf(0,size.y-105)).has_point(p):

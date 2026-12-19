@@ -1,5 +1,6 @@
 shader_type sky;
-// Real distant DEM angular layers. Visible sky only; no probe or night changes.
+// Real distant DEM angular layers. Day radiance uses a static regional
+// ground/sky split, not a camera, SSR or reflections of individual houses.
 uniform sampler2D valley_horizon : filter_linear,repeat_enable;
 // Only the private visit uses this. Static spatial noise: no TIME, texture
 // reads, volume raymarch or per-frame radiance invalidation.
@@ -26,7 +27,7 @@ float field(vec2 p){
 }
 // Two fixed, world-oriented layers. Projecting a plane against the eye
 // direction gives natural foreshortening instead of sticking clouds to the
-// camera. The sky cache only needs the smooth gradient for its radiance.
+// camera. The existing cubemap bakes the same cloud direction once.
 float daylight_banks(vec2 p) {
 	vec2 bend=vec2(field(p*.52+vec2(14.0,8.0)),field(p*.62-vec2(6.0,1.5)));
 	vec2 q=p+(bend-.5)*.66;
@@ -41,7 +42,19 @@ vec3 daylight_atmosphere(vec3 ray, bool background_pass) {
 	vec3 horizon_glow=mix(sky_in_mist.rgb,vec3(1.,.91,.77),.18*pow(sun_angle,7.));
 	vec3 c=mix(horizon_glow,sky_zenith.rgb,altitude);
 	c=mix(c,soil_horizon.rgb*.82,smoothstep(-.014,.24,-ray.y));
-	if (background_pass && y>.026) {
+	// The cubemap used to mirror pale *sky* even when a reflection vector
+	// pointed at the ground. Paint, glass and polished metal need a readable
+	// land/sky boundary. Use the regional horizon, not an invented streetscape.
+	if (!background_pass) {
+		float u=atan(ray.x,-ray.z)/6.2831853+.5;
+		vec3 peaks=texture(valley_horizon,vec2(u,.5)).rgb*.18;
+		float ridge=max(peaks.r,max(peaks.g,peaks.b));
+		float ground=1.-smoothstep(ridge-.045,ridge+.035,ray.y);
+		// Muted summer fields/road aggregate, bounded so shaded glass is not black.
+		vec3 land=mix(sky_in_mist.rgb*vec3(.29,.26,.20),sky_in_mist.rgb*vec3(.50,.52,.44),smoothstep(-.45,.06,ray.y));
+		c=mix(c,land,ground);
+	}
+	if (y>.026) {
 		vec2 axes=vec2(dot(ray.xz,vec2(.92,-.39)),dot(ray.xz,vec2(.39,.92)));
 		// Faint upper veils break the large blue areas without veiling detail.
 		vec2 upper=axes/max(.15,y+.19)*vec2(1.75,3.55)+vec2(-9.4,7.17);
