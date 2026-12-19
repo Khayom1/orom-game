@@ -10,7 +10,8 @@ gdalbuildvrt mosaic.vrt e068.tif e069.tif
 gdalwarp -t_srs EPSG:32642 -te 474840.4274923 4096571.09812067 536280.4274923 4158011.09812067 -ts 1024 1024 -r average -ot Float32 mosaic.vrt study.tif
 gdal_translate -of ENVI -ot Float32 study.tif height.raw
 python qa/ultra_valley/bake.py height.raw /absolute/output-directory
-# For both ridge and beds (absolute paths; outside game source):
+# Build the tile separately: python qa/ultra_valley/crop_tile.py /output/crop.png
+# For ridge, beds, and crop (absolute paths; outside game source):
 godot --headless --path /blank-test-project --script /repo/qa/ultra_valley/pack.gd -- /output/ridge.png /repo/assets/panj_yozgand_real/terrain/ultra_ridge.res
 ```
-Float32 little-endian input; NumPy, SciPy and Pillow for the offline build. Capture `garden-field` and/or `valley` using the fixed [stock Solo harness](../ultra_reference/README.md). These resources add approximately 61KiB source combined, not an Android payload or FPS measurement.
+Float32 little-endian input; NumPy, SciPy and Pillow for the offline build. Capture `garden-field` and/or `valley` using the fixed [stock Solo harness](../ultra_reference/README.md). These resources add 100,316 bytes in three portable textures combined, not an Android payload or FPS measurement.

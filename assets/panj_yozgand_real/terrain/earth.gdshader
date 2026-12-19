@@ -128,7 +128,7 @@ void fragment() {
 			vec3 earth=mix(vec3(.369,.317,.222),vec3(.504,.440,.300),.39*body+.61*spread);
 			// Bare lanes/narrow ridges do not turn into bright flat stripes in the distance.
 			// Source tile depicts distinct clumps: separate leaves, bare misses, darker roots.
-			vec3 sprouts=texture(plant_relief,vec2(along_m/4.8+body*.030,phase*.5));
+			vec3 sprouts=texture(plant_relief,vec2(along_m/4.8+body*.030,phase*.5)).rgb;
 			float vari=smoothstep(.13,.84,.51*lens+.49*spread);
 			float growth=bed.b*(.52+.48*vari);
 			float contact=sprouts.b*growth;
