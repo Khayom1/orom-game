@@ -29,7 +29,9 @@ func tick(delta:float,owner:CanvasLayer,ceramics:Node3D)->void:
 	var origin:Vector3=actor.global_position+Vector3.UP*1.21
 	var direction:Vector3=(basis.z*cos(actor.pitch)+Vector3.UP*sin(actor.pitch)).normalized()
 	var travel:=smoothstep(.035,CONTACT_TIME,elapsed)*(1.-smoothstep(CONTACT_TIME,.33,elapsed))
-	actor.avatar.solo_punch_target=origin-basis.x*lerpf(.26,.15,travel)+direction*lerpf(.19,.59,travel)+Vector3.UP*.10
+	actor.avatar.solo_punch_target=origin-basis.x*lerpf(.26,.15,travel)+direction*lerpf(.19,.59,travel)+Vector3.UP*.22
+	# Render the closed hand above the bottom edge of the gameplay lens.
+	actor.avatar.solo_punch_basis=Basis(direction,basis.x.cross(direction).normalized(),basis.x)
 	actor.avatar.solo_punch_weight=smoothstep(0.,.07,elapsed)*(1.-smoothstep(.22,DURATION,elapsed))
 	if before<CONTACT_TIME and elapsed>=CONTACT_TIME:
 		_contact(actor,owner.world,ceramics,origin,direction)
