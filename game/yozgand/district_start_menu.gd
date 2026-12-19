@@ -409,7 +409,7 @@ func _cycle_quality() -> void:
 	settings_changed.emit(get_settings())
 
 func _ultra_hint() -> void:
-	show_status("Ултра барои телефони пурқувват аст." if mobile_startup_profile and int(_values.quality)==3 else "")
+	show_status("Режими санҷишӣ барои телефони пурқувват." if mobile_startup_profile and int(_values.quality)==3 else "")
 
 func _audio_caption() -> String:
 	return "Садо: фаъол" if bool(_values.audio_enabled) else "Садо: хомӯш"
@@ -418,7 +418,7 @@ func _volume_caption() -> String:
 	return "Баландии садо: %d%%" % roundi(float(_values.master_volume) * 100.0)
 
 func _quality_caption() -> String:
-	return "Графика: %s" % ["сабук", "миёна", "баланд", "Ултра"][int(_values.quality)]
+	return "Графика: %s" % ["сабук", "миёна", "баланд", "Ултра (санҷишӣ)"][int(_values.quality)]
 
 func get_settings() -> Dictionary:
 	return _values.duplicate()

@@ -45,6 +45,24 @@ func run()->void:
 			enabled+=child.multimesh.instance_count
 			old+=1
 	check(enabled>0 and old>0,"populated existing landscape cells")
+	var yard=s.world.get_node("YozgandStreetCourts")
+	check((yard.ultra_verge_roots.size()==25 if ultra else yard.ultra_verge_roots.is_empty()),"Ultra-only authored verge roots")
+	check((yard.ultra_verge_triangles>0)==ultra and yard.ultra_verge_triangles<=1500,"verge triangle cap")
+	if ultra:
+		var data:Dictionary=(load("res://game/yozgand/yozgand.json") as JSON).data
+		var front:Dictionary=(load("res://game/yozgand/frontages.json") as JSON).data
+		for p:Vector2 in yard.ultra_verge_roots:
+			var margin:=INF;var apron:=INF;var rill:=INF
+			for r:Dictionary in data.roads:
+				var pts:Array=r.points
+				for n in range(1,pts.size()):
+					margin=minf(margin,seg(p,pts[n-1],pts[n])-.5*float(r.width_m))
+			for g1:Dictionary in front.gate_aprons:
+				apron=minf(apron,seg(p,g1.points[0],g1.points[1]))
+			for n in range(1,data.north_ditch.size()):
+				rill=minf(rill,seg(p,data.north_ditch[n-1],data.north_ditch[n]))
+			check(margin>1.45 and apron>1.85 and rill>4.,"plant center clear of road / driveway / channel")
+	print("ULTRA_VERGE roots=",yard.ultra_verge_roots.size()," triangles=",yard.ultra_verge_triangles," cell_batches=",yard.get_child_count())
 	var light=s.layer_ui.get_node("DistrictLightingPreview")
 	var solar:DirectionalLight3D=light._sun
 	var env:Environment=light._env
@@ -59,3 +77,6 @@ func run()->void:
 	check(solar.shadow_enabled and absf(solar.rotation_degrees.x-(-38. if ultra else -54.))<.05,"day returns after night")
 	print("ULTRA_ART tier=",tier," ",checks-fails,"/",checks," distant_instances=",enabled," existing_batches=",old," trees_all_far_tri=",f.stats.triangles_far_all)
 	g.queue_free();await frames(3);quit(0 if fails==0 else 1)
+
+func seg(p:Vector2,a:Array,b:Array)->float:
+	return p.distance_to(Geometry2D.get_closest_point_to_segment(p,Vector2(a[0],a[1]),Vector2(b[0],b[1])))

@@ -18,6 +18,8 @@ const CLAY := [Color("937158"),Color("a17152"),Color("9a7c63"),Color("a67e60")]
 var placements: Array[Dictionary] = []
 var _cells := {}
 var _arrival_edges := {}
+var ultra_verge_roots := PackedVector2Array()
+var ultra_verge_triangles := 0
 var _yard_gardens := {}
 var _mat := ShaderMaterial.new()
 var _v := PackedVector3Array()
@@ -165,6 +167,8 @@ func _reset(ground: Callable) -> void:
 	placements.clear()
 	_cells.clear()
 	_arrival_edges.clear()
+	ultra_verge_roots.clear()
+	ultra_verge_triangles = 0
 	_yard_gardens.clear()
 	_ground=ground
 	_mat.shader=FINISH
@@ -368,6 +372,8 @@ func _arrival_garden_edge(a:Vector2,b:Vector2,arbor:bool)->void:
 		_face(q0,q1,q2,q3,-inside,tone.darkened(.12),0.)
 		_face(q3,q2,q5,q4,Vector3.UP,tone,0.)
 		_face(q0,q3,q4,_soil_point(t,l,-.115,.009),-along,tone.darkened(.14),0.)
+	if is_inside_tree() and bool(get_viewport().get_meta(&"orom_ultra",false)):
+		_dry_toe(t, span, arbor)
 	if not arbor:return
 	# A shallow irregular strip of turned earth below the established vines.
 	# Fade from brown earth at the stems to the existing sand at its edges.
@@ -456,6 +462,54 @@ func _arrival_garden_edge(a:Vector2,b:Vector2,arbor:bool)->void:
 				_face(t*spine,t*tip,t*l,t*stem,Vector3.DOWN,col.darkened(.15),0.)
 				_face(t*stem,t*r,t*tip,t*spine,Vector3.DOWN,col.darkened(.19),0.)
 
+
+## Optional dry herb pockets on the two existing checked western masonry toes.
+## Width is below 0.88 m from the wall. No scatter on the roadway, gate or rill.
+## Opaque, two-sided folded geometry shares the existing cell/material/shadow.
+func _dry_toe(t:Transform3D,span:float,arbor:bool)->void:
+	var before:=_idx.size()
+	var rng:=RandomNumberGenerator.new();rng.seed=88319 if arbor else 28105
+	# Leave interruptions between colonies and at both ends for the entrances.
+	var pockets:=[-.27,-.06,.24] if arbor else [-.34,-.17,.08,.32]
+	for j in pockets.size():
+		var off:float=pockets[j]*span
+		for i in (4 if j%2==0 else 3):
+			var x:=off+rng.randf_range(-.23,.23)
+			var z:=rng.randf_range(-.57,-.37)
+			var base:=_soil_point(t,x,z,-.012)
+			ultra_verge_roots.append(Vector2(base.x,base.z))
+			# Muted basal growth with a few straw-coloured seed stems, not an irrigated lawn.
+			var scale:=rng.randf_range(.69,1.06)*(1.18 if i==0 else 1.)
+			for n in 9:
+				var angle:=TAU*n/9.+rng.randf_range(-.42,.42)
+				var dir:=Vector3(cos(angle),0.,sin(angle))
+				var side:=Vector3(-dir.z,0.,dir.x)
+				var foot:=base+dir*rng.randf_range(.016,.06)
+				var reach:=rng.randf_range(.10,.25)*scale
+				var h:=rng.randf_range(.19,.46)*scale
+				var mid:=foot+dir*.42*reach+Vector3.UP*h*.63
+				var tip:=foot+dir*reach+Vector3.UP*h*(.73 if n%3==0 else 1.)
+				var wid:=rng.randf_range(.013,.026)*scale
+				var col:=Color("6b7044").lerp(Color("a49963"),rng.randf_range(.03,.76))
+				var nrm:=(Vector3.UP*.45-dir*.82).normalized()
+				_face(foot-side*wid*.4,foot+side*wid*.4,mid+side*wid,mid-side*wid,nrm,col.darkened(.13),0.)
+				_face(mid-side*wid,mid+side*wid,tip+side*.002,tip-side*.002,nrm,col,0.)
+				# Flipped side, only on three outward blades per clump.
+				if n%3==0:
+					_face(tip-side*.002,tip+side*.002,mid+side*wid,mid-side*wid,-nrm,col.darkened(.08),0.)
+			if i==0 or i==2:
+				# A branching dry seed stalk: two crossed oat-like heads occupy only a few pixels.
+				var tilt:=Vector3(rng.randf_range(-.05,.05),0.,rng.randf_range(-.045,.045))
+				var tip:=base+tilt+Vector3.UP*.52*scale
+				var s:=t.basis.x*.008
+				_face(base-s,base+s,tip+s*.35,tip-s*.35,-t.basis.z,Color("9c8959"),0.)
+				for m in 4:
+					var axis:=t.basis.x*(1. if m%2 else -1.)
+					var q:=tip-Vector3.UP*(.028+m*.036)*scale
+					var end:=q+axis*.067*scale+Vector3.UP*.047*scale
+					var bend:=q.lerp(end,.55)
+					_face(q,bend-Vector3.UP*.010,end,bend+Vector3.UP*.012,-t.basis.z,Color("b3a274"),0.)
+	ultra_verge_triangles+=int((_idx.size()-before)/3)
 
 func _live_ground(q:Vector2,lift:float)->Vector3:
 	return Vector3(q.x,float(_ground.call(q.x,q.y))+lift,q.y)
