@@ -101,8 +101,15 @@ void fragment(){
 		}
 		soil=plot;
 		rough=.98;spec=.07;
+	}else if(style<.85 && hw<.15){
+		// Seasonal roadside runnel: silt dries back into the bank between damp pockets.
+		float wet=smoothstep(.34,.66,coarse.g*.63+broad.g*.37);
+		float hollow=1.-smoothstep(.10,.96,abs(x/hw+body*.60));
+		vec3 bed=vec3(.462,.404,.309)+vec3(1.,.94,.82)*(g*.63+stone*.16+body*.16+cloud*.16);
+		soil=mix(bed,vec3(.314,.283,.218)+vec3(g*.19+stone*.05),hollow*(.13+.81*wet));
+		rough=.96-.11*wet*hollow; spec=.08;
 	}else if(style<.85){
-		// Shallow silt-fringed rill.
+		// Wider transverse rill retains the existing water treatment.
 		float bank=smoothstep(.40,1.01,edge+body*.65);
 		float ripple=sin(physical_uv.y*7.3+x*11.+body*3.)*oblique;
 		soil=mix(vec3(.276,.346,.298),vec3(.39,.359,.267),bank);
