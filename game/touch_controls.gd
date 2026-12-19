@@ -311,6 +311,9 @@ func _process(delta: float) -> void:
 				feedback.erase(action)
 		queue_redraw()
 
+func _action_chrome(_action:StringName)->bool:
+	return true
+
 func _draw() -> void:
 	if not enabled or not hud_visible:
 		return
@@ -337,6 +340,7 @@ func _draw() -> void:
 			continue
 		var c: Vector2 = centers[action]
 		var r := (27.0 if action in [&"settings", &"camera", &"phone"] else 36.0) * f
+		if not _action_chrome(action):continue
 		draw_circle(c, r, Color(0.62, 0.76, 0.70, 0.36) if feedback.has(action) else glass)
 		draw_arc(c, r, 0, TAU, 36, Color(0.95, 0.96, 0.90, 0.22), f, true)
 		_draw_icon(action, c, f, ink)

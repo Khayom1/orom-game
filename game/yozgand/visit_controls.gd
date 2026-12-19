@@ -1,19 +1,67 @@
 extends "res://game/touch_controls.gd"
 ## Old optional visits remain isolated; the primary district has its own handset.
 var has_handset:=false
+var prop_available:=false
+var prop_equipped:=false
+var prop_ready:=false
+var prop_charges:=0
+var prop_reloading:=false
+var prop_aimed:=false
+var _prop_taps:Dictionary={}
+
+func set_prop_hud(available:bool,equipped:bool,ready:bool,count:int,reloading:bool,aimed:bool)->void:
+	if prop_available==available and prop_equipped==equipped and prop_ready==ready and prop_charges==count and prop_reloading==reloading and prop_aimed==aimed:return
+	prop_available=available;prop_equipped=equipped;prop_ready=ready;prop_charges=count;prop_reloading=reloading;prop_aimed=aimed
+	queue_redraw()
+
 func action_centers() -> Dictionary:
 	var shown := super.action_centers()
 	shown.erase(&"settings")
 	if not has_handset:shown.erase(&"phone")
+	if prop_available and not menu_open and not vehicle_mode and not phone_focus and hud_visible:
+		var f:=control_scale()
+		var screen:=viewport_size()
+		shown[&"prop_icon"]=Vector2(screen.x-41.0*f,56.0*f)
+		if prop_ready:
+			shown[&"prop_use"]=Vector2(screen.x-202.0*f,screen.y-94.0*f)
+			shown[&"prop_aim"]=Vector2(screen.x-303.0*f,screen.y-94.0*f)
+			shown[&"prop_refill"]=Vector2(screen.x-47.0*f,122.0*f)
 	return shown
 
+func _action_chrome(action:StringName)->bool:
+	return action!=&"prop_refill" # Reload is the small ammo text, not a third button.
+
+func _action_at(at:Vector2)->StringName:
+	var hit:=super._action_at(at)
+	if hit==&"prop_refill":
+		var f:=control_scale()
+		var center:Vector2=action_centers()[hit]
+		if not Rect2(center-Vector2(37,17)*f,Vector2(74,34)*f).has_point(at):return &""
+	return hit
+
 func _begin_action(action: StringName, owner: int) -> void:
+	# A tap must end on its own icon. An incoming drag or Android cancellation
+	# cannot accidentally equip/use it. No keyboard/global automatic equip.
+	if action in [&"prop_icon",&"prop_use",&"prop_aim",&"prop_refill"]:
+		_prop_taps[owner]=action
+		return
 	# A district door selects its seat with a single ordinary tap.
 	# The separately archived coastline retains its hold-to-open menu.
 	if action == &"context" and context_action in [&"vehicle_enter",&"district_vehicle_enter"]:
 		_activate(action)
 		return
 	super._begin_action(action, owner)
+
+func _release_finger(index:int,canceled:bool=false)->void:
+	var action:StringName=_prop_taps.get(index,&"")
+	_prop_taps.erase(index)
+	super._release_finger(index,canceled)
+	if not canceled and not action.is_empty() and enabled and hud_visible and not menu_open and action_centers().has(action):
+		_activate(action)
+
+func reset_input()->void:
+	_prop_taps.clear()
+	super.reset_input()
 
 func _in_move_region(at: Vector2) -> bool:
 	return not (vehicle_mode and not driver_controls) and super._in_move_region(at)
@@ -24,6 +72,21 @@ func _activate(action: StringName) -> void:
 	super._activate(action)
 
 func _draw_icon(action: StringName, c: Vector2, s: float, ink: Color) -> void:
+	match action:
+		&"prop_icon":
+			_path(c,s,ink,[Vector2(-16,-9),Vector2(13,-9),Vector2(16,-5),Vector2(14,0),Vector2(-1,0),Vector2(-4,12),Vector2(-12,11),Vector2(-9,0),Vector2(-16,0),Vector2(-16,-9)])
+			return
+		&"prop_use":
+			draw_arc(c,11*s,0,TAU,24,ink,2*s,true)
+			draw_circle(c,3*s,ink)
+			_prop_caption(c,s,"Тир")
+			return
+		&"prop_aim":
+			for direction in [Vector2.UP,Vector2.LEFT,Vector2.DOWN,Vector2.RIGHT]:
+				draw_line(c+direction*6*s,c+direction*15*s,ink,2*s,true)
+			draw_circle(c,2*s,Color("#ffe4a5") if prop_aimed else ink)
+			_prop_caption(c,s,"Нишонгирӣ")
+			return
 	if action==&"context" and context_icon=="vehicle_door":
 		var body:=PackedVector2Array([c+Vector2(-14,13)*s,c+Vector2(-14,-4)*s,c+Vector2(-7,-14)*s,c+Vector2(9,-14)*s,c+Vector2(15,-4)*s,c+Vector2(15,13)*s,c+Vector2(-14,13)*s])
 		draw_polyline(body,ink,2.2*s,true)
@@ -32,14 +95,36 @@ func _draw_icon(action: StringName, c: Vector2, s: float, ink: Color) -> void:
 		return
 	super._draw_icon(action,c,s,ink)
 
+func _prop_caption(c:Vector2,f:float,title:String)->void:
+	var pos:=c+Vector2(-50,52)*f
+	draw_string_outline(ThemeDB.fallback_font,pos,title,HORIZONTAL_ALIGNMENT_CENTER,100*f,maxi(11,roundi(14*f)),3,Color("#162025"))
+	draw_string(ThemeDB.fallback_font,pos,title,HORIZONTAL_ALIGNMENT_CENTER,100*f,maxi(11,roundi(14*f)),Color("#f4ead7"))
+
 var menu_open := false
 
 func _input(event: InputEvent) -> void:
-	if not menu_open: super._input(event)
+	if menu_open:return
+	if not _prop_taps.is_empty():
+		if event is InputEventScreenTouch or event is InputEventScreenDrag:
+			if _prop_taps.has(event.index) and _action_at(event.position)!=_prop_taps[event.index]:_prop_taps.erase(event.index)
+		elif event is InputEventMouseButton or event is InputEventMouseMotion:
+			if event.device!=InputEvent.DEVICE_ID_EMULATION and _prop_taps.has(-2) and _action_at(event.position)!=_prop_taps[-2]:_prop_taps.erase(-2)
+	super._input(event)
 
 func _draw() -> void:
 	if menu_open:return
 	super._draw()
+	if enabled and hud_visible and prop_available and prop_equipped:
+		var k:=control_scale()
+		var size_px:=maxi(12,roundi(17*k))
+		var at:=Vector2(viewport_size().x-92*k,127*k)
+		var label:="↻  ∞" if prop_reloading else "%d  ∞"%prop_charges
+		draw_string_outline(ThemeDB.fallback_font,at,label,HORIZONTAL_ALIGNMENT_CENTER,90*k,size_px,3,Color("#112024"))
+		draw_string(ThemeDB.fallback_font,at,label,HORIZONTAL_ALIGNMENT_CENTER,90*k,size_px,Color("#fff4cf"))
+		if prop_ready and prop_aimed:
+			var center:=viewport_size()*.5
+			draw_circle(center,2.7*k,Color("#151b1f"))
+			draw_circle(center,1.4*k,Color("#f4ead7"))
 	if enabled and hud_visible and context_icon=="vehicle_door" and not context_label.is_empty() and not vehicle_mode:
 		var centers:=action_centers()
 		if centers.has(&"context"):

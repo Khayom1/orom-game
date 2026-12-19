@@ -16,6 +16,7 @@ var district_sound: Node
 var primary := false
 var lan_role:=""
 var lan_car_slot:=-1
+var sidearm: Node
 var handset: Node
 var district_map: Control
 var game: Node3D
@@ -346,6 +347,11 @@ func _open(source: PackedScene) -> void:
 		world.add_child(fleet)
 		fleet.setup(self,world,visitor,visit_controls,layer_ui)
 		if is_instance_valid(light_preview):fleet.occupant_changed.connect(light_preview.set_vehicle_aboard)
+		if lan_role.is_empty():
+			sidearm=preload("res://game/yozgand/district_sidearm.gd").new()
+			sidearm.name="SoloHandheldController"
+			viewport.add_child(sidearm)
+			sidearm.setup(self)
 		_setup_district_sound(light_preview)
 		if game.mobile_startup_profile and _quality() > 0:
 			_frame_guard = preload("res://game/yozgand/android_frame_guard.gd").new()
@@ -558,6 +564,7 @@ func _set_clean_view(value: bool) -> void:
 	_refresh_visit_hud()
 
 func _refresh_visit_hud() -> void:
+	if is_instance_valid(sidearm):sidearm.refresh_availability()
 	menu_button.visible = visit_controls.hud_visible
 	menu_button.text = "×" if options_panel.visible else "⋯"
 	var map_open:bool=is_instance_valid(district_map) and district_map.is_large_open()
@@ -590,6 +597,7 @@ func _input(event: InputEvent) -> void:
 
 func _physics_process(_delta: float) -> void:
 	if not active(): return
+	if is_instance_valid(sidearm):sidearm.refresh_availability()
 	if is_instance_valid(visit_drive) and (not is_instance_valid(fleet) or not fleet.aboard):
 		visit_drive.tick(_delta)
 	if is_instance_valid(fleet):
@@ -611,10 +619,13 @@ func _suspend_main_world() -> void:
 
 func _action(action: StringName) -> void:
 	if is_instance_valid(district_map) and district_map.is_large_open():return
+	if is_instance_valid(sidearm) and sidearm.input_action(action):return
 	# Drawing and looking at the phone are deliberately different actions.
 	if is_instance_valid(handset):
 		if action==&"phone":
+			if is_instance_valid(sidearm) and sidearm.phase!=0:sidearm.interrupt()
 			handset.toggle()
+			if is_instance_valid(sidearm):sidearm.refresh_availability()
 			return
 		if action==&"camera" and handset.is_out():
 			handset.toggle_view()
@@ -701,6 +712,7 @@ func _notification(what: int) -> void:
 		_: return
 	if _frame_guard != null: _frame_guard.interrupt()
 	if not active(): return
+	if is_instance_valid(sidearm):sidearm.refresh_availability()
 	if _app_paused or not _app_focused:
 		visitor.reset_motion()
 		if is_instance_valid(visit_drive): visit_drive.pause_inputs()
