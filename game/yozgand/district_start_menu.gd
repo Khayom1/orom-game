@@ -42,7 +42,8 @@ func _ready() -> void:
 		var persisted_quality: int = int(saved.get_value("menu", "quality", 1 if mobile_startup_profile else 2))
 		# The prior Android build could write desktop High without an explicit
 		# graphics choice. Migrate only that legacy Android graphics value.
-		if mobile_startup_profile and int(saved.get_value("menu", "mobile_quality_version", 0))<1:persisted_quality=1
+		if mobile_startup_profile and int(saved.get_value("menu", "mobile_quality_version", 0)) < 1:
+			persisted_quality = mini(persisted_quality, 1)
 		set_settings({
 			"audio_enabled": saved.get_value("menu", "audio_enabled", true),
 			"master_volume": saved.get_value("menu", "master_volume", 1.0),

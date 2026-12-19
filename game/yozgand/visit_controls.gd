@@ -4,7 +4,7 @@ var has_handset:=false
 func action_centers() -> Dictionary:
 	var shown := super.action_centers()
 	shown.erase(&"settings")
-	if not has_handset or vehicle_mode:shown.erase(&"phone")
+	if not has_handset:shown.erase(&"phone")
 	return shown
 
 func _begin_action(action: StringName, owner: int) -> void:
@@ -19,7 +19,7 @@ func _in_move_region(at: Vector2) -> bool:
 	return not (vehicle_mode and not driver_controls) and super._in_move_region(at)
 
 func _activate(action: StringName) -> void:
-	if vehicle_mode and not driver_controls and action in [&"accelerate",&"brake",&"reverse",&"horn",&"lights",&"phone"]:
+	if vehicle_mode and not driver_controls and action in [&"accelerate",&"brake",&"reverse",&"horn",&"lights"]:
 		return
 	super._activate(action)
 

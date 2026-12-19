@@ -88,7 +88,7 @@ const DETAIL_CACHE_TAIL_S:=4.0
 var _lod_elapsed:=0.075
 var _visual_clock:=0.0
 var _detail_until:Dictionary={}
-var _shared_detail_at:=0.0
+var _shared_detail_at:Dictionary={} # last use of each premium family
 var detail_promotions:=0
 var detail_releases:=0
 
@@ -143,9 +143,9 @@ func tick(delta:float,legacy:Node)->void:
 		else:
 			# Remote chassis is a frozen visual proxy, never driven here.
 			# Keep the authored feet/hips attached to the moving seat.
-			if is_friend_passenger():
+			if is_friend_passenger() or actor.avatar.held_pose_update.is_valid():
 				_sync_seat(delta,true)
-				_remember_passenger_exit()
+			if is_friend_passenger():_remember_passenger_exit()
 			_update_camera(delta)
 	elif (not is_instance_valid(legacy) or not legacy.aboard and legacy._phase>=2):
 		_update_near(is_instance_valid(legacy))
@@ -291,12 +291,13 @@ func _update_visible_detail()->void:
 		if best.has_near_visual():detail_promotions+=1
 	for car:RigidBody3D in cars:
 		if car.has_near_visual():
-			_shared_detail_at=_visual_clock
-			return
-	# A brief shared cache is cheaper than decoding on every quick left/right
-	# glance. It contains no scene-tree instances and is bounded to the two active families.
-	if visual!=null and _visual_clock-_shared_detail_at>DETAIL_CACHE_TAIL_S:
-		visual.discard_premium_detail_cache()
+			_shared_detail_at[car.model_key]=_visual_clock
+	# Keep a short grace for turning back; driving an Opel must not retain a
+	# full Corolla PackedScene indefinitely (and vice versa).
+	for family:String in _shared_detail_at.keys():
+		if _visual_clock-float(_shared_detail_at[family])>DETAIL_CACHE_TAIL_S:
+			visual.discard_premium_detail_cache(family)
+			_shared_detail_at.erase(family)
 
 func _ground(xz:Vector2,excluded:Array[RID]=[])->Dictionary:
 	var height:float=land.visit_floor_at(xz.x,xz.y)
@@ -665,9 +666,6 @@ func input_action(action:StringName)->bool:
 		_interior=not _interior
 		if not is_driver():actor.avatar.set_first_person(_interior)
 		return true
-	if action==&"phone":
-		_message("Барои истифодаи телефон аввал аз мошин фароед.")
-		return true
 	# Never let riding inputs fall through to on-foot actions or another chassis.
 	return action in [&"accelerate",&"brake",&"steer",&"reverse",&"horn",&"lights",&"jump",&"secondary",&"district_vehicle_enter",&"vehicle_enter"]
 
@@ -774,6 +772,7 @@ func _safe_exit(car:RigidBody3D,seat:int)->Dictionary:
 	return {"at":at,"door":chosen} if at.is_finite() else {}
 
 func _complete_leave(at:Vector3,chosen:int,notify_owner:=true)->void:
+	if is_instance_valid(session.handset):session.handset.pocket()
 	if is_driver():
 		current.request_control(0.,1.,0.,true,0.)
 		current.linear_velocity=Vector3.ZERO;current.angular_velocity=Vector3.ZERO
@@ -801,7 +800,7 @@ func _sync_seat(delta:float,snap:=false)->void:
 	actor.yaw=atan2(-forward.x,-forward.z)
 	actor.avatar.global_position=actor.global_position+current.global_basis*SEATED_VISUAL_OFFSET
 	if snap:actor.avatar.rotation.y=actor.yaw+PI
-	if is_driver():actor.avatar.update_motion(delta,Vector3.ZERO,true,false,true,actor.yaw,_interior)
+	if is_driver() or actor.avatar.held_pose_update.is_valid():actor.avatar.update_motion(delta,Vector3.ZERO,true,false,true,actor.yaw,_interior)
 
 func _drive(delta:float)->void:
 	if not is_driver():return
@@ -812,7 +811,7 @@ func _drive(delta:float)->void:
 	var floor_y:float=land.visit_floor_at(at.x,at.z)
 	var fallen:bool=(is_finite(floor_y) and at.y<floor_y-3.) or current.global_basis.y.dot(Vector3.UP)<.35
 	var axes:Vector3=controls.drive_input()
-	var brake:bool=_paused or controls.menu_open or not valid or fallen
+	var brake:bool=_paused or controls.menu_open or controls.phone_focus or not valid or fallen
 	if brake:axes=Vector3(0,0,1)
 	current.request_control(axes.x,axes.z,axes.y,brake,0.)
 	var grounded:int=0

@@ -106,7 +106,10 @@ func run()->void:
 	solo.pressed.emit()
 	await process_frame
 	await process_frame
-	await tick(12)
+	for _i in 1200:
+		await physics_frame
+		if is_instance_valid(current_scene.session) and is_instance_valid(current_scene.session.visitor) and current_scene.session.active():break
+	if not is_instance_valid(current_scene.session) or not is_instance_valid(current_scene.session.visitor):quit(2);return
 	var s:CanvasLayer=current_scene.session
 	if not is_instance_valid(s):quit(2);return
 	var actor:CharacterBody3D=s.visitor
@@ -124,6 +127,9 @@ func run()->void:
 	s.visit_controls.action_requested.emit(&"phone")
 	await tick(65)
 	var phone:Node3D=s.handset.phone
+	expect(not phone.focus_mode and not s.handset.focused_call_recipient(),"drawing for an incoming call cannot answer without explicit view")
+	s.visit_controls._activate(&"camera")
+	await tick(8)
 	var button:=phone.ui.find_child("DistrictPhoneAnswer",true,false) as Button
 	expect(is_instance_valid(button) and phone.focus_mode and phone.ui.current_app=="phone","accept button is on the physical phone",phone.ui.current_app)
 	if not is_instance_valid(button):quit(1);return

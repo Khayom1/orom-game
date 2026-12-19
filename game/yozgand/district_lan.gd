@@ -27,7 +27,9 @@ const Avatar = preload("res://game/character_visual.gd")
 const PhonePose = preload("res://game/phone.gd")
 const PhoneModel = preload("res://game/phone_model.gd")
 const PORT := 27842
-const VERSION := "orom-panj-yozgand/10"
+# Slot snapshots do not carry a vehicle family or seat geometry. Do not mix
+# the old three-Astra roster with two Astras and two Corollas in the same room.
+const VERSION := "orom-panj-yozgand/11"
 const RTCLink = preload("res://game/yozgand/district_webrtc_room.gd")
 const RoomProtocol = preload("res://game/yozgand/district_room_protocol.gd")
 const CODE_RESUME_PATH := "user://yozgand-panj-room-ticket.cfg"
@@ -59,7 +61,7 @@ var remote_actor:Node3D
 var remote_visual:Node3D
 var remote_ear_phone:Node3D
 var _remote_ear_mix:=0.0
-var _remote_ear_dt:=0.0
+var _public_handset_reader:Callable
 var received_snapshots := 0
 var voice:Node
 var call_state := "idle"
@@ -277,7 +279,7 @@ func leave() -> void:
 	local_slot=-1;_group_epoch=0;_next_roster_repair=0;_roster_repairs=0
 	_guest_condition.clear();_resume_condition.clear()
 	_guest_endpoint="";_departing=false;_departure_max=0
-	_handset_answer_gate=Callable()
+	_handset_answer_gate=Callable();_public_handset_reader=Callable()
 	role=""; phase="idle"; _bound_address=""
 	_mounted=false
 	_world=null; _actor=null; _fleet=null
@@ -308,7 +310,7 @@ func _drop_peer() -> void:
 			row.actor.hide();row.actor.queue_free()
 	_avatars.clear()
 	_voice_presence=false
-	remote_actor=null; remote_visual=null; remote_ear_phone=null; _remote_ear_mix=0.0; _remote_ear_dt=0.0
+	remote_actor=null; remote_visual=null; remote_ear_phone=null; _remote_ear_mix=0.0
 	if is_instance_valid(_fleet) and _fleet.has_method("clear_peer_car_state"):
 		_fleet.clear_peer_car_state()
 	if was_live:peer_presence_changed.emit(false)
@@ -512,18 +514,17 @@ func _set_roster(epochs:Vector3i)->void:
 		_world.add_child(actor)
 		var vis:=Avatar.new();vis.name="AuthoredFriendHuman";vis.model_index=PLAYER_MODEL
 		actor.add_child(vis)
-		_avatars[slot]={"actor":actor,"visual":vis,"seq":-1,"ms":-1,"goal":Vector3.ZERO,"velocity":Vector3.ZERO,"yaw":0.,"flags":0}
+		_avatars[slot]={"actor":actor,"visual":vis,"seq":-1,"ms":-1,"goal":Vector3.ZERO,"velocity":Vector3.ZERO,"yaw":0.,"flags":0,"handset":null,"shutter":null,"draw":0.0,"ear":0.0,"aim":0.0,"dt":0.0}
+		vis.phone_ear_pose_update=_remote_phone_frame.bind(slot)
 	var primary:=0 if role=="guest" else (1 if _avatars.has(1) else 2)
 	var old_actor:=remote_actor
 	if _avatars.has(primary):
 		remote_actor=_avatars[primary].actor;remote_visual=_avatars[primary].visual
-		remote_visual.phone_ear_pose_update=_remote_phone_frame
 		_friend=1 if role=="guest" else _link_for(primary)
 	else:
 		remote_actor=null;remote_visual=null;_friend=0
 	if old_actor!=remote_actor:
 		remote_ear_phone=null;_remote_ear_mix=0.;_rx_seq=-1;_rx_time=-1;_goal=Vector3.ZERO;_flags=0
-		if is_instance_valid(old_actor) and old_actor.get_child_count()>0:old_actor.get_child(0).phone_ear_pose_update=Callable()
 	_peer_live=not _avatars.is_empty();_tx_time=INTERVAL;_car_tx_ms=-1
 	var ready:=phone_ready()
 	if ready!=_voice_presence or old_actor!=remote_actor:
@@ -571,31 +572,66 @@ func _process(delta:float) -> void:
 		var anchored:=passenger.origin.is_finite()
 		row.actor.global_position=passenger.origin if anchored else row.actor.global_position.lerp(row.goal,alpha)
 		var motion:Vector3=row.velocity if now-row.ms<400 else Vector3.ZERO
-		if row.actor==remote_actor:_remote_ear_dt=delta
+		row.dt=minf(delta,.1)
 		var yaw:float=passenger.basis.get_euler().y if anchored else row.yaw
 		row.visual.call("update_motion",delta,Vector3.ZERO if anchored else motion,bool(row.flags&1),bool(row.flags&2),bool(row.flags&4),yaw,false)
 
-func _remote_phone_frame()->void:
-	# Same accepted call already exists on both peers; do not send an extra
-	# pose RPC or instantiate the far player's UI, camera or microphone.
-	var at_ear:=call_state=="active" and not bool(_flags&10)
-	if not at_ear and not is_instance_valid(remote_ear_phone):return
-	if not is_instance_valid(remote_ear_phone):
-		remote_ear_phone=Node3D.new()
-		remote_ear_phone.name="PeerCallHandset"
-		remote_actor.add_child(remote_ear_phone)
-		PhoneModel.build(remote_ear_phone)
-	if not at_ear and _remote_ear_mix<=0.0:return
-	_remote_ear_mix=move_toward(_remote_ear_mix,1.0 if at_ear else 0.0,minf(_remote_ear_dt,0.1)/.32)
-	var xform:Transform3D=PhonePose.ear_phone_transform(remote_visual)
-	var lowered:Vector3=remote_visual.global_position+remote_visual.global_basis*Vector3(-.15,1.04,.26)
-	xform.origin=lowered.lerp(xform.origin,smoothstep(0.0,1.0,_remote_ear_mix))
-	remote_ear_phone.global_transform=xform
-	remote_ear_phone.visible=_remote_ear_mix>.01
-	var grip:=xform*PhoneModel.player_grip_frame(true)
-	remote_visual.set_phone_ear_blend(_remote_ear_mix)
-	remote_visual.set_phone_pose(grip*PhoneModel.GRIP_OFFSET,_remote_ear_mix,grip.basis,true)
+func set_public_handset_reader(reader:Callable)->void:
+	_public_handset_reader=reader
 
+func _remote_phone_frame(slot:int)->void:
+	# All slots, including non-primary guests. Only a generic prop is replicated.
+	if not _avatars.has(slot):return
+	var row:Dictionary=_avatars[slot]
+	var now:=Time.get_ticks_msec()
+	var mode:int=(int(row.flags)>>5) if row.seq>=0 and now-int(row.ms)<1200 else PhonePose.PUBLIC_POCKET
+	if mode==PhonePose.PUBLIC_SHUTTER and now-int(row.ms)>350:mode=PhonePose.PUBLIC_AIM
+	if mode==PhonePose.PUBLIC_POCKET and float(row.draw)<=0.:return
+	var vis:Node3D=row.visual
+	var dt:float=row.dt
+	row.draw=move_toward(float(row.draw),1.0 if mode!=PhonePose.PUBLIC_POCKET else 0.0,dt/.46)
+	row.ear=move_toward(float(row.ear),1.0 if mode==PhonePose.PUBLIC_EAR else 0.0,dt/.35)
+	row.aim=move_toward(float(row.aim),1.0 if mode>=PhonePose.PUBLIC_AIM else 0.0,dt/.20)
+	if not is_instance_valid(row.handset):
+		var prop:=Node3D.new()
+		prop.name="PeerHandset";row.actor.add_child(prop);row.handset=prop
+		PhoneModel.build(prop) # no screen texture, viewport, microphone, UI, or owner data
+		for mesh:MeshInstance3D in prop.find_children("*","MeshInstance3D",true,false):
+			mesh.layers=1 # remote props can appear in other players' photos
+		var cue:=MeshInstance3D.new();cue.name="ShutterGlint"
+		var disc:=QuadMesh.new();disc.size=Vector2(.009,.009)
+		var material:=StandardMaterial3D.new()
+		material.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
+		material.albedo_color=Color(1,.94,.78)
+		disc.material=material;cue.mesh=disc;cue.rotation.y=PI
+		cue.position=Vector3(-.008,.043,-.0049);cue.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		prop.add_child(cue);row.shutter=cue
+	var model:Node3D=row.handset
+	var facing:=Basis(Vector3.UP,vis.global_rotation.y-PI)
+	var ease:=smoothstep(.35,1.,float(row.draw))
+	var pocket:=Vector3(.21,.98,-.06);var held:=Vector3(.14,1.40,-.31)
+	var seated:=bool(int(row.flags)&1)
+	# An in-car avatar is transmitted at the authored seat rig, not foot/world origin.
+	if seated:
+		var head:Transform3D=vis.phone_head_frame()
+		pocket=facing.inverse()*(head.origin-vis.global_position)+Vector3(.19,-.40,-.06)
+		held=facing.inverse()*(head.origin-vis.global_position)+Vector3(.115,-.17,-.27)
+	held+=Vector3(-.015,.065,-.055)*float(row.aim)
+	var chest:=Transform3D(facing*Basis(Vector3.UP,-.27*ease)*Basis(Vector3.RIGHT,lerpf(-.90,-.58+.17*float(row.aim),ease))*Basis(Vector3.FORWARD,lerpf(-.36,.015,ease)),vis.global_position+facing*pocket.lerp(held,ease))
+	var world:=chest
+	if float(row.ear)>0.:
+		var ear:=PhonePose.ear_phone_transform(vis)
+		var t:=smoothstep(0.,1.,float(row.ear))*ease
+		world=chest.interpolate_with(ear,t)
+		world.origin-=ear.basis.z*.077*sin(t*PI)
+	model.global_transform=world;model.visible=ease>.006
+	row.shutter.visible=mode==PhonePose.PUBLIC_SHUTTER and model.visible
+	var grip:=world*PhoneModel.player_grip_frame(true)
+	vis.set_phone_ear_blend(float(row.ear))
+	vis.set_phone_pose(grip*PhoneModel.GRIP_OFFSET,smoothstep(0.,.40,float(row.draw)),grip.basis,true)
+	# Backward-compatible inspection of the primary friend's call animation.
+	if row.actor==remote_actor:
+		remote_ear_phone=model;_remote_ear_mix=float(row.ear)
 
 func _send_state() -> void:
 	if not _actor.global_position.is_finite(): return
@@ -615,6 +651,7 @@ func _send_state() -> void:
 		facing=float(_actor.get("yaw"))
 	var passenger:bool=in_car and is_instance_valid(_fleet) and _fleet.is_friend_passenger()
 	var flags:=int(sitting or in_car) | (int(water)<<1) | (int(_actor.is_on_floor() or in_car)<<2) | (int(in_car)<<3) | (int(passenger)<<4)
+	if _public_handset_reader.is_valid():flags|=clampi(int(_public_handset_reader.call()),0,PhonePose.PUBLIC_SHUTTER)<<5
 	_tx_seq+=1
 	if role=="host":_relay_pose(0,_tx_seq,p,facing,v,flags)
 	else:
@@ -648,7 +685,7 @@ func _host_pose(slot:int,epoch:int,seq:int,p:Vector3,yaw:float,v:Vector3,flags:i
 
 func _pose_valid(p:Vector3,yaw:float,v:Vector3,flags:int)->bool:
 	if not p.is_finite() or not v.is_finite() or not is_finite(yaw) or not is_instance_valid(_world):return false
-	if absf(p.x)>20000.0 or absf(p.z)>20000.0 or absf(p.y)>4000.0 or v.length_squared()>22500.0 or flags<0 or flags>31 or ((flags&16)!=0 and (flags&8)==0):return false
+	if absf(p.x)>20000.0 or absf(p.z)>20000.0 or absf(p.y)>4000.0 or v.length_squared()>22500.0 or flags<0 or (flags>>5)>PhonePose.PUBLIC_SHUTTER or ((flags&16)!=0 and (flags&8)==0):return false
 	return not _world.has_method("valid_visit_position") or _world.valid_visit_position(p)
 
 func _accept_pose_slot(slot:int,seq:int,p:Vector3,yaw:float,v:Vector3,flags:int)->void:

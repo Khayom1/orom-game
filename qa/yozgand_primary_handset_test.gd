@@ -26,7 +26,10 @@ func go()->void:
 	solo.pressed.emit()
 	await process_frame
 	await process_frame
-	await ticks(4)
+	for _i in 1200:
+		await physics_frame
+		if is_instance_valid(current_scene.session) and is_instance_valid(current_scene.session.visitor) and current_scene.session.active():break
+	if not is_instance_valid(current_scene.session) or not is_instance_valid(current_scene.session.visitor):quit(2);return
 	var game:=current_scene as Node3D
 	if game==null or not is_instance_valid(game.get("session")):quit(2);return
 	var s:CanvasLayer=game.session
@@ -43,6 +46,9 @@ func go()->void:
 	var ph:Node3D=s.handset.phone
 	if ph==null:quit(2);return
 	check(ph.is_open and ph.model.visible and ph.screen_mesh.mesh!=null,"real 3D handset")
+	check(not ph.focus_mode and s.viewport.get_camera_3d()==s.visitor.camera,"drawing alone leaves walking camera unchanged")
+	s.visit_controls._activate(&"camera")
+	await ticks(8)
 	check(ph.focus_mode and s.viewport.get_camera_3d()==ph.focus_camera,"focus camera after physical grip")
 	check(ph.camera_viewport.world_3d==s.viewport.world_3d,"camera sees district not coast")
 	check(ph.store.root=="user://qa-primary-handset","isolated media path")

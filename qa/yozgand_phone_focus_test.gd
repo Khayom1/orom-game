@@ -67,6 +67,9 @@ func run()->void:
 		expect(s.viewport.get_camera_3d()==actor.camera and not p.focus_mode,prefix+" no premature camera switch during lift")
 		if not first_person:capture(s.viewport,"phone-lift")
 		await tick(48)
+		expect(not p.focus_mode and s.viewport.get_camera_3d()==actor.camera,prefix+" fully drawn without changing viewpoint")
+		s.visit_controls._activate(&"camera")
+		await tick(8)
 		expect(p.focus_mode and s.viewport.get_camera_3d()==p.focus_camera,prefix+" native phone camera enters")
 		expect(layer_config(a,p),prefix+" display sees only local arms; selfie sees full local body")
 		var full:Skeleton3D=a.skeleton

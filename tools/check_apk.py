@@ -5,6 +5,7 @@ import hashlib
 import json
 import re
 from pathlib import Path
+from collections import Counter
 from zipfile import ZipFile
 
 
@@ -130,8 +131,58 @@ def inspect_notices(apk: ZipFile) -> list[dict]:
     return notices
 
 
+def inspect_district_fleet(apk: ZipFile, abi: str, root: Path) -> dict:
+    """Compare shipped 0.5.8 fleet assets with the checkout used to build it."""
+    expected = {"opel_astra_g": 2, "toyota_corolla_s_2012": 2}
+    names = set(apk.namelist())
+
+    def checked(source: str) -> bytes:
+        member = "assets/" + source
+        if apk.namelist().count(member) != 1:
+            raise ValueError("Missing or duplicate district resource: " + source)
+        actual = apk.read(member)
+        if actual != (root / source).read_bytes():
+            raise ValueError("Wrong or stale district resource: " + source)
+        return actual
+
+    roster = json.loads(checked("game/yozgand/district_fleet_roster.json"))["vehicles"]
+    if Counter(row["model_key"] for row in roster) != expected or len({row["instance_id"] for row in roster}) != 4:
+        raise ValueError("Wrong district fleet or repeated vehicle ID")
+    bank = "assets/yozgand_fleet/"
+    idx = json.loads(checked(bank + "art_index.json"))["models"]
+    if set(idx) != set(expected):
+        raise ValueError("Wrong district art families")
+    packs = set()
+    for family, prefix in (("opel_astra_g", "astra"), ("toyota_corolla_s_2012", "corolla")):
+        for n, lod in ((1, "premium_near"), (2, "premium_far")):
+            entry = idx[family]["files"][lod]
+            source = bank + prefix + "_lod" + str(n) + ".orom"
+            if source != bank + entry["file"] or len(checked(source)) != entry["packed"]:
+                raise ValueError("Missing or incorrect LOD: " + source)
+            packs.add("assets/" + source)
+    if {member for member in names if member.startswith("assets/" + bank) and member.endswith(".orom")} != packs:
+        raise ValueError("A retired district vehicle model was included")
+    # Compiled scene resources may be redirected by Godot. Follow that remap to
+    # the actual compiled file, not just the scene entry's name in the APK.
+    scene = "assets/game/yozgand/district_main.tscn"
+    if scene not in names:
+        remap = apk.read(scene + ".remap").decode("utf-8-sig")
+        target = re.search(r'^path="res://([^"]+)"', remap, re.MULTILINE)
+        if target is None or "assets/" + target[1] not in names:
+            raise ValueError("Missing compiled district launch scene")
+    ext = "assets/addons/webrtc_native/webrtc_native.gdextension"
+    if ext not in names:
+        raise ValueError("Missing WebRTC extension descriptor")
+    platform_dir = "lib/" + abi + "/"
+    plugins = [n for n in names if n.startswith(platform_dir) and "webrtc_native" in n and n.endswith(".so")]
+    if len(plugins) != 1:
+        raise ValueError("Missing or duplicated WebRTC native library for " + abi)
+    return {"fleet": expected, "shared_packs": sorted(packs), "webrtc_library": plugins[0],
+            "scope": "APK resource inspection only, not a phone launch or internet connection"}
+
+
 def inspect_apk(path: Path, expected_abi: str = "arm64-v8a", require_notices: bool = False,
-                source_commit: str | None = None, require_android_test: bool = False) -> dict:
+                source_commit: str | None = None, require_android_test: bool = False, require_district_fleet: bool = False) -> dict:
     with ZipFile(path) as apk:
         corrupted = apk.testzip()
         if corrupted is not None:
@@ -181,6 +232,7 @@ def inspect_apk(path: Path, expected_abi: str = "arm64-v8a", require_notices: bo
                 raise ValueError("QA APK must embed exact '-- --android-test' user arguments; exported launcher extras are ignored")
         elif "--android-test" in command_line:
             raise ValueError("Delivered APK must not embed Android QA diagnostics arguments")
+        district = inspect_district_fleet(apk, expected_abi, Path(__file__).resolve().parents[1]) if require_district_fleet else None
         notices = inspect_notices(apk) if require_notices else []
         if require_notices and not imported_textures:
             raise ValueError("No actual Godot4 imported textures in delivered game")
@@ -198,6 +250,7 @@ def inspect_apk(path: Path, expected_abi: str = "arm64-v8a", require_notices: bo
                 raise ValueError("Packaged build identity lacks version or development status")
     return {
         "file": path.name,
+        "district_fleet": district,
         "abi": expected_abi,
         "bytes": path.stat().st_size,
         "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
@@ -225,8 +278,10 @@ def main() -> None:
     parser.add_argument("--source-commit", help="Require matching full Git SHA inside the actual APK")
     parser.add_argument("--require-android-test", action="store_true",
                         help="Require trusted '-- --android-test' arguments in the disposable x86_64 QA APK")
+    parser.add_argument("--require-district-fleet", action="store_true",
+                        help="Validate the 0.5.8 mixed fleet, game launch scene, and native transport in the installed ABI")
     args = parser.parse_args()
-    result = inspect_apk(args.apk, args.abi, args.require_notices, args.source_commit, args.require_android_test)
+    result = inspect_apk(args.apk, args.abi, args.require_notices, args.source_commit, args.require_android_test, args.require_district_fleet)
     if args.report:
         args.report.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     print(f"Native {args.abi} APK verified: {result['bytes'] / 1024**2:.1f} MiB")

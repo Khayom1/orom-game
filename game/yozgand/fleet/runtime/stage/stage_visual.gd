@@ -240,8 +240,7 @@ func set_far(parts: Dictionary, far: bool) -> bool:
 	_release(parts.near if far else parts.far)
 	return true
 
-func discard_premium_detail_cache() -> void:
-	# Called only when no district car retains its full visual. Far assets stay cached.
-	_cache.erase(ASTRA + "/premium_near")
-	_cache.erase(COROLLA + "/premium_near")
-	_paint_cache.clear()
+func discard_premium_detail_cache(model: String) -> void:
+	# The other family's wheels, cabin and distant models remain intact.
+	_cache.erase(model + "/premium_near")
+	if model==ASTRA:_paint_cache.clear()

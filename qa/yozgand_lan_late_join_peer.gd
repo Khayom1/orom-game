@@ -208,6 +208,8 @@ func phone_address() -> bool:
 	var centers: Dictionary=s.visit_controls.action_centers()
 	if not centers.has(&"phone"):return false
 	await touch(centers[&"phone"])
+	if not s.visit_controls.action_centers().has(&"camera"):return false
+	await touch(s.visit_controls.action_centers()[&"camera"])
 	if not await wait_for(func()->bool:return is_instance_valid(s.handset.phone) and s.handset.phone.focus_mode,8.):return false
 	var phone: Node3D=s.handset.phone
 	var app := phone.ui.find_child("DistrictPhoneHomeApp",true,false) as BaseButton

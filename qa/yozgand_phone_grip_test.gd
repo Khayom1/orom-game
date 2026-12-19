@@ -99,6 +99,9 @@ func check_transition(s:CanvasLayer,actor:CharacterBody3D,opening:bool,label:Str
 	var gameplay_seen:=false
 	var phone_seen:=false
 	for i in 80:
+		if opening and i==45:
+			expect(not phone_seen and gameplay_seen,label+" fully raised without taking player camera")
+			expect(await action(s,&"camera"),label+" explicit viewpoint button")
 		await tick(1)
 		# Sample camera state after player/handset pose updates for this tick.
 		await process_frame

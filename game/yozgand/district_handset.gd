@@ -30,6 +30,8 @@ func setup(owner:CanvasLayer,player:CharacterBody3D,land:Node3D,input:Control,pa
 	if is_instance_valid(voice):
 		_voice=voice
 		_voice.set_handset_answer_gate(focused_call_recipient)
+		if _voice.has_method("set_public_handset_reader"):
+			_voice.set_public_handset_reader(public_handset_pose)
 		_build_voice_hud()
 		_voice.peer_presence_changed.connect(_voice_presence_changed)
 		_voice.call_state_changed.connect(_voice_changed)
@@ -54,7 +56,7 @@ func toggle()->void:
 		pocket()
 		return
 	_pocket_after_call=false
-	_focus_requested=true
+	_focus_requested=false
 	# The pose callback runs after the body turns and before its wrist/digits
 	# solve, so even an abrupt turn cannot leave the phone in last tick's hand.
 	actor.avatar.held_pose_update=_sync_grip
@@ -62,11 +64,23 @@ func toggle()->void:
 	if _incoming():_present_incoming.call_deferred()
 	set_physics_process(true)
 
+func toggle_view()->void:
+	if not is_out() or bool(phone.call_to_ear):return
+	if phone.focus_mode:
+		_focus_requested=false
+		phone.set_focus(false)
+	else:
+		# Even a quick tap during the draw waits for physical hand contact.
+		_focus_requested=not _focus_requested
+
 func pocket()->void:
 	if _voice_is_active():return
 	_focus_requested=false
 	_pocket_after_call=false
 	if is_out():phone.put_away()
+
+func public_handset_pose()->int:
+	return phone.public_handset_pose() if _app_focused and not _app_paused and is_instance_valid(phone) else Phone.PUBLIC_POCKET
 
 func is_out()->bool:return is_instance_valid(phone) and phone.is_open
 
@@ -84,14 +98,21 @@ func _present_incoming()->void:
 		phone.open_app("phone")
 
 func _changed(open:bool,focused:bool)->void:
-	controls.phone_focus=open and not bool(phone.call_to_ear)
+	controls.phone_focus=open and focused
 	controls.reset_input()
 	controls.queue_redraw()
-	actor.avatar.set_phone_camera_active(focused,actor.first_person)
+	var seated:=is_instance_valid(session.fleet) and bool(session.fleet.aboard)
+	var normal_fp:bool=session.fleet._interior if seated else actor.first_person
+	actor.avatar.set_phone_camera_active(focused,normal_fp)
+	# The ordinary walking FP preference can differ from the active car's camera.
+	if not focused:actor.avatar.set_first_person(normal_fp)
 	_poll_voice()
 
 func _sync_grip(delta:float)->void:
-	if phone.sync_held_pose(delta,actor.avatar.global_rotation.y-PI):
+	var seat_head:=Vector3.INF
+	if is_instance_valid(session.fleet) and session.fleet.aboard:
+		seat_head=actor.avatar.phone_head_frame().origin
+	if phone.sync_held_pose(delta,actor.avatar.global_rotation.y-PI,true,seat_head):
 		actor.avatar.set_phone_pose(phone.hand_target(),phone.grip_weight,phone.grip_basis(),true)
 
 func _physics_process(_delta:float)->void:
@@ -236,7 +257,7 @@ func _poll_voice()->void:
 	_voice_heading.text=str({"incoming":"Дӯсти бозӣ занг мезанад","outgoing":"Ба дӯст занг зада истодааст…","active":"Занги овозӣ бо дӯст"}.get(state,"Занги бозӣ"))
 	var note:=_call_note
 	if state=="incoming":
-		note="Телефонро аз ҷайб бароред, то ба занг ҷавоб диҳед." if not is_out() else "Барои ҷавоб додан «Зангҳо»-ро дар телефон кушоед."
+		note="Телефонро аз ҷайб бароред, то ба занг ҷавоб диҳед." if not is_out() else ("Барои дидани экран тугмаи камераро пахш кунед." if not phone.focus_mode else "Барои ҷавоб додан «Зангҳо»-ро дар телефон кушоед.")
 	_voice_status.text=note
 	_voice_status.visible=not note.is_empty()
 	_voice_hud.mouse_filter=Control.MOUSE_FILTER_IGNORE if state=="incoming" else Control.MOUSE_FILTER_STOP

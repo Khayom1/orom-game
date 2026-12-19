@@ -46,6 +46,7 @@ var screen_on:=true
 var hold_weight:=0.0
 var grip_weight:=0.0
 var pose_driven_externally:=false
+var _seated_head:=Vector3.INF # only supplied by actual district seats
 var _gesture_weight:=0.0
 var _pose_settled:=false
 var _body_heading:=0.0
@@ -65,6 +66,13 @@ var _battery_refresh:=0
 var _record_started_usec:=0
 var _record_last_usec:=0
 var _previous_camera: Camera3D
+# Public animation only. No file, screen contents, contact, call audio or lens image.
+const PUBLIC_POCKET:=0
+const PUBLIC_HAND:=1
+const PUBLIC_EAR:=2
+const PUBLIC_AIM:=3
+const PUBLIC_SHUTTER:=4
+var _public_shutter_until_ms:=-1
 var _photo_pending:=false
 var _photo_generation:=0
 var _capture_busy:=false
@@ -276,12 +284,13 @@ func _update_viewports() -> void:
 	screen_viewport.render_target_update_mode=SubViewport.UPDATE_ALWAYS if is_open and screen_on and not _background and not call_to_ear and call_ear_weight<=.001 else SubViewport.UPDATE_DISABLED
 	camera_viewport.render_target_update_mode=SubViewport.UPDATE_ALWAYS if is_open and screen_on and ui!=null and ui.current_app=="camera" and not _background and not call_to_ear and call_ear_weight<=.001 else SubViewport.UPDATE_DISABLED
 
-func sync_held_pose(delta: float, facing: float, can_lift:=true) -> bool:
+func sync_held_pose(delta: float, facing: float, can_lift:=true, seat_head:=Vector3.INF) -> bool:
 	# The player's evaluated body rotation, handset transform and wrist target
 	# are sampled in one physics pose. An idle/process pass must not move the
 	# phone again after the skin has already solved its hand contact.
 	pose_driven_externally=true
 	_body_heading=facing
+	_seated_head=seat_head
 	_lift_allowed=can_lift
 	return _update_pose(delta)
 
@@ -312,6 +321,10 @@ func _update_pose(delta: float) -> bool:
 	var held:=Vector3(.14,1.40,-.31)
 	if bool(player.get("sitting")):held.y-=0.29;pocket.y-=0.26
 	var pose:=Transform3D(rotation_basis,player.global_position)
+	if _seated_head.is_finite():
+		pose.origin=_seated_head
+		held=Vector3(.115,-.17,-.27)
+		pocket=Vector3(.19,-.50,-.035)
 	model.global_position=pose*(pocket.lerp(held,ease)+Vector3(0,sin(_clock*1.55)*0.0008*ease,0))
 	model.global_basis=rotation_basis*Basis(Vector3.UP,-.27*ease)*Basis(Vector3.RIGHT,lerpf(-.90,-.58,ease))*Basis(Vector3.FORWARD,lerpf(-.36,.015,ease))
 	model.visible=hold_weight>0.006
@@ -328,7 +341,8 @@ func _update_pose(delta: float) -> bool:
 		if selfie:
 			# Frame the face from the physical front lens at the same held distance;
 			# changing optics must not stretch the avatar's arm or move its grip.
-			lens.look_at(player.global_position+Vector3(0,1.60 if not bool(player.get("sitting")) else 1.30,0),Vector3.UP)
+			var face:Vector3=_seated_head if _seated_head.is_finite() else player.global_position+Vector3(0,1.60 if not bool(player.get("sitting")) else 1.30,0)
+			lens.look_at(face,Vector3.UP)
 			lens.fov=90.0 if camera_mode!="portrait" else 74.0
 		else:
 			lens.global_basis=Basis(Vector3.UP,facing+_camera_yaw)*Basis(Vector3.RIGHT,_camera_pitch)
@@ -544,6 +558,13 @@ func set_camera_mode(mode: String) -> void:
 	camera_mode=mode
 	# Portrait uses tighter optics; no false AI bokeh or segmentation claims.
 
+func public_handset_pose()->int:
+	if _background or not is_open:return PUBLIC_POCKET
+	if call_to_ear:return PUBLIC_EAR
+	if screen_on and is_instance_valid(ui) and ui.current_app=="camera":
+		return PUBLIC_SHUTTER if Time.get_ticks_msec()<_public_shutter_until_ms else PUBLIC_AIM
+	return PUBLIC_HAND
+
 func shutter() -> void:
 	if not _capture_allowed():return
 	if camera_mode=="video":
@@ -551,11 +572,14 @@ func shutter() -> void:
 		else:start_recording()
 		return
 	if _photo_pending:return
+	# Describe the shutter press, not a claim that saving its image succeeded.
+	_public_shutter_until_ms=Time.get_ticks_msec()+350
 	_photo_generation+=1
 	_photo_pending=true
 	_capture_photo(_photo_generation)
 
 func _cancel_photo_capture() -> void:
+	_public_shutter_until_ms=-1
 	# Each request owns its completion. An older suspended coroutine must not
 	# consume a new shutter request after a quick lock, app switch or reopen.
 	_photo_generation+=1

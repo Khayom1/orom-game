@@ -536,17 +536,18 @@ func _suspend_main_world() -> void:
 
 func _action(action: StringName) -> void:
 	if is_instance_valid(district_map) and district_map.is_large_open():return
+	# Drawing and looking at the phone are deliberately different actions.
+	if is_instance_valid(handset):
+		if action==&"phone":
+			handset.toggle()
+			return
+		if action==&"camera" and handset.is_out():
+			handset.toggle_view()
+			return
 	if is_instance_valid(fleet) and fleet.input_action(action):return
 	if is_instance_valid(visit_drive) and visit_drive.input_action(action): return
 	match action:
-		&"phone":
-			if is_instance_valid(handset):
-				if is_instance_valid(visit_drive) and (visit_drive.aboard or visit_drive._phase<2):
-					visit_drive._message_for("Телефонро баъди фаромадан аз мошин истифода баред.")
-				else:handset.toggle()
-		&"camera":
-			if is_instance_valid(handset) and handset.is_out():handset.pocket()
-			else:visitor.toggle_camera()
+		&"camera":visitor.toggle_camera()
 		&"jump": visitor.request_jump()
 		&"settings": close_visit.call_deferred()
 		&"photo": _set_clean_view(visit_controls.hud_visible)

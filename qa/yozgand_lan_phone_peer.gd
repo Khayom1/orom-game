@@ -147,6 +147,8 @@ func handset_out(s:CanvasLayer)->bool:
 	var centers:Dictionary=s.visit_controls.action_centers()
 	if not centers.has(&"phone"):return false
 	await touch_at(centers[&"phone"])
+	if not s.visit_controls.action_centers().has(&"camera"):return false
+	await touch_at(s.visit_controls.action_centers()[&"camera"])
 	return await wait(func()->bool:return is_instance_valid(s.handset.phone) and s.handset.phone.focus_mode,8.)
 
 func tap_handset(s:CanvasLayer,name:String)->bool:
