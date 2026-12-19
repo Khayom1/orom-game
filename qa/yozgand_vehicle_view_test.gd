@@ -26,8 +26,8 @@ func go()->void:
 	await frames(8)
 	var s:CanvasLayer=game.session
 	var fleet:Node3D=s.fleet
-	check(await wait(func()->bool:return fleet.cars.size()==3,4.),"three physical bodies initialized")
-	if fleet.cars.size()!=3:quit(2);return
+	check(await wait(func()->bool:return fleet.cars.size()==4,4.),"four physical bodies initialized")
+	if fleet.cars.size()!=4:quit(2);return
 	var a:RigidBody3D=fleet.cars[0]
 	var b:RigidBody3D=fleet.cars[1]
 	var c:=Camera3D.new()

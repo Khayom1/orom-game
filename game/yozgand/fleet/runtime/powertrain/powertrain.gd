@@ -6,7 +6,7 @@ const TO_RPM := 60.0 / TAU
 const SUBSTEP_MAX := 1.0 / 480.0
 const STOP_RPM := 24.0
 const RPM_HARD := 14000.0
-const MODELS := [&"opel_astra_g",&"mercedes_s_class_1999",&"lada_niva_4x4",&"toyota_prado_120",
+const MODELS := [&"opel_astra_g",&"toyota_corolla_s_2012",&"mercedes_s_class_1999",&"lada_niva_4x4",&"toyota_prado_120",
     &"vaz_2107",&"vaz_2110",&"vaz_2106",&"daewoo_nexia"]
 
 var _model_id: StringName = &""

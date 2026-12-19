@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "description": "Three separate grey Astra bays near the original walking start, metrically authored X/Z and yaw.",
+  "description": "Four separate original vetted village bays, in stable roster order. Player ownership in network sessions uses only bays 0–2; bay 3 is a static spare.",
   "slots": [
     {
       "x": -133.158,
@@ -15,6 +15,11 @@
     {
       "x": -128.37,
       "z": -12.211,
+      "yaw_deg": 4.095
+    },
+    {
+      "x": -170.263,
+      "z": -9.211,
       "yaw_deg": 4.095
     }
   ]

@@ -34,7 +34,7 @@ func run()->void:
 		await physics_frame
 		s=current_scene.get("session")
 		if is_instance_valid(s) and is_instance_valid(s.get("fleet")) and s.fleet.parking_ready and s.visit_controls.enabled:break
-	if not is_instance_valid(s) or not is_instance_valid(s.get("fleet")) or s.fleet.cars.size()!=3:
+	if not is_instance_valid(s) or not is_instance_valid(s.get("fleet")) or s.fleet.cars.size()!=4:
 		printerr("No district fleet")
 		quit(2)
 		return
@@ -43,7 +43,10 @@ func run()->void:
 	var hud:Control=s.visit_controls
 	var actor:CharacterBody3D=s.visitor
 	var shared:Mesh
+	var tested_astras:=0
 	for car:RigidBody3D in f.cars:
+		if car.model_key != "opel_astra_g":continue
+		tested_astras+=1
 		var at:Vector3=f.door_position(car,0)
 		at.y=s.world.visit_floor_at(at.x,at.z)+.06
 		actor.global_position=at
@@ -113,6 +116,7 @@ func run()->void:
 		check(not car._art.has("instruments"),"far LOD releases bindings")
 		car.far_visual(false)
 		check(sample(car)==0.,"rebind after LOD")
+	check(tested_astras==2,"both rebuilt Astra cockpits exercised")
 	print("ASTRA_DISTRICT ",checks-failures,"/",checks)
 	current_scene.queue_free()
 	await ticks(24)

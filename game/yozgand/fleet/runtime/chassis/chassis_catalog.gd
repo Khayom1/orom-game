@@ -2,7 +2,7 @@ extends RefCounted
 ## Detached SI-unit chassis calibration. See SOURCES.md for exact trim/evidence scope.
 
 const IDS := [
-	"opel_astra_g", "mercedes_s_class_1999", "lada_niva_4x4", "toyota_prado_120",
+	"opel_astra_g", "toyota_corolla_s_2012", "mercedes_s_class_1999", "lada_niva_4x4", "toyota_prado_120",
 	"vaz_2107", "vaz_2110", "vaz_2106", "daewoo_nexia",
 ]
 
@@ -22,6 +22,21 @@ const SURFACES := {
 # axle front static mass split, CG height, spring, corner & tire values are calibrated
 # estimates unless explicitly enumerated in SOURCES.md.
 const ROWS := {
+	# Corolla S factory-review asset e617446: axles are authored at z=±1.3005.
+	# Hull and wheel geometry measured in the GLB; dynamics are game calibration.
+	"toyota_corolla_s_2012": {
+		"trim_id":"corolla_s_2012_us_18_mt5","trim":"2012 US Corolla S sedan 1.8 5MT","drive":"fwd",
+		"mass":1260.0,"dims":Vector3(1.763,1.466,4.554),"wb":2.601,
+		"track":Vector2(1.51638,1.52146),"radius":0.31595,"clearance":0.147,
+		"front_overhang":0.9175,"front_share":0.60,"cg":0.535,
+		"freq":Vector2(1.52,1.60),"damp":Vector2(0.38,0.40),
+		"droop":Vector2(0.085,0.092),"bump":Vector2(0.090,0.100),
+		"antiroll":Vector2(8300.0,4700.0),"steer_deg":34.0,"steer_rate":2.45,
+		"max_service_brake":5150.0,"front_brake_share":0.68,"max_handbrake":2050.0,
+		"mu_factor":1.0,"loose_bonus":0.0,"corner_front":36700.0,
+		"corner_rear":31500.0,"slip_stiffness":29900.0,"wheel_inertia":1.15,
+		"cda":0.65,"rolling_factor":1.0,"yaw_factor":0.84,
+	},
 	"opel_astra_g": {
 		"trim_id": "astra_g_classic2_2007_pl_z16xep_mt5",
 		"trim": "2007 PL Astra G Classic II five-door Z16XEP 1.6 Twinport 5MT", "drive": "fwd",

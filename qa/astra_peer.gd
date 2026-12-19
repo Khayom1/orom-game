@@ -42,6 +42,12 @@ func scenario()->void:
 	var f:Node3D=game.session.fleet
 	var slot:=["host","guest1","guest2"].find(role)
 	verify(game.lan.room_mode==code and f._own_lan_car()==slot,"expected transport and distinct car owners")
+	verify(f.cars.size()==4, "three player seats coexist with four physical vehicles")
+	if f.cars.size()!=4:return
+	var spare:RigidBody3D=f.cars[3]
+	verify(spare.model_key=="toyota_corolla_s_2012" and spare.freeze,"fourth bay is the parked spare Corolla")
+	await approach(f,spare,0)
+	verify(f.selected!=spare and f.current!=spare and not f.is_driver(),"the spare does not grant unsynchronized driver authority")
 	for i in 3:
 		var car:RigidBody3D=f.cars[i]
 		var tag:=str(i)

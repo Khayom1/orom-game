@@ -1,6 +1,6 @@
 extends SceneTree
-## Launch this script in TWO Godot processes (same shared evidence directory):
-## -- host DIRECTORY [private_direct_ip] [port], and -- guest DIRECTORY [ip] [port].
+## Launch host, guest1, guest2 and the extra admission probe in four Godot processes.
+## Use one shared evidence directory, distinct user data roots, the same IP and port.
 ## Taps go through Godot's actual input dispatcher. No remote-avatar mocks.
 var role:String
 var directory:String
@@ -76,14 +76,16 @@ func scenario()->void:
 		mark("fourth-refused",true)
 		return
 	var ready:=await wait(func()->bool:
-		return joined() and game.lan.room_player_count()==3 and game.lan._avatars.size()==2 and is_instance_valid(game.session.fleet) and game.session.fleet.parking_ready and game.session.fleet.cars.size()==3 and game.lan.received_car_snapshots>=2,50.)
-	verify(ready,"all three native worlds load with two actors, three Opels, and vehicle snapshots")
+		return joined() and game.lan.room_player_count()==3 and game.lan._avatars.size()==2 and is_instance_valid(game.session.fleet) and game.session.fleet.parking_ready and game.session.fleet.cars.size()==4 and game.lan.received_car_snapshots>=2,50.)
+	verify(ready,"all three native worlds load with two actors, four cars, and vehicle snapshots")
 	if not ready:return
 	var s:CanvasLayer=game.session
 	var f:Node3D=s.fleet
 	var expected:={"host":0,"guest1":1,"guest2":2}[role] as int
 	verify(game.lan.local_slot==expected and f._own_lan_car()==expected,"unique stable own car slot")
-	verify(f.failures.is_empty() and f.cars.all(func(c:RigidBody3D)->bool:return c.model_key=="opel_astra_g" and c.get_meta("paint_id")=="gray"),"three parked originals share premium Astra gray assets without overlap")
+	verify(f.failures.is_empty(),"no parking or art failures")
+	for i in 4:
+		verify(f.cars[i].model_key==("opel_astra_g" if i<2 else "toyota_corolla_s_2012"),"correct physical model in bay "+str(i))
 	verify(not game.lan.phone_ready(),"three-player audio correctly not offered as one-to-one")
 	mark_position(role+"-spawn",s.visitor.global_position)
 	if not await wait(func()->bool:return has_mark("host-spawn") and has_mark("guest1-spawn") and has_mark("guest2-spawn"),12.):verify(false,"spawn reports arrived");return

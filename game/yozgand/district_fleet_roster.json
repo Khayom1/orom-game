@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source": "Three matching gray Opel Astra G Classic II cars at approved village bays, sharing one premium mesh bank.",
+  "source": "Two revised Astra G Classic II hatchbacks and two Corolla S 2012 sedans. One shared mobile art bank per family; four independent cars.",
   "vehicles": [
     {
       "model_key": "opel_astra_g",
@@ -17,11 +17,18 @@
       "instance_id": "yozgand_parked_02"
     },
     {
-      "model_key": "opel_astra_g",
-      "trim_id": "astra_g_classic2_2007_pl_z16xep_mt5",
-      "paint": "gray",
-      "paint_rgb_hex": "#747c7e",
-      "instance_id": "yozgand_parked_03"
+      "model_key": "toyota_corolla_s_2012",
+      "trim_id": "corolla_s_2012_us_18_mt5",
+      "paint": "magnetic_gray_metallic",
+      "paint_rgb_hex": "#73777b",
+      "instance_id": "yozgand_corolla_01"
+    },
+    {
+      "model_key": "toyota_corolla_s_2012",
+      "trim_id": "corolla_s_2012_us_18_mt5",
+      "paint": "magnetic_gray_metallic",
+      "paint_rgb_hex": "#73777b",
+      "instance_id": "yozgand_corolla_02"
     }
   ]
 }

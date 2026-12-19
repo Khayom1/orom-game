@@ -920,6 +920,114 @@
         "net_torque_curve_nm between anchor points",
         "idle_rpm"
       ]
+    },
+    "toyota_corolla_s_2012": {
+      "trim": "2012 US Toyota Corolla S 1.8 five-speed manual",
+      "engine": [
+        "1.8 dual VVT-i",
+        1798,
+        4,
+        "petrol EFI"
+      ],
+      "gearbox": "manual",
+      "drive_layout": "FWD",
+      "transmission_code": "5MT game calibration",
+      "gear_ratios": [
+        3.166,
+        1.904,
+        1.31,
+        0.969,
+        0.815
+      ],
+      "reverse_ratio": 3.25,
+      "final_drive": 4.312,
+      "transfer_high": 1.0,
+      "power_kw": 98.433,
+      "power_rpm": 6000,
+      "peak_torque_nm": 173.55,
+      "peak_torque_rpm": 4400,
+      "idle_rpm": 750,
+      "stall_rpm": 445,
+      "limiter_rpm": 6500,
+      "inertia_kgm2": 0.165,
+      "drag_idle_nm": 13,
+      "drag_slope": 0.0035,
+      "clutch_capacity_nm": 258,
+      "clutch_damping": 42,
+      "efficiency": 0.9,
+      "converter_stall_rpm": 2100,
+      "converter_ratio": 1.9,
+      "shift_duration_s": 0.3,
+      "shift_dwell_s": 0.4,
+      "lockup_min_gear": 3,
+      "lockup_min_kmh": 39,
+      "net_torque_curve_nm": [
+        [
+          0,
+          0
+        ],
+        [
+          750,
+          70
+        ],
+        [
+          1600,
+          125
+        ],
+        [
+          2500,
+          151
+        ],
+        [
+          3500,
+          164
+        ],
+        [
+          4400,
+          173.55
+        ],
+        [
+          5400,
+          163
+        ],
+        [
+          6000,
+          156.64
+        ],
+        [
+          6500,
+          138
+        ]
+      ],
+      "source_keys": [
+        "https://pressroom.toyota.com/2012-toyota-corolla-adds-new-audio-amenities/"
+      ],
+      "ratio_evidence": "Manual S, five forward gears and engine peak anchors per Toyota USA. Gear ratios, final drive and curve between published peaks are game calibrations.",
+      "model_id": "toyota_corolla_s_2012",
+      "trim_id": "corolla_s_2012_us_18_mt5",
+      "fuel_type": "petrol",
+      "cylinder_count": 4,
+      "estimate_fields": [
+        "limiter_rpm",
+        "inertia_kgm2",
+        "drag_idle_nm",
+        "drag_slope",
+        "clutch_capacity_nm",
+        "clutch_damping",
+        "efficiency",
+        "converter_stall_rpm",
+        "converter_ratio",
+        "shift_duration_s",
+        "shift_dwell_s",
+        "lockup_min_gear",
+        "lockup_min_kmh",
+        "stall_rpm",
+        "net_torque_curve_nm between anchor points",
+        "idle_rpm",
+        "gear_ratios",
+        "reverse_ratio",
+        "final_drive"
+      ]
     }
   }
 }

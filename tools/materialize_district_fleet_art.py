@@ -60,7 +60,27 @@ def record(name, at, packed, raw, codec):
     return dict(file=name, offset=at, packed=len(packed), size=len(raw), sha256=sha(raw), codec=codec)
 
 
-def build(src, out, full_yard=False):
+COROLLA_PINS = {1: '418cb7a74ab32ed9b4dd2ca69ba8fc757a5b7ac9bdf11e6aaab48d1514ebcb47',
+                2: 'a4104d70947ee4b5cc2b2e4a2e1640d666b279553c29c7a31487da8133d9ae9d'}
+
+
+def corolla_record(out, packed_source):
+    """Keep the source R3 gray paint and measured wheel/seat datum, no old yard stand-in."""
+    art = {}
+    for level, role in ((1, 'premium_near'), (2, 'premium_far')):
+        filename = f'corolla_lod{level}.orom'
+        source = packed_source / filename
+        compressed = source.read_bytes()
+        raw = subprocess.check_output(['zstd', '-dc', str(source)])
+        require(sha(raw) == COROLLA_PINS[level], f'Corolla LOD{level} source drift')
+        require(len(raw) <= 4_000_000 and len(compressed) <= 2_000_000, 'district loader cap')
+        if (out / filename).resolve() != source.resolve():
+            (out / filename).write_bytes(compressed)
+        art[role] = record(filename, 0, compressed, raw, 'zstd')
+    return dict(seat=[-0.341, 0.505, 0.082], radius=0.31595, files=art)
+
+
+def build(src, out, full_yard=False, corolla_packs=PACKS):
     out.mkdir(parents=True, exist_ok=True)
     raw_manifest = (src / 'manifest.json').read_bytes()
     require(sha(raw_manifest) == ART_PIN, 'unverified LR127 manifest')
@@ -91,21 +111,24 @@ def build(src, out, full_yard=False):
             art[role] = record(filename, len(pack), compressed, raw, 'gzip')
             pack.extend(compressed)
         (out / filename).write_bytes(pack)
+    if not full_yard:
+        result['models']['toyota_corolla_s_2012'] = corolla_record(out, corolla_packs)
     (out / 'art_index.json').write_text(json.dumps(result, sort_keys=True, indent=2) + '\n', encoding='utf-8')
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--generated', type=Path, help='Previously verified LR127 generated directory')
+    parser.add_argument('--corolla-packs', type=Path, default=PACKS, help='Verified output from build_corolla_district_lods.py')
     parser.add_argument('--output', type=Path, default=PACKS)
     parser.add_argument('--full-yard', action='store_true', help='Materialize all archived test families in an alternate --output directory')
     options = parser.parse_args()
     if options.full_yard and options.output.resolve() == PACKS.resolve():
         parser.error('--full-yard needs a separate --output directory')
     if options.generated:
-        build(options.generated, options.output, options.full_yard)
+        build(options.generated, options.output, options.full_yard, options.corolla_packs)
     else:
         with tempfile.TemporaryDirectory() as directory:
             stage = Path(directory) / 'stage'
             subprocess.run([sys.executable, str(SOURCE), '--output', str(stage)], check=True)
-            build(stage / 'generated', options.output, options.full_yard)
+            build(stage / 'generated', options.output, options.full_yard, options.corolla_packs)

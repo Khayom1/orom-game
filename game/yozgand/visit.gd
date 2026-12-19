@@ -378,7 +378,7 @@ func _setup_district_sound(visual_clock:Node)->void:
 	options_rows.add_child(local_mix)
 
 func _start_drive()->void:
-	# Primary gameplay offers only the approved Astra art. Keep the separate
+	# Primary gameplay offers only the active district roster. Keep the separate
 	# legacy drive available in its old scene, not in this district's menu.
 	if primary:return
 	if is_instance_valid(visit_drive) or not is_instance_valid(world):return

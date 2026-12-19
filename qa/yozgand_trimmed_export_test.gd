@@ -19,6 +19,8 @@ func run()->void:
 		"res://assets/vehicles/instruments/model_patch.json","res://assets/vehicles/instruments/rim_patch.json",
 		"res://game/yozgand/corridor-ditch-assessment.json"]:
 		check(not FileAccess.file_exists(path) and not ResourceLoader.exists(path),"%s absent from PCK"%path)
+	for old_model in ["daewoo_nexia","lada_niva_4x4","mercedes_s_class_1999","toyota_prado_120","vaz_2106","vaz_2107","vaz_2110"]:
+		check(not FileAccess.file_exists("res://assets/yozgand_fleet/"+old_model+".orom"),"retired art is not packaged: "+old_model)
 	change_scene_to_file(ProjectSettings.get_setting("application/run/main_scene"))
 	await frames(3)
 	var game:Node3D=current_scene
@@ -26,14 +28,25 @@ func run()->void:
 	check(is_instance_valid(solo),"actual shipped start scene")
 	if solo==null:quit(2);return
 	solo.pressed.emit()
-	await frames(12)
-	var session:CanvasLayer=game.session
+	var session:CanvasLayer
+	for frame in 1600:
+		await physics_frame
+		session=game.session
+		if is_instance_valid(session) and is_instance_valid(session.get("fleet")) and session.fleet.parking_ready and session.visit_controls.enabled:break
 	check(is_instance_valid(session) and session.active(),"solo gameplay loads")
 	if not is_instance_valid(session):quit(2);return
 	var world:Node3D=session.world
 	check(world.build_ok and world.family_layer.houses.size()==20,"20 native houses and village geometry")
 	check(is_instance_valid(world.corridor) and world.corridor.length_m>7000.,"original passable path to Panj remains mounted")
-	check(session.fleet.cars.size()==3,"three current cars load")
+	check(session.fleet.cars.size()==4,"four current cars load")
+	var family_counts:Dictionary={}
+	for car:RigidBody3D in session.fleet.cars:
+		family_counts[car.model_key]=int(family_counts.get(car.model_key,0))+1
+		car.far_visual(false)
+		check(car.has_near_visual(),"packed game can instantiate detailed "+str(car.instance_id))
+		car.far_visual(true)
+		check(not car.has_near_visual() and not car._art.far.is_empty(),"packed game can return to distant "+str(car.instance_id))
+	check(family_counts=={"opel_astra_g":2,"toyota_corolla_s_2012":2},"only two rebuilt Opels and two Corollas in the pack roster")
 	check(is_instance_valid(session.district_sound) and session.district_sound.get_node("InlandWind").playing,"district ambience still plays")
 	var panj:Node3D=world.panj
 	check(is_instance_valid(panj) and panj.build_now(),"active Panj plaza and public realm build on arrival")

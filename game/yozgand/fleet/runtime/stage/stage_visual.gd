@@ -5,6 +5,7 @@ const ART := "res://assets/yozgand_fleet/"
 const HUB_NAMES := ["front_left", "front_right", "rear_left", "rear_right"]
 const ASTRA_WHEELS := ["WheelFL", "WheelFR", "WheelRL", "WheelRR"]
 const ASTRA := "opel_astra_g"
+const COROLLA := "toyota_corolla_s_2012"
 const INSTRUMENTS := ["Steering", "NeedleSpeed", "NeedleRPM", "NeedleFuel", "GearLever"]
 var models: Dictionary = {}
 var palette: Dictionary = {}
@@ -61,9 +62,10 @@ func _mesh(model: String, role: String) -> Mesh:
 		root.free()
 	return _cache.get(key) as Mesh
 
-func _astra(role: String) -> Node3D:
-	if not _cache.has(role):
-		var root := _source(ASTRA, role)
+func _premium(model: String, role: String) -> Node3D:
+	var key := model + "/" + role
+	if not _cache.has(key):
+		var root := _source(model, role)
 		if root == null:
 			return null
 		var scene := PackedScene.new()
@@ -71,8 +73,8 @@ func _astra(role: String) -> Node3D:
 		root.free()
 		if error != OK:
 			return null
-		_cache[role] = scene
-	return (_cache[role] as PackedScene).instantiate() as Node3D
+		_cache[key] = scene
+	return (_cache[key] as PackedScene).instantiate() as Node3D
 
 func _mesh_child(parent: Node3D, mesh: Mesh, label: String) -> MeshInstance3D:
 	var n := MeshInstance3D.new()
@@ -123,20 +125,22 @@ func _populate(parts: Dictionary, is_far: bool) -> bool:
 	var target: Array = parts.far if is_far else parts.near
 	var parent: Node3D = parts.root
 	var model: String = parts.model
-	if model == ASTRA:
-		var shape := _astra("premium_far" if is_far else "premium_near")
+	if model in [ASTRA, COROLLA]:
+		var shape := _premium(model, "premium_far" if is_far else "premium_near")
 		if shape == null:
 			return false
 		# Same measured -37mm registration as the source Astra drive yard.
-		shape.position.z -= .037
+		if model == ASTRA:
+			shape.position.z -= .037
 		parent.add_child(shape)
 		target.append(shape)
 		for m: MeshInstance3D in _meshes(shape):
 			m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			_paint(m, "Enamel", parts.rgb)
+			if model == ASTRA:
+				_paint(m, "Enamel", parts.rgb)
 		if not is_far:
 			var instruments := {}
-			for id: String in INSTRUMENTS:
+			for id: String in (INSTRUMENTS if model == ASTRA else []):
 				var control := shape.find_child(id, true, false) as Node3D
 				if control == null:
 					return false
@@ -147,7 +151,8 @@ func _populate(parts: Dictionary, is_far: bool) -> bool:
 				if pivot == null:
 					return false
 				pivots.append(pivot)
-			parts.instruments = instruments
+			if model == ASTRA:
+				parts.instruments = instruments
 			# Move, don't copy, the four *authored* wheel assemblies onto the four
 			# existing LR127 roll nodes. Use rest transforms, not live suspension,
 			# so active LOD transitions never bake in a wheel angle or wheel travel.
@@ -235,6 +240,8 @@ func set_far(parts: Dictionary, far: bool) -> bool:
 	_release(parts.near if far else parts.far)
 	return true
 
-func discard_astra_detail_cache() -> void:
-	# Called only when no district car retains its full visual.
-	if _cache.erase("premium_near"):_paint_cache.clear()
+func discard_premium_detail_cache() -> void:
+	# Called only when no district car retains its full visual. Far assets stay cached.
+	_cache.erase(ASTRA + "/premium_near")
+	_cache.erase(COROLLA + "/premium_near")
+	_paint_cache.clear()

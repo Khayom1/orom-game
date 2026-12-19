@@ -9,7 +9,9 @@ const Roster=preload("res://game/yozgand/district_fleet_roster.json")
 const CarSound=preload("res://game/yozgand/district_vehicle_sound.gd")
 var car_sound:Node3D
 var _sound_by_car:Dictionary={}
-const FLEET_SLOTS := 3
+const FLEET_SLOTS := 4
+# Network snapshot and passenger messages identify a PLAYER slot, not a car ID.
+const LAN_DRIVER_SLOTS := 3
 var lan_role := ""
 var lan_car_slot := -1
 var _voice_enabled := true
@@ -28,7 +30,7 @@ var _passenger_owner_slot:=-1
 var _boarding_foot:=Vector3.INF
 var _last_passenger_foot:=Vector3.INF
 var _next_passenger_foot:=0
-const MODELS:={"opel_astra_g":"Opel Astra G","mercedes_s_class_1999":"Mercedes S320","lada_niva_4x4":"Niva 4×4","toyota_prado_120":"Prado 120","vaz_2107":"ВАЗ‑2107","vaz_2110":"ВАЗ‑2110","vaz_2106":"ВАЗ‑2106","daewoo_nexia":"Daewoo Nexia"}
+const MODELS:={"opel_astra_g":"Opel Astra G Classic II","toyota_corolla_s_2012":"Toyota Corolla S 2012"}
 const WORLD_MASK:=1|2|4|8|16
 const LAND_MASK:=1
 # Premium Astra authoring in prototypes/astra_studio/body.py: Lever centres
@@ -41,6 +43,11 @@ const ASTRA_HANDLE_X:=[.859356,.851171]
 # rig; mirrored front passenger. Rear squabs at x=+/-.405 z=.777 (pre-mount)
 # and top y~.47 in prototypes/astra_studio/seating.py, not generic sedan seats.
 const ASTRA_SEATS:=[Vector3(-.36,.446,.005),Vector3(.36,.446,.005),Vector3(-.405,.47,.74),Vector3(.405,.47,.74)]
+# Corolla seat/cup sockets in its original, unshifted wheelbase-centred GLB.
+const COROLLA_SEATS:=[Vector3(-.341,.505,.082),Vector3(.341,.505,.082),Vector3(-.386,.551,.910),Vector3(.386,.551,.910)]
+const COROLLA_HANDLE_Z:=[-.009,.938]
+const COROLLA_HANDLE_Y:=[.852,.888]
+const COROLLA_HANDLE_X:=[.882,.893]
 const SEAT_NAMES:=["ронанда","мусофири пеш","мусофири қафои чап","мусофири қафои рост"]
 # Unlike the archived vehicle's foot anchor, LR-127 supplies a *cushion*.
 # Snapshot of the real sit_chair_idle rig: hip +.591m high and +.460m behind root.
@@ -88,7 +95,7 @@ var detail_releases:=0
 func setup(owner:CanvasLayer,world:Node3D,player:CharacterBody3D,hud:Control,layer:Control)->void:
 	session=owner;land=world;actor=player;controls=hud
 	lan_role=str(owner.get("lan_role"))
-	lan_car_slot=clampi(int(owner.get("lan_car_slot")),-1,FLEET_SLOTS-1) if not lan_role.is_empty() else -1
+	lan_car_slot=clampi(int(owner.get("lan_car_slot")),-1,LAN_DRIVER_SLOTS-1) if not lan_role.is_empty() else -1
 	CarSound.tag_authored_sites(land)
 	_alert=Label.new()
 	_alert.mouse_filter=Control.MOUSE_FILTER_IGNORE
@@ -154,7 +161,7 @@ func _proxy_slot(car: RigidBody3D) -> int:
 	return slot if _peer_slot(slot) else -1
 
 func _peer_slot(slot:int)->bool:
-	return slot>=0 and slot<FLEET_SLOTS and _own_lan_car()>=0 and slot!=_own_lan_car()
+	return slot>=0 and slot<LAN_DRIVER_SLOTS and _own_lan_car()>=0 and slot!=_own_lan_car()
 
 func _peer_proxy(slot:int)->RigidBody3D:
 	return cars[slot] if _peer_slot(slot) and cars.size()==FLEET_SLOTS else null
@@ -287,9 +294,9 @@ func _update_visible_detail()->void:
 			_shared_detail_at=_visual_clock
 			return
 	# A brief shared cache is cheaper than decoding on every quick left/right
-	# glance. It contains no scene-tree instances and is bounded to one model.
+	# glance. It contains no scene-tree instances and is bounded to the two active families.
 	if visual!=null and _visual_clock-_shared_detail_at>DETAIL_CACHE_TAIL_S:
-		visual.discard_astra_detail_cache()
+		visual.discard_premium_detail_cache()
 
 func _ground(xz:Vector2,excluded:Array[RID]=[])->Dictionary:
 	var height:float=land.visit_floor_at(xz.x,xz.y)
@@ -356,14 +363,14 @@ func _place(i:int)->void:
 	car.set_meta("paint_id",row.paint)
 	car.set_meta("hull_dims",dims)
 	add_child(car)
-	if car.model_key=="opel_astra_g":_register_cabin(car)
+	_register_cabin(car)
 	car.set_process(false)
 	cars.append(car)
 	car.far_visual(true)
 	# All cars share models/recordings but keep independent spatial emitters.
 	# Their sources and mixing tick are stopped until they are actually used.
 	var sound := CarSound.new()
-	sound.name="AstraVehicleSound"
+	sound.name="AstraVehicleSound" if car.model_key=="opel_astra_g" else "CorollaVehicleSound"
 	car.add_child(sound)
 	sound.setup(car,_road_under_car)
 	sound.set_enabled(_voice_enabled)
@@ -438,7 +445,7 @@ func clear_peer_car_state(slot:int=-1)->void:
 		if not foot.is_finite():foot=land.arrival_marker()
 		_complete_leave(foot,seat_index,false)
 		_message("Пайваст қатъ шуд. Аз мошини дӯст фаромадед.")
-	for index in FLEET_SLOTS:
+	for index in LAN_DRIVER_SLOTS:
 		if (slot!=-1 and index!=slot) or not _peer_slot(index):continue
 		var proxy:=_peer_proxy(index)
 		_peer_cars.erase(index)
@@ -538,12 +545,13 @@ func is_driver()->bool:
 func _register_cabin(car:RigidBody3D)->void:
 	var visual_root:Node3D=car.get_node("FleetVisual")
 	var points:Array[Marker3D]=[]
-	for i:int in ASTRA_SEATS.size():
+	var sockets:Array=COROLLA_SEATS if car.model_key=="toyota_corolla_s_2012" else ASTRA_SEATS
+	for i:int in sockets.size():
 		var marker:=visual_root.get_node("DriverSeat") as Marker3D if i==0 else Marker3D.new()
 		if i>0:
 			marker.name=["DriverSeat","FrontPassengerSeat","RearLeftSeat","RearRightSeat"][i]
 			visual_root.add_child(marker)
-		marker.position=ASTRA_SEATS[i]
+		marker.position=sockets[i]
 		points.append(marker)
 	car.set_meta("district_seat_markers",points)
 
@@ -555,12 +563,14 @@ func _seat_local(car:RigidBody3D,seat:int)->Vector3:
 func _side(seat:int)->float:
 	return -1. if seat%2==0 else 1.
 
-func _handle_local(seat:int)->Vector3:
+func _handle_local(seat:int,car:RigidBody3D=null)->Vector3:
 	var row:=0 if seat<2 else 1
+	if is_instance_valid(car) and car.model_key=="toyota_corolla_s_2012":
+		return Vector3(_side(seat)*float(COROLLA_HANDLE_X[row]),float(COROLLA_HANDLE_Y[row]),float(COROLLA_HANDLE_Z[row]))
 	return Vector3(_side(seat)*float(ASTRA_HANDLE_X[row]),float(ASTRA_HANDLE_Y[row]),float(ASTRA_HANDLE_Z[row]))
 
 func _door_point(car:RigidBody3D,seat:int)->Vector3:
-	var h:=_handle_local(seat)
+	var h:=_handle_local(seat,car)
 	var dims:Vector3=car.get_meta("hull_dims")
 	var datum:Vector3=car.get_visual_datum_local_m()
 	return car.to_global(datum+Vector3(_side(seat)*(dims.x*.5+.63),0.,h.z))
@@ -578,12 +588,17 @@ func _can_reach_handle(car:RigidBody3D,seat:int,foot:Vector3,leeway:=0.0)->bool:
 	var datum:Vector3=car.get_visual_datum_local_m()
 	var at:Vector3=car.to_local(foot)-datum
 	var dims:Vector3=car.get_meta("hull_dims")
-	var h:=_handle_local(seat)
+	var h:=_handle_local(seat,car)
 	# No entry through the cabin, bumper, opposite side, or upper floor.
 	if at.x*_side(seat)<dims.x*.5-.04 or absf(at.y)>.85 or absf(at.z-h.z)>.74+leeway:return false
 	if Vector2(at.x-h.x,at.z-h.z).length_squared()>pow(MAX_DOOR_REACH+leeway,2.):return false
 	var ray:=PhysicsRayQueryParameters3D.create(foot+Vector3.UP*.93,car.to_global(datum+h),WORLD_MASK,[actor.get_rid(),car.get_rid()])
 	return get_world_3d().direct_space_state.intersect_ray(ray).is_empty()
+
+# The fourth car has no owner under the three-player wire protocol. It is
+# usable normally in solo, but never publish its pose under another car's slot.
+func _is_lan_spare(car:RigidBody3D)->bool:
+	return _own_lan_car()>=0 and int(car.get_meta("initial_slot",-1))>=LAN_DRIVER_SLOTS
 
 func _find_near()->void:
 	selected=null;selected_seat=-1
@@ -592,14 +607,14 @@ func _find_near()->void:
 	for car in cars:
 		var peer_slot:=_proxy_slot(car)
 		var peer:=peer_slot>=0
-		if car.model_key!="opel_astra_g" or not car.freeze or actor.global_position.distance_squared_to(car.global_position)>16.:continue
+		if _is_lan_spare(car) or not car.freeze or actor.global_position.distance_squared_to(car.global_position)>16.:continue
 		if peer and not _peer_car_can_board(peer_slot):continue
 		var datum:Vector3=car.get_visual_datum_local_m()
 		var at:Vector3=car.to_local(actor.global_position)-datum
 		var front:=0 if at.x<0. else 1
 		for seat:int in [front,front+2]:
 			if (peer and seat==0) or (not peer and _seat_reserved(seat)):continue
-			var h:=_handle_local(seat)
+			var h:=_handle_local(seat,car)
 			var reach:=Vector2(at.x-h.x,at.z-h.z).length_squared()
 			if reach>=nearest or not _can_reach_handle(car,seat,actor.global_position):continue
 			nearest=reach;selected=car;selected_seat=seat
@@ -666,7 +681,7 @@ func _message(s:String)->void:
 	_alert.text=s;_notice=3.
 
 func _board(car:RigidBody3D,seat:int,ticket:=0)->void:
-	if controls.menu_open or controls.phone_focus or aboard or seat<0 or seat>3:return
+	if controls.menu_open or controls.phone_focus or aboard or seat<0 or seat>3 or _is_lan_spare(car):return
 	var owner_slot:=_proxy_slot(car)
 	var peer:=owner_slot>=0
 	if peer and (ticket<=0 or seat==0):return
@@ -744,7 +759,7 @@ func _safe_exit(car:RigidBody3D,seat:int)->Dictionary:
 		# patch cannot be jumped through: check the path as well as the capsule.
 		var anchor:=_door_point(car,door)
 		var datum:Vector3=car.get_visual_datum_local_m()
-		var handle:Vector3=car.to_global(datum+_handle_local(door))
+		var handle:Vector3=car.to_global(datum+_handle_local(door,car))
 		if door!=seat and not peer and _seat_reserved(door):continue
 		for offset:Vector2 in [Vector2.ZERO,Vector2(.25,0.),Vector2(.15,-.27),Vector2(.15,.27)]:
 			var point:=anchor+car.global_basis*Vector3(_side(door)*offset.x,0.,offset.y)
@@ -825,6 +840,9 @@ func _update_camera(delta:float)->void:
 			# Authored eye (-.36,1.155,.05), accounting for the -.037 registration.
 			eye=Vector3(0.,.709,.008)
 			pitch-=.34
+		elif is_driver() and current.model_key=="toyota_corolla_s_2012":
+			eye=Vector3(0.,.664,-.075)
+			pitch-=.16
 		camera.global_transform=Transform3D(basis*Basis(Vector3.UP,_look.x)*Basis(Vector3.RIGHT,pitch),current.to_global(_seat_local(current,seat_index)+eye))
 	else:
 		var center:Vector3=current.global_position+Vector3.UP*.67

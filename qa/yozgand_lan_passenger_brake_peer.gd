@@ -69,8 +69,8 @@ func scenario()->void:
 	verify(open,"both native district scenes loaded and exchanged transforms")
 	if not open:return
 	verify(await wait(func()->bool:
-		return game.session.fleet.parking_ready and game.session.fleet.cars.size()==3 and game.lan.received_car_snapshots>0,25.),"three physical Astras and the live peer's vehicle snapshots")
-	if game.session.fleet.cars.size()!=3:return
+		return game.session.fleet.parking_ready and game.session.fleet.cars.size()==4 and game.lan.received_car_snapshots>0,25.),"four physical cars and the live peer's vehicle snapshots")
+	if game.session.fleet.cars.size()!=4:return
 	mark(role+"-init.json",true)
 	if not await wait(func()->bool:return has_mark(other()+"-init.json"),12.):verify(false,"both worlds ready");return
 	for owner in ["host","guest"]:

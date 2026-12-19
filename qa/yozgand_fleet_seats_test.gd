@@ -61,7 +61,7 @@ func run()->void:
 	var hud:Control=s.visit_controls
 	if f==null or f.cars.is_empty():quit(2);return
 	var car:RigidBody3D=f.cars[0]
-	check(f.parking_ready and f.failures.is_empty() and f.cars.size()==3 and car.model_key=="opel_astra_g" and f.Roster.data.vehicles[0].paint=="gray","three parked gray Astra copies are active")
+	check(f.parking_ready and f.failures.is_empty() and f.cars.size()==4 and car.model_key=="opel_astra_g" and f.Roster.data.vehicles[0].paint=="gray","four parked cars; front fixture is the revised gray Astra")
 	var datum:Vector3=car.get_visual_datum_local_m()
 	var original:Transform3D=car.global_transform
 	# Reuse existing touch button; a stale prompt must not board another door.

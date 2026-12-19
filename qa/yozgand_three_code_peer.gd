@@ -30,7 +30,7 @@ func active_world()->bool:
 
 func three_ready()->bool:
 	if not active_world() or not game.lan.room_mode or game.lan.room_player_count()!=3 or game.lan._avatars.size()!=2:return false
-	if not is_instance_valid(game.session.fleet) or not game.session.fleet.parking_ready or game.session.fleet.cars.size()!=3:return false
+	if not is_instance_valid(game.session.fleet) or not game.session.fleet.parking_ready or game.session.fleet.cars.size()!=4:return false
 	for slot:int in [0,1,2]:
 		if slot==game.lan.local_slot:continue
 		if not game.lan.player_ready(slot) or not game.lan._avatars.has(slot) or not game.lan._avatars[slot].actor.visible:return false
@@ -227,7 +227,7 @@ func rejoin_step(slot:int)->bool:
 	verify(game.session.visitor.global_position.distance_to(old)<(.40 if slot==2 else .16) and absf(angle_difference(float(game.session.visitor.yaw),old_yaw))<.10,"preserved actual earlier position and facing")
 	if slot==2:
 		var f:Node=game.session.fleet
-		verify(f.aboard and f.is_driver() and f.current==f.cars[2] and f.current.global_position.distance_to(car_at)<.40,"third Opel returns at moved position, with same driver/car controls")
+		verify(f.aboard and f.is_driver() and f.current==f.cars[2] and f.current.global_position.distance_to(car_at)<.40,"third car (Corolla) returns at moved position, with same driver/car controls")
 	mark(step+"-done",true)
 	return true
 
@@ -249,7 +249,7 @@ func enter_and_drive_third()->bool:
 	native_input(KEY_W,false);native_input(KEY_SPACE,true)
 	await sleep_real(1.2)
 	native_input(KEY_SPACE,false)
-	verify(car.global_position.distance_to(start)>.6,"third Opel drives under the actual chassis and controls")
+	verify(car.global_position.distance_to(start)>.6,"third car (Corolla) drives under the actual chassis and controls")
 	mark_position("third-driven-position",car.global_position)
 	return true
 
@@ -257,13 +257,13 @@ func scenario()->void:
 	if role=="extra":
 		await invalid_client();return
 	if not await wait_for_two_guests():return
-	if not good(await wait(three_ready,86.),"all three real worlds have two remote actors and three cars"):return
+	if not good(await wait(three_ready,86.),"all three real worlds have two remote actors and four cars"):return
 	id=game.lan.local_slot
 	verify(id==NAMES.find(role) and game.session.fleet._own_lan_car()==id,"stable separate local slot and owned car")
 	verify(two_remote_connected(),"actual WebRTC native peer topology connected, not WSS relay gameplay")
-	for i in 3:
+	for i in 4:
 		var car:RigidBody3D=game.session.fleet.cars[i]
-		verify(car.model_key=="opel_astra_g" and car.get_meta("paint_id")=="gray","original gray Opel exists in slot "+str(i))
+		verify(car.model_key==("opel_astra_g" if i<2 else "toyota_corolla_s_2012"),"expected vehicle family in town bay "+str(i))
 	await exercise_movement()
 	await exercise_voice()
 	if role=="host":
@@ -277,7 +277,7 @@ func scenario()->void:
 	if not await rejoin_step(2):return
 	if id!=2:
 		var witness:=get_position("third-driven-position")
-		verify(await wait(func()->bool:return witness.is_finite() and game.session.fleet.cars[2].global_position.distance_to(witness)<.8,10.),"surviving peer sees resumed third Opel at changed position")
+		verify(await wait(func()->bool:return witness.is_finite() and game.session.fleet.cars[2].global_position.distance_to(witness)<.8,10.),"surviving peer sees resumed third car (Corolla) at changed position")
 	await barrier("three-resume-finished")
 	if role=="host":
 		verify(await leave_world(),"host closes the live room from real world menu")
