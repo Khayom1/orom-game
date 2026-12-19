@@ -24,6 +24,16 @@ var _leaf_material:StandardMaterial3D
 var _uv:=PackedVector2Array()
 var _near:Array=[]
 var _far:Array=[]
+var _impostor_material: StandardMaterial3D
+# Matched to qa/ultra_foliage/bake_silhouettes.gd: species top-down rows
+# capture along +Z and +X; these crop bounds include a two-pixel apron.
+const IMPOSTOR_SIZE := [12.2,9.5,7.5]
+const IMPOSTOR_CROP := [
+	[Rect2i(45,13,37,115),Rect2i(42,19,40,109)],
+	[Rect2i(4,30,116,98),Rect2i(0,30,120,98)],
+	[Rect2i(4,43,122,85),Rect2i(5,42,109,86)]
+]
+
 var _rng:=RandomNumberGenerator.new()
 var _v:=PackedVector3Array()
 var _n:=PackedVector3Array()
@@ -374,6 +384,32 @@ func _tree(k:int,far:bool)->ArrayMesh:
 	arrays[Mesh.ARRAY_VERTEX]=_v;arrays[Mesh.ARRAY_NORMAL]=_n;arrays[Mesh.ARRAY_COLOR]=_c;arrays[Mesh.ARRAY_TEX_UV]=_uv
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays);mesh.surface_set_material(0,_mat if far or k==3 else _leaf_material)
 	return mesh
+# Crossed orthographic portraits keep openings, branches and a legible
+# species outline; no view-facing script, extra draw, node, collider or shadow
+# pass. Clip off empty parts of the atlas to limit distant alpha overdraw.
+func _impostor(k:int)->ArrayMesh:
+	var verts:=PackedVector3Array()
+	var uv:=PackedVector2Array()
+	var normals:=PackedVector3Array()
+	var size:float=IMPOSTOR_SIZE[k]
+	for a in 2:
+		var box:Rect2i=IMPOSTOR_CROP[k][a]
+		var e:=Vector3.RIGHT if a==0 else Vector3.FORWARD
+		var front:=Vector3.BACK if a==0 else Vector3.RIGHT
+		var l:=float(box.position.x)
+		var r:=float(box.end.x)
+		var top:=float(box.position.y)
+		var bot:=float(box.end.y)
+		for px:Vector2 in [Vector2(l,bot),Vector2(l,top),Vector2(r,top),Vector2(l,bot),Vector2(r,top),Vector2(r,bot)]:
+			verts.append(e*((px.x/128.-.5)*size)+Vector3.UP*((1.-px.y/128.)*size-.20))
+			uv.append((Vector2(k*128.,a*128.)+px)/Vector2(512.,256.))
+			normals.append((Vector3.UP*.82+front*.30+e*((px.x-l)/(r-l)-.5)*.66).normalized())
+	var arrays:=[];arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX]=verts;arrays[Mesh.ARRAY_NORMAL]=normals;arrays[Mesh.ARRAY_TEX_UV]=uv
+	var mesh:=ArrayMesh.new();mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
+	mesh.surface_set_material(0,_impostor_material)
+	return mesh
+
 func _make_meshes()->void:
 	if not _near.is_empty():return
 	_mat=StandardMaterial3D.new();_mat.vertex_color_use_as_albedo=true;_mat.vertex_color_is_srgb=true;_mat.roughness=.96
@@ -385,4 +421,14 @@ func _make_meshes()->void:
 	_leaf_material.alpha_antialiasing_mode=BaseMaterial3D.ALPHA_ANTIALIASING_ALPHA_TO_COVERAGE
 	_leaf_material.alpha_antialiasing_edge=.17
 	_leaf_material.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-	for k in 5:_near.append(_tree(k,false));_far.append(_tree(k,true) if k<3 else null)
+	# Only load this extra atlas for an explicit Ultra district. Normal play on
+	# Low/Balanced/High keeps its exact existing far meshes/materials.
+	if is_inside_tree() and bool(get_viewport().get_meta(&"orom_ultra",false)):
+		var portraits:=load("res://assets/yozgand_real/ultra_tree_silhouettes.res") as Texture2D
+		if portraits!=null:
+			_impostor_material=_leaf_material.duplicate() as StandardMaterial3D
+			_impostor_material.albedo_texture=portraits
+			_impostor_material.alpha_scissor_threshold=.28
+	for k in 5:
+		_near.append(_tree(k,false))
+		_far.append((_impostor(k) if _impostor_material!=null else _tree(k,true)) if k<3 else null)

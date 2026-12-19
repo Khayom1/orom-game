@@ -43,7 +43,11 @@ func _ready() -> void:
 		var persisted_quality: int = int(saved.get_value("menu", "quality", 1 if mobile_startup_profile else 2))
 		# The prior Android build could write desktop High without an explicit
 		# graphics choice. Migrate only that legacy Android graphics value.
-		if mobile_startup_profile and int(saved.get_value("menu", "mobile_quality_version", 0)) < 1:
+		var version := int(saved.get_value("menu", "mobile_quality_version", 0))
+		# Ultra did not exist in v1. An invalid/old file must not opt in.
+		if mobile_startup_profile and (persisted_quality < 0 or persisted_quality > 3 or (persisted_quality == 3 and version < 2)):
+			persisted_quality = 1
+		if mobile_startup_profile and version < 1:
 			persisted_quality = mini(persisted_quality, 1)
 		set_settings({
 			"audio_enabled": saved.get_value("menu", "audio_enabled", true),
@@ -385,6 +389,9 @@ func _show_settings() -> void:
 	slider.drag_ended.connect(func(_changed: bool): _save())
 	_body.add_child(slider)
 	_button("QualityButton", _quality_caption(), _cycle_quality)
+	if mobile_startup_profile:
+		_feedback()
+		_ultra_hint()
 	_button("MenuBack", "Бозгашт", _back)
 
 func _toggle_audio() -> void:
@@ -395,10 +402,14 @@ func _toggle_audio() -> void:
 	settings_changed.emit(get_settings())
 
 func _cycle_quality() -> void:
-	_values.quality = (int(_values.quality) + 1) % 3
+	_values.quality = (int(_values.quality) + 1) % (4 if mobile_startup_profile else 3)
 	(_body.get_node("QualityButton") as Button).text = _quality_caption()
+	_ultra_hint()
 	_save()
 	settings_changed.emit(get_settings())
+
+func _ultra_hint() -> void:
+	show_status("Ултра барои телефони пурқувват аст." if mobile_startup_profile and int(_values.quality)==3 else "")
 
 func _audio_caption() -> String:
 	return "Садо: фаъол" if bool(_values.audio_enabled) else "Садо: хомӯш"
@@ -407,7 +418,7 @@ func _volume_caption() -> String:
 	return "Баландии садо: %d%%" % roundi(float(_values.master_volume) * 100.0)
 
 func _quality_caption() -> String:
-	return "Графика: %s" % ["сабук", "миёна", "баланд"][int(_values.quality)]
+	return "Графика: %s" % ["сабук", "миёна", "баланд", "Ултра"][int(_values.quality)]
 
 func get_settings() -> Dictionary:
 	return _values.duplicate()
@@ -415,7 +426,7 @@ func get_settings() -> Dictionary:
 func set_settings(values: Dictionary) -> void:
 	_values.audio_enabled = bool(values.get("audio_enabled", _values.audio_enabled))
 	_values.master_volume = clampf(float(values.get("master_volume", _values.master_volume)), 0.0, 1.0)
-	_values.quality = clampi(int(values.get("quality", _values.quality)), 0, 2)
+	_values.quality = clampi(int(values.get("quality", _values.quality)), 0, 3 if mobile_startup_profile else 2)
 	_apply_audio()
 
 func _apply_audio() -> void:
@@ -428,7 +439,7 @@ func _save() -> void:
 	var saved := ConfigFile.new()
 	for key in _values:
 		saved.set_value("menu", key, _values[key])
-	if mobile_startup_profile:saved.set_value("menu","mobile_quality_version",1)
+	if mobile_startup_profile:saved.set_value("menu","mobile_quality_version",2)
 	if saved.save(CONFIG)==OK:_volume_dirty=false
 
 func _back() -> void:

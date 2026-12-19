@@ -27,6 +27,7 @@ func setup(view: SubViewport, ui: Control, avatar: Node3D, menu_rows: VBoxContai
 		elif child is DirectionalLight3D:
 			_sun=child
 	if _env==null or _env.sky==null or _sun==null: return false
+	atmosphere.ultra_daylight = bool(view.get_meta(&"orom_ultra",false))
 	_sky=_env.sky.sky_material as ProceduralSkyMaterial
 	if _sky==null: return false
 	_neutral={

@@ -95,8 +95,8 @@ func _make_network_node()->Node:
 	return script.new() if script!=null else null
 
 func _settings_changed(values:Dictionary)->void:
-	quality=clampi(int(values.get("quality",2)),0,2)
-	get_viewport().scaling_3d_scale=([.66,.78,1.] if mobile_startup_profile else [.72,.85,1.])[quality]
+	quality=clampi(int(values.get("quality",2)),0,3 if mobile_startup_profile else 2)
+	get_viewport().scaling_3d_scale=([.66,.78,1.,1.] if mobile_startup_profile else [.72,.85,1.])[quality]
 
 func _has_mic_permission()->bool:
 	return OS.get_name()!="Android" or ANDROID_MIC in OS.get_granted_permissions()

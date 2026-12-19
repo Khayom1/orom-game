@@ -12,7 +12,7 @@ func run() -> void:
 		printerr("Use a fresh test profile; existing settings were not touched.")
 		quit(2)
 		return
-	for row in [[0,0,-1], [1,1,-1], [2,1,-1], [2,2,1]]:
+	for row in [[0,0,-1], [1,1,-1], [2,1,-1], [0,0,1], [1,1,1], [2,2,1], [3,1,1], [3,3,2], [4,1,2], [-7,1,2]]:
 		var prior := ConfigFile.new()
 		prior.set_value("menu", "quality", row[0])
 		prior.set_value("menu", "audio_enabled", false)

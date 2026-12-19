@@ -3,6 +3,7 @@ extends RefCounted
 const ATMOSPHERE := preload("region_sky.gdshader")
 const VALLEY_HORIZON := preload("real_skyline.png")
 var _material: ShaderMaterial
+var ultra_daylight := false
 
 func apply(env: Environment, colors: ProceduralSkyMaterial, sun: DirectionalLight3D, mode: int) -> void:
 	if env == null or env.sky == null or colors == null or sun == null:
@@ -12,7 +13,7 @@ func apply(env: Environment, colors: ProceduralSkyMaterial, sun: DirectionalLigh
 		_material.shader = ATMOSPHERE
 		_material.set_shader_parameter("valley_horizon",VALLEY_HORIZON)
 		var s := Sky.new()
-		s.radiance_size = Sky.RADIANCE_SIZE_64
+		s.radiance_size = Sky.RADIANCE_SIZE_128 if ultra_daylight else Sky.RADIANCE_SIZE_64
 		s.process_mode = Sky.PROCESS_MODE_QUALITY
 		s.sky_material = _material
 		env.sky = s
@@ -31,6 +32,19 @@ func apply(env: Environment, colors: ProceduralSkyMaterial, sun: DirectionalLigh
 		sun.light_color = Color(1.0,.968,.901)
 		top = Color("#3479ae")
 		horizon = Color("#bdcfd9")
+		if ultra_daylight:
+			# Lower the same sun, without adding a directional light: posts and real
+			# door/window reveals read across flat yards. A cool diffuse hemisphere
+			# and warm key are separate; no screen-copy, contrast LUT or bloom.
+			sun.rotation_degrees = Vector3(-38.,115.,0.)
+			sun.light_energy = 1.02
+			sun.light_color = Color("#fff0d7")
+			env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
+			env.ambient_light_color = Color("#bccbd8")
+			env.ambient_light_sky_contribution = .48
+			env.ambient_light_energy = .54
+			top = Color("#356fa5")
+			horizon = Color("#c4d1d4")
 	elif dusk:
 		env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 		env.ambient_light_color = Color("#99a2b7")
@@ -54,7 +68,7 @@ func apply(env: Environment, colors: ProceduralSkyMaterial, sun: DirectionalLigh
 	# Keep the playable street and its signs neutral: daytime haze belongs to
 	# the middle/far valley, not the next courtyard. Night/dusk stay exponential.
 	env.fog_depth_begin = 76.0 if day else 10.0
-	env.fog_depth_end = 850.0 if day else 100.0
+	env.fog_depth_end = (1120.0 if ultra_daylight else 850.0) if day else 100.0
 	env.fog_depth_curve = 1.1 if day else 1.0
 	env.fog_density = .49 if day else .00116 if dusk else .00067
 	env.fog_light_color = Color("#b8cbd7") if day else Color("#797985") if dusk else Color("#26354b")

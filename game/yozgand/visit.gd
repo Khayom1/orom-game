@@ -80,7 +80,7 @@ func open_primary(owner_game:Node3D,source:PackedScene)->void:
 	await _open(source)
 
 func _quality()->int:
-	return clampi(int(game.quality if primary else game.settings.quality),0,2)
+	return clampi(int(game.quality if primary else game.settings.quality),0,3 if primary and game.mobile_startup_profile else 2)
 
 func _button(label: String) -> Button:
 	var result := Button.new()
@@ -166,14 +166,30 @@ func _failed() -> void:
 const HIGH_SHORT_EDGE := 1080
 const HIGH_MAX_PIXELS := 2592000 # 2400 x 1080; never supersample a smaller panel.
 
+const ULTRA_SHORT_EDGE := 1440
+const ULTRA_MAX_PIXELS := 3686400 # 2560×1440 total; no supersampling on smaller phones.
+
 func _fit_mobile_high_surface(container:SubViewportContainer)->void:
 	if not is_instance_valid(layer_ui) or not is_instance_valid(viewport) or not is_instance_valid(container):return
 	var logical:=layer_ui.size
 	var display:=Vector2(get_window().size)
 	if logical.x<2.0 or logical.y<2.0 or display.x<2.0 or display.y<2.0:return
-	var ratio:=minf(1.0,minf(float(HIGH_SHORT_EDGE)/minf(display.x,display.y),sqrt(float(HIGH_MAX_PIXELS)/(display.x*display.y))))
+	var ultra:bool=viewport.get_meta(&"orom_ultra",false)
+	var edge:=ULTRA_SHORT_EDGE if ultra else HIGH_SHORT_EDGE
+	var limit:=ULTRA_MAX_PIXELS if ultra else HIGH_MAX_PIXELS
+	var ratio:=minf(1.0,minf(float(edge)/minf(display.x,display.y),sqrt(float(limit)/(display.x*display.y))))
 	var target:=Vector2i((display*ratio).floor()).max(Vector2i(2,2))
+	var aa:=Viewport.MSAA_4X if target.x*target.y<=HIGH_MAX_PIXELS else Viewport.MSAA_2X
+	if ultra:
+		# Avoid a full 4x 1440p allocation. Recording the requested mode lets
+		# the guard restore the correct level if the surface rotates under load.
+		viewport.set_meta(&"orom_ultra_target_aa",aa)
+		# Drop samples before growing, but do not raise them on the old larger target.
+		if viewport.msaa_3d>aa:viewport.msaa_3d=aa
 	container.size=Vector2(target)
+	if ultra:
+		if _frame_guard!=null:_frame_guard.apply_sample_budget()
+		elif viewport.msaa_3d!=aa:viewport.msaa_3d=aa
 	container.scale=logical/Vector2(target)
 	viewport.size_2d_override=Vector2i(logical.round())
 	viewport.size_2d_override_stretch=true
@@ -201,6 +217,7 @@ func _open(source: PackedScene) -> void:
 	layer_ui.add_child(container)
 	container.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	viewport = SubViewport.new()
+	viewport.set_meta(&"orom_ultra",_quality()==3)
 	viewport.own_world_3d = true
 	viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED if primary else SubViewport.UPDATE_ALWAYS
 	viewport.scaling_3d_scale = game.get_viewport().scaling_3d_scale
@@ -209,13 +226,16 @@ func _open(source: PackedScene) -> void:
 	# size and retain thin roof/wire silhouettes, not a capture-only override.
 	if primary and game.mobile_startup_profile:
 		viewport.msaa_3d=Viewport.MSAA_DISABLED
-		viewport.anisotropic_filtering_level=Viewport.ANISOTROPY_8X if _quality()==2 else Viewport.ANISOTROPY_2X
+		viewport.anisotropic_filtering_level=Viewport.ANISOTROPY_8X if _quality()>=2 else Viewport.ANISOTROPY_2X
+		if _quality()==3:
+			viewport.anisotropic_filtering_level=Viewport.ANISOTROPY_16X
+			viewport.mesh_lod_threshold=.65
 	elif world.has_method("valid_visit_position") and _quality()>=2:
 		viewport.scaling_3d_scale=1.0
 		viewport.msaa_3d=Viewport.MSAA_4X
 		viewport.anisotropic_filtering_level=Viewport.ANISOTROPY_8X
 	container.add_child(viewport)
-	if primary and game.mobile_startup_profile and _quality()==2:
+	if primary and game.mobile_startup_profile and _quality()>=2:
 		container.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
 		var fit:=_fit_mobile_high_surface.bind(container)
 		layer_ui.resized.connect(fit,CONNECT_DEFERRED)
@@ -662,7 +682,12 @@ func _add_light() -> void:
 	light.light_energy = 1.0
 	light.light_color = Color(1.0, 0.93, 0.80)
 	light.shadow_enabled = _quality() > 0
-	light.directional_shadow_max_distance = [22.0, 42.0, 64.0][_quality()]
+	light.directional_shadow_max_distance = [22.0, 42.0, 64.0, 80.0][_quality()]
+	if _quality()==3:
+		# Keep the near splits dense while extending the last cascade.
+		light.directional_shadow_split_1=.09
+		light.directional_shadow_split_2=.22
+		light.directional_shadow_split_3=.48
 	viewport.add_child(light)
 
 func _notification(what: int) -> void:

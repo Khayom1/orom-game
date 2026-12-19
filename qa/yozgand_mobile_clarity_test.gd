@@ -56,7 +56,10 @@ func run()->void:
 	check(g.mobile_startup_profile and g.quality==1,"fresh Android-safe launch keeps Balanced")
 	await tap_button("SettingsButton")
 	await tap_button("QualityButton") # Balanced -> High
-	if low:await tap_button("QualityButton")
+	if low:
+		for _i in 3:
+			if g.quality==0:break
+			await tap_button("QualityButton")
 	await tap_button("MenuBack")
 	check(g.quality==(0 if low else 2),"explicit profile through actual title setting")
 	reload_current_scene()
