@@ -86,6 +86,13 @@ func hand_contact_world()->Vector3:
 	if not is_instance_valid(_pivot):return global_position
 	return _pivot.to_global(GRIP)
 
+func wrist_attachment_world()->Transform3D:
+	if not is_instance_valid(_pivot):return Transform3D(Basis.IDENTITY,Vector3.INF)
+	var axes:=_pivot.global_basis.orthonormalized()
+	# Match the posed avatar palm to the closed illustration's hold point.
+	# A local art frame, distinct from the prop origin and camera transform.
+	return Transform3D(Basis(-axes.z,-axes.x,axes.y),_pivot.to_global(GRIP+Vector3(2.55,-.2,2.55)))
+
 func _sound(player:AudioStreamPlayer,clip:AudioStream,db:float)->void:
 	if not is_instance_valid(player):return
 	player.stream=clip;player.volume_db=db;player.play()

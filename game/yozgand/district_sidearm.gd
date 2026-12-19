@@ -64,7 +64,7 @@ func input_action(action:StringName)->bool:
 			if phase==Phase.HOLSTERED:
 				_ensure_view()
 				phase=Phase.DRAWING
-				session.visitor.avatar.accessory_contact=Callable(view,"hand_contact_world")
+				session.visitor.avatar.accessory_contact=Callable(view,"wrist_attachment_world")
 				view.draw_prop()
 				set_physics_process(true)
 			elif phase!=Phase.LOWERING:

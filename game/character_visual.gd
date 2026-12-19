@@ -62,7 +62,7 @@ const PhoneModel = preload("res://game/phone_model.gd")
 # phone. NPCs and remote peers keep their ordinary world-render layer.
 const LOCAL_PHONE_BODY_LAYER := 1 << 17
 const LOCAL_PHONE_ARMS_LAYER := 1 << 18
-var accessory_contact: Callable # Optional author-provided palm anchor for a local held prop.
+var accessory_contact: Callable # Optional author-provided wrist frame for a local held prop.
 var held_pose_update: Callable
 var phone_ear_pose_update: Callable
 var _phone_ear_blend:=0.0
@@ -546,10 +546,11 @@ func _apply_additive(rig: Skeleton3D, bones: Dictionary, delta: float,
 		_pose_hand_basis(rig,bones,"L",global_basis*Basis(Vector3.DOWN,Vector3.LEFT,Vector3.FORWARD),_phone_weight)
 		_grip_fingers(rig,bones,"L",0.05,_phone_weight)
 	elif accessory_contact.is_valid():
-		var mark:Vector3=accessory_contact.call()
-		if mark.is_finite():
-			_reach_hand(rig,bones,"R",mark,1.0,Vector3(-.62,-.86,.12))
-			_grip_fingers(rig,bones,"R",.50,1.0)
+		var mount:Transform3D=accessory_contact.call()
+		if mount.is_finite():
+			_reach_hand(rig,bones,"R",mount.origin,1.0,Vector3(-.62,-.86,.12))
+			_pose_hand_basis(rig,bones,"R",mount.basis,1.0)
+			_grip_fingers(rig,bones,"R",.72,1.0)
 	elif action_name == "door" and _has_interaction_target:
 		_reach_right_hand(rig, bones, _interaction_target, sin(PI*action_progress))
 	elif action_name in ["pickup", "place"]:
