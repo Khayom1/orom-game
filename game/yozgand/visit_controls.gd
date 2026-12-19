@@ -79,13 +79,11 @@ func _draw_icon(action: StringName, c: Vector2, s: float, ink: Color) -> void:
 		&"prop_use":
 			draw_arc(c,11*s,0,TAU,24,ink,2*s,true)
 			draw_circle(c,3*s,ink)
-			_prop_caption(c,s,"Тир")
 			return
 		&"prop_aim":
 			for direction in [Vector2.UP,Vector2.LEFT,Vector2.DOWN,Vector2.RIGHT]:
 				draw_line(c+direction*6*s,c+direction*15*s,ink,2*s,true)
 			draw_circle(c,2*s,Color("#ffe4a5") if prop_aimed else ink)
-			_prop_caption(c,s,"Нишонгирӣ")
 			return
 	if action==&"context" and context_icon=="vehicle_door":
 		var body:=PackedVector2Array([c+Vector2(-14,13)*s,c+Vector2(-14,-4)*s,c+Vector2(-7,-14)*s,c+Vector2(9,-14)*s,c+Vector2(15,-4)*s,c+Vector2(15,13)*s,c+Vector2(-14,13)*s])
@@ -94,11 +92,6 @@ func _draw_icon(action: StringName, c: Vector2, s: float, ink: Color) -> void:
 		draw_line(c+Vector2(4,2)*s,c+Vector2(10,2)*s,ink,2.*s,true)
 		return
 	super._draw_icon(action,c,s,ink)
-
-func _prop_caption(c:Vector2,f:float,title:String)->void:
-	var pos:=c+Vector2(-50,52)*f
-	draw_string_outline(ThemeDB.fallback_font,pos,title,HORIZONTAL_ALIGNMENT_CENTER,100*f,maxi(11,roundi(14*f)),3,Color("#162025"))
-	draw_string(ThemeDB.fallback_font,pos,title,HORIZONTAL_ALIGNMENT_CENTER,100*f,maxi(11,roundi(14*f)),Color("#f4ead7"))
 
 var menu_open := false
 

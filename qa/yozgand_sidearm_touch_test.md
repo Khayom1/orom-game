@@ -27,7 +27,7 @@ to verify that an obstruction stops this game interaction. It changes no game as
 
 For native rendered views in a second disposable profile, use the repository's pinned
 software OpenGL wrapper (Godot 4.6.3 Linux x86_64). Images are printed as absolute
-paths; they are the real stock viewport's `01-holstered.png` and `02-equipped.png`.
+paths: `01-holstered.png`, `02-equipped.png`, and optional aim state `03-aimed.png`.
 
 ```sh
 work="$(mktemp -d)"

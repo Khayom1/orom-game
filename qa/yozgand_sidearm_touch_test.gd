@@ -17,7 +17,10 @@ var s: CanvasLayer
 var c: Control
 var prop: Node
 
-func _initialize()->void: run.call_deferred()
+func _initialize()->void:
+	if OS.get_cmdline_user_args().has("--capture-only") and DisplayServer.get_name()!="headless":
+		RenderingServer.set_render_loop_enabled(false)
+	run.call_deferred()
 
 func check(ok:bool, label:String)->bool:
 	checks+=1
@@ -77,7 +80,11 @@ func phase_is(value:int,limit:int=140)->bool:
 func snapshot(name:String)->void:
 	if DisplayServer.get_name()=="headless":
 		check(false,"--capture-only requires an actual renderer");return
-	await RenderingServer.frame_post_draw
+	for _i in 3:
+		s.viewport.render_target_update_mode=SubViewport.UPDATE_ONCE
+		await process_frame
+		RenderingServer.force_draw(false)
+		await process_frame
 	var image:=root.get_texture().get_image()
 	check(is_instance_valid(image) and not image.is_empty() and image.save_png("user://"+name+".png")==OK,"saved rendered stock viewport "+name)
 	print("IMAGE ",ProjectSettings.globalize_path("user://"+name+".png"))
@@ -189,10 +196,11 @@ func run()->void:
 	if not check(await phase_is(READY),"draw animation finishes into ready"):await finish();return
 	check(prop.view._draw>=1. and c.prop_equipped and c.prop_ready and not c.prop_aimed,"completed animation before actions; not aimed")
 	check(c.action_centers().has_all([ICON,FIRE,AIM,REFILL]),"only armed HUD exposes aim, action and count text hit target")
+	if taking:await snapshot("02-equipped")
 	touch(AIM);await frames(3)
 	check(prop.aimed and c.prop_aimed,"dedicated aim icon toggles reticle")
 	if taking:
-		await frames(12);await snapshot("02-equipped")
+		await frames(12);await snapshot("03-aimed")
 		await finish();return
 	touch(AIM);await frames(2)
 	check(not prop.aimed and not c.prop_aimed,"same icon dismisses reticle")
