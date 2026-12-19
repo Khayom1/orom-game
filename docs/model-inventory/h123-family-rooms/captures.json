@@ -1,0 +1,47 @@
+{
+  "source": "OROM Solo Android resource replay, Linux software OpenGL",
+  "render_size": [
+    1280,
+    720
+  ],
+  "frames_sha256": {
+    "base": {
+      "student": "dd8b632e077a605655ff4764859721584748b179700f0ff09512149ea1106f4d",
+      "teacher-back": "0765f4616f347e2cea918db611041a9499e955b9a5200e5541f70ddeabd25807",
+      "teacher": "f32c4699d341e996c67338c4e24104130d07e2c8d486ec8b2546b8e3aa988ae1",
+      "teen": "2595c9ddddd5c7983aa8546655a5539a0c9fec3846cbbfd0f01179c4a8934784"
+    },
+    "final": {
+      "student": "fc1866ba6d957b1a73fc81687f157eb51210fe5c2ba1f4bea40a18eaa8f467b0",
+      "teacher-back": "85c2a77830c39ecdf4ca20e667b1076d1e923279327d6225bea9a9d52929527f",
+      "teacher": "38aec16d27ad77a1f053f5499a76cb70996bdaa73fb33d05d5e7199d2c09cf5d",
+      "teen": "98c4631778c935384ed0c14c4dddad4ee74334a914e8c7d876b3f6af2df2df95"
+    }
+  },
+  "model_closure_bytes": {
+    ".godot/imported/house.glb-fc8b25ab54e1492515e407a33c4c8f1c.scn": [
+      423272,
+      423999
+    ],
+    ".godot/imported/house_0.jpg-5f2e5d40145075b8e7a91ed211f0f4ec.ctex": [
+      505684,
+      187864
+    ],
+    ".godot/imported/house_1.png-5421bad3b074e494217e2a5eb5eb8c20.ctex": [
+      22940,
+      22940
+    ],
+    "assets/panj_housing/H03/house.glb.import": [
+      167,
+      167
+    ],
+    "assets/panj_housing/H03/house_0.jpg.import": [
+      263,
+      196
+    ],
+    "assets/panj_housing/H03/house_1.png.import": [
+      263,
+      263
+    ]
+  }
+}
