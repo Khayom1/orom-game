@@ -52,6 +52,7 @@ var _center := Vector3.ZERO
 var _surfs: Array
 var _slot := 0
 var _art_profile := 0.
+var _ultra_frontages := false
 var _solid := false
 var _phys := PackedVector3Array()
 var _yard_options := {}
@@ -484,6 +485,14 @@ func _one(row:Dictionary,elevation:Callable,zkey:Vector2i)->bool:
 		_slot=1;_solid=false
 		var mid=_point((pp[i]+pp[j])*.5,base)
 		if le<1.55: continue
+		# Only these two GAME-facing elevations receive the optional joinery. Keep
+		# it inside the existing FacadeNear batch; never self-shadow or enter physics.
+		var gallery_face:=_ultra_frontages and str(row.id)=="bac347b8c350f3" and i==3
+		var blue_face:=_ultra_frontages and str(row.id)=="d1eb2dce327af9" and i==6
+		if gallery_face:
+			_ultra_window_gallery(q0,t,n,le,wall_h)
+		if gallery_face or blue_face:
+			_ultra_splash_repair(q0,t,n,.95 if gallery_face else 2.7)
 		var central_face=central.x>0 and central.y==i
 		if central_face and service and le>2.35:
 			_central_utility_eave(mid,t,n,le,central.x==5,trim,roofcol)
@@ -584,6 +593,8 @@ func _one(row:Dictionary,elevation:Callable,zkey:Vector2i)->bool:
 				var sash=at+Vector3.UP*(sill+.5*wh)
 				var sash_width=minf(ww,le*.54)
 				_window(sash,t,n,sash_width,wh,paint,shutters,not front)
+				if fl==0 and ((gallery_face and bay<=1) or (blue_face and bay<=4)):
+					_ultra_sash_joinery(sash,t,n,sash_width,wh,blue_face,shutters,bay)
 				if central_face and bay%2==0:
 					_central_sill(sash,t,n,sash_width,wh,tone,trim,central.x==2)
 				if west.x==2 and front and bay%2==0:
@@ -646,6 +657,114 @@ func _one(row:Dictionary,elevation:Callable,zkey:Vector2i)->bool:
 	_stats["storeys_"+str(floors)]+=1
 	_stats["outbuildings" if service else "dwellings"]+=1
 	return true
+
+# A two-window shade on the sunny, yard side. Keep posts off the walking
+# surface: these hand-cut cantilever brackets bear directly on the wall.
+# Source footprints, floor count, doors and collision remain unchanged.
+func _ultra_beam(a:Vector3,b:Vector3,side:Vector3,width:float,depth:float,tone:Color) -> void:
+	var e:=(b-a).normalized()
+	var c:=side.normalized()*width*.5
+	var v:=e.cross(side).normalized()*depth*.5
+	_quad(a-c+v,b-c+v,b+c+v,a+c+v,v,tone,4.)
+	_quad(a+c-v,b+c-v,b-c-v,a-c-v,-v,tone.darkened(.13),4.)
+	_quad(a+c+v,b+c+v,b+c-v,a+c-v,c,tone.lightened(.025),4.)
+	_quad(a-c-v,b-c-v,b-c+v,a-c+v,-c,tone.darkened(.10),4.)
+	_quad(b-c+v,b-c-v,b+c-v,b+c+v,e,tone.darkened(.16),4.)
+
+func _ultra_window_gallery(anchor:Vector3,t:Vector3,n:Vector3,length:float,story_h:float) -> void:
+	var u:=Vector3.UP
+	var lower:=anchor+t*.91
+	var span:=length*.40-1.12
+	var h:=story_h-.03
+	var rear:=lower+n*.082+u*h
+	var fore:=lower+n*1.075+u*(h-.255)
+	var board:=Color("776043");var timber:=Color("735535")
+	var enamel:=Color("507567");var tin:=Color("737c73")
+	# Bent sheet against wall, sloped galvanized skin, soffit and folded drip.
+	_quad(rear,rear+t*span,rear+t*span+u*.13,rear+u*.13,n,tin.darkened(.16),10.)
+	_quad(rear,rear+t*span,fore+t*span,fore,u,tin,7.)
+	var low:=fore-u*.045
+	_quad(fore,fore+t*span,low+t*span,low,n,tin.lightened(.15),10.)
+	_quad(low+t*span,low,rear-u*.055,rear+t*span-u*.055,Vector3.DOWN,board.darkened(.24),4.)
+	for k in [0.,span]:
+		var shift:=t*float(k)
+		_quad(rear+shift,fore+shift,low+shift,rear+shift-u*.055,t if k>0. else -t,board,4.)
+	# A gallery visible as a changed silhouette at street scale. Pieces are
+	# substantial enough to read on a phone; no alpha/screen texture/shadow pass.
+	var cap:=fore+t*(span*.5)-u*.115+n*.005
+	_applied(cap,t,n,span+.04,.14,.108,timber,4.)
+	_applied(cap+u*.045+n*.060,t,n,span+.08,.040,.041,enamel,10.)
+	var yoke:=fore-u*.47
+	_applied(yoke+t*(span*.5),t,n,span-.03,.065,.085,enamel.darkened(.18),4.)
+	# Pierced zigzag timber fret. Real negative space under the hood, no image card.
+	var panels:=clampi(roundi(span/.79),6,13)
+	var unit:=span/float(panels)
+	for j in panels:
+		var a:=yoke+t*((float(j)+.045)*unit)+u*.012
+		var b:=a+t*.45*unit+u*.264
+		var c:=a+t*.90*unit
+		_ultra_beam(a,b,n,.050,.061,enamel)
+		_ultra_beam(c,b,n,.050,.061,enamel.lightened(.04))
+	# Short paired rafter tails/shaped corbels over the piers *between* sashes.
+	for k in [.13,span*.465,span-.13]:
+		var v:=t*float(k)
+		var post:=lower+v+n*.084
+		_applied(post+u*(h-.61),t,n,.18,.91,.132,timber,4.)
+		_applied(post+u*(h-1.01)+n*.020,t,n,.221,.083,.166,timber.lightened(.12),4.)
+		var arm:=post+u*(h-.69)
+		var nose:=fore+v-n*.107-u*.114
+		_ultra_beam(arm,nose,t,.108,.127,timber)
+		_ultra_beam(nose-n*.02,fore+v+n*.081-u*.098,t,.151,.172,board)
+		_applied(post+u*(h-.32),t,n,.206,.074,.175,enamel,10.)
+
+func _ultra_sash_joinery(at:Vector3,t:Vector3,n:Vector3,w:float,h:float,blue:bool,has_shutters:bool,index:int) -> void:
+	var u:=Vector3.UP
+	var p:=at+n*.067
+	var dark:=Color("435854") if blue else Color("655344")
+	var light:=Color("87978a") if blue else Color("a8977a")
+	# Window handle/meeting strip sits IN the recess, not on the wall plane.
+	_applied(p-u*(h*.14),t,n,.050,h*.62,.036,dark,10.)
+	_applied(p+t*.052-u*.035+n*.019,t,n,.088,.032,.045,light,10.)
+	var sill:=at-u*(h*.5+.165)+n*.05
+	_applied(sill,t,n,w+.26,.090,.105,light.darkened(.14),10.)
+	for sign_ in [-1.,1.]:
+		var corbel:=sill+t*(w*.41)*float(sign_)-u*.065
+		_applied(corbel,t,n,.104,.161,.105,light.darkened(.14),10.)
+	# Hinged louver shutters (partly folded, showing real thickness and slat gaps).
+	# The brown elevation already has shutters on alternate bays: leave them alone.
+	if has_shutters or (not blue and index!=1):return
+	for sign_ in [-1.,1.]:
+		var sg:=float(sign_)
+		var hinge:=at+t*sg*(w*.5+.115)+n*.078
+		var open_angle:=.32 if (index%2==0)==(sg>0.) else .55
+		var axis:=(t*sg*cos(open_angle)+n*sin(open_angle)).normalized()
+		var facing:=(n*cos(open_angle)-sg*t*sin(open_angle)).normalized()
+		var width:=clampf(w*.45,.24,.47)
+		var center:=hinge+axis*(width*.5)
+		var paint:=dark.lerp(light,.23)
+		for edge in [-1.,1.]:
+			_applied(center+axis*float(edge)*(width*.5-.027),axis,facing,.048,h+.023,.050,paint,4.)
+			_applied(center+u*float(edge)*(h*.5-.024),axis,facing,width-.085,.071,.044,paint,4.)
+		for j in 9:
+			var lam:=center+u*((float(j)+.5)/9.-.5)*(h-.132)
+			var a:=lam-axis*(width*.5-.038)
+			var b:=lam+axis*(width*.5-.038)
+			var lift:=u*((h-.132)/21.)-facing*.034
+			_quad(a-lift,b-lift,b+lift,a+lift,facing,paint.lightened(.035*float(j%2)),4.)
+		for z in [-.33,.33]:
+			_applied(hinge+axis*.041+u*(h*float(z))+facing*.032,axis,facing,.101,.034,.019,Color("5f6056"),10.)
+
+# One localized splashback repair near each wall's base, from troweled render
+# down to worn earth-colored masonry. Irregular profile, not repeating decals.
+func _ultra_splash_repair(origin:Vector3,t:Vector3,n:Vector3,start:float) -> void:
+	var base:=origin+t*start+n*.028+Vector3.UP*.086
+	var edge:=[.18,.24,.21,.35,.32,.41,.34,.36,.23,.24,.12,.15,.07]
+	for i in range(edge.size()-1):
+		var a:=base+t*(float(i)*.136)
+		var b:=a+t*.136
+		var ua:=a+Vector3.UP*float(edge[i]);var ub:=b+Vector3.UP*float(edge[i+1])
+		_quad(a,b,ub,ua,n,Color("a88d6c"),12.,Vector2(float(i)*.136,0.),Vector2(.136,maxf(float(edge[i]),.03)))
+		_quad(ua,ub,ub+Vector3.UP*.023,ua+Vector3.UP*.023,n,Color("a99d84"),10.)
 
 # All Western Street art is in existing FacadeNear batches, no new material,
 # collision, nav, or footprint. Roof projections here stay inside .57 m.
@@ -975,6 +1094,7 @@ func build(records:Array,elevation:Callable=Callable(),excluded_ids:Array=[],yar
 		if ch.has_meta("yoz_exterior_zone"): remove_child(ch);ch.free()
 	_cells.clear()
 	_yard_options=yard_options
+	_ultra_frontages=is_inside_tree() and get_viewport().get_meta(&"orom_ultra",false)
 	_apron_by_seed.clear()
 	for apron in yard_options.get("gate_aprons",[]):
 		if apron.has("seed") and apron.points.size()>=2:

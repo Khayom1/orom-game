@@ -3,6 +3,10 @@ render_mode cull_disabled;
 #include "res://assets/yozgand_real/materials/normal_frame.gdshaderinc"
 uniform sampler2D dirt_study : hint_default_white,filter_linear_mipmap_anisotropic,repeat_enable;
 uniform bool dirt_study_ready=false;
+// Mipmapped linear data, only bound on explicit Ultra. The G/B channels are
+// view-independent slopes; the change is not a second daylight-colored tile.
+uniform sampler2D alluvial_detail : hint_default_black, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform bool alluvial_detail_ready=false;
 uniform sampler2D aggregate_tile : hint_default_white, filter_linear_mipmap_anisotropic, repeat_enable;
 // Linear data in a local 1024-m square. Original authored rotation; not surveyed crops.
 uniform sampler2D field_seasons : hint_default_black, filter_linear_mipmap, repeat_disable;
@@ -163,6 +167,44 @@ void fragment(){
 		NORMAL=layered_normal(VERTEX,NORMAL,road_tex,photo.gb*2.-1.,detail_strength*.70);
 		AO=mix(1.,max(.53,photo.a),detail_strength*.54);
 		AO_LIGHT_AFFECT=.16;
+	}
+	// Distinguish a loose crown and lag gravel bank from the pressed, finer soil
+	// in vehicle paths. Strip UVs are metres, not normalized mesh coordinates.
+	// Rill water (.8), its 25 cm bed (.42) and the transverse 1.32 m bed are
+	// excluded, as are fields, painted lines and grass.
+	if(alluvial_detail_ready && ((style>.25 && style<.38) || (style>.435 && style<.45 && hw>1.40))){
+		float near_fade=(1.-smoothstep(.035,.135,dd))*(1.-smoothstep(10.,24.,length(VERTEX)));
+		if(near_fade>.003){
+			float road_edge=smoothstep(.66,.99,edge+body*.38);
+			bool outer=style>.43;
+			float side_bank=outer?1.:road_edge;
+			float supply=clamp(.27+.62*side_bank+.32*body+.19*cloud,.10,1.);
+			float loose=(1.-.96*wheelbed)*supply*near_fade;
+			// Sample once on the existing road plane. Long-wavelength offsets
+			// and patches of exposure keep the 2.54 m tile from forming a grid.
+			vec2 metric=physical_uv/2.54+vec2(body,cloud)*.27;
+			vec4 kit=texture(alluvial_detail,metric);
+			float rocks=kit.r-.5;
+			float dry=smoothstep(.43,.64,.71*coarse.g+.29*broad.g);
+			float fissure=kit.a*dry*side_bank*near_fade;
+			soil*=vec3(1.)+vec3(1.07,1.10,1.15)*(rocks*loose)-vec3(.32)*fissure;
+			NORMAL=layered_normal(VERTEX,NORMAL,metric,kit.gb*2.-1.,.91*loose);
+			// Shallow broken tread bars pressed in fine silt at real tyre gauge.
+			// Restrict to short runs of dry street; no clean continuous racing stripes.
+			if(style<.32){
+				float wheel_pos=clamp(hw*.42,.64,.98);
+				float dx=abs(x+body*.29+cloud*.55)-wheel_pos;
+				float tire=(1.-smoothstep(.090,.158,abs(dx)))*tint.a;
+				float phase=physical_uv.y*5.35+abs(dx+.018)*3.75+body*.31;
+				float stamp=abs(fract(phase)-.5);
+				float aaw=clamp(fwidth(phase)*.64,.018,.42);
+				float ridge=1.-smoothstep(.09-aaw,.09+aaw,stamp);
+				float damp_path=smoothstep(.46,.63,coarse.g+.16*cloud);
+				float impression=tire*damp_path*near_fade*(1.-smoothstep(.16,.66,fwidth(phase)));
+				soil*=1.-.23*ridge*impression;
+				rough=mix(rough,.83,.59*impression);
+			}
+		}
 	}
 	ALBEDO=to_working(clamp(soil,vec3(.025),vec3(.92)));
 	ROUGHNESS=rough;SPECULAR=spec;

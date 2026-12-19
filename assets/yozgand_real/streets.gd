@@ -227,6 +227,12 @@ func build(roads:Array,fields:Array,elevation_callable:Callable,options:Dictiona
 		var mat:=ShaderMaterial.new();mat.shader=SURFACE;mat.set_shader_parameter("aggregate_tile",AGGREGATE)
 		mat.set_shader_parameter("dirt_study",preload("res://assets/yozgand_real/materials/packed_ground.webp"))
 		mat.set_shader_parameter("dirt_study_ready",true)
+		# Keep the packed close-range material off non-Ultra GPUs.
+		if is_inside_tree() and bool(get_viewport().get_meta(&"orom_ultra",false)):
+			var alluvium:=load("res://assets/yozgand_real/materials/ultra_alluvium.res") as Texture2D
+			if alluvium!=null:
+				mat.set_shader_parameter("alluvial_detail",alluvium)
+				mat.set_shader_parameter("alluvial_detail_ready",true)
 		mesh.surface_set_material(0,mat)
 		mat.set_shader_parameter("field_seasons",FIELD_SEASONS)
 		mat.set_shader_parameter("valley_macro",VALLEY_MACRO)
