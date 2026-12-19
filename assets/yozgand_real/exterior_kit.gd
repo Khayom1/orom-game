@@ -889,6 +889,9 @@ func _yard_add(item:Dictionary,k:Vector2i,elevation:Callable,apron:bool):
 		wall=Color("95715e");tag=3.
 	elif design=="rail":
 		wall=Color("817970");tag=4.;height=.93
+	# Two adjacent fictional west-lane lots: local fired clay and plain cement block.
+	# The face tags only affect the render batch; the collision builder reads positions.
+	var finish=12. if key==106709684 and design=="brick" else (13. if key==WEST_GATE_MARK and design=="masonry" else tag)
 	var ys=_yard_height(elevation,a);var ye=_yard_height(elevation,b)
 	var num=maxi(1,ceili(length/3.05));var thick=.135 if design!="rail" else .09
 	_phys=PackedVector3Array();_solid=true
@@ -899,11 +902,20 @@ func _yard_add(item:Dictionary,k:Vector2i,elevation:Callable,apron:bool):
 		var lip=(.50 if design=="rail" else -.05)
 		var foot0=_point(start,h0+lip);var foot1=_point(end,h1+lip)
 		var top0=_point(start,h0+h);var top1=_point(end,h1+h)
-		_quad(foot0+n*thick,foot1+n*thick,top1+n*thick,top0+n*thick,n,wall,tag)
-		_quad(foot1-n*thick,foot0-n*thick,top0-n*thick,top1-n*thick,-n,wall.darkened(.03),tag)
+		_quad(foot0+n*thick,foot1+n*thick,top1+n*thick,top0+n*thick,n,wall,finish)
+		_quad(foot1-n*thick,foot0-n*thick,top0-n*thick,top1-n*thick,-n,wall.darkened(.03),finish)
 		_quad(top0+n*thick,top1+n*thick,top1-n*thick,top0-n*thick,Vector3.UP,wall.darkened(.09),tag)
 		if design!="rail":
 			_quad(top0+n*.025+n*thick+Vector3.UP*.065,top1+n*.025+n*thick+Vector3.UP*.065,top1-n*.025-n*thick+Vector3.UP*.065,top0-n*.025-n*thick+Vector3.UP*.065,Vector3.UP,wall.lightened(.10),10.)
+		# These overhanging yard caps used to be a floating plane in the stock lane.
+		# Give the two long visible arrises a return; retain the existing collision.
+		if finish>11.:
+			var cap=wall.lightened(.04)
+			_solid=false
+			for side:float in [-1.,1.]:
+				var off=n*side*(thick+.025)
+				_quad(top0+off,top1+off,top1+off+Vector3.UP*.065,top0+off+Vector3.UP*.065,n*side,cap,10.)
+			_solid=true
 	# Two end posts, one closed prism each; no unseen double cap prism.
 	for q in [a,b]:
 		var q2:Vector2=q
