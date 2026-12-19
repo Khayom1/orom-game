@@ -38,7 +38,10 @@ func run()->void:
 		var q:Vector2=pose[1];var t:Vector2=pose[2]
 		var yp=float(s.world.height_local(q.x,q.y));var yt=float(s.world.height_local(t.x,t.y))
 		var a:Vector3=Vector3(q.x,yp+pose[3],q.y);var b:Vector3=Vector3(t.x,yt+pose[4],t.y)
-		s.visitor.global_position=a-Vector3.UP*1.5
+		# Keep the real player behind this inspection lens rather than inside the
+		# avatar's third-person head. No scene meshes or lighting are hidden.
+		var behind=q+(q-t).normalized()*3.1
+		s.visitor.global_position=Vector3(behind.x,float(s.world.height_local(behind.x,behind.y))+.12,behind.y)
 		s.visitor.last_safe_position=s.visitor.global_position
 		s.world.set_visit_focus(a)
 		ref.global_position=a;ref.look_at(b);ref.make_current()
@@ -48,7 +51,7 @@ func run()->void:
 			var ray:=PhysicsRayQueryParameters3D.create(h+Vector3.UP*6.,h-Vector3.UP*8.)
 			ray.exclude=[s.visitor.get_rid()]
 			if not phys.intersect_ray(ray).is_empty():ok+=1
-		for i in 5:
+		for i in 3:
 			view.render_target_update_mode=SubViewport.UPDATE_ONCE
 			await process_frame;RenderingServer.force_draw(false);await process_frame
 		var tex=view.get_texture().get_image()
