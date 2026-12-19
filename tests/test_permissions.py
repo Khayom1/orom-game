@@ -26,6 +26,25 @@ class PermissionTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             inspect_permissions(self.dump('android.permission.INTERNET', 'android.permission.RECORD_AUDIO'), True, False)
 
+    def test_preview_must_be_explicit(self):
+        text = self.dump('android.permission.INTERNET', 'android.permission.RECORD_AUDIO').replace(
+            'com.orom.stillwaters', 'com.orom.stillwaters.preview')
+        with self.assertRaises(ValueError):
+            inspect_permissions(text, True, True)
+        report = inspect_permissions(text, True, True, preview=True)
+        self.assertEqual(report['package'], 'com.orom.stillwaters.preview')
+        self.assertFalse(report['runtime_verified'])
+        self.assertIn('Not measured', report['microphone_runtime_gate'])
+        with self.assertRaises(ValueError):
+            inspect_permissions(text + "uses-permission: name='android.permission.CAMERA'\n", True, True, preview=True)
+
+    def test_wrong_or_ambiguous_preview_identity_is_rejected(self):
+        for package in ('com.orom.stillwaters', 'com.orom.stillwaters.preview.dev'):
+            with self.subTest(package=package), self.assertRaises(ValueError):
+                inspect_permissions('package: ' + package + '\n', preview=True)
+        with self.assertRaises(ValueError):
+            inspect_permissions(self.dump() + 'package: com.orom.stillwaters.preview\n', preview=True)
+
     def test_wrong_package_is_rejected(self):
         with self.assertRaises(ValueError):
             inspect_permissions('package: com.example.other\n')

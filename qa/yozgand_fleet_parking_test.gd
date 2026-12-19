@@ -65,7 +65,7 @@ func _run() -> void:
 	for i in 6: await physics_frame
 	check(world.build_ok, "district construction")
 	var slots: Array = PARK.data.slots
-	check(slots.size()==2,"expected two independently approved bays")
+	check(slots.size()==4,"expected four independently approved bays")
 	var sites: Array = []
 	for h in HOMES.data.placements: sites.append(ring(h.lot_corners))
 	for h in CIVIC.data: sites.append(ring(h.polygon))

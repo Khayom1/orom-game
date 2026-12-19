@@ -84,7 +84,17 @@ func run()->void:
 			await ticks(3)
 			ok(f.aboard and f.current==car and f.seat_index==seat and f.is_driver()==(seat==0),"board correct car and seat %s:%d"%[id,seat])
 			if not f.aboard or f.current!=car:break
+			s.visit_controls._activate(&"lights")
+			var beam:=car.get_node_or_null("DistrictLowBeam") as SpotLight3D
+			if seat!=0:
+				ok(beam==null or not beam.visible,"passenger cannot switch on beams "+id)
 			if seat==0:
+				ok(beam!=null and beam.visible and not beam.shadow_enabled and beam.spot_range>=18.,"driver HUD enables shadowless headlight "+id)
+				s.visit_controls._activate(&"lights")
+				ok(beam==null or not beam.visible,"second driver tap switches beam off "+id)
+				s.visit_controls._activate(&"lights")
+				if beam!=null:
+					ok(beam.visible and car.to_local(beam.global_position).z<car.get_visual_datum_local_m().z-1.6 and beam.global_basis.z.dot(car.global_basis.z)>.98,"beam remounts at front, aims forward "+id)
 				var start:Vector3=car.global_position
 				var peak:=0.
 				s.visit_controls.keyboard_keys[KEY_W]=true
@@ -99,6 +109,7 @@ func run()->void:
 			s.visit_controls._activate(&"exit_vehicle")
 			await ticks(8)
 			ok(not f.aboard and car.freeze and not s.visit_controls.vehicle_mode and actor.enabled,"grounded return to walker %s:%d"%[id,seat])
+			if seat==0 and is_instance_valid(beam):ok(not beam.visible,"exiting driver retires beam "+id)
 			if f.aboard:break
 		if f.aboard:break
 	ok(near_meshes.size()==2 and near_meshes.get("opel_astra_g")!=near_meshes.get("toyota_corolla_s_2012"),"two different near model resources")

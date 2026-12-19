@@ -23,7 +23,12 @@ func go()->void:
 	var game:Node3D=current_scene
 	var solo:=game.find_child("SoloButton",true,false) as Button
 	solo.pressed.emit()
-	await frames(8)
+	for _i in 1600:
+		await physics_frame
+		if is_instance_valid(current_scene.session) and not current_scene._loading and is_instance_valid(current_scene.session.fleet) and current_scene.session.fleet.parking_ready:break
+	if not is_instance_valid(current_scene.session) or current_scene._loading or not is_instance_valid(current_scene.session.fleet):
+		printerr("Staged Solo scene did not become ready")
+		quit(2);return
 	var s:CanvasLayer=game.session
 	var fleet:Node3D=s.fleet
 	check(await wait(func()->bool:return fleet.cars.size()==4,4.),"four physical bodies initialized")

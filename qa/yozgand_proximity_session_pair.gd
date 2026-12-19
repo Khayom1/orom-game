@@ -50,11 +50,11 @@ func scenario()->void:
 	if role=="host":
 		verify(await tap("HostButton"),"actual touch creates LAN host")
 		verify(game.lan.role=="host" and game.lan.phase=="lobby","host waits on title rather than auto-start")
-		verify(is_instance_valid(button("LobbyStartButton")) and button("LobbyStartButton").disabled,"cannot start before a friend joins")
+		verify(is_instance_valid(button("LobbyStartButton")) and not button("LobbyStartButton").disabled,"host can start without waiting for a friend")
 		mark("host-bound.json",{"at":game.lan.local_address_text()})
 		var ready:=await wait(func()->bool:
 			var b:=button("LobbyStartButton")
-			return is_instance_valid(b) and not b.disabled,40.)
+			return is_instance_valid(b) and not b.disabled and b.text=="Якҷоя оғоз кардан",40.)
 		verify(ready,"second real process enables host Start")
 		if not ready:return
 		verify(await tap("LobbyStartButton"),"host presses the real Start button")
@@ -93,6 +93,31 @@ func scenario()->void:
 	mark(role+"-heard",amp)
 	var friend:="guest" if role=="host" else "host"
 	verify(await wait(func()->bool:return has_mark(friend+"-heard"),8.),"independent other person heard audio")
+	if "focus-lifecycle" in OS.get_cmdline_user_args():
+		mark(role+"-voice-ready",true)
+		for who:String in ["host","guest"]:
+			verify(await wait(func()->bool:return has_mark(who+"-voice-ready"),15.),"all contributors recording synthetic input before focus test")
+		if role=="host":
+			svc.notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
+			verify(not svc.capturing,"focus loss alone relinquishes proximity microphone")
+			var quiet_from:int=svc.sent_packets
+			await sleep_real(.42)
+			verify(not svc.capturing and svc.sent_packets==quiet_from,"no sending while notification shade retains focus")
+			svc.notification(Node.NOTIFICATION_APPLICATION_PAUSED)
+			svc.notification(Node.NOTIFICATION_APPLICATION_FOCUS_IN)
+			await sleep_real(.1)
+			verify(not svc.capturing,"focus-in before resumed cannot restart microphone")
+			svc.notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
+			svc.notification(Node.NOTIFICATION_APPLICATION_RESUMED)
+			await sleep_real(.1)
+			verify(not svc.capturing,"resume before focus-in cannot restart microphone")
+			quiet_from=svc.sent_packets
+			svc.notification(Node.NOTIFICATION_APPLICATION_FOCUS_IN)
+			verify(await wait(func()->bool:return svc.capturing and svc.sent_packets>quiet_from+3,9.),"eligible foreground peer resumes normal proximity speech")
+			mark("voice-focus-done",true)
+		else:
+			verify(await wait(func()->bool:return has_mark("voice-focus-done"),20.),"host completed normal app transitions")
+		return
 	if role=="host":
 		svc.set_mic_permission(false)
 		verify(not svc.opted_in and not svc.capturing,"denial prevents transmitting without adding a settings control")

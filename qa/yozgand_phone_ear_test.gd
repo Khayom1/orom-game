@@ -4,7 +4,7 @@ extends SceneTree
 const Phone=preload("res://game/phone.gd")
 const HandSkin=preload("res://qa/hand_skin.gd")
 class VoiceFixture extends Node:
-	signal peers_ready
+	signal peer_presence_changed(present:bool)
 	signal call_state_changed(state:String)
 	signal call_status_changed(text:String)
 	signal ping_changed(ms:int)

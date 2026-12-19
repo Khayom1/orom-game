@@ -48,7 +48,11 @@ func run() -> void:
 	solo.pressed.emit()
 	await process_frame
 	await process_frame
-	await ticks(24)
+	for _i in 1600:
+		await physics_frame
+		var pending:CanvasLayer=current_scene.get("session")
+		if is_instance_valid(pending) and is_instance_valid(pending.get("district_map")) and is_instance_valid(pending.get("visit_controls")) and pending.visit_controls.enabled:
+			break
 	var s:CanvasLayer=current_scene.get("session")
 	map=s.get("district_map")
 	if not is_instance_valid(map):
@@ -78,6 +82,12 @@ func run() -> void:
 	check(map.lines.size()>500,"native streets, shells, lots and fields")
 	map.map_open_changed.connect(func(state:bool): events.append(state))
 	close.pressed.connect(func(): button_presses+=1)
+	# The gate enables controls before the avatar's initial fall settles.
+	for _i in 120:
+		if actor.is_on_floor():break
+		await physics_frame
+	check(actor.is_on_floor(),"avatar grounded before isolating map input")
+	await ticks(4)
 	var old_pose:=actor.global_position
 	var old_yaw:float=actor.yaw
 	check(map.player_point().distance_to(Vector2(old_pose.x,old_pose.z))<.001,"live visitor tracked")

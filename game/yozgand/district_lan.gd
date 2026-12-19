@@ -21,15 +21,16 @@ const CALL_END := 4
 const CALL_MUTED := 5
 const CALL_UNMUTED := 6
 const CALL_RING_MS := 24000
+const CALL_RETRY_MS := 1100
 const ANDROID_MIC := "android.permission.RECORD_AUDIO"
 
 const Avatar = preload("res://game/character_visual.gd")
 const PhonePose = preload("res://game/phone.gd")
 const PhoneModel = preload("res://game/phone_model.gd")
 const PORT := 27842
-# Slot snapshots do not carry a vehicle family or seat geometry. Do not mix
-# the old three-Astra roster with two Astras and two Corollas in the same room.
-const VERSION := "orom-panj-yozgand/11"
+# v11 accepts only bits 0-1 of car flags. Its peers would drop the whole
+# vehicle snapshot whenever a new driver enabled the headlights.
+const VERSION := "orom-panj-yozgand/12"
 const RTCLink = preload("res://game/yozgand/district_webrtc_room.gd")
 const RoomProtocol = preload("res://game/yozgand/district_room_protocol.gd")
 const CODE_RESUME_PATH := "user://yozgand-panj-room-ticket.cfg"
@@ -72,6 +73,9 @@ var voice_received_packets := 0
 var _call_id := 0
 var _ring_timeout := 0
 var _last_offer := -10000
+var _last_dial := -10000
+var _call_app_paused := false
+var _call_app_focused := true
 var _peer_muted := false
 var _voice_seq_out := 0
 var _voice_seq_in := 0
@@ -299,7 +303,7 @@ func _drop_peer() -> void:
 	_peer_live=false
 	_reset_call()
 	_reset_ping()
-	_last_offer=-10000;_seat_request_ms=-10000
+	_last_offer=-10000;_last_dial=-10000;_seat_request_ms=-10000
 	_friend=0; _compatible=false; _other_mounted=false; _guest_loading=false; _until=0
 	_checkpoint_seq=-1;_checkpoint_ms=-1;_condition_rx_at=-1;_condition_tx_due=0
 	_rx_time=-1; _rx_seq=-1; _tx_seq=0; _tx_time=0.0; received_snapshots=0
@@ -528,6 +532,7 @@ func _set_roster(epochs:Vector3i)->void:
 	_peer_live=not _avatars.is_empty();_tx_time=INTERVAL;_car_tx_ms=-1
 	var ready:=phone_ready()
 	if ready!=_voice_presence or old_actor!=remote_actor:
+		_last_offer=-10000;_last_dial=-10000
 		_reset_call();_reset_ping();_voice_presence=ready
 		peer_presence_changed.emit(ready)
 	if role=="host" and _peer_live and old_actor!=remote_actor:peers_ready.emit()
@@ -804,7 +809,7 @@ func _send_car(car:Dictionary) -> void:
 	var rpm:=float(car.get("rpm",0.))
 	var load_value:=float(car.get("load",0.))
 	if not p.is_finite() or not v.is_finite() or not is_finite(yaw) or not is_finite(rpm) or not is_finite(load_value):return
-	var flags:=int(bool(car.get("active",false))) | (int(bool(car.get("engine",false)))<<1)
+	var flags:=int(bool(car.get("active",false))) | (int(bool(car.get("engine",false)))<<1) | (int(bool(car.get("headlights",false)))<<2)
 	var parked:=flags==0 and v.length_squared()<0.01
 	var now:=Time.get_ticks_msec()
 	if parked and _last_parked and _car_tx_ms>=0 and now-_car_tx_ms<1000:return
@@ -837,13 +842,13 @@ func _guest_car(seq:int,p:Vector3,yaw:float,v:Vector3,flags:int,rpm:float,load_v
 
 func _car_valid(p:Vector3,yaw:float,v:Vector3,flags:int,rpm:float,load_value:float)->bool:
 	if not is_instance_valid(_world) or not p.is_finite() or not v.is_finite() or not is_finite(yaw) or not is_finite(rpm) or not is_finite(load_value):return false
-	if flags<0 or flags>3 or rpm<0.0 or rpm>12000.0 or load_value<0.0 or load_value>1.0 or v.length_squared()>15625.0:return false
+	if flags<0 or flags>7 or (flags&4 and not flags&1) or rpm<0.0 or rpm>12000.0 or load_value<0.0 or load_value>1.0 or v.length_squared()>15625.0:return false
 	if absf(p.x)>20000.0 or absf(p.z)>20000.0 or absf(p.y)>4000.0:return false
 	return not _world.has_method("valid_visit_position") or _world.valid_visit_position(p)
 
 func _accept_car_slot(slot:int,seq:int,p:Vector3,yaw:float,v:Vector3,flags:int,rpm:float,load_value:float)->void:
 	if slot==local_slot or seq<=int(_car_seq.get(slot,-1)) or not is_instance_valid(_fleet):return
-	_fleet.apply_peer_car_state({"position":p,"yaw":wrapf(yaw,-PI,PI),"velocity":v,"active":bool(flags&1),"engine":bool(flags&2),"rpm":rpm,"load":load_value},slot)
+	_fleet.apply_peer_car_state({"position":p,"yaw":wrapf(yaw,-PI,PI),"velocity":v,"active":bool(flags&1),"engine":bool(flags&2),"headlights":bool(flags&4),"rpm":rpm,"load":load_value},slot)
 	_car_seq[slot]=seq;received_car_snapshots+=1
 
 # Phone calls use the existing one-friend connection. The phone never dials a
@@ -854,8 +859,16 @@ func phone_ready() -> bool:
 func phone_ping_ms() -> int:
 	return _ping if phone_ready() else -1
 
+func _call_foreground()->bool:
+	return not _call_app_paused and _call_app_focused
+
 func dial() -> bool:
-	if not phone_ready() or call_state!="idle":return false
+	if not phone_ready() or call_state!="idle" or not _call_foreground():return false
+	var now:=Time.get_ticks_msec()
+	if now-_last_dial<CALL_RETRY_MS:
+		call_status_changed.emit("Як лаҳза интизор шав ва дубора занг зан.")
+		return false
+	_last_dial=now
 	call_status_changed.emit("")
 	_call_id=(randi() & 0x3fffffff)+1
 	_ring_timeout=Time.get_ticks_msec()+CALL_RING_MS
@@ -870,7 +883,7 @@ func call_answer(accept:bool) -> bool:
 	if not phone_ready() or call_state!="incoming":return false
 	# A ring is only a notification. Accept requires the local, visible,
 	# focused handset screen, never the HUD or a network message alone.
-	if accept and (not _handset_answer_gate.is_valid() or not bool(_handset_answer_gate.call())):return false
+	if accept and (not _call_foreground() or not _handset_answer_gate.is_valid() or not bool(_handset_answer_gate.call())):return false
 	_call_wire.rpc_id(_friend,_call_id,CALL_ACCEPT if accept else CALL_DECLINE)
 	if accept:_begin_call()
 	else:_reset_call()
@@ -882,7 +895,7 @@ func call_hangup() -> void:
 	_reset_call()
 
 func call_set_muted(muted:bool) -> void:
-	if call_state!="active" or muted==call_muted:return
+	if call_state!="active" or muted==call_muted or (not muted and not _call_foreground()):return
 	call_muted=muted
 	if muted:
 		voice.capture(false)
@@ -901,7 +914,11 @@ func _call_wire(id:int, op:int) -> void:
 	if not _good_phone_sender() or id<=0 or id>0x40000000:return
 	if op==CALL_OFFER:
 		var now:=Time.get_ticks_msec()
-		if now-_last_offer<1100:return
+		if not _call_foreground() or now-_last_offer<CALL_RETRY_MS:
+			# Reliable offer delivery does not guarantee that the peer can ring.
+			# End this distinct attempt immediately rather than ringing only locally.
+			if call_state=="idle":_call_wire.rpc_id(_friend,id,CALL_END)
+			return
 		_last_offer=now
 		# Simultaneous outgoing calls: host's offer wins. The guest still
 		# explicitly answers because its previous ID was a different call.
@@ -961,14 +978,14 @@ func _reset_call() -> void:
 	_set_call_state("idle")
 
 func _enable_mic_if_allowed() -> void:
-	if call_state!="active" or call_muted or not phone_ready():return
+	if call_state!="active" or call_muted or not _call_foreground() or not phone_ready():return
 	if OS.get_name()=="Android" and ANDROID_MIC not in OS.get_granted_permissions():
 		_deny_mic()
 		return
 	_mic_ready()
 
 func _mic_ready() -> void:
-	if call_state!="active" or call_muted or not phone_ready():return
+	if call_state!="active" or call_muted or not _call_foreground() or not phone_ready():return
 	voice.capture(true)
 	_call_wire.rpc_id(_friend,_call_id,CALL_UNMUTED)
 	call_status_changed.emit("")
@@ -984,8 +1001,15 @@ func _deny_mic() -> void:
 func _notification(what:int) -> void:
 	# Never keep the hardware capturing if Android backgrounds OROM. A
 	# permission dialog can pause the app before capture exists.
-	if what==NOTIFICATION_APPLICATION_PAUSED and call_state=="active":
-		call_set_muted(true)
+	match what:
+		NOTIFICATION_APPLICATION_PAUSED:_call_app_paused=true
+		NOTIFICATION_APPLICATION_RESUMED:_call_app_paused=false
+		NOTIFICATION_APPLICATION_FOCUS_OUT:_call_app_focused=false
+		NOTIFICATION_APPLICATION_FOCUS_IN:_call_app_focused=true
+		_:return
+	if not _call_foreground():
+		if call_state=="active":call_set_muted(true)
+		elif call_state in ["incoming","outgoing"]:call_hangup()
 
 func _send_voice(data:PackedByteArray) -> void:
 	if call_state!="active" or call_muted or not phone_ready() or data.size()!=Voice.BYTES or not realtime_channel_ready(_friend,3):return

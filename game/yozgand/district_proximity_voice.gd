@@ -43,6 +43,8 @@ var _quota:=8.
 var _quota_ms:=0
 var _warm:=false
 var _foreground:=true
+var _app_focus:=true
+var _app_paused:=false
 var _ready_once:=false
 var _last_geo_ms:=-10000
 var _was_receiver:=false
@@ -144,14 +146,21 @@ func _on_call(state:String)->void:
 	_notify_mode()
 
 func _notification(what:int)->void:
-	if what==NOTIFICATION_APPLICATION_PAUSED:
-		_foreground=false
+	# Android may lose window focus without pausing, or resume before focus-in.
+	match what:
+		NOTIFICATION_APPLICATION_FOCUS_OUT:_app_focus=false
+		NOTIFICATION_APPLICATION_FOCUS_IN:_app_focus=true
+		NOTIFICATION_APPLICATION_PAUSED:_app_paused=true
+		NOTIFICATION_APPLICATION_RESUMED:_app_paused=false
+		_:return
+	var usable:=_app_focus and not _app_paused
+	if usable==_foreground:return
+	_foreground=usable
+	if not usable:
 		_warm=false
 		_stop_mic();_stop_output();_notify_mode()
-	elif what==NOTIFICATION_APPLICATION_RESUMED:
-		_foreground=true
-		if not is_instance_valid(session):return
-		if OS.get_name()=="Android":set_mic_permission(PERMISSION in OS.get_granted_permissions())
+	elif is_instance_valid(session):
+		if opted_in and OS.get_name()=="Android" and PERMISSION not in OS.get_granted_permissions():set_mic_permission(false)
 		_warm=true
 		_notify_mode()
 

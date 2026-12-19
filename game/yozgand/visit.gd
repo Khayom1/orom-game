@@ -506,6 +506,20 @@ func _refresh_visit_hud() -> void:
 	if is_instance_valid(waypoint_panel):
 		waypoint_panel.visible = visit_controls.hud_visible and not options_panel.visible and not map_open and navigation_button.button_pressed
 
+func handle_system_back() -> void:
+	if not active() or _app_paused or not _app_focused: return
+	if is_instance_valid(district_map) and district_map.is_large_open():
+		district_map.close_map()
+	elif options_panel.visible:
+		_show_options(false)
+	elif not visit_controls.hud_visible:
+		_set_clean_view(false)
+	elif is_instance_valid(handset) and handset.is_out() and not handset.phone.call_to_ear:
+		if handset.phone.focus_mode:handset.phone.back()
+		else:handset.pocket()
+	else:
+		_show_options(true)
+
 func _input(event: InputEvent) -> void:
 	# The parent sees Escape before the visit viewport when menu input is locked.
 	if not active() or not is_instance_valid(options_panel) or not options_panel.visible: return

@@ -33,6 +33,7 @@ var _last_code_room:=false
 
 func _ready()->void:
 	mobile_startup_profile=OS.get_name()=="Android" or ((OS.has_feature("editor") or OS.has_feature("debug") or DisplayServer.get_name()=="headless") and "--android-safe-profile" in OS.get_cmdline_user_args())
+	if mobile_startup_profile:get_tree().quit_on_go_back=false
 	if OS.get_name()=="Android":Engine.max_fps=60
 	var recovered_from:=_previous_startup_stage() if mobile_startup_profile else ""
 	# One stable absolute RPC node path on both peers. LAN is never created or
@@ -75,6 +76,19 @@ func _ready()->void:
 	_settings_changed(menu.get_settings())
 	menu.show_home()
 	if not recovered_from.is_empty():menu.show_status("Оғози пешина қатъ шуд (%s). Ҳоло графика дар ҳолати сабук аст."%recovered_from)
+
+func _notification(what:int)->void:
+	if what!=NOTIFICATION_WM_GO_BACK_REQUEST or not mobile_startup_profile or not is_instance_valid(menu):return
+	# WM_GO_BACK_REQUEST is not a key event on Android. Back through the
+	# current layer, never terminate a live world/lobby from an incidental tap.
+	if _loading:
+		_exit_to_title()
+	elif is_instance_valid(session):
+		session.handle_system_back()
+	elif menu.page!="home":
+		menu._back()
+	else:
+		get_tree().quit()
 
 func _make_network_node()->Node:
 	var script:=load(LAN_PATH) as Script if ResourceLoader.exists(LAN_PATH,"Script") else null

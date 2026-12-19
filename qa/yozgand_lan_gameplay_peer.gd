@@ -105,6 +105,16 @@ func scenario()->void:
 		await sleep_real(.35)
 		s.visit_controls.action_requested.emit(&"district_vehicle_enter")
 		verify(s.fleet.is_driver() and s.fleet.current==car,"can board own Opel without capturing friend's car")
+		s.visit_controls._activate(&"lights")
+		verify(await wait(func()->bool:
+			var lamp:=other_car.get_node_or_null("DistrictLowBeam") as SpotLight3D
+			return is_instance_valid(lamp) and lamp.visible,10.),"peer driver turns on actual forward beam")
+		mark(role+"-lamps-on",true)
+		await wait(func()->bool:return has_mark(friend+"-lamps-on"),10.)
+		s.visit_controls._activate(&"lights")
+		verify(await wait(func()->bool:
+			var lamp:=other_car.get_node_or_null("DistrictLowBeam") as SpotLight3D
+			return is_instance_valid(lamp) and not lamp.visible,10.),"peer driver turns off forward beam")
 		var before_car:=car.global_position
 		var before_remote:=other_car.global_position
 		s.visit_controls.keyboard_keys[KEY_W]=true

@@ -22,7 +22,11 @@ func run()->void:
 		quit(2)
 		return
 	solo.pressed.emit()
-	for _i in 7:await physics_frame
+	for _i in 1600:
+		await physics_frame
+		var pending:CanvasLayer=current_scene.get("session")
+		if is_instance_valid(pending) and is_instance_valid(pending.get("district_map")) and is_instance_valid(pending.get("visit_controls")) and pending.visit_controls.enabled:
+			break
 	var game:=current_scene as Node3D
 	if game==null:quit(2);return
 	var s:CanvasLayer=game.session

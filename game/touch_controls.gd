@@ -24,6 +24,8 @@ var action_fingers: Dictionary = {}
 var stick_origin := Vector2.ZERO
 var stick_position := Vector2.ZERO
 var look_position := Vector2.ZERO
+var _app_paused := false
+var _app_focused := true
 var enabled := true
 var hud_visible := true
 var context_action: StringName = &""
@@ -111,7 +113,7 @@ func _in_move_region(at: Vector2) -> bool:
 	return at.x >= 0.0 and at.x < s.x * 0.5 and at.y >= s.y * 0.5 and at.y <= s.y
 
 func _input(event: InputEvent) -> void:
-	if not enabled:
+	if not enabled or _app_paused or not _app_focused:
 		return
 	if event is InputEventScreenTouch:
 		var touch := event as InputEventScreenTouch
@@ -286,8 +288,13 @@ func reset_input() -> void:
 	queue_redraw()
 
 func _notification(what: int) -> void:
-	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_APPLICATION_PAUSED]:
-		reset_input()
+	match what:
+		NOTIFICATION_APPLICATION_FOCUS_OUT: _app_focused = false
+		NOTIFICATION_APPLICATION_FOCUS_IN: _app_focused = true
+		NOTIFICATION_APPLICATION_PAUSED: _app_paused = true
+		NOTIFICATION_APPLICATION_RESUMED: _app_paused = false
+		_: return
+	if not _app_focused or _app_paused: reset_input()
 
 func _process(delta: float) -> void:
 	for owner in deferred_presses.keys():

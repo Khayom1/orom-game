@@ -20,6 +20,8 @@ var _quota:Dictionary={}
 var _probe_refs:Dictionary={}
 var _opted:=false
 var _foreground:=true
+var _app_focus:=true
+var _app_paused:=false
 var listening:=true
 var capturing:=false
 var _last_mask:=0
@@ -91,12 +93,18 @@ func _phone_changed(state:String)->void:
 	if state!="idle":_pause_trio()
 
 func _notification(what:int)->void:
-	if what==NOTIFICATION_APPLICATION_PAUSED:
-		_foreground=false
-		_pause_trio()
-	elif what==NOTIFICATION_APPLICATION_RESUMED:
-		_foreground=true
-		_heartbeat=0
+	# Android may lose window focus without pausing, or resume before focus-in.
+	match what:
+		NOTIFICATION_APPLICATION_FOCUS_OUT:_app_focus=false
+		NOTIFICATION_APPLICATION_FOCUS_IN:_app_focus=true
+		NOTIFICATION_APPLICATION_PAUSED:_app_paused=true
+		NOTIFICATION_APPLICATION_RESUMED:_app_paused=false
+		_:return
+	var usable:=_app_focus and not _app_paused
+	if usable==_foreground:return
+	_foreground=usable
+	if not usable:_pause_trio()
+	else:_heartbeat=0
 
 func _has_trio()->bool:
 	return is_instance_valid(session) and is_instance_valid(session.world) and is_instance_valid(session.visitor) and is_instance_valid(lan) and lan.phase=="playing" and lan.local_slot in [0,1,2] and lan.room_player_count()==3

@@ -84,6 +84,31 @@ func scenario()->void:
 		if slot!=id:peer_slots.append(slot)
 	verify(await wait(func()->bool:return three.capturing and three.encoded_packets>=12 and count(peer_slots[0])>=10 and count(peer_slots[1])>=10,13.),"one capture and two validated independent streams")
 	verify(not game.proximity.capturing and not game.lan.voice._capturing,"existing paths do not open microphone in the trio")
+	if "focus-lifecycle" in OS.get_cmdline_user_args():
+		mark(role+"-voice-ready",true)
+		for who:String in ["host","guest1","guest2"]:
+			verify(await wait(func()->bool:return has_mark(who+"-voice-ready"),15.),"all contributors recording synthetic input before focus test")
+		if role=="host":
+			three.notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
+			verify(not three.capturing,"focus loss alone relinquishes proximity microphone")
+			var quiet_from:int=three.encoded_packets
+			await sleep_real(.42)
+			verify(not three.capturing and three.encoded_packets==quiet_from,"no sending while notification shade retains focus")
+			three.notification(Node.NOTIFICATION_APPLICATION_PAUSED)
+			three.notification(Node.NOTIFICATION_APPLICATION_FOCUS_IN)
+			await sleep_real(.1)
+			verify(not three.capturing,"focus-in before resumed cannot restart microphone")
+			three.notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
+			three.notification(Node.NOTIFICATION_APPLICATION_RESUMED)
+			await sleep_real(.1)
+			verify(not three.capturing,"resume before focus-in cannot restart microphone")
+			quiet_from=three.encoded_packets
+			three.notification(Node.NOTIFICATION_APPLICATION_FOCUS_IN)
+			verify(await wait(func()->bool:return three.capturing and three.encoded_packets>quiet_from+3,9.),"eligible foreground peer resumes normal proximity speech")
+			mark("voice-focus-done",true)
+		else:
+			verify(await wait(func()->bool:return has_mark("voice-focus-done"),20.),"host completed normal app transitions")
+		return
 	var one:AudioEffectCapture=three.test_output_probe(peer_slots[0])
 	var two:AudioEffectCapture=three.test_output_probe(peer_slots[1])
 	verify(one!=null and two!=null and one!=two,"separate post-acoustics mixers for each remote voice")

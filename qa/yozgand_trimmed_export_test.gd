@@ -15,10 +15,21 @@ func run()->void:
 		"res://assets/surfaces/wood_floor_deck.jpg","res://assets/surfaces/roof_slates_02.jpg",
 		"res://assets/vehicles/audio/engine.ogg","res://assets/vehicles/audio/horn.ogg",
 		"res://assets/vehicles/audio/latch.ogg","res://assets/vehicles/audio/open.ogg","res://assets/vehicles/audio/tyres.ogg",
-		"res://assets/dialogue/tg.json","res://assets/audio/speech.json",
+		"res://assets/dialogue/tg.json",
 		"res://assets/vehicles/instruments/model_patch.json","res://assets/vehicles/instruments/rim_patch.json",
 		"res://game/yozgand/corridor-ditch-assessment.json"]:
 		check(not FileAccess.file_exists(path) and not ResourceLoader.exists(path),"%s absent from PCK"%path)
+	# The notice contains provenance and clip identifiers, not speech media.
+	var notice_path:="res://assets/audio/speech.json"
+	var notice:Variant=JSON.parse_string(FileAccess.get_file_as_string(notice_path)) if FileAccess.file_exists(notice_path) else {}
+	var absent_clips:=notice is Dictionary
+	if absent_clips:
+		for entry in notice.get("clips",{}):
+			for prefix:String in ["res://assets/audio/","res://assets/audio/speech/","res://assets/dialogue/"]:
+				var clip_path:=prefix+str(entry)
+				if FileAccess.file_exists(clip_path) or ResourceLoader.exists(clip_path):
+					absent_clips=false
+	check(absent_clips,"speech provenance may remain, but no retired clip is bundled")
 	for old_model in ["daewoo_nexia","lada_niva_4x4","mercedes_s_class_1999","toyota_prado_120","vaz_2106","vaz_2107","vaz_2110"]:
 		check(not FileAccess.file_exists("res://assets/yozgand_fleet/"+old_model+".orom"),"retired art is not packaged: "+old_model)
 	change_scene_to_file(ProjectSettings.get_setting("application/run/main_scene"))

@@ -53,7 +53,12 @@ func run()->void:
 	solo.pressed.emit()
 	await process_frame
 	await process_frame
-	await ticks(44)
+	for _i in 1600:
+		await physics_frame
+		if is_instance_valid(current_scene.session) and not current_scene._loading and is_instance_valid(current_scene.session.fleet) and current_scene.session.fleet.parking_ready:break
+	if not is_instance_valid(current_scene.session) or current_scene._loading or not is_instance_valid(current_scene.session.fleet):
+		printerr("Staged Solo scene did not become ready")
+		quit(2);return
 	if current_scene==null or current_scene.get("session")==null:quit(2);return
 	var s:CanvasLayer=current_scene.session
 	var f:Node3D=s.fleet

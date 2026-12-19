@@ -452,6 +452,7 @@ func clear_peer_car_state(slot:int=-1)->void:
 		_peer_cars.erase(index)
 		# Exit teardown can reach a detached sibling; touch only a live proxy.
 		if not is_instance_valid(proxy) or not proxy.is_inside_tree():continue
+		_set_headlights(proxy,false)
 		proxy.freeze=true
 		proxy.linear_velocity=Vector3.ZERO
 		proxy.angular_velocity=Vector3.ZERO
@@ -466,7 +467,7 @@ func owned_car_state()->Dictionary:
 	var active:=is_driver() and current==car
 	var readback:Dictionary=car.get_vehicle_audio_state() if active else {}
 	return {"position":car.global_position,"yaw":car.global_rotation.y,"velocity":car.linear_velocity if active else Vector3.ZERO,
-		"active":active,"rpm":float(readback.get("rpm",0.)),"load":float(readback.get("load",0.)),"engine":bool(readback.get("engine",false))}
+		"active":active,"headlights":active and _headlights_on(car),"rpm":float(readback.get("rpm",0.)),"load":float(readback.get("load",0.)),"engine":bool(readback.get("engine",false))}
 
 func apply_peer_car_state(value:Dictionary,slot:int)->void:
 	var proxy:=_peer_proxy(slot)
@@ -476,6 +477,7 @@ func apply_peer_car_state(value:Dictionary,slot:int)->void:
 	var velocity:Vector3=value.get("velocity",Vector3.ZERO) if value.get("velocity",Vector3.ZERO) is Vector3 else Vector3.ZERO
 	if not at.is_finite() or not is_finite(yaw) or not velocity.is_finite() or not land.valid_visit_position(at):return
 	var state:Dictionary=_peer_cars.get(slot,{})
+	_set_headlights(proxy,bool(value.get("active",false)) and bool(value.get("headlights",false)))
 	state.target=Transform3D(Basis(Vector3.UP,yaw),at)
 	state.velocity=velocity
 	state.updated=Time.get_ticks_msec()
@@ -637,6 +639,29 @@ func _context(action:StringName,label:String)->void:
 	controls.context_icon="vehicle_door" if action==&"district_vehicle_enter" else "hand"
 	controls.queue_redraw()
 
+# Keep the two front lamps as one unshadowed beam on mobile. No light is
+# allocated until a driver enables it, and parked vehicles draw no lights.
+func _set_headlights(car:RigidBody3D,on:bool)->void:
+	var beam:=car.get_node_or_null("DistrictLowBeam") as SpotLight3D
+	if beam==null:
+		if not on:return
+		beam=SpotLight3D.new()
+		beam.name="DistrictLowBeam"
+		beam.light_color=Color("#fff1cc")
+		beam.light_energy=3.0
+		beam.spot_range=26.0
+		beam.spot_angle=26.0
+		beam.shadow_enabled=false
+		var dims:Vector3=car.get_meta("hull_dims")
+		beam.position=car.get_visual_datum_local_m()+Vector3(0.,dims.y*.43,-dims.z*.5-.04)
+		beam.rotation.x=deg_to_rad(-5.)
+		car.add_child(beam)
+	beam.visible=on
+
+func _headlights_on(car:RigidBody3D)->bool:
+	var beam:=car.get_node_or_null("DistrictLowBeam") as SpotLight3D
+	return is_instance_valid(beam) and beam.visible
+
 func input_action(action:StringName)->bool:
 	if not aboard:
 		if action==&"district_vehicle_enter":
@@ -659,6 +684,10 @@ func input_action(action:StringName)->bool:
 	if action==&"exit_vehicle":
 		_leave()
 		return true
+	if action==&"lights":
+		if is_driver() and not _paused and not controls.menu_open and not controls.phone_focus:
+			_set_headlights(current,not _headlights_on(current))
+		return true
 	if action==&"horn":
 		if is_driver() and is_instance_valid(car_sound):car_sound.horn()
 		return true
@@ -667,7 +696,7 @@ func input_action(action:StringName)->bool:
 		if not is_driver():actor.avatar.set_first_person(_interior)
 		return true
 	# Never let riding inputs fall through to on-foot actions or another chassis.
-	return action in [&"accelerate",&"brake",&"steer",&"reverse",&"horn",&"lights",&"jump",&"secondary",&"district_vehicle_enter",&"vehicle_enter"]
+	return action in [&"accelerate",&"brake",&"steer",&"reverse",&"horn",&"jump",&"secondary",&"district_vehicle_enter",&"vehicle_enter"]
 
 func pause_inputs(paused:bool)->void:
 	if paused==_paused:return
@@ -772,6 +801,7 @@ func _safe_exit(car:RigidBody3D,seat:int)->Dictionary:
 	return {"at":at,"door":chosen} if at.is_finite() else {}
 
 func _complete_leave(at:Vector3,chosen:int,notify_owner:=true)->void:
+	if is_driver():_set_headlights(current,false)
 	if is_instance_valid(session.handset):session.handset.pocket()
 	if is_driver():
 		current.request_control(0.,1.,0.,true,0.)

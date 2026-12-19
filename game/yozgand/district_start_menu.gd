@@ -32,6 +32,7 @@ var _join: Button
 var _start: Button
 var _last_ip := ""
 var _busy := false
+var _volume_dirty := false
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -80,6 +81,8 @@ func _ready() -> void:
 	settings_changed.emit(get_settings())
 
 func _notification(what: int) -> void:
+	if what in [NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_APPLICATION_FOCUS_OUT] and _volume_dirty:
+		_save()
 	if what == NOTIFICATION_RESIZED and is_instance_valid(_card):
 		_fit()
 
@@ -374,6 +377,7 @@ func _show_settings() -> void:
 	slider.value = float(_values.master_volume)
 	slider.value_changed.connect(func(amount: float):
 		_values.master_volume = amount
+		_volume_dirty = true
 		volume.text = _volume_caption()
 		_apply_audio()
 		settings_changed.emit(get_settings())
@@ -425,7 +429,7 @@ func _save() -> void:
 	for key in _values:
 		saved.set_value("menu", key, _values[key])
 	if mobile_startup_profile:saved.set_value("menu","mobile_quality_version",1)
-	saved.save(CONFIG)
+	if saved.save(CONFIG)==OK:_volume_dirty=false
 
 func _back() -> void:
 	if page == "settings":
