@@ -4,6 +4,13 @@ render_mode diffuse_burley, specular_schlick_ggx;
 uniform sampler2D plaster_study : hint_default_white,filter_linear_mipmap_anisotropic,repeat_enable;
 // Shared exterior material. Tags: corrugate 1, limewash 2, plinth 3, timber 4, pane 5, tin 7, apron 8.
 uniform sampler2D surface_relief : filter_linear_mipmap, repeat_enable;
+uniform bool sky_shelter_day = false;
+// Fractional obstruction falls with separation instead of painting a
+// metal roof-shadow stripe onto every wall. Unitless, no lookup or ray.
+float near_shelf(float separation,float reach) {
+	float d=max(0.,separation);
+	return 1.-d*inversesqrt(d*d+reach*reach);
+}
 varying vec3 world_m;
 void vertex(){world_m=(MODEL_MATRIX*vec4(VERTEX,1.)).xyz;}
 float hash21(vec2 p){
@@ -175,6 +182,69 @@ void fragment(){
 		float grime=(1.-smoothstep(.0,.16,UV.y))*(.31+.69*wave);
 		c=mix(glass,vec3(.405,.408,.34),.14*grime)*mix(1.,.914,shelter);
 		ROUGHNESS=.32+.11*cloth+.09*grime+.035*shelter;METALLIC=.04;SPECULAR=.35;
+	}else if(tag>15.5 && tag<19.){
+		// Daylight filters under an existing lintel onto a recessed cloth/dark
+		// backing. All color is lit normally: no emission at night, SSR, capture,
+		// alpha overdraw, actual interior, or second rendering pass. UV.y points up.
+		float motif=floor(tag-16.+.035);
+		float handed=fract(tag-16.)>.12?-1.:1.;
+		vec3 n=normalize(mat3(INV_VIEW_MATRIX)*NORMAL);
+		vec3 vworld=normalize(mat3(INV_VIEW_MATRIX)*VIEW);
+		vec3 tx=normalize(cross(vec3(0.,1.,0.),n))*handed;
+		float cosv=max(.0,dot(n,vworld));
+		vec2 ray=clamp(vec2(dot(tx,vworld),vworld.y)/max(.36,cosv),vec2(-1.8),vec2(1.8));
+		vec2 uv=UV-ray*vec2(.082,.072); // ~8 cm back from the fixed glazing plane
+		float aa=max(.004,min(.065,fp*.75));
+		float y=clamp(uv.y,0.,1.);
+		vec4 wear=texture(surface_relief,vec2(UV.x*.92+world_m.z*.017,UV.y*.67));
+		vec3 well=mix(vec3(.101,.116,.119),vec3(.230,.227,.201),.2+.54*(1.-y));
+		float jamb=min(min(uv.x,1.-uv.x),min(uv.y,1.-uv.y));
+		well*=.75+.25*smoothstep(-.01,.19,jamb);
+		float hem=.115+.025*cos(uv.x*12.);
+		float coverage;
+		vec3 linen;
+		if(motif<.5){
+			// Pair of half-drawn curtains. The narrow tie pinches at hand height;
+			// the hem hangs free. One side is gathered more tightly than the other.
+			float pinch=exp(-19.*(y-.39)*(y-.39));
+			float left=.32-.19*pinch+.05*y;
+			float right=.23-.12*pinch+.04*y;
+			coverage=(1.-smoothstep(-aa,aa,min(uv.x-left,1.-uv.x-right)))*
+				smoothstep(hem-aa,hem+aa,uv.y);
+			linen=vec3(.74,.632,.477);
+		}else if(motif<1.5){
+			// A single side-drawn, full-height unbleached hanging behind shutters.
+			float bound=.20+.25*y*y+.12*(1.-smoothstep(.0,.36,y));
+			coverage=(1.-smoothstep(bound-aa,bound+aa,uv.x))*smoothstep(hem-aa,hem+aa,uv.y);
+			linen=vec3(.77,.744,.657);
+		}else{
+			// Private lower sash: scalloped top on a half-height cafe/net curtain.
+			float scallop=.58+.038*cos(uv.x*22.);
+			coverage=(1.-smoothstep(scallop-aa,scallop+aa,uv.y))*smoothstep(.035-aa,.035+aa,uv.y);
+			linen=vec3(.667,.697,.641);
+		}
+		float curtain_wave=uv.x*(motif>1.5?43.:54.)+.9*y+.8*y*y;
+		float vis=1.-smoothstep(.7,2.55,fp*48.);
+		float fold=.78+(.17*cos(curtain_wave)+.05*cos(curtain_wave*2.+.42))*vis;
+		float foot_seam=1.-smoothstep(.012,.028+aa,abs(uv.y-hem-.040));
+		linen*=fold*(.98+.045*wear.r-.14*foot_seam*vis);
+		vec3 field=mix(well,linen,coverage*(.85+.11*smoothstep(.06,.36,jamb)));
+		// The opposing horizon is a low-frequency village environment approximation,
+		// not live geometry. The viewing direction moves it across the glazing;
+		// it never slides with the tie-back or the grain fixed to the outer surface.
+		vec3 r=reflect(-vworld,n);
+		float ridge=.020+.035*r.x+.025*sin(6.2*r.z+1.4*r.x)+.021*sin(r.x*14.+r.z*8.);
+		float sky=smoothstep(ridge-.025,ridge+.055,r.y);
+		vec3 refl=mix(vec3(.237,.263,.237),vec3(.573,.672,.727),sky);
+		float graz=1.-cosv;graz*=graz;
+		c=mix(field,refl,.125+.46*graz);
+		// Fixed glazing rebate and residue only along sill/corners, not a uniform
+		// dirty overlay. Sash rails are still the original physical geometry.
+		float lip=min(min(UV.x,1.-UV.x),min(UV.y,1.-UV.y));
+		c*=.65+.35*smoothstep(.026,.085+aa,lip);
+		float dust=(1.-smoothstep(.035,.19+wear.g*.10,UV.y))*(.26+.74*wear.b);
+		c=mix(c,vec3(.491,.462,.382),dust*.27);
+		ROUGHNESS=.205+.19*dust+.035*wear.g;SPECULAR=.59;METALLIC=.025;
 	}else if(tag>8.5 && tag<9.5){
 		float aa=max(.005,fwidth(UV.y));
 		float slat=.031-abs(fract(UV.y/.071)-.5)*.071;
@@ -237,6 +307,25 @@ void fragment(){
 			float toe=1.-smoothstep(.12,.29,UV.y);
 			v-=.15*fade+.067*joint+.05*toe;
 			c=mix(c,vec3(.49,.436,.35),fade*.34);
+		}
+	}
+	// Authored opaque receiver faces only. Actual height travels in spare
+	// vertex alpha; the UVs are in metres. No casing, sill, window pane,
+	// gable, distant or uncapped wall is treated as a fictitious overhang.
+	if(sky_shelter_day && COLOR.a<.95) {
+		float visibility=1.-smoothstep(22.,55.,length(VERTEX));
+		bool court=(tag>11.5 && tag<13.5);
+		bool outer=(tag>1.99 && tag<2.20);
+		if(court || outer) {
+			float clearance=(court?2.:8.)*COLOR.a-UV.y;
+			float sky_cut=near_shelf(clearance,court?.042:.255);
+			float soil_cut=court?near_shelf(UV.y-.05,.14):0.;
+			float occlusion=(1.-(1.-.72*sky_cut)*(1.-.52*soil_cut))*visibility;
+			// AO preferentially affects indirect sky response; retain direct sun,
+			// local mineral grain, seams and warm reflected light in the shade.
+			float prior=court?1.:AO;
+			AO=prior*(1.-occlusion);
+			AO_LIGHT_AFFECT=court?.23:.30;
 		}
 	}
 	c*=v;

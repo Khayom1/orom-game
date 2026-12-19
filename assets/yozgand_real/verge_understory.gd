@@ -1,6 +1,7 @@
 extends Node3D
 ## Original understory placed beyond travelled paths using the district's actual
 ## road/house clearance index. Static render-only details; not crops or a census.
+const BANKS = preload("res://assets/yozgand_real/wall_root_ecology.gd")
 const CELL := 48.0
 const MAT = preload("verge_understory.gdshader")
 
@@ -116,4 +117,10 @@ func build(roads:Array,elevation:Callable,safe_plant:Callable)->int:
 		bunch.visibility_range_end_margin=8.
 		bunch.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 		add_child(bunch)
+	# These protected wall bases are independent of ordinary roadside grass.
+	if is_inside_tree() and bool(get_viewport().get_meta(&"orom_ultra",false)):
+		var bank := BANKS.new()
+		bank.name = "ProtectedWallHerbs"
+		add_child(bank)
+		bank.build(roads,elevation,safe_plant)
 	return total

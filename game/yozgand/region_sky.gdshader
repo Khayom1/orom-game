@@ -14,6 +14,10 @@ uniform vec3 sun_position = vec3(.42,.75,.5);
 uniform float cloud_strength=.54;
 uniform float sun_strength=.46;
 uniform bool clear_day=false;
+// Single, world-fixed angular lookup from a raycast through the historical 60 m DEM.
+// Only inside the measured clear-day ridge tint; no fake geometry or new peaks.
+uniform bool ultra_ridge_relief=false;
+uniform sampler2D ridge_relief : hint_default_black,filter_linear_mipmap,repeat_enable;
 
 float shash(vec2 p){
 	vec3 q=fract(vec3(p.xyx)*vec3(.1031,.11369,.13787));
@@ -113,6 +117,14 @@ void sky(){
 			c=mix(c,haze*vec3(.79,.85,.90),masks.b*.68);
 			c=mix(c,haze*vec3(.70,.77,.82),masks.g*.76);
 			c=mix(c,haze*vec3(.61,.69,.74),masks.r*.78);
+			if(ultra_ridge_relief && max(masks.r,max(masks.g,masks.b))>.002){
+				vec3 strata=texture(ridge_relief,vec2(u,clamp((elevation+.065)/.25,.004,.996))).rgb;
+				float shape=(strata.r-.5)*2.;
+				float range=clamp(strata.g,0.,1.);
+				float opacity=max(masks.r,max(masks.g*.87,masks.b*.66))*strata.b;
+				// Far creases converge toward the actual atmospheric tint, not black.
+				c+=haze*(shape*(.132-.076*range)) * opacity;
+			}
 		}
 		COLOR=max(c,vec3(0.));
 	} else {

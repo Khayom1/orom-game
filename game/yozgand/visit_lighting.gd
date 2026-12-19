@@ -17,6 +17,7 @@ var _env: Environment
 var _sky: ProceduralSkyMaterial
 var _sun: DirectionalLight3D
 var _neutral: Dictionary = {}
+var _shelter_receivers: Node
 
 func setup(view: SubViewport, ui: Control, avatar: Node3D, menu_rows: VBoxContainer = null) -> bool:
 	if view==null or ui==null or avatar==null or not is_instance_valid(avatar.camera):
@@ -28,6 +29,12 @@ func setup(view: SubViewport, ui: Control, avatar: Node3D, menu_rows: VBoxContai
 			_sun=child
 	if _env==null or _env.sky==null or _sun==null: return false
 	atmosphere.ultra_daylight = bool(view.get_meta(&"orom_ultra",false))
+	if atmosphere.ultra_daylight:
+		_shelter_receivers=view.get_node_or_null("Yozgand/ExteriorOnlyBuildings")
+		if is_instance_valid(_shelter_receivers) and _shelter_receivers.has_method("set_shelter_daylight"):
+			_shelter_receivers.set_shelter_daylight(true)
+		else:
+			_shelter_receivers=null
 	_sky=_env.sky.sky_material as ProceduralSkyMaterial
 	if _sky==null: return false
 	_neutral={
@@ -84,6 +91,7 @@ func setup(view: SubViewport, ui: Control, avatar: Node3D, menu_rows: VBoxContai
 func set_mode(value: int) -> void:
 	if _sky==null or _sun==null: return
 	mode=clampi(value,0,2)
+	if is_instance_valid(_shelter_receivers):_shelter_receivers.set_shelter_daylight(mode==0)
 	lighting_mode_changed.emit(mode)
 	# Keep diffuse moonlight for navigation. The night light has no shadows;
 	# its full daylight specular response otherwise catches polished tin and

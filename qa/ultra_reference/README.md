@@ -22,7 +22,7 @@ XDG_DATA_HOME="$(mktemp -d)" godot --main-pack /absolute/checked-candidate.zip \
 # Repeat with OROM_COMPARE_PROFILE=ultra, a new home and /tmp/ultra.png.
 ```
 
-Supported poses: `gates`, `lane`, `cross-street`, `valley`. Use the same pose,
+Supported poses: `gates`, `lane`, `cross-street`, `valley`, `garden-field`. Use the same pose,
 renderer/driver, environment and engine for both pictures. Save both
 `GAMEPLAY_CAPTURE` records. Confirm the transforms, 65° FOV and rendered sizes
 agree, the guard levels are 0, and the active quality/method match the test.

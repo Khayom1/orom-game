@@ -168,6 +168,15 @@ func _window(base:Vector3,t:Vector3,n:Vector3,w:float,h:float,paint:Color,shutte
 	var glass=Color("617575") if not shutters else Color("73827d")
 	var sty=absf(base.x*.71+base.z*.537)
 	var glass_type=5.0+float(int(floor(sty))%4)*.07+(.28 if subtle else 0.)
+	# One opaque normalized quad, exactly as in High. The material can infer a
+	# shallow view-ray offset behind each sash without a transparent second pane.
+	# Wide living-room sashes / covered bays and small yard-facing privacy lights
+	# are not dressed alike. These are art classes, not observations of residents.
+	if _ultra_frontages:
+		var motif:=2 if subtle and w<.86 else (1 if shutters else (int(floor(sty))%3))
+		var reversed:=t.cross(u).dot(n)<0.
+		glass_type=16.+float(motif)+(.25 if reversed else 0.)
+		_stats.ultra_window_panes+=1
 	_quad(A,B,C,D,n,glass,glass_type,Vector2.ZERO,Vector2.ONE)
 	# Front rails and central glazing bars, including the narrow top ventilator.
 	for side in [-1.,1.]:
@@ -188,10 +197,40 @@ func _window(base:Vector3,t:Vector3,n:Vector3,w:float,h:float,paint:Color,shutte
 			_applied(loc,t,n,.202,h+.079,.073,paint.darkened(.09),4.)
 			for off in [-.34,.34]: _face(loc+u*off+n*.046,t,n,.198,.037,paint.lightened(.08))
 			_face(loc+t*side*.065+n*.048,t,n,.030,h*.72,paint.darkened(.21))
+# Render the edge of a seated casing without pretending the sealed background
+# home can be entered. Front lip and three depth returns replace two coplanar
+# silhouettes. Back and buried trim faces are not submitted.
+func _ultra_door_lining(mid:Vector3,t:Vector3,n:Vector3,w:float,h:float,paint:Color,service:bool)->void:
+	var up:=Vector3.UP
+	var left:=mid-t*w*.5
+	var right:=mid+t*w*.5
+	var sill:=-up*h*.5
+	var top:=up*h*.5
+	var fore:=n*(.082 if service else .118)
+	var back:=n*.040
+	var strip:=.066 if service else .084
+	var stain:=Color("776b5b") if service else paint.darkened(.23)
+	var face:=Color("999388") if service else paint.lightened(.20)
+	for sign_x:float in [-1.,1.]:
+		var inner:=left if sign_x<0. else right
+		var outer:=inner+t*sign_x*strip
+		_quad(inner+sill+back,inner+sill+fore,inner+top+fore,inner+top+back,-t*sign_x,stain,10.)
+		_quad(outer+sill+fore,inner+sill+fore,inner+top+fore,outer+top+fore,n,face,10.)
+		_quad(outer+sill+n*.003,outer+sill+fore,outer+top+fore,outer+top+n*.003,t*sign_x,stain,10.)
+	var a:=left+top;var b:=right+top
+	_quad(a+back,b+back,b+fore,a+fore,-up,stain.darkened(.27),10.)
+	var lo:=a-t*strip;var hi:=b+t*strip
+	_quad(lo+fore,hi+fore,hi+fore+up*strip,lo+fore+up*strip,n,face,10.)
+	_quad(lo+fore+up*strip,hi+fore+up*strip,hi+n*.003+up*strip,lo+n*.003+up*strip,up,face,10.)
+	_stats.ultra_seated_thresholds+=1
+
 func _door(base:Vector3,t:Vector3,n:Vector3,w:float,h:float,paint:Color,service:bool):
 	var mid=base+Vector3.UP*h*.5
-	_face(mid+n*.013,t,n,w+.19,h+.12,Color("82705a"))
-	_face(mid+n*.027,t,n,w+.09,h+.05,Color("dcd1b6"))
+	if _ultra_frontages:
+		_ultra_door_lining(mid,t,n,w,h,paint,service)
+	else:
+		_face(mid+n*.013,t,n,w+.19,h+.12,Color("82705a"))
+		_face(mid+n*.027,t,n,w+.09,h+.05,Color("dcd1b6"))
 	_face(mid+n*.037,t,n,w,h,paint,4.)
 	var inset=paint.lightened(.07)
 	for sig in [-1,1]:
@@ -456,7 +495,16 @@ func _one(row:Dictionary,elevation:Callable,zkey:Vector2i)->bool:
 		var side_profile=(seed>>6)%3
 		var surface=2.0 if front else (2.09 if rear else 2.17)
 		var tone=wall if front else (wall.darkened(.028) if rear else wall.darkened(.052))
-		_quad(q0,q1,_point(pp[j],eave),_point(pp[i],eave),n,tone,surface)
+		# Alpha is inert in this opaque material. Encode only the full straight
+		# render face under a real, level overhanging eave (never a gable end).
+		# Use a private copy: smaller applied trims must not inherit wall metadata.
+		var face_tone:Color=tone
+		if _ultra_frontages and not shed and le>=1.55 and absf(t2.dot(axis))>.92:
+			var r0:=_top(planes,a,slope)
+			var r1:=_top(planes,b,slope)
+			if absf(r0-r1)<.035 and maxf(r0,r1)<.05:
+				face_tone.a=clampf(float(eave-base)/8.,.01,.94)
+		_quad(q0,q1,_point(pp[j],eave),_point(pp[i],eave),n,face_tone,surface)
 		# Walk each edge through roof-plane changes. Gable ends/dog-leg outlines stay sealed.
 		var cuts=[0.,1.]
 		for fi in planes.size():
@@ -923,7 +971,7 @@ func _central_sill(at:Vector3,t:Vector3,n:Vector3,w:float,h:float,tone:Color,tri
 	else:
 		var rail=bottom+n*.062
 		_face(rail,t,n,w+.214,.064,trim.darkened(.13),10.)
-		for sign_x in [-1.,1.]:
+		for sign_x:float in [-1.,1.]:
 			var q=bottom+t*sign_x*(w*.37)+n*.053
 			_applied(q-Vector3.UP*.045,t,n,.085,.106,.103,tone.darkened(.11))
 	_quad(bottom-along+n*.044,bottom+along+n*.044,bottom+along+n*.116,bottom-along+n*.116,
@@ -1030,8 +1078,12 @@ func _yard_add(item:Dictionary,k:Vector2i,elevation:Callable,apron:bool):
 			# in the shader remain horizontal as the bottom of a wall follows the ground.
 			var u=start.dot(t2)
 			var span=start.distance_to(end)
-			_quad(foot0+n*thick,foot1+n*thick,top1+n*thick,top0+n*thick,n,wall,finish,Vector2(u,0.),Vector2(span,h-lip))
-			_quad(foot1-n*thick,foot0-n*thick,top0-n*thick,top1-n*thick,-n,wall.darkened(.03),finish,Vector2(u+span,0.),Vector2(-span,h-lip))
+			# Measured from the authored wall foot (5 cm buried). The shader
+			# reads cap height from the existing, otherwise unused alpha byte.
+			var facing_color:Color=wall
+			if _ultra_frontages:facing_color.a=clampf((h-lip)/2.,.01,.94)
+			_quad(foot0+n*thick,foot1+n*thick,top1+n*thick,top0+n*thick,n,facing_color,finish,Vector2(u,0.),Vector2(span,h-lip))
+			_quad(foot1-n*thick,foot0-n*thick,top0-n*thick,top1-n*thick,-n,facing_color.darkened(.03),finish,Vector2(u+span,0.),Vector2(-span,h-lip))
 		else:
 			_quad(foot0+n*thick,foot1+n*thick,top1+n*thick,top0+n*thick,n,wall,tag)
 			_quad(foot1-n*thick,foot0-n*thick,top0-n*thick,top1-n*thick,-n,wall.darkened(.03),tag)
@@ -1088,6 +1140,10 @@ func _mesh(b:Dictionary)->ArrayMesh:
 	m.surface_set_material(0,_mat)
 	return m
 
+# Per-visit material; no global shader state, camera or frame callback.
+func set_shelter_daylight(enabled:bool) -> void:
+	_mat.set_shader_parameter("sky_shelter_day",enabled and _ultra_frontages)
+
 func build(records:Array,elevation:Callable=Callable(),excluded_ids:Array=[],yard_options:Dictionary={},stagger_initial_build:=false)->Dictionary:
 	# Reentrant API: only clear children owned by this module; no effects on surrounding OROM map.
 	for ch in get_children():
@@ -1100,6 +1156,9 @@ func build(records:Array,elevation:Callable=Callable(),excluded_ids:Array=[],yar
 		if apron.has("seed") and apron.points.size()>=2:
 			_apron_by_seed[int(apron.seed)]=_xz_for(apron.points[0])
 	_stats={"render_vertices":0,"index_bytes":0,"buildings":0,"storeys_1":0,"storeys_2":0,"outbuildings":0,"dwellings":0,"skipped_excluded":0,"skipped_invalid":0,"duplicates":0,"cells":0,"base_triangles":0,"detail_triangles":0,"collision_triangles":0,"surfaces":0,"detail_distance_m":NEAR_DISTANCE,"yard_borders":0,"yard_aprons":0,"yard_border_m":0.}
+	if _ultra_frontages:
+		_stats.ultra_window_panes=0
+		_stats.ultra_seated_thresholds=0
 	var excluded={};var seen={}
 	for e in excluded_ids: excluded[str(e)]=true
 	_mat.shader=SHADER

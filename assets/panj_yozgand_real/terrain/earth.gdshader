@@ -8,6 +8,8 @@ uniform sampler2D detail_image : hint_default_white, filter_linear_mipmap, repea
 uniform sampler2D garden_cover : hint_default_black, filter_linear_mipmap, repeat_disable;
 uniform sampler2D lane_contact : hint_default_black, filter_linear_mipmap, repeat_disable;
 uniform bool north_verge_finish = true;
+uniform bool ultra_planted=false;
+uniform sampler2D planted_beds : hint_default_black,filter_linear_mipmap,repeat_disable;
 varying vec2 ground_m;
 void vertex() { ground_m = VERTEX.xz; }
 void fragment() {
@@ -104,6 +106,36 @@ void fragment() {
 		soil=mix(soil,low_growth,scene_edges.b*plant_fragment*.58);
 		soil*=1.-shade*(.155+.10*body);
 		AO=min(AO,1.-shade*.27);
+	}
+	// Original planting relief on the existing authored rear crops only. Orchard
+	// floors, public ways, buildings and family/civic pads stay outside the mask.
+	if(ultra_planted && grass>.035 && min(guv.x,guv.y)>0. && max(guv.x,guv.y)<1.){
+		vec3 bed=texture(planted_beds,guv).rgb;
+		if(bed.r>.018){
+			float yaw=(bed.g-.5)*3.14159265;
+			vec2 axis=vec2(cos(yaw),sin(yaw));
+			float cross_m=dot(ground_m,vec2(-axis.y,axis.x));
+			float along_m=dot(ground_m,axis);
+			// Mounds and paired drill lines share metre-scale planting direction.
+			// Footprint filtering gradually replaces individual plants with field colour.
+			float drift=.065*sin(along_m*.079)+.047*(body-.5);
+			float phase=(cross_m+drift)/1.38;
+			float fp=max(fwidth(phase),.001);
+			float detail=1.-smoothstep(.12,.51,fp);
+			float row=.5+.5*cos(6.2831853*phase);
+			float rows=mix(.44,smoothstep(.06,.91,row),detail);
+			float plant=rows*(.57+.21*body+.22*fine);
+			float vernal=smoothstep(.32,.68,lens*.40+body*.32+spread*.28);
+			vec3 bare=mix(vec3(.342,.276,.187),vec3(.497,.411,.276),.34*body+.66*spread);
+			vec3 leaf_tip=mix(vec3(.286,.345,.152),vec3(.421,.448,.224),vernal);
+			vec3 clod=mix(bare*.84,leaf_tip,plant*.95);
+			clod=mix(bare*1.15,clod,bed.b);
+			float weight=bed.r*smoothstep(.045,.34,grass)*.86;
+			soil=mix(soil,clod,weight);
+			float raise=row*detail*bed.b*weight*.075;
+			vec3 sculpt=gx*dFdx(raise)+gy*dFdy(raise);
+			NORMAL=normalize(NORMAL*max(abs(det),.00001)-sign(det)*sculpt);
+		}
 	}
 	if (!OUTPUT_IS_SRGB) { soil = pow(soil, vec3(2.2)); }
 	ALBEDO = soil * mix(0.94, 1.06, grain);

@@ -12,6 +12,13 @@ func apply(env: Environment, colors: ProceduralSkyMaterial, sun: DirectionalLigh
 		_material = ShaderMaterial.new()
 		_material.shader = ATMOSPHERE
 		_material.set_shader_parameter("valley_horizon",VALLEY_HORIZON)
+		if ultra_daylight:
+			var path:="res://assets/panj_yozgand_real/terrain/ultra_ridge.res"
+			if ResourceLoader.exists(path):
+				var atlas:=load(path) as Texture2D
+				if atlas!=null:
+					_material.set_shader_parameter("ridge_relief",atlas)
+					_material.set_shader_parameter("ultra_ridge_relief",true)
 		var s := Sky.new()
 		s.radiance_size = Sky.RADIANCE_SIZE_128 if ultra_daylight else Sky.RADIANCE_SIZE_64
 		s.process_mode = Sky.PROCESS_MODE_QUALITY

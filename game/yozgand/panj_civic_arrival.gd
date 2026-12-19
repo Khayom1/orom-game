@@ -143,8 +143,24 @@ func _new_realm() -> Node3D:
 func _build_schools() -> void:
 	var school := _place(School.new(), Rural.CHASHMASOR_SCHOOL)
 	school.add_child(_school_entry_walk())
+	if bool(get_viewport().get_meta(&"orom_ultra",false)):
+		_add_school_vines(school)
 	var police := _place(Reception.new(), Rural.CHASHMASOR_PUBLIC_RECEPTION)
 	police.add_child(SchoolApproach.build(7.84, 17.0, SCHOOL_GATE_SIZE, "ReceptionFootpath"))
+
+func _add_school_vines(school: Node3D) -> void:
+	# Explicitly listed in the Android export. Cold High/Medium/Low must not upload the mesh.
+	const VINES := "res://game/yozgand/panj_school_vines.res"
+	if not ResourceLoader.exists(VINES):return
+	var mesh := ResourceLoader.load(VINES) as ArrayMesh
+	if mesh == null:return
+	var trellis:=MeshInstance3D.new()
+	trellis.name="PanjSchoolVineTrellis"
+	trellis.mesh=mesh
+	# Single opaque, static surface. No alpha covers, animation, extra collider or continuous CPU cost.
+	trellis.visibility_range_end=40.
+	trellis.visibility_range_end_margin=3.
+	school.add_child(trellis)
 
 # A school footpath is already covered by the civic floor collider. This replaces
 # its translucent gravel shell; no collision, per-frame work, decals or extra pass.

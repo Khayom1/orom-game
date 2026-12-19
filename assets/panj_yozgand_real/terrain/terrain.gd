@@ -151,6 +151,13 @@ func _rebuild() -> void:
 	add_child(_terrain_root)
 	var mat:=ShaderMaterial.new()
 	mat.shader=GROUND_SHADER
+	if is_inside_tree() and bool(get_viewport().get_meta(&"orom_ultra",false)):
+		var path:="res://assets/panj_yozgand_real/terrain/ultra_beds.res"
+		if ResourceLoader.exists(path):
+			var atlas:=load(path) as Texture2D
+			if atlas!=null:
+				mat.set_shader_parameter("planted_beds",atlas)
+				mat.set_shader_parameter("ultra_planted",true)
 	mat.set_shader_parameter("macro_image", MACRO)
 	mat.set_shader_parameter("detail_image", MICRO)
 	mat.set_shader_parameter("dirt_study",preload("res://assets/yozgand_real/materials/packed_ground.webp"))

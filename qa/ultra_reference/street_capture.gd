@@ -5,6 +5,7 @@ const POSES={
 	"gates":[Vector2(-151.7,-16.7),Vector2(-144.,-12.4),1.63,.92],
 	"lane":[Vector2(-147,-16.8),Vector2(-114.9,-19.65),1.67,-2.90],
 	"cross-street":[Vector2(-242.4,-46.),Vector2(-235.8,-51.8),1.60,1.02],
+	"garden-field":[Vector2(93.,-244.),Vector2(163.,-250.),1.66,1.04],
 	"valley":[Vector2(10.,-9.),Vector2(265.,-102.),2.4,.9]
 }
 func _initialize()->void:run.call_deferred()
