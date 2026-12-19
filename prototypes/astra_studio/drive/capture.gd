@@ -133,7 +133,7 @@ func sync_instruments(t: int, reading: Dictionary, telemetry: Dictionary, front_
 		if hub.global_position.distance_to(rig.parts[WHEELS[i]].global_position) > .0005:
 			push_error("Suspension mismatch on " + WHEELS[i])
 			return false
-	var kmh: float = reading.forward_speed_m_s * 3.6
+	var kmh: float = Vector2(chassis.linear_velocity.x, chassis.linear_velocity.z).length() * 3.6
 	var stick := Vector2.ZERO
 	if reading.gear > 0:
 		stick = Vector2(floorf((reading.gear - 1) / 2.0)-1,1 if reading.gear % 2 else -1)
@@ -191,7 +191,7 @@ func record() -> void:
 		var travel: float = 1000 * (chassis._art.hubs[0].position.y - chassis.get_visual_datum_local_m().y - .30)
 		min_travel = minf(min_travel,travel)
 		max_travel = maxf(max_travel,travel)
-		peak_speed = maxf(peak_speed,reading.forward_speed_m_s * 3.6)
+		peak_speed = maxf(peak_speed,Vector2(chassis.linear_velocity.x, chassis.linear_velocity.z).length() * 3.6)
 		peak_gear = maxi(peak_gear,reading.gear)
 		if not baseline and not sync_instruments(t,reading,chassis.get_telemetry(),travel):
 			quit(1)

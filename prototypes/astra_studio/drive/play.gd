@@ -93,7 +93,7 @@ func registration(rig, number: String) -> void:
 		text.modulate = Color("131722")
 		text.outline_size = 0
 		model.add_child(text)
-		text.position = Vector3(0,.725,2.023) if rear else Vector3(0,.46,-2.077)
+		text.position = Vector3(0,.724,1.962) if rear else Vector3(0,.46,-2.077)
 		if not rear:
 			text.rotation.y = PI
 		if rear:
@@ -131,13 +131,11 @@ func update_pose() -> void:
 			var amount := move_toward(float(car.get_meta(key,0.)),float(opened[car].get(id,false)),dt*1.6)
 			car.set_meta(key,amount)
 			rig.panel(id,amount)
-		if fleet.levels[mount] != 0:
-			continue
 		registration(rig,game.rows[j].fictional_plate)
 		var reading: Dictionary = game.adapter.observe(car)
 		var gear: int = reading.gear
 		var stick := Vector2(floorf((gear-1)/2.)-1,1 if gear%2 else -1) if gear>0 else Vector2.ZERO
-		rig.cockpit(rad_to_deg(car.get_telemetry().steering_center_rad)*15,absf(reading.forward_speed_m_s)*3.6,
+		rig.cockpit(rad_to_deg(car.get_telemetry().steering_center_rad)*15,Vector2(car.linear_velocity.x, car.linear_velocity.z).length() * 3.6,
 			reading.engine_rpm,reading.fuel_ml/52000.,.5,stick)
 
 func press(key: int, down: bool) -> void:

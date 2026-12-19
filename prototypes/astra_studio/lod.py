@@ -31,12 +31,13 @@ def measurements(objects):
 def palette(name, far):
     # Remove individually modelled tyre blocks and small interior hardware
     # before simplifying so short edges on them don't consume the budget.
+    if not far and (name.startswith(("Trim_", "Cockpit ")) or
+                    name in ("AstraWheelAlloy", "AstraWheelWall", "Headlining", "Shadow", "Graphite", "Reflex")):
+        return name
     if name in ("AstraWheelTread", "AstraWheelWear", "PlateInk"):
         return None
     if name.startswith(("Trim_", "Cockpit ")) or name == "Headlining":
-        return "EPDM" if not far and name in (
-            "Trim_Felt", "Trim_Velour", "Trim_Jacquard", "Trim_Grained",
-            "Trim_ABS", "Cockpit Grained vinyl", "Headlining") else None
+        return None
     if name in ("Graphite", "Shadow") or name.startswith("AstraWheel"):
         return "Brightwork" if name == "AstraWheelAlloy" else "EPDM"
     if far and name == "Lens":
@@ -49,6 +50,10 @@ def palette(name, far):
 
 
 def simplify(obj, far):
+    # Never collapse glyphs, needles or the axis assemblies at driving distance.
+    if not far and obj.name in ("InstrumentCluster", "SpeedPointer", "RPMPointer",
+                                "TempPointer", "FuelPointer", "FiveSpeed", "ColumnStalks"):
+        return
     data = obj.data.copy()
     obj.data = data
     bm = bmesh.new()
@@ -73,7 +78,12 @@ def simplify(obj, far):
     bm.free()
     data.update()
     modifier = obj.modifiers.new("Distance reduction", "DECIMATE")
-    modifier.ratio = .043 if far else .15
+    modifier.ratio = .038 if far else {
+        "WheelAndHorn": .85, "CabinTrim": .35, "HatchTrim": .18,
+        "BonnetTrim": .22, "MonocoqueTrim": .105,
+    }.get(obj.name, .145)
+    if not far and obj.name.startswith("Cast15"):
+        modifier.ratio = .32
     modifier.use_collapse_triangulate = True
     bpy.context.view_layer.objects.active = obj
     bpy.ops.object.modifier_apply(modifier=modifier.name)
@@ -101,7 +111,7 @@ def reduce(objects, far):
         if obj.name.startswith(("Brake", "Disc", "Drum")) or (
             obj.name.startswith("Wiper") and far
         ) or (obj in cabin
-              and (far or obj.name != "CabinTrim")):
+              and far):
             bpy.data.objects.remove(obj, do_unlink=True)
             continue
         if obj.type != "MESH":
@@ -153,7 +163,8 @@ def run():
             raise RuntimeError(f"{target.name}: bounds drift {drift}, triangles {count}")
         if level == 1:
             for key in ("DoorFL", "DoorFR", "DoorRL", "DoorRR", "WheelFL",
-                        "WheelFR", "WheelRL", "WheelRR", "Bonnet", "Hatch"):
+                        "WheelFR", "WheelRL", "WheelRR", "Bonnet", "Hatch",
+                        "Steering", "NeedleSpeed", "InstrumentCluster", "GearLever"):
                 if key not in bpy.data.objects:
                     raise RuntimeError(f"{target.name}: missing {key}")
         previous = count

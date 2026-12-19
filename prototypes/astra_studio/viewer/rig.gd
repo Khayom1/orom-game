@@ -16,7 +16,7 @@ var finishes := {}
 func bind(car: Node3D, detail: int = 0) -> bool:
 	chassis = car
 	var complete := true
-	var expected := PARTS if detail == 0 else (PARTS.slice(0,12) if detail == 1 else [])
+	var expected := PARTS if detail == 0 else (PARTS.slice(0,18) if detail == 1 else [])
 	for id in expected:
 		var pivot := car.find_child(id, true, false) as Node3D
 		if pivot == null:
@@ -85,7 +85,7 @@ func wipers(raining: bool, seconds: float) -> void:
 
 func cockpit(clockwise: float, kmh: float, rpm: float, fuel: float, temperature: float, stick: Vector2) -> void:
 	_rotate("Steering", Vector3.BACK, clockwise)
-	_rotate("NeedleSpeed", Vector3.BACK, clampf(kmh, 0, 240))
+	_rotate("NeedleSpeed", Vector3.BACK, 240 * clampf(kmh / 220.0, 0, 1))
 	_rotate("NeedleRPM", Vector3.BACK, 240 * clampf(rpm/7000, 0, 1))
 	_rotate("NeedleFuel", Vector3.BACK, 100 * clampf(fuel, 0, 1))
 	_rotate("NeedleTemp", Vector3.BACK, 100 * clampf(temperature, 0, 1))

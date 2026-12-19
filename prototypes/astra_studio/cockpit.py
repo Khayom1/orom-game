@@ -3,7 +3,7 @@
 Authoring coordinates are those of the driver, X right and Y aft. Swivels
 and vertex buffers convert these to Blender X left and Y aft. Steering and
 needles turn clockwise about Blender local -Y. The stick uses +X for forward
-and -Y for right. Dial full sweeps are 240 deg (240 km/h and 7,000 rpm) and
+and -Y for right. Dial full sweeps are 240 deg (220 km/h and 7,000 rpm) and
 100 deg (temperature and fuel).
 
 Photographic references for instrument scales, panel cross sections and controls
@@ -201,34 +201,34 @@ def build():
     dials = Batch(swivel('DialBoard',(bx,-459,835),cabin,(.23,0,0)))
     for name,x,z,r,limit,step,legend in [
             ('RPM',-59,0,54,7,10,'x1000'),
-            ('Speed',59,0,54,240,4,'km/h'),
+            ('Speed',59,0,54,220,4,'km/h'),
             ('Fuel',143,-19,25,2,4,'L'),
             ('Temp',-143,-19,25,2,4,'C')]:
         sweep = 240 if r>30 else 100
-        major = limit if limit<10 else 12
+        major = limit if limit<10 else 11
         dials.turn(pvc,(x,0,z),[(-15,r+6),(2,r+5),(4,r+2),(4,r),(0,r)],64)
-        dials.turn(white,(x,0,z),[(0,r),(1,r)],64)
+        dials.turn(bezel,(x,0,z),[(0,r),(1,r)],64)
         for i in range(major*step+1):
             t = radians(sweep*(i/(major*step)-.5))
             def tick(radius,y):
                 return (x+radius*sin(t),y,z+radius*cos(t))
             ink = red if ((name=='RPM' and i>=65) or
-                          (name=='Fuel' and i==0) or (name=='Temp' and i==8)) else black
+                          (name=='Fuel' and i==0) or (name=='Temp' and i==8)) else white
             is_major = i%step==0
             dials.line(ink,tick(r-.3,1.6),tick(r-(6 if is_major else 3),1.6),.65 if is_major else .35,5)
             if is_major:
                 n = i//step
                 value = {'Temp':('80','90','100'),'Fuel':('0','1/2','1')}.get(name)
-                dials.label(black,tick(r*.685,1.4),8 if r>30 else 5,
+                dials.label(white,tick(r*.685,1.4),9.6 if r>30 else 5,
                             value[n] if value else str(n*limit//major))
-        dials.label(black,(x,1.4,z+(17 if r>30 else -10)),5.7,legend)
+        dials.label(white,(x,1.4,z+(17 if r>30 else -10)),5.7,legend)
         if r>30:
             dials.box(bezel,(x,1.9,z-33),(48,1,22),9)
             if name=='Speed':
                 dials.label(orange,(x,2.6,z-33),7,'182370')
         needle = Batch(swivel('Needle'+name,(x,5,z),dials.parent))
-        needle.box(red,(-.5*r*sin(radians(sweep/2)),0,.5*r*cos(radians(sweep/2))),
-                   (1.7,1.4,r*.96),.65,(0,radians(-sweep/2),0))
+        needle.box(white,(-.5*r*sin(radians(sweep/2)),0,.5*r*cos(radians(sweep/2))),
+                   (2.2,1.4,r*.96),.65,(0,radians(-sweep/2),0))
         needle.turn(bezel,(0,0,0),[(-2,5),(3,5),(4,4)])
         needle.finish(name+'Pointer')
     dials.finish('InstrumentCluster')
@@ -262,6 +262,8 @@ def build():
                                           (42,4,75,58,28)]])
     w.turn(polished,(0,42,14),[(0,25),(2,24),(3,21)])
     w.turn(nickel,(0,44,14),[(0,19),(1,19),(1,17),(0,17)],48,True)
+    for a,end in [((-23,47,17),(2,47,15)),((2,47,15),(-2,47,13)),((-2,47,13),(23,47,11))]:
+        w.line(nickel,a,end,1.5)
     w.label(pvc,(0,42,-25),7,'AIRBAG')
     w.finish('WheelAndHorn')
     # Radio, hazard switch, heater stack and ashtray.

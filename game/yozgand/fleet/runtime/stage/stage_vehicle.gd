@@ -226,7 +226,13 @@ func _process(delta: float) -> void:
 func sync_visual_wheels(delta: float) -> void:
  if _art.is_empty() or not is_finite(delta) or delta<0.0 or delta>.10:
   return
- var native: Array = get_telemetry().get("wheels",[])
+ var telemetry := get_telemetry()
+ if _art.has("instruments"):
+  var rpm: float = _readback.engine_rpm if _readback else 0.0
+  var gear: int = _readback.gear if _readback else 0
+  var fuel := float(_view.get("condition",{}).get("fuel_ml",0)) / 52000.0
+  _visual_cache.update_astra(_art,linear_velocity,telemetry.get("steering_center_rad",0.0),rpm,fuel,gear)
+ var native: Array = telemetry.get("wheels",[])
  if native.size()!=4:
   return
  for i in 4:

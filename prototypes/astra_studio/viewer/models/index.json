@@ -1,17 +1,17 @@
 {
   "Astra.glb": {
-    "size": 9651856,
-    "packed": 2407882,
-    "sha256": "5202eb42b3e8154903acbf7407836cf61af83f1cc1e818a246b34f2853d45043"
+    "size": 13078900,
+    "packed": 3652445,
+    "sha256": "98375c3ab37fffa0cb99bce539d255121c6737f09a201c63bb28e609292f6bb7"
   },
   "Astra_lod1.glb": {
-    "size": 1744484,
-    "packed": 649928,
-    "sha256": "1fd5552dfc67d1d2f2f6d34199d9c7b221b5161f2e856fff107a4e4561a7ba3f"
+    "size": 3157276,
+    "packed": 1101051,
+    "sha256": "61bdfcd068a23824c0d694180d12f1e1e19893bc26faa5737dc299c94efef1f3"
   },
   "Astra_lod2.glb": {
-    "size": 599416,
-    "packed": 265650,
-    "sha256": "6219fc8135f2a4611c3d0cbaeabbeb3ae95e4584e9772c6077096dae5f6dcf38"
+    "size": 760944,
+    "packed": 341682,
+    "sha256": "ff1259382111d113de0eef531fb97ff651ab5e9711c59bb0c80833fe0457e962"
   }
 }

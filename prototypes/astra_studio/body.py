@@ -70,11 +70,6 @@ def patch(name,m,p,f,n,k,hint):
     return surface(name,m,p,[[f(u,v) for u in knots(n)] for v in knots(k)],hint)
 def lerp(a,b,t):
     return a+(b-a)*t
-def profile(t,points):
-    for (a,x),(b,y) in zip(points,points[1:]):
-        if t<=b:
-            return lerp(x,y,max(0,(t-a)/(b-a)))
-    return points[-1][1]
 def tube(name,m,p,pts,r=.003,loop=False):
     curve=bpy.data.curves.new(name,'CURVE')
     curve.dimensions='3D'
@@ -107,48 +102,92 @@ def oval(name,m,p,pos,size):
     return patch(name,m,p,lambda u,v:(pos[0]+size[0]*cos(2*pi*u)*sin(pi*v),
         pos[1]+size[1]*sin(2*pi*u)*sin(pi*v),pos[2]-size[2]*cos(pi*v)),32,14,(-1,0,0))
 
+# Shape-preserving cubic interpolation. Flat tangents at profile extrema
+# prevent overshoot at the shoulder and at the bumper parting line.
+from functools import lru_cache
+
+@lru_cache(None)
+def slopes(table):
+    ds=[(y1-y0)/(x1-x0) for (x0,y0),(x1,y1) in zip(table,table[1:])]
+    return [ds[0]]+[2*a*b/(a+b) if a*b>0 else 0 for a,b in zip(ds,ds[1:])]+[ds[-1]]
+
+def fair(x,table):
+    m=slopes(tuple(table))
+    for i,((a,b),(c,d)) in enumerate(zip(table,table[1:])):
+        if x<=c:
+            t=max(0,(x-a)/(c-a))
+            return lerp(b,d,t*t*(3-2*t))+(c-a)*t*(1-t)*((1-t)*m[i]-t*m[i+1])
+    return table[-1][1]
+
 def belt(y):
-    return .855+.055*y-.032*max(0,(-y-.887)/.735)
+    return fair(y,[(-1.622,.753),(-.9,.806),(.1,.861),(.978,.909),(1.696,.952),(1.9,.954)])
+
 def width(y,z):
-    return (.846-.079*((z-.575)/.4)**2*.54-.011*y*y/3
-            -.016*exp(-((z-.22)/.055)**2)-.014*min(1,max(0,(z-belt(y)+.078)/.078))**2
-            +.003*exp(-((z-belt(y)+.087)/.021)**2))
+    # Continuous rolled shoulder, shallow swage and concave lower rocker.
+    h=belt(y)-z
+    return (.846-.034*((z-.56)/.37)**2-.003*y*y
+            -.018*exp(-((z-.212)/.049)**2)-.017*exp(-(h/.049)**2)
+            +.003*exp(-((h-.091)/.017)**2))
+
 def pane(y,z):
-    return width(y,belt(y))-.215*(z-belt(y))-.247*(z-belt(y))**2
-def arch(y):
-    d=min(abs(y+1.266),abs(y-1.34))
-    return .3+sqrt(.356**2-min(.356,d)**2) if d<.356 else .202
-def seam(z):
-    return .241+.082*max(0,z-.71)
-def rear(z):
-    return min(1.222-.18*max(0,z-.84),1.34-sqrt(max(0,.415**2-(max(.3,z)-.3)**2)))
+    d=z-belt(y)
+    return width(y,belt(y))-.191*d-.26*d*d
+
+def border(fn,n=40,k=16):
+    return ([fn(t,0) for t in knots(n)]+[fn(1,t) for t in knots(k)[1:]]+
+            [fn(1-t,1) for t in knots(n)[1:]]+[fn(0,1-t) for t in knots(k)[1:-1]])
+
 def side(s):
     outward=(s,0,0)
     front=pivot('DoorF'+('L' if s>0 else 'R'),(.846*s,-.804,.608))
     back=pivot('DoorR'+('L' if s>0 else 'R'),(.851*s,.24,.616))
     def point(y,z,d=0):
         return (s*(width(y,z)+d),y,z)
-    def panel(p,lo,hi,z0,z1,n=16):
-        def f(u,v):
-            z=lerp(z0,z1,v)
-            y=lerp(lo(z),hi(z),u)
-            return point(y,z)
-        if z1 is None:
-            def f(u,v):
-                z=lerp(z0,.868,v)
-                y=lerp(lo(z),hi(z),u)
-                return point(y,lerp(z0,belt(y),v))
-        patch('Pressed skin',paint,p,f,n,28,outward)
-    for p,a,b in [(front,lambda z:-.806,lambda z:seam(z)-.0036),
-                  (back,lambda z:seam(z)+.0036,lambda z:rear(z)-.002)]:
-        panel(p,a,b,.264,None)
-        for edge in (a,b):
-            pts=[(edge(z),z) for z in [.264+i*.005 for i in range(138)] if z<=belt(edge(z))]
-            surface('Door return',paint,p,[[point(y,z,d) for y,z in pts] for d in (0,-.065)])
-            tube('Panel shut',gap,p,[point(y,z) for y,z in pts],.0016)
-        for level in (0,1):
-            yy=[lerp(a(.87),b(.87),i) for i in knots(48)] if level else [lerp(a(.264),b(.264),i) for i in knots(48)]
-            surface('Door hem',paint,p,[[point(y,belt(y) if level else .264,d) for y in yy] for d in (0,-.052)])
+    def skin(name,parent,stations,low,high):
+        surface(name,paint,parent,[[point(y,lerp(low(y),high(y),v)) for y in stations]
+                                  for v in knots(32)],outward)
+    def arc(y,r):
+        return .30+sqrt(max(0,r*r-(y-1.34)**2))
+    def cut(y):
+        if y<.925:return .264
+        if y<=1.145:return arc(y,.415)
+        return fair(y,[(1.145,arc(1.145,.415)),(1.19,.704),(1.215,.769),(1.226,belt(1.226))])
+    for axle in (-1.266,1.34):
+        for left,right in [(-1,0),(0,1)]:
+            ys=[axle+.356*sin(pi/2*lerp(left,right,t)) for t in knots(56)]
+            if axle>0 and left<0:
+                ys=sorted(ys+[1.145,1.19,1.215,1.226])
+            skin('Quarter pressing',shell,ys,lambda y: .30+sqrt(max(0,.356**2-(y-axle)**2)),
+                 lambda y:cut(y) if axle>0 and y<=1.226 else belt(y))
+        def lip(t,d):
+            y=axle-(.356+d)*cos(pi*t)
+            z=.30+(.356+d)*sin(pi*t)
+            return point(y,z,fair(d,[(-.006,-.012),(0,.003),(.009,.011525),(.021,.0104),(.039,.006),(.054,-.001)]))
+        surface('Arch rolled lip',paint,shell,[[lip(t,d) for t in knots(96)]
+                  for d in (-.006,0,.004,.009,.015,.021,.03,.039,.048,.054)],outward)
+        for wing in (0,1):
+            def skirt(u,v):
+                x,y,z=lip(wing,u*.054)
+                h=.205+.095*v
+                return (s*(width(y,h)+(s*x-width(y,z))*v**.55),y,h)
+            patch('Arch runout',paint,shell,skirt,10,7,outward)
+        path=[(axle-.356,.205)]+[(axle-.356*cos(pi*t),.30+.356*sin(pi*t)) for t in knots(96)]+[(axle+.356,.205)]
+        surface('Wheelhouse',rubber,shell,[[point(y,z,d) for y,z in path] for d in (0,-.235)])
+        surface('Inner arch',gap,shell,[[point(y,lerp(.205,z,v),-.229) for y,z in path] for v in (0,1)])
+    skin('Front wing',shell,[-.910+.103*t for t in knots(8)],lambda y:.205,belt)
+    skin('Wheel heel',shell,[.925+.059*t for t in knots(12)],lambda y:.205,cut)
+    skin('Outer rocker',shell,[-.91+1.835*t for t in knots(60)],lambda y:.205,lambda y:.264)
+    for p,a,b in [(front,-.805,.239),(back,.243,1.226)]:
+        ys=[lerp(a,b,t) for t in knots(52)] if p==front else (
+            [lerp(a,.924,t) for t in knots(36)]+[1.34-.415*cos(1.292*t) for t in knots(64)])
+        skin('Door pressing',p,ys,cut,belt)
+        for h in (cut,belt):
+            surface('Door hem',paint,p,[[point(y,h(y),d) for y in ys] for d in (0,-.047)])
+        for y in ([a,b] if p==front else [a]):
+            run=[lerp(cut(y),belt(y),t) for t in knots(44)]
+            surface('Door return',paint,p,[[point(y,z,d) for z in run] for d in (0,-.052)])
+            tube('Vertical shut',gap,p,[point(y,z) for z in run],.00175)
+        tube('Lower shut',gap,p,[point(y,cut(y),.0005) for y in ys],.0028)
         y=.098 if p==front else .978
         z=belt(y)-.127
         x=width(y,z)
@@ -156,28 +195,6 @@ def side(s):
         block('Pull pocket',gap,p,(s*(x+.014),y,z),(.012,.132,.05),.006,(.052,0,0))
         block('Lever',satin,p,(s*(x+.02),y,z+.012),(.019,.115,.027),.009,(.052,0,0))
         oval('Lock barrel',chrome,p,(s*(x+.016),y+.067,z),(.005,.009,.009))
-    for y0 in (-1.266,1.34):
-        # Uniform angle sampling of the circular opening, with two vertical tangents.
-        stations=[y0-.356]+[y0-.356*cos(pi*t) for t in knots(96)]+[y0+.356]
-        lows=[.202]+[.30+.356*sin(pi*t) for t in knots(96)]+[.202]
-        def edge(y):
-            if y0>0 and y<1.22:
-                return .3+sqrt(max(0,.415**2-(y-y0)**2)) if y>=.925 else .264
-            return belt(y)
-        if y0<0:
-            top=[belt(y) for y in stations]
-        else:
-            top=[edge(y) for y in stations]
-        surface('Wing',paint,shell,[[point(y,lerp(z,h,v)) for y,z,h in zip(stations,lows,top)] for v in knots(22)],outward)
-        def lip(i,d):
-            a=pi*i
-            return point(y0-(.356+d)*cos(a),.30+(.356+d)*sin(a),profile(d,[(0,.002),(.009,.014),(.028,.012),(.052,.001)]))
-        surface('Stamped flare',paint,shell,[[lip(t,d) for t in knots(80)] for d in (0,.004,.009,.018,.028,.042,.052)],outward)
-        surface('Wheelhouse',rubber,shell,[[point(y,z,d) for y,z in zip(stations,lows)] for d in (0,-.235)])
-        surface('Inner arch',gap,shell,[[point(y,lerp(.207,z,v),-.229) for y,z in zip(stations,lows)] for v in (0,1)])
-    panel(shell,lambda z:-.91,lambda z:-.809,.202,None)
-    panel(shell,lambda z:.925,lambda z:.984,.202,.30)
-    panel(shell,lambda z:rear(z)+.002,lambda z:1.226,.696,None)
     # Continuous inner weather seals, visible when the doors are swung out.
     for lo,hi in [(-.795,.213),(.262,.907)]:
         tube('Aperture seal',rubber,shell,[(s*.725,lo,.846),(s*.725,lo,.33),(s*.725,lo+.043,.278),
@@ -194,79 +211,95 @@ def side(s):
         tube('Fuel flap',gap,shell,[point(1.48+.084*cos(2*pi*t),.797+.086*sin(2*pi*t),.001) for t in knots(56)],.002)
     return front,back
 
+# Shared stations for the gutters, glass, roof and A/C pillars.
+A, B, C, D = -.887,-.197,1.047,1.825
 def crown(y):
-    return 1.425-.083*((y-.49)/.77)**2
+    return 1.425-.071*((y-.48)/.74)**2
 def edge_z(y):
-    return crown(y)-.035
+    if y<B:
+        t=(y-A)/(B-A)
+        return lerp(.857,crown(B)-.041,t)+.027*sin(pi*t)
+    if y>C:
+        t=(y-C)/(D-C)
+        return lerp(crown(C)-.041,.957,t)+.033*sin(pi*t)
+    return crown(y)-.041
+
 def roof_x(y):
     return pane(y,edge_z(y))
+
 def greenhouse(s,front,back):
     outward=(s,0,0)
     def pt(y,z,d=0):
         return (s*(pane(y,z)+d),y,z)
-    # Curved side lights. On each panel the upper and lower boundaries share stations.
+    def rail(y):
+        return pt(y,edge_z(y))
+    # The B post leans rearward, blending to zero shear at the ends.
+    def pos(y,v):
+        return y+.064*v*max(0,1-abs(y-.26)/.872)
     for p,a,b,top in [
-        (front,-.739,.222,[(-.739,.848),(-.68,.92),(-.54,1.05),(-.34,1.187),(-.2,1.264),(-.09,1.296),(.04,1.31),(.222,1.321)]),
-        (back,.328,1.19,[(.328,1.326),(.635,1.328),(.88,1.318),(1,1.302),(1.077,1.276),(1.135,1.229),(1.166,1.159),(1.19,1.057)])]:
-        def limits(t):
-            y=lerp(a,b,t)
-            return y,belt(y)+.016,profile(y,top)
+         (front,-.718,.212,[(-.718,.863),(-.654,.946),(-.385,1.13),(-.202,1.237),
+             (-.080,1.282),(.061,1.308),(.276,1.327)]),
+         (back,.316,1.181,[(.316,1.329),(.521,1.332),(.787,1.324),(.937,1.313),
+             (1.038,1.287),(1.106,1.243),(1.149,1.176),(1.171,1.102),(1.181,.993)])]:
         def window(u,v):
-            y,l,h=limits(u)
-            return pt(y+.085*v*(h-l) if p==front else y+.118*(1-u)*v*(h-l),lerp(l,h,v))
-        patch('Drop glass',glass,p,window,46,12,outward)
-        ring=([window(t,0) for t in knots(48)]+[window(1,t) for t in knots(20)[1:]]+
-              [window(1-t,1) for t in knots(48)[1:]]+[window(0,1-t) for t in knots(20)[1:-1]])
-        tube('Window channel',rubber,p,ring,.012,True)
-        tube('Painted surround',paint,p,[(x-s*.011,y,z) for x,y,z in ring],.019,True)
-        tube('Belt weatherstrip',rubber,p,[pt(y,belt(y)+.007,.005) for y in [lerp(a,b,t) for t in knots(40)]],.011)
+            y=lerp(a,b,u)
+            return pt(pos(y,v),lerp(belt(y)+.014,fair(pos(y,1),top),v))
+        patch('Side glazing',glass,p,window,64,14,outward)
+        ring=border(window,64,20)
+        tube('Painted surround',paint,p,[(x-s*.014,y,z) for x,y,z in ring],.019,True)
+        tube('Glass guide',rubber,p,ring,.010,True)
+        tube('Belt weatherstrip',rubber,p,[window(t,0) for t in knots(38)],.012)
+        def header(u,v):
+            x,y,h=window(u,1)
+            return pt(y,lerp(h,edge_z(y),v),-.003*(1-v))
+        patch('Cantrail',paint,shell,header,72,8,outward)
         if p==back:
-            tube('Quarterlight bar',rubber,p,[window(.815,t) for t in knots(18)],.013)
-    # Pillars and the roof rails
-    def span(p,path,m=paint):
-        for i,(l,r) in enumerate(zip(path,path[1:])):
-            patch('Pillar',m,p,lambda u,v:pt(lerp(l[0],r[0],u),lerp(lerp(l[1],r[1],u),lerp(l[2],r[2],u),v),-.008),4,12,outward)
-    span(shell,[(-.887,belt(-.887),.862),(-.739,belt(-.739),.977),(-.68,.91,1.023),(-.53,1.032,1.13),(-.33,1.161,1.257),(-.18,1.238,edge_z(-.18)),(-.09,1.284,edge_z(-.09)),(.04,1.302,edge_z(.04)),(.23,1.31,edge_z(.23)),(.64,1.319,edge_z(.64)),(.89,1.31,edge_z(.89)),(1.03,1.286,edge_z(1.03)),(1.116,1.239,edge_z(1.116)),(1.17,1.16,1.315),(1.19,.92,1.304),(1.26,.91,1.271),(1.52,.919,1.134),(1.81,.93,.966),(1.91,.942,.95)])
-    patch('B post',paint,shell,lambda u,v:pt(.229+.091*u+.048*v,.85+.517*v,-.008),6,25,outward)
-    tube('B post shut',gap,shell,[pt(.255+.054*v,.866+.513*v,.001) for v in knots(18)],.0025)
+            tube('Quarterlight divider',rubber,p,[window(.816,t) for t in knots(16)],.011)
+    for a,b in [(A,-.718),(.212,.316),(1.181,D)]:
+        def pillar(u,v):
+            y=pos(lerp(a,b,u),v)
+            return pt(y,lerp(belt(y),edge_z(y),v),-.0015*sin(pi*v))
+        patch('Pillar',paint,shell,pillar,52,18,outward)
+        if a>0:
+            tube('Door shut',gap,shell,[pillar(.34 if a<1 else .059,t) for t in knots(36)],.0024)
     block('Lower B post',rubber,shell,(s*.718,.237,.591),(.053,.081,.693),.018)
-    tube('Division seal',rubber,shell,[pt(1.218-.029*t,.925+.378*t,.002) for t in knots(20)],.003)
-    tube('Roof drip rail',satin,shell,[(s*(roof_x(y)-.032),y,edge_z(y)+.005) for y in [lerp(-.18,1.116,t) for t in knots(60)]],.004)
+    tube('Roof drip rail',satin,shell,[(s*(roof_x(y)-.034),y,edge_z(y)+.009)
+                                    for y in [lerp(B,C,t) for t in knots(60)]],.005)
+    tube('Roof hem',paint,shell,[rail(lerp(B,C,t)) for t in knots(52)],.006)
     # Triangular sail, stalk and split mirror housing.
     patch('Sail',rubber,front,lambda u,v:pt(lerp(-.762,-.526,u),belt(lerp(-.762,-.526,u))+.182*u*v,.012),14,9,outward)
     tube('Mirror stalk',rubber,front,[pt(-.598,.882),(.846*s,-.613,.881),(.89*s,-.62,.911)],.033)
     oval('Mirror lower',rubber,front,(.896*s,-.615,.925),(.094,.058,.055))
     oval('Mirror cap',paint,front,(.895*s,-.621,.937),(.096,.061,.05))
-    oval('Mirror glass',chrome,front,(.902*s,-.576,.929),(.078,.018,.038))
+    def mirror(u,v):
+        a=2*pi*u
+        return (s*(.90+.084*cos(a)*v),-.56-.012*v*v-.011*cos(a)*v,.93+.041*sin(a)*v)
+    patch('Mirror glass',chrome,front,mirror,44,9,Y)
+    tube('Mirror bezel',rubber,front,[mirror(u,1) for u in knots(44)],.006,True)
+
+def roof(f,y):
+    return (f*roof_x(y),y,crown(y)-.041*(.24*f*f+.76*f**6))
+
+def screen(f,t,front):
+    end,top=(A,B) if front else (D,C)
+    y=lerp(end,top,t)
+    bulge=(1-f*f)*(1-t)
+    return (f*roof_x(y),y+(-.083 if front else .068)*bulge,
+            edge_z(y)+(.046 if front else .016)*bulge+.041*t*(1-.24*f*f-.76*f**6))
 
 def glazing():
-    def roof(u,v):
-        y=lerp(-.18,1.116,v)
-        return ((2*u-1)*roof_x(y),y,crown(y)-.035*(2*u-1)**4)
-    patch('Roof panel',paint,shell,roof,42,34,Z)
-    patch('Roof liner',lining,cabin,lambda u,v:Vector(roof(u,v))-Vector((0,0,.031)),30,18,(0,0,-1))
-    def windshield(u,v):
-        f=2*u-1
-        z=lerp(.864+.036*(1-f*f),edge_z(-.18)+.035*(1-f**4),v)+.027*sin(v*pi)
-        y=lerp(-.887,-.18,v)-.074*(1-v)*(1-f*f)
-        return (f*pane(y,z),y,z)
-    def rear_screen(u,v):
-        f=2*u-1
-        y=lerp(1.804,1.116,v)+.061*(1-v)*(1-f*f)
-        z=lerp(.951+.021*(1-f*f),edge_z(1.116)+.035*(1-f**4),v)+.025*sin(pi*v)
-        return (f*pane(y,z),y,z)
+    patch('Roof panel',paint,shell,lambda u,v:roof(2*u-1,lerp(B,C,v)),52,42,Z)
+    patch('Roof liner',lining,cabin,lambda u,v:Vector(roof(2*u-1,lerp(B,C,v)))-Vector((0,0,.031)),34,22,(0,0,-1))
+    def windshield(u,v):return screen(2*u-1,v,True)
+    def rear_screen(u,v):return screen(2*u-1,v,False)
     for p,f in [(shell,windshield),(boot,rear_screen)]:
-        patch('Bonded glass',glass,p,f,44,24,Z)
-        for side_no in (0,1):
-            tube('Header seal',rubber,p,[f(t,side_no) for t in knots(42)],.013)
-            tube('Pillar seal',rubber,p,[f(side_no,t) for t in knots(36)],.012)
-            def rail(u,v):
-                x,y,z=f(side_no,v)
-                sign=2*side_no-1
-                h=z-.052*u
-                return (sign*(pane(y,h)-.004+.006*sin(pi*u)),y,h)
-            patch('Pillar skin',paint,shell,rail,8,40,(2*side_no-1,0,0))
-            tube('Pillar lining',lining,cabin,[Vector(f(side_no,t))+Vector(((1-2*side_no)*.018,0,-.024)) for t in knots(36)],.021)
+        patch('Bonded glass',glass,p,f,56,28,Z)
+        tube('Bond line',rubber,p,border(f,56,32),.010,True)
+        for j in (0,1):
+            sign=2*j-1
+            patch('Ceramic edge',rubber,p,lambda u,v:f(j-sign*(.012+.009*(2*v-1)**4)*u,v),6,28,Z)
+            tube('Pillar lining',lining,cabin,[Vector(f(j,t))+Vector((-sign*.019,0,-.024)) for t in knots(36)],.022)
+            tube('Outer pillar',paint,shell,[Vector(f(j,t))+Vector((sign*.003,0,-.014)) for t in knots(36)],.013)
     # Recessed black scuttle behind the wiper spindle line.
     patch('Scuttle',rubber,shell,lambda u,v: Vector(windshield(u,0))+Vector((0,.171*v,-.007-.055*v)),44,4,Z)
     for i in range(1,13):
@@ -282,126 +315,194 @@ def glazing():
     oval('Aerial foot',rubber,shell,(0,.934,crown(.934)),(.031,.047,.019))
     tube('Aerial',rubber,shell,[(0,.934,crown(.934)),(0,1.105,1.628)],.0035)
 
-front_profile=[(.17,1.94),(.187,1.994),(.205,1.998),(.221,2.021),(.24,2.029),(.31,2.04),(.401,2.05),(.418,2.054),(.425,2.048),(.43,2.055),(.486,2.05),(.523,2.035),(.569,2.002),(.579,1.99),(.63,1.976),(.68,1.941),(.71,1.906),(.735,1.827),(.77,1.62)]
-rear_profile=[(.208,1.956),(.233,1.986),(.257,2.001),(.29,2.006),(.348,2.038),(.43,2.053),(.459,2.055),(.464,2.049),(.47,2.053),(.504,2.049),(.545,2.036),(.585,2.006),(.616,1.982),(.696,1.97),(.813,1.956),(.881,1.95),(.938,1.985),(.959,1.978),(.975,1.939)]
+front_profile=[(.177,1.936),(.197,1.974),(.21,1.993),(.222,2.014),(.256,2.026),
+               (.317,2.035),(.401,2.05),(.416,2.054),(.423,2.049),(.43,2.055),
+               (.492,2.05),(.55,2.027),(.576,2.002),(.58,1.996),
+               (.63,1.981),(.699,1.947),(.728,1.917),(.756,1.851)]
+rear_profile=[(.211,1.936),(.232,1.975),(.276,2.009),(.375,2.04),
+              (.482,2.055),(.502,2.051),(.507,2.046),(.515,2.051),
+              (.563,2.041),(.604,2.008),(.62,1.987),(.665,1.979),
+              (.78,1.967),(.86,1.96),(.917,1.98),(.949,1.987),(.959,1.973)]
+
 def cap(sign,x,z,d=0):
     end=1.622 if sign<0 else 1.696
-    depth=profile(z,front_profile if sign<0 else rear_profile)-end
+    depth=fair(z,front_profile if sign<0 else rear_profile)-end
     r=abs(x)/width(sign*end,z)
-    return (x,sign*(end+depth*max(0,1-r**3.1)**.42+d),z)
+    arc=max(0,1-r**(3.65 if sign<0 else 4.1))**.48
+    return (x,sign*(end+depth*arc+d),z)
+
 def bumper(sign):
-    end=1.622 if sign<0 else 1.696
-    data=front_profile[:14] if sign<0 else rear_profile[:13]
+    front=sign<0
+    end=1.622 if front else 1.696
+    data=front_profile[:14] if front else rear_profile[:11]
     def band(z,t):
         return cap(sign,sin(pi*(t-.5))*width(sign*end,z),z)
-    surface('Fascia',paint,shell,[[band(z,t) for t in knots(84)] for z,_ in data],(0,sign,0))
-    for z in ([.206,.425,.576] if sign<0 else [.464,.611]):
-        tube('Fascia break',rubber,shell,[band(z,t) for t in knots(92)],.002)
-    if sign==-1:
-        tube('Air dam',rubber,shell,[band(.189,t) for t in knots(84)],.012)
-        patch('Lower intake',gap,shell,lambda u,v:cap(-1,(2*u-1)*(.49+v*.047),.278+v*.104,.004),44,8,(0,-1,0))
-        for i in range(4):
-            tube('Vent slat',satin,shell,[cap(-1,(2*t-1)*(.49+.012*i),.293+.023*i,.009) for t in knots(32)],.005)
-        for s in (-1,1):
-            patch('Fog recess',rubber,shell,lambda u,v:cap(-1,s*(.498+.049*v+.15*u),.28+.10*v,.006),20,6,(0,-1,0))
-            tube('Bumper fin',paint,shell,[cap(-1,s*.699*t,.338,.019) for t in knots(42)],.012)
+    zs=[lerp(a[0],b[0],t) for a,b in zip(data,data[1:]) for t in knots(4)[:-1]]+[data[-1][0]]
+    surface('Wraparound bumper',paint,shell,[[band(z,t) for t in knots(96)] for z in zs],(0,sign,0))
+    for z in ([.211,.423,.58] if front else [.507,.62]):
+        tube('Fascia break',rubber,shell,[band(z,t) for t in knots(96)],.0024)
+    if not front:return
+    tube('Air dam',rubber,shell,[band(.19,t) for t in knots(96)],.014)
+    def duct(u,v):
+        return cap(-1,(2*u-1)*(.618+v*.065-.012*(2*v-1)**8),.267+v*.122,.004)
+    patch('Intake shadow',gap,shell,duct,64,12,(0,-1,0))
+    tube('Rolled intake rim',paint,shell,border(duct,64),.007,True)
+    for j in range(4):
+        tube('Intake vane',satin,shell,[cap(-1,(2*t-1)*.49,.28+.03*j,.009) for t in knots(40)],.005)
+    for s in (-1,1):
+        def fog(u,v):
+            return cap(-1,s*(.487+.014*v+(.11+.044*v)*u),.28+.09*v,.011)
+        patch('Fog lamp reflector',reflector,shell,fog,14,6,(0,-1,0))
+        tube('Fog surround',satin,shell,border(fog,14),.009,True)
+        for j in range(8):
+            tube('Fog lens ribs',chrome,shell,[fog((j+1)/9,t) for t in knots(6)],.002)
+        for x in (.34,.408):
+            tube('Bumper mould line',satin,shell,[cap(-1,s*x,.395+.178*t,.001) for t in knots(24)],.0014)
+    tube('Bumper blade',paint,shell,[cap(-1,.65*(2*t-1),.34,.015) for t in knots(66)],.008)
+
+def emblem(p,s,z):
+    def badge(x,h,d=.026):
+        return cap(s,x,z+h,d)
+    tube('Medallion',chrome,p,[badge(.053*sin(2*pi*t),.053*cos(2*pi*t)) for t in knots(64)],.005,True)
+    tube('Bolt',chrome,p,[badge(x,h,.034) for x,h in [(-.071,.009),(.007,.005),(-.007,-.005),(.071,-.009)]],.005)
 
 def nose():
     bumper(-1)
-    def bonnet(u,v):
-        f=2*u-1
-        y=lerp(-1.622,-.887-.074*(1-f*f),v)
-        # Round the shoulder down to the exact station of the side skin.
-        center=lerp(.772,.9,v)+.014*sin(pi*v)
-        edge=belt(lerp(-1.622,-.887,v))
-        t=abs(f)
-        z=lerp(center,edge,.52*t**3+.48*t**10)
-        z+=.004*exp(-((abs(f)-.666-.18*v)/.045)**2)
-        return (f*width(y,z),y,z)
+    def brow(r):
+        return fair(r,[(0,.727),(.45,.724),(.64,.735),(.836,.745),(1,.753)])
+    def bonnet(s,r,v):
+        h=brow(r)
+        start=cap(-1,s*r*width(-1.622,h),h)
+        end=screen(s*r,0,True)
+        y=lerp(start[1],end[1],v)
+        center=lerp(h,end[2],v)+.021*sin(pi*v)
+        line=.59+.285*v
+        press=.009*exp(-((r-line+.043)/.052)**2)
+        z=center+press*sin(pi*v)+(.007*r**2-.025*r**8)*sin(pi*v)
+        # Carry the wing edge into the cowl without a separate flat nose patch.
+        z=lerp(z,belt(y)+.051*v**6,r**10)
+        x=lerp(abs(start[0]),abs(end[0]),v)
+        x+=r**8*(width(y,belt(y))-lerp(width(-1.622,belt(-1.622)),width(A,belt(A)),v))
+        return (s*x,y,z)
     for s in (-1,1):
-        p0=lambda t:.74+.133*t
+        def scuttle_corner(u,v):
+            x,y,z=bonnet(s,1,u)
+            return (lerp(s*width(y,belt(y)),x,v),y,lerp(belt(y),z,v))
+        patch('Cowl fillet',paint,shell,scuttle_corner,40,8,(s,0,0))
+        def shut(v):return .59+.285*v
         for outer in (True,False):
-            patch('Fender crown' if outer else 'Hood',paint,shell if outer else hood,
-                lambda u,v:bonnet(.5+.5*s*(lerp(p0(v),1,u) if outer else p0(v)*u),v),24,26,Z)
-        tube('Hood shut',gap,shell,[bonnet(.5+.5*s*p0(t),t) for t in knots(42)],.0027)
-        # From bonnet nose down to the bumper. Swept reflector chambers sit over the return.
-        def fascia(u,v):
-            z=lerp(.579,.704+.03*u,v)
-            return cap(-1,s*u*width(-1.622,z),z)
-        def brow(u,v):
-            x,y,z=bonnet(.5+s*.5*u,0)
-            q=fascia(u,1)
-            return (lerp(q[0],x,v),lerp(q[1],y,v),
-                    lerp(q[2],z,v)+.006*sin(pi*v))
-        # The inner grille swings with the bonnet. Lamp buckets stay with the wings.
-        for outer in (False,True):
-            p=shell if outer else hood
-            def split(t,w):
-                return lerp(w,1,t) if outer else w*t
-            patch('Nose return',paint,p,lambda u,v:fascia(split(u,.438+.14*v),v),38,18,(0,-1,0))
-            patch('Hood lip',paint,p,lambda u,v:brow(split(u,.578+.162*v),v),38,15,Z)
-        tube('Bonnet edge',gap,hood,[fascia(.438+.14*t,t) for t in knots(18)]+[brow(.578+.162*t,t) for t in knots(18)],.0024)
-        def lamp(u,v,d=.008):
-            left=.374+.103*v
-            right=.804-.016*v
-            x=lerp(left,right,u)
-            z=lerp(.587+.012*u-.008*sin(pi*u),.675+.048*u+.013*sin(pi*u),v)
-            return cap(-1,x*s,z,d+.005*sin(pi*u)*sin(pi*v))
-        def edge(f):
-            return ([f(t,0) for t in knots(32)]+[f(1,t) for t in knots(14)[1:]]+
-                    [f(1-t,1) for t in knots(32)[1:]]+[f(0,1-t) for t in knots(14)[1:-1]])
-        patch('Lamp housing',rubber,shell,lamp,40,16,(0,-1,0))
-        tube('Lens gasket',gap,shell,edge(lamp),.007,True)
-        for i,(a,b,m) in enumerate([(.022,.323,reflector),(.34,.767,reflector),(.784,.977,white)]):
+            def panel(u,v):
+                r=lerp(shut(v),1,sin(pi*u/2)) if outer else shut(v)*u
+                return bonnet(s,r,v)
+            patch('Wing crown' if outer else 'Pressed bonnet',paint,shell if outer else hood,panel,40,40,Z)
+        tube('Hood shut',gap,hood,[bonnet(s,shut(t),t) for t in knots(44)],.0024)
+        def face(r,t,d=0):
+            h=lerp(.58,brow(r),t)
+            return cap(-1,s*r*width(-1.622,h),h,d)
+        def cut(t):return .425+.165*t
+        def inner(t):return .446+.102*t+.045*t**5+.015*(1-t)**24
+        def outer(t):return .973-.011*t-.085*t**8-.013*(1-t)**24
+        def lower(u):return .027+.061*(1-u)**5+.017*u
+        def upper(u):return .744+.139*sin(pi*u*.94)-.117*u**12-.034*(1-u)**12
+        def lamp(u,v,d=0):
+            t=lerp(lower(u),upper(u),v)
+            return face(lerp(inner(t),outer(t),u),t,d)
+        patch('Hood leading edge',paint,hood,lambda u,v:face(cut(v)*u,v),28,18,(0,-1,0))
+        tube('Bonnet edge',gap,hood,[face(cut(t),t,.001) for t in knots(24)],.0025)
+        patch('Light inner fillet',paint,shell,lambda u,v:face(lerp(cut(v),inner(v),u),v),6,32,(0,-1,0))
+        patch('Wing return',paint,shell,lambda u,v:face(lerp(outer(v),1,sin(pi*u/2)),v),12,24,(s,0,0))
+        for high in (False,True):
+            def filler(u,v):
+                t=lerp(upper(u),1,v) if high else lower(u)*v
+                return face(lerp(inner(t),outer(t),u),t)
+            patch('Light rail',paint,shell,filler,52,8,Z if high else (0,-1,0))
+        patch('Headlamp bucket',gap,shell,lambda u,v:lamp(u,v,-.047),40,12,(0,-1,0))
+        surface('Reflector wall',satin,shell,[border(lambda u,v:lamp(u,v,d)) for d in (-.048,.003)])
+        tube('Lens gasket',gap,shell,border(lamp),.006,True)
+        for i,(a,b,m) in enumerate([(.012,.363,reflector),(.375,.766,reflector),(.78,.993,white)]):
             def optic(u,v):
-                x=lerp(a,b,u)
-                return lamp(x,.067+.858*v,.012+.003*cos(10*pi*u)+.002*sin(6*pi*v))
-            patch('Fluted reflector',m,shell,optic,30,13,(0,-1,0))
-            tube('Reflector lip',chrome,shell,edge(optic),.004,True)
+                depth=-.005-.034*sin(pi*u)*sin(pi*v)+.0018*cos(18*pi*u)
+                return lamp(lerp(a,b,u),.052+.90*v,depth)
+            patch('Parabolic reflector',m,shell,optic,42,18,(0,-1,0))
+            tube('Reflector rim',chrome,shell,border(optic),.003,True)
             if i<2:
-                tube('Bowl',chrome,shell,[lamp(lerp(a,b,.5+.39*cos(2*pi*t)),.502+.34*sin(2*pi*t),.021) for t in knots(52)],.008)
-                oval('Bulb shield',chrome,shell,lamp((a+b)/2,.5,.024),(.021,.013,.018))
-        oval('Turn bulb',amber,shell,lamp(.876,.47,.022),(.016,.014,.021))
-        patch('Headlamp cover',lens,shell,lambda u,v:lamp(u,v,.032),32,16,(0,-1,0))
-    def grille(u,v):
-        w=.294+.056*v-.014*(2*v-1)**8
-        return cap(-1,(2*u-1)*w,.591+.11*v,.007)
-    patch('Radiator opening',gap,hood,grille,40,12,(0,-1,0))
-    tube('Intake surround',satin,hood,edge(grille),.007,True)
-    for i in range(5):
-        tube('Intake blade',rubber,hood,[grille(t,.08+i*.19) for t in knots(32)],.0065)
-    emblem(hood,-1,.648)
-def emblem(p,s,z):
-    y=cap(s,0,z,.028)[1]
-    tube('Medallion',chrome,p,[(.054*sin(pi*2*t),cap(s,0,z+.054*cos(pi*2*t),.024)[1],z+.054*cos(pi*2*t)) for t in knots(56)],.005)
-    tube('Bolt',chrome,p,[(-.068,y,z+.009),(.01,y,z+.006),(-.01,y,z-.006),(.068,y,z-.009)],.005)
+                tube('Bowl',chrome,shell,[lamp(lerp(a,b,.5+.426*cos(2*pi*t)),.507+.385*sin(2*pi*t),-.009) for t in knots(48)],.005)
+                oval('Bulb shield',chrome,shell,lamp((a+b)/2,.5,-.012),(.023,.018,.018))
+            else:
+                oval('Turn bulb',amber,shell,lamp(.879,.49,-.013),(.018,.016,.023))
+            for j in range(6):
+                tube('Optical fluting',chrome,shell,[optic((j+1)/7,t*.26) for t in knots(6)],.0013)
+        patch('Headlamp cover',lens,shell,lambda u,v:lamp(u,v,.004+.012*sin(pi*u)*sin(pi*v)),48,20,(0,-1,0))
+
+    def grille(u,v,d=.003):
+        w=.292+.061*v-.021*(2*v-1)**8
+        return cap(-1,(2*u-1)*w,.594+.116*v,d)
+    patch('Radiator opening',gap,hood,grille,48,14,(0,-1,0))
+    surface('Grille reveal',rubber,hood,[border(lambda u,v:grille(u,v,d)) for d in (.003,.019)])
+    tube('Grille rim',paint,hood,border(lambda u,v:grille(u,v,.018)),.006,True)
+    for j in range(6):
+        patch('Grille louvre',satin,hood,lambda u,v:grille(u,.044+j*.166+.082*v,.016-.007*v),32,3,(0,-1,0))
+    emblem(hood,-1,.652)
 
 def tail():
     bumper(1)
+    # The number plate sits in a pressed well below the grip.
+    def hatch(x,z):
+        inset=fair(abs(x),[(0,.048),(.269,.048),(.289,.044),(.312,.012),(.335,0)])
+        inset*=fair(z,[(.63,0),(.655,.86),(.676,1),(.79,1),(.817,0)])
+        return cap(1,x,z,-inset)
+    def split(z):return .508+.197*(z-.62)-.021*exp(-((z-.62)/.017)**2)
+    surface('Tailgate',paint,boot,[[hatch((2*t-1)*split(z),z) for t in knots(104)]
+                                  for z in [lerp(.62,.952,v) for v in knots(62)]],Y)
     for s in (-1,1):
-        def lamp(u,v,d=.007):
-            x=lerp(.527+v*.048,.817-.052*v,u)
-            z=lerp(.617,.915-.088*u+.015*sin(pi*u),v)
-            return cap(1,s*x,z,d)
-        patch('Rear corner',paint,shell,lambda u,v:cap(1,s*lerp(.514+.064*v,width(1.696,.616+.331*v),sin(pi*u/2)),.616+.331*v),36,20,Y)
-        for lo,hi,m in [(0,.15,red),(.15,.33,stop),(.33,.51,white),(.51,.69,amber),(.69,.91,stop),(.91,1,red)]:
-            patch('Tail optic',m,shell,lambda u,v:lamp(u,lerp(lo,hi,v),.01+.0018*cos(44*pi*u)*sin(8*pi*v)),48,8,Y)
-            tube('Fresnel stripe',red if m==stop else m,shell,[lamp(t,lo,.012) for t in knots(36)],.003)
-            tube('Prism',m,shell,[lamp(t,(lo+hi)/2,.012) for t in knots(36)],.0018)
-        tube('Cluster edge',gap,shell,[lamp(1,t) for t in knots(24)]+[lamp(1-t,1) for t in knots(36)],.004)
-        tube('Liftgate gap',gap,boot,[cap(1,s*(.514+.064*t),.616+.331*t,.005) for t in knots(24)],.0035)
-    surface('Tailgate',paint,boot,[[cap(1,(2*t-1)*(.514+.064*(z-.616)/.331),z) for t in knots(64)]
-        for z in [.616,.636,.696,.78,.813,.881,.916,.938,.947]],Y)
-    patch('Deck lip',paint,boot,lambda u,v:Vector(cap(1,(2*u-1)*width(1.696,.947),.947)).lerp(Vector(((2*u-1)*.768,1.804+.061*(1-(2*u-1)**2),.951+.021*(1-(2*u-1)**2))),v)+Vector((0,0,.016*sin(pi*v))),58,12,Z)
-    block('Number recess',satin,boot,(0,1.97,.737),(.623,.039,.186),.019)
-    block('Tailgate release',paint,boot,(0,1.988,.825),(.63,.072,.061),.03)
-    oval('Boot lock',chrome,boot,(0,2.025,.823),(.016,.008,.016))
+        def corner(u,v):
+            z=.62+.332*v
+            return cap(1,s*lerp(split(z),width(1.696,z),sin(pi*u/2)),z)
+        def sail(u,v):
+            a=Vector(corner(1,1))
+            b=Vector(screen(s,0,False))
+            y=lerp(1.696,D,u)
+            return a.lerp(b,u).lerp(Vector((s*width(y,belt(y)),y,belt(y))),v)
+        patch('Rear shoulder',paint,shell,sail,14,5,(s,0,0))
+        patch('Rear corner',paint,shell,corner,36,36,Y)
+        def lamp(u,v,d=.006):
+            z=lerp(.631+.006*u,.913-.055*u**2,v)
+            f=lerp(split(z)+.009,width(1.696,z)-.006-.013*v-.031*v**4,u)
+            return cap(1,s*f,z,d+.007*sin(pi*u))
+        for lo,hi,m in [(0,.106,red),(.106,.329,stop),(.329,.506,white),(.506,.669,amber),(.669,.914,stop),(.914,1,red)]:
+            patch('Rear lens',m,shell,lambda u,v:lamp(u,lerp(lo,hi,v),.011+.001*cos(62*pi*u)),68,7,Y)
+            for t in knots(4)[:-1]:
+                tube('Fresnel rib',red if m==stop else m,shell,[lamp(u,lerp(lo,hi,t),.013) for u in knots(36)],.0015)
+        surface('Lamp sidewall',red,shell,[border(lambda u,v: lamp(u,v,d)) for d in (-.006,.012)])
+        tube('Optic gasket',gap,shell,border(lamp),.005,True)
+        tube('Liftgate gap',gap,boot,[corner(0,v) for v in knots(46)],.0035)
+    def deck(u,v):
+        r=sin(pi*(u-.5))
+        a=Vector(cap(1,r*width(1.696,.952),.952))
+        return a.lerp(Vector(screen(r,0,False)),v)+Vector((0,0,.013*sin(pi*v)*(1-r*r)))
+    patch('Deck lip',paint,boot,deck,94,18,Z)
+    tube('Lower hem',gap,boot,[hatch(.489*(2*u-1),.621) for u in knots(48)],.003)
+    block('Tailgate release',paint,boot,(0,1.98,.82),(.626,.066,.055),.026)
+    oval('Boot lock',chrome,boot,(0,2.013,.818),(.015,.007,.015))
     emblem(boot,1,.899)
+    block('Latch escutcheon',satin,shell,(0,2.027,.582),(.101,.016,.021),.007)
     block('Rear valance',rubber,shell,(0,1.849,.22),(1.329,.163,.082),.033)
-    tube('Tailpipe',satin,shell,[(.479,1.56,.206),(.479,1.929,.198)],.036)
-    oval('Exhaust outlet',gap,shell,(.479,1.931,.198),(.031,.002,.031))
+    tube('Tailpipe',satin,shell,[(.479,1.56,.206),(.479,1.981,.198)],.036)
+    oval('Exhaust outlet',gap,shell,(.479,1.983,.198),(.031,.002,.031))
+    for s,word in [(1,'OPEL'),(-1,'ASTRA')]:
+        data=bpy.data.curves.new('Tailgate lettering','FONT')
+        data.body=word
+        data.align_x='CENTER'
+        data.size=.028
+        data.space_character=1.17
+        data.extrude=.0018
+        obj=bpy.data.objects.new('Model script',data)
+        bpy.context.collection.objects.link(obj)
+        obj.location=cap(1,s*.423,.817,.004)
+        obj.rotation_euler=(pi/2,0,pi-s*.094)
+        put(obj,chrome,boot)
 def plates():
-    for s,p,z,y in [(-1,shell,.46,-2.055),(1,boot,.725,2.001)]:
+    for s,p,z,y in [(-1,shell,.46,-2.055),(1,boot,.724,1.941)]:
         block('Number backing',rubber,p,(0,y,z),(.53,.027,.124))
         block('Registration',plate,p,(0,y+s*.014,z),(.511,.008,.105))
         data=bpy.data.curves.new('Virtual plate','FONT')
@@ -416,6 +517,10 @@ def plates():
         obj.rotation_euler=(pi/2,0,pi if s>0 else 0)
         put(obj,ink,p)
 def build():
+    # Body dimensions exclude the antenna, mirrors, wheels and external plates.
+    shell['variant']='Astra G Classic II / PL 2007 / 5-door / Z16XEP MT5'
+    shell['factory_mm']=[4110,1709,1425,2606,1484,1460]
+    shell['tyre']='195/60 R15 88H'
     for s in (-1,1):
         greenhouse(s,*side(s))
     glazing()

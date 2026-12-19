@@ -5,6 +5,7 @@ const ART := "res://assets/yozgand_fleet/"
 const HUB_NAMES := ["front_left", "front_right", "rear_left", "rear_right"]
 const ASTRA_WHEELS := ["WheelFL", "WheelFR", "WheelRL", "WheelRR"]
 const ASTRA := "opel_astra_g"
+const INSTRUMENTS := ["Steering", "NeedleSpeed", "NeedleRPM", "NeedleFuel", "GearLever"]
 var models: Dictionary = {}
 var palette: Dictionary = {}
 var _cache: Dictionary = {}
@@ -100,6 +101,24 @@ func _relative_to(node: Node3D, stop: Node3D) -> Transform3D:
 		node = node.get_parent_node_3d()
 	return pose
 
+# The exported cluster is a 240 degree sweep with 11 divisions of 20 km/h.
+# Local +Z is clockwise after the authored column and root transforms.
+func update_astra(parts: Dictionary, velocity: Vector3, steering: float, rpm: float, fuel: float, gear: int) -> void:
+	if not parts.has("instruments"):
+		return
+	var controls: Dictionary = parts.instruments
+	var kmh := Vector2(velocity.x, velocity.z).length() * 3.6
+	controls.NeedleSpeed.rotation.z = deg_to_rad(240.0) * clampf(kmh / 220.0, 0.0, 1.0)
+	controls.NeedleRPM.rotation.z = deg_to_rad(240.0) * clampf(rpm / 7000.0, 0.0, 1.0)
+	controls.NeedleFuel.rotation.z = deg_to_rad(100.0) * clampf(fuel, 0.0, 1.0)
+	controls.Steering.rotation.z = steering * 15.0
+	var gate := Vector2.ZERO
+	if gear > 0 and gear <= 5:
+		gate = Vector2(floori((gear - 1) / 2.0) - 1, 1 if gear % 2 else -1)
+	elif gear < 0:
+		gate = Vector2(-1.45, 1)
+	controls.GearLever.basis = Basis(Vector3.BACK, deg_to_rad(9.0 * gate.x)) * Basis(Vector3.RIGHT, deg_to_rad(11.0 * gate.y))
+
 func _populate(parts: Dictionary, is_far: bool) -> bool:
 	var target: Array = parts.far if is_far else parts.near
 	var parent: Node3D = parts.root
@@ -116,12 +135,19 @@ func _populate(parts: Dictionary, is_far: bool) -> bool:
 			m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			_paint(m, "Enamel", parts.rgb)
 		if not is_far:
+			var instruments := {}
+			for id: String in INSTRUMENTS:
+				var control := shape.find_child(id, true, false) as Node3D
+				if control == null:
+					return false
+				instruments[id] = control
 			var pivots: Array[Node3D] = []
 			for name_part: String in ASTRA_WHEELS:
 				var pivot := shape.find_child(name_part, true, false) as Node3D
 				if pivot == null:
 					return false
 				pivots.append(pivot)
+			parts.instruments = instruments
 			# Move, don't copy, the four *authored* wheel assemblies onto the four
 			# existing LR127 roll nodes. Use rest transforms, not live suspension,
 			# so active LOD transitions never bake in a wheel angle or wheel travel.
@@ -204,6 +230,8 @@ func set_far(parts: Dictionary, far: bool) -> bool:
 		_release(requested)
 		push_error("District vehicle LOD unavailable: " + str(parts.model))
 		return false
+	if far:
+		parts.erase("instruments")
 	_release(parts.near if far else parts.far)
 	return true
 

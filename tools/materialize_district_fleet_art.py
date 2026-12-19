@@ -21,8 +21,8 @@ ASTRA = ROOT / 'prototypes/astra_studio/viewer/models'
 PACKS = ROOT / 'assets/yozgand_fleet'
 ART_PIN = '221e79bcb614a50713a6397302c5c8c8dece62bdecea93dc0b7ff1a3696634e1'
 ROLES = ('body_far', 'wheel_far', 'body_near', 'interior_near', 'wheel_near')
-ASTRA_PINS = {1: '1fd5552dfc67d1d2f2f6d34199d9c7b221b5161f2e856fff107a4e4561a7ba3f',
-              2: '6219fc8135f2a4611c3d0cbaeabbeb3ae95e4584e9772c6077096dae5f6dcf38'}
+ASTRA_PINS = {1: '61bdfcd068a23824c0d694180d12f1e1e19893bc26faa5737dc299c94efef1f3',
+              2: 'ff1259382111d113de0eef531fb97ff651ab5e9711c59bb0c80833fe0457e962'}
 
 
 def require(ok, reason):

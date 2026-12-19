@@ -1,10 +1,27 @@
 # Astra G Classic II • 2007 • five-door
 
-**Visual review in progress.** This is one new model in three drivable colours. The main game and the LR-127 chassis, driveline, condition and collision code remain unchanged. The seven other models are behind the owner's first-model quality gate.
+Private rebuild for `preview/orom-room-code-058` at `6fd992cc1b00370dc9d56fa109e91ef29099257b`. The active district uses [three identical gray rows](../../game/yozgand/district_fleet_roster.json) and one mesh bank. Its compressed near and far assets are the new LOD1 and LOD2. The other colours and the separate plates in the legacy driving yard are independent of the district registry.
 
-![Godot studio](evidence/angle.webp)
+[Editable master](source/Astra.blend) · [Studio](viewer/) · [Test strip](../../qa/astra_track.tscn) · [District drive checks](../../qa/astra_drive.gd) · [Three-peer seat check](../../qa/astra_peer.gd)
 
-[Editable Blender file](source/Astra.blend) · [Godot studio](viewer/) · [Driving and suspension](evidence/drive.mp4) · [Doors, bonnet and hatch](evidence/panels.mp4) · [Driver entry](evidence/entry.mp4) · [Telemetry](evidence/drive.csv)
+| Master | Driving LOD |
+|---|---|
+| ![](evidence/058/master-quarter.webp) | ![](evidence/058/lite-quarter.webp) |
+| ![](evidence/058/master-driver.webp) | ![](evidence/058/lite-driver.webp) |
+
+[Rear](evidence/058/master-tail.webp) · [Side](evidence/058/master-left.webp) · [Matte](evidence/058/matte-quarter.webp)
+
+The [2007 PL data sheet, p. 3](https://dixi-car.pl/doc/opel-astra-classic-dane.pdf#page=3) gives 1.6 Twinport, 76 kW, 147 Nm, 5MT, 11.5 s to 100 km/h and 188 km/h. Z16XEP comes from the chassis and powertrain files. The [RO brochure, pp. 6, 8–9](https://autocatalogarchive.com/wp-content/uploads/2024/11/Opel-Astra-Classic-II-2007-RO.pdf#page=8) informed the dark 220 km/h cluster and the 195/60 R15 88H tyre selection. The OROM alloys and Enamel #747c7e remain. The studio plate reads OROM 001. The district has no individual plate field and its LODs retain blank plates.
+
+The strip uses the district chassis. Run from the repository root with Godot 4.7.2. Tab selects a car, E toggles driver control while stationary, C switches view, W/S drives, A/D steers, Space brakes and R resets. The district test uses the actual actor, doors and HUD. The staged strip has no actor.
+
+```sh
+godot qa/astra_track.tscn
+godot --headless --fixed-fps 60 qa/astra_track.tscn -- --bench
+godot --headless --max-fps 60 --script qa/astra_drive.gd
+```
+
+On Linux, the 120 s strip run reached 187.90 km/h and took 12.33 s to reach 100. Existing physics were retained. The needle uses horizontal body speed × 3.6 and a 240° sweep ending at 220 km/h. The benchmark checks every running sample. The district test also exercises slip inputs, braking, zero at rest and LOD rebinding. Three local processes exercised seat exclusion over ENet and over a local WSS room with relay enabled. No public deployment, independent Internet path, physical Android results or verified visual percentage.
 
 ## Inspect and drive
 
@@ -12,7 +29,7 @@ Run commands from this directory. Opening `viewer/project.godot` in Godot 4.7.2 
 
 For the separate Linux driving yard, set `GODOT` to the path of the official 4.6.3 executable and run `drive/play.sh`. It stages LR-127 in a temporary project and selects the exact registry rows 001, 009 and 017 before spawning. Tab selects a parked car, E enters or leaves, W/S drives or reverses, A/D steers, Space brakes, C changes the camera, R toggles wet pavement and wipers, and L switches the emitting headlamp material. Use 1–6 while parked. This is virtual seat control. The skinned character is a separate Godot motion study.
 
-## Renders
+## Archived renders from before the rebuild
 
 | [Front](evidence/front.webp) | [Rear](evidence/rear.webp) | [Side](evidence/side.webp) |
 |---|---|---|
@@ -34,16 +51,15 @@ The [front photograph](https://commons.wikimedia.org/wiki/File:Opel_Astra_G_fron
 
 Body, wheel, seating, instrument and texture geometry are original to this study. The module headers cite additional photographic and technical references. No external car meshes, game rips or photo textures were imported. Driver entry uses the project's [Microsoft Rocketbox model and licensed conversion](../../assets/characters/README.md), including the [Microsoft](../../assets/characters/LICENSE-MICROSOFT.md), [conversion](../../assets/characters/LICENSE-CONVERSION.md) and [decoder](../../assets/characters/LICENSE-MESHOPTIMIZER.md) notices. The male chair clip at the [upstream page](https://ch-bas.github.io/rocketbox-threejs/animations/index.json) changed size. The isolated actor builder pins the updated SHA-256 without altering the main game's input manifest. The driver starts beside the open door. The clip uses authored seat motion and procedural limb targets. It does not certify continuous hand, roof or sill clearance.
 
-## Runtime storage
+## Rebuilt runtime storage
 
 | Detail | Triangles | GLB bytes | Zstandard bytes |
 |---|---:|---:|---:|
-| [Near](evidence/lod0.webp) | 381,057 | 9,651,856 | 2,407,882 |
-| [Medium](evidence/lod1.webp) | 44,690 | 1,744,484 | 649,928 |
-| [Far](evidence/lod2.webp) | 11,321 | 599,416 | 265,650 |
-| Total | | 11,995,756 | 3,323,460 |
+| Master | 501,439 | 13,078,900 | 3,652,445 |
+| Driving | 88,108 | 3,157,276 | 1,101,051 |
+| Distant | 14,498 | 760,944 | 341,682 |
 
-Each level is packed once across all paints. Zstandard is lossless relative to the individual GLBs. LOD1/2 deliberately reduce geometry and remove the lacquer maps and number lettering. LOD2 has opaque glazing and is intended for closed parked cars. The loader verifies size and SHA-256, loads each template on first use, shares meshes and caps LOD0 at two within 14 m. LOD1 extends to 38 m. All three templates remain cached once used. Source files, the gallery and test harness are outside the runtime model budget. Disk bytes do not measure decoded memory or frame time. The near mesh still has 159 material slots. No physical Galaxy A35, Android thermal run or FPS claim.
+All levels are shared. The near district LOD keeps the instrument geometry, steering and gear pivots, with 137 material slots. The distant model is for exterior use with opaque glass. Expect differences in reflected highlights, lens fluting, tyre detail, wheel trim, switchgear, and the manual HVAC controls. The two district packs are larger than before. Check memory, thermal behaviour and frame time on hardware.
 
 ## Rebuild and verify
 
@@ -51,12 +67,15 @@ Each level is packed once across all paints. Zstandard is lossless relative to t
 blender -b --factory-startup --python-exit-code 1 -P build.py
 blender -b --factory-startup --python-exit-code 1 -P clearance.py
 blender -b --factory-startup --python-exit-code 1 -P lod.py
+blender -b --factory-startup --python-exit-code 1 -P measure.py
 python3 pack.py
 godot --headless --path viewer -- --validate
 godot --headless --path viewer -- --validate-lod
 godot --headless --path viewer --script res://test_fleet.gd
 drive/play.sh --headless --fixed-fps 60
 ```
+
+To reproduce comparison renders, set STUDIO_HDR to Studio Small 08 1K and run `WIDTH=1152 SAMPLES=12 DENOISE=1 python review.py` with Blender's bpy 4.3.0 and OIDN support. This renders the reimported GLBs. For a deliberate mesh revision update the two source checksums in tools/materialize_district_fleet_art.py after inspecting the new files, run that tool and copy the editable master from out/ to source/.
 
 Blender 4.3.2 writes editable and interchange files to `out/`. Add `-- preview` to the build with `STUDIO_HDR` set to a local HDR file for Cycles. To recover only the checked-in near mesh run `zstd -d viewer/models/Astra.glb.zst -o Astra.glb`. Packing uses the zstd CLI. The authoring scripts regenerate the model procedurally. GLB container hashes may change on a rebuild.
 

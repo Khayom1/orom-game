@@ -762,6 +762,7 @@ func _complete_leave(at:Vector3,chosen:int,notify_owner:=true)->void:
 	if is_driver():
 		current.request_control(0.,1.,0.,true,0.)
 		current.linear_velocity=Vector3.ZERO;current.angular_velocity=Vector3.ZERO
+		current.sync_visual_wheels(0.)
 		current.freeze=true;current.set_process(false)
 	if notify_owner and is_friend_passenger() and is_instance_valid(_lan):_lan.release_passenger(_passenger_ticket,_passenger_owner_slot)
 	_passenger_ticket=0;_passenger_owner_slot=-1;_boarding_foot=Vector3.INF;_last_passenger_foot=Vector3.INF
@@ -818,7 +819,13 @@ func _update_camera(delta:float)->void:
 	_look.y=clampf(_look.y-look.y*.0022,-.48,.48)
 	var basis:=Basis(Vector3.UP,current.global_rotation.y)
 	if _interior:
-		camera.global_transform=Transform3D(basis*Basis(Vector3.UP,_look.x)*Basis(Vector3.RIGHT,_look.y),current.to_global(_seat_local(current,seat_index)+CABIN_EYE))
+		var eye:=CABIN_EYE
+		var pitch:=_look.y
+		if is_driver() and current.model_key=="opel_astra_g":
+			# Authored eye (-.36,1.155,.05), accounting for the -.037 registration.
+			eye=Vector3(0.,.709,.008)
+			pitch-=.34
+		camera.global_transform=Transform3D(basis*Basis(Vector3.UP,_look.x)*Basis(Vector3.RIGHT,pitch),current.to_global(_seat_local(current,seat_index)+eye))
 	else:
 		var center:Vector3=current.global_position+Vector3.UP*.67
 		var want:=center+basis*Vector3(0,1.86-_look.y*2.,5.72).rotated(Vector3.UP,_look.x)
@@ -826,4 +833,5 @@ func _update_camera(delta:float)->void:
 		var hit:=get_world_3d().direct_space_state.intersect_ray(q)
 		if not hit.is_empty():want=hit.position+hit.normal*.18
 		if want.distance_squared_to(center)>.025:camera.global_transform=Transform3D(Basis.looking_at(center-want,Vector3.UP),want)
+	camera.near=.04 if _interior and is_driver() else .075
 	camera.fov=71. if not _interior else 77.
