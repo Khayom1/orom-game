@@ -325,7 +325,7 @@ void fragment(){
 			// local mineral grain, seams and warm reflected light in the shade.
 			float prior=court?1.:AO;
 			AO=prior*(1.-occlusion);
-			AO_LIGHT_AFFECT=court?.23:.30;
+			AO_LIGHT_AFFECT=court?.23:.21; // retain existing plaster direct-light weight even at the far cutoff
 		}
 	}
 	c*=v;

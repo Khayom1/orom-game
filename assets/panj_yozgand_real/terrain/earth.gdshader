@@ -9,6 +9,7 @@ uniform sampler2D garden_cover : hint_default_black, filter_linear_mipmap, repea
 uniform sampler2D lane_contact : hint_default_black, filter_linear_mipmap, repeat_disable;
 uniform bool north_verge_finish = true;
 uniform bool ultra_planted=false;
+uniform sampler2D plant_relief : hint_default_black,filter_linear_mipmap_anisotropic,repeat_enable;
 uniform sampler2D planted_beds : hint_default_black,filter_linear_mipmap,repeat_disable;
 varying vec2 ground_m;
 void vertex() { ground_m = VERTEX.xz; }
@@ -120,21 +121,27 @@ void fragment() {
 			// Footprint filtering gradually replaces individual plants with field colour.
 			float drift=.065*sin(along_m*.079)+.047*(body-.5);
 			float phase=(cross_m+drift)/1.38;
-			float fp=max(fwidth(phase),.001);
+			float fp=max(foot/1.38,.001);
 			float detail=1.-smoothstep(.12,.51,fp);
 			float row=.5+.5*cos(6.2831853*phase);
-			float rows=mix(.44,smoothstep(.06,.91,row),detail);
-			float plant=rows*(.57+.21*body+.22*fine);
-			float vernal=smoothstep(.32,.68,lens*.40+body*.32+spread*.28);
-			vec3 bare=mix(vec3(.342,.276,.187),vec3(.497,.411,.276),.34*body+.66*spread);
-			vec3 leaf_tip=mix(vec3(.286,.345,.152),vec3(.421,.448,.224),vernal);
-			vec3 clod=mix(bare*.84,leaf_tip,plant*.95);
-			clod=mix(bare*1.15,clod,bed.b);
-			float weight=bed.r*smoothstep(.045,.34,grass)*.86;
+			float warmth=smoothstep(.23,.75,lens*.42+body*.34+spread*.24);
+			vec3 earth=mix(vec3(.369,.317,.222),vec3(.504,.440,.300),.39*body+.61*spread);
+			// Bare lanes/narrow ridges do not turn into bright flat stripes in the distance.
+			// Source tile depicts distinct clumps: separate leaves, bare misses, darker roots.
+			vec3 sprouts=texture(plant_relief,vec2(along_m/4.8+body*.030,phase*.5));
+			float vari=smoothstep(.13,.84,.51*lens+.49*spread);
+			float growth=bed.b*(.52+.48*vari);
+			float contact=sprouts.b*growth;
+			vec3 crown=mix(vec3(.244,.314,.134),vec3(.447,.490,.225),warmth*.28+.70*sprouts.g);
+			vec3 clod=earth*(1.-.19*contact)*(.991+(row-.50)*.026*detail*bed.b);
+			clod=mix(clod,crown,clamp(sprouts.r*growth*1.85,0.,1.));
+			float weight=bed.r*smoothstep(.045,.34,grass)*.90;
 			soil=mix(soil,clod,weight);
-			float raise=row*detail*bed.b*weight*.075;
-			vec3 sculpt=gx*dFdx(raise)+gy*dFdy(raise);
-			NORMAL=normalize(NORMAL*max(abs(det),.00001)-sign(det)*sculpt);
+			// Analytic slope in world metres: no derivative inside a non-uniform branch.
+			float pitch=.054*sin(6.2831853*phase)*detail*bed.b*weight;
+			vec2 transverse=vec2(-axis.y,axis.x);
+			vec3 slope=(VIEW_MATRIX*vec4(transverse.x,0.,transverse.y,0.)).xyz;
+			NORMAL=normalize(NORMAL+slope*pitch);
 		}
 	}
 	if (!OUTPUT_IS_SRGB) { soil = pow(soil, vec3(2.2)); }

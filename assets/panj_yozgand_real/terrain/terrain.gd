@@ -153,9 +153,12 @@ func _rebuild() -> void:
 	mat.shader=GROUND_SHADER
 	if is_inside_tree() and bool(get_viewport().get_meta(&"orom_ultra",false)):
 		var path:="res://assets/panj_yozgand_real/terrain/ultra_beds.res"
-		if ResourceLoader.exists(path):
+		var plant_path:="res://assets/panj_yozgand_real/terrain/ultra_crop.res"
+		if ResourceLoader.exists(path) and ResourceLoader.exists(plant_path):
 			var atlas:=load(path) as Texture2D
-			if atlas!=null:
+			var crop:=load(plant_path) as Texture2D
+			if atlas!=null and crop!=null:
+				mat.set_shader_parameter("plant_relief",crop)
 				mat.set_shader_parameter("planted_beds",atlas)
 				mat.set_shader_parameter("ultra_planted",true)
 	mat.set_shader_parameter("macro_image", MACRO)
