@@ -71,11 +71,12 @@ func run()->void:
 	check(room.seated_count==24,"rendered all 24 afternoon pupils");check(room.seated.keys().all(func(id:String)->bool:return pm.has(id)),"afternoon identity change")
 	var school_key:="";var has_teacher:=false
 	for id:String in director.walkers:
-		if director.rows[id].role=="teaching":has_teacher=true;school_key=id;break
+		if director.rows[id].role=="teaching" and director.walkers[id].activity=="teach":has_teacher=true;school_key=id;break
 	check(has_teacher,"real teacher working near school")
 	if has_teacher:
 		var a:CharacterBody3D=director.walkers[school_key];var start:=a.global_position;var own:=a.get_instance_id();var traveled:float=a.distance_walked
-		await frames(420)
+		await frames(480)
+		print("PEOPLE_ON_DUTY id=",school_key," role=",a.activity if is_instance_valid(a) else "dropped"," route=",a.road if is_instance_valid(a) else []," walked=",a.distance_walked-traveled if is_instance_valid(a) else 0)
 		check(is_instance_valid(a) and a.get_instance_id()==own and a.is_on_floor() and a.distance_walked>traveled+.2,"same teacher has real movement and ground, moved "+str(a.distance_walked-traveled))
 		check(a.body_art!=null and a.mesh.skin!=null and a.anim.has_animation("walk"),"native teacher authored skinned mesh and gait")
 	look_at_feet(director.landmarks.panj_reception[0]+Vector3.BACK*1.4);set_clock(566);await frames(180)

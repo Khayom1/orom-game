@@ -30,6 +30,15 @@ var step_count:=0
 var lod_time:=0.
 var wait_time:=0.
 var blocked_ticks:=0
+var rest_look:=Vector3.INF
+var guided:=false
+var guided_arrived:=false
+var transit_seconds:=0.
+var departure_vector:=Vector3.ZERO
+var chair_yaw:=0.
+var fold:=0.
+var seated_transit:=false
+var sitting_down:=false
 func setup(row:Dictionary,which:String,action:String,route:PackedVector3Array,owner_art:RefCounted)->void:
 	person=row;site=which;activity=action;art_pool=owner_art;road=route
 	name=String(row.id).validate_node_name()
@@ -57,7 +66,12 @@ func update_art(near:bool)->bool:
 	body_art=next;mesh=mesh0;anim=ap;is_near=near;current_clip=""
 	Art.tint(mesh,person)
 	var s:=Art.adult_scale(person);body_art.scale=Vector3.ONE*s;body_art.rotation.y=y_face
-	add_child(body_art);ap.callback_mode_process=AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
+	add_child(body_art)
+	var modifier:=preload("res://game/people/context_pose.gd").new()
+	modifier.name="CivicGesture"
+	var rig:Skeleton3D=next.find_children("*","Skeleton3D",true,false)[0]
+	modifier.bind(self,rig)
+	ap.callback_mode_process=AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
 	_play(false);ap.advance(phase*.73)
 	return true
 func _exit_tree()->void:
@@ -71,11 +85,21 @@ func _play(moving:bool)->void:
 		current_clip=clip
 func reassign(next_activity:String,new_path:PackedVector3Array)->void:
 	if road==new_path and activity==next_activity:return
+	guided=false;guided_arrived=false
 	activity=next_activity;set_meta(&"activity",activity)
 	road=new_path;var best:=INF;foot_index=0
 	for n in road.size():
 		var d:=global_position.distance_squared_to(road[n]);if d<best:best=d;foot_index=n
 	direction=1;standing=0.;wait_time=0.
+func follow_once(path:PackedVector3Array)->void:
+	guided=true;guided_arrived=false;road=path;foot_index=0;direction=1;standing=0.;wait_time=0.
+func release_chair(chair:Vector3,yaw:float)->void:
+	sitting_down=false;seated_transit=true;transit_seconds=.7;fold=1.;chair_yaw=yaw
+	departure_vector=chair-global_position
+	if is_instance_valid(body_art):body_art.rotation.y=chair_yaw
+func return_to_chair(chair:Vector3,yaw:float)->void:
+	sitting_down=true;seated_transit=true;transit_seconds=.7;fold=0.;chair_yaw=yaw
+	departure_vector=chair-global_position;velocity=Vector3.ZERO
 func face_listener(listener:Vector3)->void:
 	var v:=listener-global_position
 	if v.length_squared()>.01:y_face=atan2(v.x,v.z)
@@ -83,17 +107,29 @@ func face_listener(listener:Vector3)->void:
 func _physics_process(dt:float)->void:
 	if not body_art:return
 	var old:=global_position
+	if sitting_down and transit_seconds<=0.:return
+	if transit_seconds>0.:
+		transit_seconds=maxf(transit_seconds-dt,0.);fold=smoothstep(0.,1.,transit_seconds/.70)
+		if sitting_down:fold=1.-fold
+		body_art.position=departure_vector*fold
+		body_art.rotation.y=chair_yaw
+		if anim:anim.advance(dt)
+		if transit_seconds<=0. and not sitting_down:body_art.position=Vector3.ZERO;seated_transit=false
+		return
 	standing=maxf(standing-dt,0.);speaking=maxf(speaking-dt,0.);lod_time+=dt
 	var hv:=Vector2.ZERO
-	if not road.is_empty() and standing<=0. and speaking<=0.:
+	if not road.is_empty() and not guided_arrived and standing<=0. and speaking<=0.:
 		var dest:=road[foot_index];var d:=Vector2(dest.x-old.x,dest.z-old.z)
 		if d.length()<=.20:
 			reached+=1
-			if road.size()>1:
+			if guided:
+				if foot_index<road.size()-1:foot_index+=1
+				else:guided_arrived=true
+			elif road.size()>1:
 				if foot_index<=0:direction=1
 				elif foot_index>=road.size()-1:direction=-1
 				foot_index=clampi(foot_index+direction,0,road.size()-1)
-			standing=(1.6+phase*1.8) if foot_index>0 and foot_index<road.size()-1 else (2.8+phase*2.9)
+			standing=0. if guided else (1.6+phase*1.8) if foot_index>0 and foot_index<road.size()-1 else (2.8+phase*2.9)
 		else:
 			hv=d.normalized()*minf(speed,d.length()/maxf(dt,.001))
 			y_face=lerp_angle(y_face,atan2(hv.x,hv.y),1.-exp(-5.8*dt))
@@ -106,9 +142,14 @@ func _physics_process(dt:float)->void:
 	else:wait_time=0.
 	if wait_time>1.6:
 		# People do not push through a jam or slide forever toward a wall.
-		direction=-direction;foot_index=clampi(foot_index+direction,0,road.size()-1)
+		if not guided:
+			direction=-direction;foot_index=clampi(foot_index+direction,0,road.size()-1)
 		standing=.7+phase*.7;wait_time=0.;blocked_ticks+=1
+	if speaking<=0. and standing>0. and rest_look.is_finite():
+		var gaze:=rest_look-global_position
+		if gaze.length_squared()>.01:y_face=lerp_angle(y_face,atan2(gaze.x,gaze.z),1.-exp(-4.5*dt))
 	body_art.rotation.y=y_face
+	step_count+=1
 	_play(traveled>dt*.20)
 	var interval:=1./30. if is_near else 1./15.
 	if lod_time>=interval:anim.advance(lod_time);lod_time=0.

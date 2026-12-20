@@ -37,7 +37,7 @@ func run()->void:
 			c._physics_process(.4);c._physics_process(.4)
 		var a:Dictionary=copies[0].occupied_seats();var b:Dictionary=copies[1].occupied_seats()
 		expect(a==b,"cohorts match both clients %d"%m)
-		expect(a.size()==(24 if m in [484.,765.] else 0),"right count %d"%m)
+		expect(a.size()==(24 if m in [484.,765.] else 18 if m==506. else 0),"right count %d"%m)
 	minute=765.;copies[1].session.visitor.position=Vector3(200,0,0)
 	for c:Node3D in copies:c._physics_process(.4)
 	expect(copies[0].occupied_seats().size()==24 and copies[1].occupied_seats().is_empty(),"remote viewers outside area do not instantiate")

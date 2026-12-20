@@ -102,6 +102,9 @@ func _on_action(a:StringName)->void:
 	var id:=_nearest(2.35,true)
 	if id==current_id and not audio.playing:_speak(id,true)
 func _key(row:Dictionary,activity:String)->String:
+	if activity=="waiting":return "waiting"
+	if activity in ["shopping","errand"]:return "buying"
+	if activity=="paperwork":return "visitor"
 	if row.category=="student":return "pupil"
 	if row.category=="elder":return "elder"
 	match String(row.role):

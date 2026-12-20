@@ -27,6 +27,7 @@ var sites_epoch:=0
 var cached_epoch:=-1
 var step:=0.
 var pool:=Pool.new()
+var passage:=preload("res://game/people/school_passage.gd").new()
 var classroom:Node3D
 var speech:Node
 var last_candidates:=0
@@ -35,6 +36,8 @@ var _shape:=CapsuleShape3D.new()
 var _panj_seen:=false
 var frozen:=false
 var _swaps:=0
+var _pool_time:=0.
+var _pool_poll:=0.
 func setup(s:CanvasLayer,clock:Callable)->void:
 	session=s;land=s.world;player=s.visitor;clock_source=clock
 	_shape.height=1.73;_shape.radius=.28
@@ -83,16 +86,46 @@ func _route(p:Dictionary,d:Dictionary)->PackedVector3Array:
 	var points:Array[Vector3]=[];var lane:=int(d.lane)
 	if site=="panj_school" and is_instance_valid(classroom):
 		var school:Node3D=classroom.school
-		if d.activity=="teach" and lane==0:
+		if d.activity=="teach":
 			for local:Vector3 in [Vector3(5.3,0,.75),Vector3(5.65,0,.05),Vector3(5.85,0,.95)]:
 				points.append(school.to_global(local))
-		elif d.activity=="teach" or d.activity=="school_break":
+		elif d.activity in ["school_break","school_gate"]:
 			points.assign([school.to_global(Vector3(-2.5-float(lane%2)*1.6,0,7.2)),school.to_global(Vector3(-2.5-float(lane%2)*1.6,0,10.35))])
 		else:
 			var dx:=(-1. if lane%2==0 else 1.)*(2.7+float(lane%3)*1.55)
 			var dz:=7.1+float(floori(float(lane)/6.))*1.8
 			# Schoolyard side rather than the through road or the door center.
 			points.assign([school.to_global(Vector3(dx,0,dz)),school.to_global(Vector3(dx+(.7 if dx>0 else -.7),0,dz+1.25)),school.to_global(Vector3(dx,0,dz+2.1))])
+	elif site in ["panj_hospital","panj_reception","panj_bazaar"] and is_instance_valid(land.panj):
+		var key:="public_reception" if site=="panj_reception" else site.trim_prefix("panj_")
+		var building:Node3D=land.panj.art.get(key)
+		if not building:return PackedVector3Array()
+		var local_points:Array[Vector3]=[]
+		match site:
+			"panj_reception":
+				if d.activity=="paperwork":
+					local_points.assign([Vector3(1.13,0,2.31),Vector3(.9,0,1.22),Vector3(.58,0,-.03)])
+				else:
+					# Behind the actual reception counter, not in its writing desk.
+					local_points.assign([Vector3(-1.5,0,-1.95),Vector3(-.8,0,-1.99),Vector3(.18,0,-1.96)])
+			"panj_hospital":
+				if d.activity=="waiting":
+					# Between two native sets of waiting seats and outside aisles/door.
+					local_points.assign([Vector3(3.55,0,2.05),Vector3(4.40,0,2.25),Vector3(5.2,0,2.22)])
+				elif p.role=="clinic_admin":
+					local_points.assign([Vector3(-4.05,0,1.14),Vector3(-3.58,0,1.13),Vector3(-3.09,0,1.18)])
+				elif d.activity=="night_round" or lane%2==0:
+					# Corridor at the foot of three wards, never on a mattress or bedrail.
+					local_points.assign([Vector3(1.88,0,-.78),Vector3(3.34,0,-1.04),Vector3(5.97,0,-.94)])
+				else:
+					local_points.assign([Vector3(-1.95,0,-.92),Vector3(-2.15,0,-2.28),Vector3(-2.16,0,-2.95)])
+			"panj_bazaar":
+				# Preserve seller + queue in the central spine. These two side
+				# aisles run beside the outer counter, not through the produce.
+				var sx:float=-1. if lane%2==0 else 1.
+				var z:float=6.65 if lane%3 else .86
+				local_points.assign([Vector3(3.10*sx,0,z),Vector3(4.10*sx,0,z),Vector3(5.20*sx,0,z)])
+		for local:Vector3 in local_points:points.append(building.to_global(local))
 	elif site.begins_with("home_"):
 		var band:=float(posmod(String(p.id).hash(),5)-2)*.67
 		var gate:=a+forward*.40+side*band
@@ -117,7 +150,7 @@ func _physics_process(dt:float)->void:
 	if frozen:
 		for a:CharacterBody3D in walkers.values():a.set_physics_process(true)
 		frozen=false
-	step-=dt;if step>0.:return
+	_pool_time+=dt;step-=dt;if step>0.:return
 	step=INTERVAL;_anchors()
 	var minute:=floori(float(clock_source.call()));if minute<0:return
 	if minute!=stamp or cached_epoch!=sites_epoch:
@@ -130,7 +163,7 @@ func _physics_process(dt:float)->void:
 	var class_rows:=[];var candidates:=[]
 	for p:Dictionary in rows.values():
 		var d:Dictionary=duties[p.id];if not available.has(d.site):continue
-		if d.activity=="class":
+		if d.activity in ["class","class_break"]:
 			class_rows.append(p);continue
 		var gap:float
 		# y is filled from the real terrain for village anchors.
@@ -139,11 +172,13 @@ func _physics_process(dt:float)->void:
 		if gap<IN_M*IN_M:candidates.append([gap+float(posmod(String(p.id).hash(),300))*.002, p.id])
 	candidates.sort_custom(func(a:Array,b:Array)->bool:return a[0]<b[0])
 	last_candidates=candidates.size()
+	passage.pre(self,class_rows)
 	for id:String in walkers.keys():
 		var actor:CharacterBody3D=walkers[id];var d:Dictionary=duties[id]
 		if actor.global_position.distance_squared_to(here)>OUT_M*OUT_M:
 			_remove(id);continue
-		if actor.site!=d.site or d.activity=="class":
+		if passage.trip.has(id):continue
+		if actor.site!=d.site or d.activity in ["class","class_break"]:
 			# Visible shifts end by returning to the threshold. Once the viewer
 			# looks away the seat may take ownership; never teleport this body.
 			if not actor.retiring:
@@ -166,6 +201,7 @@ func _physics_process(dt:float)->void:
 			var best:="";var worst:=maxf(float(pick[0])+9.*9.,17.*17.)
 			for id:String in walkers:
 				var old:CharacterBody3D=walkers[id]
+				if passage.trip.has(id):continue
 				var cost:=old.global_position.distance_squared_to(here)
 				if cost>worst and (not _watched(old.global_position) or cost>39.*39.):
 					best=id;worst=cost
@@ -173,7 +209,7 @@ func _physics_process(dt:float)->void:
 			break
 	if walkers.size()<WALKERS:
 		for pick:Array in candidates:
-			var id:String=pick[1];if walkers.has(id):continue
+			var id:String=pick[1];if walkers.has(id) or passage.queued.has(id):continue
 			var p:Dictionary=rows[id];var d:Dictionary=duties[id]
 			if not pool.get_scene(p.art,false):continue
 			var path:=_route(p,d);if path.is_empty():continue
@@ -183,11 +219,21 @@ func _physics_process(dt:float)->void:
 			if not feet.is_finite():continue
 			var a:=Actor.new();a.setup(p,d.site,d.activity,path,pool)
 			a.position=to_local(feet+Vector3.UP*.035);add_child(a);walkers[id]=a;a.update_art(false)
+			if d.activity=="teach" and is_instance_valid(classroom):a.rest_look=classroom.school.to_global(Vector3(-2.,.8,0))
 			bodies_mounted+=1;break
 	if is_instance_valid(classroom):
 		if player.global_position.distance_to(classroom.global_position)<42.:
+			classroom.set_observer(player.global_position)
 			classroom.draw_class(class_rows,walkers,stamp)
 		else:classroom.release()
+	_pool_poll+=INTERVAL
+	if _pool_poll>=1.:
+		_pool_poll=0.;var used:={}
+		for a:CharacterBody3D in walkers.values():
+			if a.is_near:used[a.person.art]=true
+		if is_instance_valid(classroom):
+			for a:Node3D in classroom.near_seats.values():used[a.p.art]=true
+		pool.discard_stale(used,_pool_time)
 	speech.poll()
 func _watched(at:Vector3)->bool:
 	var cam:=get_viewport().get_camera_3d()
