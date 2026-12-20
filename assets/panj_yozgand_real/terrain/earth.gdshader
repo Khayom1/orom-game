@@ -1,6 +1,7 @@
 shader_type spatial;
 render_mode diffuse_burley, specular_disabled;
 #include "res://assets/yozgand_real/materials/normal_frame.gdshaderinc"
+#include "res://game/yozgand/settlement_cover.gdshaderinc"
 uniform sampler2D ground_contacts : hint_default_black,filter_linear_mipmap,repeat_disable;
 uniform sampler2D dirt_study : hint_default_white,filter_linear_mipmap_anisotropic,repeat_enable;
 uniform sampler2D macro_image : source_color, filter_linear_mipmap, repeat_disable;
@@ -144,6 +145,7 @@ void fragment() {
 			NORMAL=normalize(NORMAL+slope*pitch);
 		}
 	}
+	soil=settlement_soil(ground_m,soil,spread,body,foot);
 	if (!OUTPUT_IS_SRGB) { soil = pow(soil, vec3(2.2)); }
 	ALBEDO = soil * mix(0.94, 1.06, grain);
 	ROUGHNESS = 0.95;

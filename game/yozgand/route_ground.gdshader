@@ -1,6 +1,7 @@
 shader_type spatial;
 render_mode cull_disabled, diffuse_burley, specular_disabled;
 #include "res://game/yozgand/panj_surface_detail.gdshaderinc"
+#include "res://game/yozgand/settlement_cover.gdshaderinc"
 uniform sampler2D aggregate_tile : hint_default_white, repeat_enable, filter_linear_mipmap_anisotropic;
 // Same already shipped regional matte color map and projection as VisualValley.
 uniform sampler2D regional_palette : source_color, filter_linear_mipmap, repeat_disable;
@@ -64,5 +65,6 @@ void fragment(){
   field+=vec3(1.,.94,.81)*(photo.r-.5)*relief*.37;
   NORMAL=layered_normal(VERTEX,NORMAL,p,photo.gb*2.-1.,relief);
  }
+ field=settlement_soil(p,field,detail.r,broad.g,px);
  ALBEDO=work_color(clamp(field,vec3(.1),vec3(.8)));ROUGHNESS=.99;
 }

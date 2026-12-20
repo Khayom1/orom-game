@@ -66,6 +66,13 @@ func run()->void:
 			if not west.is_processing():break
 			await process_frame
 		print("WEST_DETAILS_LOADED ",west.active.size()," from ",west.pages.size()," tiles. Failure count ",west.failed.size())
+	var nature:=session.world.get_node_or_null("NeighborhoodShadeAndPlanting") as Node3D
+	if nature:
+		for i in 500:
+			if not nature.is_processing():break
+			await process_frame
+		if nature.is_processing():fail("Nearby tree batches did not settle");return
+		print("SETTLED_NEIGHBOR_CELLS ",nature.groups.size())
 	ref.global_position=p1;ref.look_at(p2);ref.make_current()
 	for i in 30:await physics_frame
 	for i in 1:
