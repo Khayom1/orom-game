@@ -154,7 +154,7 @@ void fragment(){
 		result=mix(result,vec3(.621,.482,.257)+vec3(-.038*pips+chip*.17),tile*.86);
 		result=mix(result,vec3(.751,.720,.626)+vec3(chip*.13),paint);
 		op_rough=mix(.94-.10*repair,.98,edge);
-		if(orom_after_rain_preview){
+		if(district_pavement_wetness>0.0){
 			float allowed=smoothstep(3.9,6.5,ahead)*(1.-smoothstep(18.,19.,ahead))
 				*(1.-smoothstep(hw-.48,hw-.18,d))*(1.-clamp(crossing,0.,1.));
 			float film=rain_paving_film(allowed,mid.g,macro_tex.g,mid.r);

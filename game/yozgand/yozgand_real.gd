@@ -266,15 +266,25 @@ func install_solo_landscape()->void:
 	preload("res://game/yozgand/props/dry_utility_foothold.gd").install(get_node_or_null("CivicDestinations/water") as Node3D)
 	if is_instance_valid(corridor):solo_route_signs=corridor.get_node_or_null("RouteRoadsideDetails")
 
-# Visual-only visit setting. Never modifies rain, clocks, friction, or support.
-func set_after_rain_preview(enabled: bool) -> void:
-	var surface := get_node_or_null("RoadsFieldsAndRills/RoadFieldSurface") as MeshInstance3D
-	if is_instance_valid(surface) and surface.mesh != null:
-		var finish := surface.mesh.surface_get_material(0) as ShaderMaterial
-		if finish != null:finish.set_shader_parameter("orom_after_rain_preview", enabled)
-	if is_instance_valid(corridor):
-		corridor.road_mat.set_shader_parameter("orom_after_rain_preview", enabled)
-	if is_instance_valid(panj):panj.set_after_rain_preview(enabled)
+const PAVEMENT_WETNESS := &"district_pavement_wetness"
+var district_rain_amount := 0.0
+var district_pavement_wetness := 0.0
+var _village_pavement: ShaderMaterial
+
+# Local atmosphere only. The district contact map/tires never read this state.
+func set_district_weather(rain: float, wetness: float) -> void:
+	district_rain_amount = rain
+	if district_pavement_wetness == wetness: return
+	district_pavement_wetness = wetness
+	if not is_instance_valid(_village_pavement):
+		var surface := get_node_or_null("RoadsFieldsAndRills/RoadFieldSurface") as MeshInstance3D
+		if is_instance_valid(surface) and surface.mesh != null:
+			_village_pavement = surface.mesh.surface_get_material(0) as ShaderMaterial
+	if is_instance_valid(_village_pavement):
+		_village_pavement.set_shader_parameter(PAVEMENT_WETNESS, wetness)
+	if is_instance_valid(corridor) and is_instance_valid(corridor.road_mat):
+		corridor.road_mat.set_shader_parameter(PAVEMENT_WETNESS, wetness)
+	if is_instance_valid(panj): panj.set_pavement_wetness(wetness)
 
 func set_visit_focus(at: Vector3) -> void:
 	if is_instance_valid(solid_landscape):solid_landscape.update_focus(at)

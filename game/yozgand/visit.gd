@@ -45,6 +45,7 @@ var _previous_mode := Node.PROCESS_MODE_INHERIT
 var _previous_visible := true
 var _last_focus := Vector3.INF
 var _frame_guard: RefCounted
+var _local_weather: Node3D
 
 func setup(owner_game: Node3D) -> void:
 	game = owner_game
@@ -380,6 +381,11 @@ func _open(source: PackedScene) -> void:
 			trails.name="SoloGroundTraces"
 			world.add_child(trails)
 			trails.setup(self)
+		if lan_role.is_empty() and world.has_method("set_district_weather"):
+			_local_weather = preload("res://game/yozgand/district_weather.gd").new()
+			_local_weather.name = "DistrictLocalWeather"
+			world.add_child(_local_weather)
+			_local_weather.setup(world, viewport, light_preview, _quality())
 		_setup_district_sound(light_preview)
 		if game.mobile_startup_profile and _quality() > 0:
 			_frame_guard = preload("res://game/yozgand/android_frame_guard.gd").new()
@@ -541,12 +547,6 @@ func _build_options() -> void:
 		_show_options(false)
 		_set_clean_view(true))
 	rows.add_child(photo)
-	if primary and lan_role.is_empty() and world.has_method("set_after_rain_preview"):
-		var damp := _button("Пас аз борон\n(танҳо намоиш)")
-		damp.name = "ToggleAfterRainPreview"
-		damp.toggle_mode = true
-		damp.toggled.connect(Callable(world, "set_after_rain_preview"))
-		rows.add_child(damp)
 	if primary:
 		var title_button:=_button("Ба менюи асосӣ")
 		title_button.name="ReturnDistrictTitle"
@@ -634,6 +634,8 @@ func _input(event: InputEvent) -> void:
 
 func _physics_process(_delta: float) -> void:
 	if not active(): return
+	if is_instance_valid(_local_weather) and not _app_paused and _app_focused and visible and not visit_controls.menu_open:
+		_local_weather.tick(_delta, self)
 	if is_instance_valid(sidearm):sidearm.refresh_availability()
 	if is_instance_valid(visit_drive) and (not is_instance_valid(fleet) or not fleet.aboard):
 		visit_drive.tick(_delta)

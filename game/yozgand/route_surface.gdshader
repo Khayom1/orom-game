@@ -69,7 +69,7 @@ void fragment(){
  NORMAL=layered_normal(VERTEX,NORMAL,p,photo.gb*2.-1.,relief);
  float rough=mix(.94-.1*repair-.058*core,.99,edge);
  float spec=mix(.23,.10,edge);
- if(orom_after_rain_preview){
+ if(district_pavement_wetness>0.0){
   float allowed=(1.-smoothstep(w-.55,w-.18,ax))*(1.-clamp(coverage,0.,1.));
   float film=rain_paving_film(allowed,mid.g,land.g,mid.r);
   result*=mix(1.,.54,film);

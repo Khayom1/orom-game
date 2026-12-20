@@ -145,13 +145,13 @@ func _process(_delta:float)->void:
 func _build_realm() -> void:
 	_new_realm().build(_current_cameras)
 
-var _after_rain_preview := false
+var _pavement_wetness := 0.0
 var _arrival_paving_finish: ShaderMaterial
 
-func set_after_rain_preview(enabled: bool) -> void:
-	_after_rain_preview = enabled
+func set_pavement_wetness(value: float) -> void:
+	_pavement_wetness = value
 	if is_instance_valid(_arrival_paving_finish):
-		_arrival_paving_finish.set_shader_parameter("orom_after_rain_preview", enabled)
+		_arrival_paving_finish.set_shader_parameter(&"district_pavement_wetness", value)
 
 func _new_realm() -> Node3D:
 	var town: Node3D = Town.new()
@@ -325,7 +325,7 @@ func _build_floor() -> void:
 	var base := _arrival_material(true)
 	var road := _arrival_material(false)
 	_arrival_paving_finish = road
-	road.set_shader_parameter("orom_after_rain_preview", _after_rain_preview)
+	road.set_shader_parameter(&"district_pavement_wetness", _pavement_wetness)
 	var pad := SurfaceTool.new()
 	var strips := [-0.08, 0.0, 1.5, 3.0, 118.0]
 	pad.begin(Mesh.PRIMITIVE_TRIANGLES)

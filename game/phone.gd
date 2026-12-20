@@ -533,6 +533,14 @@ func phone_location() -> String:
 		return "Ёзғанд – Панҷ"
 	return "Соҳили Сарбанд"
 
+func district_weather_text() -> String:
+	if is_instance_valid(district_world):
+		var rain: Variant = district_world.get("district_rain_amount")
+		var wetness: Variant = district_world.get("district_pavement_wetness")
+		if rain is float and rain > .025: return "Борони сабук"
+		if wetness is float and wetness > .03: return "Роҳ намнок аст"
+	return "Бе борон"
+
 func world_time() -> String:
 	return Climate.display_time(float(conditions().hour))
 

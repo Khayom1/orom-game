@@ -205,14 +205,19 @@ geometry and the stereo mix. `qa/yozgand_lan_proximity_peer.gd` checks
 the in-game controls and audio travelling between two game processes.
 These are not measurements from physical Android devices.
 
-### Dry-weather policy
+### Occasional Solo showers
 
-The primary district has no rain scheduler, rain overlay or rain audio.
-Its existing sky haze and day/dusk/night lighting are separate from
-rain. The handset reports «Бе борон» and does not display a simulated
-hourly rain forecast for this dry district. Coastal weather stays in
-the archived build. No rain-specific wet roads, reflections or changes
-to radio/nearby voice are active here.
+Primary Solo sessions start dry. An occasional randomized light shower starts
+automatically after 3.5–7.5 active minutes, with another randomly chosen 8–15 dry minutes
+before another shower after the road dries. Each shower lasts 38–64 seconds,
+then the paved surface dries over 85–135 seconds. The same authored asphalt
+receivers cover the village arterial, inter-town road and Panj entrance, not
+the inner Panj streets, curbs, crossings, or field/terrain materials.
+A short non-shadowing drop batch is only visible during an outdoor shower.
+There is no rain setting, added fog, screen overlay, rain audio, or change
+to vehicle grip, hydrology, the lighting preview, or the archived coast.
+The existing handset displays actual current conditions, not a forecast.
+Local and online multiplayer weather remains unchanged.
 
 ### Android package scope
 

@@ -58,7 +58,7 @@ void fragment(){
 		float grit_bank=smoothstep(.70,1.01,edge+body*.52);
 		soil=mix(soil,vec3(.487,.431,.338)+vec3(g*.36),grit_bank*.65);
 		rough=mix(.90,.81,patch);
-		if(orom_after_rain_preview){
+		if(district_pavement_wetness>0.0){
 			float film=rain_paving_film(1.-smoothstep(.73,.94,edge),coarse.g,broad.g,coarse.r);
 			soil*=mix(1.,.54,film);
 			rough=mix(rough,.30,film);

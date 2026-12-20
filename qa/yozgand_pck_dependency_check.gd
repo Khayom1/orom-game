@@ -10,6 +10,8 @@ const CHARACTER_MIPS := {
 }
 const REQUIRED := {
 	"res://game/yozgand/paved_after_rain.gdshaderinc": "ShaderInclude",
+	"res://game/yozgand/district_weather.gd": "GDScript",
+	"res://game/yozgand/district_drizzle.gdshader": "Shader",
 	"res://assets/yozgand_real/streets_surface.gdshader": "Shader",
 	"res://game/yozgand/route_surface.gdshader": "Shader",
 	"res://game/yozgand/route_ground.gdshader": "Shader",

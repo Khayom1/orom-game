@@ -30,6 +30,7 @@ var quick: Control
 var _toast_seconds := 0.0
 var _live_clock := 0.0
 var _weather_fields: Array[Dictionary] = []
+var _district_weather_label: Label
 var _battery_fields: Array[Label] = []
 var _clock_fields: Array[Label] = []
 var _icons := {}
@@ -158,7 +159,7 @@ func _clear() -> void:
 	content=Control.new(); content.size=size; add_child(content)
 	content.mouse_filter=Control.MOUSE_FILTER_PASS
 	chrome=Control.new(); chrome.size=size; chrome.mouse_filter=Control.MOUSE_FILTER_IGNORE; add_child(chrome)
-	_weather_fields.clear(); _battery_fields.clear(); _clock_fields.clear()
+	_weather_fields.clear(); _district_weather_label=null; _battery_fields.clear(); _clock_fields.clear()
 	_fleet_page=null
 	_map=null; _camera_preview=null; _music_play=null; _media_picture=null; _calc_display=null
 	_video_play=null;_video_progress=null
@@ -237,8 +238,8 @@ func _weather_widget(rect: Rect2) -> void:
 	_panel(content,rect,Color("294b78"),28)
 	if phone.is_district():
 		_label(content,"Обу ҳаво",Rect2(rect.position+Vector2(17,23),Vector2(rect.size.x-34,47)),24,Color.WHITE)
-		var dry:=_label(content,"Бе борон",Rect2(rect.position+Vector2(17,80),Vector2(rect.size.x-34,57)),30,Color.WHITE)
-		dry.name="DistrictDryWeather"
+		_district_weather_label=_label(content,phone.district_weather_text(),Rect2(rect.position+Vector2(17,80),Vector2(rect.size.x-34,57)),26,Color.WHITE)
+		_district_weather_label.name="DistrictDryWeather"
 		_label(content,phone.phone_location(),Rect2(rect.position+Vector2(17,177),Vector2(rect.size.x-34,38)),17,Color("dcebf6"))
 		if current_app!="weather":
 			var open_weather:=_button(content,"",rect,func(): open_app("weather"),Color.TRANSPARENT)
@@ -574,7 +575,7 @@ func _companion() -> void:
 func _weather() -> void:
 	_weather_widget(Rect2(25,140,430,233))
 	if phone.is_district():
-		_paragraph(content,"Дар Ёзғанд–Панҷ борон фаъол нест.",Rect2(34,411,408,68),23,INK)
+		_paragraph(content,"Ҳолати обу ҳаво дар ҳамин лаҳза нишон дода мешавад.",Rect2(34,411,408,68),23,INK)
 		_paragraph(content,"Пешгӯии соатбайъ барои ин харита дастрас нест.",Rect2(34,504,408,104),21,Color("6c7a92"))
 		return
 	if phone.climate==null:
@@ -935,6 +936,9 @@ func live_tick(delta: float) -> void:
 		_video_progress.text="%.1f с · бе садо"%phone.gallery_seconds()
 
 func _refresh_live() -> void:
+	if is_instance_valid(_district_weather_label):
+		var status: String = phone.district_weather_text()
+		if _district_weather_label.text != status: _district_weather_label.text = status
 	if is_instance_valid(_fleet_page): _fleet_page.refresh()
 	if is_instance_valid(status_time):status_time.text=phone.world_time()
 	if is_instance_valid(status_battery):status_battery.text=phone.battery_text()
