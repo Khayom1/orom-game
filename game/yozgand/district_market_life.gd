@@ -1,6 +1,6 @@
 extends Node3D
 ## District workday: supply chain and outdoor civic staff on existing sites.
-## Far workers have only a schedule. Up to four workers and two market customers animate nearby.
+## Far workers have only a schedule. The same four nearby people can work or shop.
 signal market_docket_changed
 
 const Customers := preload("res://game/yozgand/panj_market_customers.gd")
@@ -188,7 +188,6 @@ func _physics_process(delta: float) -> void:
 	if not is_instance_valid(player): return
 	var tick: bool = session.active() and not session.visit_controls.menu_open and not session._app_paused and session._app_focused
 	if not tick:
-		market_customers.pause()
 		for body in workers.values():
 			body.set_physics_process(false)
 		_clear_advertised()
@@ -218,15 +217,39 @@ func _physics_process(delta: float) -> void:
 		var pts: PackedVector3Array = anchors[role]
 		var dist := player.global_position.distance_squared_to(pts[1])
 		var body := workers.get(role) as Worker
+		var on_break := market_customers.owns(role)
+		if is_instance_valid(body) and on_break:
+			# Track the actor rather than the desk she left; a player can walk
+			# beside the same person from work to the market and back.
+			var actor_dist := player.global_position.distance_squared_to(body.global_position)
+			if dist > OUT_RANGE * OUT_RANGE and actor_dist > OUT_RANGE * OUT_RANGE and (actor_dist > 80.0*80.0 or not _watched(body.global_position)):
+				market_customers.release(role)
+			else:
+				body.set_physics_process(true)
+				continue
 		if is_instance_valid(body) and dist > OUT_RANGE * OUT_RANGE:
 			workers.erase(role)
 			body.queue_free()
 			continue
 		var duty: StringName = state[role]
 		var target: Vector3 = pts[Day.post(state, role)]
+		if role == Day.BUS_DISPATCHER and duty == &"taxi_shift":
+			if is_instance_valid(body):
+				# Keep the same watched pedestrian all the way to the gate.
+				# Only release the lease at the ordinary offscreen departure.
+				body.set_physics_process(true)
+				body.take_post(duty, target)
+				if body.route.is_empty() and dist > 9.0*9.0 and not _watched(body.global_position):
+					workers.erase(role)
+					body.queue_free()
+			continue
 		if not is_instance_valid(body):
-			if duty != &"off_shift" and dist < best_gap and _would_fit(target):
-				best_gap = dist
+			if role == Day.BUS_DISPATCHER and clock.dispatcher_present(): continue
+			# A market visitor can see the pharmacy/shop/hospital approach.
+			# Keep the old radius everywhere else, and the same four-body cap.
+			var eligible_dist := market_customers.staff_distance(role,dist,self)
+			if duty != &"off_shift" and eligible_dist < best_gap and _would_fit(target):
+				best_gap = eligible_dist
 				best_new = role
 				best_target = target
 			continue
@@ -242,9 +265,10 @@ func _physics_process(delta: float) -> void:
 		var created := _near_worker(best_new, best_target)
 		if is_instance_valid(created):
 			workers[best_new] = created
+			if best_new == Day.BUS_DISPATCHER: clock.set_dispatcher_body(created)
 			created.take_post(state[best_new], best_target)
 
-	market_customers.step(self,LOOKUP_INTERVAL,not best_new.is_empty() and workers.size()<MAX_LOCAL_WORKERS)
+	market_customers.step(self,LOOKUP_INTERVAL)
 
 func _can_use_desk() -> bool:
 	var c: Control = session.visit_controls
@@ -386,14 +410,12 @@ func _near_worker(role: StringName, goal: Vector3) -> Worker:
 		&"seller":
 			w.actor_id = "panj_bazaar_seller"
 			w.display_name = "Фурӯшандаи бозор"
-		&"panj_shopper_1", &"panj_shopper_2":
-			w.actor_id=String(role)
-			w.display_name="Харидори бозор"
 		_:
 			w.actor_id = String(role)
 			w.display_name = String(Day.SERVICES[role][2])
 	w.set_meta(&"district_job", role)
-	w.model_index = 0 if role==&"panj_shopper_2" else 4 # Both skins already ship in Solo.
+	w.model_index = 4
+	if role == Day.BUS_DISPATCHER: w.model_index = Day.BUS_DISPATCHER_MODEL
 	w.water_height = func(_x: float, _z: float) -> float: return -INF
 	w.water_bed_height = ground
 	w.position = to_local(feet+Vector3.UP*0.035)

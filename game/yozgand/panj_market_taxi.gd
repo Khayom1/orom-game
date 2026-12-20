@@ -6,7 +6,6 @@ const Rural:=preload("res://game/rural_layout.gd")
 const Day:=preload("res://game/yozgand/market_day.gd")
 const Driver:=preload("res://game/character_visual.gd")
 const MODEL:="opel_astra_g"
-const INTERVAL:=120 # district minutes; one minute here is one real second
 const MAX_SPEED:=3.35
 const ACCEL:=1.25
 const BRAKE:=2.6
@@ -89,12 +88,7 @@ func _clear(pose:Transform3D)->bool:
 	return town.get_world_3d().direct_space_state.intersect_shape(_probe,1).is_empty()
 
 func _service_window(minute:int)->Vector2i:
-	var shift:=Day.at(minute)
-	var first:int=shift.open
-	var m:int=shift.minute
-	if m<first or m>=Day.CLOSE: return Vector2i(-1,0)
-	var wave:=floori(float(m-first)/INTERVAL)
-	return Vector2i(int(shift.day)*1440+first+wave*INTERVAL,(m-first)%INTERVAL)
+	return Day.taxi_service_window(minute)
 
 func _physics_process(dt:float)->void:
 	if not is_instance_valid(visit) or not is_instance_valid(town) or not visit.active():return
@@ -108,6 +102,13 @@ func _physics_process(dt:float)->void:
 			_release()
 		elif is_instance_valid(body):
 			var range_to_taxi:float=visit.visitor.global_position.distance_to(body.global_position)
+			# Finish a delayed live loop even after closing. A parked taxi
+			# only streams out of view; never pop out beside a waiting player.
+			if not _in_service and _service_window(clock.now()).x<0 and range_to_taxi>19.:
+				var director:Node=visit.world.get_node_or_null("DistrictMarketLife")
+				if not is_instance_valid(director) or not director._watched(body.global_position):
+					_release()
+					return
 			if range_to_taxi<19. and not _detail:_set_model(true)
 			elif range_to_taxi>26. and _detail:_set_model(false)
 		elif not is_instance_valid(body) and dist<CLOSE_RAD:
@@ -154,7 +155,7 @@ func _physics_process(dt:float)->void:
 		else:_in_service=false
 
 func _mount(w:Vector2i)->void:
-	if visit.fleet.visual==null:return
+	if visit.fleet.visual==null or clock.dispatcher_present():return
 	# Resolve the coarse schedule when far away; never jump a visible taxi forward
 	# because it spent time waiting for the player, a shopper, or another vehicle.
 	var age:=float(w.y)
@@ -181,10 +182,18 @@ func _mount(w:Vector2i)->void:
 	if not _set_model(visit.visitor.global_position.distance_to(body.global_position)<19.):
 		_release()
 		return
-	driver=Driver.new();driver.name="SeatedTaxiDriver";driver.model_index=4
+	driver=Driver.new();driver.name="BusDispatcher";driver.model_index=Day.BUS_DISPATCHER_MODEL
+	driver.set_meta(&"actor_id",Day.BUS_DISPATCHER)
+	driver.set_meta(&"district_job",Day.BUS_DISPATCHER)
+	driver.set_meta(&"market_duty",&"taxi_shift")
 	driver.position=Vector3(-.36,.446,.005)+Vector3(0,-.51,-.46)
 	driver.rotation.y=PI
-	body.add_child(driver);driver.set_instant_vehicle_pose(true,true)
+	body.add_child(driver)
+	if not driver.ready_for_animation:
+		_release()
+		return
+	driver.set_instant_vehicle_pose(true,true)
+	clock.set_dispatcher_body(driver)
 	var roof:=MeshInstance3D.new();roof.name="TaxiSign"
 	var box:=BoxMesh.new();box.size=Vector3(.48,.15,.18);roof.mesh=box
 	var tint:=StandardMaterial3D.new();tint.albedo_color=Color("#d5ac43");tint.roughness=.72

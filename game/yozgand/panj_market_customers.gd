@@ -1,15 +1,26 @@
 extends RefCounted
-## Solo-only, bounded street-level transactions; no wallet writes, no path warps.
-const IDS := [&"panj_shopper_1", &"panj_shopper_2"]
+## Existing civic staff take staggered breaks via the authored public walks.
+## A shopper row borrows the district worker; it never spawns or owns a body.
+const Day := preload("res://game/yozgand/market_day.gd")
+const ROLES := [&"panj_grocery_clerk", &"panj_pharmacy_assistant", &"panj_hospital_orderly"]
+const STARTS := [545,553,589]
 const SERVICE := Vector3(-.04,0,2.55)
-const IN_RADIUS := 35.
-const OUT_RADIUS := 50.
+const DAY_PARTS := [0,240]
+const BREAK_WINDOW := 72
+const MAX_CUSTOMERS := 2
+const PLAIN_DUTY := &"market_break"
+# The original public walk links: the hospital, pharmacy and grocery join
+# (280,1483), then the central spine at (280,1495.25). Small opposing lane
+# offsets leave clearance for another pedestrian across the junction.
+const CONNECTORS := [
+	Vector3(295.,0.,1483.90), Vector3(269.75,0.,1482.30), Vector3(255.,0.,1482.95)
+]
 var shoppers := {}
 var fifo: Array[int] = []
 var sales := 0
-var sold := [0,0]
-var rest := [0.,2.2]
+var sold := [0,0,0]
 var serving := -1
+var _used_slots := [-1,-1,-1]
 var _parcel_mesh: ArrayMesh
 
 # The hand owns the handle position, while gravity keeps the purchase below
@@ -23,10 +34,22 @@ class HeldParcel extends BoneAttachment3D:
 		var hand: Vector3=rig.global_transform * rig.get_bone_global_pose(bone).origin
 		paper.global_transform=Transform3D(Basis(Vector3.UP,rig.global_rotation.y),hand)
 
-func pause() -> void:
-	for row: Dictionary in shoppers.values():
-		var b: CharacterBody3D = row.body
-		if is_instance_valid(b): b.set_physics_process(false)
+func owns(role: StringName) -> bool:
+	return shoppers.has(ROLES.find(role))
+
+func release(role: StringName) -> void:
+	var i:=ROLES.find(role)
+	if not shoppers.has(i): return
+	fifo.erase(i)
+	if serving==i: serving=-1
+	shoppers.erase(i)
+
+func staff_distance(role: StringName, dist: float, d: Node3D) -> float:
+	if role not in ROLES or dist > 51.*51.: return dist
+	var panj:Node3D=d.land.panj
+	if not is_instance_valid(panj) or not panj.built: return dist
+	var site:=panj.art.get("bazaar") as Node3D
+	return minf(dist,39.95*39.95) if is_instance_valid(site) and d.player.global_position.distance_squared_to(site.global_position)<34.*34. else dist
 
 func _motion(b: CharacterBody3D, kind: StringName, look: Vector3 = Vector3.INF) -> void:
 	if is_instance_valid(b.avatar) and b.avatar.has_method("set_market_activity"):
@@ -36,92 +59,127 @@ func _motion(b: CharacterBody3D, kind: StringName, look: Vector3 = Vector3.INF) 
 		if Vector2(offset.x,offset.z).length_squared() > .005:
 			b.facing = lerp_angle(b.facing,atan2(-offset.x,-offset.z),.56)
 
-func _walk(b: CharacterBody3D,site: Node3D,at: Vector3,phase: StringName) -> void:
+func _show_work_kit(b: CharacterBody3D,show: bool) -> void:
+	var kit:=b.get_node_or_null("PanjShiftKit")
+	if is_instance_valid(kit) and is_instance_valid(kit.item):
+		kit.item.visible=show
+
+func _walk(b: CharacterBody3D,goal: Vector3,phase: StringName) -> void:
 	b.set_meta(&"market_phase",phase)
-	b.take_post(phase,site.to_global(at))
+	b.take_post(PLAIN_DUTY,goal)
 
-func _at(b: CharacterBody3D,site: Node3D,p: Vector3) -> bool:
-	var delta := site.to_local(b.global_position)-p
-	return b.route.is_empty() and Vector2(delta.x,delta.z).length()<.46 and absf(delta.y)<.6 and b.is_on_floor()
+func _at(b: CharacterBody3D,p: Vector3) -> bool:
+	var delta := b.global_position-p
+	return b.route.is_empty() and Vector2(delta.x,delta.z).length()<.54 and absf(delta.y)<.6 and b.is_on_floor()
 
-func _entry(i: int) -> Vector3: return Vector3(-.80 if i==0 else .82,0,-8.24)
-func _front(i: int) -> Vector3: return Vector3(-1.0 if i==0 else .72,0,8.65)
-func _browse(i: int) -> Vector3: return Vector3(-3.58 if i==0 else 3.82,0,.89)
+func _slot(i: int,shift: Dictionary) -> int:
+	var minute:=int(shift.get("minute",0))
+	for j in DAY_PARTS.size():
+		var start:=int(STARTS[i])+int(DAY_PARTS[j])
+		if minute>=start and minute<start+BREAK_WINDOW: return int(shift.day)*DAY_PARTS.size()+j
+	return -1
 
-func _leave(i: int,row: Dictionary) -> void:
+func _lane(i: int) -> float: return 1.0 if i==0 else (-1.05 if i==1 else -.85)
+func _browse(i: int) -> Vector3: return Vector3(3.82 if i==0 else -3.58,0,.89)
+
+func _path(d: Node3D,panj: Node3D,site: Node3D,i: int) -> PackedVector3Array:
+	var result:=PackedVector3Array()
+	var sx:=280.+_lane(i)
+	var first: Vector3=CONNECTORS[i]
+	# No target in the carriageway. Between the two sides of the fork a
+	# pedestrian may wait/detour naturally without trying to enter a taxi.
+	for legacy:Vector3 in [first,Vector3(sx,0.,first.z),Vector3(sx,0.,1491.8),Vector3(sx,0.,1503.8)]:
+		var p:=panj.to_global(legacy-Vector3(280.,0.,1572.))
+		p.y=d.ground(p.x,p.z)
+		result.append(p)
+	result.append(site.to_global(Vector3(_lane(i),0,-8.24)))
+	return result
+
+func _begin_return(i: int,row: Dictionary,inside: bool) -> void:
 	fifo.erase(i)
 	if serving==i: serving=-1
-	row.dwell=0.
-	# First regain the clear cross aisle if leaving directly from a stall.
-	row.phase=&"exit_aisle" if row.phase in [&"study",&"to_goods"] else &"exit_front"
+	if inside:
+		row.phase=&"leave_aisle"
+	else:
+		row.phase=&"commute_home"
+		# If closing caught this person in the street, reverse from the
+		# last waypoint actually reached, not from the far market gate.
+		row.waypoint=maxi(0,int(row.waypoint)-1)
 
-func _clear(i: int,row: Dictionary) -> void:
-	fifo.erase(i)
-	if serving==i: serving=-1
-	if is_instance_valid(row.body): row.body.queue_free()
-	shoppers.erase(i)
+func _shopper_at_work(b:CharacterBody3D,posts:PackedVector3Array) -> bool:
+	for p:Vector3 in posts:
+		if _at(b,p): return true
+	return false
 
-func step(d: Node3D, dt: float, prefer_staff: bool) -> void:
+func step(d: Node3D, dt: float) -> void:
 	var panj: Node3D=d.land.panj
 	if not is_instance_valid(panj) or not panj.built or not panj.art.has("bazaar"): return
 	var site: Node3D=panj.art["bazaar"]
 	var near:float=d.player.global_position.distance_squared_to(site.global_position)
 	var seller: CharacterBody3D=d.workers.get(&"seller") as CharacterBody3D
-	if near>OUT_RADIUS*OUT_RADIUS:
-		for i:int in shoppers.keys():_clear(i,shoppers[i])
-		rest=[0.,2.2]
-		return
 	var open:bool=d.state.get("stall_open",false)
-	var spawned:=false
 	if is_instance_valid(seller) and serving<0 and seller.get_meta(&"market_phase",&"")==&"serve":
 		seller.set_meta(&"market_phase",&"")
 		_motion(seller,&"")
-	for i in 2:
-		var entry:=_entry(i)
-		var front:=_front(i)
-		var browse:=_browse(i)
+	for i in ROLES.size():
+		var role: StringName=ROLES[i]
+		var b:CharacterBody3D=d.workers.get(role) as CharacterBody3D
+		if not is_instance_valid(b):
+			release(role)
+			continue
 		if not shoppers.has(i):
-			rest[i]=maxf(0.,rest[i]-dt)
-			if not open or not is_instance_valid(seller) or near>IN_RADIUS*IN_RADIUS or rest[i]>0. or spawned or prefer_staff: continue
-			var b: CharacterBody3D=d._near_worker(IDS[i],site.to_global(entry))
-			if not is_instance_valid(b): continue
-			shoppers[i]={"body":b,"phase":&"enter","dwell":0.,"parcel":null,"bought":false}
-			spawned=true
+			var slot:=_slot(i,d.state)
+			if slot<0 or _used_slots[i]>=slot or not open or not is_instance_valid(seller) or near>46.*46. or shoppers.size()>=MAX_CUSTOMERS: continue
+			if d.state[role] in [&"off_shift",&"handover"] or not _shopper_at_work(b,d.anchors[role]): continue
+			_used_slots[i]=slot
+			_show_work_kit(b,false)
+			shoppers[i]={"body":b,"phase":&"to_market","dwell":0.,"parcel":null,"bought":false,
+				"path":_path(d,panj,site,i),"waypoint":0,"work_post":b.destination}
 		var row:Dictionary=shoppers[i]
-		var b:CharacterBody3D=row.body
-		b.set_physics_process(true)
-		if (not open or not is_instance_valid(seller)) and row.phase not in [&"exit_aisle",&"exit_front",&"gone"]:
-			_leave(i,row)
-		var aisle:=Vector3(-.77 if i==0 else .77,0,.30)
+		if row.body!=b:
+			# A released/evicted actor cannot sell through its former body.
+			release(role)
+			continue
+		var walk:PackedVector3Array=row.path
+		var aisle:=site.to_global(Vector3(_lane(i),0,.30))
+		var browse:=site.to_global(_browse(i))
+		if (not open or d.state[role] in [&"off_shift",&"handover"]) and row.phase in [&"to_market",&"enter",&"to_goods",&"study",&"line",&"exchange"]:
+			_begin_return(i,row,row.phase!=&"to_market")
 		match row.phase:
+			&"to_market":
+				_motion(b,&"")
+				var target:=walk[row.waypoint]
+				_walk(b,target,&"to_market")
+				if _at(b,target):
+					row.waypoint+=1
+					if row.waypoint>=walk.size():row.phase=&"enter"
 			&"enter":
-				_walk(b,site,aisle,&"enter")
-				if _at(b,site,aisle): row.phase=&"to_goods"
+				_walk(b,aisle,&"enter")
+				if _at(b,aisle): row.phase=&"to_goods"
 			&"to_goods":
-				_walk(b,site,browse,&"browse")
-				if _at(b,site,browse):
+				_walk(b,browse,&"browse")
+				if _at(b,browse):
 					row.phase=&"study"; row.dwell=2.4 if i==0 else 3.1
 			&"study":
-				_motion(b,&"browse",site.to_global(browse+Vector3(0,1.,1.5)))
+				_motion(b,&"browse",site.to_global(_browse(i)+Vector3(0,1.,1.5)))
 				row.dwell-=dt
 				if row.dwell<=0.:
 					fifo.append(i);row.phase=&"line"
 					_motion(b,&"")
 			&"line":
 				var idx:=fifo.find(i)
-				var queue_point:=SERVICE if idx==0 else SERVICE-Vector3(.82,0,1.49)
-				_walk(b,site,queue_point,&"queue")
-				if _at(b,site,queue_point):
-					var eye:=seller.global_position+Vector3.UP*1.36
-					_motion(b,&"wait",eye)
-					# Only the actual clerk, at the actual staffed counter,
-					# can begin a sale. An occupied lane leaves the queue intact.
+				var queue_point:=site.to_global(SERVICE if idx==0 else SERVICE-Vector3(.82,0,1.49))
+				_walk(b,queue_point,&"queue")
+				if _at(b,queue_point) and is_instance_valid(seller):
+					_motion(b,&"wait",seller.global_position+Vector3.UP*1.36)
+					# Only the actual clerk at the actual staffed counter
+					# can begin a sale; the player's invoice is independent.
 					var seller_at:Vector3=d.anchors[&"seller"][2]
 					var gap:=b.global_position.distance_to(seller.global_position)
 					if idx==0 and serving<0 and gap<1.54 and seller.route.is_empty() and seller.global_position.distance_to(seller_at)<.48:
 						serving=i;row.phase=&"exchange";row.dwell=1.9
 			&"exchange":
-				if seller.global_position.distance_to(b.global_position)>1.60 or not seller.route.is_empty():
+				if not is_instance_valid(seller) or seller.global_position.distance_to(b.global_position)>1.60 or not seller.route.is_empty():
 					row.phase=&"line";serving=-1;_motion(b,&"");continue
 				var meet:=b.global_position.lerp(seller.global_position,.50)+Vector3.UP*1.03
 				b.set_meta(&"market_phase",&"exchange")
@@ -130,33 +188,27 @@ func step(d: Node3D, dt: float, prefer_staff: bool) -> void:
 				row.dwell-=dt
 				if row.dwell<=0.:
 					sales+=1;sold[i]+=1;row.bought=true
-					_add_parcel(row,b);_motion(b,&"");_motion(seller,&"")
-					_leave(i,row)
-			&"exit_aisle":
-				_motion(b,&"");_walk(b,site,aisle,&"depart")
-				if _at(b,site,aisle):row.phase=&"exit_front"
-			&"exit_front":
-				_motion(b,&"carry_bag" if row.bought else &"");_walk(b,site,front,&"depart")
-				if _at(b,site,front):
-					row.phase=&"gone"; row.dwell=16.+i*5.
-			&"gone":
-				# Walk beyond the pedestrian entrance before leaving simulation;
-				# never delete an actor beside the observer or during a visible sale.
-				var outside:=Vector3(-3. if i==0 else 3.,0,12.)
-				_walk(b,site,outside,&"depart")
-				row.dwell-=dt
-				if row.dwell<=0. and _at(b,site,outside):
-					if not d._watched(b.global_position) and b.global_position.distance_squared_to(d.player.global_position)>9.0:
-						_clear(i,row); rest[i]=9.+i*4.
-					elif open and is_instance_valid(seller):
-						# Watched pedestrians return along the existing walkway,
-						# not a teleport to the opposite side of the market.
-						# Keep the existing bag in view on the next visit; a second
-						# purchase adds to it rather than replacing it in midair.
-						row.bought=false;row.phase=&"return_front";_motion(b,&"carry_bag" if is_instance_valid(row.parcel) else &"")
-			&"return_front":
-				_walk(b,site,front,&"enter")
-				if _at(b,site,front):row.phase=&"enter"
+					_add_parcel(row,b);_motion(seller,&"")
+					_begin_return(i,row,true)
+			&"leave_aisle":
+				_motion(b,&"carry_bag" if row.bought else &"")
+				_walk(b,aisle,&"depart")
+				if _at(b,aisle):row.phase=&"commute_home";row.waypoint=walk.size()-1
+			&"commute_home":
+				_walk(b,walk[row.waypoint],&"return_to_work")
+				if _at(b,walk[row.waypoint]):
+					row.waypoint-=1
+					if row.waypoint<0:row.phase=&"stash_purchase"
+			&"stash_purchase":
+				var post:Vector3=row.work_post
+				_walk(b,post,&"return_to_work")
+				if _at(b,post):
+					# Bag disappears at the existing workplace only, after transit.
+					if is_instance_valid(row.parcel): row.parcel.queue_free()
+					_motion(b,&"")
+					_show_work_kit(b,true)
+					b.remove_meta(&"market_phase")
+					release(role)
 
 func _add_parcel(row: Dictionary,b: CharacterBody3D) -> void:
 	if is_instance_valid(row.parcel) or not is_instance_valid(b.avatar): return
