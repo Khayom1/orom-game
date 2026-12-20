@@ -1,0 +1,111 @@
+extends CharacterBody3D
+## Visible civilian locomotion. Targets are checked against the real game
+## surfaces at the site, and motion goes through the same solid layer as players.
+const Art:=preload("res://game/people/people_art.gd")
+var person:Dictionary
+var site:=""
+var activity:=""
+var road:=PackedVector3Array()
+var foot_index:=0
+var direction:=1
+var reached:=0
+var y_face:=0.
+var standing:=0.
+var hold:=0.
+var speaking:=0.
+var phase:=0.
+var distance_walked:=0.
+var last_at:=Vector3.ZERO
+var art_pool:RefCounted
+var body_art:Node3D
+var mesh:MeshInstance3D
+var anim:AnimationPlayer
+var current_clip:=""
+var is_near:=false
+var capsule:CollisionShape3D
+var speed:=1.05
+var retiring:=false
+var shape_clear:=true
+var step_count:=0
+var lod_time:=0.
+var wait_time:=0.
+var blocked_ticks:=0
+func setup(row:Dictionary,which:String,action:String,route:PackedVector3Array,owner_art:RefCounted)->void:
+	person=row;site=which;activity=action;art_pool=owner_art;road=route
+	name=String(row.id).validate_node_name()
+	set_meta(&"district_resident",row.id);set_meta(&"display_name",row.name);set_meta(&"address",row.address)
+	set_meta(&"activity",action);set_meta(&"site",which)
+	floor_snap_length=.43;floor_max_angle=deg_to_rad(46.);floor_stop_on_slope=true
+	collision_layer=4;collision_mask=1|2|4|16;motion_mode=CharacterBody3D.MOTION_MODE_GROUNDED
+	var height:=1.7
+	if row.category=="student":height=1.22+(int(row.age)-7)*.045
+	if row.category=="elder":height=1.59
+	var form:=CapsuleShape3D.new();form.radius=.255 if row.category=="student" else .285;form.height=height
+	capsule=CollisionShape3D.new();capsule.shape=form;capsule.position.y=height*.5;add_child(capsule)
+	phase=float(posmod(String(row.id).hash(),997))/997.
+	speed=(.80 if row.category=="elder" else 1.12)+phase*.14
+	standing=phase*1.3
+func update_art(near:bool)->bool:
+	if is_instance_valid(body_art) and near==is_near:return true
+	var sc:PackedScene=art_pool.get_scene(person.art,near)
+	if sc==null:return false
+	var next:=sc.instantiate() as Node3D
+	var mesh0:MeshInstance3D=next.find_children("*","MeshInstance3D",true,false)[0]
+	var ap:AnimationPlayer=next.find_children("*","AnimationPlayer",true,false)[0]
+	if body_art:remove_child(body_art);body_art.free()
+	body_art=next;mesh=mesh0;anim=ap;is_near=near;current_clip=""
+	Art.tint(mesh,person)
+	var s:=Art.adult_scale(person);body_art.scale=Vector3.ONE*s;body_art.rotation.y=y_face
+	add_child(body_art);ap.callback_mode_process=AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
+	_play(false);ap.advance(phase*.73)
+	return true
+func _play(moving:bool)->void:
+	if not anim:return
+	var clip:="walk" if moving else "idle"
+	if clip!=current_clip:
+		var a:=anim.get_animation(clip);if a:a.loop_mode=Animation.LOOP_LINEAR
+		anim.play(clip,.19,1. if not moving else clampf(Vector2(velocity.x,velocity.z).length()/1.12,.55,1.22))
+		current_clip=clip
+func reassign(next_activity:String,new_path:PackedVector3Array)->void:
+	if road==new_path and activity==next_activity:return
+	activity=next_activity;set_meta(&"activity",activity)
+	road=new_path;var best:=INF;foot_index=0
+	for n in road.size():
+		var d:=global_position.distance_squared_to(road[n]);if d<best:best=d;foot_index=n
+	direction=1;standing=0.;wait_time=0.
+func face_listener(listener:Vector3)->void:
+	var v:=listener-global_position
+	if v.length_squared()>.01:y_face=atan2(v.x,v.z)
+	speaking=2.5
+func _physics_process(dt:float)->void:
+	if not body_art:return
+	var old:=global_position
+	standing=maxf(standing-dt,0.);speaking=maxf(speaking-dt,0.);lod_time+=dt
+	var hv:=Vector2.ZERO
+	if not road.is_empty() and standing<=0. and speaking<=0.:
+		var dest:=road[foot_index];var d:=Vector2(dest.x-old.x,dest.z-old.z)
+		if d.length()<=.20:
+			reached+=1
+			if road.size()>1:
+				if foot_index<=0:direction=1
+				elif foot_index>=road.size()-1:direction=-1
+				foot_index=clampi(foot_index+direction,0,road.size()-1)
+			standing=(1.6+phase*1.8) if foot_index>0 and foot_index<road.size()-1 else (2.8+phase*2.9)
+		else:
+			hv=d.normalized()*minf(speed,d.length()/maxf(dt,.001))
+			y_face=lerp_angle(y_face,atan2(hv.x,hv.y),1.-exp(-5.8*dt))
+	velocity.x=move_toward(velocity.x,hv.x,3.7*dt);velocity.z=move_toward(velocity.z,hv.y,3.7*dt)
+	velocity.y=-.08 if is_on_floor() else maxf(-12.,velocity.y-12.*dt)
+	move_and_slide()
+	var traveled:=Vector2(global_position.x-old.x,global_position.z-old.z).length()
+	distance_walked+=traveled
+	if hv.length_squared()>.25 and traveled<.006 and is_on_floor():wait_time+=dt
+	else:wait_time=0.
+	if wait_time>1.6:
+		# People do not push through a jam or slide forever toward a wall.
+		direction=-direction;foot_index=clampi(foot_index+direction,0,road.size()-1)
+		standing=.7+phase*.7;wait_time=0.;blocked_ticks+=1
+	body_art.rotation.y=y_face
+	_play(traveled>dt*.20)
+	var interval:=1./30. if is_near else 1./15.
+	if lod_time>=interval:anim.advance(lod_time);lod_time=0.

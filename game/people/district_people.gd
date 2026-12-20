@@ -1,0 +1,202 @@
+extends Node3D
+## Anchored game residents, independent of the existing market/taxi workers.
+## A timetable does not make 159 full rigs run. Far/unbuilt destinations have
+## no nodes, walkers use actual collider support, lessons use 24 measured chairs.
+const Calendar:=preload("res://game/people/district_schedule.gd")
+const Actor:=preload("res://game/people/district_actor.gd")
+const Pool:=preload("res://game/people/people_art.gd")
+const Room:=preload("res://game/people/school_room.gd")
+const Speech:=preload("res://game/people/people_speech.gd")
+const Civic:=preload("res://game/yozgand/civic.json")
+const Houses:=preload("res://world/yozgand/family_sites.json")
+const IN_M:=39.
+const OUT_M:=53.
+const WALKERS:=7
+const INTERVAL:=.29
+var session:CanvasLayer
+var land:Node3D
+var player:CharacterBody3D
+var clock_source:Callable
+var rows:={}
+var duties:={}
+var landmarks:={}
+var walkers:={}
+var ground_cache:={}
+var stamp:=-1
+var sites_epoch:=0
+var cached_epoch:=-1
+var step:=0.
+var pool:=Pool.new()
+var classroom:Node3D
+var speech:Node
+var last_candidates:=0
+var bodies_mounted:=0
+var _shape:=CapsuleShape3D.new()
+var _panj_seen:=false
+var frozen:=false
+var _swaps:=0
+func setup(s:CanvasLayer,clock:Callable)->void:
+	session=s;land=s.world;player=s.visitor;clock_source=clock
+	_shape.height=1.73;_shape.radius=.28
+	for entry:Dictionary in Calendar.PEOPLE.data:rows[entry.id]=entry
+	rows[Calendar.RECEPTION.id]=Calendar.RECEPTION
+	for entry:Dictionary in Civic.data:
+		var p:=Vector2(entry.gate[0],entry.gate[1]);var q:=Vector2(entry.join[0],entry.join[1])
+		landmarks["y_"+String(entry.id)]=[Vector3(p.x,0,p.y),Vector3(q.x,0,q.y)]
+	for h:Dictionary in Houses.data.placements:
+		var p:=Vector2(h.gate_xz[0],h.gate_xz[1]);var q:=Vector2(h.road_join_xz[0],h.road_join_xz[1])
+		landmarks["home_%d"%int(h.address)]=[Vector3(p.x,0,p.y),Vector3(q.x,0,q.y)]
+	speech=Speech.new();speech.name="LocalConversation";add_child(speech);speech.setup(self)
+func _anchors()->void:
+	var town:Node3D=land.get("panj")
+	if not is_instance_valid(town) or not town.built or _panj_seen:return
+	for tag:String in ["school","shop","public_reception","hospital","bazaar","pharmacy"]:
+		var site:Node3D=town.art.get(tag);if not site:continue
+		var key:="panj_reception" if tag=="public_reception" else "panj_"+tag
+		var gate:Vector3=town.gates[tag]
+		var dir:=gate-site.global_position;dir.y=0.;dir=dir.normalized()
+		landmarks[key]=[gate,gate+dir*5.4]
+		if tag=="school":
+			classroom=Room.new();classroom.name="PanjClassroom";add_child(classroom);classroom.configure(site,pool)
+	_panj_seen=true;sites_epoch+=1
+func foot(p:Vector3)->Vector3:
+	var k:=Vector2i(roundi(p.x*80.),roundi(p.z*80.))
+	if ground_cache.has(k):return ground_cache[k]
+	var y:float=land.visit_floor_at(p.x,p.z)
+	var v:=Vector3(p.x,y,p.z)
+	if not land.valid_visit_position(v):return Vector3.INF
+	var q:=PhysicsRayQueryParameters3D.create(v+Vector3.UP*.70,v-Vector3.UP*.75,1)
+	var hit:=get_world_3d().direct_space_state.intersect_ray(q)
+	if hit.is_empty() or hit.normal.y<.79 or absf(float(hit.position.y)-y)>.45:return Vector3.INF
+	var out:Vector3=hit.position
+	ground_cache[k]=out;return out
+func free_at(v:Vector3)->bool:
+	if not v.is_finite():return false
+	var q:=PhysicsShapeQueryParameters3D.new();q.shape=_shape;q.collision_mask=1|2|4|16
+	q.transform=Transform3D(Basis.IDENTITY,v+Vector3.UP*.908)
+	return get_world_3d().direct_space_state.intersect_shape(q,1).is_empty()
+func _route(p:Dictionary,d:Dictionary)->PackedVector3Array:
+	var site:String=d.site;var marker:Array=landmarks[site]
+	var a:Vector3=marker[0];var b:Vector3=marker[1];var forward:=b-a;forward.y=0
+	forward=forward.normalized()
+	var side:=Vector3(-forward.z,0,forward.x)
+	var points:Array[Vector3]=[];var lane:=int(d.lane)
+	if site=="panj_school" and is_instance_valid(classroom):
+		var school:Node3D=classroom.school
+		if d.activity=="teach" and lane==0:
+			for local:Vector3 in [Vector3(5.3,0,.75),Vector3(5.65,0,.05),Vector3(5.85,0,.95)]:
+				points.append(school.to_global(local))
+		elif d.activity=="teach" or d.activity=="school_break":
+			points.assign([school.to_global(Vector3(-2.5-float(lane%2)*1.6,0,7.2)),school.to_global(Vector3(-2.5-float(lane%2)*1.6,0,10.35))])
+		else:
+			var dx:=(-1. if lane%2==0 else 1.)*(2.7+float(lane%3)*1.55)
+			var dz:=7.1+float(floori(float(lane)/6.))*1.8
+			# Schoolyard side rather than the through road or the door center.
+			points.assign([school.to_global(Vector3(dx,0,dz)),school.to_global(Vector3(dx+(.7 if dx>0 else -.7),0,dz+1.25)),school.to_global(Vector3(dx,0,dz+2.1))])
+	elif site.begins_with("home_"):
+		var band:=float(posmod(String(p.id).hash(),5)-2)*.67
+		var gate:=a+forward*.40+side*band
+		points.assign([gate,gate+side*(1.15 if band>=0 else -1.15),gate+forward*.38])
+	else:
+		var signed_lane:=(1. if lane%2==0 else -1.)*(.58+float(lane%3)*.34)
+		var gate:=a+side*signed_lane+forward*.44
+		points.assign([gate,gate+forward*1.65,gate+forward*3.1])
+	var path:=PackedVector3Array()
+	for raw:Vector3 in points:
+		var legal:=foot(raw)
+		if legal.is_finite():path.append(legal)
+	return path
+func _physics_process(dt:float)->void:
+	if not is_instance_valid(player) or not clock_source.is_valid():return
+	var enabled:bool=session.active() and not session.visit_controls.menu_open and not session._app_paused and session._app_focused
+	if not enabled:
+		if not frozen:
+			for a:CharacterBody3D in walkers.values():a.set_physics_process(false)
+			speech.pause();frozen=true
+		return
+	if frozen:
+		for a:CharacterBody3D in walkers.values():a.set_physics_process(true)
+		frozen=false
+	step-=dt;if step>0.:return
+	step=INTERVAL;_anchors()
+	var minute:=floori(float(clock_source.call()));if minute<0:return
+	if minute!=stamp or cached_epoch!=sites_epoch:
+		stamp=minute;cached_epoch=sites_epoch;duties.clear()
+		for p:Dictionary in rows.values():duties[p.id]=Calendar.at(p,stamp)
+	var available:={};var here:=player.global_position
+	for tag:String in landmarks:
+		var c:Vector3=landmarks[tag][0]
+		if Vector2(c.x-here.x,c.z-here.z).length_squared()<(OUT_M+15.)*(OUT_M+15.):available[tag]=true
+	var class_rows:=[];var candidates:=[]
+	for p:Dictionary in rows.values():
+		var d:Dictionary=duties[p.id];if not available.has(d.site):continue
+		if d.activity=="class":
+			class_rows.append(p);continue
+		var gap:float
+		# y is filled from the real terrain for village anchors.
+		var c:Vector3=landmarks[d.site][0]
+		gap=Vector2(c.x-here.x,c.z-here.z).length_squared()
+		if gap<IN_M*IN_M:candidates.append([gap+float(posmod(String(p.id).hash(),300))*.002, p.id])
+	candidates.sort_custom(func(a:Array,b:Array)->bool:return a[0]<b[0])
+	last_candidates=candidates.size()
+	for id:String in walkers.keys():
+		var actor:CharacterBody3D=walkers[id];var d:Dictionary=duties[id]
+		if actor.global_position.distance_squared_to(here)>OUT_M*OUT_M:
+			_remove(id);continue
+		if actor.site!=d.site or d.activity=="class":
+			# Visible shifts end by returning to the threshold. Once the viewer
+			# looks away the seat may take ownership; never teleport this body.
+			if not actor.retiring:
+				actor.retiring=true
+				actor.reassign("departure",PackedVector3Array([actor.road[0]]))
+			if not _watched(actor.global_position) and here.distance_squared_to(actor.global_position)>6.25:_remove(id)
+		elif actor.activity!=d.activity or actor.retiring:
+			actor.retiring=false;actor.reassign(d.activity,_route(rows[id],d))
+		else:
+			var needs_near:=actor.global_position.distance_squared_to(here)<(13.*13. if actor.is_near else 9.*9.)
+			if actor.is_near!=needs_near and _swaps==0:
+				if actor.update_art(needs_near):_swaps=1
+	_swaps=0
+	if walkers.size()>=WALKERS:
+		# A compact town has overlapping stream radii. Retain watched nearby
+		# pedestrians but don't let seven distant bystanders starve a next-door
+		# reception desk. Prefer a retiree or, otherwise, an off-screen walker.
+		for pick:Array in candidates:
+			if walkers.has(pick[1]):continue
+			var best:="";var worst:=maxf(float(pick[0])+9.*9.,17.*17.)
+			for id:String in walkers:
+				var old:CharacterBody3D=walkers[id]
+				var cost:=old.global_position.distance_squared_to(here)
+				if cost>worst and (not _watched(old.global_position) or cost>39.*39.):
+					best=id;worst=cost
+			if not best.is_empty():_remove(best)
+			break
+	if walkers.size()<WALKERS:
+		for pick:Array in candidates:
+			var id:String=pick[1];if walkers.has(id):continue
+			var p:Dictionary=rows[id];var d:Dictionary=duties[id]
+			if not pool.get_scene(p.art,false):continue
+			var path:=_route(p,d);if path.is_empty():continue
+			var feet:=Vector3.INF
+			for at:Vector3 in path:
+				if free_at(at):feet=at;break
+			if not feet.is_finite():continue
+			var a:=Actor.new();a.setup(p,d.site,d.activity,path,pool)
+			a.position=to_local(feet+Vector3.UP*.035);add_child(a);walkers[id]=a;a.update_art(false)
+			bodies_mounted+=1;break
+	if is_instance_valid(classroom):
+		if player.global_position.distance_to(classroom.global_position)<42.:
+			classroom.draw_class(class_rows,walkers,stamp)
+		else:classroom.release()
+	speech.poll()
+func _watched(at:Vector3)->bool:
+	var cam:=get_viewport().get_camera_3d()
+	return is_instance_valid(cam) and (cam.is_position_in_frustum(at+Vector3.UP*1.) or cam.is_position_in_frustum(at))
+func _remove(id:String)->void:
+	var a:CharacterBody3D=walkers[id];walkers.erase(id);a.queue_free()
+func sample_state()->Dictionary:
+	var live:={}
+	for id:String in walkers:
+		var a:CharacterBody3D=walkers[id]
+		live[id]={"site":a.site,"activity":a.activity,"position":a.global_position,"facing":a.y_face}
+	return {"minute":stamp,"residents":live,"seats":classroom.seated.duplicate() if is_instance_valid(classroom) else {}}

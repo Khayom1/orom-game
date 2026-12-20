@@ -102,6 +102,11 @@ func setup(visit: CanvasLayer) -> void:
 	_paper_notice.anchor_right = .89
 	_paper_notice.anchor_top = .16
 	_paper_notice.anchor_bottom = .16
+	var people := preload("res://game/people/district_people.gd").new()
+	people.name = "DistrictResidents"
+	add_child(people)
+	people.setup(session,clock.now)
+
 
 func ground(x: float, z: float) -> float:
 	return land.visit_floor_at(x, z)
