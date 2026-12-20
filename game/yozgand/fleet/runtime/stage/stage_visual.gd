@@ -11,6 +11,7 @@ var models: Dictionary = {}
 var palette: Dictionary = {}
 var _cache: Dictionary = {}
 var _paint_cache: Dictionary = {}
+var _corolla_lens_on: Dictionary = {}
 # The parked-lane texture is only opened for High near Astra enamel.
 var allow_lane_coat := false
 var lane_coat_day := true
@@ -152,6 +153,38 @@ func update_astra(parts: Dictionary, velocity: Vector3, steering: float, rpm: fl
 		gate = Vector2(-1.45, 1)
 	controls.GearLever.basis = Basis(Vector3.BACK, deg_to_rad(9.0 * gate.x)) * Basis(Vector3.RIGHT, deg_to_rad(11.0 * gate.y))
 
+# The existing driver light switch also illuminates the two actual Corolla
+# lenses. The single mobile spotlight is unchanged; no additional lights or
+# meshes. Override only the current car's instances, never the shared bank.
+func set_corolla_low_beam(parts: Dictionary, enabled: bool) -> void:
+	if parts.get("model") != COROLLA:
+		return
+	parts["low_beam"] = enabled
+	for tier in ["near", "far"]:
+		for model in parts[tier]:
+			if not is_instance_valid(model):
+				continue
+			for lens: MeshInstance3D in _meshes(model):
+				var label := str(lens.name).to_lower()
+				if not ("headlamp" in label and "lens" in label) or lens.mesh == null:
+					continue
+				for surface in lens.mesh.get_surface_count():
+					var authored := lens.mesh.surface_get_material(surface) as BaseMaterial3D
+					if authored == null:
+						continue
+					if not enabled:
+						lens.set_surface_override_material(surface, null)
+						continue
+					var key := authored.get_instance_id()
+					if not _corolla_lens_on.has(key):
+						var glow := authored.duplicate() as BaseMaterial3D
+						glow.emission_enabled = true
+						glow.emission = Color("#fff2d8")
+						glow.emission_energy_multiplier = 0.85
+						_corolla_lens_on[key] = glow
+					lens.set_surface_override_material(surface, _corolla_lens_on[key])
+
+
 func _populate(parts: Dictionary, is_far: bool) -> bool:
 	var target: Array = parts.far if is_far else parts.near
 	var parent: Node3D = parts.root
@@ -212,6 +245,8 @@ func _populate(parts: Dictionary, is_far: bool) -> bool:
 			var tire := _mesh_child(roll, wheel, role + "_wheel")
 			tire.scale = Vector3(1.0, scale_yz, scale_yz)
 			target.append(tire)
+	if model == COROLLA and parts.get("low_beam", false):
+		set_corolla_low_beam(parts, true)
 	return true
 
 func _release(nodes: Array) -> void:
@@ -275,3 +310,4 @@ func discard_premium_detail_cache(model: String) -> void:
 	# The other family's wheels, cabin and distant models remain intact.
 	_cache.erase(model + "/premium_near")
 	if model==ASTRA:_paint_cache.clear()
+	elif model==COROLLA:_corolla_lens_on.clear()

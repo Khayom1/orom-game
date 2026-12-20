@@ -75,6 +75,10 @@ func far_visual(far: bool) -> void:
  if not _art.is_empty() and far!=_far_visual and _visual_cache.set_far(_art,far):
   _far_visual=far
 
+func set_corolla_low_beam(enabled: bool) -> void:
+ if not _art.is_empty():
+  _visual_cache.set_corolla_low_beam(_art, enabled)
+
 func has_near_visual() -> bool:
  return not _art.is_empty() and not _far_visual
 

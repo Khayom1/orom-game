@@ -60,12 +60,12 @@ def record(name, at, packed, raw, codec):
     return dict(file=name, offset=at, packed=len(packed), size=len(raw), sha256=sha(raw), codec=codec)
 
 
-COROLLA_PINS = {1: '418cb7a74ab32ed9b4dd2ca69ba8fc757a5b7ac9bdf11e6aaab48d1514ebcb47',
-                2: 'a4104d70947ee4b5cc2b2e4a2e1640d666b279553c29c7a31487da8133d9ae9d'}
+COROLLA_PINS = {1: 'd5b237f9442a77815c7ecd602d7bcd3af5a23b860d0d48395b184b8f91be23aa',
+                2: '7266fa246d34cbb3dfc95c8d29cb948351e18a69df152e249a5b1d5396627fb7'}
 
 
 def corolla_record(out, packed_source):
-    """Keep the source R3 gray paint and measured wheel/seat datum, no old yard stand-in."""
+    """Keep the refined R3 gray Corolla and measured wheel/seat datum."""
     art = {}
     for level, role in ((1, 'premium_near'), (2, 'premium_far')):
         filename = f'corolla_lod{level}.orom'

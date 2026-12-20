@@ -1,5 +1,7 @@
 # Corolla S 2012: district display packs
 
+> Historical R3 baseline. For the current refinements, pack checks and limits, see [the Corolla realism follow-up](OROM_COROLLA_REALISM_TJ.md).
+
 The district uses the existing original Corolla S R3 exterior, manual cabin and wheels, not substitute Astra geometry or a new authoring model. The [review source and editable scripts](https://github.com/Khayom1/orom-game/tree/e61744632bf5d0dd26de117558e20a6767993b92/prototypes/jarvis4/corolla-s-factory) stay outside the game download. The self-contained source GLB is 6,748,620 bytes, SHA-256 `ace2c4fc65266c9ef17ed3aefe35b50682f21a1b65510a6d4665c078f1c5a5da`. It is an original interpretation, not manufacturer CAD.
 
 | Role | Packed bytes | Decoded GLB bytes | Scene triangles | Mesh surfaces |

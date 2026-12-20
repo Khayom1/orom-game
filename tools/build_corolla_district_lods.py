@@ -5,7 +5,11 @@ prototypes/jarvis4/corolla-s-factory/Toyota_Corolla_S_2012.glb.
 """
 from pathlib import Path
 import hashlib, sys, subprocess
+sys.path.insert(0,str(Path(__file__).resolve().parent))
 import bpy
+from refine_corolla_door_cards import refine_corolla_door_cards
+from corolla_exterior_finish import run as apply_exterior_finish
+from contain_corolla_headliner import contain_corolla_headliner
 
 src, out = map(Path,sys.argv[sys.argv.index("--")+1:])
 assert hashlib.sha256(src.read_bytes()).hexdigest()=="ace2c4fc65266c9ef17ed3aefe35b50682f21a1b65510a6d4665c078f1c5a5da", "Wrong authoring source"
@@ -32,6 +36,9 @@ for level in (1,2):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.ops.import_scene.gltf(filepath=str(src),merge_vertices=True)
     bpy.context.view_layer.update()
+    if not far:
+        print("Cabin door refinement:", refine_corolla_door_cards())
+        print("Headliner fit:", contain_corolla_headliner())
     body=bpy.data.objects['Exterior']; cabin=bpy.data.objects['Cabin']; groups={'shell':[],'cabin':[]}
     root=bpy.data.objects['CorollaS']; holders={}; originals={}
     for code in ('FL','FR','RL','RR'):
@@ -49,6 +56,7 @@ for level in (1,2):
         if not far and any(word in name for word in ('mirror bezel','mirror glass','mirror cap','mirror lower trim','molded mirror base')):ratio=1.0
         elif len(obj.data.polygons)<5: ratio=1
         elif len(obj.data.polygons)<70:ratio=1.0 if not far else .50
+        elif group=='cabin' and 'door card' in name:ratio=.27
         elif group=='cabin':ratio=.29 if name.startswith(('02','04')) else .19
         elif group in holders:ratio=.065 if far else .23
         elif any(s in name for s in ('side / pressed','headlamp lens','fog apertures','mirror cap','roof pressing','windscreen','stamped hood','rear bumper cover','tail outer wing','lens casing','rear backlight','fender pressed lip')):ratio=.11 if far else .40
@@ -87,5 +95,8 @@ for level in (1,2):
     for mesh in set(obj.data for obj in bpy.context.scene.objects if obj.type=='MESH'):
         mesh.validate(clean_customdata=False)
         mesh.update()
-    bpy.ops.export_scene.gltf(filepath=str(out / f'corolla_lod{level}.glb'),export_format='GLB', export_animations=False,export_cameras=False,export_lights=False,export_extras=False)
+    untrimmed=out / f".corolla_lod{level}.glb"
+    bpy.ops.export_scene.gltf(filepath=str(untrimmed),export_format='GLB', export_animations=False,export_cameras=False,export_lights=False,export_extras=False)
+    print("Exterior trim refinement:",apply_exterior_finish(untrimmed,out / f"corolla_lod{level}.glb"))
+    untrimmed.unlink()
     subprocess.run(["zstd","-q","-f","-19",str(out / f'corolla_lod{level}.glb'),"-o",str(out / f'corolla_lod{level}.orom')],check=True)

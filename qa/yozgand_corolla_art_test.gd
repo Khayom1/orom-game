@@ -6,6 +6,18 @@ func check(ok: bool, name_of_check: String) -> void:
     if not ok:
         failures+=1
         push_error(name_of_check)
+func active_lenses(root_node: Node3D) -> int:
+    var count := 0
+    for lens: MeshInstance3D in root_node.find_children("*", "MeshInstance3D", true, false):
+        var label := str(lens.name).to_lower()
+        if not ("headlamp" in label and "lens" in label):
+            continue
+        for surface in lens.mesh.get_surface_count():
+            var material := lens.get_surface_override_material(surface) as BaseMaterial3D
+            if material != null and material.emission_enabled:
+                count += 1
+    return count
+
 func _initialize() -> void:
     call_deferred("probe")
 func probe() -> void:
@@ -23,6 +35,9 @@ func probe() -> void:
         var painted:=false
         var pane:=false
         var gauges:=false
+        var door_finish:=false
+        var smoke_visors:=false
+        var privacy_glass:=false
         for m: MeshInstance3D in v.find_children("*","MeshInstance3D",true,false):
             var bounds: AABB=m.global_transform*m.get_aabb()
             check(bounds.position.is_finite() and bounds.size.is_finite(),"finite bounds")
@@ -33,11 +48,17 @@ func probe() -> void:
                     painted = painted or ("Magnetic gray" in mat.resource_name)
                     pane = pane or ("Laminated pale blue" in mat.resource_name)
                     gauges = gauges or ("legends" in mat.resource_name and mat.albedo_texture != null)
+                    door_finish=door_finish or "satin door insert" in mat.resource_name
+                    smoke_visors=smoke_visors or "Smoked acrylic deflector" in mat.resource_name
+                    privacy_glass=privacy_glass or "Graphite privacy side and rear" in mat.resource_name
                 var arrays:=m.mesh.surface_get_arrays(i)
                 tri+=arrays[Mesh.ARRAY_INDEX].size()/3
                 draws+=1
         check(painted,"original magnetic gray material")
         check(pane,"recognizable glazing retained")
+        check(smoke_visors,"four fitted smoked rain guards retained on both tiers")
+        check(door_finish==(role=="premium_near"),"satin interior detail only in close view")
+        check(privacy_glass==(role=="premium_near"),"distinct side and windshield materials in close view")
         check(gauges == (role=="premium_near"),"driving textures and distance texture policy")
         check(tri<85_000 if role=="premium_near" else tri<17_000,"triangle budget")
         check(all_bounds.size.x>1.7 and all_bounds.size.z>4.5 and all_bounds.size.y>1.4,"body dimensions")
@@ -50,6 +71,16 @@ func probe() -> void:
                 var rolling:=p.get_child(0) as MeshInstance3D
                 check(rolling!=null and (rolling.global_transform*rolling.get_aabb()).get_center().distance_to(expected)<.055,"wheel mesh positioned")
         print(role," tri=",tri," surfaces=",draws," bound=",all_bounds)
+        var neighbor: Node3D=x._premium("toyota_corolla_s_2012",role)
+        var switched: Node3D=x._premium("toyota_corolla_s_2012",role)
+        frame.add_child(neighbor)
+        frame.add_child(switched)
+        var parts: Dictionary={"model":"toyota_corolla_s_2012","near":[switched] if role=="premium_near" else [],"far":[switched] if role=="premium_far" else []}
+        x.set_corolla_low_beam(parts,true)
+        check(active_lenses(switched)==2,"both mounted Corolla lenses light up")
+        check(active_lenses(neighbor)==0,"second Corolla still has its own switch state")
+        x.set_corolla_low_beam(parts,false)
+        check(active_lenses(switched)==0,"headlight surface returns to original PBR")
         frame.free()
     print("COROLLA_NATIVE_ART ",checks-failures,"/",checks)
     quit(0 if failures==0 else 2)

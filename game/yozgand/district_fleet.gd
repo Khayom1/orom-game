@@ -671,6 +671,7 @@ func _set_headlights(car:RigidBody3D,on:bool)->void:
 		beam.rotation.x=deg_to_rad(-5.)
 		car.add_child(beam)
 	beam.visible=on
+	if car.get("model_key")=="toyota_corolla_s_2012":car.set_corolla_low_beam(on)
 
 func _headlights_on(car:RigidBody3D)->bool:
 	var beam:=car.get_node_or_null("DistrictLowBeam") as SpotLight3D
