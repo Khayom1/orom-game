@@ -224,18 +224,19 @@ func build(roads:Array,fields:Array,elevation_callable:Callable,options:Dictiona
 	stats.vertices=_v.size();stats.triangles=_ind.size()/3;stats.surfaces=0
 	if not _v.is_empty():
 		var mesh:=ArrayMesh.new();mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arr)
-		var mat:=ShaderMaterial.new();mat.shader=SURFACE;mat.set_shader_parameter("aggregate_tile",AGGREGATE)
-		mat.set_shader_parameter("dirt_study",preload("res://assets/yozgand_real/materials/packed_ground.webp"))
-		mat.set_shader_parameter("dirt_study_ready",true)
-		# Keep the packed close-range material off non-Ultra GPUs.
-		if is_inside_tree() and bool(get_viewport().get_meta(&"orom_ultra",false)):
-			var alluvium:=load("res://assets/yozgand_real/materials/ultra_alluvium.res") as Texture2D
-			if alluvium!=null:
-				mat.set_shader_parameter("alluvial_detail",alluvium)
-				mat.set_shader_parameter("alluvial_detail_ready",true)
-		mesh.surface_set_material(0,mat)
-		mat.set_shader_parameter("field_seasons",FIELD_SEASONS)
-		mat.set_shader_parameter("valley_macro",VALLEY_MACRO)
+		var mat := options.get("shared_field_material") as ShaderMaterial
+		if mat == null:
+			mat=ShaderMaterial.new();mat.shader=SURFACE;mat.set_shader_parameter("aggregate_tile",AGGREGATE)
+			mat.set_shader_parameter("dirt_study",preload("res://assets/yozgand_real/materials/packed_ground.webp"))
+			mat.set_shader_parameter("dirt_study_ready",true)
+			# Keep the packed close-range material off non-Ultra GPUs.
+			if is_inside_tree() and bool(get_viewport().get_meta(&"orom_ultra",false)):
+				var alluvium:=load("res://assets/yozgand_real/materials/ultra_alluvium.res") as Texture2D
+				if alluvium!=null:
+					mat.set_shader_parameter("alluvial_detail",alluvium)
+					mat.set_shader_parameter("alluvial_detail_ready",true)
+			mat.set_shader_parameter("field_seasons",FIELD_SEASONS)
+			mat.set_shader_parameter("valley_macro",VALLEY_MACRO)
 		mesh.surface_set_material(0,mat)
 		_m=MeshInstance3D.new();_m.mesh=mesh;_m.name="RoadFieldSurface";_m.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF;add_child(_m)
 		stats.surfaces=1

@@ -257,13 +257,22 @@ func _batch(a:Array,k:int,key:Vector2i,shift:Vector3,far:bool)->void:
 	var m:ArrayMesh=_far[k] if far else _near[k]
 	mm.mesh=m;mm.instance_count=a.size()
 	var lo:=INF;var hi:=-INF
+	# Sedge and shrubs are static, shadowless, without a paired distance LOD.
+	# Their actual union lets the engine reject empty cell area for every camera.
+	var eligible:=not far and k>=3
+	var mesh_bounds:=m.get_aabb() if eligible else AABB()
+	var occupied:=AABB()
 	for i in a.size():
 		var t:Transform3D=a[i][0];t.origin-=shift;mm.set_instance_transform(i,t);mm.set_instance_color(i,a[i][1])
 		lo=minf(lo,t.origin.y);hi=maxf(hi,t.origin.y)
+		if eligible:
+			var box:=t*mesh_bounds
+			occupied=box if i==0 else occupied.merge(box)
 	var ins:=MultiMeshInstance3D.new();ins.name=("%s_%d_%d_%s"%[SPECIES[k],key.x,key.y,"far" if far else "near"])
 	ins.multimesh=mm;ins.position=shift
 	# Identical cell pivot and conservative AABB per near/far pair.
-	ins.custom_aabb=AABB(Vector3(-7,lo-.8,-7),Vector3(CELL+14,hi-lo+22,CELL+14))
+	var stock:=AABB(Vector3(-7,lo-.8,-7),Vector3(CELL+14,hi-lo+22,CELL+14))
+	ins.custom_aabb=_keep_range_center(stock,occupied.grow(.08),global_transform*Transform3D(Basis.IDENTITY,shift)) if eligible else stock
 	ins.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if far or k>=3 else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 	ins.visibility_range_begin=SWITCH if far else 0.0
 	ins.visibility_range_end=FAR if far else ([SWITCH,SWITCH,SWITCH,85.0,137.0][k] as float)
@@ -272,6 +281,18 @@ func _batch(a:Array,k:int,key:Vector2i,shift:Vector3,far:bool)->void:
 	var tris:=m.surface_get_array_len(0)/3
 	var which:="far" if far else "near"
 	stats["triangles_"+which+"_all"]+=int(tris)*a.size();stats["batches_"+which]+=1
+
+
+static func _keep_range_center(stock:AABB,occupied:AABB,to_world:Transform3D)->AABB:
+	if not occupied.is_finite() or not stock.encloses(occupied):return stock
+	# Godot measures visibility distance to the transformed AABB center, not
+	# the node origin. Retain bit-exact local and world centers at range cutoffs.
+	var center:=stock.get_center()
+	var half:=(center-occupied.position).abs().max((occupied.end-center).abs())
+	var candidate:=AABB(center-half,half*2.)
+	if not stock.encloses(candidate) or not candidate.encloses(occupied):return stock
+	if candidate.get_center()!=center or (to_world*candidate).get_center()!=(to_world*stock).get_center():return stock
+	return candidate
 
 # Entire palette shares one opaque, rough vertex-colour material.
 func _tri(a:Vector3,b:Vector3,c:Vector3,refn:Vector3,color:Color)->void:

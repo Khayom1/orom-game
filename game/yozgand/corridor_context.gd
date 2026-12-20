@@ -44,15 +44,60 @@ func setup(data: Dictionary, corridor: Node3D) -> void:
 		elif "tree" in str(row.kind):
 			_tree_area(row.rings, str(row.id))
 			groves += 1
-	if not fields.is_empty():
-		_ground_layer = STREETS.new()
-		_ground_layer.name = "MappedFieldsOnly"
-		add_child(_ground_layer)
-		_ground_layer.build([], fields, _ground_y)
+	if not fields.is_empty(): _build_mapped_fields(fields)
 	_tree_mesh = _tree()
 	landscape=LANDSCAPE.new();landscape.name="SourceBoundCorridorLandscape"
 	add_child(landscape);landscape.setup(route)
  
+# One input record may have several neighbouring pieces. Keep every piece of
+# each original record together. Only split two disjoint envelopes: if future
+# data can overlap, keep the original single draw and its depth ordering.
+func _field_groups(fields: Array) -> Array:
+	var records := {}
+	var extents := {}
+	for row: Dictionary in fields:
+		var id := String(row.id)
+		var boundary := id.rfind(":")
+		if boundary < 1 or row.polygon.is_empty(): return [fields]
+		var source := id.left(boundary)
+		if not records.has(source):
+			records[source] = []
+			if records.size()>2: return [fields]
+		records[source].append(row)
+		for point: Array in row.polygon:
+			var p := Vector2(float(point[0]),float(point[1]))
+			if not p.is_finite(): return [fields]
+			extents[source] = extents[source].expand(p) if extents.has(source) else Rect2(p,Vector2.ZERO)
+	var boxes := extents.values()
+	# The half-millimetre guard covers the inherited field clipping precision;
+	# no shared edge from two batches is allowed to change render ordering.
+	if boxes.size()!=2 or boxes[0].grow(.001).intersects(boxes[1],true): return [fields]
+	return records.values()
+
+func _build_mapped_fields(fields: Array) -> void:
+	var groups := _field_groups(fields)
+	if groups.size()!=2:
+		_ground_layer = STREETS.new()
+		_ground_layer.name = "MappedFieldsOnly"
+		add_child(_ground_layer)
+		_ground_layer.build([],fields,_ground_y)
+		return
+	# Preserve identity transforms: actual shading uses native VERTEX/UV in
+	# this space. Godot can cull each opaque field mesh in each active camera
+	# independently. No update callback, visible flag or collider is added.
+	_ground_layer=Node3D.new()
+	_ground_layer.name="MappedFieldsOnly"
+	add_child(_ground_layer)
+	var mat: ShaderMaterial
+	for i in groups.size():
+		var batch:=STREETS.new()
+		batch.name="FieldEnvelope%d"%i
+		_ground_layer.add_child(batch)
+		batch.build([],groups[i],_ground_y,{"shared_field_material":mat})
+		if mat==null:
+			var surface:=batch.get_node_or_null("RoadFieldSurface") as MeshInstance3D
+			if surface!=null: mat=surface.mesh.surface_get_material(0) as ShaderMaterial
+
 func _bin(k: int) -> Dictionary:
 	if not bins.has(k):
 		bins[k] = {"buildings":[], "trees":[]}

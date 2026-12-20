@@ -15,6 +15,7 @@ const SAFE_CENTER_M:=95.0
 const BOUNDS_RADIUS_M:=68.0 # 82m cell diagonal / 2 + crown/placement margin
 const RANGE_PREFETCH_M:=32.0
 const VIEW_MARGIN_DEG:=26.0
+const STATIC_BOUND_PADDING := .12
 var stats:= {}
 var spots:= {}
 var range_bins:Array=[]
@@ -353,9 +354,32 @@ func _instance_payload(cell: Vector2i, k: int, records: Array) -> Dictionary:
 		colors[i] = a.lerp(b, q)
 	_instance_height_queries += records.size()
 	var bounds := AABB(Vector3(-CELL*.5-6,low-1,-CELL*.5-6),Vector3(CELL+12,high-low+15,CELL+12))
-	var result := {"transforms":transforms,"colors":colors,"bounds":bounds}
+	var draw_bounds := _static_undergrowth_bounds(k,transforms,bounds)
+	var result := {"transforms":transforms,"colors":colors,"bounds":bounds,"draw_bounds":draw_bounds}
 	_instance_payloads[key]=result
 	return result
+
+func _static_undergrowth_bounds(k: int, transforms: Array[Transform3D], original: AABB) -> AABB:
+	# k<2 are the tree casts and the near/far pairs; those don't change.
+	# Corridor clumps are static StandardMaterial meshes with no vertex
+	# displacement or shadow pass. Engine frustum culling remains per camera.
+	if k < 2 or transforms.is_empty(): return original
+	var geometry := near_mesh[k].get_aabb()
+	var occupied := transforms[0] * geometry
+	for i in range(1,transforms.size()):
+		occupied = occupied.merge(transforms[i] * geometry)
+	occupied = occupied.grow(STATIC_BOUND_PADDING)
+	# The Godot visibility range is measured from the AABB centre. Keep the
+	# old X/Z centre and original Y interval exactly. Half-metre round-up
+	# preserves the centre even after the integer cell pivot is applied.
+	if not original.encloses(occupied): return original
+	var mid := original.get_center()
+	var rx := ceilf(2. * maxf(absf(occupied.position.x-mid.x), absf(occupied.end.x-mid.x))) * .5
+	var rz := ceilf(2. * maxf(absf(occupied.position.z-mid.z), absf(occupied.end.z-mid.z))) * .5
+	var fitted := AABB(Vector3(mid.x-rx,original.position.y,mid.z-rz),Vector3(rx*2.,original.size.y,rz*2.))
+	if not original.encloses(fitted) or not fitted.encloses(occupied) or fitted.get_center() != mid:
+		return original
+	return fitted
 
 func _apply_instance_values(mm: MultiMesh, authored: Dictionary) -> void:
 	for i in mm.instance_count:
@@ -375,7 +399,7 @@ func _batch(cell:Vector2i,k:int,records:Array,coarse:bool)->Node3D:
 	mm.instance_count=records.size()
 	var authored:=_instance_payload(cell,k,records)
 	_apply_instance_values(mm,authored)
-	var model:=_model(mm,authored.bounds,RANGES[k],coarse,false)
+	var model:=_model(mm,authored.draw_bounds,RANGES[k],coarse,false)
 	model.name="Far" if coarse else "Understory"
 	if coarse:model.set_meta("AuthoredInstances",authored)
 	sector.add_child(model)
