@@ -22,9 +22,33 @@ var _damp_reaches:Array[Dictionary]=[]
 var _shallow_faces := PackedVector3Array()
 var _shallow_bounds := Rect2()
 var _shallow_mesh:MeshInstance3D
+var solo_basin:IrrigationBasin
 
 func enable_solo_shallows()->void:
 	if is_instance_valid(_shallow_mesh):_shallow_mesh.show()
+
+func enable_solo_water()->void:
+	enable_solo_shallows()
+	if is_instance_valid(solo_basin):return
+	var proposed:=IrrigationBasin.new()
+	if not proposed.build(route,_shallow_bounds,SHALLOW_SHADER):
+		proposed.free()
+		return
+	solo_basin=proposed
+	solo_basin.name="SoloIrrigationBasin"
+	add_child(solo_basin)
+
+func solo_surface_at(x:float,z:float)->float:
+	if is_instance_valid(solo_basin):
+		var basin_level:=solo_basin.surface_at(Vector2(x,z))
+		if is_finite(basin_level):return basin_level
+	return shallow_surface_at(x,z)
+
+func solo_bed_at(x:float,z:float)->float:
+	if is_instance_valid(solo_basin):
+		var basin_bed:=solo_basin.bed_at(Vector2(x,z))
+		if is_finite(basin_bed):return basin_bed
+	return shallow_bed_at(x,z)
 
 func shallow_surface_at(x:float,z:float)->float:
 	var p:=Vector2(x,z)
@@ -265,3 +289,195 @@ func _make_gravel(st:SurfaceTool,base:Vector3,rng:RandomNumberGenerator)->void:
 			var low:=Color(.38+.47*shade,.13,.02,.17)
 			var high:=Color(.56+.37*shade,.50,.02,.17)
 			_small_tri(st,c,d,peak,low,low,high)
+
+# A fictional in-game retention basin opposite Chorsu's documented shallow
+# reach: a lined field structure, not evidence of a reservoir or deep ditch
+# in the real village. Unified finite water footprint and native walkable liner.
+class IrrigationBasin extends Node3D:
+	const STATION := 4257.
+	const OFFSET := 27.
+	const HALF_WIDTH := 2.30
+	const OUTER_HALF := 3.30
+	const DEPTH := 1.80
+	const LENGTHS := [-20.,-9.,-7.8,-2.4,2.4,7.8,9.,20.]
+	var center := Vector2.ZERO
+	var along := Vector2.ZERO
+	var across := Vector2.ZERO
+	var level := -INF
+	var water_half_span := 0.
+	var floor_y := 0.
+	var lo_dry_y := PackedFloat32Array()
+	var hi_dry_y := PackedFloat32Array()
+	var profile := PackedFloat32Array()
+	var world_bounds := Rect2()
+	var min_centerline_m := INF
+	var liner:StaticBody3D
+	var water_mesh:MeshInstance3D
+
+	func _world(u:float,v:float)->Vector2:
+		return center+along*u+across*v
+
+	func _vertex(u:float,v:float,y:float)->Vector3:
+		var p:=_world(u,v)
+		return Vector3(p.x,y,p.y)
+
+	func _station(at:Vector2)->Vector2:
+		var delta:=at-center
+		return Vector2(delta.dot(along),delta.dot(across))
+
+	func surface_at(at:Vector2)->float:
+		if not at.is_finite() or not world_bounds.has_point(at):return -INF
+		var p:=_station(at)
+		return level if absf(p.x)<water_half_span and absf(p.y)<HALF_WIDTH else -INF
+
+	func bed_at(at:Vector2)->float:
+		if not is_finite(surface_at(at)):return INF
+		var u:=absf(_station(at).x)
+		var t:=clampf((u-LENGTHS[4])/(LENGTHS[5]-LENGTHS[4]),0.,1.)
+		return lerpf(floor_y,level+.18,t)
+
+	func build(road:Node3D,protected_water:Rect2,water_shader:Shader)->bool:
+		if not is_instance_valid(road):return false
+		var a:Vector3=road.point_at(STATION-.5)
+		var b:Vector3=road.point_at(STATION+.5)
+		var p:Vector3=road.point_at(STATION)
+		along=Vector2(b.x-a.x,b.z-a.z).normalized()
+		if along.length_squared()<.99:return false
+		across=Vector2(-along.y,along.x)
+		center=Vector2(p.x,p.z)+across*OFFSET
+		if not _clear_mapped_buildings(road):return false
+		# Check supported route corridor and both ends of the native wet bed,
+		# separately from the map-anchored shallow surface.
+		var high:=-INF
+		for u in range(-20,21,2):
+			for v:float in [-OUTER_HALF,0.,OUTER_HALF]:
+				var q:=_world(u,v)
+				var nearest:Vector3=road.nearest(q)
+				var ground:float=road.base_height(q)
+				if not is_finite(ground) or not nearest.is_finite() or nearest.z<20. or nearest.z>34. or protected_water.grow(4.).has_point(q):return false
+				min_centerline_m=minf(min_centerline_m,nearest.z)
+				if absf(float(u))<=8.:high=maxf(high,ground)
+		floor_y=high+.10
+		level=floor_y+DEPTH
+		var wall_top:=level+.18
+		water_half_span=lerpf(float(LENGTHS[4]),float(LENGTHS[5]),DEPTH/(wall_top-floor_y))
+		world_bounds=Rect2(_world(-water_half_span,-HALF_WIDTH),Vector2.ZERO)
+		for uv:Vector2 in [Vector2(-water_half_span,HALF_WIDTH),Vector2(water_half_span,-HALF_WIDTH),Vector2(water_half_span,HALF_WIDTH)]:
+			world_bounds=world_bounds.expand(_world(uv.x,uv.y))
+		world_bounds=world_bounds.grow(.02)
+		for v:float in [-HALF_WIDTH,HALF_WIDTH]:
+			var lo:=float(road.base_height(_world(LENGTHS[0],v)))+.012
+			var hi:=float(road.base_height(_world(LENGTHS[-1],v)))+.012
+			if not is_finite(lo) or not is_finite(hi) or maxf(absf(wall_top-lo),absf(wall_top-hi))>3.4:return false
+			lo_dry_y.append(lo)
+			hi_dry_y.append(hi)
+		profile=PackedFloat32Array([0.,wall_top,wall_top,floor_y,floor_y,wall_top,wall_top,0.])
+		if not _build_liner(road,wall_top) or not _build_water(water_shader):return false
+		set_meta("origin",&"fictional_game_irrigation_structure")
+		return true
+
+	func _clear_mapped_buildings(road:Node3D)->bool:
+		var mapped:=road.get_parent().get_node_or_null("MappedRoadsideContext")
+		if not is_instance_valid(mapped):return false
+		# Include both dry landings and the straight native path from the road
+		# edge. Use complete projected roof footprints (not their centers); do
+		# not move or unblock any source building to fit this fictional feature.
+		var full:=Rect2(-24.,-OUTER_HALF-.8,48.,2.*OUTER_HALF+1.6)
+		var approach:=Rect2(-24.,-OFFSET,4.,OFFSET+1.)
+		var cell:=floori(STATION/float(mapped.CELL))
+		for k in range(cell-1,cell+2):
+			var b:Dictionary=mapped.bins.get(k,{})
+			for row:Dictionary in b.get("buildings",[]):
+				if row.footprint.size()<3:continue
+				var a:Array=row.footprint[0]
+				var footprint:=Rect2(_station(Vector2(float(a[0]),float(a[1]))),Vector2.ZERO)
+				for raw:Array in row.footprint:
+					footprint=footprint.expand(_station(Vector2(float(raw[0]),float(raw[1]))))
+				if footprint.grow(.90).intersects(full) or footprint.grow(.90).intersects(approach):return false
+		return true
+
+	func _piece(out:SurfaceTool,a:Vector3,b:Vector3,c:Vector3,d:Vector3,desired:Vector3)->void:
+		_tri(out,a,b,c,desired);_tri(out,a,c,d,desired)
+
+	func _tri(out:SurfaceTool,a:Vector3,b:Vector3,c:Vector3,desired:Vector3)->void:
+		var geometric:Vector3=(b-a).cross(c-a)
+		if geometric.length_squared()<.00000001:return
+		geometric=geometric.normalized()
+		# Godot front faces are clockwise. Orient toward the traversable side.
+		var points:=PackedVector3Array([a,c,b]) if geometric.dot(desired)>0. else PackedVector3Array([a,b,c])
+		for p in points:
+			out.set_normal(geometric if geometric.dot(desired)>0. else -geometric)
+			out.set_uv(Vector2(p.x,p.z))
+			out.add_vertex(p)
+
+	func _row(i:int,side:int)->Vector3:
+		var y:float=profile[i]
+		if i==0:y=lo_dry_y[side]
+		elif i==LENGTHS.size()-1:y=hi_dry_y[side]
+		return _vertex(LENGTHS[i],HALF_WIDTH*(-1. if side==0 else 1.),y)
+
+	func _build_liner(road:Node3D,wall_top:float)->bool:
+		var st:=SurfaceTool.new()
+		st.begin(Mesh.PRIMITIVE_TRIANGLES)
+		for i in range(1,LENGTHS.size()):
+			_piece(st,_row(i-1,0),_row(i-1,1),_row(i,1),_row(i,0),Vector3.UP)
+			for side in 2:
+				var plus:float=-1. if side==0 else 1.
+				var a:=_row(i-1,side);var b:=_row(i,side)
+				var ay:float=a.y if i==1 else wall_top
+				var by:float=b.y if i==LENGTHS.size()-1 else wall_top
+				var cap_a:=Vector3(a.x,ay,a.z);var cap_b:=Vector3(b.x,by,b.z)
+				var outward:=Vector3(across.x,0.,across.y)*plus
+				if a.distance_squared_to(cap_a)+b.distance_squared_to(cap_b)>.0001:
+					_piece(st,a,b,cap_b,cap_a,-outward)
+				var outer_a:=_world(LENGTHS[i-1],OUTER_HALF*plus)
+				var outer_b:=_world(LENGTHS[i],OUTER_HALF*plus)
+				var toe_a:=Vector3(outer_a.x,float(road.base_height(outer_a))-.04,outer_a.y)
+				var toe_b:=Vector3(outer_b.x,float(road.base_height(outer_b))-.04,outer_b.y)
+				_piece(st,cap_a,cap_b,toe_b,toe_a,outward+Vector3.UP*.12)
+		var material:=StandardMaterial3D.new()
+		material.albedo_color=Color("#807867")
+		material.roughness=.94
+		st.set_material(material)
+		var skin:=MeshInstance3D.new()
+		skin.name="RetentionLiner"
+		skin.mesh=st.commit()
+		if skin.mesh==null or skin.mesh.get_surface_count()!=1:
+			skin.free()
+			return false
+		skin.visibility_range_end=125.
+		add_child(skin)
+		liner=StaticBody3D.new()
+		liner.name="BasinLinerSupport"
+		liner.collision_layer=1
+		liner.collision_mask=0
+		liner.set_meta("road_surface","dry_asphalt")
+		var poly:=skin.mesh.create_trimesh_shape()
+		if poly==null:
+			liner.free()
+			return false
+		poly.backface_collision=false
+		var support:=CollisionShape3D.new()
+		support.shape=poly
+		liner.add_child(support)
+		add_child(liner)
+		return true
+
+	func _build_water(shader:Shader)->bool:
+		var st:=SurfaceTool.new()
+		st.begin(Mesh.PRIMITIVE_TRIANGLES)
+		_piece(st,_vertex(-water_half_span,-HALF_WIDTH,level),_vertex(-water_half_span,HALF_WIDTH,level),
+			_vertex(water_half_span,HALF_WIDTH,level),_vertex(water_half_span,-HALF_WIDTH,level),Vector3.UP)
+		var material:=ShaderMaterial.new()
+		material.shader=shader
+		st.set_material(material)
+		water_mesh=MeshInstance3D.new()
+		water_mesh.name="FiniteBasinSurface"
+		water_mesh.mesh=st.commit()
+		if water_mesh.mesh==null or water_mesh.mesh.get_faces().size()!=6:
+			water_mesh.free()
+			return false
+		water_mesh.visibility_range_end=125.
+		water_mesh.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(water_mesh)
+		return true

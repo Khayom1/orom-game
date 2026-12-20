@@ -24,6 +24,12 @@ Pillow, Blender and Node tools are reused. No downloaded script runs before its
 hash is checked. `tools/convert_character_run.py` is adapted from the conversion
 project under its included MIT notice.
 
+The animation packs retain their original individual pins. If the mutable Pages
+copy differs or is unavailable, the builder verifies the exact v0.1.3 release
+ZIP and both original member sizes and SHA-256 values before writing either to
+the local cache. It doesn't repin changed inputs, extract arbitrary ZIP paths or
+fetch assets at game runtime.
+
 The motion library includes authored breathing, idle weight shifts, looking
 around, walking, strolling, sitting down, seated rest, standing up, listening,
 phone typing, phone calls, conversation gestures and waving. All characters additionally include the

@@ -50,6 +50,9 @@ var footing_kind: StringName = &"ground"
 var _footing_at := Vector3.INF
 var _footing_wait := 0.0
 var landing_recovery := 0.0
+# After automatic Solo recovery, the solver's previous floor belongs to the old
+# pose. Wait for fresh contact before arming jump grace or reporting footsteps.
+var _await_recovery_floor := false
 var water_level := -INF
 var terrain_ready: Callable
 var playable_position: Callable
@@ -157,7 +160,7 @@ func _physics_process(delta: float) -> void:
 	swim_motion.sample(water_level,ground_y,global_position.y)
 	in_water = swim_motion.in_water
 	swimming = swim_motion.active
-	coyote_time = 0.12 if is_on_floor() else maxf(0.0, coyote_time - delta)
+	coyote_time = 0.12 if is_on_floor() and not _await_recovery_floor else maxf(0.0, coyote_time - delta)
 	jump_buffer = maxf(0.0, jump_buffer - delta)
 	var direction := Basis(Vector3.UP, yaw) * Vector3(movement.x, 0.0, movement.y)
 	var speed: float = controls.travel_speed(WALK_SPEED, RUN_SPEED) if controls != null else 0.0
@@ -225,26 +228,38 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	# A small curb or ordinary jump is not a heavy landing. Briefly reduce
 	# drive after a larger fall; do not lock input or synthesize camera shake.
-	if district_ground_motion and not supported_before and is_on_floor() and not in_water and not sitting:
+	if district_ground_motion and not _await_recovery_floor and not supported_before and is_on_floor() and not in_water and not sitting:
 		landing_recovery = .24 * smoothstep(6.2,11.,-impact_velocity)
 	var travelled := Vector2(global_position.x - previous.x, global_position.z - previous.z).length()
 	locomotion_speed = travelled / maxf(delta, 0.001)
 	var restricted_visit := playable_position.is_valid()
 	var in_bounds := bool(playable_position.call(global_position)) if restricted_visit else Rural.contains_position(global_position, 2.0)
 	# An out-of-bounds ledge is never a valid recovery point in an isolated visit.
-	if is_on_floor() and not in_water and (in_bounds or not restricted_visit):
-		last_safe_position = global_position
 	var bottom := -15.0
 	if playable_floor.is_valid():
 		var floor_at := float(playable_floor.call(global_position.x, global_position.z))
 		if is_finite(floor_at):
 			bottom = floor_at - 14.0
-	if global_position.y < bottom or not in_bounds:
+	var invalid_pose := global_position.y < bottom or not in_bounds
+	if is_on_floor() and not in_water and (in_bounds or not restricted_visit) and (not district_ground_motion or not invalid_pose):
+		last_safe_position = global_position
+	if invalid_pose:
 		global_position = last_safe_position + Vector3.UP * 0.1
 		velocity = Vector3.ZERO
+		if district_ground_motion:
+			# This correction is not a stride, jump or landing. Keep held input
+			# and the original recovery destination; only discard transient state.
+			coyote_time=0.;jump_buffer=0.;_jump_prepare_time=-1.;jump_preparation=0.
+			locomotion_speed=0.;distance_since_step=0.
+			_clear_land_state()
+			_await_recovery_floor=true
+			_update_camera(delta)
+			return
+	var reacquiring := _await_recovery_floor
+	if reacquiring and is_on_floor():_await_recovery_floor=false
 	# Releasing a run lowers the stride threshold. A partially completed
 	# stride must not become an airborne step, a seated step or a swim stroke.
-	var supported_step := is_on_floor() and not swimming and not sitting
+	var supported_step := not reacquiring and is_on_floor() and not swimming and not sitting
 	var sprint_step := running and not in_water
 	if supported_step:
 		distance_since_step += travelled

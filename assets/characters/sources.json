@@ -126,6 +126,12 @@
       "sha256": "392f6b986457582856aaf7ad4350962788a8ed389e23ee65b9ec860d80ff9fb7"
     }
   ],
+  "animation_archive": {
+    "file": "rocketbox-threejs-animations.zip",
+    "url": "https://github.com/ch-bas/rocketbox-threejs/releases/download/v0.1.3/rocketbox-threejs-animations.zip",
+    "bytes": 1833921,
+    "sha256": "5d55aadd98c6e9eec288f8513334283c7e5680623bb18357aaa2f377cafebf0f"
+  },
   "page_base": "https://ch-bas.github.io/rocketbox-threejs/",
   "build_inputs": {
     "decoder": {

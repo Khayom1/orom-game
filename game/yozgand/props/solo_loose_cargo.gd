@@ -2,11 +2,17 @@ extends Node3D
 ## Ordinary carry-sized scenery. Mounted only by the stock local Solo controller.
 ## No custom force integrator, per-frame polling, spawned fragments or network state.
 const GROUP := &"orom_solo_reactive"
+const Contact=preload("res://game/yozgand/world_contact.gd")
 const ROWS := [
 	["GateProduceCrate", false, Vector2(-145.8,-17.7)],
 	["GateReturnCan", true, Vector2(-143.7,-17.5)],
 	["YardProduceCrate", false, Vector2(-4.4,2.2)],
 	["YardReturnCan", true, Vector2(-2.3,2.7)],
+]
+# Off the east edge of the actual stalls; not on the arch, walk axis,
+# lookout line or the two paved bypasses. Points are in the bazaar frame.
+const PANJ_MARKET_ROWS := [
+	["PanjMarketProduceCrate", false, Vector2(10.70,-3.55)],
 ]
 
 class Package extends RigidBody3D:
@@ -25,6 +31,14 @@ class Package extends RigidBody3D:
 		apply_impulse(travel*impulse,Vector3.UP*.12)
 		return true
 
+var installed:=false
+var _market_done:=false
+var _panj:Node3D
+var _pending_market:Node3D
+var _shapes:Array[Shape3D]=[]
+var _materials:Array[PhysicsMaterial]=[]
+var _meshes:Array[ArrayMesh]=[]
+
 func _ready()->void:
 	var land:=get_parent()
 	if land.has_signal("initial_build_finished") and not land.get("build_ok"):
@@ -32,58 +46,93 @@ func _ready()->void:
 	else:_after_mount(true)
 
 func _after_mount(ok:bool)->void:
-	if ok:set_physics_process(true)
-	else:set_physics_process(false)
+	set_physics_process(ok)
+	if not ok:return
+	_panj=get_parent().get("panj") as Node3D
+	if not is_instance_valid(_panj):return
+	_panj.child_entered_tree.connect(_market_entered)
+	var existing:=_panj.get_node_or_null("Bazaar")
+	if existing:_market_entered(existing)
 
-var installed:=false
+func _market_entered(child:Node)->void:
+	if _market_done or child.name!=&"Bazaar" or not child is Node3D:return
+	_pending_market=child
+	# Run placement once on the next native physics step, after civic solids
+	# are registered. No road observers or per-object polling.
+	set_physics_process(true)
+	if is_instance_valid(_panj):_panj.child_entered_tree.disconnect(_market_entered)
+
 func _physics_process(_dt:float)->void:
-	if installed or not get_parent().get("build_ok"):return
-	installed=true
-	set_physics_process(false)
 	var land:=get_parent() as Node3D
-	var yard:=land.get_node_or_null("CivicDestinations/waste") as Node3D
-	var shapes:=[BoxShape3D.new(),CylinderShape3D.new()]
-	shapes[0].size=Vector3(.65,.42,.49)
-	shapes[1].radius=.225;shapes[1].height=.59
-	var surfaces:=[PhysicsMaterial.new(),PhysicsMaterial.new()]
-	surfaces[0].friction=.73;surfaces[0].bounce=.035
-	surfaces[1].friction=.48;surfaces[1].bounce=.11
-	var meshes:=[_mesh(false),_mesh(true)]
+	if not land.get("build_ok"):return
+	if not installed:
+		installed=true
+		_build_profiles()
+		var yard:=land.get_node_or_null("CivicDestinations/waste") as Node3D
+		for i in ROWS.size():
+			var row:Array=ROWS[i]
+			var xz:Vector2=row[2]
+			if i>=2:
+				if yard:_place(row,yard.to_global(Vector3(xz.x,0.,xz.y)),Vector3.FORWARD)
+			else:_place(row,land.to_global(Vector3(xz.x,land.height_local(xz.x,xz.y),xz.y)),Vector3.FORWARD)
+	if is_instance_valid(_pending_market):
+		var market:=_pending_market
+		_pending_market=null
+		_market_done=true
+		var context:=Contact.for_world(land)
+		for row:Array in PANJ_MARKET_ROWS:
+			var xz:Vector2=row[2]
+			_place(row,market.to_global(Vector3(xz.x,0.,xz.y)),-market.global_basis.z,context)
+	set_physics_process(false)
+
+func _build_profiles()->void:
+	var crate:=BoxShape3D.new();crate.size=Vector3(.65,.42,.49)
+	var can:=CylinderShape3D.new();can.radius=.225;can.height=.59
+	_shapes=[crate,can]
+	for steel:bool in [false,true]:
+		var surf:=PhysicsMaterial.new()
+		surf.friction=.48 if steel else .73
+		surf.bounce=.11 if steel else .035
+		_materials.append(surf);_meshes.append(_mesh(steel))
+
+func _place(row:Array,approx:Vector3,facing:Vector3,context:RefCounted=null)->void:
+	var steel:bool=row[1]
+	var k:=int(steel)
 	var space:=get_world_3d().direct_space_state
-	for i in ROWS.size():
-		if i>=2 and yard==null:continue
-		var row:Array=ROWS[i]
-		var steel:bool=row[1]
-		var k:=int(steel)
-		var xz:Vector2=row[2]
-		var approx:=yard.to_global(Vector3(xz.x,0.,xz.y)) if i>=2 else land.to_global(Vector3(xz.x,land.height_local(xz.x,xz.y),xz.y))
-		var ray:=PhysicsRayQueryParameters3D.create(approx+Vector3.UP*.65,approx-Vector3.UP*1.45,1)
-		var floor:=space.intersect_ray(ray)
-		if floor.is_empty() or floor.normal.y<.93:continue
-		if not space.intersect_ray(PhysicsRayQueryParameters3D.create(floor.position+Vector3.UP*.03,floor.position+Vector3.UP*6.,1)).is_empty():continue
-		var n:Vector3=floor.normal
-		var tangent:=Vector3.FORWARD.slide(n).normalized()
-		var orient:=Basis.looking_at(tangent,n)
-		var centre:Vector3=floor.position+n*(.295 if steel else .21)
-		var q:=PhysicsShapeQueryParameters3D.new()
-		q.shape=shapes[k];q.collision_mask=1|2|4|8|16
-		q.transform=Transform3D(orient,centre+n*.045)
-		if not space.intersect_shape(q,1).is_empty():continue # No stacking on a stale map.
-		var body:=Package.new()
-		body.name=row[0];body.transform=global_transform.affine_inverse()*Transform3D(orient,centre+n*.003)
-		body.collision_layer=8;body.collision_mask=1|2|4|8|16
-		body.mass=3.8 if steel else 6.2
-		body.physics_material_override=surfaces[k]
-		body.can_sleep=true;body.linear_damp=.4;body.angular_damp=.55
-		body.continuous_cd=true
-		body.add_to_group(GROUP)
-		body.set_meta("impact_material",&"metal" if steel else &"wood")
-		var hull:=CollisionShape3D.new()
-		hull.shape=shapes[k];body.add_child(hull)
-		var visual:=MeshInstance3D.new()
-		visual.mesh=meshes[k];visual.visibility_range_end=90.;body.add_child(visual)
-		add_child(body)
-		body.sleeping=true
+	var ray:=PhysicsRayQueryParameters3D.create(approx+Vector3.UP*.65,approx-Vector3.UP*1.45,1)
+	var floor:=space.intersect_ray(ray)
+	if floor.is_empty() or floor.normal.y<.93:return
+	if not space.intersect_ray(PhysicsRayQueryParameters3D.create(floor.position+Vector3.UP*.03,floor.position+Vector3.UP*6.,1)).is_empty():return
+	var n:Vector3=floor.normal
+	var orient:=Basis.looking_at(facing.slide(n).normalized(),n)
+	var centre:Vector3=floor.position+n*(.295 if steel else .21)
+	# Nothing initially occupies the aisle, crossing or paved by-pass, even
+	# when an authored pad moves. Check the full collidable footprint plus
+	# a small placement tolerance, not just the object's centre pixel.
+	if context!=null:
+		var half:=Vector2(.255,.255) if steel else Vector2(.355,.275)
+		for v:Vector2 in [Vector2.ZERO,half,-half,Vector2(-half.x,half.y),Vector2(half.x,-half.y)]:
+			var sample:Vector3=floor.position+orient*Vector3(v.x,0.,v.y)
+			if context.outdoor_material_at(sample)!=&"earth":return
+	var q:=PhysicsShapeQueryParameters3D.new()
+	q.shape=_shapes[k];q.collision_mask=1|2|4|8|16
+	q.transform=Transform3D(orient,centre+n*.045)
+	if not space.intersect_shape(q,1).is_empty():return
+	var body:=Package.new()
+	body.name=row[0];body.transform=global_transform.affine_inverse()*Transform3D(orient,centre+n*.003)
+	body.collision_layer=8;body.collision_mask=1|2|4|8|16
+	body.mass=3.8 if steel else 6.2
+	body.physics_material_override=_materials[k]
+	body.can_sleep=true;body.linear_damp=.4;body.angular_damp=.55
+	body.continuous_cd=true
+	body.add_to_group(GROUP)
+	body.set_meta("impact_material",&"metal" if steel else &"wood")
+	var hull:=CollisionShape3D.new()
+	hull.shape=_shapes[k];body.add_child(hull)
+	var visual:=MeshInstance3D.new()
+	visual.mesh=_meshes[k];visual.visibility_range_end=90.;body.add_child(visual)
+	add_child(body)
+	body.sleeping=true
 
 func _mesh(steel:bool)->ArrayMesh:
 	# Bake trim and silhouette to one mesh/surface per family; shared by its instances.

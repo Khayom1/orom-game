@@ -66,6 +66,7 @@ func run()->void:
 	check(not b.can_process() and s.visit_controls.context_action!=openings.ACTION,"far physics sleeps and no stale action")
 	await place(h,Vector3(2.79,.31,6.76))
 	check(b.can_process() and is_equal_approx(b.rotation.y,angle),"revisit restores same hinge state")
+	await stream_interruption()
 	await level_entry()
 	print("SOLO_OPENINGS ",checks-failures,"/",checks)
 	await finish()
@@ -110,3 +111,44 @@ func level_entry()->void:
 	touch(&"context");await ticks(66)
 	check(row.blocked and crate.position.is_equal_approx(Vector3(.0,.30,z+.43)),"cargo within the sweep blocks physical door and is not pushed")
 	crate.queue_free()
+
+func stream_interruption()->void:
+	var row:Dictionary=openings.leaves[3]
+	var body:=row.body as AnimatableBody3D
+	var house:=body.get_parent_node_3d()
+	var z:=-5.12
+	var exterior:=Vector3(0,.10,z-1.25)
+	var interior:=Vector3(.32,.10,z+1.32)
+	# A real walk cannot cross the streaming radius during one brief leaf
+	# motion. Stage the actor outside coverage to exercise the existing stream
+	# lifecycle; never relocate the actor through the opening itself.
+	var outside_coverage:=Vector3(155.,.1,155.)
+	await place(house,exterior)
+	check(openings.candidate==3 and c.context_label=="Дар: кушодан","№122 closed leaf offers opening")
+	touch(&"context");await ticks(9)
+	var parked_opening:=body.rotation.y
+	check(row.moving and not is_equal_approx(parked_opening,row.closed) and not is_equal_approx(parked_opening,row.opened),"actual touch starts the original leaf moving")
+	await place(house,outside_coverage)
+	check(not body.can_process() and not openings.is_physics_processing() and openings._busy.is_empty() and c.context_action!=openings.ACTION,"stream interruption removes idle work and stale prompt")
+	await place(house,exterior)
+	await ticks(70)
+	check(body.can_process() and is_equal_approx(body.rotation.y,parked_opening) and not row.moving,"waking an interrupted opening does not swing without touch")
+	check(openings.candidate==3 and c.context_label=="Дар: идомаи кушодан","outside prompt offers to finish opening, not to close")
+	touch(&"context");await ticks(70)
+	check(row.goal_open and not row.blocked and is_equal_approx(body.rotation.y,row.opened) and ray(house,0.,1.13,z)==null,"explicit resume finishes opening with native aperture clear")
+	await walk(house,Vector3.BACK,64)
+	check(house.to_local(actor.global_position).z>z+.74 and actor.is_on_floor(),"after resume the actual actor enters on foot")
+	await place(house,interior)
+	check(openings.candidate==3 and c.context_label=="Дар: пӯшидан","inside prompt for fully open leaf remains closing")
+	touch(&"context");await ticks(9)
+	var parked_closing:=body.rotation.y
+	check(row.moving and not is_equal_approx(parked_closing,row.opened) and not is_equal_approx(parked_closing,row.closed),"inside touch starts closing the same leaf")
+	await place(house,outside_coverage)
+	await place(house,interior)
+	await ticks(70)
+	check(body.can_process() and is_equal_approx(body.rotation.y,parked_closing) and not row.moving,"wake from inside preserves interrupted closing pose")
+	check(openings.candidate==3 and c.context_label=="Дар: идомаи пӯшидан","inside prompt offers explicit continuation of closing")
+	touch(&"context");await ticks(70)
+	check(not row.goal_open and not row.blocked and is_equal_approx(body.rotation.y,row.closed) and ray(house,0.,1.13,z)==body,"explicit resume closes the real leaf and restores obstacle")
+	await walk(house,Vector3.FORWARD,64)
+	check(house.to_local(actor.global_position).z>z+.10 and actor.is_on_floor(),"actual actor cannot go through the restored obstacle from inside")

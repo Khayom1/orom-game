@@ -23,6 +23,8 @@ const REQUIRED := {
 	"res://game/npc_obstacle_steering.gd": "GDScript",
 	"res://game/yozgand/solo_verge_walk.gd": "GDScript",
 	"res://game/yozgand/solo_verge_resident.gd": "GDScript",
+	"res://assets/characters/player.glb": "PackedScene",
+	"res://assets/characters/player_arms.glb": "PackedScene",
 	"res://assets/characters/kamol.glb": "PackedScene",
 	"res://game/yozgand/yozgand_real.tscn": "PackedScene",
 	MAIN: "PackedScene",

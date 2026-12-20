@@ -20,6 +20,8 @@ import time
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
+from zipfile import ZipFile
+
 import numpy as np
 from PIL import Image
 
@@ -33,26 +35,35 @@ COMPONENTS = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4, 'MAT4': 16}
 CLIPS = {'idle', 'idle_breathe', 'idle_look_around', 'yawn', 'walk', 'stroll', 'sit_down_chair',
          'sit_chair_idle', 'stand_up_chair', 'talk', 'listen', 'wave', 'phone_text', 'phone_talk'}
 LOOPS = {'idle', 'idle_breathe', 'idle_look_around', 'walk', 'stroll', 'run', 'sit_chair_idle', 'talk', 'listen', 'phone_text', 'phone_talk'}
+ARCHIVE_URL = 'https://github.com/ch-bas/rocketbox-threejs/releases/download/v0.1.3/rocketbox-threejs-animations.zip'
+ANIMATION_FILES = {'rocketbox-anims-female.glb', 'rocketbox-anims-male.glb'}
+
+
+class AssetMismatch(ValueError):
+    """A downloaded body did not match the checked-in asset pin."""
+
+
 EXPRESSIONS = {'AK_09_EyeBlinkLeft', 'AK_10_EyeBlinkRight', 'AK_25_JawOpen',
                'AK_44_MouthSmileLeft', 'AK_45_MouthSmileRight', 'AK_03_BrowInnerUp'}
 
 
 def download(url: str, name: str, checksum: str, expected_bytes: int | None = None) -> Path:
-    if urlsplit(url).scheme != 'https' or urlsplit(url).hostname not in {
-            'ch-bas.github.io', 'raw.githubusercontent.com'}:
+    if url != ARCHIVE_URL and (urlsplit(url).scheme != 'https' or urlsplit(url).hostname not in {
+            'ch-bas.github.io', 'raw.githubusercontent.com'}):
         raise ValueError('Unapproved character source')
     target = CACHE / name
     target.parent.mkdir(parents=True, exist_ok=True)
-    if target.is_file() and hashlib.sha256(target.read_bytes()).hexdigest() == checksum:
+    if (target.is_file() and (expected_bytes is None or target.stat().st_size == expected_bytes)
+            and hashlib.sha256(target.read_bytes()).hexdigest() == checksum):
         return target
     for attempt in range(3):
         try:
             with urlopen(Request(url, headers={'User-Agent': 'OROM-Asset-Builder/0.2'}), timeout=45) as stream:
                 data = stream.read(24 * 1024 * 1024 + 1)
             if len(data) > 24 * 1024 * 1024 or (expected_bytes is not None and len(data) != expected_bytes):
-                raise ValueError('Character asset size mismatch: ' + name)
+                raise AssetMismatch('Character asset size mismatch: ' + name)
             if hashlib.sha256(data).hexdigest() != checksum:
-                raise ValueError('Character asset SHA256 mismatch: ' + name)
+                raise AssetMismatch('Character asset SHA256 mismatch: ' + name)
             temporary = target.with_suffix(target.suffix + '.part')
             temporary.write_bytes(data)
             temporary.replace(target)
@@ -62,6 +73,45 @@ def download(url: str, name: str, checksum: str, expected_bytes: int | None = No
                 raise
             time.sleep(attempt + 1)
     raise RuntimeError('Download did not finish')
+
+
+def animation_archive_members(entries: list[dict]) -> dict[str, Path]:
+    if len(entries) != len(ANIMATION_FILES) or {e['file'] for e in entries} != ANIMATION_FILES:
+        raise ValueError('Unexpected animation member pins')
+    pin = SOURCES['animation_archive']
+    if pin['url'] != ARCHIVE_URL or pin['file'] != 'rocketbox-threejs-animations.zip':
+        raise ValueError('Unapproved animation release archive')
+    archive = download(pin['url'], pin['file'], pin['sha256'], pin['bytes'])
+    verified = {}
+    with ZipFile(archive) as release:
+        for entry in entries:
+            name = entry['file']
+            matches = [row for row in release.infolist() if row.filename == name]
+            if len(matches) != 1 or matches[0].is_dir() or matches[0].file_size != entry['bytes']:
+                raise AssetMismatch('Missing, duplicate, or wrong-sized release member: ' + name)
+            with release.open(matches[0]) as member:
+                body = member.read(entry['bytes'] + 1)
+            if len(body) != entry['bytes'] or hashlib.sha256(body).hexdigest() != entry['sha256']:
+                raise AssetMismatch('Animation release member mismatch: ' + name)
+            verified[name] = body
+    # No archive path is extracted. Publish two exact bytes into the normal cache
+    # only after both independently match their existing byte count and digest.
+    for name, body in verified.items():
+        output = CACHE / name
+        temporary = output.with_suffix('.glb.part')
+        temporary.write_bytes(body)
+        temporary.replace(output)
+    return {name: CACHE / name for name in verified}
+
+
+def animation_inputs(entries: list[dict]) -> dict[str, Path]:
+    active = [e for e in entries if e['file'] in ANIMATION_FILES]
+    try:
+        return {e['file']: download(SOURCES['page_base'] + 'animations/' + e['file'],
+                                    e['file'], e['sha256'], e['bytes']) for e in active}
+    except (OSError, AssetMismatch) as reason:
+        print(f'OROM character animations: Pages input unavailable ({reason}); checking pinned v0.1.3 archive')
+        return animation_archive_members(active)
 
 
 def load_glb(path: Path) -> tuple[dict, bytearray]:
@@ -359,11 +409,11 @@ def build() -> None:
         subprocess.run([node, str(ROOT / 'tools/decode_character.mjs'), str(path), str(output), str(decoder)], check=True)
         return load_glb(output)
     animations = {}
+    inputs = animation_inputs(SOURCES['animations'])
     for entry in SOURCES['animations']:
         if not entry['file'].endswith('.glb'):
             continue
-        path = download(SOURCES['page_base'] + 'animations/' + entry['file'], entry['file'], entry['sha256'], entry['bytes'])
-        animations[entry['skeleton']] = decoded(path)
+        animations[entry['skeleton']] = decoded(inputs[entry['file']])
     entry = SOURCES['build_inputs']['run']
     run_source = download(MICROSOFT + entry['path'], entry['file'], entry['sha256'], entry['bytes'])
     entry = SOURCES['build_inputs']['run_reference']

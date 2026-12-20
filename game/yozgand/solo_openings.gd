@@ -81,7 +81,7 @@ func setup(host:CanvasLayer)->void:
 		query.collision_mask=2|4|8|16 # actors, vehicles and movable props; not the fixed jamb.
 		query.margin=.025
 		leaves.append({"address":spec[0],"window":is_window,"body":body,"shape":shape,"query":query,
-			"closed":closed,"opened":opened,"goal_open":false,"moving":false,"blocked":false})
+			"closed":closed,"opened":opened,"goal_open":false,"moving":false,"blocked":false,"stream_paused":false})
 
 func _window_rails(body:Node3D,s:Vector3)->void:
 	var out:=SurfaceTool.new();out.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -140,7 +140,11 @@ func refresh(delta:float)->void:
 	var label:=""
 	if candidate>=0:
 		var r:Dictionary=leaves[candidate]
-		label=("Тиреза" if r.window else "Дар")+(": пӯшидан" if r.goal_open else ": кушодан")
+		var kind:="Тиреза" if r.window else "Дар"
+		if r.stream_paused:
+			label=kind+(": идомаи кушодан" if r.goal_open else ": идомаи пӯшидан")
+		else:
+			label=kind+(": пӯшидан" if r.goal_open else ": кушодан")
 	if c.context_action==action and c.context_label==label:return
 	c.context_action=action;c.context_label=label;c.context_icon="hand";c.queue_redraw()
 
@@ -150,7 +154,10 @@ func input_action(action:StringName)->bool:
 	var id:=_nearest()
 	if id<0 or id!=candidate:return true
 	var row:=leaves[id]
-	row.goal_open=not bool(row.goal_open)
+	# Continue the still-pending direction only on a fresh reachable tap.
+	# A real obstruction is different: its next tap must still move away.
+	if row.stream_paused:row.stream_paused=false
+	else:row.goal_open=not bool(row.goal_open)
 	row.blocked=false;row.moving=true
 	if not id in _busy:_busy.append(id)
 	_refresh_time=0.;set_physics_process(true)
@@ -162,6 +169,9 @@ func _physics_process(delta:float)->void:
 		var row:=leaves[_busy[j]]
 		var body:AnimatableBody3D=row.body
 		if not body.can_process():
+			# Preserve the last swept pose and its intent, but do not advance
+			# while out of coverage or automatically swing on return.
+			row.stream_paused=true
 			row.moving=false;_busy.remove_at(j);continue
 		var target:float=row.opened if row.goal_open else row.closed
 		var next:=move_toward(body.rotation.y,target,deg_to_rad(SPEED)*minf(delta,.05))
