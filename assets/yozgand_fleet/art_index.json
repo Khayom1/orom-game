@@ -32,17 +32,17 @@
           "codec": "zstd",
           "file": "corolla_lod2.orom",
           "offset": 0,
-          "packed": 255216,
-          "sha256": "7266fa246d34cbb3dfc95c8d29cb948351e18a69df152e249a5b1d5396627fb7",
-          "size": 452380
+          "packed": 260910,
+          "sha256": "fde2581faef512e2d0c5db24950312d69b5cc90a626ec341761e4f35e4dd2687",
+          "size": 471644
         },
         "premium_near": {
           "codec": "zstd",
           "file": "corolla_lod1.orom",
           "offset": 0,
-          "packed": 1293668,
-          "sha256": "d5b237f9442a77815c7ecd602d7bcd3af5a23b860d0d48395b184b8f91be23aa",
-          "size": 2660556
+          "packed": 1300282,
+          "sha256": "9c6f4da05e146e5d7bc0831f834cf9e0f70b1275a9577ba00a734d247b918627",
+          "size": 2715596
         }
       },
       "radius": 0.31595,

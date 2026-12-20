@@ -91,18 +91,19 @@ func run()->void:
 			if seat==0:
 				ok(beam!=null and beam.visible and not beam.shadow_enabled and beam.spot_range>=18.,"driver HUD enables shadowless headlight "+id)
 				if car.model_key=="toyota_corolla_s_2012":
-					ok(corolla_glowing_lenses(car)==2,"authored lamps respond to driver HUD "+id)
+					ok(corolla_glowing_emitters(car)==2,"authored lamps respond to driver HUD "+id)
+					ok(is_instance_valid(beam) and beam.spot_range==36.0 and beam.spot_angle==23.0 and beam.rotation.x<0.0,"Corolla uses a narrower down-aimed shadowless road beam "+id)
 					car.far_visual(true)
-					ok(corolla_glowing_lenses(car)==2,"headlamp state survives far LOD "+id)
+					ok(corolla_glowing_emitters(car)==2,"headlamp state survives far LOD "+id)
 					car.far_visual(false)
-					ok(corolla_glowing_lenses(car)==2,"headlamp state survives near LOD "+id)
+					ok(corolla_glowing_emitters(car)==2,"headlamp state survives near LOD "+id)
 					for other:RigidBody3D in cars:
 						if other!=car and other.model_key=="toyota_corolla_s_2012":
-							ok(corolla_glowing_lenses(other)==0,"shared Corolla geometry keeps separate headlamp state")
+							ok(corolla_glowing_emitters(other)==0,"shared Corolla geometry keeps separate headlamp state")
 				s.visit_controls._activate(&"lights")
 				ok(beam==null or not beam.visible,"second driver tap switches beam off "+id)
 				if car.model_key=="toyota_corolla_s_2012":
-					ok(corolla_glowing_lenses(car)==0,"headlamp material restores on driver switch off "+id)
+					ok(corolla_glowing_emitters(car)==0,"headlamp material restores on driver switch off "+id)
 				s.visit_controls._activate(&"lights")
 				if beam!=null:
 					ok(beam.visible and car.to_local(beam.global_position).z<car.get_visual_datum_local_m().z-1.6 and beam.global_basis.z.dot(car.global_basis.z)>.98,"beam remounts at front, aims forward "+id)
@@ -140,11 +141,11 @@ func primary_mesh(pieces: Array)->Mesh:
 		if piece.mesh!=null:return piece.mesh
 	return null
 
-func corolla_glowing_lenses(car: RigidBody3D) -> int:
+func corolla_glowing_emitters(car: RigidBody3D) -> int:
 	var total := 0
 	for lens: MeshInstance3D in car.get_node("FleetVisual").find_children("*","MeshInstance3D",true,false):
 		var label := str(lens.name).to_lower()
-		if not ("headlamp" in label and "lens" in label):
+		if not ("corolla_lowbeam_emitter" in label):
 			continue
 		for surface in lens.mesh.get_surface_count():
 			var material := lens.get_surface_override_material(surface) as BaseMaterial3D

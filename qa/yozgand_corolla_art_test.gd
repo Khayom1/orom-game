@@ -6,12 +6,9 @@ func check(ok: bool, name_of_check: String) -> void:
     if not ok:
         failures+=1
         push_error(name_of_check)
-func active_lenses(root_node: Node3D) -> int:
+func active_emitters(root_node: Node3D) -> int:
     var count := 0
     for lens: MeshInstance3D in root_node.find_children("*", "MeshInstance3D", true, false):
-        var label := str(lens.name).to_lower()
-        if not ("headlamp" in label and "lens" in label):
-            continue
         for surface in lens.mesh.get_surface_count():
             var material := lens.get_surface_override_material(surface) as BaseMaterial3D
             if material != null and material.emission_enabled:
@@ -77,10 +74,16 @@ func probe() -> void:
         frame.add_child(switched)
         var parts: Dictionary={"model":"toyota_corolla_s_2012","near":[switched] if role=="premium_near" else [],"far":[switched] if role=="premium_far" else []}
         x.set_corolla_low_beam(parts,true)
-        check(active_lenses(switched)==2,"both mounted Corolla lenses light up")
-        check(active_lenses(neighbor)==0,"second Corolla still has its own switch state")
+        check(active_emitters(switched)==2,"exactly two mesh materials emit")
+        check(active_emitters(neighbor)==0,"second Corolla still has its own switch state")
+        for side: String in ["L", "R"]:
+            var emitter := switched.find_child("Corolla_LowBeam_Emitter_"+side,true,false) as MeshInstance3D
+            var active: BaseMaterial3D = emitter.get_surface_override_material(0) if emitter!=null and emitter.mesh.get_surface_count()==1 else null
+            check(active!=null and active.emission_enabled,"separate "+side+" low-beam optic emits")
+            var lens := switched.find_children("*wraparound*headlamp*lens*"+side+"*", "MeshInstance3D",true,false)
+            check(lens.size()==1 and lens[0].get_surface_override_material(0)==null,"clear "+side+" cover remains unlit")
         x.set_corolla_low_beam(parts,false)
-        check(active_lenses(switched)==0,"headlight surface returns to original PBR")
+        check(active_emitters(switched)==0,"headlight surface returns to original PBR")
         frame.free()
     print("COROLLA_NATIVE_ART ",checks-failures,"/",checks)
     quit(0 if failures==0 else 2)

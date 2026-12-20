@@ -661,10 +661,14 @@ func _set_headlights(car:RigidBody3D,on:bool)->void:
 		if not on:return
 		beam=SpotLight3D.new()
 		beam.name="DistrictLowBeam"
-		beam.light_color=Color("#fff1cc")
-		beam.light_energy=3.0
-		beam.spot_range=26.0
-		beam.spot_angle=26.0
+		var corolla:bool=car.get("model_key")=="toyota_corolla_s_2012"
+		beam.light_color=Color("#fff0d7" if corolla else "#fff1cc")
+		beam.light_energy=3.2 if corolla else 3.0
+		beam.spot_range=36.0 if corolla else 26.0
+		beam.spot_angle=23.0 if corolla else 26.0
+		if corolla:
+			beam.spot_angle_attenuation=1.7
+			beam.spot_attenuation=1.5
 		beam.shadow_enabled=false
 		var dims:Vector3=car.get_meta("hull_dims")
 		beam.position=car.get_visual_datum_local_m()+Vector3(0.,dims.y*.43,-dims.z*.5-.04)

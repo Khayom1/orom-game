@@ -7,6 +7,7 @@ from pathlib import Path
 import hashlib, sys, subprocess
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 import bpy
+from refine_corolla_headlamps import refine_headlamps, EMITTER
 from refine_corolla_door_cards import refine_corolla_door_cards
 from corolla_exterior_finish import run as apply_exterior_finish
 from contain_corolla_headliner import contain_corolla_headliner
@@ -36,6 +37,7 @@ for level in (1,2):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.ops.import_scene.gltf(filepath=str(src),merge_vertices=True)
     bpy.context.view_layer.update()
+    refine_headlamps(far)
     if not far:
         print("Cabin door refinement:", refine_corolla_door_cards())
         print("Headliner fit:", contain_corolla_headliner())
@@ -53,7 +55,8 @@ for level in (1,2):
         name=obj.name.lower(); group=next((code for code,nodes in originals.items() if obj in nodes),'cabin' if obj in inside else 'shell')
         if far and (group=="cabin" or any(w in name for w in ['badge','interlocking','caliper','disc_and_hat','rear_drum','heater trace','screw','microprism','flute','moulding','blade end','wiper','lens optical','inner amber','bulb shield','decklid cut line','door / panel shutline','panel reveal'])):
             bpy.data.objects.remove(obj,do_unlink=True);continue
-        if not far and any(word in name for word in ('mirror bezel','mirror glass','mirror cap','mirror lower trim','molded mirror base')):ratio=1.0
+        if obj.name.startswith((EMITTER, "Corolla chamber ", "Halogen bulb cap ", "Halogen parking bulb ")):ratio=1.0
+        elif not far and any(word in name for word in ('mirror bezel','mirror glass','mirror cap','mirror lower trim','molded mirror base')):ratio=1.0
         elif len(obj.data.polygons)<5: ratio=1
         elif len(obj.data.polygons)<70:ratio=1.0 if not far else .50
         elif group=='cabin' and 'door card' in name:ratio=.27
@@ -79,7 +82,7 @@ for level in (1,2):
             # Transparent windows/lenses need independent sort origins; do not batch opposing sides.
             opaque=[]
             for o in members:
-                if any(s.material and ('Laminated pale blue' in s.material.name or 'Clear optical lens' in s.material.name) for s in o.material_slots) and (not far or 'lens' in o.name.lower()):
+                if o.name.startswith(EMITTER) or any(s.material and ('Laminated pale blue' in s.material.name or 'Clear optical lens' in s.material.name) for s in o.material_slots) and (not far or 'lens' in o.name.lower()):
                     m=o.matrix_world.copy();o.parent=root;o.matrix_world=m
                 else:opaque.append(o)
             join(opaque,'CorollaBody' if key=='shell' else 'CorollaCabin',root)

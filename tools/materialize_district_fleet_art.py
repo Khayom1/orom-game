@@ -60,8 +60,8 @@ def record(name, at, packed, raw, codec):
     return dict(file=name, offset=at, packed=len(packed), size=len(raw), sha256=sha(raw), codec=codec)
 
 
-COROLLA_PINS = {1: 'd5b237f9442a77815c7ecd602d7bcd3af5a23b860d0d48395b184b8f91be23aa',
-                2: '7266fa246d34cbb3dfc95c8d29cb948351e18a69df152e249a5b1d5396627fb7'}
+COROLLA_PINS = {1: '9c6f4da05e146e5d7bc0831f834cf9e0f70b1275a9577ba00a734d247b918627',
+                2: 'fde2581faef512e2d0c5db24950312d69b5cc90a626ec341761e4f35e4dd2687'}
 
 
 def corolla_record(out, packed_source):
