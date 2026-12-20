@@ -2,6 +2,7 @@ extends "res://game/touch_controls.gd"
 ## Old optional visits remain isolated; the primary district has its own handset.
 const PROP_NAME_TJ := "Макаров"
 var has_handset:=false
+var solo_handbrake_enabled:=false
 var prop_available:=false
 var prop_equipped:=false
 var punch_available:=false
@@ -21,6 +22,10 @@ func action_centers() -> Dictionary:
 	var shown := super.action_centers()
 	shown.erase(&"settings")
 	if not has_handset:shown.erase(&"phone")
+	if _offers_handbrake():
+		var screen:=viewport_size()
+		var f:=control_scale()
+		shown[&"handbrake"]=Vector2(screen.x-205.0*f,screen.y-325.0*f)
 	if prop_available and not menu_open and not vehicle_mode and not phone_focus and hud_visible:
 		var f:=control_scale()
 		var screen:=viewport_size()
@@ -31,6 +36,10 @@ func action_centers() -> Dictionary:
 			shown[&"prop_use"]=Vector2(screen.x-202.0*f,screen.y-94.0*f)
 			shown[&"prop_aim"]=Vector2(screen.x-303.0*f,screen.y-94.0*f)
 			shown[&"prop_refill"]=Vector2(screen.x-47.0*f,122.0*f)
+	if _swim_depth_mode>0 and swimming_mode and enabled and hud_visible and not menu_open and not vehicle_mode and not phone_focus:
+		var f:=control_scale()
+		var s:=viewport_size()
+		shown[&"swim_depth"]=Vector2(s.x-98.*f,s.y-100.*f) # The usual jump slot.
 	return shown
 
 func _action_chrome(action:StringName)->bool:
@@ -45,9 +54,13 @@ func _action_at(at:Vector2)->StringName:
 	return hit
 
 func _begin_action(action: StringName, owner: int) -> void:
+	# The parent input router already owns this finger until up/cancel.
+	# A hold is sampled by the chassis; it is not a toggle or an action event.
+	if action==&"handbrake":
+		return
 	# A tap must end on its own icon. An incoming drag or Android cancellation
 	# cannot accidentally equip/use it. No keyboard/global automatic equip.
-	if action in [&"solo_punch",&"prop_icon",&"prop_use",&"prop_aim",&"prop_refill"]:
+	if action in [&"solo_punch",&"prop_icon",&"prop_use",&"prop_aim",&"prop_refill",&"swim_depth"]:
 		_prop_taps[owner]=action
 		return
 	# A district door selects its seat with a single ordinary tap.
@@ -68,16 +81,44 @@ func reset_input()->void:
 	_prop_taps.clear()
 	super.reset_input()
 
+func _offers_handbrake()->bool:
+	return solo_handbrake_enabled and enabled and hud_visible and vehicle_mode and driver_controls and not menu_open and not phone_focus
+
+func rear_brake_input()->float:
+	if not _offers_handbrake() or _app_paused or not _app_focused:return 0.0
+	return float(&"handbrake" in action_fingers.values() or keyboard_keys.get(KEY_B,false))
+
 func _in_move_region(at: Vector2) -> bool:
 	return not (vehicle_mode and not driver_controls) and super._in_move_region(at)
 
 func _activate(action: StringName) -> void:
 	if vehicle_mode and not driver_controls and action in [&"accelerate",&"brake",&"reverse",&"horn",&"lights"]:
 		return
+	# Space continues to be the desktop equivalent of this slot. Never emit
+	# a jump while deep; a swipe/cancel on the touch slot does not toggle.
+	if swimming_mode and action==&"jump":
+		if action_centers().has(&"swim_depth"):super._activate(&"swim_depth")
+		return
 	super._activate(action)
 
 func _draw_icon(action: StringName, c: Vector2, s: float, ink: Color) -> void:
+	if action==&"swim_depth":
+		var y:float=-1. if _swim_depth_mode==1 else 1.
+		_path(c,s,ink,[Vector2(-9.,y*1.),Vector2(0.,-y*8.),Vector2(9.,y*1.)])
+		draw_line(c+Vector2(0.,y*1.)*s,c+Vector2(0.,-y*8.)*s,ink,2.2*s,true)
+		for x:float in [-11.,-2.,7.]:
+			_path(c,s,ink,[Vector2(x,10.),Vector2(x+3.,8.),Vector2(x+6.,10.)])
+		if _swim_depth_mode==2 and _swim_air_fraction<.999:
+			draw_arc(c,29.*s,-PI/2.,-PI/2.+TAU*_swim_air_fraction,24,ink,2.*s,true)
+		return
 	match action:
+		&"handbrake":
+			var shade:=Color("#b4ffcc") if rear_brake_input()>0.0 else ink
+			draw_arc(c,11*s,0,TAU,26,shade,2*s,true)
+			draw_arc(c,16*s,-.63,.63,10,shade,1.9*s,true)
+			draw_arc(c,16*s,PI-.63,PI+.63,10,shade,1.9*s,true)
+			_path(c,s,shade,[Vector2(-2,6),Vector2(-2,-5),Vector2(3,-5),Vector2(5,-3),Vector2(5,0),Vector2(3,2),Vector2(-2,2)])
+			return
 		&"solo_punch":
 			_path(c,s,ink,[Vector2(-11,3),Vector2(-14,-1),Vector2(-12,-6),Vector2(-9,-6),Vector2(-9,-10),Vector2(-4,-11),Vector2(-1,-9),Vector2(2,-12),Vector2(6,-10),Vector2(8,-8),Vector2(11,-8),Vector2(14,-4),Vector2(13,3),Vector2(8,9),Vector2(7,13),Vector2(-7,13),Vector2(-8,8),Vector2(-11,3)])
 			return
@@ -158,3 +199,14 @@ func _draw() -> void:
 			var px:=maxi(12,roundi(16.*scale_factor))
 			draw_string_outline(font,start,context_label,HORIZONTAL_ALIGNMENT_RIGHT,width,px,3,Color("152520"))
 			draw_string(font,start,context_label,HORIZONTAL_ALIGNMENT_RIGHT,width,px,Color("fff3ce"))
+
+var _swim_depth_mode:=0
+var _swim_air_fraction:=1.
+
+func set_solo_swim_hud(active:bool,depth_mode:int,air_fraction:float)->void:
+	set_swimming_mode(active)
+	var air:=roundf(clampf(air_fraction,0.,1.)*32.)/32. if depth_mode==2 else 1.
+	if _swim_depth_mode==depth_mode and _swim_air_fraction==air:return
+	_swim_depth_mode=depth_mode
+	_swim_air_fraction=air
+	queue_redraw()

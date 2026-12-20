@@ -3,6 +3,7 @@ extends Node3D
 ## No custom force integrator, per-frame polling, spawned fragments or network state.
 const GROUP := &"orom_solo_reactive"
 const Contact=preload("res://game/yozgand/world_contact.gd")
+const SoloCargoContact=preload("solo_cargo_contact.gd")
 const ROWS := [
 	["GateProduceCrate", false, Vector2(-145.8,-17.7)],
 	["GateReturnCan", true, Vector2(-143.7,-17.5)],
@@ -120,7 +121,7 @@ func _place(row:Array,approx:Vector3,facing:Vector3,context:RefCounted=null)->vo
 	if not space.intersect_shape(q,1).is_empty():return
 	var body:=Package.new()
 	body.name=row[0];body.transform=global_transform.affine_inverse()*Transform3D(orient,centre+n*.003)
-	body.collision_layer=8;body.collision_mask=1|2|4|8|16
+	body.collision_layer=8|SoloCargoContact.LAYER;body.collision_mask=1|2|4|8|16
 	body.mass=3.8 if steel else 6.2
 	body.physics_material_override=_materials[k]
 	body.can_sleep=true;body.linear_damp=.4;body.angular_damp=.55

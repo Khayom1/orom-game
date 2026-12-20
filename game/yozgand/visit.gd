@@ -263,6 +263,8 @@ func _open(source: PackedScene) -> void:
 	visit_controls = Controls.new()
 	hud.add_child(visit_controls)
 	visit_controls.has_handset=primary
+	if primary and lan_role.is_empty():
+		visit_controls.solo_handbrake_enabled=game.menu.get_settings().solo_handbrake
 	if not primary:
 		visit_controls.touch_scale = game.controls.touch_scale
 		visit_controls.left_handed = game.controls.left_handed
@@ -298,6 +300,7 @@ func _open(source: PackedScene) -> void:
 	var authored_water:=world.get_node_or_null("DocumentedWaterPoints")
 	if visitor.district_ground_motion and is_instance_valid(authored_water):
 		authored_water.enable_solo_water()
+		visitor.swim_motion.dive_enabled=is_instance_valid(authored_water.get("solo_basin"))
 		visitor.water_height=Callable(authored_water,"solo_surface_at")
 		visitor.water_bed_height=Callable(authored_water,"solo_bed_at")
 	# The authored area's physics decides support; the main coast's world
@@ -631,6 +634,9 @@ func _physics_process(_delta: float) -> void:
 		fleet.pause_inputs(visit_controls.menu_open or _app_paused or not _app_focused)
 		fleet.tick(_delta,visit_drive)
 	if is_instance_valid(solo_openings):solo_openings.refresh(_delta)
+	if visitor.swim_motion.dive_enabled:
+		var swimmer=visitor.swim_motion
+		visit_controls.set_solo_swim_hud(visitor.swimming,swimmer.dive_action(),swimmer.dive_air/swimmer.DIVE_AIR_SECONDS)
 	var at: Vector3 = (visit_drive.focus_position() if is_instance_valid(visit_drive) and (visit_drive.aboard or visit_drive._phase==1) else visitor.global_position)
 	if at.is_finite() and at.distance_squared_to(_last_focus) >= 64.0:
 		_last_focus = at
@@ -664,6 +670,7 @@ func _action(action: StringName) -> void:
 	match action:
 		&"camera":visitor.toggle_camera()
 		&"jump": visitor.request_jump()
+		&"swim_depth": visitor.request_swim_depth()
 		&"settings": close_visit.call_deferred()
 		&"photo": _set_clean_view(visit_controls.hud_visible)
 

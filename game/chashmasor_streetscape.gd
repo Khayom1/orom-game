@@ -1,7 +1,7 @@
 extends RefCounted
 ## Chashmasor's street finish, derived from the driveable centre lines.
-## All centimetric edges and garden planting are visual. At the marked
-## junctions they are physically flush with the existing floor proxy.
+## Only a reviewed raised Panj Solo curb reach may contribute native support.
+## Flush crossing cuts, planting and all legacy/other reaches remain visual.
 const Rural = preload("res://game/rural_layout.gd")
 const ORIGIN := Vector2(280,1530)
 const LIMESTONE := Color("a8a393")
@@ -15,13 +15,25 @@ const SAGE := Color("566a4a")
 const LEAF := Color("3e5940")
 const TERRACOTTA := Color("92634f")
 const CUTS := [[1502.4,1519.25,1530.0,1550.4],[1509.6,1519.25,1530.0,1557.6]]
+# The inner side of the east bypass, outside door approaches. These extents
+# are in the original town's plan, not new physics waypoints or world geometry.
+const SOLO_CURB_REACH := Vector2(1520.,1537.)
+const MIN_SOLID_RISE := .048
+const MAX_CURB_FACES := 96
 var _art:RefCounted
 var _placed_street_count:=0
 var _path_m:=0.0
 var _cut_slabs:=0
+var _native_panj_curb:=false
+var _curb_faces:=PackedVector3Array()
 
-func finish_geometry(art:RefCounted)->Dictionary:
-	_art=art
+func take_curb_faces()->PackedVector3Array:
+	var faces:=_curb_faces
+	_curb_faces=PackedVector3Array()
+	return faces
+
+func finish_geometry(art:RefCounted, native_panj_curb:=false)->Dictionary:
+	_art=art;_native_panj_curb=native_panj_curb
 	for road in 2:_curb_run(road)
 	_tactile_rows()
 	_forecourt_landscape()
@@ -29,8 +41,8 @@ func finish_geometry(art:RefCounted)->Dictionary:
 
 var _visit_part:=0
 
-func begin_visit_geometry(art:RefCounted) -> void:
-	_art=art
+func begin_visit_geometry(art:RefCounted, native_panj_curb:=false) -> void:
+	_art=art;_native_panj_curb=native_panj_curb
 	_visit_part=0
 
 func advance_visit_geometry() -> bool:
@@ -95,14 +107,18 @@ func _curb_run(i:int,only_side:float=0.0)->void:
 				var rise:=lerpf(.017,.081,smoothstep(1.21,2.28,distance))
 				if distance<1.80:_cut_slabs+=1
 				var tint:Color=LIMESTONE.lerp(CHALK,.52+.32*sin(t*4.11+side+i*2.7))
-				_stone(start,end,a_side,b_side,rise,tint)
+				# Reuse exactly the already-baked visual bevel/floor. Keep the
+				# full accessible lowered crossing and both street ends unchanged.
+				var support:=(_native_panj_curb and i==1 and side<0. and rise>=MIN_SOLID_RISE
+					and mid.y>=SOLO_CURB_REACH.x and mid.y<=SOLO_CURB_REACH.y)
+				_stone(start,end,a_side,b_side,rise,tint,support)
 				_placed_street_count+=1
 				_path_m+=start.distance_to(end)
 				if side>0 and j in [5,10,12] and k==0 and distance>3.0:
 					_drain(mid,a_side.normalized(),(end-start).normalized())
 			travelled+=len
 
-func _stone(a:Vector2,b:Vector2,ao:Vector2,bo:Vector2,h:float,tint:Color)->void:
+func _stone(a:Vector2,b:Vector2,ao:Vector2,bo:Vector2,h:float,tint:Color,solid:bool)->void:
 	# Six triangles per block. Each stone has a weathered pale top and bevel.
 	# Double-sided is not needed: winding switches on east vs west bends.
 	var low_a:=_ground(a,.0132)
@@ -117,6 +133,14 @@ func _stone(a:Vector2,b:Vector2,ao:Vector2,bo:Vector2,h:float,tint:Color)->void:
 	_quad(low_a,low_b,shoulder_b,shoulder_a,tint.darkened(.32),flip)
 	_quad(shoulder_a,shoulder_b,top_b,top_a,tint.darkened(.10),flip)
 	_quad(top_a,top_b,heel_b,heel_a,tint,flip)
+	if solid and _curb_faces.size()+18<=MAX_CURB_FACES*3:
+		_curb_quad(low_a,low_b,shoulder_b,shoulder_a,flip)
+		_curb_quad(shoulder_a,shoulder_b,top_b,top_a,flip)
+		_curb_quad(top_a,top_b,heel_b,heel_a,flip)
+
+func _curb_quad(a:Vector3,b:Vector3,c:Vector3,d:Vector3,flip:bool)->void:
+	if flip:_curb_faces.append_array([d,c,b,d,b,a])
+	else:_curb_faces.append_array([a,b,c,a,c,d])
 
 func _quad(a:Vector3,b:Vector3,c:Vector3,d:Vector3,tint:Color,flip:bool)->void:
 	if flip:_art.quad(d,c,b,a,tint,"stone")

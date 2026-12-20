@@ -862,7 +862,8 @@ func _drive(delta:float)->void:
 	var axes:Vector3=controls.drive_input()
 	var brake:bool=_paused or controls.menu_open or controls.phone_focus or not valid or fallen
 	if brake:axes=Vector3(0,0,1)
-	current.request_control(axes.x,axes.z,axes.y,brake,0.)
+	var handbrake:float=controls.rear_brake_input() if lan_role.is_empty() and not brake else 0.0
+	current.request_control(axes.x,axes.z,axes.y,brake,0.,handbrake)
 	var grounded:int=0
 	for row:Dictionary in current.get_telemetry().get("wheels",[]):
 		if row.get("grounded",false):grounded+=1

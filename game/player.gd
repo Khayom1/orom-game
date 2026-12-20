@@ -1,6 +1,8 @@
 extends CharacterBody3D
 const Rural=preload("res://game/rural_layout.gd")
 const SwimMotion=preload("res://game/swim_motion.gd")
+const SoloCargoContact=preload("res://game/yozgand/props/solo_cargo_contact.gd")
+const GroundStep=preload("res://game/yozgand/ground_step.gd")
 ## Feet-origin body. All movement goes through Godot's physics solver.
 signal stepped(at: Vector3, surface: StringName, intensity: float)
 signal posture_changed(sitting: bool)
@@ -44,6 +46,7 @@ var _previous_stroke_phase := 0.0
 # locomotion keep their existing controls. All response uses existing solver
 # contacts. No extra rays, contact bodies, timer nodes or map-wide simulation.
 var district_ground_motion := false
+var _ground_step:GroundStep
 var footing_surface_at: Callable
 var footing_damp_at: Callable
 var footing_kind: StringName = &"ground"
@@ -65,6 +68,7 @@ func _ready() -> void:
 	name = "Player"
 	collision_layer = 2
 	collision_mask = 1 | 4 | 16
+	if district_ground_motion:collision_mask |= SoloCargoContact.LAYER
 	floor_snap_length = 0.4
 	floor_max_angle = deg_to_rad(48.0)
 	floor_stop_on_slope = true
@@ -105,6 +109,10 @@ func request_jump() -> void:
 		stand_up()
 	jump_buffer = 0.15
 
+func request_swim_depth() -> void:
+	if enabled and district_ground_motion and swimming and not sitting:
+		swim_motion.toggle_dive()
+
 func toggle_camera() -> void:
 	first_person = not first_person
 
@@ -135,6 +143,7 @@ func water_surface_at(x: float,z: float) -> float:
 func _physics_process(delta: float) -> void:
 	if not enabled:
 		velocity = Vector3.ZERO
+		if swim_motion.dive_enabled:swim_motion.reset_dive()
 		if district_ground_motion:_clear_land_state()
 		jump_buffer = 0.0
 		_jump_prepare_time = -1.0
@@ -166,6 +175,8 @@ func _physics_process(delta: float) -> void:
 	var speed: float = controls.travel_speed(WALK_SPEED, RUN_SPEED) if controls != null else 0.0
 	if in_water:
 		speed = movement.length() * (1.8 if swimming else 1.45)
+		if swim_motion.dive_enabled and swim_motion.dive_weight>0.:
+			speed=lerpf(speed,movement.length()*1.38,swim_motion.dive_weight)
 	if sitting:
 		direction = Vector3.ZERO
 	var acceleration := 14.0 if is_on_floor() else 6.0
@@ -225,7 +236,21 @@ func _physics_process(delta: float) -> void:
 	var previous := global_position
 	var supported_before := is_on_floor()
 	var impact_velocity := velocity.y
+	var step_lift := false
+	if district_ground_motion and supported_before and not _await_recovery_floor and not sitting and not in_water and jump_buffer<=0. and velocity.y<=0. and movement.length_squared()>.01 and is_on_wall():
+		if _ground_step==null:_ground_step=GroundStep.new()
+		var step_move:=_ground_step.try_lift(self,Vector3(velocity.x,0.,velocity.z)*delta,(collision_shape.shape as CapsuleShape3D).radius)
+		step_lift=step_move!=Vector3.ZERO
+		if step_lift:
+			velocity.x=step_move.x/delta
+			velocity.z=step_move.z/delta
 	move_and_slide()
+	if step_lift:
+		if not is_on_floor():apply_floor_snap()
+		# Keep the first camera update at the old eye height, then ease naturally.
+		pivot.position.y-=maxf(0.,global_position.y-previous.y)
+	if district_ground_motion and not _await_recovery_floor and supported_before and is_on_floor() and not in_water and not sitting:
+		SoloCargoContact.push_grounded(self,target,delta)
 	# A small curb or ordinary jump is not a heavy landing. Briefly reduce
 	# drive after a larger fall; do not lock input or synthesize camera shake.
 	if district_ground_motion and not _await_recovery_floor and not supported_before and is_on_floor() and not in_water and not sitting:
@@ -252,6 +277,7 @@ func _physics_process(delta: float) -> void:
 			coyote_time=0.;jump_buffer=0.;_jump_prepare_time=-1.;jump_preparation=0.
 			locomotion_speed=0.;distance_since_step=0.
 			_clear_land_state()
+			if swim_motion.dive_enabled:swim_motion.reset_dive()
 			_await_recovery_floor=true
 			_update_camera(delta)
 			return
@@ -284,6 +310,7 @@ func _physics_process(delta: float) -> void:
 		var post_animation_capsule:Transform3D=swim_motion.capsule_transform(_standing_height,avatar.rotation.y-PI)
 		if collision_shape.transform!=post_animation_capsule:
 			collision_shape.transform=post_animation_capsule
+		if swim_motion.dive_enabled:_observe_dive_air(delta)
 		_water_stroke_contact()
 	# Current skin/contact now precedes impact audio and surface response.
 	if cadence_contact or landing_contact:
@@ -294,12 +321,22 @@ func _physics_process(delta: float) -> void:
 		stepped.emit(global_position, &"water" if wet else &"ground", strength)
 	_update_camera(delta)
 
+func _observe_dive_air(delta:float) -> void:
+	# Check the actual animated eyes against the bounded water at their own
+	# X/Z; a prone head can already be outside as the feet pass a ramp edge.
+	var under:=false
+	if swim_motion.diving or swim_motion.dive_weight>.02:
+		var eye:Vector3=avatar.head_position_world()+Vector3.UP*.065
+		var h:=water_surface_at(eye.x,eye.z)
+		under=is_finite(h) and h>eye.y+.035
+	swim_motion.observe_dive_air(delta,under)
+
 func _water_stroke_contact() -> void:
 	if avatar==null or not avatar.get("swim_pose") is RefCounted:return
 	var phase:float=avatar.swim_pose.phase
 	var crossed:=_previous_stroke_phase<.40 and phase>=.40
 	_previous_stroke_phase=phase
-	if not swimming or swim_motion.weight<.5 or not crossed:return
+	if not swimming or swim_motion.weight<.5 or not crossed or swim_motion.dive_head_under:return
 	var rig:Skeleton3D=avatar.skeleton
 	for side in ["L","R"]:
 		if side=="R" and (avatar._carrying or avatar.action_name in ["pickup","place","throw"]):continue
@@ -374,6 +411,7 @@ func _land_horizontal(current:Vector2, target:Vector2, dt:float) -> Vector2:
 
 func reset_motion() -> void:
 	_clear_land_state()
+	if swim_motion.dive_enabled:swim_motion.reset_dive()
 	velocity = Vector3.ZERO
 	distance_since_step = 0.0
 	jump_buffer = 0.0

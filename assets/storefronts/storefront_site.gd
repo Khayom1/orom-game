@@ -191,7 +191,8 @@ func _make_collision() -> void:
 		_box(body, "Side" + suffix, Vector3(3.9*side, 1.7, 0), Vector3(.2, 3.4, 5.3))
 		_box(body, "Front" + suffix, Vector3(2.5*side, 1.7, 2.75), Vector3(3, 3.4, .20))
 		_box(body, "SideShelves" + suffix, Vector3(3.50*side, 1.12, -.20), Vector3(.64, 2.22, 3.67))
-		_box(body, "Display" + suffix, Vector3(2.39*side, .47, 2.27), Vector3(2.11, .92, .72))
+		if shop_kind == "grocery" or side > 0.0:
+			_box(body, "Display" + suffix, Vector3(2.39*side, .47, 2.27), Vector3(2.11, .92, .72))
 		_box(body, "FrontPlanter" + suffix, Vector3(3.46*side, .35, 3.17), Vector3(.58, .68, .49))
 	if shop_kind == "grocery":
 		var hip := ConvexPolygonShape3D.new()
@@ -209,3 +210,21 @@ func _make_collision() -> void:
 		body.add_child(cap)
 	else:
 		_box(body, "Roof", Vector3(0, 3.48, 0), Vector3(8.28, .34, 6.04))
+		_pharmacy_waiting_bench(body)
+
+func _pharmacy_waiting_bench(body: StaticBody3D) -> void:
+	# Fit fixed supports to the painted waiting bench from
+	# tools/chashmasor_pharmacy/pharmacy.py; the old grocery display box
+	# stood almost half a metre above these cushions. Retain real void above
+	# the pan and in front of the separate backs. Thin trim is decorative.
+	const X := -2.427
+	const Z := 2.288
+	_box(body, "BenchPan", Vector3(X, .377, Z), Vector3(1.931, .089, .574))
+	for i in 3:
+		var x := X + (i - 1) * .624
+		_box(body, "BenchSeat" + str(i), Vector3(x, .449, Z), Vector3(.580, .105, .533))
+		_box(body, "BenchBack" + str(i), Vector3(x, .786, Z + .243), Vector3(.582, .104, .302))
+	for side:float in [-1.0, 1.0]:
+		var suffix := "L" if side < 0.0 else "R"
+		_box(body, "BenchLeg" + suffix, Vector3(X + side * .902, .271, Z), Vector3(.082, .450, .608))
+		_box(body, "BenchUpright" + suffix, Vector3(X + side * .860, .666, Z + .229), Vector3(.067, .655, .051))

@@ -20,7 +20,7 @@ const RoomProtocol=preload("res://game/yozgand/district_room_protocol.gd")
 var page := "home"
 var mobile_startup_profile := false
 var recovering_startup := false
-var _values := {"audio_enabled": true, "master_volume": 1.0, "quality": 2}
+var _values := {"audio_enabled": true, "master_volume": 1.0, "quality": 2, "solo_handbrake": false}
 var _card: PanelContainer
 var _hero: VBoxContainer
 var _body: VBoxContainer
@@ -53,6 +53,7 @@ func _ready() -> void:
 			"audio_enabled": saved.get_value("menu", "audio_enabled", true),
 			"master_volume": saved.get_value("menu", "master_volume", 1.0),
 			"quality": persisted_quality,
+			"solo_handbrake": saved.get_value("menu", "solo_handbrake", false),
 		})
 	if recovering_startup:_values.quality=0
 	_hero = VBoxContainer.new()
@@ -389,6 +390,7 @@ func _show_settings() -> void:
 	slider.drag_ended.connect(func(_changed: bool): _save())
 	_body.add_child(slider)
 	_button("QualityButton", _quality_caption(), _cycle_quality)
+	_button("HandbrakeButton", _handbrake_caption(), _toggle_handbrake)
 	if mobile_startup_profile:
 		_feedback()
 		_ultra_hint()
@@ -405,6 +407,15 @@ func _cycle_quality() -> void:
 	_values.quality = (int(_values.quality) + 1) % (4 if mobile_startup_profile else 3)
 	(_body.get_node("QualityButton") as Button).text = _quality_caption()
 	_ultra_hint()
+	_save()
+	settings_changed.emit(get_settings())
+
+func _handbrake_caption() -> String:
+	return "Тормози дастӣ (Solo, B): фаъол" if _values.solo_handbrake else "Тормози дастӣ (Solo, B): хомӯш"
+
+func _toggle_handbrake() -> void:
+	_values.solo_handbrake = not bool(_values.solo_handbrake)
+	(_body.get_node("HandbrakeButton") as Button).text = _handbrake_caption()
 	_save()
 	settings_changed.emit(get_settings())
 
@@ -427,6 +438,8 @@ func set_settings(values: Dictionary) -> void:
 	_values.audio_enabled = bool(values.get("audio_enabled", _values.audio_enabled))
 	_values.master_volume = clampf(float(values.get("master_volume", _values.master_volume)), 0.0, 1.0)
 	_values.quality = clampi(int(values.get("quality", _values.quality)), 0, 3 if mobile_startup_profile else 2)
+	var handbrake: Variant = values.get("solo_handbrake", _values.solo_handbrake)
+	_values.solo_handbrake = handbrake is bool and handbrake
 	_apply_audio()
 
 func _apply_audio() -> void:

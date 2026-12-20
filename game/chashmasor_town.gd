@@ -29,6 +29,7 @@ var _courts:MultiMeshInstance3D
 var _court_poses:Array[Transform3D]=[]
 var street_finish:Dictionary={}
 var use_panj_stone_detail:=false
+var solo_panj_curb_support:=false
 
 func build(camera_source:Callable) -> void:
 	# Main setting retains its original synchronous setup order.
@@ -52,9 +53,10 @@ func advance_visit_build() -> bool:
 		3:
 			if _visit_finish==null:
 				_visit_finish=StreetFinish.new()
-				_visit_finish.begin_visit_geometry(_art)
+				_visit_finish.begin_visit_geometry(_art,solo_panj_curb_support)
 			if not _visit_finish.advance_visit_geometry():return false
 			street_finish=_visit_finish.visit_geometry_report()
+			_attach_solo_curb(_visit_finish.take_curb_faces())
 			_visit_finish=null
 		4: _realm_trees()
 		5: _realm_static_furniture()
@@ -88,7 +90,21 @@ func _realm_plaza() -> void:
 	_seating()
 
 func _realm_finishes() -> void:
-	street_finish=StreetFinish.new().finish_geometry(_art)
+	var finish:=StreetFinish.new()
+	street_finish=finish.finish_geometry(_art,solo_panj_curb_support)
+	_attach_solo_curb(finish.take_curb_faces())
+
+func _attach_solo_curb(faces:PackedVector3Array)->void:
+	if faces.is_empty() or not is_instance_valid(_body):return
+	var shape:=ConcavePolygonShape3D.new()
+	shape.set_faces(faces)
+	shape.backface_collision=true
+	var curb:=CollisionShape3D.new()
+	curb.name="PanjRaisedCurb"
+	curb.set_meta("impact_material",&"masonry")
+	curb.shape=shape
+	_body.add_child(curb)
+	street_finish["solo_curb_triangles"]=faces.size()/3
 
 func _realm_trees() -> void:
 	_groves(_camera_source)

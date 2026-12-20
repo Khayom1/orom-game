@@ -16,6 +16,7 @@ var _drivetrain: Dictionary = {}
 var _readback: RefCounted
 var _driver := Vector4.ZERO # throttle signed, service brake, steer, wetness
 var _parking := true
+var _rear_brake := 0.0
 var _stage_frame := 0
 var _previous: Vector3
 var _position_initialized := false
@@ -66,13 +67,15 @@ func init_stage(row: Dictionary, catalog: RefCounted, condition: RefCounted, ini
  name = id
  return true
 
-func request_control(throttle: float, brake: float, steer: float, park: bool, rain: float) -> bool:
- if not is_finite(throttle) or not is_finite(brake) or not is_finite(steer) or not is_finite(rain) or absf(throttle)>1.0 or brake<0.0 or brake>1.0 or absf(steer)>1.0 or rain<0.0 or rain>1.0:
+func request_control(throttle: float, brake: float, steer: float, park: bool, rain: float, rear_brake: float = 0.0) -> bool:
+ if not is_finite(throttle) or not is_finite(brake) or not is_finite(steer) or not is_finite(rain) or absf(throttle)>1.0 or brake<0.0 or brake>1.0 or absf(steer)>1.0 or rain<0.0 or rain>1.0 or not is_finite(rear_brake) or rear_brake<0.0 or rear_brake>1.0:
   _driver = Vector4.ZERO
   _parking = true
+  _rear_brake = 0.0
   return false
  _driver = Vector4(throttle,brake,steer,rain)
  _parking = park
+ _rear_brake = rear_brake
  return true
 
 func far_visual(far: bool) -> void:
@@ -222,7 +225,7 @@ func _bridge(state: PhysicsDirectBodyState3D) -> void:
  # Revoke ALL coupling on observed depletion/denial, including engine braking;
  # service braking and mechanical losses remain separately controlled by chassis.
  _last_output_torque = _proposed_torque if grant else 0.0
- if not set_total_wheel_drive_torque_nm(_last_output_torque) or not set_driver_inputs(_driver.z,brake,1.0 if _parking else 0.0,"dry_asphalt",_driver.w):
+ if not set_total_wheel_drive_torque_nm(_last_output_torque) or not set_driver_inputs(_driver.z,brake,1.0 if _parking else _rear_brake,"dry_asphalt",_driver.w):
   _safe("chassis_input_rejected")
   return
  _view = projected

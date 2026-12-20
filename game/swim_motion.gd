@@ -9,6 +9,16 @@ const IDLE_DRAFT:=1.40
 const MOVING_DRAFT:=1.07
 const MAX_PITCH:=1.16
 const HIP_HEIGHT:=.90
+# Separate optional district dive. Old worlds never opt in.
+const DIVE_ENTER_DEPTH:=1.63
+const DIVE_KEEP_DEPTH:=1.49
+const DIVE_DRAFT:=1.69
+const DIVE_AIR_SECONDS:=6.
+var dive_enabled:=false
+var diving:=false
+var dive_weight:=0.
+var dive_air:=DIVE_AIR_SECONDS
+var dive_head_under:=false
 var active:=false
 var in_water:=false
 var depth:=0.0
@@ -37,11 +47,40 @@ func sample(surface:float,ground:float,feet:float) -> void:
 	else:active=finite and depth>=ENTER_DEPTH and immersion>=ENTER_IMMERSION
 	if active and not before:entries+=1
 	if before and not active:exits+=1
+	if dive_enabled:
+		if not active:reset_dive()
+		elif diving and depth<DIVE_KEEP_DEPTH:diving=false
+
+func dive_action() -> int:
+	if not dive_enabled or not active:return 0
+	if diving:return 2 # resurface
+	return 1 if depth>=DIVE_ENTER_DEPTH and dive_air>=2. else 0
+
+func toggle_dive() -> bool:
+	var intent:=dive_action()
+	if intent==0:return false
+	diving=intent==1
+	return true
+
+func observe_dive_air(delta:float,eye_under:bool) -> void:
+	if not dive_enabled:return
+	dive_head_under=eye_under and (diving or dive_weight>.02)
+	if dive_head_under and diving:
+		dive_air=maxf(0.,dive_air-delta)
+		if dive_air<=0.:diving=false # Safe recovery, never a damage rule.
+	elif not dive_head_under and not diving:
+		dive_air=move_toward(dive_air,DIVE_AIR_SECONDS,delta*3.)
+
+func reset_dive() -> void:
+	diving=false;dive_weight=0.;dive_air=DIVE_AIR_SECONDS;dive_head_under=false
 
 func advance(delta:float,horizontal_speed:float) -> void:
 	delta=clampf(delta,0.0,.25)
 	weight=move_toward(weight,1.0 if active else 0.0,delta*2.8)
 	var wanted:=smoothstep(.15,1.45,maxf(horizontal_speed,0.0)) if active else 0.0
+	if dive_enabled:
+		dive_weight=move_toward(dive_weight,1. if diving else 0.,delta*(2.2 if diving else 1.8))
+		wanted=maxf(wanted,.83*dive_weight) # Stay prone even when the underwater stick is released.
 	glide=lerpf(glide,wanted,1.0-exp(-delta*5.5))
 	pitch=MAX_PITCH*weight*glide
 	if active:
@@ -54,7 +93,9 @@ func advance(delta:float,horizontal_speed:float) -> void:
 func float_target() -> float:
 	# The origin remains above the actual bed during entry/exit, making the
 	# return to the ordinary upright capsule safe even on a rising bank.
-	return maxf(level-lerpf(IDLE_DRAFT,MOVING_DRAFT,glide),bed+.018)
+	var draft:=lerpf(IDLE_DRAFT,MOVING_DRAFT,glide)
+	if dive_enabled:draft=lerpf(draft,DIVE_DRAFT,dive_weight)
+	return maxf(level-draft,bed+lerpf(.018,.065,dive_weight))
 
 func buoyant_velocity(delta:float,feet:float,current:float) -> float:
 	if not active:return current
@@ -81,6 +122,7 @@ func reset() -> void:
 	active=false;in_water=false;depth=0;immersion=0;level=-INF
 	weight=0;glide=0;pitch=0
 	_target_valid=false;_target_rate=0
+	reset_dive()
 
 func diagnostics() -> Dictionary:
 	return {"active":active,"in_water":in_water,"depth_m":depth,"immersion_m":immersion,"weight":weight,"glide":glide,"pitch_radians":pitch,"entries":entries,"exits":exits,"target_y":float_target() if active else 0.0}
