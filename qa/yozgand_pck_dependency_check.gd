@@ -102,5 +102,20 @@ func verify() -> void:
 				printerr("PCK_DEP_FAIL original-size 10-level mip chain required ", path)
 				continue
 		print("PCK_DEP_PASS ", path)
+	# These arbitrary binary files do not appear in the Godot resource graph.
+	# A stale raw pack + current art index can pass every scene/script test
+	# while both (identically sourced) Corollas silently fail to spawn.
+	var bank = load("res://game/yozgand/fleet/runtime/stage/stage_visual.gd").new()
+	for model: String in ["opel_astra_g","toyota_corolla_s_2012"]:
+		for role: String in ["premium_near","premium_far"]:
+			checked += 1
+			# Use the actual game's bounded decompressor, hash and GLTF loader.
+			var model_root := bank._source(model,role) as Node3D
+			var loaded := is_instance_valid(model_root) and not model_root.find_children("*", "MeshInstance3D", true, false).is_empty()
+			if is_instance_valid(model_root): model_root.free()
+			if not loaded:
+				failures += 1
+				printerr("PCK_DEP_FAIL raw fleet data/mesh mismatch ", model, " ", role)
+			else: print("PCK_DEP_PASS raw fleet ", model, " ", role)
 	print("PCK_DEPENDENCIES ", checked - failures, "/", checked)
 	quit(0 if failures == 0 else 1)

@@ -5,6 +5,7 @@ extends Node
 const Rural:=preload("res://game/rural_layout.gd")
 const Day:=preload("res://game/yozgand/market_day.gd")
 const Driver:=preload("res://game/character_visual.gd")
+const ServiceTraffic := preload("res://game/yozgand/panj_service_traffic.gd")
 const MODEL:="opel_astra_g"
 const MAX_SPEED:=3.35
 const ACCEL:=1.25
@@ -55,6 +56,10 @@ func setup(s:CanvasLayer,day:RefCounted)->void:
 	_probe.margin=.035
 	town=visit.world.panj
 	_build_path()
+	var service:=ServiceTraffic.new()
+	service.name="PanjServiceTraffic"
+	add_child(service)
+	service.setup(self)
 
 func _build_path()->void:
 	var east:Array=Rural.CHASHMASOR_STREETS[1].points
