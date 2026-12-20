@@ -8,6 +8,7 @@ import hashlib, sys, subprocess
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 import bpy
 from refine_corolla_headlamps import refine_headlamps, EMITTER
+from corolla_inner_lamp_bezel import apply as fit_inner_lamp_wing
 from refine_corolla_door_cards import refine_corolla_door_cards
 from corolla_exterior_finish import run as apply_exterior_finish
 from contain_corolla_headliner import contain_corolla_headliner
@@ -101,5 +102,6 @@ for level in (1,2):
     untrimmed=out / f".corolla_lod{level}.glb"
     bpy.ops.export_scene.gltf(filepath=str(untrimmed),export_format='GLB', export_animations=False,export_cameras=False,export_lights=False,export_extras=False)
     print("Exterior trim refinement:",apply_exterior_finish(untrimmed,out / f"corolla_lod{level}.glb"))
+    fit_inner_lamp_wing(out / f"corolla_lod{level}.glb")
     untrimmed.unlink()
     subprocess.run(["zstd","-q","-f","-19",str(out / f'corolla_lod{level}.glb'),"-o",str(out / f'corolla_lod{level}.orom')],check=True)
