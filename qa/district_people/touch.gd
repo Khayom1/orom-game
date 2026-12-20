@@ -59,6 +59,13 @@ func run()->void:
 	touch(at,false);await process_frame
 	check(speech.tap_count==old+1 and speech.last_speaker==found and speech.audio.stream!=null,"one full release speaks with the right canonical voice")
 	check(speech.caption.visible and String(director.rows[found].name) in speech.caption.text and speech.last_line in speech.caption.text,"matching named Tajik caption")
+	var speaking_actor:CharacterBody3D=director.walkers[found];var peak:=0.;var silent:=0
+	for i in 55:
+		await physics_frame;peak=maxf(peak,speaking_actor.mouth_level)
+		if speaking_actor.mouth_level<.2:silent+=1
+	check(peak>.48 and silent>0,"the visible speaking actor uses real clip-specific mouth envelope, not a looping sine")
+	speech.audio.stop();speech._end_pose()
+	check(is_zero_approx(speaking_actor.mouth_level),"interrupted voice closes original jaw")
 	old=speech.tap_count;touch(at,true);await process_frame
 	touch(at,false,true);await process_frame
 	check(speech.tap_count==old,"Android cancelled touch is silent")

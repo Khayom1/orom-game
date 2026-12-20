@@ -2,6 +2,8 @@ extends SkeletonModifier3D
 ## Surface activity evaluated only when the actor's distance-tier animation ticks.
 ## Head and hands are local to the actual articulated rig; legs keep authored gait.
 const Pose:=preload("res://game/people/seat_pose.gd")
+const Face:=preload("res://game/people/face_performance.gd")
+var contour:=Vector3.ONE
 const Kit:=preload("res://game/people/work_kit.gd")
 var actor:CharacterBody3D
 var kind:=""
@@ -9,7 +11,7 @@ var t:=0.
 var grip:MeshInstance3D
 var palm:=-1
 func bind(w:CharacterBody3D,rig:Skeleton3D)->void:
-	actor=w;kind=Kit.kind(w.person);rig.add_child(self)
+	actor=w;kind=Kit.kind(w.person);contour=Face.profile(w.person);rig.add_child(self)
 	palm=rig.find_bone("Bip01 L Hand")
 	if kind=="" or palm<0:return
 	grip=MeshInstance3D.new();grip.name="Work_"+kind;grip.mesh=Kit.get_mesh(kind)
@@ -27,6 +29,7 @@ func _place_item()->void:
 func _process_modification()->void:
 	var s:=get_skeleton()
 	if not is_instance_valid(s) or not is_instance_valid(actor):return
+	Face.shape(s,contour);Face.jaw(s,actor.mouth_level)
 	if actor.seated_transit:
 		var prior:Array[Quaternion]=[]
 		for i in s.get_bone_count():prior.append(s.get_bone_pose_rotation(i))
@@ -58,5 +61,3 @@ func _process_modification()->void:
 		Pose.aim(s,"Neck","Head",Vector3(-.06,.98,lerpf(.19,-.06,handoff)))
 	if actor.speaking>0.:
 		Pose.aim(s,"Neck","Head",Vector3(.03*sin(t*1.7),.98,.07+.05*sin(t*3.1)))
-		var i:=s.find_bone("Bip01 Jaw")
-		if i>=0:s.set_bone_pose_rotation(i,s.get_bone_pose_rotation(i)*Quaternion(Vector3.RIGHT,.035+.035*sin(t*12.)))

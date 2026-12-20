@@ -2,6 +2,7 @@ extends Node
 ## One spatial speaker for the whole director. Existing contextual hand icon,
 ## no permanent NPC nameplates or new buttons. Outside class the crowd doesn't
 ## perform a chorus: one nearby speaker, a real listener, visibility and cooldown.
+const Face:=preload("res://game/people/face_performance.gd")
 const Words:=preload("res://game/people/dialogue.json")
 const ACTION:=&"district_people_talk"
 var director:Node3D
@@ -18,8 +19,12 @@ var caption_time:=0.
 var ambient_count:=0
 var tap_count:=0
 var mute_for_qa:=false
+var live_face:WeakRef
+var line_pose:Array=[]
+var pose_age:=0.
 func setup(d:Node3D)->void:
 	director=d;session=d.session;player=d.player
+	set_process(false)
 	audio.name="SpatialTajikVoice";audio.unit_size=2.2;audio.max_distance=13.;audio.volume_db=-3.
 	audio.max_db=-1.;audio.attenuation_filter_cutoff_hz=4800.
 	d.add_child(audio)
@@ -31,8 +36,23 @@ func setup(d:Node3D)->void:
 	caption.anchor_left=.15;caption.anchor_right=.85;caption.anchor_top=.17;caption.anchor_bottom=.17
 	session.visit_controls.action_requested.connect(_on_action)
 func pause()->void:
-	audio.stop();caption.hide();caption_time=0.;_release()
+	audio.stop();_end_pose();caption.hide();caption_time=0.;_release()
+func _end_pose()->void:
+	if live_face:
+		var target:Node=live_face.get_ref()
+		if is_instance_valid(target) and target.has_method("set_voice_level"):target.set_voice_level(0.)
+	live_face=null;line_pose=[];pose_age=0.;set_process(false)
+func _process(dt:float)->void:
+	if not live_face:return
+	var target:Node=live_face.get_ref()
+	if not is_instance_valid(target) or line_pose.is_empty():_end_pose();return
+	pose_age+=dt
+	if not mute_for_qa and not audio.playing:_end_pose();return
+	var t:float=pose_age if mute_for_qa else maxf(0.,audio.get_playback_position()+AudioServer.get_time_since_last_mix()-AudioServer.get_output_latency())
+	if t>=float(line_pose[0])*.001:_end_pose();return
+	target.set_voice_level(Face.level(line_pose,t))
 func _exit_tree()->void:
+	_end_pose()
 	if is_instance_valid(caption):caption.queue_free()
 func _release()->void:
 	current_id=""
@@ -129,10 +149,20 @@ func _speak(id:String,explicit:bool)->void:
 	if ResourceLoader.exists(stream_path):
 		audio.stream=load(stream_path);audio.global_position=e.where
 		if not mute_for_qa:audio.play()
+	_end_pose()
+	var target:Node=e.actor
+	if not is_instance_valid(target) and is_instance_valid(director.classroom):
+		target=director.classroom.near_seats.get(id)
+	if is_instance_valid(target) and target.has_method("set_voice_level"):
+		line_pose=Face.Mouth.data.lines.get("%s_%d"%[k,i],[])
+		if not line_pose.is_empty():
+			live_face=weakref(target);pose_age=0.;set_process(true)
+			if is_instance_valid(e.actor):
+				if explicit:e.actor.face_listener(player.global_position)
+				e.actor.speaking=maxf(e.actor.speaking,float(line_pose[0])*.001)
 	if explicit:
 		caption.text="%s: %s"%[row.name,last_line];caption.show()
 		caption_time=clampf(last_line.length()*.087+1.,3.2,7.6)
 		tap_count+=1
-		if is_instance_valid(e.actor):e.actor.face_listener(player.global_position)
 	else:ambient_count+=1
 	snooze=25.+float(posmod((id+str(turns[id])).hash(),14))
