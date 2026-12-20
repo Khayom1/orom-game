@@ -2,6 +2,7 @@ extends "res://qa/yozgand_solo_shallows_test.gd"
 ## No swim state, velocities or transforms are injected after a dry staging
 ## on approach. The title, map, walker, buoyancy and native support are stock.
 var basin:Node3D
+var swim_contacts:Array[Vector3]=[]
 
 func run()->void:
 	if FileAccess.file_exists("user://district-start.cfg"):quit(2);return
@@ -9,7 +10,11 @@ func run()->void:
 	await frames(5);game=current_scene
 	if not check(await title_button("SoloButton") and await mount(),"touch stock Solo and enter real district"):await finish();return
 	actor=s.visitor;drain=s.world.get_node("DocumentedWaterPoints")
-	actor.stepped.connect(func(p:Vector3,kind:StringName,_power:float):if kind==&"water":wet_steps.append(p))
+	actor.stepped.connect(func(p:Vector3,kind:StringName,_power:float):
+		if kind!=&"water":return
+		if actor.swimming:swim_contacts.append(p)
+		else:wet_steps.append(p)
+	)
 	basin=drain.get_node_or_null("SoloIrrigationBasin")
 	if not check(is_instance_valid(basin) and basin.get_meta("origin")==&"fictional_game_irrigation_structure","only authored explicitly fictional playable basin"):await finish();return
 	check(basin.find_children("*","CollisionObject3D",true,false).size()==1 and basin.liner.get_child_count()==1 and basin.water_mesh.get_child_count()==0 and drain.shallow_surface_at(basin.center.x,basin.center.y)==-INF,"one real liner body, water mesh is not a collider or the old shallows")
@@ -53,7 +58,13 @@ func run()->void:
 	var leg2:=await traverse(-basin.along)
 	print("BASIN_TRAVERSE return=",leg2)
 	check(leg2.completed and leg2.wade_before and leg2.swim_frames>40 and leg2.dry_exit and leg2.entries==1 and leg2.exits==1,"same native body re-enters on return and safely exits first bank")
-	check(wet_steps.size()>=2 and wet_steps.all(func(p:Vector3)->bool:return actor.water_surface_at(p.x,p.z)>p.y+.08),"only actual flooded contacts emit water step sounds")
+	# The same stock event signals submerged steps AND authored swimming hand
+	# strokes. A stroke carries its world point on the surface, not below it.
+	var authored_rig:bool=is_instance_valid(actor.avatar.skeleton)
+	var stroke_points_match:=swim_contacts.all(func(p:Vector3)->bool:return absf(actor.water_surface_at(p.x,p.z)-p.y)<.004)
+	print("BASIN_WATER_CONTACTS flooded_steps=",wet_steps.size()," surface_hand_strokes=",swim_contacts.size()," authored_rig=",authored_rig)
+	check(wet_steps.size()>=2 and wet_steps.all(func(p:Vector3)->bool:return actor.water_surface_at(p.x,p.z)>p.y+.08)
+		and stroke_points_match and (not authored_rig or not swim_contacts.is_empty()),"flooded footsteps and native hand strokes each use the actual water at their own contact heights")
 	var old_hydro:Dictionary=s.world.hydro_count
 	check(old_hydro.colliders_added==0 and old_hydro.shallow_triangles<=24,"original sourced Chorsu strip still has unchanged surface and no collider")
 	print("SOLO_IRRIGATION_BASIN ",checks-failures,"/",checks)
