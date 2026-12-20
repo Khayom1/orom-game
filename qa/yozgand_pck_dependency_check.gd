@@ -4,11 +4,24 @@ extends SceneTree
 
 const MAIN := "res://game/yozgand/district_main.tscn"
 const CHARACTER_MIPS := {
+	"res://assets/panj_workwear/grocer.webp": 10,
+	"res://assets/panj_workwear/hospital.webp": 10,
+	"res://assets/panj_workwear/pharmacy.webp": 10,
+	"res://assets/panj_workwear/seller.webp": 10,
 	"res://assets/characters/textures/player_m017_body_color.png": 10,
 	"res://assets/characters/textures/player_m017_head_color.png": 10,
 	"res://assets/characters/textures/kamol_m002_body_color.png": 10,
 }
 const REQUIRED := {
+	"res://game/yozgand/panj_lower_homes.gd": "GDScript",
+	"res://game/yozgand/panj_lower_homes.scn": "PackedScene",
+	"res://game/yozgand/panj_market_customers.gd": "GDScript",
+	"res://game/yozgand/panj_market_taxi.gd": "GDScript",
+	"res://game/yozgand/panj_workwear.gd": "GDScript",
+	"res://assets/panj_workwear/grocer.webp": "CompressedTexture2D",
+	"res://assets/panj_workwear/hospital.webp": "CompressedTexture2D",
+	"res://assets/panj_workwear/pharmacy.webp": "CompressedTexture2D",
+	"res://assets/panj_workwear/seller.webp": "CompressedTexture2D",
 	"res://game/yozgand/paved_after_rain.gdshaderinc": "ShaderInclude",
 	"res://game/yozgand/district_weather.gd": "GDScript",
 	"res://game/yozgand/district_drizzle.gdshader": "Shader",

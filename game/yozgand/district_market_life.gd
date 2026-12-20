@@ -1,8 +1,9 @@
 extends Node3D
 ## District workday: supply chain and outdoor civic staff on existing sites.
-## Far workers have only a schedule. At most four bodies animate locally.
+## Far workers have only a schedule. Up to four workers and two market customers animate nearby.
 signal market_docket_changed
 
+const Customers := preload("res://game/yozgand/panj_market_customers.gd")
 const Day := preload("res://game/yozgand/market_day.gd")
 const Civic := preload("res://game/yozgand/civic.json")
 const IN_RANGE := 40.0
@@ -24,6 +25,7 @@ var rain := 0.0
 var wind := 0.28
 var nav := AStarGrid2D.new()
 var workers := {}
+var market_customers := Customers.new()
 var anchors := {}
 var _village_posts := {}
 var _all_roles: Array[StringName] = []
@@ -186,6 +188,7 @@ func _physics_process(delta: float) -> void:
 	if not is_instance_valid(player): return
 	var tick: bool = session.active() and not session.visit_controls.menu_open and not session._app_paused and session._app_focused
 	if not tick:
+		market_customers.pause()
 		for body in workers.values():
 			body.set_physics_process(false)
 		_clear_advertised()
@@ -240,6 +243,8 @@ func _physics_process(delta: float) -> void:
 		if is_instance_valid(created):
 			workers[best_new] = created
 			created.take_post(state[best_new], best_target)
+
+	market_customers.step(self,LOOKUP_INTERVAL,not best_new.is_empty() and workers.size()<MAX_LOCAL_WORKERS)
 
 func _can_use_desk() -> bool:
 	var c: Control = session.visit_controls
@@ -381,13 +386,17 @@ func _near_worker(role: StringName, goal: Vector3) -> Worker:
 		&"seller":
 			w.actor_id = "panj_bazaar_seller"
 			w.display_name = "Фурӯшандаи бозор"
+		&"panj_shopper_1", &"panj_shopper_2":
+			w.actor_id=String(role)
+			w.display_name="Харидори бозор"
 		_:
 			w.actor_id = String(role)
 			w.display_name = String(Day.SERVICES[role][2])
 	w.set_meta(&"district_job", role)
-	w.model_index = 4 # Reuse shipped human skin, not new styled characters.
+	w.model_index = 0 if role==&"panj_shopper_2" else 4 # Both skins already ship in Solo.
 	w.water_height = func(_x: float, _z: float) -> float: return -INF
 	w.water_bed_height = ground
 	w.position = to_local(feet+Vector3.UP*0.035)
 	add_child(w)
+	preload("res://game/yozgand/panj_workwear.gd").dress(w,role)
 	return w

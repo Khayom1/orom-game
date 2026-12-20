@@ -300,6 +300,7 @@ func _open(source: PackedScene) -> void:
 		# Fixed furniture uses the same authored geometry on either peer.
 		# Preserve Solo-only curb, traction and pedestrian assists.
 		world.panj.matching_public_prop_contacts_enabled=true
+		world.panj.lower_homes_enabled=true
 		world.panj.solo_arrival_contact_enabled=visitor.district_ground_motion
 	var spawn_position:=spawn.global_position
 	if primary and lan_role=="guest":
@@ -397,6 +398,10 @@ func _open(source: PackedScene) -> void:
 			market_life.name = "DistrictMarketLife"
 			world.add_child(market_life)
 			market_life.setup(self)
+			var taxi:=preload("res://game/yozgand/panj_market_taxi.gd").new()
+			taxi.name="PanjMarketTaxi"
+			world.add_child(taxi)
+			taxi.setup(self,market_life.clock)
 			var market_checkpoint=preload("res://game/yozgand/market_checkpoint.gd").new()
 			market_checkpoint.name="MarketCheckpoint"
 			world.add_child(market_checkpoint)

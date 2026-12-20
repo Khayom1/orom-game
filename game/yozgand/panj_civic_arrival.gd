@@ -27,6 +27,7 @@ const APPROACH_EAST := Vector4(2.35,10.,12.25,13.10)
 const APPROACH_WEST := Vector4(2.10,8.50,12.2,13.45)
 const APPROACH_ASPHALT := Vector4(.15,3.75,4.50,2.16) # blend start/end, half-widths
 
+var lower_homes_enabled := false # Enabled only on the current standalone district, never the legacy visit.
 var built := false
 var _requested := false
 var prepared := false
@@ -116,6 +117,7 @@ func build_now() -> bool:
 	_build_schools()
 	_build_hospital()
 	_build_shops()
+	_build_lower_homes()
 	built = true
 	return true
 
@@ -137,8 +139,9 @@ func _process(_delta:float)->void:
 			if not _realm_stage.advance_visit_build():return
 		2: _build_schools()
 		3: _build_hospital()
-		4:
-			_build_shops()
+		4: _build_shops()
+		5:
+			_build_lower_homes()
 			built=true
 		_: return
 	_build_phase+=1
@@ -223,6 +226,13 @@ func _school_entry_walk() -> MeshInstance3D:
 	finish.set_shader_parameter("stone_tile",preload("res://assets/yozgand_real/materials/packed_ground.webp"))
 	surface.material_override=finish
 	return surface
+
+func _build_lower_homes() -> void:
+	if not lower_homes_enabled:return
+	# Only stream mesh/colliders on arrival. No per-frame housing code, new textures,
+	# door prompts or interiors. Explicitly listed for Android resource export.
+	var packed := load("res://game/yozgand/panj_lower_homes.scn") as PackedScene
+	if packed != null:add_child(packed.instantiate())
 
 func _build_hospital() -> void:
 	var hospital := _place(Hospital.new(), Rural.CHASHMASOR_HOSPITAL)

@@ -89,6 +89,21 @@ var _swimming := false
 var _swim_weight := 0.0
 var _speech_energy := 0.0
 var _mouth_meshes: Array[Dictionary] = []
+# Opt-in district NPC overlays, evaluated on the regular animation LOD clock.
+# They never displace a body, run animation events, buy items, or spawn props.
+var _market_kind: StringName
+var _market_target := Vector3.INF
+var _market_age := 0.
+var _market_layer := Vector4.ZERO # attention, inspection, reach, carried bag
+var _market_aim := Vector3(-.19,1.10,.39)
+var _market_look := Vector2.ZERO
+var _market_receive := 0.
+var _market_shift_phase := 0.
+var _market_plants:Dictionary={}
+var _market_step_age:=0.
+var _market_stance:="L"
+var _market_settling:=false
+const MARKET_STEP_TIME:=.29
 var _feet_offset := {"L":0.0,"R":0.0}
 var _vertical_speed := 0.0
 var _walk_crouch := 0.
@@ -134,7 +149,7 @@ func _ready() -> void:
 		_meshes.append(mesh)
 		_cache_blinks(mesh)
 		_cache_mouth(mesh)
-	if model_index == 0:
+	if model_index == 0 and not get_parent().has_meta(&"district_job"):
 		var arm_scene := load("res://assets/characters/player_arms.glb") as PackedScene
 		if arm_scene != null:
 			arms = arm_scene.instantiate() as Node3D
@@ -262,6 +277,114 @@ func phone_contact_ready(target: Vector3, handset: Transform3D) -> bool:
 			return false
 	return true
 
+
+
+## Only district staff and shoppers opt in; the normal player/peer never calls this.
+## A new *state*, not each director refresh, owns the single handover gesture.
+func set_market_activity(kind:StringName, look_at_world:=Vector3.INF) -> void:
+	if kind not in [&"browse",&"wait",&"offer",&"receive",&"carry_bag"]:kind=&""
+	if kind!=_market_kind:
+		_market_kind=kind
+		_market_age=0.
+		if not kind.is_empty() and not has_meta(&"market_phase_seeded"):
+			_market_shift_phase=fposmod(global_position.x*.61+global_position.z*1.03,TAU)
+			set_meta(&"market_phase_seeded",true)
+	_market_target=look_at_world if look_at_world.is_finite() else Vector3.INF
+
+func _market_update(delta:float, speed:float, can_pose:bool) -> void:
+	if can_pose:_market_age+=delta
+	var still:=1.0-smoothstep(.12,.52,speed) if can_pose else 0.
+	var attention:=still if _market_kind in [&"browse",&"wait",&"offer",&"receive"] else 0.
+	var browse:=still if _market_kind==&"browse" else 0.
+	var exchange:=0.
+	if _market_kind in [&"offer",&"receive"]:
+		# Look and lean first, extend, hold for the other hand, then retract.
+		var t:=_market_age-(.10 if _market_kind==&"receive" else .0)
+		exchange=smoothstep(.14,.73,t)*(1.-smoothstep(1.30,1.97,t))*still
+	var carry:=1. if can_pose and _market_kind==&"carry_bag" else .0
+	var w:=1.-exp(-10.*delta)
+	_market_layer=_market_layer.lerp(Vector4(attention,browse,exchange,carry),w)
+	_market_receive=lerpf(_market_receive,1. if _market_kind==&"receive" else 0.,w)
+	if _market_kind.is_empty() and _market_layer.length_squared()<.000001:
+		_market_layer=Vector4.ZERO
+		return
+	var local:=to_local(_market_target) if _market_target.is_finite() else Vector3(-.16,1.10,.48)
+	# Do not extend through the body to an unreachable point or an unseen stall.
+	var aim:=Vector3(clampf(local.x,-.46,.22),clampf(local.y,.88,1.42),clampf(local.z,.11,.52))
+	_market_aim=_market_aim.lerp(aim,1.-exp(-12.*delta))
+	var scan:=sin(_market_shift_phase+animation_clock*.91)
+	var yaw:=clampf(atan2(local.x,maxf(.16,local.z)),-.47,.47)
+	var pitch:=clampf(atan2(1.57-local.y,maxf(.38,Vector2(local.x,local.z).length())),-.16,.31)
+	_market_look=_market_look.lerp(Vector2(yaw+.065*scan*browse,pitch),1.-exp(-6.0*delta))
+
+# Turn-in-place: alternate the loaded foot, and lift the lighter one instead
+# of spinning two planted soles. Reuse the ordinary close-rig support rays.
+func _market_turn_step(delta:float, turning:bool, permitted:bool)->void:
+	if not permitted:
+		_market_plants.clear();_market_step_age=0.;_market_settling=false
+		return
+	if _market_plants.is_empty():
+		if not turning:return
+		_market_stance="L"
+		_market_step_age=0.
+		for side:String in ["L","R"]:
+			var id:int=_bones.get(side+" Foot",-1)
+			if id<0:continue
+			var foot:Transform3D=skeleton.global_transform*skeleton.get_bone_global_pose(id)
+			_market_plants[side]=foot*SOLE_MARKER
+	else:
+		_market_settling=not turning
+		_market_step_age+=delta
+		if _market_step_age>=MARKET_STEP_TIME:
+			if _market_settling:
+				_market_plants.clear();_market_step_age=0.
+				return
+			_market_step_age=fmod(_market_step_age,MARKET_STEP_TIME)
+			_market_stance="R" if _market_stance=="L" else "L"
+			var id:int=_bones.get(_market_stance+" Foot",-1)
+			if id>=0:
+				var foot:Transform3D=skeleton.global_transform*skeleton.get_bone_global_pose(id)
+				_market_plants[_market_stance]=foot*SOLE_MARKER
+
+func _market_sole_step(side:String,foot:Transform3D,hit:Dictionary)->Vector3:
+	if not _market_plants.has(side) or hit.is_empty() or (hit.normal as Vector3).y<.90:return Vector3.ZERO
+	var sole:=skeleton.global_transform*(foot*SOLE_MARKER)
+	if absf(sole.y-float(hit.position.y))>.15:return Vector3.ZERO
+	var phase:=clampf(_market_step_age/MARKET_STEP_TIME,0,1)
+	var horizontal:=(((_market_plants[side] as Vector3)-sole).slide(Vector3.UP)).limit_length(.13)
+	if side==_market_stance:return horizontal*(1.-smoothstep(.45,1.,phase) if _market_settling else 1.)
+	return horizontal*(1.-smoothstep(.0,.80,phase))+Vector3.UP*.066*pow(sin(phase*PI),2.)
+
+func _market_apply(rig:Skeleton3D,bones:Dictionary) -> void:
+	var w:=_market_layer
+	var phase:=_market_shift_phase+animation_clock*.85
+	var breath:=sin(phase)
+	var head:int=bones.get("Head",-1)
+	var spine:int=bones.get("Spine1",-1)
+	if spine>=0 and w.x>.001:
+		# Quiet upper-body counterbalance; keep the hips, foot raycasts, collision
+		# capsule and authored locomotion underneath the gesture exactly intact.
+		var chest:=rig.get_bone_global_pose(spine)
+		var lean:=.035*w.x+.060*w.y+.06*w.z
+		chest.basis=Basis(Vector3.BACK,breath*.033*w.x)*Basis(Vector3.RIGHT,lean)*chest.basis
+		rig.set_bone_global_pose(spine,chest)
+	if head>=0 and w.x>.001:
+		var pose:=rig.get_bone_global_pose(head)
+		pose.basis=Basis(Vector3.UP,_market_look.x*.71*w.x)*Basis(Vector3.RIGHT,_market_look.y*.62*w.x)*pose.basis
+		rig.set_bone_global_pose(head,pose)
+	var inspect:=w.y*(.24+.48*(.5+.5*sin(phase*1.32)))
+	var reach:=maxf(w.z,inspect)
+	if reach>.002:
+		var inspection:=Vector3(-.24,1.07+.055*sin(phase*1.32),.224)
+		var aim:=inspection.lerp(_market_aim,clampf(w.z/maxf(reach,.001),0.,1.))
+		_reach_hand(rig,bones,"R",to_global(aim),reach,Vector3(-.75,-.55,.08))
+		var palm:=global_basis*Basis(Vector3.BACK,Vector3.UP,Vector3.LEFT)
+		_pose_hand_basis(rig,bones,"R",palm,reach*(.50+.21*_market_receive))
+		_grip_fingers(rig,bones,"R",.32-.20*_market_receive,reach*.68)
+	if w.w>.002:
+		var carry:=Vector3(.32,.83,.045+.030*sin(phase*2.30))
+		_reach_hand(rig,bones,"L",to_global(carry),.80*w.w,Vector3(.85,-.65,0))
+		_grip_fingers(rig,bones,"L",.78,w.w)
 
 func set_driving_pose(right: Vector3, left: Vector3, weight: float, grip_strength:=0.72, grip_bases: Array[Basis]=[], steering_support:=true, wheel_frame:=Transform3D.IDENTITY) -> void:
 	_drive_targets.assign([right,left])
@@ -521,7 +644,28 @@ func update_motion(delta: float, velocity: Vector3, sitting: bool, in_water: boo
 	allow_pivot=allow_pivot and _drive_weight<.001 and action_name.is_empty() and not _has_interaction_target
 	# For reduced cadence far away, skip procedural pivots: one update can
 	# span several physics frames and its old foot is unsuitable as a plant.
-	_turn_skin(delta,yaw+PI,allow_pivot and delta<=.044)
+	var market_overlay:=not _market_kind.is_empty() or _market_layer!=Vector4.ZERO
+	var market_eligible:=allow_pivot and action_name.is_empty() and not _has_interaction_target
+	if market_overlay:
+		_market_update(delta,Vector2(velocity.x,velocity.z).length(),market_eligible)
+	var market_turn:=false
+	if market_overlay and market_eligible and _market_target.is_finite() and _market_layer.x>.1:
+		# Finish braking before turning towards the counter/partner. Rotate the
+		# skin only, at an ordinary standing cadence; no root-motion teleport.
+		var d:=_market_target-global_position
+		if Vector2(d.x,d.z).length_squared()>.005:
+			var towards:=atan2(d.x,d.z)
+			var blend:=smoothstep(.1,.85,_market_layer.x)
+			var wanted:=lerp_angle(yaw+PI,towards,blend)
+			var turn:=angle_difference(rotation.y,wanted)
+			market_turn=absf(turn)>.20 and _market_layer.x>.5
+			rotation.y+=clampf(turn,-2.2*delta,2.2*delta)
+			if _pivot_active or not _turn_corrections.is_empty():_release_pivot()
+		else:_turn_skin(delta,yaw+PI,allow_pivot and delta<=.044)
+	else:
+		_turn_skin(delta,yaw+PI,allow_pivot and delta<=.044)
+	if market_overlay or not _market_plants.is_empty():
+		_market_turn_step(delta,market_turn,market_eligible and delta<=.045 and Vector2(velocity.x,velocity.z).length()<.12)
 	# The player's handset uses this already evaluated body heading and updates
 	# its world target before this same skin solve. NPC prop blending is retained.
 	if held_pose_update.is_valid():held_pose_update.call(delta)
@@ -588,6 +732,7 @@ func update_motion(delta: float, velocity: Vector3, sitting: bool, in_water: boo
 	jump_pose.apply_legs(skeleton, _bones)
 	swim_pose.apply_legs(skeleton,_bones)
 	_apply_additive(skeleton, _bones, delta, sitting, on_floor, exertion)
+	if market_overlay and market_eligible and _market_layer!=Vector4.ZERO:_market_apply(skeleton,_bones)
 	if on_floor and not sitting and _swim_weight < 0.01 and not _has_interaction_target:
 		_ground_feet(delta,free_ground_gait and active_clip in ["walk","run","stroll"] and action_name.is_empty())
 	if _walk_crouch>0.:CrouchMotion.apply_pose(self,skeleton,_bones,_walk_crouch)
@@ -631,7 +776,8 @@ func _apply_additive(rig: Skeleton3D, bones: Dictionary, delta: float,
 		if target.length_squared() > 0.001:
 			var turn: float = clampf(atan2(target.x, target.z), -0.5, 0.5)
 			var tilt: float = clampf(atan2(target.y, Vector2(target.x, target.z).length()), -0.24, 0.24)
-			head_pose.basis = Basis(Vector3.UP, turn * 0.55) * Basis(Vector3.RIGHT, -tilt * 0.6) * head_pose.basis
+			var free_attention:=1.-_market_layer.x
+			head_pose.basis = Basis(Vector3.UP, turn * 0.55 * free_attention) * Basis(Vector3.RIGHT, -tilt * 0.6 * free_attention) * head_pose.basis
 			rig.set_bone_global_pose(head, head_pose)
 	var chest: int = int(bones.get("Spine2", -1))
 	if chest >= 0:
@@ -1140,6 +1286,7 @@ func _ground_feet(delta: float, preserve_swing:=false) -> void:
 			wanted = clampf((hit.position as Vector3).y+0.065-world.y,-0.16,0.19)
 		_feet_offset[side] = move_toward(float(_feet_offset[side]),wanted,delta*1.6)
 		var turn_offset:=_turn_sole_correction(side,foot,hit,delta) if _pivot_active or _turn_corrections.has(side) else Vector3.ZERO
+		if not _market_plants.is_empty():turn_offset+=_market_sole_step(side,foot,hit)
 		if absf(_feet_offset[side])<.003 and turn_offset.length_squared()<.000009:continue
 		var destination:=skeleton.to_local(world+Vector3.UP*float(_feet_offset[side])+turn_offset)
 		var hip := skeleton.get_bone_global_pose(upper)

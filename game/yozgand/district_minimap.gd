@@ -8,6 +8,7 @@ const Sites = preload("res://game/yozgand/civic.json")
 const Homes = preload("res://world/yozgand/family_sites.json")
 const Roadside = preload("res://game/yozgand/corridor-context.json")
 const Fits = preload("res://game/yozgand/route_play_clearance.json")
+const LowerHomes = preload("res://game/yozgand/panj_lower_homes.gd")
 const Rural = preload("res://game/rural_layout.gd")
 const INK := Color("#dfece0")
 const BASE := Color("#233b35")
@@ -167,7 +168,18 @@ func _add(points: PackedVector2Array, kind: int, width: float, closed:=false) ->
 func _town_point(town: Node3D,v: Vector3) -> Vector2:
 	return _xz(town.to_global(v - town.LEGACY_ARRIVAL))
 
+func _town_local_points(town:Node3D, ring:PackedVector2Array)->PackedVector2Array:
+	var out:=PackedVector2Array()
+	for p in ring:out.append(_xz(town.to_global(Vector3(p.x,0,p.y))))
+	return out
+
 func _add_panj(town: Node3D) -> void:
+	if town.lower_homes_enabled:
+		for i in LowerHomes.LOTS.size():
+			_add(_town_local_points(town,LowerHomes.footprint(i)),Layer.BUILDING,1.0,true)
+		var z:float=LowerHomes.STREET_Z
+		_add(_town_local_points(town,PackedVector2Array([Vector2(LowerHomes.ENDS.x,z),Vector2(LowerHomes.ENDS.y,z)])),Layer.WALK,1.35)
+		_add(_town_local_points(town,PackedVector2Array([LowerHomes.START,Vector2(0,z)])),Layer.WALK,1.12)
 	for street in Rural.CHASHMASOR_STREETS:
 		var points := PackedVector2Array()
 		for p in street.points:
