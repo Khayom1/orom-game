@@ -27,6 +27,7 @@ var sites_epoch:=0
 var cached_epoch:=-1
 var step:=0.
 var pool:=Pool.new()
+var village_school:Node3D
 var village:=preload("res://game/people/village_workday.gd").new()
 var passage:=preload("res://game/people/school_passage.gd").new()
 var classroom:Node3D
@@ -50,6 +51,7 @@ func setup(s:CanvasLayer,clock:Callable)->void:
 	for h:Dictionary in Houses.data.placements:
 		var p:=Vector2(h.gate_xz[0],h.gate_xz[1]);var q:=Vector2(h.road_join_xz[0],h.road_join_xz[1])
 		landmarks["home_%d"%int(h.address)]=[Vector3(p.x,0,p.y),Vector3(q.x,0,q.y)]
+	village_school=preload("res://game/people/village_classroom.gd").new();village_school.name="SharedVillageCatchment";add_child(village_school)
 	speech=Speech.new();speech.name="LocalConversation";add_child(speech);speech.setup(self)
 func _anchors()->void:
 	var town:Node3D=land.get("panj")
@@ -82,6 +84,7 @@ func free_at(v:Vector3)->bool:
 func _route(p:Dictionary,d:Dictionary)->PackedVector3Array:
 	var site:String=d.site
 	if village.targets.has(site):return village.work_path(self,site,int(d.lane))
+	if site=="y_school" and village_school.bound and d.activity=="teach":return village_school.teacher_path(self,int(p.rank))
 	var marker:Array=landmarks[site]
 	var a:Vector3=marker[0];var b:Vector3=marker[1];var forward:=b-a;forward.y=0
 	forward=forward.normalized()
@@ -155,10 +158,11 @@ func _physics_process(dt:float)->void:
 		frozen=false
 	_pool_time+=dt;step-=dt;if step>0.:return
 	step=INTERVAL;village.index(self);_anchors()
+	if not village_school.bound and village_school.bind(land,pool):sites_epoch+=1
 	var minute:=floori(float(clock_source.call()));if minute<0:return
 	if minute!=stamp or cached_epoch!=sites_epoch:
 		stamp=minute;cached_epoch=sites_epoch;duties.clear()
-		for p:Dictionary in rows.values():duties[p.id]=village.plan(p,Calendar.at(p,stamp),stamp)
+		for p:Dictionary in rows.values():duties[p.id]=village_school.duty(p,village.plan(p,Calendar.at(p,stamp),stamp),stamp)
 	var available:={};var here:=player.global_position
 	for tag:String in landmarks:
 		var c:Vector3=landmarks[tag][0]
@@ -166,6 +170,7 @@ func _physics_process(dt:float)->void:
 	var class_rows:=[];var candidates:=[]
 	for p:Dictionary in rows.values():
 		var d:Dictionary=duties[p.id];if not available.has(d.site):continue
+		if d.activity in ["village_lesson","village_study_break"]:continue
 		if d.activity in ["class","class_break"]:
 			class_rows.append(p);continue
 		var gap:float
@@ -222,9 +227,11 @@ func _physics_process(dt:float)->void:
 			if not feet.is_finite():continue
 			var a:=Actor.new();a.setup(p,d.site,d.activity,path,pool)
 			a.position=to_local(feet+Vector3.UP*.035);add_child(a);walkers[id]=a;a.update_art(false)
-			if d.activity=="teach" and is_instance_valid(classroom):a.rest_look=classroom.school.to_global(Vector3(-2.,.8,0))
+			if d.activity=="teach" and d.site=="y_school" and village_school.bound:a.rest_look=village_school.teacher_look(int(p.rank))
+			elif d.activity=="teach" and d.site=="panj_school" and is_instance_valid(classroom):a.rest_look=classroom.school.to_global(Vector3(-2.,.8,0))
 			elif village.targets.has(d.site):a.rest_look=village.targets[d.site]
 			bodies_mounted+=1;break
+	village_school.show_at(stamp,here,walkers)
 	if is_instance_valid(classroom):
 		if player.global_position.distance_to(classroom.global_position)<42.:
 			classroom.set_observer(player.global_position)
@@ -235,10 +242,19 @@ func _physics_process(dt:float)->void:
 		_pool_poll=0.;var used:={}
 		for a:CharacterBody3D in walkers.values():
 			if a.is_near:used[a.person.art]=true
-		if is_instance_valid(classroom):
-			for a:Node3D in classroom.near_seats.values():used[a.p.art]=true
+		for current:Node3D in present_classrooms():
+			for a:Node3D in current.near_seats.values():used[a.p.art]=true
 		pool.discard_stale(used,_pool_time)
 	speech.poll()
+func present_classrooms()->Array:
+	var result:Array=[]
+	if is_instance_valid(classroom) and classroom.seated_count>0:result.append(classroom)
+	if is_instance_valid(village_school) and village_school.bound and village_school.room.seated_count>0:result.append(village_school.room)
+	return result
+func room_for(id:String)->Node3D:
+	for current:Node3D in present_classrooms():
+		if current.seated.has(id):return current
+	return null
 func _watched(at:Vector3)->bool:
 	var cam:=get_viewport().get_camera_3d()
 	return is_instance_valid(cam) and (cam.is_position_in_frustum(at+Vector3.UP*1.) or cam.is_position_in_frustum(at))

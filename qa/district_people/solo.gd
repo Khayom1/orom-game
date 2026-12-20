@@ -48,8 +48,8 @@ func run()->void:
 		if m.activity=="class":am[p.id]=m.lane
 		if a.activity=="class":pm[p.id]=a.lane
 		if p.category=="student" and p.school!=S.PANJ_SCHOOL:
-			check(m.site=="" and m.activity=="study_elsewhere","unbuilt village school never fabricated "+p.id);later+=1
-	check(am.size()==24 and pm.size()==24 and later==21,"24+24 Panj and 21 separate village")
+			check(m.site=="" and m.activity=="study_elsewhere","Panj-only calendar does not duplicate village enrollment "+p.id);later+=1
+	check(am.size()==24 and pm.size()==24 and later==21,"24+24 Panj and 21 distinct village recipients")
 	for id:String in am:check(not pm.has(id),"pupil no double shift "+id)
 	set_clock(484)
 	look_at_feet(session.world.panj.approach_origin)

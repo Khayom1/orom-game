@@ -72,13 +72,14 @@ func _los(p:Vector3)->bool:
 func _identity(id:String)->Dictionary:
 	var a:CharacterBody3D=director.walkers.get(id)
 	if is_instance_valid(a):return {"where":a.global_position+Vector3.UP*(1.18 if a.person.category=="student" else 1.44),"action":a.activity,"p":a.person,"actor":a}
-	var room:Node3D=director.classroom
-	if room and room.seated.has(id):return {"where":room.point(room.seated[id])+Vector3.UP*.62,"action":"class","p":director.rows[id],"actor":null}
+	var room:Node3D=director.room_for(id)
+	if room:return {"where":room.point(room.seated[id])+Vector3.UP*.62,"action":"class","p":director.rows[id],"actor":null}
 	return {}
 func _nearest(max_d:float, allow_seats:bool)->String:
 	var best:=max_d*max_d;var candidate:=""
 	var keys:Array=director.walkers.keys()
-	if allow_seats and is_instance_valid(director.classroom):keys+=director.classroom.seated.keys()
+	if allow_seats:
+		for current:Node3D in director.present_classrooms():keys+=current.seated.keys()
 	for id:String in keys:
 		var entry:=_identity(id);if entry.is_empty():continue
 		var v:Vector3=entry.where
@@ -110,7 +111,9 @@ func poll()->void:
 	if nearest.is_empty():return
 	var item:=_identity(nearest)
 	var audience:=false
-	if item.action=="teach" and is_instance_valid(director.classroom) and director.classroom.seated_count>0:audience=true
+	if item.action=="teach":
+		for current:Node3D in director.present_classrooms():
+			if current.school.global_position.distance_squared_to(item.where)<38.*38.:audience=true;break
 	else:
 		for id:String in director.walkers:
 			if id==nearest:continue
@@ -151,8 +154,9 @@ func _speak(id:String,explicit:bool)->void:
 		if not mute_for_qa:audio.play()
 	_end_pose()
 	var target:Node=e.actor
-	if not is_instance_valid(target) and is_instance_valid(director.classroom):
-		target=director.classroom.near_seats.get(id)
+	if not is_instance_valid(target):
+		var current:Node3D=director.room_for(id)
+		if current:target=current.near_seats.get(id)
 	if is_instance_valid(target) and target.has_method("set_voice_level"):
 		line_pose=Face.Mouth.data.lines.get("%s_%d"%[k,i],[])
 		if not line_pose.is_empty():
