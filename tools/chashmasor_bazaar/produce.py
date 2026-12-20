@@ -97,7 +97,7 @@ def merchandise(m,rng,X,Z,a,shop,wood,white,carpet,price,uvselect,tint,pals):
         around(m,x,y,iz,[(r*u,r*v,h) for u,v,h in profile],(6 if small else 8) if not final or small else 12,
                'efe2c0' if style else 'ead3aa', goods_slot(7),phase=theta,aspect=.91,wobble=.037,
                cap=slab if final and not small else None)
-    def stock_crate(x,iz,y,w,d,f,angle):
+    def stock_crate(x,iz,y,w,d,f,angle,liner=False):
         # Transform every slat consistently. Depth and 3 cm height differences
         # make the layers readable, while the display never enters public lanes.
         c=cos(angle);s=sin(angle)
@@ -117,15 +117,28 @@ def merchandise(m,rng,X,Z,a,shop,wood,white,carpet,price,uvselect,tint,pals):
             slabface([(lo,top,t),(hi,top,t),(hi,top,t-.036),(lo,top,t-.036)],'b08b59',wood)
             slabface([(lo,top,b+.036),(hi,top,b+.036),(hi,top,b),(lo,top,b)],'a78550',wood)
         slabface([(lo+.031,y+.108,t-.026),(hi-.031,y+.108,t-.026),(hi-.031,y+.108,b+.026),(lo+.031,y+.108,b+.026)],'c4b397',veg_slot(f))
+        if liner:
+            # Undyed washable stall cloth protects the scallions/radishes from
+            # the old vegetable slats. Small fitted lip, not a sign or emitter.
+            for j in range(5):
+                l=lo+.022+(w-.044)*j/5;rh=lo+.022+(w-.044)*(j+1)/5
+                y0=y+.133+.013*sin(j*2.70);y1=y+.133+.013*sin((j+1)*2.7)
+                d0=b+.018;d1=b+.118
+                face([trans(l,y+.111,t-.024),trans(rh,y+.111,t-.024),trans(rh,y1,d1),trans(l,y0,d1)],'e1ddc6' if j%3 else 'd5d0ba',objects_slot(3),(0,1,0))
+                face([trans(l,y0,d1),trans(rh,y1,d1),trans(rh,y+.168,d0),trans(l,y+.169,d0)],'d3ceb2',objects_slot(3),(0,1,0))
         # An opaque dark card side represents the closed under-tray interior.
         for px in [lo+.031,hi-.031]:
             for pz in [b+.023,t-.023]:
                 dx,yy,dz=trans(px,y+.079,pz)
                 box(dx,yy,dz,.03,.16,.035,'8c6135',objects_slot(2),'FBLRU',ao=(.64,.64,.91,.91))
         return trans
-    def fruit(x,y,z,r,f,phase,hero=False):
+    from counter_profiles import vegetable, upright_non
+    def fruit(x,y,z,r,f,phase,hero=False,display=None):
         variant='fffaf2' if f in (0,1,2,5) else 'f1dfc6'
         dim=rng.uniform(.88,1.02)
+        if display:
+            vegetable(m,display,x,y,z,r,phase,a,white)
+            return
         c=tint(variant,dim)
         n=(11 if f==0 else 10) if hero else 6
         profile=[(.58,0.,.52),(.92,.32,.83),(1,.72,.97),(.73,1.21,1.06),(.32,1.40,1.02)]
@@ -220,17 +233,20 @@ def merchandise(m,rng,X,Z,a,shop,wood,white,carpet,price,uvselect,tint,pals):
                    7:[6,4,6,7]}[shop][k]
                 w=rng.uniform(.677,.732)
                 d=rng.uniform(.533,.613)
-                tr=stock_crate(x,z,.929,w,d,f,rng.uniform(-.05,.051))
+                tr=stock_crate(x,z,.929,w,d,f,rng.uniform(-.05,.051),liner=shop==1 and (j==1 or k==2))
+                display=None
+                if shop==1:
+                    display={0:{1:'pepper',2:'carrot'},1:{0:'onions',1:'radish',2:'coriander'}}[j].get(k)
                 for h in range(2):
                     for q in range(3):
                         if q==2 and h==0 and (j+k)%3==0:continue
                         size=rng.uniform(.071,.101) if shop in (0,1) else rng.uniform(.054,.082)
                         x0,y0,z0=tr((q-1)*.208+rng.uniform(-.016,.022),1.035,
                                      (h-.5)*.212+rng.uniform(-.027,.028))
-                        fruit(x0,y0,z0,size,f,rng.random()*tau,hero=h==1 and shop in (0,1))
+                        fruit(x0,y0,z0,size,f,rng.random()*tau,hero=h==1 and shop in (0,1),display=display)
                 if k%2==1 and shop in (0,1):
                     x0,y0,z0=tr(rng.uniform(-.09,.07),1.103,rng.uniform(-.091,.095))
-                    fruit(x0,y0,z0,rng.uniform(.088,.103),f,rng.random()*tau,hero=True)
+                    fruit(x0,y0,z0,rng.uniform(.088,.103),f,rng.random()*tau,hero=True,display=display)
                 if (k+j)%2==0:
                     xy=x+.137
                     box(xy,1.104,z+a*.321,.025,.136,.012,'a17e55',wood,'FBLR')
@@ -245,8 +261,12 @@ def merchandise(m,rng,X,Z,a,shop,wood,white,carpet,price,uvselect,tint,pals):
                 around(m,x,.933,tray_z,[(rx*.89,0, .52),(rx,.061,.98),(rx*.94,.079,.75),(rx*.76,.060,.64)],8,
                     'b08953',fibre)
                 for l in range(nxt):
-                    crumb(x+rng.uniform(-.045,.045),.983+l*.074,tray_z+rng.uniform(-.044,.047),
-                         rx*rng.uniform(.83,1.12),k%2,rng.random()*tau,final=l+1==nxt)
+                    cx,cy,cz=x+rng.uniform(-.045,.045),.983+l*.074,tray_z+rng.uniform(-.044,.047)
+                    radius,twist=rx*rng.uniform(.83,1.12),rng.random()*tau
+                    if k in (1,3) and l+1==nxt:
+                        upright_non(m,cx,cy,cz,radius,twist,a,white)
+                    else:
+                        crumb(cx,cy,cz,radius,k%2,twist,final=l+1==nxt)
         elif shop==4:
             for k in range(6):
                 x=xx+(k-2.5)*.465

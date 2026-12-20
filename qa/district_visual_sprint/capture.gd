@@ -8,6 +8,9 @@ const POINTS={
  "shelter":[Vector3(12.0,1.63,-28.2),Vector3(18.55,1.86,-30.6)],
  "plaza":[Vector3(-2.3,1.64,-32.6),Vector3(3.8,1.32,-50.5)],
  "school":[Vector3(2.4,1.64,18.5),Vector3(-.4,1.65,3.1)],
+ "greens-approach":[Vector3(2.55,1.63,8.34),Vector3(7.2,1.18,5.50)],
+ "greens-close":[Vector3(7.64,1.63,7.05),Vector3(7.58,1.16,5.50)],
+ "bread":[Vector3(-6.26,1.63,.68),Vector3(-6.27,1.11,2.49)],
  "bazaar":[Vector3(1.4,1.62,12.65),Vector3(-.8,1.12,1.2)],
  "pharmacy":[Vector3(2.3,1.65,9.8),Vector3(-.3,1.6,2.6)],
  "hospital":[Vector3(3.75,1.63,13.5),Vector3(-.15,1.5,3.2)],
@@ -23,7 +26,7 @@ func run()->void:
  var out:=OS.get_environment("OROM_CAPTURE_DIR");var qtext:=OS.get_environment("OROM_COMPARE_PROFILE")
  if not DirAccess.dir_exists_absolute(out) or not out.is_absolute_path() or DisplayServer.get_name()=="headless":fail("Existing absolute output path and displayed renderer required");return
  if FileAccess.file_exists("user://district-start.cfg"):fail("Use a fresh data home");return
- var record_size:=Vector2i(1280,720)
+ var record_size:=Vector2i(960,540) if OS.get_environment("OROM_CAPTURE_NATIVE_540")=="1" else Vector2i(1280,720)
  var profile:=2 if qtext!="ultra" else 3
  RenderingServer.set_render_loop_enabled(false)
  root.size=record_size
@@ -65,7 +68,7 @@ func run()->void:
     await physics_frame
     if pad.built:break
    if not pad.built or pad.art.size()!=6:fail("Panj did not build");return
-   var place:Node3D=pad if key in ["plaza","shelter"] else pad.art["public_reception" if key=="office" else key]
+   var place:Node3D=pad if key in ["plaza","shelter"] else pad.art["bazaar" if key in ["greens-approach","greens-close","bread"] else ("public_reception" if key=="office" else key)]
    p=place.to_global(a);t=place.to_global(b)
   var back:Vector3=(p-t);back.y=0.;back=back.normalized()
   s.visitor.global_position=p-Vector3.UP*1.5+back*.8;s.visitor.last_safe_position=s.visitor.global_position;s.visitor.velocity=Vector3.ZERO
