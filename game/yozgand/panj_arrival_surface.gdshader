@@ -4,6 +4,11 @@ render_mode cull_disabled;
 // Reuse the district's single packed surface texture; never bake an extra atlas.
 uniform sampler2D aggregate_tile : hint_default_white, repeat_enable, filter_linear_mipmap_anisotropic;
 uniform bool ground_only = false;
+// Initialized with the same constants that classify native contact in Panj.
+uniform vec4 approach_stations = vec4(2.8,8.,13.,19.);
+uniform vec4 approach_east = vec4(2.35,10.,12.25,13.10);
+uniform vec4 approach_west = vec4(2.10,8.50,12.2,13.45);
+uniform vec4 approach_asphalt = vec4(.15,3.75,4.50,2.16);
 varying vec2 street_m;
 varying vec2 world_m;
 void vertex(){
@@ -20,11 +25,12 @@ float bars_integral(float a){
 }
 float lane_x(float s,float side){
 	// Existing Chashmasor bypasses: coordinates relative to legacy (280,1572).
-	vec4 v=side>0.?vec4(2.35,10.,12.25,13.10):vec4(2.10,8.50,12.2,13.45);
-	if(s<2.8)return mix(0.,v.x,s/2.8);
-	if(s<8.0)return mix(v.x,v.y,(s-2.8)/5.2);
-	if(s<13.0)return mix(v.y,v.z,(s-8.)/5.);
-	return mix(v.z,v.w,clamp((s-13.)/6.,0.,1.));
+	vec4 v=side>0.?approach_east:approach_west;
+	vec4 k=approach_stations;
+	if(s<k.x)return mix(0.,v.x,s/k.x);
+	if(s<k.y)return mix(v.x,v.y,(s-k.x)/(k.y-k.x));
+	if(s<k.z)return mix(v.y,v.z,(s-k.y)/(k.z-k.y));
+	return mix(v.z,v.w,clamp((s-k.z)/(k.w-k.z),0.,1.));
 }
 // Site-authored landscaped margins. Shapes match the in-game public
 // plaza and the eight replaced ground footprints of the installed grove.
@@ -59,7 +65,7 @@ void fragment(){
 	vec3 earth=mix(vec3(.506,.467,.331),vec3(.443,.437,.304),smoothstep(.41,.59,mid.g+weather*.29));
 	earth+=vec3(1.,.94,.82)*(.27*chip+.12*weather+.105*bed);
 	float feather=bed*.55+weather*.32+grit*.10;
-	float hw=mix(4.50,2.16,smoothstep(.15,3.75,ahead));
+	float hw=mix(approach_asphalt.z,approach_asphalt.w,smoothstep(approach_asphalt.x,approach_asphalt.y,ahead));
 	float edge=smoothstep(hw-.07,hw+.18,d+feather);
 	vec3 result=mix(asphalt,gravel,edge);
 	float soft_shoulder=smoothstep(hw+.78,hw+2.75,d+bed*1.4+weather*1.1);

@@ -2,7 +2,9 @@ extends "../../runtime/chassis/road_chassis_3d.gd"
 ## Original LR-127 vehicle bridge retained for the in-game district. No ownership or save authority.
 const Powertrain := preload("../../runtime/powertrain/powertrain.gd")
 const InputFrame := preload("../../runtime/powertrain/powertrain_input.gd")
+const ImpactCatalog:=preload("../../../world_contact_catalog.gd")
 const PERIOD := 1.0/60.0
+const MAX_REVIEWED_CONTACTS:=24
 var instance_id := ""
 var trim_id := ""
 var model_key := ""
@@ -29,6 +31,8 @@ var _wheel_roll := PackedFloat64Array([0,0,0,0])
 var _visual_cache: RefCounted
 var _far_visual := true
 var _impact_ticks := {}
+var _impact_shape_ticks:Variant=null
+var _impact_shape_count:=0
 var _impact_event: Dictionary = {}
 var _audio_velocity := Vector3.ZERO
 var _audio_tick := 0
@@ -287,6 +291,8 @@ func resume_after_recovery(at:Vector3)->void:
  _distance_remainder=0.
  _hold=""
  _impact_ticks.clear()
+ _impact_shape_ticks=null
+ _impact_shape_count=0
  _impact_event.clear()
  _audio_velocity=Vector3.ZERO
 
@@ -299,23 +305,35 @@ func _observe_contact_audio(state:PhysicsDirectBodyState3D)->void:
  if _audio_tick%60==0:
   for id in _impact_ticks.keys():
    if _audio_tick-int(_impact_ticks[id])>120:_impact_ticks.erase(id)
+  if _impact_shape_ticks!=null:
+   for id in _impact_shape_ticks.keys():
+    var stamps:Dictionary=_impact_shape_ticks[id]
+    for shape in stamps.keys():
+     if _audio_tick-int(stamps[shape])>120:
+      stamps.erase(shape)
+      _impact_shape_count-=1
+    if stamps.is_empty():_impact_shape_ticks.erase(id)
+   if _impact_shape_ticks.is_empty():_impact_shape_ticks=null
  for i in state.get_contact_count():
   var id:=state.get_contact_collider_id(i)
   if id==0:continue
+  var receiver:Node=(state.get_contact_collider_object(i) as Node) if solo_ceramic_contacts else null
   # Native shape-specific contact. A pane and its stiles share a collider;
   # a rim contact must neither fracture the glass nor suppress a genuine
   # pane contact in this same manifold. The receiver deduplicates fracture.
   if solo_ceramic_contacts and not freeze and Vector2(before.x,before.z).length_squared()>1.21:
-   var glass:=state.get_contact_collider_object(i) as Node
+   var glass:=receiver
    if is_instance_valid(glass) and glass.is_in_group(&"orom_solo_window"):
     var n:=state.get_contact_local_normal(i).normalized()
     var relative:=before-state.get_contact_collider_velocity_at_position(i)
     var idx:=state.get_contact_collider_shape(i)
     if n.is_finite() and absf(n.y)<.65 and -relative.dot(n)>1.05 and glass.is_pane_shape(idx):
      glass.call_deferred(&"contact",&"car",idx)
-  var previous:=int(_impact_ticks.get(id,-1000))
-  _impact_ticks[id]=_audio_tick
-  if _audio_tick-previous<=12:continue
+  var reviewed:=solo_ceramic_contacts and is_instance_valid(receiver) and receiver.has_meta(ImpactCatalog.COMPOUND)
+  if not reviewed:
+   var previous:=int(_impact_ticks.get(id,-1000))
+   _impact_ticks[id]=_audio_tick
+   if _audio_tick-previous<=12:continue
   var up:=state.get_contact_local_normal(i)
   if not up.is_finite() or up.is_zero_approx():continue
   up=up.normalized()
@@ -332,11 +350,26 @@ func _observe_contact_audio(state:PhysicsDirectBodyState3D)->void:
   # Same existing native contact and dedup, without an extra scan or solver change.
   # A resting/slow overlap never breaks scenery. Leave callbacks until after the step.
   if solo_ceramic_contacts and not freeze and before.length_squared()>=1.0 and strength>=1.05:
-   var object:=state.get_contact_collider_object(i) as Node
+   var object:=receiver
    if is_instance_valid(object) and object.is_in_group(&"orom_curated_breakable") and object.has_method(&"try_break_prop"):
     object.call_deferred(&"try_break_prop")
   if strength<.86 or strength<=float(_impact_event.get("speed",0.)):continue
-  _impact_event={"id":id,"shape":state.get_contact_collider_shape(i),"at":state.get_contact_local_position(i),"speed":minf(strength,15.)}
+  var hit_shape:=state.get_contact_collider_shape(i)
+  if reviewed:
+   # Same previously measured normal and speed, never another query or
+   # impulse. Reject resting overlap and dedup a qualifying native shape,
+   # not all glass/steel/wood sharing a body with a doorway floor or curb.
+   if absf((before-other).dot(up))<.68:continue
+   if _impact_shape_ticks==null:_impact_shape_ticks={}
+   var stamps:Dictionary=_impact_shape_ticks.get(id,{})
+   var last:=int(stamps.get(hit_shape,-1000))
+   if last==-1000:
+    if _impact_shape_count>=MAX_REVIEWED_CONTACTS:continue
+    _impact_shape_count+=1
+   stamps[hit_shape]=_audio_tick
+   _impact_shape_ticks[id]=stamps
+   if _audio_tick-last<=12:continue
+  _impact_event={"id":id,"shape":hit_shape,"at":state.get_contact_local_position(i),"speed":minf(strength,15.)}
 
 func take_vehicle_audio_hit()->Dictionary:
  var event:=_impact_event

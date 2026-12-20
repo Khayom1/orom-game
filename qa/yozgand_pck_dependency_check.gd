@@ -5,6 +5,7 @@ extends SceneTree
 const MAIN := "res://game/yozgand/district_main.tscn"
 const REQUIRED := {
 	"res://game/yozgand/panj_school_pavers.gdshader": "Shader",
+	"res://game/yozgand/panj_arrival_surface.gdshader": "Shader",
 	"res://assets/yozgand_real/wall_root_ecology.gd": "GDScript",
 	"res://game/yozgand/panj_civic_arrival.gd": "GDScript",
 	"res://assets/yozgand_real/verge_understory.gd": "GDScript",
@@ -16,6 +17,7 @@ const REQUIRED := {
 	"res://game/yozgand/tire_dust.gdshader": "Shader",
 	"res://game/yozgand/solid_landscape.gd": "GDScript",
 	"res://game/yozgand/world_contact.gd": "GDScript",
+	"res://game/yozgand/world_contact_catalog.gd": "GDScript",
 	"res://game/yozgand/roadside_shallow_film.gdshader": "Shader",
 	"res://game/npc.gd": "GDScript",
 	"res://game/npc_obstacle_steering.gd": "GDScript",

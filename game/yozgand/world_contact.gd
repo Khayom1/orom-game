@@ -146,6 +146,7 @@ class Context extends RefCounted:
 		var p:=Vector2(at.x,at.z)
 		var panj:=_land.get_node_or_null("PanjCivicArrival")
 		if panj and panj.contains_position(at):
+			if panj.solo_arrival_contact_enabled and panj.arrival_asphalt_at(at):return &"paving"
 			var local:Vector3=panj.to_local(at)+PANJ.LEGACY_ARRIVAL
 			var place:=Vector2(local.x,local.z)
 			for lane in RURAL.CHASHMASOR_STREETS:

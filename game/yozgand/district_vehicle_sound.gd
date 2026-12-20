@@ -4,6 +4,7 @@ extends Node3D
 const BASE:="res://assets/yozgand_astra_audio/"
 const LOOPS:=["engine_idle","engine_mid","engine_load","tire_asphalt","tire_gravel","skid"]
 const ONESHOTS:=["engine_start","brake","horn","door_open","door_close","impact_metal","impact_wood","impact_masonry","impact_earth"]
+const Catalog=preload("world_contact_catalog.gd")
 const MATERIALS:=[&"metal",&"wood",&"masonry",&"earth"]
 var vehicle:RigidBody3D
 var _road:Callable
@@ -41,7 +42,12 @@ const SITE_CONTACTS:={
 	"CivicDestinations/power/Static/Hull15":&"metal",
 }
 
-static func tag_authored_sites(world:Node3D)->void:
+static func tag_authored_sites(world:Node3D,solo:=false)->void:
+	if solo:
+		Catalog.tag_yozgand(world)
+		var panj:Node=world.get("panj")
+		if is_instance_valid(panj):panj.enable_solo_contact_catalog()
+		return
 	for path:String in SITE_CONTACTS:
 		var solid:=world.get_node_or_null(path) as CollisionShape3D
 		if solid!=null:solid.set_meta("impact_material",SITE_CONTACTS[path])
@@ -210,8 +216,8 @@ func _tire_layers(speed:float,slip:float,touching:bool,brake:float,delta:float)-
 	var harsh:=touching and paving and speed>3.7 and slip>.29 and (brake>.22 or speed>6.4)
 	_smooth_layer("skid",lerpf(-37.,-18.,smoothstep(.27,.77,slip)) if harsh else -65.,14.,.80+speed*.027,delta)
 
-static func material_of(collider:Object,shape:int=-1)->StringName:
-	if not is_instance_valid(collider):return &"masonry"
+static func _impact_owner(collider:Object,shape:int)->Node:
+	if not is_instance_valid(collider):return null
 	var n:=collider as Node
 	if collider is CollisionObject3D and shape>=0:
 		var owners:PackedInt32Array=(collider as CollisionObject3D).get_shape_owners()
@@ -220,6 +226,9 @@ static func material_of(collider:Object,shape:int=-1)->StringName:
 			if id in owners:
 				var named:=collider.shape_owner_get_owner(id) as Node
 				if named!=null:n=named
+	return n
+
+static func _material_of_node(n:Node)->StringName:
 	if not is_instance_valid(n):return &"masonry"
 	var names:=[]
 	var node:=n
@@ -235,15 +244,40 @@ static func material_of(collider:Object,shape:int=-1)->StringName:
 	if ["terrain","ground","embankment","earth","land_","roadbed"].any(func(s:String):return path.contains(s)):return &"earth"
 	return &"masonry"
 
+static func material_of(collider:Object,shape:int=-1)->StringName:
+	return _material_of_node(_impact_owner(collider,shape))
+
+static func describe_contact(collider:Object,shape:int)->Dictionary:
+	var n:=_impact_owner(collider,shape)
+	if is_instance_valid(n):
+		var source:StringName=n.get_meta(Catalog.SOURCE,Catalog.UNKNOWN)
+		if source!=Catalog.UNKNOWN:return {"source":source,"material":n.get_meta(Catalog.MATERIAL,&"masonry")}
+		# Don't guess members of a reviewed mixed terminal body by mesh name.
+		if collider.has_meta(Catalog.COMPOUND):return {"source":Catalog.UNKNOWN,"material":&"masonry"}
+	# Backward compatibility for existing terrain, timber and loose cargo
+	# outside this authored catalog. Never reports a guessed source ID.
+	return {"source":Catalog.UNKNOWN,"material":_material_of_node(n)}
+
 func _impact(hit:Dictionary)->void:
 	var speed:float=float(hit.get("speed",0.))
 	var at:Vector3=hit.get("at",Vector3.INF)
 	if not is_finite(speed) or speed<.86 or not at.is_finite():return
 	var obj:=instance_from_id(int(hit.get("id",0)))
-	var kind:=material_of(obj,int(hit.get("shape",-1)))
+	var shape:=int(hit.get("shape",-1))
+	var kind:StringName
+	var solo:=bool(vehicle.get("solo_ceramic_contacts"))
+	var source:=Catalog.UNKNOWN
+	if solo:
+		var result:=describe_contact(obj,shape)
+		kind=result.material;source=result.source
+	else:kind=material_of(obj,shape)
 	_impact_wait=.24
 	_play("impact_"+str(kind),at,lerpf(-25.,-8.,smoothstep(.86,8.6,speed)),lerpf(.87,1.12,smoothstep(.86,8.6,speed)))
 	_last_hit={"material":kind,"speed":speed,"world":at}
+	if solo:
+		_last_hit.source=source
+		_last_hit.shape=shape
+		_last_hit.collider_id=int(hit.get("id",0))
 
 func diagnostic()->Dictionary:
 	return {"seat":_seat,"mix":_mix.duplicate(true),"hits":_last_hit.duplicate(true),"events":_fired.duplicate(true),"asset_voices":_players.size()+_banks.size(),"audible":is_audible()}

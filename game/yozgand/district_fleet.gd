@@ -98,7 +98,7 @@ func setup(owner:CanvasLayer,world:Node3D,player:CharacterBody3D,hud:Control,lay
 	session=owner;land=world;actor=player;controls=hud
 	lan_role=str(owner.get("lan_role"))
 	lan_car_slot=clampi(int(owner.get("lan_car_slot")),-1,LAN_DRIVER_SLOTS-1) if not lan_role.is_empty() else -1
-	CarSound.tag_authored_sites(land)
+	CarSound.tag_authored_sites(land,lan_role.is_empty())
 	_alert=Label.new()
 	_alert.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	_alert.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER

@@ -1,6 +1,7 @@
 extends Node3D
 ## Road furniture: visual by default. Solo streams solid contact on the actual
 ## sign panel and individual posts, never across the open space below a panel.
+const ContactCatalog = preload("world_contact_catalog.gd")
 const RECIPE = preload("roadside_props.json")
 const ATLAS = preload("roadside_atlas.webp")
 const CHUNK_END_M := 190.0
@@ -100,6 +101,7 @@ func update_solo_contacts(at:Vector3)->void:
 			var body:=StaticBody3D.new()
 			body.name="SteelSignContact"
 			body.set_meta("impact_material",&"metal")
+			ContactCatalog.tag_sign(body,StringName(row.spec.id))
 			body.collision_layer=1;body.collision_mask=0
 			for part:Array in _solid_parts(row.spec):
 				var size:Vector3=part[1]

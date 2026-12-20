@@ -268,6 +268,8 @@ func _open(source: PackedScene) -> void:
 		visit_controls.left_handed = game.controls.left_handed
 	visitor = Player.new()
 	visitor.district_ground_motion = primary and lan_role.is_empty()
+	if visitor.district_ground_motion and is_instance_valid(world.get("panj")):
+		world.panj.solo_arrival_contact_enabled=true
 	var spawn_position:=spawn.global_position
 	if primary and lan_role=="guest":
 		# Stream the real road and collision before querying the guest ground.

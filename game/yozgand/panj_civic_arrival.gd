@@ -2,6 +2,7 @@ extends Node3D
 ## Original OROM civic art reused in an isolated, read-only district visit.
 ## Not a surveyed copy of actual Panj building placements or a save destination.
 const Rural = preload("res://game/rural_layout.gd")
+const ContactCatalog = preload("world_contact_catalog.gd")
 const CivicNearPolicy = preload("civic_near_policy.gd")
 const Town = preload("res://game/chashmasor_town.gd")
 const School = preload("res://assets/school/school_site.gd")
@@ -16,6 +17,16 @@ const STREET_AGGREGATE = preload("res://assets/yozgand_real/road_aggregate.webp"
 const LEGACY_ARRIVAL := Vector3(280.0, 92.0, 1572.0)
 const STREET_HALF_WIDTH := 4.15
 const SCHOOL_GATE_SIZE := 0.95
+# Exact geometry envelope and authored lane profile for both material contact
+# classification and the existing asphalt art. The wide envelope itself also
+# carries median, curb and fading shoulders; it is NOT all drivable asphalt.
+const APPROACH_RINGS := [Vector2(-.014,STREET_HALF_WIDTH),Vector2(.15,5.20),
+	Vector2(2.65,16.75),Vector2(11.,20.),Vector2(25.,20.)]
+const APPROACH_STATIONS := Vector4(2.8,8.,13.,19.)
+const APPROACH_EAST := Vector4(2.35,10.,12.25,13.10)
+const APPROACH_WEST := Vector4(2.10,8.50,12.2,13.45)
+const APPROACH_ASPHALT := Vector4(.15,3.75,4.50,2.16) # blend start/end, half-widths
+
 var built := false
 var _requested := false
 var prepared := false
@@ -28,6 +39,8 @@ var yard_report: Dictionary = {}
 # Primary district detected by its handset owner; standalone tests may opt in.
 # The old private visit/archived host deliberately remains radius-based.
 var camera_aware_civic := false
+# Physics/footstep mapping is opt-in from the primary Solo visit only.
+var solo_arrival_contact_enabled := false
 
 func _ready()->void:
 	set_process(false)
@@ -213,6 +226,12 @@ func _build_shops() -> void:
 func _ref(p: Vector3) -> Vector3:
 	return to_global(p - LEGACY_ARRIVAL)
 
+var _solo_contact_catalog := false
+func enable_solo_contact_catalog()->void:
+	_solo_contact_catalog=true
+	# Compatibility with immediate desktop/test builds. Stock arrival is staged.
+	for kind:String in art:ContactCatalog.tag_panj(art[kind],kind)
+
 func _place(building: Node3D, d: Dictionary) -> Node3D:
 	building.name = str(d.kind).capitalize().replace(" ", "")
 	building.position = d.position - LEGACY_ARRIVAL
@@ -223,6 +242,7 @@ func _place(building: Node3D, d: Dictionary) -> Node3D:
 	building.child_entered_tree.connect(_filter_near_model)
 	add_child(building)
 	building.update_for_observer(approach_origin)
+	if _solo_contact_catalog:ContactCatalog.tag_panj(building,str(d.kind))
 	art[str(d.kind)] = building
 	gates[str(d.kind)] = _ref(d.entrance)
 	return building
@@ -255,6 +275,38 @@ func _half_width(s: float) -> float:
 	# Full civic pad beyond first metres; small landing seam does not block either lane.
 	return lerpf(STREET_HALF_WIDTH, 69.0, smoothstep(0.0, 3.0, s))
 
+func _approach_lane(s:float,widths:Vector4)->float:
+	var k:=APPROACH_STATIONS
+	if s<k.x:return lerpf(0.,widths.x,s/k.x)
+	if s<k.y:return lerpf(widths.x,widths.y,(s-k.x)/(k.y-k.x))
+	if s<k.z:return lerpf(widths.y,widths.z,(s-k.y)/(k.z-k.y))
+	return lerpf(widths.z,widths.w,clampf((s-k.z)/(k.w-k.z),0.,1.))
+
+func arrival_asphalt_at(at:Vector3)->bool:
+	if not prepared or not at.is_finite():return false
+	var p:=to_local(at)
+	var s:=-p.z
+	if absf(p.y)>.35 or s<APPROACH_RINGS[0].x or s>APPROACH_RINGS[-1].x:return false
+	var x:=absf(p.x)
+	var inside:=false
+	for i in range(1,APPROACH_RINGS.size()):
+		var a:Vector2=APPROACH_RINGS[i-1];var b:Vector2=APPROACH_RINGS[i]
+		if s>b.x:continue
+		inside=x<=lerpf(a.y,b.y,(s-a.x)/(b.x-a.x))
+		break
+	if not inside:return false
+	# The opaque weave feathers back into older lanes at both ends. Those
+	# meet the legacy road map, which remains responsible beyond this core.
+	var ahead:=maxf(s,0.)
+	if ahead<3.9 or ahead>19.:return false
+	var sides:=APPROACH_WEST if p.x<0. else APPROACH_EAST
+	var normalizer:=Vector2(1.,(_approach_lane(ahead+.04,sides)-_approach_lane(ahead-.04,sides))*12.5).length()
+	var section:=APPROACH_ASPHALT
+	var limit:=lerpf(section.z,section.w,smoothstep(section.x,section.y,ahead))
+	# Classification is a stable physical road, not texture-noise-dependent.
+	# Leave the shader's narrow visual shoulder transition to the original map.
+	return absf(x-_approach_lane(ahead,sides))/normalizer<=limit-.18
+
 func _build_floor() -> void:
 	var base := _arrival_material(true)
 	var road := _arrival_material(false)
@@ -284,8 +336,9 @@ func _build_floor() -> void:
 	# The road has no new collision; only the existing panel supports travel.
 	# Match the old paved civic plane where it reaches this fan and dither
 	# the far lip into the original bypasses. Width follows existing pad.
-	var limits := Vector2(-0.014, STREET_HALF_WIDTH)
-	for edge: Vector2 in [Vector2(0.15, 5.20), Vector2(2.65,16.75), Vector2(11.,20.), Vector2(25.,20.)]:
+	var limits:Vector2=APPROACH_RINGS[0]
+	for i in range(1,APPROACH_RINGS.size()):
+		var edge:Vector2=APPROACH_RINGS[i]
 		_strip(approach,limits.x,edge.x,limits.y,edge.y,0.024)
 		limits=edge
 	approach.generate_normals()
@@ -302,6 +355,10 @@ func _arrival_material(ground_only: bool) -> ShaderMaterial:
 	m.set_shader_parameter("aggregate_tile",STREET_AGGREGATE)
 	m.set_shader_parameter("actual_aggregate",preload("res://assets/yozgand_real/materials/packed_ground.webp"))
 	m.set_shader_parameter("ground_only",ground_only)
+	m.set_shader_parameter("approach_stations",APPROACH_STATIONS)
+	m.set_shader_parameter("approach_east",APPROACH_EAST)
+	m.set_shader_parameter("approach_west",APPROACH_WEST)
+	m.set_shader_parameter("approach_asphalt",APPROACH_ASPHALT)
 	return m
 
 func _strip(out: SurfaceTool, a: float, b: float, wa: float, wb: float, y: float) -> void:
