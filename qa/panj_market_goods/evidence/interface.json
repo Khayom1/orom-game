@@ -1,0 +1,47 @@
+{
+  "materials": "unchanged 1",
+  "embedded_texture_sha256": [
+    "8db724f9d24381098ceccdfb2faa4f7fe235cd234237d724aed604bf296a333b",
+    "3cc6573d265010964d7c5f3efd7141f3e8b9bdf25940a0a8b1fa3002e01c3758"
+  ],
+  "triangles": [
+    34985,
+    37527
+  ],
+  "vertices": [
+    45742,
+    53762
+  ],
+  "regions": [
+    {
+      "name": "outside-counter-goods",
+      "unchanged": 29323,
+      "removed": 0,
+      "added": 0
+    },
+    {
+      "name": "veg-crates",
+      "unchanged": 1520,
+      "removed": 1862,
+      "added": 4204
+    },
+    {
+      "name": "bread-trays",
+      "unchanged": 1752,
+      "removed": 528,
+      "added": 728
+    }
+  ],
+  "model_extents": [
+    [
+      -11.0,
+      -0.04899999871850014,
+      -8.0
+    ],
+    [
+      11.0,
+      7.181000232696533,
+      8.0
+    ]
+  ]
+}
