@@ -38,7 +38,7 @@ func _physics_process(dt:float)->void:
 	if synced_minute!=m:
 		cohort.clear();synced_minute=m
 		for p:Dictionary in Schedule.PEOPLE.data:
-			if p.school==Schedule.PANJ_SCHOOL and Schedule.at(p,m).activity=="class":cohort.append(p)
+			if p.school==Schedule.PANJ_SCHOOL and Schedule.at(p,m).activity in ["class","class_break"]:cohort.append(p)
 	room.draw_class(cohort,{},m)
 func occupied_seats()->Dictionary:
 	return room.seated.duplicate() if is_instance_valid(room) else {}

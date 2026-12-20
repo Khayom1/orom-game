@@ -13,6 +13,7 @@ torch.set_num_threads(2);model=VitsModel.from_pretrained(directory,local_files_o
 for key,lines in json.loads((root/'game/people/dialogue.json').read_text()).items():
  for i,line in enumerate(lines):
   name=key+'_'+str(i)
+  if (out/(name+".ogg")).is_file():continue
   pcm=render(model,tok,line,name)
   filt='rubberband=pitch=1.22:tempo=1.025' if key=='pupil' else 'rubberband=pitch=0.96:tempo=.965' if key=='elder' else 'anull'
   subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(RATE),'-ac','1','-i','pipe:','-af',filt,'-c:a','libvorbis','-q:a','3',str(out/(name+'.ogg'))],input=pcm,check=True)

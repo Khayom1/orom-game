@@ -5,6 +5,37 @@ const ROOT:="res://game/people/rigs/"
 var pool:={}
 var pending:={}
 var source:={}
+var near_clock:={}
+const Fabric:=preload("res://game/people/school_fabric.gdshader")
+const Hair:=preload("res://game/people/school_hair.gdshader")
+static func style(p:Dictionary)->Color:
+	if p.own_art:return Color(0,0,0,0)
+	var h:=String(p.id).hash()
+	var cloth_seed:=h^(h>>11)^(h>>19)
+	return Color(float(1+posmod(cloth_seed,9))/10.,float(posmod(h>>4,100))/99.,float(posmod(h>>10,100))/99.,float(posmod(h>>16,100))/99.)
+static func authored_variant(mat:BaseMaterial3D,near_instance:bool,traits:Color,waist:float,head_top:float)->Material:
+	if not mat or not mat.albedo_texture:return mat
+	var hair:bool="hairstyle" in mat.resource_name.to_lower()
+	# Only the opaque cloth and alpha-cut hairstyle are replaced. Keep true
+	# metal, eye wetness, face micro-normal, skin roughness and shoe surfaces.
+	if not hair and not _clothes(mat):return mat
+	var v:=ShaderMaterial.new();v.shader=Hair if hair else Fabric
+	v.set_shader_parameter(&"individual",near_instance)
+	v.set_shader_parameter(&"actor_style",Vector4(traits.r,traits.g,traits.b,traits.a))
+	v.set_shader_parameter(&"fibres" if hair else &"cloth",mat.albedo_texture)
+	v.set_shader_parameter(&"surface_color",mat.albedo_color)
+	v.set_shader_parameter(&"roughness_value",mat.roughness)
+	if hair:v.set_shader_parameter(&"alpha_cut",mat.alpha_scissor_threshold);v.set_shader_parameter(&"crown_y",head_top)
+	else:
+		v.set_shader_parameter(&"waist",waist);v.set_shader_parameter(&"shirt_band",.14)
+		var channel:=[Vector4(1,0,0,0),Vector4(0,1,0,0),Vector4(0,0,1,0),Vector4(0,0,0,1),Vector4(.333,.333,.333,0)]
+		if mat.normal_enabled and mat.normal_texture:
+			v.set_shader_parameter(&"has_normal",true);v.set_shader_parameter(&"normals",mat.normal_texture);v.set_shader_parameter(&"normal_strength",mat.normal_scale)
+		if mat.ao_enabled and mat.ao_texture:
+			v.set_shader_parameter(&"has_ao",true);v.set_shader_parameter(&"occlusion",mat.ao_texture);v.set_shader_parameter(&"occlusion_channel",channel[mat.ao_texture_channel])
+		if mat.roughness_texture:
+			v.set_shader_parameter(&"has_rough",true);v.set_shader_parameter(&"roughmap",mat.roughness_texture);v.set_shader_parameter(&"rough_channel",channel[mat.roughness_texture_channel])
+	return v
 static func detach_rig_mesh(old:Node3D)->void:
 	# Drop the renderer instance's base while the source mesh and its override
 	# materials are *still alive*. Releasing Node + shader overrides together
@@ -21,10 +52,27 @@ static func detach_rig_mesh(old:Node3D)->void:
 		# render. Retain old mesh/material resources through queued deletion.
 		n.set_meta(&"_retiring_mesh",previous)
 		n.set_meta(&"_retiring_materials",pins)
+func discard_stale(wanted:Dictionary,now:float)->void:
+	for path:String in pool.keys():
+		if not path.ends_with("_LOD0.scn"):continue
+		if wanted.has(path.get_file().get_basename().trim_suffix("_LOD0")):near_clock[path]=now
+		elif not near_clock.has(path):near_clock[path]=now
+		elif now-float(near_clock[path])>8.:pool.erase(path);near_clock.erase(path)
 func get_scene(key:String, near:bool)->PackedScene:
 	var path:=ROOT+key+("_LOD0.scn" if near else "_LOD1.scn")
+	# Completing and retaining a previously requested small batch is decoupled
+	# from whether its original candidate is still visible. Never fire six
+	# near/eye/hair texture transcodes together on first opening a view.
+	for loading:String in pending.keys():
+		var status:=ResourceLoader.load_threaded_get_status(loading)
+		if status==ResourceLoader.THREAD_LOAD_LOADED:
+			var ready:=ResourceLoader.load_threaded_get(loading) as PackedScene
+			if ready:pool[loading]=ready
+			pending.erase(loading)
+		elif status==ResourceLoader.THREAD_LOAD_FAILED or status==ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:pending.erase(loading)
 	if pool.has(path):return pool[path]
 	if not pending.has(path):
+		if not pending.is_empty():return null
 		if DisplayServer.get_name()=="headless":
 			var s:=load(path) as PackedScene;if s:pool[path]=s
 			return s
@@ -45,9 +93,7 @@ func seated_mesh(key:String,note:bool)->ArrayMesh:
 	var output:=baked.duplicate(false) as ArrayMesh
 	for j in output.get_surface_count():
 		var mat:=original.mesh.surface_get_material(j) as BaseMaterial3D
-		if mat and _clothes(mat):
-			mat=mat.duplicate(false) as BaseMaterial3D;mat.vertex_color_use_as_albedo=true;mat.vertex_color_is_srgb=true
-		output.surface_set_material(j,mat)
+		output.surface_set_material(j,authored_variant(mat,false,Color(0,0,0,0),.085,output.get_aabb().end.y))
 	source[id]=output;p.free()
 	return output
 static func palette(person:Dictionary)->Color:
@@ -58,13 +104,13 @@ static func _clothes(mat:BaseMaterial3D)->bool:
 	var n:=mat.resource_name.to_lower()
 	return ["tailoring","denim","coat","garment","knit","fabric","dress","shirt","workwear","outfit"].any(func(v:String)->bool:return v in n)
 static func tint(mesh:MeshInstance3D,person:Dictionary)->void:
-	var color:=palette(person)
-	if color==Color.WHITE:return
+	if bool(person.own_art):return
+	var tr:=style(person);var height:=mesh.get_aabb().size.y
 	for j in mesh.mesh.get_surface_count():
 		var mat:=mesh.mesh.surface_get_material(j) as BaseMaterial3D
-		if mat and _clothes(mat):
-			var copy:=mat.duplicate(false) as BaseMaterial3D
-			copy.albedo_color*=color;mesh.set_surface_override_material(j,copy)
+		if mat:
+			var rendered:=authored_variant(mat,true,tr,height*.48,mesh.get_aabb().end.y)
+			if rendered!=mat:mesh.set_surface_override_material(j,rendered)
 static func adult_scale(person:Dictionary)->float:
 	if person.own_art:return 1.
 	if person.category=="student":

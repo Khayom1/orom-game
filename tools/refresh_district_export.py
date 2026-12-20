@@ -22,7 +22,7 @@ DYNAMIC = (
     "assets/audio/bird_recorded.ogg", "assets/audio/bird_recorded_1.ogg", "assets/audio/step_water.ogg",
     "assets/phone/wallpaper.svg", "assets/characters/player.glb",
     "assets/characters/player_arms.glb", "assets/characters/kamol.glb",
-    "game/people/*.gd", "game/people/*.json", "game/people/rigs/*.scn",
+    "game/people/*.gd", "game/people/*.gdshader", "game/people/*.json", "game/people/rigs/*.scn",
     "game/people/rigs/*.res", "game/people/voices/*.res",
     "game/yozgand/*.gd", "game/yozgand/*.gdshader",
     "game/yozgand/panj_market_fascias.res", "game/yozgand/panj_school_mural_caption.res",
