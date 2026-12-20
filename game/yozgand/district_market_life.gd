@@ -60,6 +60,33 @@ func setup(visit: CanvasLayer) -> void:
 	session = visit
 	land = visit.world
 	player = visit.visitor
+	_prepare_sites()
+	# Reuse the current interaction slot and touch router. No new buttons,
+	# modal menus, keyboard shortcuts or action indices.
+	session.visit_controls.action_requested.connect(_docket_action)
+	_paper_notice = Label.new()
+	_paper_notice.name = "DistrictMarketFeedback"
+	_paper_notice.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_paper_notice.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_paper_notice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_paper_notice.add_theme_font_size_override("font_size", 23)
+	_paper_notice.add_theme_color_override("font_outline_color", Color("#15201b"))
+	_paper_notice.add_theme_constant_override("outline_size", 8)
+	_paper_notice.z_index = 5
+	_paper_notice.hide()
+	session.layer_ui.add_child(_paper_notice)
+	_paper_notice.anchor_left = .11
+	_paper_notice.anchor_right = .89
+	_paper_notice.anchor_top = .16
+	_paper_notice.anchor_bottom = .16
+	var people := preload("res://game/people/district_people.gd").new()
+	people.name = "DistrictResidents"
+	add_child(people)
+	people.setup(session,clock.now)
+
+# Shared authored civic posts. Preparing them alone creates no Solo UI, save,
+# receipt, worker body, or market simulation.
+func _prepare_sites() -> void:
 	_shape.radius = 0.34
 	_shape.height = 1.72
 	nav.cell_size = Vector2.ONE
@@ -84,24 +111,6 @@ func setup(visit: CanvasLayer) -> void:
 				gate.lerp(join,.49)+.80*side,
 				gate.lerp(join,.74)+.80*side,
 			])
-	# Reuse the current interaction slot and touch router. No new buttons,
-	# modal menus, keyboard shortcuts or action indices.
-	session.visit_controls.action_requested.connect(_docket_action)
-	_paper_notice = Label.new()
-	_paper_notice.name = "DistrictMarketFeedback"
-	_paper_notice.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_paper_notice.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_paper_notice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_paper_notice.add_theme_font_size_override("font_size", 23)
-	_paper_notice.add_theme_color_override("font_outline_color", Color("#15201b"))
-	_paper_notice.add_theme_constant_override("outline_size", 8)
-	_paper_notice.z_index = 5
-	_paper_notice.hide()
-	session.layer_ui.add_child(_paper_notice)
-	_paper_notice.anchor_left = .11
-	_paper_notice.anchor_right = .89
-	_paper_notice.anchor_top = .16
-	_paper_notice.anchor_bottom = .16
 
 func ground(x: float, z: float) -> float:
 	return land.visit_floor_at(x, z)

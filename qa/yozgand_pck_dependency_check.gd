@@ -70,6 +70,12 @@ const REQUIRED := {
 	"res://assets/characters/player_arms.glb": "PackedScene",
 	"res://assets/characters/kamol.glb": "PackedScene",
 	"res://game/yozgand/yozgand_real.tscn": "PackedScene",
+	"res://game/people/district_people.gd": "GDScript",
+	"res://game/yozgand/panj_service_traffic.gd": "GDScript",
+	"res://game/yozgand/west_shared_taxi.gd": "GDScript",
+	"res://game/yozgand/district_room_civilians.gd": "GDScript",
+	"res://game/yozgand/west_neighborhood.gd": "GDScript",
+	"res://assets/yozgand_west/base.scn": "PackedScene",
 	MAIN: "PackedScene",
 }
 
@@ -117,5 +123,38 @@ func verify() -> void:
 				failures += 1
 				printerr("PCK_DEP_FAIL raw fleet data/mesh mismatch ", model, " ", role)
 			else: print("PCK_DEP_PASS raw fleet ", model, " ", role)
+	# Validate string-addressed resources as well as explicit preloads. Don't
+	# keep dozens of actor/roof meshes resident during this closure probe.
+	var west_json:Variant=JSON.parse_string(FileAccess.get_file_as_string("res://assets/yozgand_west/cells.json"))
+	var west:Dictionary=west_json if west_json is Dictionary else {}
+	var lines_json:Variant=JSON.parse_string(FileAccess.get_file_as_string("res://game/people/dialogue.json"))
+	var lines:Dictionary=lines_json if lines_json is Dictionary else {}
+	var dynamic := {
+		"res://game/people/NOTICE.txt": "",
+		"res://game/yozgand/WEST-APPROACH.md": "",
+		"res://game/people/roster.json": "",
+		"res://game/people/chairs.json": "",
+	}
+	checked+=2
+	if west.get("cells",[]).is_empty():
+		failures+=1;printerr("PCK_DEP_FAIL missing west tile inventory")
+	if lines.is_empty():
+		failures+=1;printerr("PCK_DEP_FAIL missing Tajik dialogue inventory")
+	for cell:Dictionary in west.get("cells",[]):
+		dynamic["res://assets/yozgand_west/"+str(cell.file)]="PackedScene"
+	for title:String in lines:
+		for phrase in lines[title].size():
+			dynamic["res://game/people/voices/%s_%d.res"%[title,phrase]]="AudioStream"
+	for actor:String in ["F01M01","F01M02","F01M03","F01M04","F02M03","F02M04"]:
+		for tier in range(2):
+			dynamic["res://game/people/rigs/%s_LOD%d.scn"%[actor,tier]]="PackedScene"
+	for actor:String in ["F01M03","F01M04","F02M04"]:
+		for pose:String in ["listen","write"]:
+			dynamic["res://game/people/rigs/%s_%s.res"%[actor,pose]]="ArrayMesh"
+	for path:String in dynamic:
+		checked+=1
+		var kind:String=dynamic[path]
+		if not (FileAccess.file_exists(path) if kind.is_empty() else ResourceLoader.exists(path,kind)):
+			failures+=1;printerr("PCK_DEP_FAIL missing dynamic asset ",path)
 	print("PCK_DEPENDENCIES ", checked - failures, "/", checked)
 	quit(0 if failures == 0 else 1)

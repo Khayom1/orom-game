@@ -11,6 +11,7 @@ REFERENCES = re.compile(r'["\']res://([^"\'\r\n]+)["\']')
 RELATIVE = re.compile(r'\b(?:preload|load)\(["\']([^"\'\r\n]+)["\']\)')
 # These are streamed by service type, not hard-referenced by the PackedScene.
 DYNAMIC = (
+    "assets/yozgand_west/*.scn", "assets/yozgand_west/cells.json",
     "assets/school/*_near.scn", "assets/hospital/*_near.scn",
     "assets/reception/*_near.scn", "assets/storefronts/*_near.scn",
     "assets/storefronts/*_far.scn", "assets/bazaar/*_near.glb",
@@ -20,7 +21,10 @@ DYNAMIC = (
     "assets/audio/bird_recorded.ogg", "assets/audio/bird_recorded_1.ogg", "assets/audio/step_water.ogg",
     "assets/phone/wallpaper.svg", "assets/characters/player.glb",
     "assets/characters/player_arms.glb", "assets/characters/kamol.glb",
+    "game/people/*.gd", "game/people/*.json", "game/people/rigs/*.scn",
+    "game/people/rigs/*.res", "game/people/voices/*.res",
     "game/yozgand/*.gd", "game/yozgand/*.gdshader",
+    "game/yozgand/panj_market_fascias.res", "game/yozgand/panj_school_mural_caption.res",
     "game/yozgand/*.gdshaderinc", "game/yozgand/*.json",
     "game/yozgand/fleet/runtime/*/*.gd", "game/yozgand/fleet/runtime/*/*.json",
 )

@@ -55,7 +55,7 @@ func begin(side:String,join_code:String="")->Error:
 	ws.handshake_headers=PackedStringArray(["X-OROM-Room: "+admission,"X-OROM-Role: "+side])
 	ws.heartbeat_interval=30.0
 	# Uses Godot's default trusted CA bundle and WSS hostname verification.
-	var err:=ws.connect_to_url(endpoint)
+	var err:=_connect_signaling(ws,endpoint)
 	if err!=OK:return err
 	signaling=ws
 	_admission=admission
@@ -67,6 +67,11 @@ func begin(side:String,join_code:String="")->Error:
 	_until=Time.get_ticks_msec()+JOIN_MS
 	set_process(true)
 	return OK
+
+# Only the two-client QA subclass supplies its own CA-verified loopback
+# endpoint; export callers always use the original configured public WSS.
+func _connect_signaling(ws:WebSocketPeer, endpoint:String)->Error:
+	return ws.connect_to_url(endpoint)
 
 func _room_ice_options()->Dictionary:
 	return {"iceServers":[{"urls":[Protocol.PUBLIC_STUN]}]} if _enable_stun else {"iceServers":[]}

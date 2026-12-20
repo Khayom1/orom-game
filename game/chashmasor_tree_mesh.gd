@@ -104,10 +104,16 @@ func _mesh(lod:int)->ArrayMesh:
 		var card:int=row.card
 		var center:Vector3=tip+Vector3.UP*.077+aim*.070
 		var size:=.95+float(i%4)*.096
+		# Avoid a ring of disconnected tufts on bare radial limbs. First sprays
+		# grow at their actual branch forks; the crossed tips remain outboard.
+		var fork_spray:=join.lerp(tip,.50)+Vector3.UP*.13
 		if lod==0:
 			_tube(st,PackedVector3Array([join,join.lerp(tip,.58)+Vector3.UP*.075,tip]),.037 if row.center else .029,.005,4,2.7)
 			# Firm low-density twig mass, shaded from both sides by actual leaves.
-			_card(st,center+.13*Vector3.UP,aim,size*.95,card,i,0)
+			_card(st,fork_spray,aim,size*.97,card,i,0)
+			if not row.center:
+				var inner:Vector3=join.lerp(_trunk(clampf(join.y/HEIGHT,0.,1.)),.31)
+				_card(st,inner+Vector3.UP*.16,aim,size*.81,(card+1)%4,i+3,2)
 			for n in 5:
 				var angle:=float(n)*2.399+i*.17
 				var spoke:=aim.rotated(Vector3.UP,angle)
@@ -128,13 +134,15 @@ func _mesh(lod:int)->ArrayMesh:
 						_leaf(st,root,leaf_dir,len,width,lerpf(hue,rng.randf(),.75))
 		elif lod==1:
 			if i%3!=0:_tube(st,PackedVector3Array([join,tip]),.027,.005,3,2.3)
-			_card(st,center,aim,size*1.12,card,i,0)
+			_card(st,fork_spray,aim,size*1.12,card,i,0)
 			_card(st,center,aim,size*1.16,card,i,1)
 		else:
-			_card(st,center,aim,size*1.28,card,i,0)
+			# The far envelopes already pass the padded clinical-room and road
+			# clearances. Preserve vertices exactly; improved atlas/normals apply.
+			_card(st,center,aim,size*1.28,card,i,0,true)
 			# Fewer crossings in the thin upper canopy; alternation protects
 			# the far aerial silhouette without staking expensive overdraw.
-			if not row.center:_card(st,center,aim,size*1.30,card,i,2)
+			if not row.center:_card(st,center,aim,size*1.30,card,i,2,true)
 	st.index()
 	return st.commit()
 
@@ -174,23 +182,25 @@ func _leaf(st:SurfaceTool,root:Vector3,heading:Vector3,len:float,width:float,hue
 		root+.699*f*len+s*(width*.53)+n*width*.12,
 		root+f*len+.29*n*width,
 		root+.742*f*len-s*(width*.48)+n*width*.14,
-		root+.287*f*len-s*width*(.76-skew),root+.485*f*len+.19*n*width]
+		root+.287*f*len-s*width*(.76-skew)]
 	var uv:Array[Vector2]=[
 		Vector2(.50,0),Vector2(.95,.315),Vector2(.83,.699),Vector2(.53,1.0),
-		Vector2(.18,.742),Vector2(.07,.287),Vector2(.51,.485)]
-	for j in 6:
-		for i in [j,(j+1)%6,6]:
-			var shade:float=(uv[i].y-.50)*.20+(i%3-1)*.033
-			var tint:=OLIVE.lerp(FRESH,clampf(hue+shade,0.0,1.0))
-			var wing:float=(uv[i].x-.50)*.54
-			var normal:Vector3=(n+s*wing-f*uv[i].y*.095).normalized()
-			_v(st,points[i],normal,uv[i],tint)
+		Vector2(.18,.742),Vector2(.07,.287)]
+	# Both sides retain their distinct fold normals. Four triangles follow
+	# the central rib (root→tip), instead of six triangles at a raised dot.
+	for i:int in [0,1,3,1,2,3,0,3,5,3,4,5]:
+		var shade:float=(uv[i].y-.50)*.20+(i%3-1)*.033
+		var tint:=OLIVE.lerp(FRESH,clampf(hue+shade,0.0,1.0))
+		var wing:float=(uv[i].x-.50)*.54
+		var normal:Vector3=(n+s*wing-f*uv[i].y*.095).normalized()
+		_v(st,points[i],normal,uv[i],tint)
 
 
-func _card(st:SurfaceTool,center:Vector3,radial:Vector3,size:float,id:int,variant:int,tilt:int)->void:
+func _card(st:SurfaceTool,center:Vector3,radial:Vector3,size:float,id:int,variant:int,tilt:int,keep_envelope:bool=false)->void:
 	var direction:=radial.rotated(Vector3.UP,0.83 if tilt==1 else (1.57 if tilt==2 else .17))
 	var right:=direction.cross(Vector3.UP).normalized()*size*.58
-	var up:Vector3=(Vector3.UP*(.71 if tilt==2 else .83)+direction*(.50 if tilt==2 else .23)).normalized()*size*.52
+	var up:Vector3=(Vector3.UP*(.57 if tilt==2 else .74)+direction*(.71 if tilt==2 else .48)).normalized()*size*.52
+	if keep_envelope:up=(Vector3.UP*(.71 if tilt==2 else .83)+direction*(.50 if tilt==2 else .23)).normalized()*size*.52
 	var angle:=float(variant%6)*.12-.30
 	var edge:=right*cos(angle)+up*sin(angle)
 	var rise:=up*cos(angle)-right*sin(angle)
@@ -200,4 +210,7 @@ func _card(st:SurfaceTool,center:Vector3,radial:Vector3,size:float,id:int,varian
 	var tile:=Vector2(id%2,floori(id*.5))
 	for i in [0,2,1,1,2,3]:
 		var tint:=Color(.72+.039*(variant%5),.84+.05*(i/2),.70+.031*(variant%6),1.0)
-		_v(st,coords[i],n,tile*.5+uv[i]*.5,tint)
+		# A sprig represents a volume of small leaves, not a uniformly
+		# lit upright plank. Bend its shading toward the crown and sky.
+		var normal:Vector3=(n*.48+Vector3.UP*.61+direction*.33+edge.normalized()*(uv[i].x-.5)*.60+Vector3.UP*(.5-uv[i].y)*.17).normalized()
+		_v(st,coords[i],normal,tile*.5+uv[i]*.5,tint)

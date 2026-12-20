@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import argparse
 from bisect import bisect_left
-import hashlib
 import json
 import math
 from pathlib import Path
@@ -13,7 +12,7 @@ import shlex
 import subprocess
 import time
 
-PACKAGE = "com.orom.stillwaters"
+PACKAGES = ("com.orom.stillwaters", "com.orom.stillwaters.internetpreview")
 MAX_GAP_30_NS = 33_333_334  # ceil(1e9/30), not a percentage allowance
 MAX_FENCE = (1 << 63) - 1
 
@@ -79,6 +78,7 @@ def thermal_level(raw: str) -> int:
     return int(hit[1])
 
 def capture(a):
+    package=a.package
     if a.warmup < 300 or a.seconds < 600:
         raise ValueError("At least 5 min warm-up and 10 min continuous collection are required per run")
     if not re.fullmatch(r"[0-9a-f]{64}",a.apk_sha256):
@@ -93,24 +93,24 @@ def capture(a):
     size=shell("wm","size")
     if "Override" in size or not re.search(r"Physical size:\s*(1080x2340|2340x1080)\b",size):
         raise ValueError("Needs native A35 window manager size, no override")
-    paths=[p.removeprefix("package:") for p in shell("pm","path",PACKAGE).splitlines() if p.startswith("package:")]
+    paths=[p.removeprefix("package:") for p in shell("pm","path",package).splitlines() if p.startswith("package:")]
     if len(paths)!=1 or not paths[0].endswith("/base.apk"):
         raise ValueError("Cannot match a single installed base APK to this candidate")
     if shell("sha256sum",paths[0]).split()[:1] != [a.apk_sha256]:
         raise ValueError("Installed APK digest unavailable or different")
     def getpid():
-        s=shell("pidof",PACKAGE)
+        s=shell("pidof",package)
         if not re.fullmatch(r"[1-9]\d*",s): raise ValueError("Game process absent/ambiguous")
         return s
     def fg():
         # Inspect only the current top entry; the receipt never records other apps.
         top=shell("dumpsys","activity","activities")
-        return any(PACKAGE+"/" in line for line in top.splitlines() if re.search(r"\b(mResumedActivity|topResumedActivity|mTopResumedActivity)\b",line))
+        return any(package+"/" in line for line in top.splitlines() if re.search(r"\b(mResumedActivity|topResumedActivity|mTopResumedActivity)\b",line))
     pid=getpid()
     def verify_live():
         if getpid()!=pid or not fg(): raise ValueError("Game crashed, restarted, or lost foreground")
     names=shell("dumpsys","SurfaceFlinger","--list").splitlines()
-    names=[n for n in names if PACKAGE in n and "SurfaceView" in n and "BLAST" in n]
+    names=[n for n in names if package+"/" in n and "SurfaceView" in n and "BLAST" in n]
     if a.layer is not None: names=[n for n in names if n==a.layer]
     if len(names)!=1: raise ValueError("Need one data-producing OROM SurfaceView BLAST layer; select an exact listed --layer if ambiguous")
     selected=names[0]
@@ -122,7 +122,6 @@ def capture(a):
         window=Window(ring())
         start=time.monotonic()
         check_at=start
-        first_observe=0.
         while True:
             now=time.monotonic()
             if now>=check_at:
@@ -134,7 +133,6 @@ def capture(a):
             before=time.monotonic()
             window.append(ring())
             after=time.monotonic()
-            if not first_observe and window.samples:first_observe=after-start
             if after-start>=seconds: break
             time.sleep(max(0,min(.30-(after-before),start+seconds-after)))
         verify_live()
@@ -143,7 +141,7 @@ def capture(a):
             peaks=summary(window.samples,after-start)
         if warm and not printed:
             print("Warm-up complete. Continue same ordinary scene/route under load.",flush=True);printed=True
-    return {"schema":"orom.android.present-observation.v1","package":PACKAGE,"apk_sha256":a.apk_sha256,
+    return {"schema":"orom.android.present-observation.v1","package":package,"apk_sha256":a.apk_sha256,
             "physical_device_reported":props["model"],"native_wm_size":size,"android_sdk":props["sdk"],
             "workload":a.workload,"warmup_seconds":a.warmup,"thermal_peak_status":max(levels),
             "no_observed_restart_or_focus_loss":True,**peaks,
@@ -153,7 +151,7 @@ def capture(a):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--adb",default="adb");p.add_argument("--serial",required=True,help="Authorized local USB target; never written to receipt")
-    p.add_argument("--apk-sha256",required=True)
+    p.add_argument("--apk-sha256",required=True);p.add_argument("--package",choices=PACKAGES,default=PACKAGES[0])
     p.add_argument("--layer",help="Exact OROM BLAST SurfaceView layer from dumpsys SurfaceFlinger --list")
     p.add_argument("--workload",required=True,choices=["yozgand-street","panj-market-traffic","internet-guest"])
     p.add_argument("--warmup",type=int,default=300);p.add_argument("--seconds",type=int,default=600)

@@ -45,7 +45,7 @@ class Context extends RefCounted:
 	func _vec(p:Array)->Vector2:return Vector2(p[0],p[1])
 
 	func _compile_geometry()->void:
-		for r in VILLAGE.data.roads:
+		for r in preload("res://game/yozgand/west_neighborhood.gd").combined_roads(VILLAGE.data.roads):
 			var major:bool=str(r.kind) in ["primary","secondary","trunk"]
 			var track:bool=str(r.kind) in ["track","path","service","footway"]
 			for i in range(r.points.size()-1):

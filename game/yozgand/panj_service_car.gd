@@ -3,6 +3,8 @@ extends RefCounted
 ## the civilian taxi. No peer ownership, seats, HUD, siren or AI pursuit.
 const TimeTable := preload("res://game/yozgand/panj_service_timetable.gd")
 const Driver := preload("res://game/character_visual.gd")
+const GROUNDING := preload("res://game/yozgand/panj_service_contact.gdshader")
+static var _contact_mesh:PlaneMesh
 const SIZE := Vector3(1.73,1.29,4.14)
 const UP := Vector3(0,.85,0)
 const ACCEL := 1.22
@@ -87,22 +89,9 @@ func start(ref_guide:Node,key:StringName,w:Vector2i,route:Dictionary,crossings:P
 # Far schedule has no car node or collision. On first approach only, estimate
 # elapsed station; after visibility, never jump through queues or people.
 func _resolve_far(age:float)->void:
-	var left:=age
-	for i in plan.stops.size():
-		if left<=_dwell:
-			_dwell-=left;return
-		left-=_dwell;_dwell=0.
-		var stop:Dictionary=plan.stops[i]
-		var distance:float=stop.offset-station
-		var travel:=distance/(float(spec.speed)*.85)+1.85
-		if left<travel:
-			station+=distance*left/travel;return
-		left-=travel;station=stop.offset;served.append(stop.key)
-		_next+=1;_dwell=stop.dwell
-	if left<_dwell:
-		_dwell-=left
-		return
-	_dwell=0.;complete=true
+	var far:=TimeTable.virtual_trip(plan,float(spec.speed),age)
+	station=far.s;_next=far.next;_dwell=far.wait;complete=far.complete
+	for i in _next:served.append(plan.stops[i].key)
 
 func set_detail(want_near:bool)->bool:
 	if is_instance_valid(shell) and near_model==want_near:return true
@@ -131,7 +120,16 @@ func set_detail(want_near:bool)->bool:
 		driver.hide();driver.queue_free();driver=null
 	return true
 
+static func attach_grounding(chassis:Node3D,offset_y:float)->void:
+	if _contact_mesh==null:
+		_contact_mesh=PlaneMesh.new();_contact_mesh.size=Vector2(2.32,4.46)
+		var finish:=ShaderMaterial.new();finish.shader=GROUNDING;_contact_mesh.material=finish
+	var patch:=MeshInstance3D.new();patch.name="GroundContactShade";patch.mesh=_contact_mesh
+	patch.position.y=offset_y;patch.visibility_range_end=40.
+	patch.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF;chassis.add_child(patch)
+
 func _decorate()->void:
+	attach_grounding(body,.016 if role==&"western_shared_taxi" else .047)
 	# Original door strip, Cyrillic lettering, four small wheel-safe extents;
 	# never load another car texture or place a real-world emergency emblem.
 	var ink:=StandardMaterial3D.new();ink.albedo_color=Color(spec.stripe);ink.roughness=.65
@@ -203,6 +201,10 @@ func tick(dt:float)->void:
 				safe=minf(safe,maxf(0.,ahead-1.34-speed*.27));break
 		_waiting=is_finite(safe)
 		_brake_cap=sqrt(maxf(0.,2.*BRAKE*safe)) if _waiting else 99.
+		if guide.has_method("junction_speed_limit"):
+			var priority_cap:float=guide.junction_speed_limit(self)
+			if priority_cap<_brake_cap:
+				_brake_cap=priority_cap;_waiting=priority_cap<1.0 or _waiting
 	var target:=minf(_turn_cap,minf(_brake_cap,sqrt(2.*BRAKE*remaining)))
 	_braking(speed>target+.11 or _waiting and speed<.24)
 	speed=move_toward(speed,target,(BRAKE if speed>target else ACCEL)*dt)

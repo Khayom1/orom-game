@@ -1,0 +1,170 @@
+OROM | fictional Panj and Yozgand residents, non-commercial preview
+
+The family meshes reuse authored OROM derivatives from bbaa9aefd02f1d68080d73a7483f38a6a4e35458 and the listed CC0 1.0 graphical inputs. No MakeHuman application code or Rockstar game content is distributed. The people are fictional and are not verified real residents.
+
+Tajik civic voice lines: OROM original dialogue, synthetic speech generated using Meta AI MMS-TTS-TGK (model pin df7cb4bd7ab732587045120cb502d5bda8c68c). The existing OROM non-commercial voice edition uses the model under CC BY-NC 4.0.
+https://huggingface.co/facebook/mms-tts-tgk/tree/df7cb4bd7ab732587045120cb502d5bda8c68c
+https://creativecommons.org/licenses/by-nc/4.0/
+The authored script was rendered as speech and encoded to local replay audio; no model weights or voice service are shipped. See THIRD_PARTY_NOTICES.md.
+
+---- F01M01-SOURCES.md ----
+# F01M01 • asset lineage
+
+All imported graphical ingredients below are from the published CC0 1.0 collections. The separate MakeHuman application code is not executed, copied into the build or shipped. This producer uses its own data reader. See [MakeHuman's graphical asset license](https://github.com/makehumancommunity/makehuman/blob/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/LICENSE.md) and the [CC0 text retained by the project](https://github.com/makehumancommunity/makehuman/blob/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/LICENSE.ASSETS.md).
+
+| Author / upstream | Exact selected data | Contribution |
+| --- | --- | --- |
+| [MakeHuman project](https://github.com/makehumancommunity/makehuman/tree/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data), Data Collection AB, Joel Palmius, Jonas Hauquier and contributors | hm08 base, default skeleton, default weights, 48 targets (6 body and 42 face) | Vertex order, control fields, joint landmarks and native skin influences. The generator fits and collapses the rig and retains only dressed/exposed surfaces. |
+| [MakeHuman system graphics](https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html) | male_casualsuit05, shoes01, high-poly eye proxy | Fitted work jacket, shirt, denim, shoes and eyes. Normal/AO for the jacket on LOD0; shoe surface simplified with sole extrema retained. The exposed convex corneal shell replaces the inward-facing iris layer. Both eyes use an original radial procedural pigment and fine vessel field; no preexisting iris bitmap is used. |
+| [MargaretToigo](https://static.makehumancommunity.org/assets/assetpacks/skins02.html) | toigo_light_skin_male_bronze material and diffuse | Exposed UV islands re-packed for a clothed adult; custom linear-light pigmentation, projected face relief and packed roughness. Original normals are computed from relief gradients, not a second person’s skin. |
+| [Mindfront](https://static.makehumancommunity.org/assets/assetpacks/eyebrows01.html) | mindfront_eyebrows_12 | Fibre topology projected onto the fitted forehead, then integrated into the skin’s optical-density and roughness fields. No separate brow cards or runtime texture are shipped. |
+| [Mindfront](https://static.makehumancommunity.org/assets/assetpacks/eyelashes01.html) | mindfront_eyelashes_03 | Curated strands fitted into short tapered ribbons at close range. |
+
+Each archive URL, SHA-256, member name and member SHA-256 is specified in [inputs.lock.json](inputs.lock.json). The two lockfiles in this directory are build inputs, not blanket licenses to import different characters or packs. No upstream artwork is represented as wholly original. The custom hair, sculpt adjustments, authored facial mix, wardrobe fitting, procedural skin fields, geometry reduction and motions are project work. No personal reference imagery or recognizable copied character is embedded.
+
+The developer-only npm lock pins [meshoptimizer](https://github.com/zeux/meshoptimizer) (MIT) and [Khronos glTF Validator](https://github.com/KhronosGroup/glTF-Validator) (Apache-2.0). They do not run on the phone. Plain glTF integer and float buffers, PNGs and JPEGs are embedded for playback; no mesh compression plug-in is required.
+
+
+---- F01M02-SOURCES.md ----
+# F01M02 asset lineage
+
+Original synthetic adult shopworker visual proposal for canonical slot F01M02
+(age 34). The silhouette, grooming and wardrobe below are art direction, not a
+canonical gender, ancestry, resemblance to a real person or owner approval.
+Neither private reference photo was used as an asset, texture, projection, scan
+or geometry source. Textures and eyes are physically lit in the GLB.
+
+| Selected upstream data | Publisher / source | Contribution |
+| --- | --- | --- |
+| hm08 base, default skeleton and weights, 51 target controls at immutable Git SHA `a8bc2d54ff0ac92e78ff71431b1023eda42bf482` | [MakeHuman graphical data](https://github.com/makehumancommunity/makehuman/blob/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/LICENSE.ASSETS.md), Data Collection AB, Joel Palmius, Jonas Hauquier and contributors (CC0 1.0) | Anatomical topology and deformation sources. F01M02-specific asymmetric sculpt coefficients are authored here. No MakeHuman program code runs in the exporter. |
+| `female_casualsuit01`, `shoes04`, `braid01`, opaque surface of fitted high-poly eye proxy | [MakeHuman system graphical assets](https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html), CC0 1.0 | Fitted casual shirt/trousers and shoes, reshaped original braid tail, convex ocular geometry. Stock top logo eliminated by full jersey reweave; upper socks are trimmed/fitted to trouser hem. |
+| `onlytheghosts_middle_aged_eurasian_female` diffuse map | [OnlyTheGhosts in skins01](https://static.makehumancommunity.org/assets/assetpacks/skins01.html), CC0 1.0 | Baked exposed skin atlas only. Original procedural modulation adds actual roughness, micro-color, freckles and small lid adjustments. |
+| `Aksel_Skin_NRM.png` normal map only | [Mindfront in skins02](https://static.makehumancommunity.org/assets/assetpacks/skins02.html), CC0 1.0 | Shallow visible-skin relief. Aksel face image or identity is not reused. |
+| `mindfront_eyebrows_09`, `mindfront_eyelashes_03` geometry | [Mindfront's eyebrows01](https://static.makehumancommunity.org/assets/assetpacks/eyebrows01.html), [eyelashes01](https://static.makehumancommunity.org/assets/assetpacks/eyelashes01.html), CC0 1.0 | Reduced, individually fitted fibers and head rig weights. |
+
+`producer/inputs.lock.json` pins the literal archives and each selected member.
+The tooling imports only listed graphics and reads them directly; full source
+archives, raw upstream materials and private pictures are never included in the
+artifact. Original work includes the bespoke crown's ray-fitted concentric
+topology and fiber field, hand/fitting corrections, UV repacking, procedural
+irises, material bake, chosen morphology, silhouette and walking animation.
+The production candidate guard remains independent of this art review.
+
+MIT Meshoptimizer and Apache-2.0 Khronos glTF Validator are build/development
+tools only. No video or third-party runtime mesh decoder is bundled.
+
+
+
+---- F01M03-SOURCES.md ----
+# F01M03 asset lineage
+
+All external graphical ingredients come from five pinned CC0 collections. Their immutable archive/member checksums and provenance are in `source/inputs.lock.json`. The former adult actor was not scaled down to generate this child. Curves, wardrobe paint, child gait and facial identity are new work, not copied personal images. No unneeded upstream archives, unused textures, application code or raw original reference photos belong in the public delivery.
+
+- [MakeHuman CC0 graphical asset license](https://github.com/makehumancommunity/makehuman/blob/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/LICENSE.ASSETS.md): hm08 base geometry, default rig/weights, age/shape/face controls; at release contributors include Data Collection AB, Joel Palmius and Jonas Hauquier. These selected data are read by original NumPy code; the upstream MakeHuman program is not included.
+- [MakeHuman system assets](https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html): `male_casualsuit02` topology and AO starting point, `shoes05` fit / geometry / texture / weights, high-poly eye shell geometry. Wardrobe colors, knit and trim use procedural project paint, not the original logo texture. Eye atlas and scalp texture are authored locally.
+- [Mindfront's eyebrows](https://static.makehumancommunity.org/assets/assetpacks/eyebrows01.html) and [eyelashes](https://static.makehumancommunity.org/assets/assetpacks/eyelashes01.html): eyebrow 12 and lashes 03 source fibres, fitted and resampled for the artist's shader. Thicker cap fields and all hair cards are generated locally.
+- [MargaretToigo's skins02](https://static.makehumancommunity.org/assets/assetpacks/skins02.html): bronze skin base used only as a bounded blurred chromatic field in the exported skin atlas. No real child's likeness, stubble or adult photographs were used.
+- Build-only dependencies: [meshoptimizer](https://github.com/zeux/meshoptimizer) (MIT) and [Khronos glTF Validator](https://github.com/KhronosGroup/glTF-Validator) (Apache-2.0); install with the provided npm lock. No JS code runs inside the GLB or on the device.
+
+
+---- F01M04-LICENSE.ASSETS.md ----
+# Creative Commons CC0 1.0 Universal
+
+CREATIVE COMMONS CORPORATION IS NOT A LAW FIRM AND DOES NOT PROVIDE LEGAL SERVICES. DISTRIBUTION OF THIS DOCUMENT DOES NOT CREATE AN ATTORNEY-CLIENT RELATIONSHIP. CREATIVE COMMONS PROVIDES THIS INFORMATION ON AN "AS-IS" BASIS. CREATIVE COMMONS MAKES NO WARRANTIES REGARDING THE USE OF THIS DOCUMENT OR THE INFORMATION OR WORKS PROVIDED HEREUNDER, AND DISCLAIMS LIABILITY FOR DAMAGES RESULTING FROM THE USE OF THIS DOCUMENT OR THE INFORMATION OR WORKS PROVIDED HEREUNDER.
+
+### Statement of Purpose
+
+The laws of most jurisdictions throughout the world automatically confer exclusive Copyright and Related Rights (defined below) upon the creator and subsequent owner(s) (each and all, an "owner") of an original work of authorship and/or a database (each, a "Work").
+
+Certain owners wish to permanently relinquish those rights to a Work for the purpose of contributing to a commons of creative, cultural and scientific works ("Commons") that the public can reliably and without fear of later claims of infringement build upon, modify, incorporate in other works, reuse and redistribute as freely as possible in any form whatsoever and for any purposes, including without limitation commercial purposes. These owners may contribute to the Commons to promote the ideal of a free culture and the further production of creative, cultural and scientific works, or to gain reputation or greater distribution for their Work in part through the use and efforts of others.
+
+For these and/or other purposes and motivations, and without any expectation of additional consideration or compensation, the person associating CC0 with a Work (the "Affirmer"), to the extent that he or she is an owner of Copyright and Related Rights in the Work, voluntarily elects to apply CC0 to the Work and publicly distribute the Work under its terms, with knowledge of his or her Copyright and Related Rights in the Work and the meaning and intended legal effect of CC0 on those rights.
+
+1. __Copyright and Related Rights.__ A Work made available under CC0 may be protected by copyright and related or neighboring rights ("Copyright and Related Rights"). Copyright and Related Rights include, but are not limited to, the following:
+
+    i. the right to reproduce, adapt, distribute, perform, display, communicate, and translate a Work;
+
+    ii. moral rights retained by the original author(s) and/or performer(s);
+
+    iii. publicity and privacy rights pertaining to a person's image or likeness depicted in a Work;
+
+    iv. rights protecting against unfair competition in regards to a Work, subject to the limitations in paragraph 4(a), below;
+
+    v. rights protecting the extraction, dissemination, use and reuse of data in a Work;
+
+    vi. database rights (such as those arising under Directive 96/9/EC of the European Parliament and of the Council of 11 March 1996 on the legal protection of databases, and under any national implementation thereof, including any amended or successor version of such directive); and
+
+    vii. other similar, equivalent or corresponding rights throughout the world based on applicable law or treaty, and any national implementations thereof.
+
+2. __Waiver.__ To the greatest extent permitted by, but not in contravention of, applicable law, Affirmer hereby overtly, fully, permanently, irrevocably and unconditionally waives, abandons, and surrenders all of Affirmer's Copyright and Related Rights and associated claims and causes of action, whether now known or unknown (including existing as well as future claims and causes of action), in the Work (i) in all territories worldwide, (ii) for the maximum duration provided by applicable law or treaty (including future time extensions), (iii) in any current or future medium and for any number of copies, and (iv) for any purpose whatsoever, including without limitation commercial, advertising or promotional purposes (the "Waiver"). Affirmer makes the Waiver for the benefit of each member of the public at large and to the detriment of Affirmer's heirs and successors, fully intending that such Waiver shall not be subject to revocation, rescission, cancellation, termination, or any other legal or equitable action to disrupt the quiet enjoyment of the Work by the public as contemplated by Affirmer's express Statement of Purpose.
+
+3. __Public License Fallback.__ Should any part of the Waiver for any reason be judged legally invalid or ineffective under applicable law, then the Waiver shall be preserved to the maximum extent permitted taking into account Affirmer's express Statement of Purpose. In addition, to the extent the Waiver is so judged Affirmer hereby grants to each affected person a royalty-free, non transferable, non sublicensable, non exclusive, irrevocable and unconditional license to exercise Affirmer's Copyright and Related Rights in the Work (i) in all territories worldwide, (ii) for the maximum duration provided by applicable law or treaty (including future time extensions), (iii) in any current or future medium and for any number of copies, and (iv) for any purpose whatsoever, including without limitation commercial, advertising or promotional purposes (the "License"). The License shall be deemed effective as of the date CC0 was applied by Affirmer to the Work. Should any part of the License for any reason be judged legally invalid or ineffective under applicable law, such partial invalidity or ineffectiveness shall not invalidate the remainder of the License, and in such case Affirmer hereby affirms that he or she will not (i) exercise any of his or her remaining Copyright and Related Rights in the Work or (ii) assert any associated claims and causes of action with respect to the Work, in either case contrary to Affirmer's express Statement of Purpose.
+
+4. __Limitations and Disclaimers.__
+
+    a. No trademark or patent rights held by Affirmer are waived, abandoned, surrendered, licensed or otherwise affected by this document.
+
+    b. Affirmer offers the Work as-is and makes no representations or warranties of any kind concerning the Work, express, implied, statutory or otherwise, including without limitation warranties of title, merchantability, fitness for a particular purpose, non infringement, or the absence of latent or other defects, accuracy, or the present or absence of errors, whether or not discoverable, all to the greatest extent permissible under applicable law.
+
+    c. Affirmer disclaims responsibility for clearing rights of other persons that may apply to the Work or any use thereof, including without limitation any person's Copyright and Related Rights in the Work. Further, Affirmer disclaims responsibility for obtaining any necessary consents, permissions or other rights required for any use of the Work.
+
+    d. Affirmer understands and acknowledges that Creative Commons is not a party to this document and has no duty or obligation with respect to this CC0 or use of the Work.
+
+
+---- F01M04-SOURCES.md ----
+# F01M04 graphical sources and rights
+
+F01M04 is a new fictional, fully clothed character design for an existing OROM family slot. The neutral studio light and realism bar are arts-direction parameters, not copied source identity. No photograph, family name, address, biographical likeness, or image from the user is read by the builder or present in the GLBs. Do not backfill private identity records. Visual design gender presentation and garments are art choices, not additions to the owner’s roster.
+
+Only archive members listed by SHA-256 in [inputs.lock.json](inputs.lock.json) are supplied to the builder. MakeHuman application code is not executed or distributed by this workflow.
+
+| Data | Copyright / provenance | Use |
+| --- | --- | --- |
+| [MakeHuman graphical data at a8bc2d5](https://github.com/makehumancommunity/makehuman/tree/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data) ([CC0 notice](https://github.com/makehumancommunity/makehuman/blob/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/LICENSE.ASSETS.md)) | Data Collection AB, Joel Palmius, Jonas Hauquier, MakeHuman contributors, CC0 1.0 | hm08 topology, native joint landmarks and source weight fields, child macroshapes and local facial deltas read as data. |
+| [MakeHuman system assets](https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html) | Data Collection AB, Joel Palmius, Jonas Hauquier et al., CC0 1.0 declared in the material and proxy files | Long-sleeved casual shirt and trousers (male_casualsuit01) redesigned in plum/sage; shoes02 with altered sock cut and rigid sole weighting; high-poly eye shells with newly generated irises; fitted rear portion of ponytail01. |
+| [Mindfront brows](https://static.makehumancommunity.org/assets/assetpacks/eyebrows01.html) and [lashes](https://static.makehumancommunity.org/assets/assetpacks/eyelashes01.html) | Mindfront, CC0 1.0 | Sparse brows and lashes reduced and refitted against the new face; no image mapping from the user. |
+
+New contributions include the size-specific physical shape, original facial blend, exclusion of the covered body mesh, neutral albedo and micro-normal skin fields, optical iris maps, complete ray-fitted scalp topology and fibre atlas, original look-dev and animation compensation. Two runtime visual levels retain the same twenty-four named joints, inverse binds and in-place curves. Developer-only tools use the [MIT meshoptimizer](https://github.com/zeux/meshoptimizer) and [Apache-2.0 Khronos glTF Validator](https://github.com/KhronosGroup/glTF-Validator) pinned in the npm lock; those tools are not embedded in game binaries.
+
+The published [Creative Commons Zero 1.0 text](https://creativecommons.org/publicdomain/zero/1.0/legalcode.en) applies to the listed upstream visual ingredients. No rights to trademarks, privacy or recognizable people are claimed. The geometric search for a natural render was stopped on the technically validated candidate, not treated as visual or device approval.
+
+
+---- F02M03-SOURCES.md ----
+# F02M03 source and license ledger
+
+The fictional name/assignment is only actor ID F02M03, household F02, age 67 from OROM's pinned art roster. No inferred identity, source photos, face transfer or photographic projection.
+
+- MakeHuman project's HM08 basis, morph fields, default skeleton and weights: graphical assets under [CC0 1.0 (a8bc2d54ff0ac92e78ff71431b1023eda42bf482)](https://github.com/makehumancommunity/makehuman/blob/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/LICENSE.ASSETS.md). The MakeHuman application itself is neither executed nor distributed; the producer reads target, mesh and weight data. Age, proportion and asymmetry choices, sculpt additions and visible-surface culling are original.
+- MakeHuman [CC0 system collection](https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html) supplies fully clothed male_casualsuit03, shoes02 and high-poly ocular proxy geometry. Converted garment color and fitted waistcoat construction are derived/original as documented. The high-poly eye’s original clear shell is kept as the convex opaque surface; new procedural iris, vessels and pigment replace image-based highlights. Original quilt shell, seams, buttons, texture and normals are generated by wardrobe.
+- [MakeHuman skins02 CC0](https://static.makehumancommunity.org/assets/assetpacks/skins02.html): onlytheghosts Old Eurasian Male diffuse plus Mindfront Aksel normal only. Exported matte albedo, weathering, stubble, forehead fold ridges and roughness are generated over the re-packed exposed chart. Full unclothed texture sheets remain build inputs and are not delivered.
+- Mindfront [eyebrows01 CC0](https://static.makehumancommunity.org/assets/assetpacks/eyebrows01.html) brow 13 and [eyelashes01 CC0](https://static.makehumancommunity.org/assets/assetpacks/eyelashes01.html) lash 03. Converted to a tapered fibre bake on geometry and individually tapered ribbon lashes. The scalp shape/feathering, salt-and-pepper fibres and pigments are original generated over the fitted skull surface.
+- Program dependencies: [meshoptimizer](https://github.com/zeux/meshoptimizer) MIT and [Khronos validator](https://github.com/KhronosGroup/glTF-Validator) Apache-2.0, locked and authoring-only. The GLBs do not install or require a decoder or programming runtime.
+
+Exact archive and per-member SHA-256 are in `inputs.lock.json`. See `elder67.json` for the full 65-target fitted form recipe. Distinct proportions, groom, cloth, motion and palette are authored work; upstream CC0 ingredients are not claimed as wholly original.
+
+
+
+---- F02M04-SOURCES.md ----
+# F02M04 graphical inputs and licensing
+
+All graphical ingredients from upstream are CC0; selected archive members,
+archive URLs and SHA-256 values are pinned in [inputs.lock.json](inputs.lock.json).
+No supplied user photograph, captured identity, copyrighted game avatar,
+personal record, placename or account identifier is a build input. No upstream
+application code is executed or packaged.
+
+| Upstream | Exact scope in this build |
+| --- | --- |
+| [MakeHuman asset grant](https://github.com/makehumancommunity/makehuman/blob/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/LICENSE.md), [CC0 text](https://github.com/makehumancommunity/makehuman/blob/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/LICENSE.ASSETS.md) | Pinned hm08 base, default skeletal landmarks and default weights; four 10/25-year morphology targets and a bespoke facial coefficient set. The producer reads data files only. |
+| [MakeHuman System Assets](https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html) | Fitted male_casualsuit03 long-sleeve garment geometry and textures, shoes06, the high-poly eye mesh without commercial textures, and the young_asian_female source skin diffuse. The source asset filenames are not canonical demographic assertions. Garment grading, textile response and all eye colours are authored for this slot. |
+| [Mindfront eyebrows01](https://static.makehumancommunity.org/assets/assetpacks/eyebrows01.html), [eyelashes01](https://static.makehumancommunity.org/assets/assetpacks/eyelashes01.html) | Eyebrow 11 and lashes 03 fibre meshes. Brow pigment is rebaked from fitted fibre positions and the lashes are simplified. |
+
+The scalp ray fit, fibre-coat texture, visible ribbons, nape tie, pore normal and ponytail
+topology are procedural original geometry; they do not reuse a stock hair cap.
+The youth-specific head/body fitting, pigmentation, waist and sleeves, degree
+of asymmetry, palette, hair and iris edits are a new interpretation of one
+fictional slot, not a reconstruction of either reference image. The MakeHuman
+inputs remain CC0. The optional meshoptimizer MIT and Khronos validator
+Apache-2.0 dependencies are authoring-only. No downloaded upstream archives,
+personal content, development dependencies or caches are included in this
+actor checkpoint.

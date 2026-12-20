@@ -3,6 +3,7 @@ extends Control
 ## No camera, GPS, second world, collision query or writes to the visitor.
 signal map_open_changed(open: bool)
 
+const WEST = preload("res://game/yozgand/west_neighborhood.gd")
 const Village = preload("res://game/yozgand/yozgand.json")
 const Sites = preload("res://game/yozgand/civic.json")
 const Homes = preload("res://world/yozgand/family_sites.json")
@@ -46,12 +47,25 @@ var elapsed := 0.0
 var _map_cells: Dictionary = {}
 var _map_overflow: Array[int] = []
 var _map_all_ids: Array[int] = []
+# One immutable candidate list for the last queried cell span. Polygon/line
+# visibility and clipping still use the exact floating-point area every draw.
+var _candidate_span := Rect2i()
+var _candidate_valid := false
+var _candidate_ids: Array[int] = []
+var _mini_marker: Node2D
 var _invoice_clock: RefCounted
 var _invoice_pin := Vector2.INF
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	# A heading-only change does not invalidate any north-up cartography.
+	# A separate CanvasItem lets Godot retain the terrain and road draw list
+	# while preserving the marker's original 20 Hz sampling and exact pixels.
+	_mini_marker = Node2D.new()
+	_mini_marker.name = "MinimapHeading"
+	add_child(_mini_marker)
+	_mini_marker.draw.connect(_draw_mini_marker)
 	_make_button(close_button, "CloseMap", "×", "Бастани харита", close_map)
 	_make_button(locate_button, "LocatePlayer", "◎", "Ҷойи ман", locate_player)
 	resized.connect(_layout)
@@ -76,6 +90,7 @@ func _make_button(btn: Button, id: String, caption: String, tip: String, action:
 	btn.hide()
 
 func _layout() -> void:
+	if is_instance_valid(_mini_marker): _mini_marker.queue_redraw()
 	close_button.size = Vector2(62,62)
 	close_button.position = Vector2(maxf(0,size.x-76),14)
 	locate_button.size = Vector2(62,62)
@@ -113,7 +128,9 @@ func setup(world: Node3D, actor: Node3D) -> void:
 	for record in data.buildings:
 		if not hidden.has(record.id):
 			_add(_pairs(fits.get(record.id,record.footprint)),Layer.BUILDING,1,true)
-	for road in data.roads:
+	for row in WEST.DATA.data.buildings:
+		_add(_pairs(row.footprint),Layer.BUILDING,1,true)
+	for road in WEST.combined_roads(data.roads):
 		_add(_pairs(road.points),Layer.STREET,road.width_m)
 	if is_instance_valid(land) and is_instance_valid(land.get("corridor")):
 		var c: Node3D = land.get("corridor")
@@ -242,10 +259,15 @@ func _process(delta: float) -> void:
 	elapsed = 0
 	var p := player_point()
 	var f := _facing()
-	if p.distance_squared_to(last_player) > .09 or f.distance_squared_to(last_facing) > .001:
+	var moved := p.distance_squared_to(last_player) > .09
+	var turned := f.distance_squared_to(last_facing) > .001
+	if moved or turned:
+		# Preserve sub-threshold translation on frames that a turn already
+		# invalidated. Only truly stationary north-up geometry is retained.
+		if p != last_player or large: queue_redraw()
 		last_player = p
 		last_facing = f
-		queue_redraw()
+		if not large: _mini_marker.queue_redraw()
 
 func mini_radius() -> float:
 	return clampf(minf(size.x,size.y)*.093,52,74)
@@ -264,6 +286,7 @@ func open_map() -> void:
 	if large:
 		return
 	large = true
+	_mini_marker.hide()
 	map_center = extent.get_center() if extent.has_area() else player_point()
 	zoom = _fit_zoom()
 	mouse_filter = Control.MOUSE_FILTER_STOP
@@ -279,6 +302,8 @@ func close_map() -> void:
 		swallowed[id]=true
 	fingers.clear()
 	large = false
+	_mini_marker.show()
+	_mini_marker.queue_redraw()
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	close_button.hide()
 	locate_button.hide()
@@ -402,6 +427,8 @@ func _map_cell(p: Vector2) -> Vector2i:
 	return Vector2i(floori(p.x / MAP_CELL), floori(p.y / MAP_CELL))
 
 func _index_map_lines() -> void:
+	_candidate_valid = false
+	_candidate_ids = []
 	_map_cells.clear()
 	_map_overflow.clear()
 	_map_all_ids.clear()
@@ -427,6 +454,8 @@ func _map_line_ids(area: Rect2) -> Array[int]:
 	var hi := _map_cell(area.end)
 	if (hi.x - lo.x + 1) * (hi.y - lo.y + 1) > QUERY_MAX_CELLS:
 		return _map_all_ids
+	var span := Rect2i(lo, hi - lo + Vector2i.ONE)
+	if _candidate_valid and span == _candidate_span: return _candidate_ids
 	var selected: Array[int] = []
 	var seen := {}
 	for i in _map_overflow:
@@ -442,6 +471,9 @@ func _map_line_ids(area: Rect2) -> Array[int]:
 					seen[i] = true
 					selected.append(i)
 	selected.sort() # Original layer/draw order, including equal-layer entries.
+	_candidate_ids = selected
+	_candidate_span = span
+	_candidate_valid = true
 	return selected
 
 func _draw() -> void:
@@ -498,8 +530,8 @@ func _draw() -> void:
 		draw_line(invoice+Vector2(-4,-2),invoice+Vector2(0,2),BASE,1.8,true)
 		draw_line(invoice+Vector2(0,2),invoice+Vector2(4,-2),BASE,1.8,true)
 	var marker:=centre+(player_point()-origin)*scale_m
-	if not large or Rect2(Vector2.ZERO,size).has_point(marker):
-		_marker(marker)
+	if large and Rect2(Vector2.ZERO,size).has_point(marker):
+		_marker(self,marker)
 	if large:
 		draw_rect(Rect2(0,0,size.x,82),Color("#172e29f3"))
 		draw_string(font,Vector2(22,34),"Харитаи ноҳия",HORIZONTAL_ALIGNMENT_LEFT,maxf(20,size.x-112),25,INK)
@@ -549,15 +581,18 @@ func _town_name(font: Font,p: Vector2,label: String) -> void:
 	draw_string_outline(font,where,label,HORIZONTAL_ALIGNMENT_LEFT,-1,19,4,BASE)
 	draw_string(font,where,label,HORIZONTAL_ALIGNMENT_LEFT,-1,19,INK)
 
-func _marker(p: Vector2) -> void:
+func _draw_mini_marker() -> void:
+	if not large and is_instance_valid(visitor) and size.x >= 1: _marker(_mini_marker,mini_center())
+
+func _marker(target: CanvasItem,p: Vector2) -> void:
 	var forward:=_facing()
 	if forward.is_zero_approx():
 		forward=Vector2.UP
 	var right:=Vector2(-forward.y,forward.x)
-	draw_circle(p,12,Color("#102821df"),true,-1,true)
-	draw_circle(p,9.3,Color("#eaf9e9"),true,-1,true)
-	draw_circle(p,6.6,AQUA,true,-1,true)
-	draw_colored_polygon(PackedVector2Array([p+forward*17,p+forward*6-right*5,p+forward*6+right*5]),AQUA)
+	target.draw_circle(p,12,Color("#102821df"),true,-1,true)
+	target.draw_circle(p,9.3,Color("#eaf9e9"),true,-1,true)
+	target.draw_circle(p,6.6,AQUA,true,-1,true)
+	target.draw_colored_polygon(PackedVector2Array([p+forward*17,p+forward*6-right*5,p+forward*6+right*5]),AQUA)
 
 func _circle_line(center: Vector2,a: Vector2,b: Vector2,r: float,color: Color,width: float) -> void:
 	# Clip both endpoints, including a segment passing through with BOTH ends outside.

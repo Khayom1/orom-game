@@ -16,6 +16,11 @@ const CURBS := {
 	&"service_yard":Vector3(-13.0,0,-16.0),
 }
 const RUNS := {
+	&"western_shared_taxi":{
+		"departures":[393,631,879,1120],"window":224,
+		"home":&"highway_transfer","stops":[&"west_homes",&"field_gate"],
+		"speed":6.75,"dwell":[8.,7.],"tint":"c6c5ac","stripe":"766236",
+		"label":"ТАКСӢ","driver_model":0,"driver_id":&"yozgand_west_route_driver"},
 	&"clinic_transport":{
 		"departures":[394,645,844,1070],
 		"home":&"health_transfer","stops":[&"pharmacy_link",&"civic_documents"],
@@ -41,7 +46,7 @@ static func window(role:StringName,minute:int)->Vector2i:
 	for i in range(RUNS[role].departures.size()-1,-1,-1):
 		var start:int=RUNS[role].departures[i]
 		if start<=tod:
-			if tod-start<WINDOW: return Vector2i(minute-tod+start,tod-start)
+			if tod-start<int(RUNS[role].get("window",WINDOW)): return Vector2i(minute-tod+start,tod-start)
 			break
 	return Vector2i(-1,0)
 
@@ -59,3 +64,16 @@ static func service_plan(role:StringName,guide:Curve3D)->Dictionary:
 	stops.sort_custom(func(a,b):return a.offset<b.offset)
 	stops.append({"offset":length,"key":row.home,"dwell":2.})
 	return {"origin":origin,"length":length,"stops":stops}
+
+# Resolve a distant dispatch with arithmetic only. No shape/server RID, mesh,
+# driver, physics query, or scene instantiation for a faraway scheduled car.
+static func virtual_trip(plan:Dictionary,max_speed:float,age:float)->Dictionary:
+	var left:=age;var s:=0.;var dwell:=START_DWELL;var done:=0
+	for stop:Dictionary in plan.stops:
+		if left<=dwell:return {"s":s,"next":done,"wait":dwell-left,"complete":false}
+		left-=dwell
+		var distance:=float(stop.offset)-s
+		var travel:=distance/(max_speed*.85)+1.85
+		if left<travel:return {"s":s+distance*left/travel,"next":done,"wait":0.,"complete":false}
+		left-=travel;s=stop.offset;done+=1;dwell=stop.dwell
+	return {"s":s,"next":done,"wait":maxf(0.,dwell-left),"complete":left>=dwell}

@@ -60,6 +60,10 @@ func setup(s:CanvasLayer,day:RefCounted)->void:
 	service.name="PanjServiceTraffic"
 	add_child(service)
 	service.setup(self)
+	var village:=preload("res://game/yozgand/west_shared_taxi.gd").new()
+	village.name="WestSharedTaxi"
+	add_child(village)
+	village.setup(visit,clock)
 
 func _build_path()->void:
 	var east:Array=Rural.CHASHMASOR_STREETS[1].points
@@ -182,6 +186,7 @@ func _mount(w:Vector2i)->void:
 	body.collision_layer=16;body.collision_mask=0
 	town.add_child(body);body.global_transform=pose
 	body.set_meta(&"impact_material",&"metal")
+	preload("res://game/yozgand/panj_service_car.gd").attach_grounding(body,.047)
 	var c:=CollisionShape3D.new();c.name="TaxiBody";c.shape=_hull;c.position=HULL_UP;body.add_child(c)
 	_probe.exclude=[body.get_rid()]
 	if not _set_model(visit.visitor.global_position.distance_to(body.global_position)<19.):

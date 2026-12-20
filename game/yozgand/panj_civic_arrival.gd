@@ -161,6 +161,7 @@ func set_pavement_wetness(value: float) -> void:
 func _new_realm() -> Node3D:
 	var town: Node3D = Town.new()
 	town.name = "PanjPublicRealm"
+	town.locality_text = "Панҷ"
 	town.use_panj_stone_detail = true
 	town.solo_panj_curb_support = solo_arrival_contact_enabled
 	town.matching_panj_prop_contacts = matching_public_prop_contacts_enabled
@@ -242,7 +243,15 @@ func _build_hospital() -> void:
 	hospital.add_child(HospitalApproach.build(hospital_path, hospital, grade))
 
 func _build_shops() -> void:
-	_place(Bazaar.new(), Rural.CHASHMASOR_BAZAAR)
+	var market := _place(Bazaar.new(), Rural.CHASHMASOR_BAZAAR)
+	# Shared source art is named for Chashmasor. Only the real Panj mount
+	# has these nameplates; preserve the original town, geometry and sign boxes.
+	var fascias:=MeshInstance3D.new()
+	fascias.name="PanjMarketEnamel"
+	fascias.mesh=preload("res://game/yozgand/panj_market_fascias.res")
+	fascias.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	fascias.visibility_range_end=115.
+	market.add_child(fascias)
 	_place(Storefront.new("pharmacy"), Rural.CHASHMASOR_PHARMACY)
 	_place(Storefront.new("grocery"), Rural.CHASHMASOR_SHOP)
 	var yards: Node3D = preload("res://assets/yozgand_real/courtyard_set.gd").new()
@@ -279,6 +288,16 @@ func _filter_near_model(model: Node) -> void:
 	# far shells, signage colors, glass, genuine emitters and physics intact.
 	if not String(model.name).ends_with("Near"):
 		return
+	# The landscape picture is a study of Tajikistan, not a survey of Panj or
+	# a label for the archived settlement. Mount its caption on this near model
+	# so a distant unloaded room cannot leave a hanging inscription.
+	if model is Node3D and is_instance_valid(model.get_parent()) and model.get_parent().get_script()==School:
+		var caption:=MeshInstance3D.new()
+		caption.name="PanjSchoolMuralCaption"
+		caption.mesh=preload("res://game/yozgand/panj_school_mural_caption.res")
+		caption.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		caption.visibility_range_end=20.
+		model.add_child(caption)
 	var meshes: Array[Node] = model.find_children("*", "MeshInstance3D", true, false)
 	if model is MeshInstance3D:
 		meshes.push_front(model)

@@ -30,6 +30,8 @@ var _courts:MultiMeshInstance3D
 var _court_poses:Array[Transform3D]=[]
 var street_finish:Dictionary={}
 var use_panj_stone_detail:=false
+# This realm is also mounted in Panj. Its stop and guide describe the live place.
+var locality_text := "Чашмасор"
 var solo_panj_curb_support:=false
 var matching_panj_prop_contacts:=false
 
@@ -229,7 +231,7 @@ func _shelter(at: Vector3) -> void:
 	_block(at+Vector3(0,2.5,0),Vector3(2.28,.152,4.66))
 	_box(at+Vector3(-1.12,2.40,0),Vector3(.1,.39,4.65),IRON)
 	_box(at+Vector3(-1.18,2.23,0),Vector3(.04,.045,4.64),COPPER)
-	Art.sign_text(self,at+Vector3(-1.18,2.427,0),"ИСТГОҲ  ·  ЧАШМАСОР",.229,PALE,-PI/2)
+	Art.sign_text(self,at+Vector3(-1.18,2.427,0),"ИСТГОҲ  ·  " + locality_text.to_upper(),.229,PALE,-PI/2)
 	_bench(at+Vector3(.28,0,.25),-PI/2)
 	_shelter_guide(at)
 	# Simple bus glyph for recognition at a glance.
@@ -252,7 +254,7 @@ func _shelter_guide(at:Vector3)->void:
 	for z in [-.669,.669]:
 		for y in [-.368,.368]:
 			_art.rod(board+Vector3(-.069,y,z),board+Vector3(-.085,y,z),.017,Color("967a52"),"metal",6)
-	Art.sign_text(self,board+Vector3(-.074,.278,0),"РОҲНАМОИ ЧАШМАСОР",.113,PALE,-PI/2)
+	Art.sign_text(self,board+Vector3(-.074,.278,0),"РОҲНАМОИ " + locality_text.to_upper(),.113,PALE,-PI/2)
 	var p:=board+Vector3(-.071,-.106,0.370)
 	# Real crossing relationships from this shelter: school to west,
 	# civic reception opposite, bazaar on the southern market crossing.
