@@ -379,6 +379,7 @@ func _place(i:int)->void:
 	car.set_process(false)
 	cars.append(car)
 	car.solo_ceramic_contacts=lan_role.is_empty()
+	car.show_contact_paint=lan_role.is_empty() # Cosmetic; no LAN packet/save changes.
 	# Don't change remote proxies, LAN authority, or archived driving fixtures.
 	if lan_role.is_empty():
 		if _world_contact==null:_world_contact=WorldContact.for_world(land)

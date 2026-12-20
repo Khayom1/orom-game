@@ -21,11 +21,20 @@ var _coat_shader: Shader
 var _coat_cache: Dictionary = {}
 var allow_cabin_finish := false
 var _cabin_finish_cache: Dictionary = {}
+var _impact_day: Array[WeakRef] = []
+const IMPACT_FINISH := preload("./impact_finish.gdshader")
+const DAMAGE_UNIFORMS := ["impact_front", "impact_rear", "impact_left", "impact_right"]
 
 func set_lane_day(enabled: bool) -> void:
 	lane_coat_day = enabled
 	for material: ShaderMaterial in _coat_cache.values():
 		material.set_shader_parameter("local_day", enabled)
+	for i in range(_impact_day.size()-1,-1,-1):
+		var affected := _impact_day[i].get_ref() as ShaderMaterial
+		if is_instance_valid(affected):
+			affected.set_shader_parameter("local_day", enabled)
+		else:
+			_impact_day.remove_at(i)
 
 
 func _init() -> void:
@@ -224,6 +233,60 @@ func set_corolla_low_beam(parts: Dictionary, enabled: bool) -> void:
 			optic.set_surface_override_material(0, _corolla_emitter_on[key])
 
 
+func set_finish_impacts(parts: Dictionary, marks: PackedVector4Array) -> void:
+	parts["impacts"] = marks
+	for tier in ["far", "near"]:
+		var nodes: Array = parts[tier]
+		if not nodes.is_empty():
+			_apply_finish_impacts(parts, nodes[0])
+
+func _apply_finish_impacts(parts: Dictionary, shell: Node3D) -> void:
+	var marks: PackedVector4Array = parts.get("impacts",PackedVector4Array())
+	if marks.size() != DAMAGE_UNIFORMS.size():
+		return
+	var paint_name := "Enamel" if parts.model == ASTRA else "EXT | Magnetic gray metallic clearcoat"
+	var car: Node3D = (parts.root as Node3D).get_parent_node_3d()
+	for mesh: MeshInstance3D in _meshes(shell):
+		if mesh.mesh == null:
+			continue
+		for i in mesh.mesh.get_surface_count():
+			var authored := mesh.mesh.surface_get_material(i) as StandardMaterial3D
+			if authored == null or authored.resource_name != paint_name:
+				continue
+			# Never replace a textured, transparent or user-authored alternate.
+			if authored.albedo_texture != null or authored.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED:
+				continue
+			var previous := mesh.get_surface_override_material(i)
+			var finish := previous as ShaderMaterial
+			if finish == null or finish.shader != IMPACT_FINISH:
+				finish = ShaderMaterial.new()
+				finish.resource_name = "Collision paint finish"
+				finish.shader = IMPACT_FINISH
+				finish.set_shader_parameter("paint_to_car", _relative_to(mesh,car))
+				var base := previous as StandardMaterial3D
+				if base == null:
+					base = authored
+				finish.set_shader_parameter("enamel",base.albedo_color)
+				finish.set_shader_parameter("metallic",base.metallic)
+				finish.set_shader_parameter("roughness",base.roughness)
+				finish.set_shader_parameter("specular",base.metallic_specular)
+				finish.set_shader_parameter("coat",base.clearcoat if base.clearcoat_enabled else 0.)
+				finish.set_shader_parameter("coat_roughness",base.clearcoat_roughness)
+				if previous is ShaderMaterial and previous.resource_name=="LaneEnamel":
+					finish.set_shader_parameter("use_lane",true)
+					finish.set_shader_parameter("parking_environment",_coat_atlas)
+					finish.set_shader_parameter("enamel",Color(parts.rgb))
+					finish.set_shader_parameter("local_day",lane_coat_day)
+					# LaneEnamel itself intentionally omits a second clearcoat lobe.
+					finish.set_shader_parameter("coat",0.)
+					for k in range(_impact_day.size()-1,-1,-1):
+						if _impact_day[k].get_ref()==null:
+							_impact_day.remove_at(k)
+					_impact_day.append(weakref(finish))
+				mesh.set_surface_override_material(i,finish)
+			for j in DAMAGE_UNIFORMS.size():
+				finish.set_shader_parameter(DAMAGE_UNIFORMS[j],marks[j])
+
 func _populate(parts: Dictionary, is_far: bool) -> bool:
 	var target: Array = parts.far if is_far else parts.near
 	var parent: Node3D = parts.root
@@ -286,6 +349,8 @@ func _populate(parts: Dictionary, is_far: bool) -> bool:
 			var tire := _mesh_child(roll, wheel, role + "_wheel")
 			tire.scale = Vector3(1.0, scale_yz, scale_yz)
 			target.append(tire)
+	if parts.has("impacts") and model in [ASTRA, COROLLA]:
+		_apply_finish_impacts(parts,target[0])
 	if model == COROLLA and parts.get("low_beam", false):
 		set_corolla_low_beam(parts, true)
 	return true

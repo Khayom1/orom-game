@@ -38,6 +38,9 @@ var _impact_event: Dictionary = {}
 var _audio_velocity := Vector3.ZERO
 var _audio_tick := 0
 var solo_ceramic_contacts := false
+var show_contact_paint := false
+var _paint_impacts := PackedVector4Array()
+
 
 func init_stage(row: Dictionary, catalog: RefCounted, condition: RefCounted, initial_fuel_ml: int = -1) -> bool:
  var model: String = row.model_key
@@ -305,6 +308,11 @@ func _observe_contact_audio(state:PhysicsDirectBodyState3D)->void:
  _audio_tick+=1
  var before:=_audio_velocity
  _audio_velocity=state.linear_velocity
+ var paint_score := 0.0
+ var paint_point := Vector3.ZERO
+ var paint_face := -1
+ var paint_collider := 0
+ var paint_count := 0
  if _audio_tick%60==0:
   for id in _impact_ticks.keys():
    if _audio_tick-int(_impact_ticks[id])>120:_impact_ticks.erase(id)
@@ -333,10 +341,12 @@ func _observe_contact_audio(state:PhysicsDirectBodyState3D)->void:
     if n.is_finite() and absf(n.y)<.65 and -relative.dot(n)>1.05 and glass.is_pane_shape(idx):
      glass.call_deferred(&"contact",&"car",idx)
   var reviewed:=solo_ceramic_contacts and is_instance_valid(receiver) and receiver.has_meta(ImpactCatalog.COMPOUND)
+  var repeated := false
   if not reviewed:
    var previous:=int(_impact_ticks.get(id,-1000))
    _impact_ticks[id]=_audio_tick
-   if _audio_tick-previous<=12:continue
+   repeated = _audio_tick-previous<=12
+   if repeated and not show_contact_paint:continue
   var up:=state.get_contact_local_normal(i)
   if not up.is_finite() or up.is_zero_approx():continue
   up=up.normalized()
@@ -352,10 +362,36 @@ func _observe_contact_audio(state:PhysicsDirectBodyState3D)->void:
   var strength:=maxf(approach*.7,change)
   # Same existing native contact and dedup, without an extra scan or solver change.
   # A resting/slow overlap never breaks scenery. Leave callbacks until after the step.
-  if solo_ceramic_contacts and not freeze and before.length_squared()>=1.0 and strength>=1.05:
+  if not repeated and solo_ceramic_contacts and not freeze and before.length_squared()>=1.0 and strength>=1.05:
    var object:=receiver
    if is_instance_valid(object) and object.is_in_group(&"orom_curated_breakable") and object.has_method(&"try_break_prop"):
     object.call_deferred(&"try_break_prop")
+  # Marks require both approach and solver evidence on a vertical hull hit.
+  # Resting contact, slope support, tire braking, and glancing placement
+  # cannot manufacture panel damage. Reuse the reported contact, no query.
+  if show_contact_paint and not freeze and absf(up.y)<=.35:
+   var closing := -(before-other).dot(up)
+   # Godot Physics can publish a fresh manifold one step before publishing
+   # its accumulated impulses. Signed body response confirms that first hit.
+   var response := maxf(change,(_audio_velocity-before).dot(up))
+   var impulse_score := minf(closing,response*2.25)
+   if closing>=1.6 and response>=.48 and impulse_score>=paint_score-.06 and is_finite(impulse_score):
+    var pose := state.transform.affine_inverse()
+    var side := pose.basis*up
+    var hit := pose*state.get_contact_local_position(i)
+    if hit.is_finite():
+     var face := (0 if side.z>0. else 1) if absf(side.z)>=absf(side.x) else (2 if side.x>0. else 3)
+     if face==paint_face and id==paint_collider:
+      # A broad flat wall reports multiple corners; a pole remains a point.
+      paint_point+=hit
+      paint_count+=1
+     elif impulse_score>paint_score:
+      paint_face=face
+      paint_collider=id
+      paint_point=hit
+      paint_count=1
+     paint_score=maxf(paint_score,impulse_score)
+  if repeated:continue
   if strength<.86 or strength<=float(_impact_event.get("speed",0.)):continue
   var hit_shape:=state.get_contact_collider_shape(i)
   if reviewed:
@@ -373,6 +409,22 @@ func _observe_contact_audio(state:PhysicsDirectBodyState3D)->void:
    _impact_shape_ticks[id]=stamps
    if _audio_tick-last<=12:continue
   _impact_event={"id":id,"shape":hit_shape,"at":state.get_contact_local_position(i),"speed":minf(strength,15.)}
+ if paint_face>=0:
+  paint_point/=float(paint_count)
+  var severity := clampf((paint_score-1.0)/8.5,.09,1.)
+  if _paint_impacts.is_empty():
+   _paint_impacts.resize(4)
+  if severity>_paint_impacts[paint_face].w+.015:
+   _paint_impacts[paint_face]=Vector4(paint_point.x,paint_point.y,paint_point.z,severity)
+   _sync_contact_finish.call_deferred()
+
+func paint_contact_marks()->PackedVector4Array:
+ return _paint_impacts.duplicate()
+
+func _sync_contact_finish()->void:
+ if is_instance_valid(_visual_cache) and not _art.is_empty():
+  _visual_cache.set_finish_impacts(_art,_paint_impacts)
+
 
 func take_vehicle_audio_hit()->Dictionary:
  var event:=_impact_event
