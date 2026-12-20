@@ -4,7 +4,7 @@ extends Node3D
 const GROUP := &"orom_curated_breakable"
 const SIDES := 20
 const CHIPS := 6
-const LIFE := 0.80
+const LIFE := 1.20
 # Curated yard-local placement away from the gate, bins and loading route.
 # Profile entries: radius, height. The return leg models a visible hollow lip.
 const WIDE := [Vector2(.18,0),Vector2(.23,.035),Vector2(.26,.13),Vector2(.32,.33),Vector2(.32,.37),Vector2(.30,.40),Vector2(.25,.405),Vector2(.245,.37),Vector2(.22,.21),Vector2(.08,.18)]
@@ -136,8 +136,82 @@ func _chip() -> ArrayMesh:
 			st.add_vertex(p)
 	return st.commit()
 
+# Six visual instances share one batch; no shard has a physics body, collider,
+# impulse, or gameplay state. Only the three authored articles can spawn these.
+class LooseChips extends MultiMeshInstance3D:
+	const WORLD_MASK := 1 # Authored ground/buildings; excludes people, cars and cargo.
+	const CLEARANCE := .044
+	const REST_GAP := .009
+	var centers := PackedVector3Array()
+	var speeds := PackedVector3Array()
+	var settled := PackedByteArray()
+	var frames_3d:Array[Basis] = []
+	var query := PhysicsRayQueryParameters3D.new()
+	var gravity:Vector3
+	var age := 0.0
+
+	func start(height:float, variant:int) -> void:
+		query.collision_mask=WORLD_MASK
+		query.collide_with_areas=false
+		gravity=Vector3(ProjectSettings.get_setting("physics/3d/default_gravity_vector"))*float(ProjectSettings.get_setting("physics/3d/default_gravity"))
+		var world_frame:=global_basis.orthonormalized()
+		for i in CHIPS:
+			var angle:=TAU*(float(i)+.31*variant)/CHIPS
+			var out:=world_frame*Vector3(cos(angle),0,sin(angle))
+			centers.append(global_position+out*.115+world_frame.y*height*(.47+.12*(i%3)))
+			speeds.append(out*(.53+.12*(i%3))+world_frame.y*(.74+.11*(i%2)))
+			frames_3d.append(world_frame*Basis(Vector3.UP,angle).rotated(Vector3.RIGHT,.16*(i+1)))
+			settled.append(0)
+		_paint()
+
+	func _physics_process(dt:float) -> void:
+		age+=dt
+		if age>=LIFE:
+			set_physics_process(false)
+			queue_free()
+			return
+		var space:=get_world_3d().direct_space_state
+		for i in centers.size():
+			if settled[i]:continue
+			var v:=speeds[i]+gravity*dt
+			var before:=centers[i]
+			var travel:=v*dt
+			if travel.length_squared()<1e-12:continue
+			query.from=before
+			# Look a chip radius ahead to catch thin vertical and angled surfaces.
+			query.to=before+travel+travel.normalized()*CLEARANCE
+			var hit:=space.intersect_ray(query)
+			var point:=before+travel
+			if not hit.is_empty() and hit.collider is StaticBody3D:
+				var n:Vector3=hit.normal
+				var normal_speed:=v.dot(n)
+				if n.length_squared()>.9 and normal_speed<0.0:
+					var plane:Vector3=hit.position
+					point+=n*maxf(0.,CLEARANCE-(point-plane).dot(n))
+					var along:=v.slide(n)*.55
+					if n.y>.62 and -normal_speed<1.10 and along.length_squared()<.15:
+						settled[i]=1
+						point-=n*((point-plane).dot(n)-REST_GAP)
+						v=Vector3.ZERO
+						frames_3d[i]=Basis(Quaternion(Vector3.UP,n))*Basis(Vector3.UP,float(i)*1.03)
+					else:
+						v=along-n*normal_speed*.29
+			speeds[i]=v
+			centers[i]=point
+			if not settled[i]:
+				frames_3d[i]=frames_3d[i].rotated(Vector3.RIGHT,(2.5+.35*i)*dt)
+		_paint()
+
+	func _paint() -> void:
+		var to_batch:=global_transform.affine_inverse()
+		var fade:=1.-smoothstep(LIFE-.20,LIFE,age)
+		for i in centers.size():
+			var scale_factor:=fade*(1.+.12*(i%3))
+			var pose:=Transform3D(frames_3d[i].scaled(Vector3.ONE*scale_factor),centers[i])
+			multimesh.set_instance_transform(i,to_batch*pose)
+
 func _scatter(p:Vector3,h:float,tint:Color,variant:int) -> void:
-	var cluster:=MultiMeshInstance3D.new()
+	var cluster:=LooseChips.new()
 	cluster.name="LooseGlazeChips"
 	cluster.position=p
 	cluster.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -150,17 +224,4 @@ func _scatter(p:Vector3,h:float,tint:Color,variant:int) -> void:
 	cluster.multimesh=batch
 	for i in CHIPS: batch.set_instance_color(i,CLAY if i%3==0 else tint)
 	add_child(cluster)
-	_chips_pose(0.,batch,h,variant)
-	var clock:=cluster.create_tween()
-	clock.tween_method(_chips_pose.bind(batch,h,variant),0.,1.,LIFE)
-	clock.tween_callback(cluster.queue_free)
-
-func _chips_pose(t:float,batch:MultiMesh,h:float,variant:int) -> void:
-	for i in CHIPS:
-		var angle:=TAU*(float(i)+.31*variant)/CHIPS
-		var spread:=.12+.22*sin(t*PI*.5)
-		var progress:=minf(t/.63,1.)
-		var y:=lerpf(h*(.47+.12*(i%3)),.01,progress)+.11*sin(progress*PI)
-		var scale_factor:float=(1.-smoothstep(.69,1.,t))*(1.+.12*(i%3))
-		var basis:=Basis(Vector3.UP,angle).rotated(Vector3.RIGHT,(1.-progress)*(i+.3)).scaled(Vector3.ONE*scale_factor)
-		batch.set_instance_transform(i,Transform3D(basis,Vector3(spread*cos(angle),y,spread*sin(angle))))
+	cluster.start(h,variant)
