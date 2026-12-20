@@ -41,14 +41,25 @@ func run()->void:
 	var p2:=Vector3(-440.3,0.,166.0)
 	if OS.get_environment("OROM_PROOF_POSE")=="crossing":
 		p1=Vector3(-548.2,0.,225.6);p2=Vector3(-510.9,0.,286.2)
-	if OS.get_environment("OROM_PROOF_POSE")=="panj-east":
-		p1=Vector3(2870,0.,5570);p2=Vector3(2980,0.,5575)
+	if spot=="panj-east":
+		p1=session.world.panj.to_global(Vector3(48.0,0.,-96.4));p2=session.world.panj.to_global(Vector3(139.,0.,-110.))
+	if spot=="panj-school":
+		p1=session.world.panj.to_global(Vector3(-15.0,0.,-35.));p2=session.world.panj.to_global(Vector3(-112.,0.,-62.))
+	if spot=="panj-street":
+		p1=session.world.panj.to_global(Vector3(161.,0.,-113.4));p2=session.world.panj.to_global(Vector3(67.,0.,-107.5))
 	p1.y=session.world.visit_floor_at(p1.x,p1.z)+1.61
 	p2.y=session.world.visit_floor_at(p2.x,p2.z)+1.43
 	var a:=p1-Vector3(2.,0.,2.)
 	a.y=session.world.visit_floor_at(a.x,a.z)+.12
 	session.visitor.global_position=a;session.visitor.last_safe_position=a
 	session.world.set_visit_focus(a)
+	var town=session.world.get_node_or_null("PanjMappedQuarter")
+	if spot.begins_with("panj"):
+		for i in 500:
+			if session.world.panj.built and (not is_instance_valid(town) or (is_instance_valid(town.cells) and not town.cells.is_processing())):break
+			await process_frame
+		if not session.world.panj.built or (is_instance_valid(town) and not is_instance_valid(town.cells)):
+			fail("Panj layer did not mount for the requested view");return
 	var west=session.world.get_node_or_null("WesternNeighborhood")
 	if is_instance_valid(west):
 		for i in 400:

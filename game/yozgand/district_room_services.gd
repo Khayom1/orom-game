@@ -1,6 +1,7 @@
 extends RefCounted
 ## Optional bounded service vehicles + passive classroom on the shared clock.
 ## No changes to player cars, player RPCs, seat reservations, or local controls.
+const WEATHER := "res://game/yozgand/room_weather.gd"
 const FLEET := "res://game/yozgand/room_service_fleet.gd"
 const SCHOOL := "res://game/people/friends_classroom.gd"
 const FRAME := 5
@@ -21,15 +22,39 @@ var _enabled := false
 var _caps := -1
 var _available_fleet := false
 var _available_school := false
+var weather_available:=false
+var weather:Node3D
+var _display_minute:=-1
+var light:Node
+var _before_mode:=0
+var _before_visible:=true
+var _linked_day:RefCounted
+class DayLink extends RefCounted:
+	var owner:WeakRef
+	func now()->int:
+		var source:RefCounted=owner.get_ref() as RefCounted
+		return floori(float(source.minutes())) if source else -1
 var publications:=0
 var receipts:=0
 
 func mount(owner: RefCounted, map: Node3D) -> void:
 	w=owner;world=map
+	weather_available=map.has_method("set_district_weather") and ResourceLoader.exists(WEATHER,"Script")
 	_available_fleet=ResourceLoader.exists(FLEET,"Script")
 	_available_school=ResourceLoader.exists(SCHOOL,"Script")
+	var main:Node=w.lan.get_parent()
+	var s:CanvasLayer=main.get("session") as CanvasLayer if is_instance_valid(main) and "session" in main else null
+	if s and is_instance_valid(s.layer_ui):
+		light=s.layer_ui.get_node_or_null("DistrictLightingPreview")
 
 func release() -> void:
+	if is_instance_valid(world) and world.has_meta(&"room_civic_clock_minute"):world.remove_meta(&"room_civic_clock_minute")
+	_display_minute=-1
+	if is_instance_valid(weather):
+		weather.clear_weather();weather.set_physics_process(false);weather.queue_free()
+	weather=null
+	if _linked_day!=null and is_instance_valid(light):light.release_room_clock(_linked_day,_before_mode,_before_visible)
+	_linked_day=null
 	if is_instance_valid(fleet):fleet.queue_free()
 	if is_instance_valid(folk):folk.queue_free()
 	fleet=null;folk=null;_enabled=false;_caps=-1;_got=-1;_received=-1;_next=0;_seq=0
@@ -38,17 +63,18 @@ func release() -> void:
 func reset()->void:
 	release()
 	# Break the RefCounted services <-> wire retention after leaving a room.
-	w=null;world=null;publications=0;receipts=0
+	w=null;world=null;light=null;publications=0;receipts=0
 
 func attach(script_path:String, name:String)->Node:
 	var main:Node=w.lan.get_parent()
 	var session:CanvasLayer=main.get("session") as CanvasLayer if is_instance_valid(main) and "session" in main else null
 	if not is_instance_valid(session):return null
 	var script:Script=load(script_path) as Script
-	if not script:return null
+	if not script or not script.can_instantiate():return null
 	var node:Node=script.new()
 	node.name=name;world.add_child(node)
-	node.setup(session,Callable(w,"minutes"))
+	if script_path==WEATHER:node.setup_room(session,Callable(w,"minutes"),light)
+	else:node.setup(session,Callable(w,"minutes"))
 	return node
 
 func tick(now:int)->void:
@@ -61,8 +87,16 @@ func tick(now:int)->void:
 	if not _enabled or _caps!=caps:
 		if _enabled:release()
 		_enabled=true;_caps=caps
+		if (caps&16)!=0 and is_instance_valid(light):
+			_before_mode=light.mode;_before_visible=light.mode_button.visible
+			var d:=DayLink.new();d.owner=weakref(w);_linked_day=d;light.bind_district_clock(d)
+		if weather_available and (caps&32)!=0:weather=attach(WEATHER,"DistrictRoomWeather")
 		if _available_school and (caps&1)!=0:folk=attach(SCHOOL,"SharedSchoolSchedule")
 		if _available_fleet and (caps&2)!=0:fleet=attach(FLEET,"RoomServiceFleet")
+	if _linked_day!=null:
+		var display:=posmod(floori(float(w.minutes())),1440)
+		if _display_minute!=display:
+			_display_minute=display;world.set_meta(&"room_civic_clock_minute",display)
 	if not is_instance_valid(fleet):return
 	if w.lan.role=="guest":
 		if _received>=0 and now-_received>TTL:

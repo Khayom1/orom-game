@@ -20,6 +20,7 @@ const HYDRO_DATA: JSON = preload(BASE + "roadside_hydrology.json")
 const SCHOOL_THRESHOLD: Script = preload("res://assets/yozgand_real/school_threshold.gd")
 const WEST:Script=preload("res://game/yozgand/west_neighborhood.gd")
 var west_neighborhood:Node3D
+var panj_quarter:Node3D
 var solid_landscape:Node3D
 var solo_route_signs:Node3D
 var hydro_count: Dictionary = {}
@@ -198,6 +199,9 @@ func _build_district() -> void:
 	west_neighborhood=WEST.new();west_neighborhood.name="WesternNeighborhood"
 	add_child(west_neighborhood)
 	west_neighborhood.setup(background._mat,road_mesh.get_node("RoadFieldSurface").mesh.surface_get_material(0))
+	panj_quarter=preload("res://game/yozgand/panj_quarter.gd").new();panj_quarter.name="PanjMappedQuarter"
+	add_child(panj_quarter)
+	panj_quarter.setup(background._mat,road_mesh.get_node("RoadFieldSurface").mesh.surface_get_material(0),panj,corridor)
 	roads=WEST.combined_roads(roads)
 	var plants: Node3D = FOLIAGE.new()
 	plants.name = "OrchardsCourtyardsAndTreeLines"
@@ -297,6 +301,7 @@ func set_district_weather(rain: float, wetness: float) -> void:
 
 func set_visit_focus(at: Vector3) -> void:
 	if is_instance_valid(west_neighborhood):west_neighborhood.update_focus(at)
+	if is_instance_valid(panj_quarter):panj_quarter.update_focus(at)
 	if is_instance_valid(solid_landscape):solid_landscape.update_focus(at)
 	if is_instance_valid(solo_route_signs):solo_route_signs.update_solo_contacts(at)
 	if is_instance_valid(corridor):
@@ -312,6 +317,7 @@ func set_visit_focus(at: Vector3) -> void:
 func valid_visit_position(at: Vector3) -> bool:
 	if not at.is_finite():
 		return false
+	if is_instance_valid(panj_quarter) and panj_quarter.contains(at):return true
 	if is_instance_valid(panj) and panj.contains_position(at):
 		return true
 	if is_instance_valid(corridor) and corridor.contains_position(at):
@@ -321,6 +327,9 @@ func valid_visit_position(at: Vector3) -> bool:
 func visit_floor_at(x: float, z: float) -> float:
 	if is_instance_valid(panj) and panj.contains_ground(x, z):
 		return panj.height_at(x, z)
+	if is_instance_valid(panj_quarter) and is_instance_valid(panj_quarter.access):
+		var deck_y:float=panj_quarter.access.support_y(Vector2(x,z))
+		if is_finite(deck_y):return deck_y
 	if is_instance_valid(corridor):
 		var y: float = corridor.height_at(x, z)
 		if is_finite(y):

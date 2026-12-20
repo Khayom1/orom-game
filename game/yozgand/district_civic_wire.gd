@@ -47,8 +47,10 @@ func mounted(world: Node3D, actor: CharacterBody3D) -> void:
 	view.mount(world,actor,self)
 	services.mount(self,world)
 	_local_caps=8 # shared conversation gesture
+	if services.weather_available:_local_caps|=32
 	if services._available_school:_local_caps|=1
 	if services._available_fleet:_local_caps|=2
+	if is_instance_valid(services.light) and services.light.has_method("release_room_clock"):_local_caps|=16
 	if ResourceLoader.exists("res://game/people/voices/work_0.res"):_local_caps|=4
 
 func reset() -> void:
@@ -117,7 +119,7 @@ func _packet(id: int, data: PackedByteArray) -> void:
 	if data[4]==POLL and data.size() in [7,8] and lan.role=="host" and lan._active_source(id)>0:
 		if peers.has(id) and now-int(peers[id])<450:return
 		peers[id]=now
-		if data.size()==8:_features[id]=int(data[7])&15
+		if data.size()==8:_features[id]=int(data[7])&63
 		var reply:=PackedByteArray(); reply.resize(13 if data.size()==8 else 12)
 		if data.size()==8:reply[12]=features()
 		reply.encode_u32(0,MAGIC); reply[4]=TIME; reply.encode_u16(5,data.decode_u16(5))

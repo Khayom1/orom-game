@@ -149,6 +149,8 @@ func _road(r:Dictionary,junctions:Array)->void:
 	if p.size()<2:return
 	var kind:=str(r.get("kind","residential"))
 	var major:=kind in ["primary","secondary","trunk"]
+	var paved:=major or bool(r.get("game_paved",false))
+	var town:=r.has("game_paved")
 	var track:=kind in ["track","path","service","footway"]
 	var w:=clampf(float(r.get("width_m",7.4 if major else (3.1 if track else 4.5))),1.3,14.)
 	var half:=w*.5
@@ -160,13 +162,17 @@ func _road(r:Dictionary,junctions:Array)->void:
 	var lanes:=[Color("#ae9e85"),Color("#a39a87"),Color("#a7a08e")]
 	var lane:Color=lanes[idx%lanes.size()]
 	_strip(vis_p,0.,half+(.85 if major else .48),.082,Color("#9e917d"),.44,4.)
-	_strip(vis_p,0.,half,.105 if major else .098,asphalt if major else lane,.12 if major else (.36 if track else .27),3.5,junctions)
+	_strip(vis_p,0.,half,.105 if major else .098,asphalt if paved else lane,.12 if paved else (.36 if track else .27),3.5,junctions)
 	if major:
 		_strip(vis_p,half-.34,.052,.119,Color("#dfdbbf"),.91,3.5)
 		_strip(vis_p,-half+.34,.052,.119,Color("#dfdbbf"),.91,3.5)
 	# Offset ditches are visual features invented for gameplay, not an observed drainage survey.
 	# Gaps at intersections keep lanes visually continuous; feet and wheels use terrain collision.
-	if not major and not track:
+	if town and paved:
+		# Authored hard shoulders, not claims about actual paving or sidewalk widths.
+		for sign_side:float in [-1.,1.]:
+			_strip(vis_p,(half+.19)*sign_side,.16,.086,Color("#a6a096"),.44,4.)
+	if not town and not major and not track:
 		var side:=1.0 if idx%2==0 else -1.0
 		var gutter:=side*(half+.68)
 		for i in range(p.size()-1):

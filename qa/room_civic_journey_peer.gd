@@ -5,7 +5,7 @@ extends "res://qa/room_civic_code_peer.gd"
 const Rural := preload("res://game/rural_layout.gd")
 func compare()->void:
 	var wire=game.lan._civic
-	if not check(await wait_for(func()->bool:return wire.minutes()>=0. and wire.features()==15 and is_instance_valid(wire.services.folk) and is_instance_valid(wire.services.fleet),15.),
+	if not check(await wait_for(func()->bool:return wire.minutes()>=0. and (wire.features()&15)==15 and is_instance_valid(wire.services.folk) and is_instance_valid(wire.services.fleet),15.),
 		"same room advertises compatible classroom, service cars, voice and interaction"):return
 	var life:Node3D=wire.view
 	var a:=Vector3(-182.6 if role=="host" else -186.3,0.,352.)

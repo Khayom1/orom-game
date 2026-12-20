@@ -76,6 +76,9 @@ const REQUIRED := {
 	"res://game/yozgand/district_room_civilians.gd": "GDScript",
 	"res://game/yozgand/west_neighborhood.gd": "GDScript",
 	"res://assets/yozgand_west/base.scn": "PackedScene",
+	"res://assets/panj_quarter/base.scn": "PackedScene",
+	"res://game/yozgand/panj_quarter.gd": "GDScript",
+	"res://game/yozgand/room_weather.gd": "GDScript",
 	MAIN: "PackedScene",
 }
 
@@ -142,6 +145,14 @@ func verify() -> void:
 		failures+=1;printerr("PCK_DEP_FAIL missing Tajik dialogue inventory")
 	for cell:Dictionary in west.get("cells",[]):
 		dynamic["res://assets/yozgand_west/"+str(cell.file)]="PackedScene"
+	var quarter_json:Variant=JSON.parse_string(FileAccess.get_file_as_string("res://assets/panj_quarter/cells.json"))
+	var quarter:Dictionary=quarter_json if quarter_json is Dictionary else {}
+	checked+=1
+	if quarter.get("cells",[]).is_empty():
+		failures+=1;printerr("PCK_DEP_FAIL missing Panj tile inventory")
+	for cell:Dictionary in quarter.get("cells",[]):
+		dynamic["res://assets/panj_quarter/"+str(cell.file)]="PackedScene"
+	dynamic["res://game/yozgand/PANJ-QUARTER.md"]=""
 	for title:String in lines:
 		for phrase in lines[title].size():
 			dynamic["res://game/people/voices/%s_%d.res"%[title,phrase]]="AudioStream"

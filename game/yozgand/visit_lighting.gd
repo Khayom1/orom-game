@@ -1,6 +1,6 @@
 extends Node
-## Primary Solo reads the market clock. Host, other visits and standalone art
-## previews retain their existing lighting; no independent time accumulator.
+## Primary Solo reads the market clock. Compatible rooms may attach their
+## own authoritative day. Standalone/legacy art previews remain manual.
 const REGION_ATMOSPHERE := preload("region_atmosphere.gd")
 var atmosphere = REGION_ATMOSPHERE.new()
 const MODES := ["Рӯз","Шом","Шаб"]
@@ -181,6 +181,14 @@ func bind_district_clock(source: RefCounted) -> void:
 	_last_pose=Vector3i(-1,-1,-1)
 	_physics_process(0.)
 	set_physics_process(true)
+
+# A legacy peer can join a previously enhanced room. Restore exactly the
+# previous manual preview selection; never detach a different clock's owner.
+func release_room_clock(source:RefCounted,previous_mode:int,was_visible:bool)->void:
+	if _clock!=source:return
+	_clock=null;_states.clear();_last_minute=-1;_last_pose=Vector3i(-1,-1,-1)
+	set_physics_process(false);set_mode(previous_mode)
+	if is_instance_valid(mode_button):mode_button.visible=was_visible
 
 # 05:00–06:00 night→twilight, 06:00–07:00 twilight→day; 17:30–18:30
 # day→twilight and 19:00–20:00 twilight→night. Static between those windows.

@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SCENARIOS = {
     'lan': 'room_civic_peer', 'contact': 'yozgand_lan_replica_capsule_peer',
     'internet': 'room_civic_code_peer', 'journey': 'room_civic_journey_peer',
-    'rejoin': 'room_civic_rejoin_peer',
+    'rejoin': 'room_civic_rejoin_peer', 'soak': 'room_civic_soak_peer', 'weather': 'room_civic_weather_peer',
 }
 
 
@@ -42,7 +42,7 @@ async def run(args, work):
     evidence=work/'pair';evidence.mkdir()
     env=dict(os.environ,WRANGLER_SEND_METRICS='false',GODOT_SILENCE_ROOT_WARNING='1',CI='true')
     try:
-        if args.flow in {'internet','journey','rejoin'}:
+        if args.flow in {'internet','journey','rejoin','weather'}:
             if not args.wrangler: raise ValueError('Supply the preinstalled executable via --wrangler')
             local_certificate(work)
             env['OROM_ROOM_QA_CA']=str(work/'root.pem')
@@ -93,7 +93,7 @@ async def run(args, work):
                 raise RuntimeError(f'{role}: exit {p.returncode}, verdict {verdict} '+str(failures[-3:]))
             print(role,f'{verdict[0][0]}/{verdict[0][1]}')
             for line in log.splitlines():
-                if line.startswith(('COOP_CIVIC_MEASURE','ROOM_JOURNEY_METRICS','C9_GUEST_CAPSULE_CONTINUITY')):print(line)
+                if line.startswith(('COOP_CIVIC_MEASURE','ROOM_JOURNEY_METRICS','ROOM_SOAK_MEASURE','C9_GUEST_CAPSULE_CONTINUITY')):print(line)
     finally:
         for p in procs:
             if p.returncode is None:p.terminate();await p.wait()
@@ -122,8 +122,9 @@ def main():
     p.add_argument('--old-host-pack',type=Path)
     p.add_argument('--old-guest-pack',type=Path)
     p.add_argument('--logs',type=Path)
-    p.add_argument('--timeout',type=int,default=240)
+    p.add_argument('--timeout',type=int,default=None)
     a=p.parse_args();a.project=a.project.resolve()
+    if a.timeout is None:a.timeout=950 if a.flow=='soak' else 240
     if (a.old_host_pack or a.old_guest_pack) and (a.flow!='lan' or not a.pack or (a.old_host_pack and a.old_guest_pack)):
         p.error('One legacy pack may accompany --pack only in the LAN compatibility test.')
     with tempfile.TemporaryDirectory(prefix='orom-room-qa-') as d:asyncio.run(run(a,Path(d)))
