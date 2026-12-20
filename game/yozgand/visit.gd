@@ -163,40 +163,61 @@ func _failed() -> void:
 	_queued_drive = false
 	_report("Манзараи Ёзғанд кушода нашуд.")
 
-# A stretched SubViewportContainer allocates its child in *logical* UI units.
-# On a 1080p phone a 720-high logical surface was enlarged again after 3D
-# rendering. Size only the explicitly chosen High surface in display pixels.
-# Keep HUD, camera aspect and touch coordinates in the original UI space.
-const HIGH_SHORT_EDGE := 1080
-const HIGH_MAX_PIXELS := 2592000 # 2400 x 1080; never supersample a smaller panel.
+# A stretched SubViewportContainer uses logical UI units. The district renders
+# one 3D surface at actual window pixels and maps its HUD back to logical units.
+# Oversized unsupported windows fail visibly; the game never substitutes a
+# lower resolution. Desktop Compatibility has no RenderingDevice limit query.
+const NATIVE_MAX_PIXELS := 33_177_600 # 7680 × 4320; allocation rejection only.
+const COMPAT_MAX_TEXTURE_EDGE := 4096
+const AA4_MAX_PIXELS := 2_592_000
+const AA2_MAX_PIXELS := 3_686_400
+var _native_surface_limit := COMPAT_MAX_TEXTURE_EDGE
+var _native_surface_notice: Label
 
-const ULTRA_SHORT_EDGE := 1440
-const ULTRA_MAX_PIXELS := 3686400 # 2560×1440 total; no supersampling on smaller phones.
+func _native_surface_supported(target: Vector2i) -> bool:
+	return target.x >= 2 and target.y >= 2 and target.x <= _native_surface_limit and target.y <= _native_surface_limit and target.x * target.y <= NATIVE_MAX_PIXELS
 
-func _fit_mobile_high_surface(container:SubViewportContainer)->void:
-	if not is_instance_valid(layer_ui) or not is_instance_valid(viewport) or not is_instance_valid(container):return
-	var logical:=layer_ui.size
-	var display:=Vector2(get_window().size)
-	if logical.x<2.0 or logical.y<2.0 or display.x<2.0 or display.y<2.0:return
-	var ultra:bool=viewport.get_meta(&"orom_ultra",false)
-	var edge:=ULTRA_SHORT_EDGE if ultra else HIGH_SHORT_EDGE
-	var limit:=ULTRA_MAX_PIXELS if ultra else HIGH_MAX_PIXELS
-	var ratio:=minf(1.0,minf(float(edge)/minf(display.x,display.y),sqrt(float(limit)/(display.x*display.y))))
-	var target:=Vector2i((display*ratio).floor()).max(Vector2i(2,2))
-	var aa:=Viewport.MSAA_4X if target.x*target.y<=HIGH_MAX_PIXELS else Viewport.MSAA_2X
-	if ultra:
-		# Avoid a full 4x 1440p allocation. Recording the requested mode lets
-		# the guard restore the correct level if the surface rotates under load.
-		viewport.set_meta(&"orom_ultra_target_aa",aa)
-		# Drop samples before growing, but do not raise them on the old larger target.
-		if viewport.msaa_3d>aa:viewport.msaa_3d=aa
-	container.size=Vector2(target)
-	if ultra:
-		if _frame_guard!=null:_frame_guard.apply_sample_budget()
-		elif viewport.msaa_3d!=aa:viewport.msaa_3d=aa
-	container.scale=logical/Vector2(target)
-	viewport.size_2d_override=Vector2i(logical.round())
-	viewport.size_2d_override_stretch=true
+func _native_surface_samples(pixels: int) -> Viewport.MSAA:
+	if pixels <= AA4_MAX_PIXELS: return Viewport.MSAA_4X
+	if pixels <= AA2_MAX_PIXELS: return Viewport.MSAA_2X
+	return Viewport.MSAA_DISABLED
+
+func _fit_native_surface(container: SubViewportContainer) -> void:
+	if not is_instance_valid(layer_ui) or not is_instance_valid(viewport) or not is_instance_valid(container): return
+	var logical := layer_ui.size
+	var target := get_window().size
+	if logical.x < 2.0 or logical.y < 2.0 or target.x < 2 or target.y < 2:
+		container.hide()
+		return
+	if not _native_surface_supported(target):
+		container.hide()
+		if not is_instance_valid(_native_surface_notice):
+			_native_surface_notice = Label.new()
+			_native_surface_notice.name = "DistrictNativeSurfaceNotice"
+			_native_surface_notice.text = "Ин андозаи экран дастгирӣ намешавад. Тирезаро хурдтар кунед."
+			_native_surface_notice.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			_native_surface_notice.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			_native_surface_notice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			_native_surface_notice.z_index = 100
+			layer_ui.add_child(_native_surface_notice)
+			_native_surface_notice.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		_native_surface_notice.show()
+		return
+	if is_instance_valid(_native_surface_notice): _native_surface_notice.hide()
+	var ultra: bool = viewport.get_meta(&"orom_ultra", false)
+	var wants_samples: bool = ultra if game.mobile_startup_profile else _quality() >= 2
+	var aa := _native_surface_samples(target.x * target.y) if wants_samples else Viewport.MSAA_DISABLED
+	if ultra: viewport.set_meta(&"orom_ultra_target_aa", aa)
+	# Reduce samples before growing, but never transiently allocate samples
+	# using the previous larger size while shrinking.
+	if viewport.msaa_3d > aa: viewport.msaa_3d = aa
+	container.size = Vector2(target)
+	if ultra and _frame_guard != null: _frame_guard.apply_sample_budget()
+	elif viewport.msaa_3d != aa: viewport.msaa_3d = aa
+	container.scale = logical / Vector2(target)
+	viewport.size_2d_override = Vector2i(logical.round())
+	viewport.size_2d_override_stretch = true
+	container.show()
 
 func _open(source: PackedScene) -> void:
 	var instance := source.instantiate()
@@ -224,10 +245,9 @@ func _open(source: PackedScene) -> void:
 	viewport.set_meta(&"orom_ultra",_quality()==3)
 	viewport.own_world_3d = true
 	viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED if primary else SubViewport.UPDATE_ALWAYS
-	viewport.scaling_3d_scale = game.get_viewport().scaling_3d_scale
+	viewport.scaling_3d_scale = 1.0 if primary else game.get_viewport().scaling_3d_scale
 	viewport.msaa_3d = game.get_viewport().msaa_3d
-	# The existing High setting is opt-in: resolve the real district at native
-	# size and retain thin roof/wire silhouettes, not a capture-only override.
+	# Profiles choose filters, shadows and samples, never fewer 3D pixels.
 	if primary and game.mobile_startup_profile:
 		viewport.msaa_3d=Viewport.MSAA_DISABLED
 		viewport.anisotropic_filtering_level=Viewport.ANISOTROPY_8X if _quality()>=2 else Viewport.ANISOTROPY_2X
@@ -236,12 +256,15 @@ func _open(source: PackedScene) -> void:
 			viewport.mesh_lod_threshold=.65
 	elif world.has_method("valid_visit_position") and _quality()>=2:
 		viewport.scaling_3d_scale=1.0
-		viewport.msaa_3d=Viewport.MSAA_4X
+		viewport.msaa_3d=Viewport.MSAA_DISABLED if primary else Viewport.MSAA_4X
 		viewport.anisotropic_filtering_level=Viewport.ANISOTROPY_8X
 	container.add_child(viewport)
-	if primary and game.mobile_startup_profile and _quality()>=2:
+	if primary:
+		var rd := RenderingServer.get_rendering_device()
+		if rd != null:
+			_native_surface_limit = int(rd.limit_get(RenderingDevice.LIMIT_MAX_TEXTURE_SIZE_2D))
 		container.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
-		var fit:=_fit_mobile_high_surface.bind(container)
+		var fit := _fit_native_surface.bind(container)
 		layer_ui.resized.connect(fit,CONNECT_DEFERRED)
 		get_window().size_changed.connect(fit,CONNECT_DEFERRED)
 		fit.call()

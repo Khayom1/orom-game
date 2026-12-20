@@ -59,11 +59,11 @@ func run()->void:
 	need(sun.shadow_enabled and is_equal_approx(sun.directional_shadow_max_distance,80.),"80 m directional shadows")
 	for size in [Vector2i(3120,1440), Vector2i(2560,1440), Vector2i(960,540), Vector2i(2340,1080)]:
 		root.size=size;await frames(5)
-		need(v.size.x*v.size.y<=3686400 and mini(v.size.x,v.size.y)<=1440 and v.size.x<=size.x and v.size.y<=size.y,"bounded size "+str(size))
+		need(v.size==size and is_equal_approx(v.scaling_3d_scale,1.0),"exact native dimensions "+str(size))
 		need(v.get_visible_rect().size.distance_to(s.layer_ui.size)<1.5,"HUD coordinates preserved "+str(size))
-		if size==Vector2i(2560,1440) or size==Vector2i(960,540):need(v.size==size,"native at "+str(size))
-		var aa:=Viewport.MSAA_4X if v.size.x*v.size.y<=2592000 else Viewport.MSAA_2X
-		need(v.msaa_3d==aa,"4x up to 2.592MP, otherwise 2x")
+		var area := v.size.x*v.size.y
+		var aa := Viewport.MSAA_4X if area<=2_592_000 else (Viewport.MSAA_2X if area<=3_686_400 else Viewport.MSAA_DISABLED)
+		need(v.msaa_3d==aa,"MSAA is bounded independently of native pixels")
 		print("ULTRA_SIZE ",size," -> ",v.size, " MSAA=",1<<int(v.msaa_3d)," mesh=",v.mesh_lod_threshold)
 	var centers:Dictionary=s.visit_controls.action_centers()
 	var screenpoint:Vector2=Vector2(centers[&"camera"])/Vector2(s.visit_controls.viewport_size())*Vector2(root.size)
@@ -82,7 +82,7 @@ func run()->void:
 	root.size=Vector2i(3120,1440);await frames(5)
 	need(v.msaa_3d==Viewport.MSAA_DISABLED,"resize does not undo low-budget state")
 	feed(guard,16667,1800)
-	need(v.msaa_3d==Viewport.MSAA_2X,"recovers correct bounded 2x for resized surface")
+	need(guard.level==0 and v.size==root.size and v.msaa_3d==Viewport.MSAA_DISABLED,"resized 4.49MP surface retains pixels and never resumes costly MSAA")
 	root.size=Vector2i(2340,1080);await frames(5)
 	need(guard.level==0 and v.msaa_3d==Viewport.MSAA_4X and is_equal_approx(sun.directional_shadow_max_distance,80.),"full Ultra restored on sustained headroom")
 	need(FileAccess.get_sha256("user://district-start.cfg")==prior and g.quality==3,"no permanent config mutations")

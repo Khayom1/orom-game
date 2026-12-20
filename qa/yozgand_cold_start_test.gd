@@ -12,9 +12,6 @@ var safe_profile:=false
 func loading_present()->bool:
 	return game.menu.visible and game.menu.page=="loading" and str(game.mount_stage) not in ["","ready"]
 
-func run_budget()->float:
-	return float([.66,.78,1.][game.quality])
-
 func _initialize()->void:
 	run.call_deferred()
 
@@ -83,7 +80,8 @@ func check_viewport(session:CanvasLayer,side:String)->void:
 	if view==null:return
 	print("COLD_START_PROFILE ",side," scale=",view.scaling_3d_scale," msaa_enum=",view.msaa_3d," node_count=",get_node_count()," engine_fps_diagnostic=",Engine.get_frames_per_second())
 	if safe_profile:
-		check(view.scaling_3d_scale<=run_budget()+.001 and view.msaa_3d==Viewport.MSAA_DISABLED,"explicit Android-safe render budget applied on desktop: "+side)
+		check(view.size==root.size and is_equal_approx(view.scaling_3d_scale,1.0),"explicit Android-safe profile retains display-native 3D pixels: "+side)
+		if game.quality<3:check(view.msaa_3d==Viewport.MSAA_DISABLED,"Android default/High keeps multisampling disabled: "+side)
 	var at:=get_frame()
 	for _i in 3:
 		await physics_frame

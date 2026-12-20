@@ -76,10 +76,10 @@ func run()->void:
 	var view:SubViewport=s.viewport
 	var c:Control=s.visit_controls
 	var layout:=s.layer_ui as Control
-	var expect:=Vector2i(1560,720) if low or baseline else Vector2i(2340,1080)
+	var expect:=Vector2i(1560,720) if baseline else root.size
 	check(view.size==expect,"measured district target "+str(view.size)+" expected "+str(expect))
 	check(view.msaa_3d==Viewport.MSAA_DISABLED,"mobile MSAA stays disabled")
-	check(is_equal_approx(view.scaling_3d_scale,.66 if low else (.88 if baseline else 1.)),"measured viewport render scale "+str(view.scaling_3d_scale))
+	check(is_equal_approx(view.scaling_3d_scale,(.66 if low else .88) if baseline else 1.0),"measured viewport render scale "+str(view.scaling_3d_scale))
 	check(view.anisotropic_filtering_level==(Viewport.ANISOTROPY_2X if low or baseline else Viewport.ANISOTROPY_8X),"material filtering profile")
 	check(view.get_visible_rect().size.distance_to(layout.size)<1.5,"world HUD remains in design units")
 	print("CLARITY_SIZE window=",root.size," child=",view.size," logical=",view.get_visible_rect().size," scale=",view.scaling_3d_scale," requested_3d_px=",Vector2i((Vector2(view.size)*view.scaling_3d_scale).round()))
@@ -105,8 +105,8 @@ func run()->void:
 		for surface in [Vector2i(3120,1440),Vector2i(960,540),Vector2i(3600,1080)]:
 			root.size=surface
 			await frames(5)
-			if not low and not baseline:
-				check(view.size.x*view.size.y<=2592000 and mini(view.size.x,view.size.y)<=1080 and view.size.x<=surface.x and view.size.y<=surface.y,"bounded non-supersampled resize "+str(surface)+" => "+str(view.size))
+			if not baseline:
+				check(view.size==surface and is_equal_approx(view.scaling_3d_scale,1.0),"native non-supersampled resize "+str(surface)+" => "+str(view.size))
 				check(absf(float(view.size.x)/view.size.y-float(surface.x)/surface.y)<.004,"preserves aspect after resize")
 			check(view.get_visible_rect().size.distance_to(layout.size)<1.5,"resized controls stay aligned")
 	print("MOBILE_CLARITY ",checks-failures,"/",checks)

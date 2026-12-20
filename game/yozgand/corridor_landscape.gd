@@ -42,9 +42,18 @@ var _coarse_built:=0
 var _detail_built:=0
 var _detail_discarded:=0
 var _max_detail_in_frame:=0
+# One immutable CPU payload per authored cell/kind for the lifetime of this
+# visit. No retained scene nodes or GPU buffers. Height/route layout is static;
+# the payload is rebuilt when setup receives a new corridor.
+var _instance_payloads: Dictionary = {}
+var _instance_height_queries := 0
+var _instance_cache_hits := 0
 
 func setup(corridor:Node3D)->void:
 	_route=corridor
+	_instance_payloads.clear()
+	_instance_height_queries = 0
+	_instance_cache_hits = 0
 	set_process(false)
 	var recipe:Dictionary=SITES.data
 	_coverage=recipe.tree_windows
@@ -299,12 +308,10 @@ func _cloned_detail(coarse:MultiMeshInstance3D,kind:int)->MultiMesh:
 	out.use_colors=true
 	out.mesh=near_mesh[kind]
 	out.instance_count=source.instance_count
-	# Render-server buffer reads can stall mobile; reuse CPU-side transforms
-	# instead of reading back a GPU buffer or sampling the terrain twice.
-	var authored:Array=coarse.get_meta("AuthoredInstances")
-	for i in out.instance_count:
-		out.set_instance_transform(i,authored[0][i])
-		out.set_instance_color(i,authored[1][i])
+	# Keep the original instance setters on every renderer. The near model
+	# uses exactly the transforms/colors already sampled for the far model.
+	var authored: Dictionary = coarse.get_meta("AuthoredInstances")
+	_apply_instance_values(out, authored)
 	return out
 
 func _model(mm:MultiMesh,bounds:AABB,ranges:Vector2,coarse:bool,tree:bool)->MultiMeshInstance3D:
@@ -317,6 +324,44 @@ func _model(mm:MultiMesh,bounds:AABB,ranges:Vector2,coarse:bool,tree:bool)->Mult
 	model.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_ON if tree and not coarse else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	return model
 
+func _instance_payload(cell: Vector2i, k: int, records: Array) -> Dictionary:
+	var key := Vector3i(cell.x, cell.y, k)
+	if _instance_payloads.has(key):
+		_instance_cache_hits += 1
+		return _instance_payloads[key]
+	var center := _center(cell)
+	var low := INF
+	var high := -INF
+	var transforms: Array[Transform3D] = []
+	transforms.resize(records.size())
+	var colors := PackedColorArray()
+	colors.resize(records.size())
+	var a := Color(.88,.89,.81) if k < 2 else Color(.62,.65,.59)
+	var b := Color(.97,1.,.99) if k < 2 else Color(1.,.98,.9)
+	for i in records.size():
+		var row: Array = records[i]
+		var p := Vector2(row[1],row[2])
+		var y: float = _route.base_height(p) - .035
+		low = minf(low, y)
+		high = maxf(high, y)
+		var s := float(row[3]) * .01
+		var q := float(row[5]) / 16.0
+		var sy := s * (.84 + q * .34)
+		var xz := p - center
+		var basis := Basis(Vector3.UP, float(row[4]) * .01).scaled_local(Vector3(s, sy, s))
+		transforms[i] = Transform3D(basis, Vector3(xz.x,y,xz.y))
+		colors[i] = a.lerp(b, q)
+	_instance_height_queries += records.size()
+	var bounds := AABB(Vector3(-CELL*.5-6,low-1,-CELL*.5-6),Vector3(CELL+12,high-low+15,CELL+12))
+	var result := {"transforms":transforms,"colors":colors,"bounds":bounds}
+	_instance_payloads[key]=result
+	return result
+
+func _apply_instance_values(mm: MultiMesh, authored: Dictionary) -> void:
+	for i in mm.instance_count:
+		mm.set_instance_transform(i, authored.transforms[i])
+		mm.set_instance_color(i, authored.colors[i])
+
 func _batch(cell:Vector2i,k:int,records:Array,coarse:bool)->Node3D:
 	var sector:=Node3D.new()
 	sector.name="%s_%d_%d"%[SITES.data.types[k],cell.x,cell.y]
@@ -328,28 +373,11 @@ func _batch(cell:Vector2i,k:int,records:Array,coarse:bool)->Node3D:
 	mm.use_colors=true
 	mm.mesh=far_mesh[k] if coarse else near_mesh[k]
 	mm.instance_count=records.size()
-	var low:=INF;var high:=-INF
-	var transform_source:Array[Transform3D]=[]
-	var color_source:=PackedColorArray()
-	for i in records.size():
-		var row:Array=records[i]
-		var p:=Vector2(row[1],row[2])
-		var y:float=_route.base_height(p)-.035
-		low=minf(low,y);high=maxf(high,y)
-		var s:=float(row[3])*.01;var q:=float(row[5])/16.0
-		var sy:=s*(.84+q*.34)
-		var xz:=p-center
-		var transform:=Transform3D(Basis(Vector3.UP,float(row[4])*.01).scaled_local(Vector3(s,sy,s)),Vector3(xz.x,y,xz.y))
-		var a:=Color(.88,.89,.81) if k<2 else Color(.62,.65,.59)
-		var b:=Color(.97,1.,.99) if k<2 else Color(1.,.98,.9)
-		mm.set_instance_transform(i,transform)
-		var tint:=a.lerp(b,q)
-		mm.set_instance_color(i,tint)
-		if coarse:transform_source.append(transform);color_source.append(tint)
-	var bounds:=AABB(Vector3(-CELL*.5-6,low-1,-CELL*.5-6),Vector3(CELL+12,high-low+15,CELL+12))
-	var model:=_model(mm,bounds,RANGES[k],coarse,false)
+	var authored:=_instance_payload(cell,k,records)
+	_apply_instance_values(mm,authored)
+	var model:=_model(mm,authored.bounds,RANGES[k],coarse,false)
 	model.name="Far" if coarse else "Understory"
-	if coarse:model.set_meta("AuthoredInstances",[transform_source,color_source])
+	if coarse:model.set_meta("AuthoredInstances",authored)
 	sector.add_child(model)
 	return sector
 
