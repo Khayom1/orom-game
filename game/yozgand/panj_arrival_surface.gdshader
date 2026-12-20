@@ -73,6 +73,8 @@ void fragment(){
 	result=mix(result,earth,soft_shoulder);
 	float op_rough=.93;
 	float op_spec=.19;
+	float wet_relief=1.0;
+	float near_coverage=panj_detail_coverage(world_m);
 	if(ground_only){
 		// Tended lawn flanks the public promenade. The outer banks stay
 		// drier and bridge into the district's silt; no duplicated turf mesh.
@@ -159,16 +161,17 @@ void fragment(){
 				*(1.-smoothstep(hw-.48,hw-.18,d))*(1.-clamp(crossing,0.,1.));
 			float film=rain_paving_film(allowed,mid.g,macro_tex.g,mid.r);
 			result*=mix(1.,.54,film);
-			op_rough=mix(op_rough,.30,film);
-			op_spec=mix(op_spec,.46,film);
+			vec3 optics=rain_paving_optics(film,near_coverage);
+			op_rough=mix(op_rough,optics.x,film);
+			op_spec=mix(op_spec,optics.y,film);
+			wet_relief=optics.z;
 		}
 	}
 	// Weathered stone and dust show at foot level, not an enlarged atlas.
 	vec4 photo=panj_detail_sample(world_m);
-	float near_coverage=panj_detail_coverage(world_m);
 	float relief=(ground_only ? .69 : mix(.23,.60,edge))*near_coverage;
 	result+=vec3(1.,.96,.84)*((photo.r-.5)*.37*relief);
-	NORMAL=layered_normal(VERTEX,NORMAL,world_m,photo.gb*2.-1.,relief);
+	NORMAL=layered_normal(VERTEX,NORMAL,world_m,photo.gb*2.-1.,relief*wet_relief);
 	ALBEDO=display_color(clamp(result,vec3(.033),vec3(.92)));
 	ROUGHNESS=op_rough;SPECULAR=op_spec;
 }

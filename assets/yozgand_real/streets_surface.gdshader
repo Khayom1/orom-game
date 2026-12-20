@@ -61,8 +61,9 @@ void fragment(){
 		if(district_pavement_wetness>0.0){
 			float film=rain_paving_film(1.-smoothstep(.73,.94,edge),coarse.g,broad.g,coarse.r);
 			soil*=mix(1.,.54,film);
-			rough=mix(rough,.30,film);
-			spec=mix(spec,.46,film);
+			vec3 optics=rain_paving_optics(film,oblique);
+			rough=mix(rough,optics.x,film);
+			spec=mix(spec,optics.y,film);
 		}
 	}else if(style<.39){
 		// Metric tyre gauge; tracks fade at junctions.

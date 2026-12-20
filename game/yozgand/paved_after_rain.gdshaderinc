@@ -8,3 +8,15 @@ float rain_paving_film(float allowed, float mid, float macro_value, float warp) 
 	float pool = smoothstep(.508 - aa, .645 + aa, field);
 	return district_pavement_wetness * clamp(allowed, 0., 1.) * (.24 * damp + .76 * pool);
 }
+
+// The same opaque dielectric film broadens its highlight when the existing
+// pavement detail becomes unresolved. No new texture, reflection pass, light
+// or world lookup. Returned z scales only micro normals, not the visible grain.
+vec3 rain_paving_optics(float film, float resolved_detail) {
+	vec3 wet = vec3(
+		mix(.44, .30, resolved_detail),
+		mix(.56, .53, resolved_detail),
+		1.0 - .71 * film
+	);
+	return wet;
+}

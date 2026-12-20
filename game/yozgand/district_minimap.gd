@@ -21,6 +21,10 @@ const SITE_LABEL_SCALE := 2.10
 const SITE_LABEL_SIZE := 19
 const SITE_LABEL_LIMIT := 14
 const MOUSE := -99
+# In world metres. The moving round map usually queries only a few cells.
+const MAP_CELL := 192.0
+const INDEX_MAX_CELLS := 32
+const QUERY_MAX_CELLS := 64
 var land: Node3D
 var visitor: Node3D
 var lines: Array[Dictionary] = []
@@ -37,6 +41,9 @@ var swallowed := {} # Tails of active gestures after modal close.
 var last_player := Vector2.INF
 var last_facing := Vector2.ZERO
 var elapsed := 0.0
+var _map_cells: Dictionary = {}
+var _map_overflow: Array[int] = []
+var _map_all_ids: Array[int] = []
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -122,6 +129,7 @@ func setup(world: Node3D, actor: Node3D) -> void:
 	if is_instance_valid(land) and is_instance_valid(land.get("panj")):
 		_add_panj(land.get("panj"))
 	lines.sort_custom(func(a: Dictionary,b: Dictionary) -> bool: return a.layer<b.layer)
+	_index_map_lines()
 	if not lines.is_empty():
 		extent = lines[0].box
 		for line in lines:
@@ -353,6 +361,52 @@ func _notification(what: int) -> void:
 		fingers.clear()
 		swallowed.clear()
 
+func _map_cell(p: Vector2) -> Vector2i:
+	return Vector2i(floori(p.x / MAP_CELL), floori(p.y / MAP_CELL))
+
+func _index_map_lines() -> void:
+	_map_cells.clear()
+	_map_overflow.clear()
+	_map_all_ids.clear()
+	for i in lines.size():
+		_map_all_ids.append(i)
+		var box: Rect2 = lines[i].box
+		var lo := _map_cell(box.position)
+		var hi := _map_cell(box.end)
+		if (hi.x - lo.x + 1) * (hi.y - lo.y + 1) > INDEX_MAX_CELLS:
+			_map_overflow.append(i)
+			continue
+		for y in range(lo.y, hi.y + 1):
+			for x in range(lo.x, hi.x + 1):
+				var cell := Vector2i(x, y)
+				if not _map_cells.has(cell):
+					_map_cells[cell] = []
+				var bucket: Array = _map_cells[cell]
+				bucket.append(i)
+
+func _map_line_ids(area: Rect2) -> Array[int]:
+	# Include the end bucket: the final test uses intersects(include_borders=true).
+	var lo := _map_cell(area.position)
+	var hi := _map_cell(area.end)
+	if (hi.x - lo.x + 1) * (hi.y - lo.y + 1) > QUERY_MAX_CELLS:
+		return _map_all_ids
+	var selected: Array[int] = []
+	var seen := {}
+	for i in _map_overflow:
+		seen[i] = true
+		selected.append(i)
+	for y in range(lo.y, hi.y + 1):
+		for x in range(lo.x, hi.x + 1):
+			var cell := Vector2i(x, y)
+			if not _map_cells.has(cell):
+				continue
+			for i: int in _map_cells[cell]:
+				if not seen.has(i):
+					seen[i] = true
+					selected.append(i)
+	selected.sort() # Original layer/draw order, including equal-layer entries.
+	return selected
+
 func _draw() -> void:
 	if not is_instance_valid(visitor) or size.x<1:
 		return
@@ -367,9 +421,10 @@ func _draw() -> void:
 		draw_circle(centre,r,BASE,true,-1,true)
 	var halfview: Vector2=(size*.5 if large else Vector2.ONE*r)/scale_m
 	var area:=Rect2(origin-halfview,halfview*2)
-	for line in lines:
+	for line_id in _map_line_ids(area):
+		var line: Dictionary = lines[line_id]
 		var kind: int=line.layer
-		if not area.intersects(line.box,true) or (kind in [Layer.BUILDING,Layer.WALK] and scale_m<.15):
+		if not area.intersects(line.box,true) or ((kind == Layer.BUILDING or kind == Layer.WALK) and scale_m < .15):
 			continue
 		var raw: PackedVector2Array=line.points
 		var width:=clampf(line.width*scale_m,2.8 if kind==Layer.ROUTE else 1.,8.0 if kind>=Layer.STREET else 3.)

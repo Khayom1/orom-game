@@ -66,16 +66,19 @@ void fragment(){
  float near_coverage=panj_detail_coverage(p);
  float relief=mix(.18,.68,edge)*near_coverage*(1.-coverage*.83);
  result+=vec3(1.,.94,.82)*((photo.r-.5)*relief*.33);
- NORMAL=layered_normal(VERTEX,NORMAL,p,photo.gb*2.-1.,relief);
+ float wet_relief=1.0;
  float rough=mix(.94-.1*repair-.058*core,.99,edge);
  float spec=mix(.23,.10,edge);
  if(district_pavement_wetness>0.0){
   float allowed=(1.-smoothstep(w-.55,w-.18,ax))*(1.-clamp(coverage,0.,1.));
   float film=rain_paving_film(allowed,mid.g,land.g,mid.r);
   result*=mix(1.,.54,film);
-  rough=mix(rough,.30,film);
-  spec=mix(spec,.46,film);
+  vec3 optics=rain_paving_optics(film,near_coverage);
+  rough=mix(rough,optics.x,film);
+  spec=mix(spec,optics.y,film);
+  wet_relief=optics.z;
  }
+ NORMAL=layered_normal(VERTEX,NORMAL,p,photo.gb*2.-1.,relief*wet_relief);
  ALBEDO=work_color(clamp(result,vec3(.05),vec3(.9)));
  ROUGHNESS=rough;
  SPECULAR=spec;

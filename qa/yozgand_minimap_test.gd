@@ -80,6 +80,7 @@ func run() -> void:
 		if pin.label=="Беморхона" and pin.p.distance_to(Vector2(gate.x,gate.z))<.002:found=true
 	check(found,"Panj hospital actual entrance transform")
 	check(map.lines.size()>500,"native streets, shells, lots and fields")
+	_test_draw_index()
 	map.map_open_changed.connect(func(state:bool): events.append(state))
 	close.pressed.connect(func(): button_presses+=1)
 	# The gate enables controls before the avatar's initial fall settles.
@@ -163,3 +164,64 @@ func run() -> void:
 	await process_frame
 	await process_frame
 	quit(1 if failures else 0)
+
+
+func _visible_ids(candidates: Array[int], area: Rect2, scale_m: float) -> Array[int]:
+	var out: Array[int] = []
+	for i in candidates:
+		var line: Dictionary = map.lines[i]
+		if area.intersects(line.box, true) and not (scale_m < .15 and (line.layer == map.Layer.BUILDING or line.layer == map.Layer.WALK)):
+			out.append(i)
+	return out
+
+func _test_draw_index() -> void:
+	var all: Array[int] = []
+	for i in map.lines.size(): all.append(i)
+	var queries: Array[Rect2] = []
+	var scales: Array[float] = []
+	var mesh: PackedVector2Array = map.route_points
+	var radius: float = map.mini_radius() / map.MINI_SCALE
+	var count := 512
+	for i in count:
+		var at := mesh[roundi(float(i) / (count - 1) * (mesh.size() - 1))]
+		var half := Vector2.ONE * radius
+		var zoom_: float = map.MINI_SCALE
+		if i % 4 == 0:
+			at += Vector2(float(i % 13 - 6) * 29., float(i % 11 - 5) * 36.)
+		elif i % 4 == 1:
+			zoom_ = .06 + float(i % 15) * .1
+			half = map.size * .5 / zoom_
+		queries.append(Rect2(at - half, half * 2.))
+		scales.append(zoom_)
+	# Explicit boundary and overflow cases; Rect2's border is inclusive.
+	for x in range(-4, 9):
+		queries.append(Rect2(Vector2(float(x) * map.MAP_CELL, -map.MAP_CELL), Vector2.ONE * map.MAP_CELL))
+		scales.append(.48)
+	queries.append(map.extent.grow(5.))
+	scales.append(.1)
+	var indexed_boxes := 0
+	var full_boxes := 0
+	var matched := true
+	for j in queries.size():
+		var ids: Array[int] = map._map_line_ids(queries[j])
+		if _visible_ids(ids, queries[j], scales[j]) != _visible_ids(all, queries[j], scales[j]):
+			matched = false
+		if scales[j] == map.MINI_SCALE:
+			indexed_boxes += ids.size()
+			full_boxes += all.size()
+	check(matched, "exact ordered draw paths for 526 route, zoom and cell boundary views")
+	check(full_boxes > 0 and indexed_boxes * 3 < full_boxes,"moving minimap tests fewer than one third of original boxes")
+	var original: Array[int] = []
+	var indexed: Array[int] = []
+	for batch in 5:
+		for order in 2:
+			var indexed_run := (batch + order) % 2 == 0
+			var begin := Time.get_ticks_usec()
+			for j in queries.size():
+				if scales[j] != map.MINI_SCALE: continue
+				var ids: Array[int] = map._map_line_ids(queries[j]) if indexed_run else all
+				_visible_ids(ids, queries[j], scales[j])
+			(indexed if indexed_run else original).append(Time.get_ticks_usec() - begin)
+	original.sort()
+	indexed.sort()
+	print("OROM_MAP_CPU_PROOF ", JSON.stringify({"queries":queries.size(),"full_boxes":full_boxes,"indexed_boxes":indexed_boxes,"original_median_us":original[2],"indexed_median_us":indexed[2],"not_device_fps":true}))

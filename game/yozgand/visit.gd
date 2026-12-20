@@ -45,6 +45,7 @@ var _previous_mode := Node.PROCESS_MODE_INHERIT
 var _previous_visible := true
 var _last_focus := Vector3.INF
 var _frame_guard: RefCounted
+var _map_suspended_world_draw := false
 var _local_weather: Node3D
 
 func setup(owner_game: Node3D) -> void:
@@ -608,8 +609,22 @@ func _refresh_visit_hud() -> void:
 	menu_button.visible=menu_button.visible and not map_open
 	if is_instance_valid(district_map):
 		district_map.visible=visit_controls.hud_visible
+	_update_map_render_occlusion(map_open)
 	if is_instance_valid(waypoint_panel):
 		waypoint_panel.visible = visit_controls.hud_visible and not options_panel.visible and not map_open and navigation_button.button_pressed
+
+func _update_map_render_occlusion(map_open: bool) -> void:
+	# The large map paints an opaque rect in the parent canvas, over the entire
+	# district viewport. Keep both canvases and the World3D simulation alive,
+	# but skip invisible 3D color/shadow draws until the map is dismissed.
+	if not is_instance_valid(viewport): return
+	if map_open and district_map.is_visible_in_tree():
+		if not viewport.disable_3d:
+			viewport.disable_3d = true
+			_map_suspended_world_draw = true
+	elif _map_suspended_world_draw:
+		viewport.disable_3d = false
+		_map_suspended_world_draw = false
 
 func handle_system_back() -> void:
 	if not active() or _app_paused or not _app_focused: return
