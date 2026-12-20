@@ -13,6 +13,9 @@ signal call_state_changed(state:String)
 signal call_status_changed(message:String)
 signal ping_changed(ms:int)
 
+const CivicWire := preload("res://game/yozgand/district_civic_wire.gd")
+var _civic = CivicWire.new()
+
 const Voice = preload("res://game/yozgand/district_lan_voice.gd")
 const CALL_OFFER := 1
 const CALL_ACCEPT := 2
@@ -138,6 +141,7 @@ func _ready() -> void:
 	_api = SceneMultiplayer.new()
 	_api.allow_object_decoding = false
 	_api.server_relay = false
+	_civic.setup(self,_api)
 	get_tree().set_multiplayer(_api, get_path())
 	_api.peer_connected.connect(_peer_connected)
 	_api.peer_disconnected.connect(_peer_disconnected)
@@ -275,6 +279,7 @@ func _begin_transport(peer:ENetMultiplayerPeer,side:String,stage:String) -> void
 	set_process(true)
 
 func leave() -> void:
+	_civic.reset()
 	if role=="host":
 		for id:int in _links:_room_closed.rpc_id(id)
 	_drop_peer()
@@ -407,6 +412,7 @@ func _welcome(version:String,ticket:String,slot:int) -> void:
 func _peer_disconnected(id:int) -> void:
 	if role!="host" or not _links.has(id):return
 	var slot:int=_links[id].slot
+	_civic.forget(id)
 	_links.erase(id)
 	if slot>0:
 		_forget_rides(slot)
@@ -453,6 +459,7 @@ func mount_world(world:Node3D,actor:CharacterBody3D) -> void:
 	if phase!="loading" or _mounted or not is_instance_valid(world) or not is_instance_valid(actor):return
 	if not world.is_ancestor_of(actor) and world.get_world_3d()!=actor.get_world_3d():return
 	_world=world;_actor=actor;_mounted=true
+	_civic.mounted(world,actor)
 	if role=="guest":_mounted_guest.rpc_id(1)
 	else:
 		phase="playing"
@@ -547,6 +554,7 @@ func _has_host_link()->bool:
 
 func _process(delta:float) -> void:
 	var now:=Time.get_ticks_msec()
+	if _mounted and phase=="playing": _civic.tick(now)
 	if _departure_max>0 and now>=_departure_max:
 		_departure_max=0;guest_departure_ready.emit();return
 	if role=="host":
@@ -1170,3 +1178,8 @@ func _accept_guest_condition(id:int,data:PackedByteArray,final:bool)->void:
 	if not final and row.condition_ms>=0 and now-row.condition_ms<2200:return
 	row.condition_ms=now
 	if _fleet.valid_guest_condition(data,row.slot):_invites[row.slot].condition=data
+
+# Absolute game minutes. One real second = one game minute. -1 means a
+# legacy/missing peer cannot participate in the shared civilian presentation.
+func civilian_clock_seconds() -> float:
+	return _civic.minutes()
