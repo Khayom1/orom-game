@@ -10,6 +10,7 @@ const REQUIRED := {
 	"res://game/yozgand/panj_civic_arrival.gd": "GDScript",
 	"res://assets/yozgand_real/verge_understory.gd": "GDScript",
 	"res://game/yozgand/solo_openings.gd": "GDScript",
+	"res://game/yozgand/props/dry_utility_foothold.gd": "GDScript",
 	"res://game/yozgand/props/solo_glass_pane.gd": "GDScript",
 	"res://game/yozgand/props/solo_cargo_contact.gd": "GDScript",
 	"res://game/yozgand/props/salvaged_casement.gd": "GDScript",

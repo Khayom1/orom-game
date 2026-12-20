@@ -799,10 +799,15 @@ func _safe_exit(car:RigidBody3D,seat:int)->Dictionary:
 	var space:=get_world_3d().direct_space_state
 	var peer:=_proxy_slot(car)>=0
 	var doors:=[seat] if peer else [seat,seat^1]
+	# A Solo occupant may have pulled between two obstacles. Only after
+	# both doors on the occupied row fail, try the real door on the same
+	# side of the other row, then its opposite. LAN rules stay unchanged.
+	if not peer and lan_role.is_empty():
+		doors.append(seat^2)
+		doors.append(seat^3)
 	for door:int in doors:
-		# Try three short alternatives at this door (never the adjacent row)
-		# before considering the opposite side. A wall between door and free
-		# patch cannot be jumped through: check the path as well as the capsule.
+		# Each authored door must still have support, a full standing space
+		# and a clear path from the handle. Do not exit through a wall.
 		var anchor:=_door_point(car,door)
 		var datum:Vector3=car.get_visual_datum_local_m()
 		var handle:Vector3=car.to_global(datum+_handle_local(door,car))
@@ -839,7 +844,9 @@ func _complete_leave(at:Vector3,chosen:int,notify_owner:=true)->void:
 	actor.reset_motion();actor.camera.make_current()
 	controls.vehicle_mode=false;controls.driver_controls=false;controls.reverse_selected=false
 	controls.reset_input();controls.queue_redraw()
-	if chosen!=seat_index:_message("Дар ин тараф ҷой нест. Аз дари муқобил фаромадед.")
+	if chosen!=seat_index:
+		if (chosen^seat_index)&2:_message("Аз дари дигари бехатар фаромадед.")
+		else:_message("Дар ин тараф ҷой нест. Аз дари муқобил фаромадед.")
 	if is_instance_valid(car_sound):car_sound.left(_door_point(current,chosen))
 	current=null;seat_index=-1;aboard=false;occupant_changed.emit(false)
 

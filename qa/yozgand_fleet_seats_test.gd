@@ -136,9 +136,20 @@ func run()->void:
 		if seat==3:
 			wall=obstacle(f,curb(car,seat)+Vector3.UP*.86,Vector3(.7,1.4,.7))
 			var other_wall:=obstacle(f,curb(car,seat^1)+Vector3.UP*.86,Vector3(.7,1.4,.7))
+			# This dedicated negative now must obstruct all four real doors:
+			# the alternate row is legitimately available unless also blocked.
+			var front_a:=obstacle(f,curb(car,seat^2)+Vector3.UP*.86,Vector3(.7,1.4,.7))
+			var front_b:=obstacle(f,curb(car,seat^3)+Vector3.UP*.86,Vector3(.7,1.4,.7))
 			await ticks(3)
+			var all_blocked:=true
+			for door in 4:
+				for nudge:Vector2 in [Vector2.ZERO,Vector2(.25,0),Vector2(.15,-.27),Vector2(.15,.27)]:
+					all_blocked=all_blocked and not exit_clear(s,car,door,nudge)
 			hud._activate(&"exit_vehicle")
-			check(f.aboard and f.seat_index==seat,"both exits blocked: retain passenger, do not warp")
+			check(all_blocked and f.aboard and f.seat_index==seat,"all four exits physically blocked: retain passenger, do not warp")
+			# Both front alternatives and the original opposite rear become
+			# clear together; the preferred opposite rear should still win.
+			front_a.queue_free();front_b.queue_free()
 			other_wall.queue_free();await ticks(3)
 		var near_clear:=false
 		var far_clear:=false
