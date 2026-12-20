@@ -17,6 +17,7 @@ var center:Vector2
 var radius:float
 var last:=Vector3.INF
 var pending:=false
+var serial_reads:=false
 var failed:=false
 var shell:Material
 var street:Material
@@ -24,6 +25,7 @@ var loads:=0
 var unloads:=0
 
 func setup(shell_material:Material,street_material:Material,district:Node3D,road:Node3D)->void:
+ serial_reads=DisplayServer.get_name()=="headless"
  town=district;corridor=road
  shell=shell_material;street=street_material
  var a:Array=DATA.data.center;center=Vector2(a[0],a[1]);radius=float(DATA.data.radius_m)
@@ -39,22 +41,28 @@ func update_focus(at:Vector3)->void:
    cells.retire();cells=null;access=null;unloads+=1
   else:cells.update_focus(at)
  elif not pending and not failed and d<WAKE_M*WAKE_M:
-  if ResourceLoader.load_threaded_request(BASE_PATH,"PackedScene",false,ResourceLoader.CACHE_MODE_REUSE)==OK:
+  if serial_reads or ResourceLoader.load_threaded_request(BASE_PATH,"PackedScene",false,ResourceLoader.CACHE_MODE_REUSE)==OK:
    pending=true;set_process(true)
   else:
    failed=true;push_warning("Panj quarter runtime envelope not included")
 func _exit_tree()->void:
- if pending and ResourceLoader.load_threaded_get_status(BASE_PATH)!=ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
+ if pending and not serial_reads and ResourceLoader.load_threaded_get_status(BASE_PATH)!=ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
   ResourceLoader.load_threaded_get(BASE_PATH)
  pending=false
 func _process(_delta:float)->void:
  if not pending:set_process(false);return
- var status:=ResourceLoader.load_threaded_get_status(BASE_PATH)
- if status==ResourceLoader.THREAD_LOAD_IN_PROGRESS:return
+ var packed:PackedScene
+ if serial_reads:
+  if center.distance_squared_to(Vector2(last.x,last.z))>RELEASE_M*RELEASE_M:
+   pending=false;set_process(false);return
+  packed=ResourceLoader.load(BASE_PATH,"PackedScene",ResourceLoader.CACHE_MODE_REUSE) as PackedScene
+ else:
+  var status:=ResourceLoader.load_threaded_get_status(BASE_PATH)
+  if status==ResourceLoader.THREAD_LOAD_IN_PROGRESS:return
+  if status==ResourceLoader.THREAD_LOAD_LOADED:packed=ResourceLoader.load_threaded_get(BASE_PATH) as PackedScene
  pending=false;set_process(false)
- if status!=ResourceLoader.THREAD_LOAD_LOADED:
+ if packed==null:
   failed=true;push_warning("Panj quarter envelope failed to load");return
- var packed:=ResourceLoader.load_threaded_get(BASE_PATH) as PackedScene
  if packed==null or center.distance_squared_to(Vector2(last.x,last.z))>RELEASE_M*RELEASE_M:return
  cells=PAGES.new();cells.name="SourceBoundTownShells";add_child(cells)
  cells.configure(packed,MANIFEST.data.cells,DIR,shell,street);cells.update_focus(last);loads+=1
