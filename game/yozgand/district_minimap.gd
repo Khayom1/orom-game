@@ -13,6 +13,7 @@ const INK := Color("#dfece0")
 const BASE := Color("#233b35")
 const MUTED := Color("#90aca0")
 const AQUA := Color("#4fe3ca")
+const INVOICE_GOLD := Color("#ffd485")
 const COLORS := [Color("#49715c"),Color("#587f87"),Color("#71877c"),Color("#9ab49c"),Color("#d0d6b2"),Color("#f6cd76")]
 enum Layer {FIELD, WATER, BUILDING, WALK, STREET, ROUTE}
 const MINI_SCALE := 0.48
@@ -44,6 +45,8 @@ var elapsed := 0.0
 var _map_cells: Dictionary = {}
 var _map_overflow: Array[int] = []
 var _map_all_ids: Array[int] = []
+var _invoice_clock: RefCounted
+var _invoice_pin := Vector2.INF
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -86,6 +89,7 @@ func setup(world: Node3D, actor: Node3D) -> void:
 	visitor = actor
 	lines.clear()
 	pins.clear()
+	_invoice_pin = Vector2.INF
 	route_points.clear()
 	var data: Dictionary = Village.data
 	var hidden := {}
@@ -174,6 +178,7 @@ func _add_panj(town: Node3D) -> void:
 		for p in walk:
 			points.append(_town_point(town,Vector3(p.x,92,p.y)))
 		_add(points,Layer.WALK,1.5)
+	_invoice_pin = _town_point(town, Rural.CHASHMASOR_BAZAAR.entrance)
 	for site in [Rural.CHASHMASOR_SCHOOL,Rural.CHASHMASOR_PUBLIC_RECEPTION,Rural.CHASHMASOR_HOSPITAL,Rural.CHASHMASOR_BAZAAR,Rural.CHASHMASOR_PHARMACY,Rural.CHASHMASOR_SHOP]:
 		# Some public destinations define only an entrance; do not infer a shell.
 		pins.append({"p":_town_point(town,site.entrance),"label":site.name})
@@ -184,6 +189,26 @@ func _add_panj(town: Node3D) -> void:
 				var d: Vector2 = dim*sign2
 				points.append(_town_point(town, site.position+Vector3(d.x,0,d.y).rotated(Vector3.UP,site.yaw)))
 			_add(points,Layer.BUILDING,1.2,true)
+
+# The optional errand is displayed only on the already-open full map.
+# Market state remains authoritative; the map never changes, tracks or accepts work.
+func bind_market_invoice(clock: RefCounted) -> void:
+	_invoice_clock = clock
+	queue_redraw()
+
+func invoice_destination() -> Vector2:
+	if not large or not is_instance_valid(_invoice_clock) or _invoice_clock.docket_day < 0:
+		return Vector2.INF
+	return _invoice_pin
+
+func invoice_pin_pixel() -> Vector2:
+	var destination:=invoice_destination()
+	if not destination.is_finite(): return Vector2.INF
+	var pin:=size*.5+(destination-map_center)*zoom
+	var content:=Rect2(14,98,maxf(0.,size.x-28.),maxf(0.,size.y-153.))
+	if not content.has_point(pin) or locate_button.get_rect().grow(9).has_point(pin):
+		return Vector2.INF
+	return pin
 
 func player_point() -> Vector2:
 	return _xz(visitor.global_position) if is_instance_valid(visitor) else Vector2.ZERO
@@ -453,13 +478,22 @@ func _draw() -> void:
 		for row:Dictionary in _site_labels(font,centre,origin,scale_m,town_bounds):
 			draw_rect(row.box,Color("#172622ed"))
 			draw_string(font,row.at,row.label,HORIZONTAL_ALIGNMENT_LEFT,-1,SITE_LABEL_SIZE,Color("#fff5d8"))
+	var invoice:=invoice_pin_pixel()
+	if invoice.is_finite():
+		draw_circle(invoice,13.,BASE,true,-1.,true)
+		draw_colored_polygon(PackedVector2Array([invoice+Vector2(0,-10),invoice+Vector2(9,0),
+			invoice+Vector2(0,10),invoice+Vector2(-9,0)]),INVOICE_GOLD)
+		draw_line(invoice+Vector2(-4,-2),invoice+Vector2(0,2),BASE,1.8,true)
+		draw_line(invoice+Vector2(0,2),invoice+Vector2(4,-2),BASE,1.8,true)
 	var marker:=centre+(player_point()-origin)*scale_m
 	if not large or Rect2(Vector2.ZERO,size).has_point(marker):
 		_marker(marker)
 	if large:
 		draw_rect(Rect2(0,0,size.x,82),Color("#172e29f3"))
 		draw_string(font,Vector2(22,34),"Харитаи ноҳия",HORIZONTAL_ALIGNMENT_LEFT,maxf(20,size.x-112),25,INK)
-		draw_string(font,Vector2(23,61),"ЁЗҒАНД   /   ПАНҶ",HORIZONTAL_ALIGNMENT_LEFT,maxf(20,size.x-112),16,MUTED)
+		var has_invoice:=invoice_destination().is_finite()
+		var subtitle:="♦ Варақаи бор: бозори Панҷ" if has_invoice else "ЁЗҒАНД   /   ПАНҶ"
+		draw_string(font,Vector2(23,61),subtitle,HORIZONTAL_ALIGNMENT_LEFT,maxf(20,size.x-112),16,INVOICE_GOLD if has_invoice else MUTED)
 		var legend: String="●  Шумо     ━  Роҳи асосӣ"
 		draw_string_outline(font,Vector2(20,size.y-23),legend,HORIZONTAL_ALIGNMENT_LEFT,-1,17,4,BASE)
 		draw_string(font,Vector2(20,size.y-23),legend,HORIZONTAL_ALIGNMENT_LEFT,-1,17,INK)

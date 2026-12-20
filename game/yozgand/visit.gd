@@ -401,6 +401,7 @@ func _open(source: PackedScene) -> void:
 			market_checkpoint.name="MarketCheckpoint"
 			world.add_child(market_checkpoint)
 			market_checkpoint.setup(market_life.clock)
+			district_map.bind_market_invoice(market_life.clock)
 			if is_instance_valid(light_preview): light_preview.bind_district_clock(market_life.clock)
 			market_life.market_docket_changed.connect(market_checkpoint.flush)
 		if lan_role.is_empty():

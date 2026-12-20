@@ -93,10 +93,13 @@ static func post(shift: Dictionary, role: StringName) -> int:
 
 # Paperwork is independent of the regular cargo shipment. Accept only when
 # the village shop works; an accepted delivery never expires. Both ends use
-# the same market timeline as the ambient workers. This ledger is Solo session
-# scoped until there is a native wallet/save schema (no spendable currency yet).
+# the same market timeline as the ambient workers. Existing Solo checkpoints
+# save the ledger, and the total still is not a spendable game wallet.
 func docket_status(site: StringName, shift: Dictionary) -> StringName:
 	var day := int(shift.day)
+	if site == &"dropbox":
+		if docket_day < 0: return &"empty_hands"
+		return &"daytime_counter" if shift.stall_open else &"drop_in"
 	if site == &"loader":
 		if docket_day >= 0: return &"carry"
 		if day <= last_completion_day: return &"done_today"
@@ -115,9 +118,9 @@ func handle_docket(site: StringName, shift: Dictionary) -> StringName:
 		&"offer":
 			docket_day = int(shift.day)
 			return &"accepted"
-		&"hand_in":
+		&"hand_in", &"drop_in":
 			docket_day = -1
 			last_completion_day = int(shift.day)
 			payments += 1
-			return &"paid"
+			return &"paid" if action == &"hand_in" else &"paid_dropbox"
 	return action

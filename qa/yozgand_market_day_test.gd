@@ -1,5 +1,6 @@
 extends SceneTree
 const Day := preload("res://game/yozgand/market_day.gd")
+const Checkpoint := preload("res://game/yozgand/market_checkpoint.gd")
 var passed := 0
 var failed := 0
 var game: Node3D
@@ -68,6 +69,12 @@ func run() -> void:
 	check(clock.handle_docket(&"seller",Day.at(Day.DAY+523))==&"paid" and clock.earned_somoni==12 and clock.docket_day<0,"next-day payment remains possible")
 	check(clock.handle_docket(&"seller",Day.at(Day.DAY+523))==&"market_open" and clock.payments==1,"double hand-in cannot credit twice")
 	check(clock.handle_docket(&"loader",Day.at(Day.DAY+540))==&"done_today" and clock.handle_docket(&"loader",Day.at(2*Day.DAY+540))==&"accepted","no same-shift duplicate, fresh optional errand next day")
+	var pure := Day.new()
+	check(pure.handle_docket(&"dropbox",Day.at(1330))==&"empty_hands" and pure.payments==0, "empty after-hours box has no payment")
+	check(pure.handle_docket(&"loader",Day.at(500))==&"accepted", "received pure test docket")
+	check(pure.handle_docket(&"dropbox",Day.at(570))==&"daytime_counter" and pure.docket_day==0, "public hours keep original clerk route")
+	check(pure.handle_docket(&"dropbox",Day.at(Day.DAY+368))==&"paid_dropbox" and pure.earned_somoni==12, "carried docket also accepted before next dawn")
+	check(pure.handle_docket(&"dropbox",Day.at(Day.DAY+369))==&"empty_hands" and pure.earned_somoni==12, "closed box accepts each docket only once")
 	root.size = Vector2i(1280,720)
 	change_scene_to_file(ProjectSettings.get_setting("application/run/main_scene"))
 	await process_frame; await process_frame
@@ -191,4 +198,35 @@ func run() -> void:
 	place(endpoint+Vector3(0,0,140));await frames(36)
 	place(bazaar[1]+Vector3(0,0,8));await frames(45)
 	check(not director.workers.has(&"seller") and not director.workers.has(&"loader"),"off-shift market workers do not respawn; other civic shifts remain independent")
+	# Make the next day's independent trip with actual touch and actual stock
+	# collision. As in the daytime test, only the observer is placed at sites.
+	var box := session.world.find_child("PanjInvoiceDropBox",true,false) as StaticBody3D
+	if not check(is_instance_valid(box) and box.get_child_count()>=6,"real box exists on lazily mounted bazaar exterior"): await end(); return
+	var slot_pos: Vector3 = director.desk_position(&"dropbox")
+	var front := box.to_global(Vector3(0,0,1.22))
+	var side_distance := Vector2(slot_pos.x-bazaar[0].x,slot_pos.z-bazaar[0].z).length()
+	check(side_distance>3.8 and session.world.valid_visit_position(front),"pedestrian access does not occupy the actual seller lane")
+	# The box is solid, not just an invisible coordinate trigger.
+	var ray := PhysicsRayQueryParameters3D.create(front+Vector3.UP*.73,box.global_position+Vector3.UP*.73,1)
+	check(box.get_world_3d().direct_space_state.intersect_ray(ray).get("collider")==box,"physical box envelope intersects front ray")
+	seek(Day.DAY+500);place(shop_desk+Vector3(0,0,1.3));await frames(30)
+	await tap_desk()
+	check(director.clock.docket_day==1 and director.clock.earned_somoni==12,"next day's real optional pickup preserves prior earnings")
+	seek(Day.DAY+630);place(front);await frames(36)
+	await tap_desk()
+	check(director.clock.docket_day==1 and "фурӯшанда" in director._paper_notice.text,"ordinary market hours point to the clerk, no separate box payout")
+	seek(Day.DAY+1130)
+	place(market_desk - Vector3(toward_gate.z,0,-toward_gate.x)*1.30)
+	await frames(36);await tap_desk()
+	check(director.clock.earned_somoni==12 and "қуттии назди даромадгоҳ" in director._paper_notice.text,"closed counter says where to hand in, pays nothing")
+	place(box.to_global(Vector3(0,0,-1.15)));await frames(32)
+	check(not (director._advertised==&"dropbox"),"no access behind the physical box")
+	place(front);await frames(36)
+	check(director._advertised==&"dropbox" and "Гузоштани" in session.visit_controls.context_label and director.clock.docket_day==1,"closed box is reachable from the public entrance")
+	await tap_desk()
+	check(director.clock.docket_day<0 and director.clock.earned_somoni==24 and director.clock.payments==2 and changes==4 and "Варақа ба қуттӣ расид" in director._paper_notice.text,"real touch at closed box awards 12 immediately once")
+	await tap_desk()
+	check(director.clock.earned_somoni==24 and changes==4,"second touch leaves earnings and checkpoint notification unchanged")
+	var saved := Checkpoint.read_file(Checkpoint.SAVE_PATH)
+	check(not saved.is_empty() and saved.docket_day==-1 and saved.last_completion_day==1 and saved.payments==2,"closed hand-in reaches existing native Solo checkpoint")
 	await end()

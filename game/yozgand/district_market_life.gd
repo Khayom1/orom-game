@@ -8,7 +8,8 @@ const Civic := preload("res://game/yozgand/civic.json")
 const IN_RANGE := 40.0
 const OUT_RANGE := 58.0
 const LOOKUP_INTERVAL := 0.25
-const DESKS := [&"loader", &"seller"]
+const DESKS := [&"loader", &"seller", &"dropbox"]
+const DROP_BOX_LOCAL := Vector3(-3.45,0.0,7.35)
 const MAX_LOCAL_WORKERS := 4
 const MASK := 1 | 2 | 4 | 16
 const DOCKET_ACTION := &"district_market_docket"
@@ -33,6 +34,7 @@ var _shape := CapsuleShape3D.new()
 var _advertised := &""
 var _paper_notice: Label
 var _paper_notice_left := 0.0
+var _drop_box: StaticBody3D
 
 class Worker extends "res://game/npc.gd":
 	var duty: StringName
@@ -61,7 +63,7 @@ func setup(visit: CanvasLayer) -> void:
 	nav.cell_size = Vector2.ONE
 	# Only the small bounded local planner samples it; this is not a baked map.
 	nav.region = Rect2i(-1100, -1100, 5000, 7600)
-	_all_roles.assign(DESKS)
+	_all_roles.assign([&"loader", &"seller"])
 	for role: StringName in Day.SERVICES: _all_roles.append(role)
 	for c: Dictionary in Civic.data:
 		var gate := Vector2(c.gate[0], c.gate[1])
@@ -118,6 +120,7 @@ func _resolve_sites() -> void:
 	for p: Vector3 in [Vector3(1.1,0,7.7), Vector3(1.1,0,4.0), Vector3(1.1,0,2.5)]:
 		a.append(bazaar.to_global(p))
 	anchors[&"seller"] = a
+	_build_drop_box(bazaar)
 	for role: StringName in Day.SERVICES:
 		var spec: Array = Day.SERVICES[role]
 		if not spec[1]: continue
@@ -134,6 +137,50 @@ func _resolve_sites() -> void:
 			at.y = ground(at.x, at.z)
 			posts.append(at)
 		anchors[role] = posts
+
+func _build_drop_box(bazaar: Node3D) -> void:
+	# Sole fixed envelope slot, outside the stall boxes and safely to the
+	# west of the central north/south pedestrian spine used by the seller.
+	_drop_box = StaticBody3D.new()
+	_drop_box.name = "PanjInvoiceDropBox"
+	_drop_box.position = DROP_BOX_LOCAL
+	_drop_box.collision_layer = 1
+	_drop_box.collision_mask = 0
+	_drop_box.set_meta(&"impact_material",&"metal")
+	bazaar.add_child(_drop_box)
+	var collision := CollisionShape3D.new()
+	var envelope := BoxShape3D.new()
+	envelope.size = Vector3(.49,1.09,.32)
+	collision.shape = envelope
+	collision.position.y = .545
+	_drop_box.add_child(collision)
+	_box_part("Pedestal",Vector3(.29,.11,.27),Vector3(0,.055,0),Color("#566561"))
+	_box_part("Body",Vector3(.44,.91,.28),Vector3(0,.555,0),Color("#365450"))
+	_box_part("Cap",Vector3(.49,.075,.32),Vector3(0,1.055,0),Color("#56716a"))
+	_box_part("Slot",Vector3(.32,.032,.012),Vector3(0,.92,.149),Color("#212b26"))
+	_box_part("Plate",Vector3(.38,.102,.009),Vector3(0,.755,.148),Color("#c0b489"))
+	var sign := Label3D.new()
+	sign.name = "InvoicePlate"
+	sign.text = "ВАРАҚАҲО"
+	sign.font_size = 38
+	sign.pixel_size = .00155
+	sign.modulate = Color("#202321")
+	sign.outline_size = 0
+	sign.position = Vector3(0,.755,.154)
+	_drop_box.add_child(sign)
+
+func _box_part(part_name: String, dimensions: Vector3, at: Vector3, color: Color) -> void:
+	var part := MeshInstance3D.new()
+	part.name = part_name
+	var box := BoxMesh.new()
+	box.size = dimensions
+	part.mesh = box
+	var material := StandardMaterial3D.new()
+	material.albedo_color = color
+	material.roughness = .72
+	part.material_override = material
+	part.position = at
+	_drop_box.add_child(part)
 
 func _physics_process(delta: float) -> void:
 	if not is_instance_valid(player): return
@@ -207,6 +254,8 @@ func _clear_advertised() -> void:
 	c.queue_redraw()
 
 func desk_position(role: StringName) -> Vector3:
+	if role == &"dropbox":
+		return _drop_box.to_global(Vector3(0,0,.28)) if is_instance_valid(_drop_box) else Vector3.INF
 	if not anchors.has(role): return Vector3.INF
 	var points: PackedVector3Array = anchors[role]
 	return points[2] if role == &"loader" else points[1]
@@ -216,6 +265,7 @@ func _reachable_desk() -> StringName:
 	for role: StringName in DESKS:
 		var at := desk_position(role)
 		if not at.is_finite() or absf(at.y-feet.y)>0.86 or at.distance_squared_to(feet)>DESK_RANGE*DESK_RANGE: continue
+		if role == &"dropbox" and _drop_box.to_local(feet).z < .20: continue
 		var ray := PhysicsRayQueryParameters3D.create(feet+Vector3.UP*1.32, at+Vector3.UP*1.04, 1|16)
 		ray.exclude = [player.get_rid()]
 		if get_world_3d().direct_space_state.intersect_ray(ray).is_empty(): return role
@@ -237,6 +287,8 @@ func _advertise_desk() -> void:
 		&"carry", &"done_today": label = "Варақаи бор"
 		&"shop_closed": label = "Вазъи мағоза"
 		&"hand_in": label = "Супоридани варақаи бор"
+		&"drop_in": label = "Гузоштани варақа ба қуттӣ"
+		&"daytime_counter", &"empty_hands": label = "Қуттии варақаҳо"
 	if c.context_action == DOCKET_ACTION and c.context_label == label: return
 	c.context_action = DOCKET_ACTION
 	c.context_label = label
@@ -247,25 +299,31 @@ func _docket_action(action: StringName) -> void:
 	if action != DOCKET_ACTION or session.visit_controls.context_action != DOCKET_ACTION or not _can_use_desk(): return
 	var desk := _reachable_desk()
 	if desk.is_empty() or desk != _advertised: return
-	# Recheck the real current minute at the instant of the touch. A prompt
-	# seen just before the closing bell cannot award an after-hours delivery.
+	# Recheck the current time on the real touch. The clerk and outdoor
+	# drop box are alternative hand-ins, never valid at the same time.
 	var shift := Day.at(clock.now())
 	var result := clock.handle_docket(desk, shift)
-	if result in [&"accepted", &"paid"]: market_docket_changed.emit()
+	if result in [&"accepted", &"paid", &"paid_dropbox"]: market_docket_changed.emit()
 	var message := ""
 	match result:
 		&"accepted": message = "Варақа гирифта шуд. Онро ба бозори Панҷ баред. Мукофот: 12 сомонӣ. Муҳлат надорад."
 		&"carry": message = "Варақа бо шумост. Онро дар бозори Панҷ супоред."
 		&"done_today": message = "Кори имрӯза анҷом ёфт. Варақаи нав пагоҳ омода мешавад."
 		&"shop_closed": message = "Мағоза баста аст. Навбати корӣ аз 07:45 то 16:00."
-		&"wait_next":
-			var tomorrow := Day.at((int(shift.day)+1)*Day.DAY)
-			message = "Бозор баста аст. Пагоҳ соати %s мекушояд." % _time_text(int(tomorrow.open))
-		&"wait_open":
-			var phase := "Борро ҷудо мекунанд." if shift.seller == &"sorting" else "Бор ҳанӯз нарасидааст."
-			message = "%s Раста соати %s мекушояд." % [phase, _time_text(int(shift.open))]
+		&"wait_next", &"wait_open":
+			var next_open: int = int(shift.open)
+			if result == &"wait_next": next_open = int(Day.at((int(shift.day)+1)*Day.DAY).open)
+			var phase := "Бозор баста аст."
+			if result == &"wait_open":
+				phase = "Борро ҷудо мекунанд." if shift.seller == &"sorting" else "Бор ҳанӯз нарасидааст."
+			message = "%s Раста соати %s мекушояд." % [phase, _time_text(next_open)]
+			if clock.docket_day >= 0:
+				message += " Варақаро ба қуттии назди даромадгоҳи бозор гузоред."
 		&"market_open": message = "Раста кушода аст. Варақаро аз мағозаи Ёзғанд гирифтан мумкин."
-		&"paid": message = "Варақа қабул шуд. +%d сомонӣ. Ҷамъи ин бозӣ: %d сомонӣ." % [Day.DOCKET_PAY, clock.earned_somoni]
+		&"paid": message = "Варақа қабул шуд. +%d сомонӣ. Ҷамъи даромад: %d сомонӣ." % [Day.DOCKET_PAY, clock.earned_somoni]
+		&"paid_dropbox": message = "Варақа ба қуттӣ расид. +%d сомонӣ. Ҷамъи даромад: %d сомонӣ." % [Day.DOCKET_PAY, clock.earned_somoni]
+		&"daytime_counter": message = "Раста кушода аст. Варақаро ба фурӯшанда диҳед."
+		&"empty_hands": message = "Ин қуттӣ барои варақаҳои бор аст. Варақаро аз мағозаи Ёзғанд гиред."
 	if not message.is_empty():
 		_paper_notice.text = message
 		_paper_notice_left = 5.0

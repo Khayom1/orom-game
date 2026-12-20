@@ -1,6 +1,7 @@
 extends "res://game/touch_controls.gd"
 ## Old optional visits remain isolated; the primary district has its own handset.
 const PROP_NAME_TJ := "Макаров"
+const MARKET_CONTEXT := &"district_market_docket"
 var has_handset:=false
 var solo_handbrake_enabled:=false
 var solo_crouch_enabled:=false
@@ -200,6 +201,35 @@ func _prop_name_layout() -> Dictionary:
 		return {}
 	return {"text":PROP_NAME_TJ,"at":pos,"px":px,"ink":Rect2(pos-Vector2(2.,ascent+2.),Vector2(width+4.,ascent+descent+4.))}
 
+# The market reuses the hand action. Paint its actual intent one or two lines
+# above that same hitbox; never allocate another touch target or modal.
+func _market_context_layout() -> Dictionary:
+	if not enabled or not hud_visible or menu_open or vehicle_mode or phone_focus or context_action!=MARKET_CONTEXT or context_label.is_empty():
+		return {}
+	var centers:=action_centers()
+	if not centers.has(&"context"):return {}
+	var at:Vector2=centers[&"context"]
+	var k:=control_scale()
+	var right:=minf(viewport_size().x-4.,at.x+50.*k)
+	var width:=floori(minf(204.*k,right-4.))
+	if width<24:return {}
+	var font:=get_theme_default_font()
+	var px:=maxi(12,roundi(16.*k))
+	var lines:=PackedStringArray()
+	var current:=""
+	for word:String in context_label.split(" ",false):
+		var joined:=word if current.is_empty() else current+" "+word
+		if not current.is_empty() and font.get_string_size(joined,HORIZONTAL_ALIGNMENT_LEFT,-1,px).x>width:
+			lines.append(current);current=word
+		else:current=joined
+	if not current.is_empty():lines.append(current)
+	if lines.is_empty() or lines.size()>2:return {} # only the short authored action labels
+	var line_h:=ceilf(font.get_height(px))+2.
+	var pos:=Vector2(right-width,at.y-49.*k-(lines.size()-1)*line_h)
+	var ink:=Rect2(pos-Vector2(2.,font.get_ascent(px)+2.),Vector2(width+4.,(lines.size()-1)*line_h+font.get_height(px)+4.))
+	if ink.position.x<0. or ink.position.y<0. or ink.end.x>viewport_size().x:return {}
+	return {"lines":lines,"font":font,"px":px,"at":pos,"line_h":line_h,"width":width,"ink":ink}
+
 func _draw() -> void:
 	if menu_open:return
 	super._draw()
@@ -218,6 +248,12 @@ func _draw() -> void:
 			var center:=viewport_size()*.5
 			draw_circle(center,2.7*k,Color("#151b1f"))
 			draw_circle(center,1.4*k,Color("#f4ead7"))
+	var market_caption:=_market_context_layout()
+	if not market_caption.is_empty():
+		for i in market_caption.lines.size():
+			var at:Vector2=market_caption.at+Vector2(0.,i*market_caption.line_h)
+			draw_string_outline(market_caption.font,at,market_caption.lines[i],HORIZONTAL_ALIGNMENT_RIGHT,market_caption.width,market_caption.px,3,Color("152520"))
+			draw_string(market_caption.font,at,market_caption.lines[i],HORIZONTAL_ALIGNMENT_RIGHT,market_caption.width,market_caption.px,Color("fff3ce"))
 	if enabled and hud_visible and (context_icon=="vehicle_door" or context_action==&"district_opening") and not context_label.is_empty() and not vehicle_mode:
 		var centers:=action_centers()
 		if centers.has(&"context"):
