@@ -20,6 +20,7 @@ var _lan: Node
 var _world_contact:WorldContact.Context
 # Remote pose, timestamp and pending-respawn state belong to that car only.
 var _peer_cars: Dictionary = {}
+var _proxy_foot_sweep_box:=BoxShape3D.new()
 # A rider's reservation belongs to that player slot, not to a connection-wide seat.
 var _friend_passengers: Dictionary = {}
 var _join_ticket:=0
@@ -415,9 +416,57 @@ func _update_peer_car(delta:float)->void:
 			_park_peer_if_clear(proxy,state)
 			continue
 		if not state.get("has_target",false):continue
-		proxy.global_transform=proxy.global_transform.interpolate_with(state.target,1.-exp(-delta*12.))
+		var before:=proxy.global_transform
+		var next:=before.interpolate_with(state.target,1.-exp(-delta*12.))
+		if proxy.collision_layer==16 and not _peer_foot_transfer_clear(proxy,before,next):continue
+		proxy.global_transform=next
 		if proxy.collision_layer==0 and _peer_position_clear(proxy.global_position,proxy):
 			proxy.collision_layer=16
+
+# Interpolating a frozen remote hull is a pose write, not a kinematic sweep.
+# Keep the rendered and solid pose together at the last safe point when an
+# on-foot local player blocks its path. Never write the actor or remote target.
+func _peer_foot_transfer_clear(proxy:RigidBody3D,before:Transform3D,next:Transform3D)->bool:
+	if aboard or not is_instance_valid(actor) or not actor.is_inside_tree() or not actor.enabled:return true
+	var feet_shape:CollisionShape3D=actor.collision_shape
+	if not is_instance_valid(feet_shape) or feet_shape.disabled or actor.collision_layer==0:return true
+	var displacement:=next.origin-before.origin
+	var angle:=before.basis.get_rotation_quaternion().angle_to(next.basis.get_rotation_quaternion())
+	if displacement.length_squared()<1e-10 and angle<1e-6:return true
+	# Reject far/other-elevation candidates before touching the physics space.
+	var dims:Vector3=proxy.get_meta("hull_dims",Vector3.ZERO)
+	var bound:=dims.length()*.64+1.0
+	var fraction:=clampf((feet_shape.global_position-before.origin).dot(displacement)/maxf(1e-10,displacement.length_squared()),0.,1.)
+	var nearest:=before.origin+displacement*fraction
+	if feet_shape.global_position.distance_squared_to(nearest)>bound*bound:return true
+	var space:=get_world_3d().direct_space_state
+	var q:=PhysicsShapeQueryParameters3D.new()
+	q.shape=_proxy_foot_sweep_box
+	q.collision_mask=actor.collision_layer
+	q.exclude=[proxy.get_rid()]
+	for name0 in ["LowerCollision","UpperCollision"]:
+		var hull:=proxy.get_node_or_null(name0) as CollisionShape3D
+		if not is_instance_valid(hull) or not hull.shape is BoxShape3D:return false
+		var box:=hull.shape as BoxShape3D
+		# A point within this original hull stays inside the translated,
+		# expanded query box throughout the interpolated rotation. This box
+		# is used only for the clearance query, never as a game collider.
+		var outer:=hull.position.length()+box.size.length()*.5
+		var padding:=2.0*outer*sin(angle*.5)+.008
+		_proxy_foot_sweep_box.size=box.size+Vector3.ONE*(padding*2.0)
+		q.transform=before*hull.transform
+		q.motion=Vector3.ZERO
+		if not space.intersect_shape(q,1).is_empty():return false
+		if displacement.length_squared()>=1e-10:
+			q.motion=displacement
+			var progress:=space.cast_motion(q)
+			if progress.size()!=2 or float(progress[0])<.999:return false
+			# Check the endpoint too; cast_motion omits initial overlaps and
+			# some touching endpoint cases on different backend versions.
+			q.transform.origin+=displacement
+			q.motion=Vector3.ZERO
+			if not space.intersect_shape(q,1).is_empty():return false
+	return true
 
 func _peer_position_clear(at:Vector3,subject:RigidBody3D)->bool:
 	# Never solidify/respawn a peer car over another car or the local walker.
