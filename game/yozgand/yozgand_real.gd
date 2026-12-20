@@ -21,6 +21,7 @@ const SCHOOL_THRESHOLD: Script = preload("res://assets/yozgand_real/school_thres
 const WEST:Script=preload("res://game/yozgand/west_neighborhood.gd")
 var west_neighborhood:Node3D
 var panj_quarter:Node3D
+var settlement_plants:Node3D
 var solid_landscape:Node3D
 var solo_route_signs:Node3D
 var hydro_count: Dictionary = {}
@@ -208,6 +209,9 @@ func _build_district() -> void:
 	add_child(plants)
 	data["roads"] = roads
 	var foliage_report: Variant = plants.build(data, elevation, barriers)
+	settlement_plants=preload("res://game/yozgand/settlement_landscape.gd").new()
+	settlement_plants.name="NeighborhoodShadeAndPlanting";add_child(settlement_plants)
+	settlement_plants.setup(plants,self)
 	build_stage = "undergrowth"
 	if stagger_initial_build:
 		await get_tree().process_frame
@@ -301,6 +305,7 @@ func set_district_weather(rain: float, wetness: float) -> void:
 
 func set_visit_focus(at: Vector3) -> void:
 	if is_instance_valid(west_neighborhood):west_neighborhood.update_focus(at)
+	if is_instance_valid(settlement_plants):settlement_plants.update_focus(at)
 	if is_instance_valid(panj_quarter):panj_quarter.update_focus(at)
 	if is_instance_valid(solid_landscape):solid_landscape.update_focus(at)
 	if is_instance_valid(solo_route_signs):solo_route_signs.update_solo_contacts(at)

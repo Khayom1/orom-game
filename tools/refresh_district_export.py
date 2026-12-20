@@ -19,6 +19,7 @@ DYNAMIC = (
     "assets/phone/music/*.ogg", "assets/phone/icons/*.svg",
     "assets/yozgand_sound/*.ogg", "assets/yozgand_sound/*.wav",
     "assets/yozgand_astra_audio/*.ogg",
+    "assets/panj_workwear/*.webp",
     "assets/audio/bird_recorded.ogg", "assets/audio/bird_recorded_1.ogg", "assets/audio/step_water.ogg",
     "assets/phone/wallpaper.svg", "assets/characters/player.glb",
     "assets/characters/player_arms.glb", "assets/characters/kamol.glb",

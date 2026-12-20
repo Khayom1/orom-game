@@ -26,7 +26,7 @@ func record(pose:Transform3D, bottom:Vector3, top:Vector3, core_radius:float)->v
 	stem_count+=1
 
 func setup(world:Node3D)->void:
-	for group_name in ["OrchardsCourtyardsAndTreeLines","UtilitiesVineyardsAndFarmLife","WesternOrchardAndWindbreak"]:
+	for group_name in ["OrchardsCourtyardsAndTreeLines","UtilitiesVineyardsAndFarmLife","WesternOrchardAndWindbreak","NeighborhoodShadeAndPlanting"]:
 		var group:=world.get_node_or_null(NodePath(group_name))
 		if group and group.has_method("collect_wood_contacts"):group.collect_wood_contacts(self)
 

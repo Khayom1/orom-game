@@ -178,3 +178,5 @@ and the CC0/CC BY vehicle effects identified in the
 recorded Opel Astra 1.6 16V is not asserted to be the exact trim/year.
 
 Panj quarter: [road/building dataset licenses, extent, attribution and game-only road adapters](game/yozgand/PANJ-QUARTER.md).
+
+[Settlement shade and land cover](game/yozgand/SETTLEMENT-LANDSCAPE.md): derived ESA WorldCover 2021 v200 classes, CC BY 4.0; source, attribution and modifications in the linked file.
