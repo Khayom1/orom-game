@@ -3,6 +3,7 @@ extends Control
 ## No camera, GPS, second world, collision query or writes to the visitor.
 signal map_open_changed(open: bool)
 
+const WEST = preload("res://game/yozgand/west_neighborhood.gd")
 const Village = preload("res://game/yozgand/yozgand.json")
 const Sites = preload("res://game/yozgand/civic.json")
 const Homes = preload("res://world/yozgand/family_sites.json")
@@ -113,7 +114,9 @@ func setup(world: Node3D, actor: Node3D) -> void:
 	for record in data.buildings:
 		if not hidden.has(record.id):
 			_add(_pairs(fits.get(record.id,record.footprint)),Layer.BUILDING,1,true)
-	for road in data.roads:
+	for row in WEST.DATA.data.buildings:
+		_add(_pairs(row.footprint),Layer.BUILDING,1,true)
+	for road in WEST.combined_roads(data.roads):
 		_add(_pairs(road.points),Layer.STREET,road.width_m)
 	if is_instance_valid(land) and is_instance_valid(land.get("corridor")):
 		var c: Node3D = land.get("corridor")

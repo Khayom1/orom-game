@@ -18,6 +18,8 @@ const CONTEXT: Script = preload(BASE + "corridor_context.gd")
 const HYDRO: Script = preload(BASE + "roadside_hydrology.gd")
 const HYDRO_DATA: JSON = preload(BASE + "roadside_hydrology.json")
 const SCHOOL_THRESHOLD: Script = preload("res://assets/yozgand_real/school_threshold.gd")
+const WEST:Script=preload("res://game/yozgand/west_neighborhood.gd")
+var west_neighborhood:Node3D
 var solid_landscape:Node3D
 var solo_route_signs:Node3D
 var hydro_count: Dictionary = {}
@@ -193,6 +195,10 @@ func _build_district() -> void:
 	if stagger_initial_build:
 		await get_tree().process_frame
 		if not is_inside_tree() or is_queued_for_deletion(): return
+	west_neighborhood=WEST.new();west_neighborhood.name="WesternNeighborhood"
+	add_child(west_neighborhood)
+	west_neighborhood.setup(background._mat,road_mesh.get_node("RoadFieldSurface").mesh.surface_get_material(0))
+	roads=WEST.combined_roads(roads)
 	var plants: Node3D = FOLIAGE.new()
 	plants.name = "OrchardsCourtyardsAndTreeLines"
 	add_child(plants)
@@ -237,6 +243,8 @@ func _build_district() -> void:
 	}
 	counts["route_fitted_exterior_proxies"] = route_fit_count
 	counts["western_orchard"] = orchard_report
+	counts["western_exterior_candidates"] = WEST.DATA.data.buildings.size()
+	counts["western_added_street_m"] = WEST.MANIFEST.data.road_m
 	counts["corridor_m"] = corridor.length_m if is_instance_valid(corridor) else 0.0
 	counts["panj_destination"] = is_instance_valid(panj)
 	counts["roadside_candidates"] = route_context.admitted if is_instance_valid(route_context) else 0
@@ -288,6 +296,7 @@ func set_district_weather(rain: float, wetness: float) -> void:
 	if is_instance_valid(panj): panj.set_pavement_wetness(wetness)
 
 func set_visit_focus(at: Vector3) -> void:
+	if is_instance_valid(west_neighborhood):west_neighborhood.update_focus(at)
 	if is_instance_valid(solid_landscape):solid_landscape.update_focus(at)
 	if is_instance_valid(solo_route_signs):solo_route_signs.update_solo_contacts(at)
 	if is_instance_valid(corridor):

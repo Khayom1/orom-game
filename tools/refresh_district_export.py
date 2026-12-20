@@ -11,6 +11,7 @@ REFERENCES = re.compile(r'["\']res://([^"\'\r\n]+)["\']')
 RELATIVE = re.compile(r'\b(?:preload|load)\(["\']([^"\'\r\n]+)["\']\)')
 # These are streamed by service type, not hard-referenced by the PackedScene.
 DYNAMIC = (
+    "assets/yozgand_west/*.scn", "assets/yozgand_west/cells.json",
     "assets/school/*_near.scn", "assets/hospital/*_near.scn",
     "assets/reception/*_near.scn", "assets/storefronts/*_near.scn",
     "assets/storefronts/*_far.scn", "assets/bazaar/*_near.glb",
