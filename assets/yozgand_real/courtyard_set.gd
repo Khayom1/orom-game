@@ -5,6 +5,13 @@ const FINISH = preload("exterior.gdshader")
 const TILE = preload("surface_relief.png")
 const CHUNK := 46.0
 const MAX_SITES := 25
+# Finish IDs are confined to this authored decorative kit. The existing UV2
+# channel carries metadata: no new mesh surface, vertex, draw or texture.
+const FIRED_CLAY := 6.02
+const AWNING_FACE := 6.12
+const AWNING_LINING := 6.14
+const TIMBER_LONG := 6.22
+const TIMBER_END := 6.27
 const TOWN_SITES := [
 	# Existing market loading shoulders and waiting corners, not functional services.
 	[Vector2(275.9,1504.7),Vector2(.13,1),1,16],
@@ -222,16 +229,19 @@ func _finish() -> Dictionary:
 	_begin(Vector3.ZERO)
 	return {"sites":placements.size(),"garden_pockets":garden_count,"batches":_cells.size(),"triangles":triangles,"vertices":vertices,"texture_bytes_added":0,"collision_shapes_added":0}
 
-func _face(a:Vector3,b:Vector3,c:Vector3,d:Vector3,n:Vector3,pigment:Color,tag:float) -> void:
+func _face(a:Vector3,b:Vector3,c:Vector3,d:Vector3,n:Vector3,pigment:Color,tag:float,uv := PackedVector2Array(),extra := 0.) -> void:
 	var normal:Vector3=(b-a).cross(c-a).normalized()
 	if normal.is_zero_approx():return
 	var back:=normal.dot(n)>0
 	if not back:normal=-normal
 	var first:=_v.size()
 	for p in [a,b,c,d]:
-		_v.append(p-_center);_n.append(normal);_c.append(pigment);_f.append(Vector2(tag,0.))
-	var u:=a.distance_to(b);var v:=a.distance_to(d)
-	_u.append_array(PackedVector2Array([Vector2.ZERO,Vector2(u,0),Vector2(u,v),Vector2(0,v)]))
+		_v.append(p-_center);_n.append(normal);_c.append(pigment);_f.append(Vector2(tag,extra))
+	if uv.size()==4:
+		_u.append_array(uv)
+	else:
+		var u:=a.distance_to(b);var v:=a.distance_to(d)
+		_u.append_array(PackedVector2Array([Vector2.ZERO,Vector2(u,0),Vector2(u,v),Vector2(0,v)]))
 	for i in ([0,2,1,0,3,2] if back else [0,1,2,0,2,3]): _idx.append(first+i)
 
 func _box(t: Transform3D,p:Vector3,s:Vector3,c:Color,tag:=0.) -> void:
@@ -239,10 +249,32 @@ func _box(t: Transform3D,p:Vector3,s:Vector3,c:Color,tag:=0.) -> void:
 	var a:=t*q;var b:=t*(q+Vector3(s.x,0,0));var cc:=t*(q+Vector3(s.x,s.y,0));var d:=t*(q+Vector3(0,s.y,0))
 	var amount:=t.basis.z*s.z
 	var e:=a+amount;var f:=b+amount;var g:=cc+amount;var h:=d+amount
-	_face(a,b,cc,d,-t.basis.z,c,tag);_face(f,e,h,g,t.basis.z,c,tag)
-	_face(e,a,d,h,-t.basis.x,c.darkened(.07),tag);_face(b,f,g,cc,t.basis.x,c.darkened(.05),tag)
-	_face(d,cc,g,h,Vector3.UP,c.lightened(.07),tag)
-	# Bottom face buried in ground or too small to observe is not uploaded.
+	if tag!=4.:
+		_face(a,b,cc,d,-t.basis.z,c,tag);_face(f,e,h,g,t.basis.z,c,tag)
+		_face(e,a,d,h,-t.basis.x,c.darkened(.07),tag);_face(b,f,g,cc,t.basis.x,c.darkened(.05),tag)
+		_face(d,cc,g,h,Vector3.UP,c.lightened(.07),tag)
+		# Bottom face buried in ground or too small to observe is not uploaded.
+		return
+	# Orient each stock face along the real longest dimension of that piece.
+	# The end faces keep transverse grain, instead of a stretched stripe.
+	var axis := t.basis.x if s.x>=s.y and s.x>=s.z else t.basis.y if s.y>=s.z else t.basis.z
+	_wood_face(a,b,cc,d,-t.basis.z,c,axis)
+	_wood_face(f,e,h,g,t.basis.z,c,axis)
+	_wood_face(e,a,d,h,-t.basis.x,c.darkened(.07),axis)
+	_wood_face(b,f,g,cc,t.basis.x,c.darkened(.05),axis)
+	_wood_face(d,cc,g,h,Vector3.UP,c.lightened(.07),axis)
+
+func _wood_face(a:Vector3,b:Vector3,c:Vector3,d:Vector3,normal:Vector3,pigment:Color,along:Vector3) -> void:
+	var edge_u:=b-a
+	var edge_v:=d-a
+	var u:=edge_u.length()
+	var v:=edge_v.length()
+	if absf(along.dot(normal))>.95:
+		_face(a,b,c,d,normal,pigment,TIMBER_END)
+	elif absf(edge_u.dot(along))/maxf(u,.00001)>=absf(edge_v.dot(along))/maxf(v,.00001):
+		_face(a,b,c,d,normal,pigment,TIMBER_LONG,PackedVector2Array([Vector2.ZERO,Vector2(u,0.),Vector2(u,v),Vector2(0.,v)]),v)
+	else:
+		_face(a,b,c,d,normal,pigment,TIMBER_LONG,PackedVector2Array([Vector2.ZERO,Vector2(0.,u),Vector2(v,u),Vector2(v,0.)]),u)
 
 func _pot(t:Transform3D,p:Vector3,r:float,h:float,col:Color) -> void:
 	const LEVELS:=[Vector2(.71,0),Vector2(1,.41),Vector2(.93,.72),Vector2(.76,.89),Vector2(.78,.98),Vector2(.55,.98),Vector2(.50,.79)]
@@ -255,7 +287,10 @@ func _pot(t:Transform3D,p:Vector3,r:float,h:float,col:Color) -> void:
 			var a:=t*(p+u*(one.x*r)+Vector3.UP*(one.y*h));var b:=t*(p+v*(one.x*r)+Vector3.UP*(one.y*h))
 			var cc:=t*(p+v*(two.x*r)+Vector3.UP*(two.y*h));var d:=t*(p+u*(two.x*r)+Vector3.UP*(two.y*h))
 			var hint:Vector3=t.basis*(u+v) if j<4 else (Vector3.UP if j==4 else -(t.basis*(u+v)))
-			_face(a,b,cc,d,hint,col.darkened(.10 if j==5 else float(i%3)*.015),2.1)
+			var u0 := TAU*r*float(i)/float(SIDES)
+			var u1 := TAU*r*float(i+1)/float(SIDES)
+			var uv:=PackedVector2Array([Vector2(u0,one.y),Vector2(u1,one.y),Vector2(u1,two.y),Vector2(u0,two.y)])
+			_face(a,b,cc,d,hint,col.darkened(.10 if j==5 else float(i%3)*.015),FIRED_CLAY,uv)
 	var mouth:=Vector3(r*.65,.017,r*.65)
 	_box(t,p+Vector3.UP*h*.782,mouth,col.darkened(.48))
 
@@ -328,8 +363,8 @@ func _fixture(t:Transform3D,kind:int,seed:int) -> void:
 			var a:=t*Vector3(x-.227,2.17,-.72);var b:=t*Vector3(x+.23,2.17,-.72)
 			var c:=t*Vector3(x+.23,2.126,.63);var d:=t*Vector3(x-.227,2.126,.63)
 			var cloth:=Color("a5926d") if i%2==0 else Color("8d9a81")
-			_face(a,b,c,d,Vector3.UP,cloth,2.)
-			_face(d,c,b,a,Vector3.DOWN,cloth.darkened(.15),2.)
+			_face(a,b,c,d,Vector3.UP,cloth,AWNING_FACE)
+			_face(d,c,b,a,Vector3.DOWN,cloth.darkened(.15),AWNING_LINING)
 		for x in [-.67,.67]:
 			_box(t,Vector3(x,.195,.38),Vector3(.28,.46,.44),chalk,3.)
 		_box(t,Vector3(0,.446,.375),Vector3(1.74,.075,.48),timber.lightened(.10),4.)

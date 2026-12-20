@@ -103,6 +103,20 @@ vec3 twilight_atmosphere(vec3 ray, bool background_pass) {
 	return c;
 }
 
+// Reuse the authored DEM silhouette used by the day sky. The ridge is a
+// background occlusion only at twilight; leave cubemap light and reflections
+// exactly as they were. Lower contrast at night avoids a fake glowing edge.
+vec3 twilight_ridges(vec3 c, vec3 ray){
+	float elevation=atan(ray.y,length(ray.xz));
+	float u=atan(ray.x,-ray.z)/6.2831853+.5;
+	vec3 profile=texture(valley_horizon,vec2(u,.5)).rgb*.18;
+	vec3 presence=step(vec3(.001),profile)*smoothstep(-.062,-.009,elevation);
+	vec3 masks=(vec3(1.)-smoothstep(profile-vec3(.0016),profile+vec3(.0016),vec3(elevation)))*presence;
+	float loss=max(masks.r*.34,max(masks.g*.25,masks.b*.15));
+	float contrast=cloud_strength>.01 ? 1. : .82;
+	return c*(1.-loss*contrast);
+}
+
 void sky(){
 	if (clear_day) {
 		vec3 c=daylight_atmosphere(EYEDIR,!AT_CUBEMAP_PASS);
@@ -128,6 +142,10 @@ void sky(){
 		}
 		COLOR=max(c,vec3(0.));
 	} else {
-		COLOR=max(twilight_atmosphere(EYEDIR,!AT_CUBEMAP_PASS),vec3(0.));
+		vec3 c=twilight_atmosphere(EYEDIR,!AT_CUBEMAP_PASS);
+		if (!AT_CUBEMAP_PASS && EYEDIR.y>-.065 && EYEDIR.y<.075){
+			c=twilight_ridges(c,EYEDIR);
+		}
+		COLOR=max(c,vec3(0.));
 	}
 }

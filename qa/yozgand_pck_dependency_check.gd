@@ -3,7 +3,21 @@ extends SceneTree
 ## Missing hard dependencies used to let the title load and leave Solo unplayable.
 
 const MAIN := "res://game/yozgand/district_main.tscn"
+const CHARACTER_MIPS := {
+	"res://assets/characters/textures/player_m017_body_color.png": 10,
+	"res://assets/characters/textures/player_m017_head_color.png": 10,
+	"res://assets/characters/textures/kamol_m002_body_color.png": 10,
+}
 const REQUIRED := {
+	"res://game/yozgand/route_ground.gdshader": "Shader",
+	"res://game/yozgand/route_corridor.gd": "GDScript",
+	"res://assets/yozgand_real/courtyard_set.gd": "GDScript",
+	"res://assets/yozgand_real/exterior.gdshader": "Shader",
+	"res://game/yozgand/region_sky.gdshader": "Shader",
+	"res://game/yozgand/panj_reception_footpath.gdshader": "Shader",
+	"res://assets/characters/textures/player_m017_body_color.png": "CompressedTexture2D",
+	"res://assets/characters/textures/player_m017_head_color.png": "CompressedTexture2D",
+	"res://assets/characters/textures/kamol_m002_body_color.png": "CompressedTexture2D",
 	"res://assets/panj_housing/H18/h18_window_return.gdshader": "Shader",
 	"res://assets/panj_yozgand/mosque/ayvon_entry_spill.gd": "GDScript",
 	"res://game/yozgand/visit_lighting.gd": "GDScript",
@@ -58,7 +72,13 @@ func verify() -> void:
 		if item == null or not item.is_class(type) or (item is Script and not item.can_instantiate()):
 			failures += 1
 			printerr("PCK_DEP_FAIL cannot load ", type, " ", path)
-		else:
-			print("PCK_DEP_PASS ", path)
+			continue
+		if CHARACTER_MIPS.has(path):
+			var image := (item as Texture2D).get_image()
+			if image == null or image.get_size() != Vector2i(1024,1024) or image.get_mipmap_count() != CHARACTER_MIPS[path]:
+				failures += 1
+				printerr("PCK_DEP_FAIL original-size 10-level mip chain required ", path)
+				continue
+		print("PCK_DEP_PASS ", path)
 	print("PCK_DEPENDENCIES ", checked - failures, "/", checked)
 	quit(0 if failures == 0 else 1)

@@ -2,6 +2,8 @@ shader_type spatial;
 render_mode cull_disabled, diffuse_burley, specular_disabled;
 #include "res://game/yozgand/panj_surface_detail.gdshaderinc"
 uniform sampler2D aggregate_tile : hint_default_white, repeat_enable, filter_linear_mipmap_anisotropic;
+// Same already shipped regional matte color map and projection as VisualValley.
+uniform sampler2D regional_palette : source_color, filter_linear_mipmap, repeat_disable;
 float hash1(vec2 p){return fract(sin(dot(mod(p,1024.),vec2(37.13,17.29)))*43758.54);}
 vec3 work_color(vec3 c){return OUTPUT_IS_SRGB ? c : pow(max(c,vec3(.001)),vec3(2.2));}
 void fragment(){
@@ -27,16 +29,40 @@ void fragment(){
  // from plot to plot. Fine furrows resolve only within the near field.
  float theta=(rowid-.5)*.71;
  float across=a.x*cos(theta)+a.y*sin(theta);
- float px=max(fwidth(p.x),fwidth(p.y));
+ vec2 pixel_metres=fwidth(p);
+ float px=max(pixel_metres.x,pixel_metres.y);
  float row=.5+.5*cos(6.283*(across/(.68+.48*rowid)+midtone*.17));
  float ridge=(row-.5)*.049*(1.-smoothstep(.12,.49,px));
  vec2 field_edge=min(fract(uvfield),1.-fract(uvfield))*vec2(82.,132.);
  float bund=(1.-smoothstep(.4,1.25,min(field_edge.x,field_edge.y)))*(1.-smoothstep(.8,4.,px));
  field=mix(field,vec3(.50,.468,.327),bund*.78);
  field+=vec3(1.,.93,.79)*(.10*(detail.r-.5)+.20*midtone+.25*low+ridge);
- vec4 photo=panj_detail_sample(p);
- float relief=panj_detail_coverage(p)*.57;
- field+=vec3(1.,.94,.81)*(photo.r-.5)*relief*.37;
- NORMAL=layered_normal(VERTEX,NORMAL,p,photo.gb*2.-1.,relief);
+ // At the streamed tile horizon, carry the very same low-frequency valley
+ // shade rather than a hard square cut. Playable foreground, farm rows, other
+ // land coverage, and the Panj district outside the outer ring remain original.
+ float region_border=max(abs(p.x),abs(p.y));
+ float valid_palette=smoothstep(1400.,1530.,region_border)*
+   (1.-smoothstep(4410.,4640.,region_border));
+ float footprint=length(pixel_metres);
+ // Original relief reaches exactly zero at a .47m pixel footprint.
+ // Start the shared palette only after that, including unusually high-res
+ // cameras; magnified, previously resolved detail can never be switched off.
+ float handoff=valid_palette*smoothstep(390.,558.,distance(CAMERA_POSITION_WORLD.xz,p))*
+   smoothstep(.47,.61,footprint);
+ float relief=(1.-smoothstep(.075,.47,footprint))*.57;
+ vec2 region_uv=p/9660.+.5;
+ vec2 d_uv_x=dFdx(region_uv),d_uv_y=dFdy(region_uv);
+ if(handoff>.0001){
+  // This distant branch replaces two unresolved near-study reads with one
+  // filtered shared color read; never add a texture fetch to the near branch.
+  vec3 c=textureGrad(regional_palette,region_uv,d_uv_x,d_uv_y).rgb;
+  vec3 rgb=OUTPUT_IS_SRGB ? c : pow(max(c,vec3(0.)),vec3(1./2.2));
+  vec3 regional=mix(vec3(.503,.456,.356),clamp(rgb,vec3(.25,.30,.18),vec3(.69,.65,.49)),.77);
+  field=mix(field,regional,handoff);
+ }else{
+  vec4 photo=panj_detail_sample(p);
+  field+=vec3(1.,.94,.81)*(photo.r-.5)*relief*.37;
+  NORMAL=layered_normal(VERTEX,NORMAL,p,photo.gb*2.-1.,relief);
+ }
  ALBEDO=work_color(clamp(field,vec3(.1),vec3(.8)));ROUGHNESS=.99;
 }

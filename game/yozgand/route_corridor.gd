@@ -71,6 +71,8 @@ func setup(route: Dictionary, terrain_sampler: Callable, existing_roads: Array =
 	var stone=preload("res://assets/yozgand_real/materials/packed_ground.webp")
 	road_mat.set_shader_parameter("actual_aggregate",stone)
 	ground_mat.set_shader_parameter("actual_aggregate",stone)
+	# Shared with the existing outer VisualValley; already exported.
+	ground_mat.set_shader_parameter("regional_palette",preload("res://assets/panj_yozgand_real/terrain/valley_color.webp"))
 	var raw_dist:=PackedFloat64Array([0.])
 	for i in range(1,input.size()):
 		raw_dist.append(raw_dist[-1]+_xz(input[i]).distance_to(_xz(input[i-1])))

@@ -83,7 +83,7 @@ jobs:
             assets/wildlife/source_manifest.json
           # Authoritative input JSON and license files remain from this checkout.
           # A cache restore cannot replace those tracked sources with older text.
-          key: orom-assets-v5-${{ runner.os }}-${{ hashFiles('tools/fetch_*.py', 'tools/convert_*.py', 'tools/decode_*.mjs', 'tools/optimize_rock.py', 'tools/tonemap.py', 'tools/generate_audio.py', 'tools/field_audio.py', 'assets/characters/sources.json', 'assets/characters/LICENSE-*.md', 'assets/wildlife/LICENSE-*.txt', 'assets/audio/sources.json', 'assets/audio/NATURE-RECORDING-LICENSES.txt') }}
+          key: orom-assets-v5-${{ runner.os }}-${{ hashFiles('tools/fetch_*.py', 'tools/convert_*.py', 'tools/decode_*.mjs', 'tools/optimize_rock.py', 'tools/tonemap.py', 'tools/generate_audio.py', 'tools/field_audio.py', 'assets/characters/sources.json', 'assets/characters/textures/player_m017_body_color.png.import', 'assets/characters/textures/player_m017_head_color.png.import', 'assets/characters/textures/kamol_m002_body_color.png.import', 'assets/characters/LICENSE-*.md', 'assets/wildlife/LICENSE-*.txt', 'assets/audio/sources.json', 'assets/audio/NATURE-RECORDING-LICENSES.txt') }}
       - name: Prepare licensed offline assets
         if: steps.assets.outputs.cache-hit != 'true'
         run: |
@@ -810,7 +810,7 @@ jobs:
             assets/characters/manifest.json
             assets/wildlife/sparrow.glb
             assets/wildlife/source_manifest.json
-          key: orom-assets-v5-${{ runner.os }}-${{ hashFiles('tools/fetch_*.py', 'tools/convert_*.py', 'tools/decode_*.mjs', 'tools/optimize_rock.py', 'tools/tonemap.py', 'tools/generate_audio.py', 'tools/field_audio.py', 'assets/characters/sources.json', 'assets/characters/LICENSE-*.md', 'assets/wildlife/LICENSE-*.txt', 'assets/audio/sources.json', 'assets/audio/NATURE-RECORDING-LICENSES.txt') }}
+          key: orom-assets-v5-${{ runner.os }}-${{ hashFiles('tools/fetch_*.py', 'tools/convert_*.py', 'tools/decode_*.mjs', 'tools/optimize_rock.py', 'tools/tonemap.py', 'tools/generate_audio.py', 'tools/field_audio.py', 'assets/characters/sources.json', 'assets/characters/textures/player_m017_body_color.png.import', 'assets/characters/textures/player_m017_head_color.png.import', 'assets/characters/textures/kamol_m002_body_color.png.import', 'assets/characters/LICENSE-*.md', 'assets/wildlife/LICENSE-*.txt', 'assets/audio/sources.json', 'assets/audio/NATURE-RECORDING-LICENSES.txt') }}
       - name: Prepare assets on a cold runner without touching cache ownership
         if: steps.soak-assets.outputs.cache-hit != 'true'
         shell: bash

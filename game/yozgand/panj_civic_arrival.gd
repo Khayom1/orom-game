@@ -160,7 +160,12 @@ func _build_schools() -> void:
 	if bool(get_viewport().get_meta(&"orom_ultra",false)):
 		_add_school_vines(school)
 	var police := _place(Reception.new(), Rural.CHASHMASOR_PUBLIC_RECEPTION)
-	police.add_child(SchoolApproach.build(7.84, 17.0, SCHOOL_GATE_SIZE, "ReceptionFootpath"))
+	var walk := SchoolApproach.build(7.84, 17.0, SCHOOL_GATE_SIZE, "ReceptionFootpath")
+	var stone := ShaderMaterial.new()
+	stone.shader = preload("panj_reception_footpath.gdshader")
+	stone.set_shader_parameter("local_mineral", preload("res://assets/yozgand_real/materials/packed_ground.webp"))
+	walk.mesh.surface_set_material(0, stone)
+	police.add_child(walk)
 
 func _add_school_vines(school: Node3D) -> void:
 	# Explicitly listed in the Android export. Cold High/Medium/Low must not upload the mesh.

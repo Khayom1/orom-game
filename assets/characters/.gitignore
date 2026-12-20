@@ -1,3 +1,7 @@
 *.glb
-textures/
+textures/*
+# Three authoritatively imported color maps; untouched PNG sources stay generated.
+!textures/player_m017_body_color.png.import
+!textures/player_m017_head_color.png.import
+!textures/kamol_m002_body_color.png.import
 manifest.json

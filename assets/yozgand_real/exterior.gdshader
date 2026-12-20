@@ -182,6 +182,61 @@ void fragment(){
 		float grime=(1.-smoothstep(.0,.16,UV.y))*(.31+.69*wave);
 		c=mix(glass,vec3(.405,.408,.34),.14*grime)*mix(1.,.914,shelter);
 		ROUGHNESS=.32+.11*cloth+.09*grime+.035*shelter;METALLIC=.04;SPECULAR=.35;
+	}else if(tag>5.995 && tag<6.30){
+		// Authored courtyard fabric, fired clay and timber; these IDs are not
+		// used by the plaster houses. Reuse one stored filtered detail sample.
+		bool clay=tag<6.07;
+		bool cloth=tag>=6.07 && tag<6.17;
+		bool end_cut=tag>6.245;
+		vec2 surface_uv=clay
+			? vec2(world_m.x*.83+world_m.z*.59,world_m.y)*vec2(1.87,2.56)
+			: UV*(cloth?vec2(5.20,4.45):(end_cut?vec2(4.85,4.85):vec2(.64,8.05)));
+		float detail=1.-smoothstep(.08,.62,length(fwidth(surface_uv)));
+		vec3 wear=texture(surface_relief,surface_uv).rgb;
+		if(clay){
+			// The turned surface is continuous across the nine existing panels.
+			// Fine wheel rings merge before becoming subpixel, and the damp
+			// lower edge takes dust, not the shader for a plastered wall.
+			float fade=1.-smoothstep(.085,.43,UV.y);
+			float angle=UV.y*15.0;
+			float rim=1.-smoothstep(.012,.085,abs(UV.y-.87));
+			float patina=(.30+.70*wear.g)*fade;
+			float rings=sin(angle*6.283185)*(1.-smoothstep(.14,.43,fwidth(angle)));
+			c=mix(c,vec3(.523,.356,.247),.27*patina);
+			v=.89+.16*(wear.r-.43)*detail+.036*rings+.050*rim;
+			ROUGHNESS=mix(.96,.76,rim*(.40+.40*wear.b));
+			SPECULAR=.19;
+		}else if(cloth){
+			// Existing striped canopy, not shiny waterproof plastic. Its shade
+			// face and color remain visible even after the weave has merged.
+			vec2 threads=UV*vec2(89.,97.);
+			float weave=(cos(threads.x*6.283185)*cos(threads.y*6.283185))
+				*(1.-smoothstep(.155,.48,max(fwidth(threads.x),fwidth(threads.y))));
+			float lining=step(6.13,tag);
+			float seam=(1.-smoothstep(.008,.029+fwidth(UV.x),min(UV.x,.456-UV.x)))*detail;
+			v=.91+.156*(wear.g-.4)*detail+.040*weave-.064*seam-.021*lining;
+			ROUGHNESS=.98;
+			SPECULAR=.13;
+		}else{
+			float edge_dist=max(0.,min(UV.y,UV2.y-UV.y));
+			float edge=end_cut?0.:(1.-smoothstep(.007,.038+fwidth(UV.y),edge_dist));
+			float exposed=detail*edge*smoothstep(.30,.73,wear.g);
+			float grain_x=(wear.r-.50)*(end_cut?.18:.29);
+			// Existing solid seat geometry still reads like long seat slats.
+			// Restrict the soft joints to wide, upward-facing sections; the
+			// small solid posts and existing separate slats remain unbanded.
+			vec3 up=mat3(VIEW_MATRIX)*vec3(0.,1.,0.);
+			float seat=(end_cut?0.:1.)*step(.30,UV2.y)*smoothstep(.86,.98,dot(normalize(NORMAL),up));
+			float rows=clamp(floor(UV2.y/.157+.5),2.,4.);
+			float between=UV.y*rows/max(UV2.y,.01);
+			float across=abs(fract(between+.5)-.5);
+			float seam=seat*sig(across,.031,fwidth(between))*smoothstep(.010,.031,edge_dist);
+			c=mix(c,vec3(.522,.411,.279),exposed*.38);
+			c=mix(c,c*.71,seam*.74);
+			v=.94+grain_x*detail-.032*exposed-.126*seam;
+			ROUGHNESS=.94;
+			SPECULAR=.19;
+		}
 	}else if(tag>15.5 && tag<19.){
 		// Daylight filters under an existing lintel onto a recessed cloth/dark
 		// backing. All color is lit normally: no emission at night, SSR, capture,
