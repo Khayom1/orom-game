@@ -1,0 +1,158 @@
+{
+  "physical_triangle_frames_identical": 4494,
+  "untouched_original_material_triangles": 4066,
+  "service_finish_triangles": 428,
+  "original_jpeg_sha": "7127f1d3a0e2b28fd8f7aa335d87924b9589cd146313cb36426a3c13b6120432",
+  "original_material_identical": true,
+  "geometry_primitives_counts": [
+    1,
+    2
+  ],
+  "source_bytes": [
+    369304,
+    391172
+  ],
+  "source_delta": 21868,
+  "fixture": {
+    "base": [
+      {
+        "draws": 5,
+        "key": "entry",
+        "pose": "[X: (0.116722, 0.0, -0.993165), Y: (-0.034553, 0.999395, -0.004061), Z: (0.992563, 0.034791, 0.116652), O: (15.55, 1.63, -3.75)]",
+        "primitives": 4494,
+        "renderer": "gl_compatibility",
+        "resolution": "(480, 270)",
+        "scale": 1.0
+      },
+      {
+        "draws": 5,
+        "key": "pad",
+        "pose": "[X: (0.257245, 0.0, -0.966346), Y: (-0.149493, 0.987962, -0.039795), Z: (0.954713, 0.154699, 0.254148), O: (4.65, 1.63, -1.64)]",
+        "primitives": 4494,
+        "renderer": "gl_compatibility",
+        "resolution": "(480, 270)",
+        "scale": 1.0
+      },
+      {
+        "draws": 5,
+        "key": "taps",
+        "pose": "[X: (0.487821, 0.0, -0.872943), Y: (-0.322776, 0.929129, -0.180375), Z: (0.811077, 0.369756, 0.453249), O: (1.67, 1.55, -2.13)]",
+        "primitives": 4494,
+        "renderer": "gl_compatibility",
+        "resolution": "(480, 270)",
+        "scale": 1.0
+      },
+      {
+        "draws": 5,
+        "key": "dry-control",
+        "pose": "[X: (0.902656, 0.0, -0.430362), Y: (-0.012975, 0.999545, -0.027214), Z: (0.430166, 0.030148, 0.902246), O: (-0.2, 1.61, 5.95)]",
+        "primitives": 4494,
+        "renderer": "gl_compatibility",
+        "resolution": "(480, 270)",
+        "scale": 1.0
+      }
+    ],
+    "base-structure": {
+      "checks": 94,
+      "collider_signature": "ee1bb966509beccf768bcb7e869bfe84b9f06b205010fc5a9677f7ff74fd5bc1",
+      "draw_surfaces": 1,
+      "failures": [],
+      "triangles": 4494
+    },
+    "clean2": [
+      {
+        "draws": 10,
+        "key": "entry",
+        "pose": "[X: (0.116722, 0.0, -0.993165), Y: (-0.034553, 0.999395, -0.004061), Z: (0.992563, 0.034791, 0.116652), O: (15.55, 1.63, -3.75)]",
+        "primitives": 4494,
+        "renderer": "gl_compatibility",
+        "resolution": "(480, 270)",
+        "scale": 1.0
+      },
+      {
+        "draws": 10,
+        "key": "pad",
+        "pose": "[X: (0.257245, 0.0, -0.966346), Y: (-0.149493, 0.987962, -0.039795), Z: (0.954713, 0.154699, 0.254148), O: (4.65, 1.63, -1.64)]",
+        "primitives": 4494,
+        "renderer": "gl_compatibility",
+        "resolution": "(480, 270)",
+        "scale": 1.0
+      },
+      {
+        "draws": 10,
+        "key": "taps",
+        "pose": "[X: (0.487821, 0.0, -0.872943), Y: (-0.322776, 0.929129, -0.180375), Z: (0.811077, 0.369756, 0.453249), O: (1.67, 1.55, -2.13)]",
+        "primitives": 4494,
+        "renderer": "gl_compatibility",
+        "resolution": "(480, 270)",
+        "scale": 1.0
+      },
+      {
+        "draws": 10,
+        "key": "dry-control",
+        "pose": "[X: (0.902656, 0.0, -0.430362), Y: (-0.012975, 0.999545, -0.027214), Z: (0.430166, 0.030148, 0.902246), O: (-0.2, 1.61, 5.95)]",
+        "primitives": 4494,
+        "renderer": "gl_compatibility",
+        "resolution": "(480, 270)",
+        "scale": 1.0
+      }
+    ],
+    "clean2-structure": {
+      "checks": 94,
+      "collider_signature": "ee1bb966509beccf768bcb7e869bfe84b9f06b205010fc5a9677f7ff74fd5bc1",
+      "draw_surfaces": 2,
+      "failures": [],
+      "triangles": 4494
+    }
+  },
+  "visual_difference": {
+    "entry": {
+      "pixels_changed_gt8": 3832,
+      "whole_frame": [
+        480,
+        270
+      ],
+      "max_delta": 219
+    },
+    "pad": {
+      "pixels_changed_gt8": 9244,
+      "whole_frame": [
+        480,
+        270
+      ],
+      "max_delta": 191
+    },
+    "taps": {
+      "pixels_changed_gt8": 49568,
+      "whole_frame": [
+        480,
+        270
+      ],
+      "max_delta": 195
+    },
+    "dry-control": {
+      "pixels_changed_gt8": 743,
+      "whole_frame": [
+        480,
+        270
+      ],
+      "max_delta": 76,
+      "dry_tank_control_pixel_crop_xywh": [
+        120,
+        101,
+        58,
+        56
+      ],
+      "tank_crop_changed_gt0": 0,
+      "tank_crop_max_delta": 0
+    }
+  },
+  "overlay_delta_deflate_bytes": 72671,
+  "resources_changed": {
+    ".godot/imported/model.glb-ec49c6011e7791a3d48ac6730b4fc962.scn": 91948,
+    ".godot/imported/model_ServiceResponse.png-8a1767683363ec1fb6cd651934b72033.ctex": 3130,
+    ".godot/imported/model_ServiceTrim.webp-d6a040d54b3f612b7d67dfd3cca4e72c.ctex": 67692,
+    "assets/panj_yozgand/water/model_ServiceResponse.png.import": 992,
+    "assets/panj_yozgand/water/model_ServiceTrim.webp.import": 984
+  }
+}
