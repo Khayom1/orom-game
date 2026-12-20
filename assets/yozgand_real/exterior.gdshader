@@ -254,6 +254,19 @@ void fragment(){
 	}else if(tag>9.5 && tag<10.5){
 		float drift=texture(surface_relief,UV*vec2(.86,.36)).g;
 		v=.91+.13*drift;
+	}else if(tag>13.5 && tag<14.5){
+		// Cast coping slabs on two authored frontage panels; same batch and collision.
+		float local_u=UV.x-UV2.y;
+		float drift=texture(surface_relief,vec2(local_u,UV.y)*vec2(.86,.36)).g;
+		float phase=UV.x/.84+.23;
+		float seam=(fract(phase+.5)-.5)*.84+(drift-.5)*.012;
+		float aa=max(.001,fwidth(UV.x)*.65);
+		float visible=(1.-smoothstep(15.,33.,length(VERTEX)))*(1.-smoothstep(.024,.074,aa));
+		float bed=sig(abs(seam),.013,aa);
+		float arris=sig(abs(seam-.027),.007,aa);
+		float slab=hash21(vec2(floor(phase),8.));
+		v=.91+.13*drift+visible*(.13*(slab-.5)-.34*bed+.085*arris);
+		ROUGHNESS=mix(.89,.95,visible);
 	}else if(tag>11.5){
 		// Measured fired-clay / block courses on the authored masonry boundary faces only.
 		// Continuous level courses don't restart at every 3 m of batched geometry.
@@ -291,6 +304,17 @@ void fragment(){
 		vec2 bevel=axis*(1.-smoothstep(.002,.017,seam))*resolved;
 		NORMAL=layered_normal(VERTEX,NORMAL,m,bevel,.24);
 		ROUGHNESS=.95;SPECULAR=.21;
+		if(UV2.y>3.5 && UV2.y<4.5){
+			// Sparse mineral run-off follows the same physical joints.
+			float phase=UV.x/.84+.23;
+			float joint=floor(phase+.5);
+			float drip_seed=hash21(vec2(joint,37.));
+			float drop=max(0.,COLOR.a*2.-UV.y);
+			float lateral=(phase-joint)*.84+(fleck.r-.5)*.024+(age.g-.52)*drop*.22;
+			float line=sig(abs(lateral),.016+.021*(1.-smoothstep(.0,.15,drop)),px);
+			float drip=step(.73,drip_seed)*line*(1.-smoothstep(.035,.17+drip_seed*.08,drop))*resolved;
+			c=mix(c,vec3(.727,.698,.614),.36*drip);
+		}
 	}else if(tag>10.5){
 		float patch=texture(surface_relief,UV*vec2(.62,.29)).r;
 		float border=smoothstep(.20,.36,abs(fract(UV.x*.90)-.5));
