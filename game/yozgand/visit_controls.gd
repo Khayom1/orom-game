@@ -16,6 +16,8 @@ var prop_charges:=0
 var prop_reloading:=false
 var prop_aimed:=false
 var _prop_taps:Dictionary={}
+var _market_touch_owner:=-1
+var _market_touch_label:=""
 
 func set_prop_hud(available:bool,equipped:bool,ready:bool,count:int,reloading:bool,aimed:bool,can_punch:bool=false)->void:
 	if prop_available==available and prop_equipped==equipped and prop_ready==ready and prop_charges==count and prop_reloading==reloading and prop_aimed==aimed and punch_available==can_punch:return
@@ -62,7 +64,27 @@ func _action_at(at:Vector2)->StringName:
 		if not Rect2(center-Vector2(37,17)*f,Vector2(74,34)*f).has_point(at):return &""
 	return hit
 
+func _review_market_touch(event: InputEvent) -> void:
+	# Do not leave a payment armed after a drag off the hand or an up outside
+	# it. Non-market touch, movement, camera and desktop key routing stay in
+	# the parent implementation.
+	if _market_touch_owner>=0:
+		if event is InputEventScreenDrag and event.index==_market_touch_owner and _action_at(event.position)!=&"context":
+			_clear_market_touch()
+		elif event is InputEventScreenTouch and event.index==_market_touch_owner and not event.pressed and _action_at(event.position)!=&"context":
+			_clear_market_touch()
+
+func _clear_market_touch()->void:
+	_market_touch_owner=-1
+	_market_touch_label=""
+
 func _begin_action(action: StringName, owner: int) -> void:
+	if action==&"context" and context_action==MARKET_CONTEXT and owner>=0:
+		# Capture the shown action, never transact on Android finger-down.
+		if _market_touch_owner<0:
+			_market_touch_owner=owner
+			_market_touch_label=context_label
+		return
 	# The parent input router already owns this finger until up/cancel.
 	# A hold is sampled by the chassis; it is not a toggle or an action event.
 	if action==&"handbrake":
@@ -80,13 +102,19 @@ func _begin_action(action: StringName, owner: int) -> void:
 	super._begin_action(action, owner)
 
 func _release_finger(index:int,canceled:bool=false)->void:
+	var market_tap:=index>=0 and index==_market_touch_owner
+	var market_label:=_market_touch_label
+	if market_tap:_clear_market_touch()
 	var action:StringName=_prop_taps.get(index,&"")
 	_prop_taps.erase(index)
 	super._release_finger(index,canceled)
+	if market_tap and not canceled and enabled and hud_visible and not menu_open and not vehicle_mode and not phone_focus and not _app_paused and _app_focused:
+		if context_action==MARKET_CONTEXT and context_label==market_label and not market_label.is_empty():_activate(&"context")
 	if not canceled and not action.is_empty() and enabled and hud_visible and not menu_open and action_centers().has(action):
 		_activate(action)
 
 func reset_input()->void:
+	_clear_market_touch()
 	_prop_taps.clear()
 	super.reset_input()
 
@@ -169,7 +197,10 @@ func _draw_icon(action: StringName, c: Vector2, s: float, ink: Color) -> void:
 var menu_open := false
 
 func _input(event: InputEvent) -> void:
-	if menu_open:return
+	if menu_open:
+		_clear_market_touch()
+		return
+	_review_market_touch(event)
 	if event is InputEventKey:
 		var key:=event as InputEventKey
 		var code:=key.physical_keycode if key.physical_keycode else key.keycode
