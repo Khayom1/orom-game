@@ -177,6 +177,8 @@ func _build_district() -> void:
 		proxy["footprint"] = fit.outline
 		proxy["center"] = fit.center
 		proxy["area_m2"] = fit.area_after_m2
+		# Procedural trees and courtyard props must respect the new shell as well.
+		barriers.append({"polygon": fit.outline})
 		route_fit_count += 1
 	build_stage = "exteriors"
 	if stagger_initial_build:
