@@ -49,6 +49,13 @@ func _process_modification()->void:
 	elif kind=="basket":
 		Pose.aim(s,"L UpperArm","L Forearm",Vector3(.32,-.88,.03))
 		Pose.aim(s,"L Forearm","L Hand",Vector3(.17,-.90,.28))
+	if working and actor.activity in ["tend_fruit","vine_check"]:
+		# The actor faces the actual retained tree/trellis. The arm moves
+		# from the basket towards the branch and back at a modest cadence.
+		var handoff:=smoothstep(.04,.85,.5+.5*sin(t*1.05))
+		Pose.aim(s,"R UpperArm","R Forearm",Vector3(-.26,lerpf(-.90,.18,handoff),lerpf(.25,.86,handoff)))
+		Pose.aim(s,"R Forearm","R Hand",Vector3(.38,lerpf(-.52,.32,handoff),.82))
+		Pose.aim(s,"Neck","Head",Vector3(-.06,.98,lerpf(.19,-.06,handoff)))
 	if actor.speaking>0.:
 		Pose.aim(s,"Neck","Head",Vector3(.03*sin(t*1.7),.98,.07+.05*sin(t*3.1)))
 		var i:=s.find_bone("Bip01 Jaw")

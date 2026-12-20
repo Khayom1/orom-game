@@ -102,6 +102,9 @@ func _on_action(a:StringName)->void:
 	var id:=_nearest(2.35,true)
 	if id==current_id and not audio.playing:_speak(id,true)
 func _key(row:Dictionary,activity:String)->String:
+	if activity in ["community_visit","neighbor_visit"]:return "community"
+	if activity in ["tend_fruit","vine_check"]:return "orchard"
+	if activity=="family":return "yard"
 	if activity=="waiting":return "waiting"
 	if activity in ["shopping","errand"]:return "buying"
 	if activity=="paperwork":return "visitor"
@@ -116,7 +119,6 @@ func _key(row:Dictionary,activity:String)->String:
 		"transport","minibus_service":return "bus"
 		"water_service":return "water"
 		"orchard_work","gardening":return "orchard"
-	if activity=="family":return "yard"
 	return "work"
 func _speak(id:String,explicit:bool)->void:
 	var e:=_identity(id);if e.is_empty():return

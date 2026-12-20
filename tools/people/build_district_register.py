@@ -17,7 +17,7 @@ for hi,h in enumerate(data['households']):
   role=member['day_role']; rank=occupations[role]; occupations[role]+=1
   rid=f"F{hi+1:02}M{mi+1:02}"; age=p['age']
   model=rid if rid in ['F01M01','F01M02','F01M03','F01M04','F02M03','F02M04'] else 'F02M03' if age>=62 else ['F01M01','F01M02'][(hi+mi)%2] if age>=18 else 'F02M04' if age>=12 else ['F01M03','F01M04'][(hi+mi)%2]
-  rows.append(dict(id=member['id'],name=member['name'],address=p['address'],village=p['village'],age=age,role=role,rank=rank,category=p['category'],art=model,own_art=model==rid,school=site,shift=s,seat=idx))
+  rows.append(dict(id=member['id'],name=member['name'],address=p['address'],village=p['village'],age=age,role=role,template=member["routine"],rank=rank,category=p['category'],art=model,own_art=model==rid,school=site,shift=s,seat=idx))
 assert len(rows)==159 and len({r['id']for r in rows})==159
 assert seats[('panj_town_existing','morning')]==24 and seats[('panj_town_existing','afternoon')]==24
 (root/'game/people/roster.json').write_text(json.dumps(rows,ensure_ascii=False,separators=(',',':'))+'\n')
