@@ -187,8 +187,11 @@ func bind_district_clock(source: RefCounted) -> void:
 func release_room_clock(source:RefCounted,previous_mode:int,was_visible:bool)->void:
 	if _clock!=source:return
 	_clock=null;_states.clear();_last_minute=-1;_last_pose=Vector3i(-1,-1,-1)
-	set_physics_process(false);set_mode(previous_mode)
-	if is_instance_valid(mode_button):mode_button.visible=was_visible
+	set_physics_process(false)
+	# On whole-world teardown, the viewport sun already left the tree. Drop
+	# our reference, but never read a dead world transform or touch old UI.
+	if not is_inside_tree() or not is_instance_valid(_sun) or not _sun.is_inside_tree() or not is_instance_valid(mode_button) or not mode_button.is_inside_tree():return
+	set_mode(previous_mode);mode_button.visible=was_visible
 
 # 05:00–06:00 night→twilight, 06:00–07:00 twilight→day; 17:30–18:30
 # day→twilight and 19:00–20:00 twilight→night. Static between those windows.
