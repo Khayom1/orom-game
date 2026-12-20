@@ -13,6 +13,7 @@ var y_face:=0.
 var standing:=0.
 var hold:=0.
 var speaking:=0.
+var mouth_level:=0.
 var phase:=0.
 var distance_walked:=0.
 var last_at:=Vector3.ZERO
@@ -104,6 +105,7 @@ func face_listener(listener:Vector3)->void:
 	var v:=listener-global_position
 	if v.length_squared()>.01:y_face=atan2(v.x,v.z)
 	speaking=2.5
+func set_voice_level(value:float)->void:mouth_level=clampf(value,0.,1.)
 func _physics_process(dt:float)->void:
 	if not body_art:return
 	var old:=global_position

@@ -27,6 +27,7 @@ var sites_epoch:=0
 var cached_epoch:=-1
 var step:=0.
 var pool:=Pool.new()
+var village:=preload("res://game/people/village_workday.gd").new()
 var passage:=preload("res://game/people/school_passage.gd").new()
 var classroom:Node3D
 var speech:Node
@@ -79,7 +80,9 @@ func free_at(v:Vector3)->bool:
 	q.transform=Transform3D(Basis.IDENTITY,v+Vector3.UP*.908)
 	return get_world_3d().direct_space_state.intersect_shape(q,1).is_empty()
 func _route(p:Dictionary,d:Dictionary)->PackedVector3Array:
-	var site:String=d.site;var marker:Array=landmarks[site]
+	var site:String=d.site
+	if village.targets.has(site):return village.work_path(self,site,int(d.lane))
+	var marker:Array=landmarks[site]
 	var a:Vector3=marker[0];var b:Vector3=marker[1];var forward:=b-a;forward.y=0
 	forward=forward.normalized()
 	var side:=Vector3(-forward.z,0,forward.x)
@@ -151,11 +154,11 @@ func _physics_process(dt:float)->void:
 		for a:CharacterBody3D in walkers.values():a.set_physics_process(true)
 		frozen=false
 	_pool_time+=dt;step-=dt;if step>0.:return
-	step=INTERVAL;_anchors()
+	step=INTERVAL;village.index(self);_anchors()
 	var minute:=floori(float(clock_source.call()));if minute<0:return
 	if minute!=stamp or cached_epoch!=sites_epoch:
 		stamp=minute;cached_epoch=sites_epoch;duties.clear()
-		for p:Dictionary in rows.values():duties[p.id]=Calendar.at(p,stamp)
+		for p:Dictionary in rows.values():duties[p.id]=village.plan(p,Calendar.at(p,stamp),stamp)
 	var available:={};var here:=player.global_position
 	for tag:String in landmarks:
 		var c:Vector3=landmarks[tag][0]
@@ -220,6 +223,7 @@ func _physics_process(dt:float)->void:
 			var a:=Actor.new();a.setup(p,d.site,d.activity,path,pool)
 			a.position=to_local(feet+Vector3.UP*.035);add_child(a);walkers[id]=a;a.update_art(false)
 			if d.activity=="teach" and is_instance_valid(classroom):a.rest_look=classroom.school.to_global(Vector3(-2.,.8,0))
+			elif village.targets.has(d.site):a.rest_look=village.targets[d.site]
 			bodies_mounted+=1;break
 	if is_instance_valid(classroom):
 		if player.global_position.distance_to(classroom.global_position)<42.:
