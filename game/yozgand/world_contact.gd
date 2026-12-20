@@ -124,6 +124,16 @@ class Context extends RefCounted:
 	func damp_ground_weight(at:Vector3)->float:
 		return _hydrology.damp_ground_weight(at) if at.is_finite() and is_instance_valid(_hydrology) else 0.
 
+	# Render-only track ribbons in streets.gd sit .098 m above the native dirt
+	# collider; the damp bank's center strip sits ~.024 m above it. Only used on
+	# a confirmed earth step, never by traction, walking physics or audio.
+	func earth_art_lift_at(at:Vector3,damp:float)->float:
+		var p:=Vector2(at.x,at.z)
+		for seg in _road_bins.get(Vector2i((p/ROAD_BIN_M).floor()),_empty_road_bin):
+			if seg[3]==&"earth" and Geometry2D.get_closest_point_to_segment(p,seg[0],seg[1]).distance_squared_to(p)<=float(seg[2])*float(seg[2]):
+				return .098
+		return .035 if damp>.08 else 0.
+
 	func material_at(at:Vector3)->StringName:
 		var inside:=shelter_material_at(at)
 		if not inside.is_empty():return inside

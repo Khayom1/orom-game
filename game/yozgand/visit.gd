@@ -370,6 +370,10 @@ func _open(source: PackedScene) -> void:
 			sidearm.name="SoloHandheldController"
 			viewport.add_child(sidearm)
 			sidearm.setup(self)
+			var trails=preload("res://game/yozgand/solo_ground_traces.gd").new()
+			trails.name="SoloGroundTraces"
+			world.add_child(trails)
+			trails.setup(self)
 		_setup_district_sound(light_preview)
 		if game.mobile_startup_profile and _quality() > 0:
 			_frame_guard = preload("res://game/yozgand/android_frame_guard.gd").new()

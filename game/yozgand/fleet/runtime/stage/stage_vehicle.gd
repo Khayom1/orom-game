@@ -302,6 +302,17 @@ func _observe_contact_audio(state:PhysicsDirectBodyState3D)->void:
  for i in state.get_contact_count():
   var id:=state.get_contact_collider_id(i)
   if id==0:continue
+  # Native shape-specific contact. A pane and its stiles share a collider;
+  # a rim contact must neither fracture the glass nor suppress a genuine
+  # pane contact in this same manifold. The receiver deduplicates fracture.
+  if solo_ceramic_contacts and not freeze and Vector2(before.x,before.z).length_squared()>1.21:
+   var glass:=state.get_contact_collider_object(i) as Node
+   if is_instance_valid(glass) and glass.is_in_group(&"orom_solo_window"):
+    var n:=state.get_contact_local_normal(i).normalized()
+    var relative:=before-state.get_contact_collider_velocity_at_position(i)
+    var idx:=state.get_contact_collider_shape(i)
+    if n.is_finite() and absf(n.y)<.65 and -relative.dot(n)>1.05 and glass.is_pane_shape(idx):
+     glass.call_deferred(&"contact",&"car",idx)
   var previous:=int(_impact_ticks.get(id,-1000))
   _impact_ticks[id]=_audio_tick
   if _audio_tick-previous<=12:continue

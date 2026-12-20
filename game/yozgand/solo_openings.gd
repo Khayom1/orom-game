@@ -3,6 +3,7 @@ extends Node
 ## native house streaming removes distant bodies. This controller only exists in Solo.
 # Address, original leaf, original hull, hinge pivot, end rotation, optional
 # per-asset fitting along the authored open leaf axis (local Z).
+const Pane:=preload("res://game/yozgand/props/solo_glass_pane.gd")
 const SPECS := [
 	[121,"EntryLeaf","Hull53",Vector3(.62,1.29,5.315),90.0],
 	[123,"EntryLeaf","Hull131",Vector3(-1.93,1.35,5.03),-90.0],
@@ -30,7 +31,7 @@ func setup(host:CanvasLayer)->void:
 		var native:=house.get_node_or_null("Static/"+str(spec[2])) as CollisionShape3D
 		if not mesh or not native or not native.shape is BoxShape3D:continue
 		var is_window:bool=spec[1]=="WindowCasement"
-		var body:=AnimatableBody3D.new()
+		var body:AnimatableBody3D=Pane.new() if is_window else AnimatableBody3D.new()
 		body.name="Solo"+str(spec[1])+"Hinge"
 		body.sync_to_physics=false
 		body.collision_layer=1
@@ -52,6 +53,11 @@ func setup(host:CanvasLayer)->void:
 			shape=CollisionShape3D.new();shape.shape=half;body.add_child(shape)
 			shape.position=Vector3(offset,0,0)
 			_window_rails(body,half.size)
+			# The glass and wooden stiles get independent matching shapes. Never
+			# shrink the neighboring native half or the conservative swing query.
+			var pane:=BoxShape3D.new();pane.size=half.size-Vector3(.068,.068,0)
+			shape.shape=pane
+			body.configure(mesh,shape)
 		else:
 			shape=native
 			shape.reparent(body,true)
@@ -71,6 +77,7 @@ func setup(host:CanvasLayer)->void:
 		var opened:=deg_to_rad(float(spec[4])) if is_window else 0.0
 		body.rotation.y=closed
 		var query:=PhysicsShapeQueryParameters3D.new();query.shape=shape.shape
+		if is_window:query.shape=native.shape # include the persistent outer frame in swing checks
 		query.collision_mask=2|4|8|16 # actors, vehicles and movable props; not the fixed jamb.
 		query.margin=.025
 		leaves.append({"address":spec[0],"window":is_window,"body":body,"shape":shape,"query":query,
@@ -82,6 +89,9 @@ func _window_rails(body:Node3D,s:Vector3)->void:
 		[Vector3(s.x*.5,s.y*.5-.017,0),Vector3(s.x,.034,.035)],
 		[Vector3(.017,0,0),Vector3(.034,s.y-.068,.035)],
 		[Vector3(s.x-.017,0,0),Vector3(.034,s.y-.068,.035)]]:
+		var solid:=CollisionShape3D.new();var box_shape:=BoxShape3D.new()
+		box_shape.size=part[1];solid.shape=box_shape;solid.position=part[0]
+		body.add_child(solid)
 		var box:=BoxMesh.new();box.size=part[1]
 		out.append_from(box,0,Transform3D(Basis.IDENTITY,part[0]))
 	var mat:=StandardMaterial3D.new();mat.albedo_color=Color("#655344");mat.roughness=.88
@@ -107,7 +117,7 @@ func _nearest()->int:
 		if origin.distance_squared_to(shape.global_position)>9.:continue
 		var size:Vector3=(shape.shape as BoxShape3D).size
 		var axis:Vector3=Vector3.RIGHT*size.x if row.window else Vector3.BACK*size.z
-		for fraction in [0.,.39,-.39]:
+		for fraction in ([0.,.39,-.39,.515,-.515] if row.window else [0.,.39,-.39]):
 			var point:=shape.to_global(axis*float(fraction))
 			var d:=origin.distance_squared_to(point)
 			if d>=best:continue

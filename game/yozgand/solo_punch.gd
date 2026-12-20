@@ -44,7 +44,9 @@ func _contact(actor:CharacterBody3D,world:Node3D,ceramics:Node3D,origin:Vector3,
 	var hit:=actor.get_world_3d().direct_space_state.intersect_ray(query)
 	var other:=hit.get("collider") as CollisionObject3D
 	if not is_instance_valid(other) or not world.is_ancestor_of(other):return
-	if other.is_in_group(&"orom_solo_reactive") and other.has_method(&"apply_solo_impact"):
+	if other.is_in_group(&"orom_solo_window") and other.has_method(&"contact"):
+		other.call(&"contact",&"punch",int(hit.get("shape",-1)),hit.position)
+	elif other.is_in_group(&"orom_solo_reactive") and other.has_method(&"apply_solo_impact"):
 		other.call(&"apply_solo_impact",&"punch",direction,.35)
 	elif is_instance_valid(ceramics) and ceramics.is_ancestor_of(other) and other.is_in_group(&"orom_curated_breakable") and other.has_method(&"try_break_prop"):
 		other.call(&"try_break_prop")

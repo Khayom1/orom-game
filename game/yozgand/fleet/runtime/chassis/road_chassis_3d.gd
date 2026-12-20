@@ -37,9 +37,13 @@ var _sampled_body: Array[RID] = [RID(),RID(),RID(),RID()]
 var _surface := "dry_asphalt"
 var _wetness := 0.0
 var _telemetry: Dictionary = {}
+# Off for LAN, parked cars, other modes and physics-only clients.
+var ground_trace_capture := false
+var _no_trace_wheels:Array[Dictionary]=[]
 var _physics_sample := 0
 
 func _init() -> void:
+	_no_trace_wheels.make_read_only()
 	freeze = true
 	continuous_cd = true
 	can_sleep = false
@@ -154,6 +158,13 @@ func get_driven_wheel_angular_speed_rad_s() -> float:
 
 func get_longitudinal_speed_mps() -> float:
 	return linear_velocity.dot(-global_transform.basis.z)
+
+# All snapshots exposed here are read-only; consumers can't mutate solver state.
+# Vehicle rain is a disqualifier independently of local mapped soil moisture.
+func ground_trace_wheels() -> Array[Dictionary]:
+	if ground_trace_capture and float(_telemetry.get("wetness",1.))<=.08 and _telemetry.has("wheels"):
+		return _telemetry["wheels"]
+	return _no_trace_wheels
 
 func get_telemetry() -> Dictionary:
 	return _telemetry.duplicate(true)
@@ -356,6 +367,14 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 			at - state.transform.origin)
 		reports.append(_wheel_report(i, nload > 0.0, offset, steer[i], h["surface"],
 			nload, surface.x, deflection, longitudinal, lateral, v_long))
+		# Read-only snapshot of the ray the solver already consumed, never a second ray.
+		if ground_trace_capture:
+			reports[-1]["support_at"] = at
+			reports[-1]["support_normal"] = normal
+			reports[-1]["support_object_id"] = h["collider"].get_instance_id()
+	if ground_trace_capture:
+		for row in reports:row.make_read_only()
+		reports.make_read_only()
 
 	var horizontal := state.linear_velocity.slide(Vector3.UP)
 	state.apply_central_force(-0.5 * AIR_DENSITY * float(_spec["cda"]) * horizontal.length() * horizontal)

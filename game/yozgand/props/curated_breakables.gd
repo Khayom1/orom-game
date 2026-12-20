@@ -46,6 +46,7 @@ func _install(ok:bool) -> void:
 	surface.vertex_color_is_srgb = true
 	surface.roughness = .67
 	chip_mesh = _chip()
+	preload("res://game/yozgand/props/salvaged_casement.gd").install(yard)
 	_article("DiscardedTurquoisePlanter", Vector3(-4.05,.003,3.90), WIDE, Color("#388c88"), 0)
 	_article("OchreOilJar", Vector3(-3.17,.003,4.14), JAR, Color("#c09347"), 1)
 	_article("IndigoWashBowl", Vector3(-3.45,.003,3.38), BOWL, Color("#506b9b"), 2)

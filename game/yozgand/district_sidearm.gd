@@ -171,7 +171,8 @@ func _touch_decor()->void:
 	if prop==null:return
 	var ceramic:=prop.is_in_group(&"orom_curated_breakable") and decorative_props.is_ancestor_of(prop) and prop.has_method(&"try_break_prop")
 	var cargo:=prop.is_in_group(&"orom_solo_reactive") and loose_cargo.is_ancestor_of(prop) and prop.has_method(&"apply_solo_impact")
-	if not ceramic and not cargo:return
+	var pane:bool=prop.is_in_group(&"orom_solo_window") and session.world.is_ancestor_of(prop) and prop.has_method(&"is_pane_shape") and bool(prop.call(&"is_pane_shape",int(hit.get("shape",-1))))
+	if not ceramic and not cargo and not pane:return
 	# A chase camera can peek around a fence; do not activate through that
 	# obstruction. No iterative rays through objects and no material inference.
 	var start:Vector3=actor.pivot.global_position
@@ -182,5 +183,7 @@ func _touch_decor()->void:
 	near_pick.hit_from_inside=true
 	var near_hit:=space.intersect_ray(near_pick)
 	if near_hit.get("collider")!=prop:return
-	if ceramic:prop.try_break_prop()
+	if pane:
+		if int(near_hit.get("shape",-1))==int(hit.get("shape",-1)):prop.call(&"contact",&"arcade",int(near_hit.shape))
+	elif ceramic:prop.try_break_prop()
 	else:prop.call(&"apply_solo_impact",&"arcade",to_prop.normalized(),.78)
