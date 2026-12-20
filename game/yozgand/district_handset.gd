@@ -110,7 +110,7 @@ func _changed(open:bool,focused:bool)->void:
 
 func _sync_grip(delta:float)->void:
 	var seat_head:=Vector3.INF
-	if is_instance_valid(session.fleet) and session.fleet.aboard:
+	if (is_instance_valid(session.fleet) and session.fleet.aboard) or (is_instance_valid(session.get("taxi_ride")) and session.taxi_ride.aboard):
 		seat_head=actor.avatar.phone_head_frame().origin
 	if phone.sync_held_pose(delta,actor.avatar.global_rotation.y-PI,true,seat_head):
 		actor.avatar.set_phone_pose(phone.hand_target(),phone.grip_weight,phone.grip_basis(),true)

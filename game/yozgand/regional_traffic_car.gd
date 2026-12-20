@@ -1,0 +1,139 @@
+extends RefCounted
+## One stream-local civilian body. Unlike the slow civic loop, trunk speeds
+## need continuous cast_motion queries across the full braking distance.
+const Visual:=preload("res://game/yozgand/panj_service_skin.gd")
+const ACC:=1.48
+const BRAKE:=3.85
+const LAT:=2.10
+const GUARD:=1|2|4|8|16
+var host:Node
+var track:RefCounted
+var skin:=Visual.new()
+var skin_root:Node3D
+var support_mask:=1
+var id:int
+var direction:int
+var depart:int
+var spec:Dictionary
+var s:=0.
+var speed:=0.
+var wheel_travel:=0.
+var mode:StringName=&"appearing"
+var body:AnimatableBody3D
+var _shape:=BoxShape3D.new()
+var _probe:=PhysicsShapeQueryParameters3D.new()
+var _up:=Vector3(0,.83,0)
+var _scan:=0.
+var _safe:=99.
+var _turn:=99.
+var _steer:=0.
+var _blocked:=false
+var _supported:=true
+var casts:=0
+var hold_time:=0.
+
+func at(offset:float)->Transform3D:return track.pose(offset)
+func clear_at(p:Transform3D)->bool:
+	_probe.motion=Vector3.ZERO;_probe.transform=Transform3D(p.basis,p*_up)
+	return host.road_space().intersect_shape(_probe,1).is_empty()
+
+func supported(p:Transform3D)->bool:
+	var space:PhysicsDirectSpaceState3D=host.road_space()
+	for wheel:float in [-.68,.68]:
+		var foot:=p*Vector3(wheel,0,0)
+		var ray:=PhysicsRayQueryParameters3D.create(foot+Vector3.UP*.7,foot-Vector3.UP*.56,support_mask)
+		var g:=space.intersect_ray(ray)
+		if g.is_empty() or g.normal.y<.76 or absf(g.position.y-foot.y)>.41:return false
+	return true
+
+func mount(manager:Node,row:Dictionary,path:RefCounted,preset:Dictionary)->bool:
+	host=manager;track=path;spec=preset;id=row.id;direction=row.direction;depart=row.depart;s=row.station
+	var corolla:bool=spec.model=="toyota_corolla_s_2012"
+	_shape.size=Vector3(1.77,1.29,4.55) if corolla else Vector3(1.73,1.29,4.14)
+	_probe.shape=_shape;_probe.margin=.075;_probe.collision_mask=GUARD
+	if host.has_method("traffic_guard_mask"):
+		_probe.collision_mask=host.traffic_guard_mask()
+		support_mask=host.traffic_support_mask()
+	var p:=at(s)
+	if not supported(p) or not clear_at(p):return false
+	body=AnimatableBody3D.new();body.name="RoadCommuter_"+str(id)
+	body.sync_to_physics=false;body.collision_layer=16;body.collision_mask=0
+	body.set_meta(&"district_job",spec.role);body.set_meta(&"route_trip_id",id)
+	body.set_meta(&"impact_material",&"metal")
+	host.world.add_child(body);body.global_transform=p
+	var col:=CollisionShape3D.new();col.name="VehicleHull";col.position=_up;col.shape=_shape;body.add_child(col)
+	_probe.exclude=[body.get_rid()]
+	if (not host.has_method("draw_road_skin") or host.draw_road_skin(p.origin)) and not skin_visible(true):
+		release();return false
+	# A car joining physics from offscreen is already cruising. Verify the
+	# complete brake envelope before giving it any speed.
+	speed=mini(6, int(track.cap(s))) if s>14. and s<track.limit_m-14. else 0.
+	_scan=0.;_inspect()
+	speed=minf(speed,minf(_safe,_turn))
+	return true
+
+func skin_visible(wanted:bool)->bool:
+	if not wanted:
+		if is_instance_valid(skin_root):skin.retire();skin_root.queue_free();skin_root=null;skin=Visual.new()
+		return true
+	if is_instance_valid(skin_root):return true
+	skin_root=Node3D.new();skin_root.name="CivilianPaintAndDriver";body.add_child(skin_root)
+	if skin.mount(skin_root,host.visit.fleet.visual,spec.role,spec):return true
+	skin_root.queue_free();skin_root=null;skin=Visual.new()
+	return false
+
+func _inspect()->void:
+	_scan=.14
+	var limit:float=track.cap(s)
+	var p:=at(s)
+	var f:=-p.basis.z
+	var curvature:=0.
+	# Look ahead far enough to shed speed before a town bend, not on its apex.
+	for d:float in [2.4,5.,10.]:
+		var heading:Vector3=-at(s+d).basis.z
+		curvature=maxf(curvature,absf(f.signed_angle_to(heading,Vector3.UP))/d)
+	_steer=clampf(atan(2.63*f.signed_angle_to(-at(s+2.1).basis.z,Vector3.UP)/2.1),-.51,.51)
+	_turn=minf(limit,sqrt(LAT/maxf(.010,curvature)))
+	var reach:=clampf(2.+speed*.24+speed*speed/(2.*BRAKE),2.,32.)
+	var space:PhysicsDirectSpaceState3D=host.road_space()
+	var safe:=INF;var advanced:=0.
+	while advanced<reach-.02:
+		var delta:=minf(5.,reach-advanced)
+		var a:=at(s+advanced);var b:=at(s+advanced+delta)
+		_probe.transform=Transform3D(a.basis,a*_up)
+		_probe.motion=(b*_up)-(a*_up)
+		var hit:=space.cast_motion(_probe);casts+=1
+		if hit.size()==2 and hit[0]<.999:
+			safe=advanced+delta*clampf(hit[0],0.,1.);break
+		# cast_motion ignores initial overlap (and shape rotation). Catch the
+		# new orientation at each sampled bend/segment boundary explicitly.
+		if not clear_at(b):
+			safe=advanced;break
+		advanced+=delta
+	_probe.motion=Vector3.ZERO
+	_supported=supported(at(s+maxf(.5,minf(reach*.5,5.25))))
+	if not _supported:safe=0.
+	_blocked=is_finite(safe)
+	_safe=sqrt(2.*BRAKE*maxf(0.,safe-1.05-speed*.16)) if _blocked else 99.
+
+func tick(dt:float)->void:
+	if not is_instance_valid(body):return
+	_scan-=dt
+	if _scan<=0.:_inspect()
+	var remaining:=maxf(0.,float(track.limit_m)-s)
+	var goal:=minf(_turn,minf(_safe,sqrt(2.*BRAKE*remaining)))
+	skin._braking(goal+.14<speed or speed<.1 and (_blocked or remaining<.1))
+	speed=move_toward(speed,goal,(BRAKE if goal<speed else ACC)*dt)
+	var m:=minf(remaining,speed*dt)
+	if m>.00001:
+		var p:=at(s+m)
+		if not clear_at(p):
+			speed=0.;_blocked=true;_safe=0.;mode=&"yielding";return
+		s+=m;wheel_travel+=m;body.global_transform=p;skin._roll(m,_steer)
+	if remaining<.025:speed=0.;hold_time+=dt;mode=&"terminal"
+	elif _blocked:mode=&"yielding"
+	else:mode=&"driving"
+func release()->void:
+	skin.retire()
+	if is_instance_valid(body):body.collision_layer=0;body.hide();body.queue_free()
+	body=null
