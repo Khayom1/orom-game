@@ -7,7 +7,13 @@ const DISPATCH := 8 * 60
 const TRANSIT := 24
 const SORT := 6
 const CLOSE := 17 * 60
+const DOCKET_PAY := 12
 var elapsed := 0.0
+var docket_day := -1
+var last_completion_day := -1
+var payments := 0
+var earned_somoni: int:
+	get: return payments * DOCKET_PAY
 
 func advance(seconds: float) -> void:
 	if is_finite(seconds) and seconds > 0.0:
@@ -59,3 +65,34 @@ static func post(shift: Dictionary, role: StringName) -> int:
 		&"sorting", &"loading":
 			return 1
 	return 0
+
+# Paperwork is independent of the regular cargo shipment. Accept only when
+# the village shop works; an accepted delivery never expires. Both ends use
+# the same market timeline as the ambient workers. This ledger is Solo session
+# scoped until there is a native wallet/save schema (no spendable currency yet).
+func docket_status(site: StringName, shift: Dictionary) -> StringName:
+	var day := int(shift.day)
+	if site == &"loader":
+		if docket_day >= 0: return &"carry"
+		if day <= last_completion_day: return &"done_today"
+		if shift.loader == &"off_shift": return &"shop_closed"
+		return &"offer"
+	if site == &"seller":
+		if not shift.stall_open:
+			return &"wait_next" if int(shift.minute) >= CLOSE else &"wait_open"
+		if docket_day >= 0: return &"hand_in"
+		return &"market_open"
+	return &""
+
+func handle_docket(site: StringName, shift: Dictionary) -> StringName:
+	var action := docket_status(site, shift)
+	match action:
+		&"offer":
+			docket_day = int(shift.day)
+			return &"accepted"
+		&"hand_in":
+			docket_day = -1
+			last_completion_day = int(shift.day)
+			payments += 1
+			return &"paid"
+	return action

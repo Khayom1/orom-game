@@ -92,6 +92,16 @@ var _mouth_meshes: Array[Dictionary] = []
 var _feet_offset := {"L":0.0,"R":0.0}
 var _vertical_speed := 0.0
 var _walk_crouch := 0.
+var _pivot_active := false
+var _pivot_rate := 0.0
+var _pivot_age := 0.0
+var _pivot_side := ""
+var _pivot_sole := Vector3.ZERO
+const PIVOT_START := 1.92 # 110°, the large reversal rather than an ordinary turn.
+const PIVOT_MAX_RATE := 13.61 # 780°/s, at most 13° in one 60 Hz frame.
+const PIVOT_ACCEL := 104.72 # 6,000°/s²; build into the turn, then settle.
+const SOLE_MARKER := Vector3(.100,.063,0.)
+
 
 
 
@@ -383,6 +393,56 @@ func _play_ground_gait(speed:float)->void:
 		animator.seek(at,false)
 		if arms_animator!=null and arms_animator.has_animation(gait):arms_animator.seek(at,false)
 
+func _release_pivot() -> void:
+	_pivot_active = false
+	_pivot_rate = 0.
+	_pivot_age = 0.
+	_pivot_side = ""
+
+func _pick_pivot_support() -> void:
+	# The low, level sole in the last evaluated pose is the preferred plant.
+	# No extra ray: _ground_feet checks both ground height and support slope
+	# with its existing floor ray before using this near-field reference.
+	var view:=get_viewport().get_camera_3d()
+	if view!=null and view.global_position.distance_squared_to(global_position)>196.:return
+	var best:=.049
+	for side:String in ["L","R"]:
+		var id:int=_bones.get(side+" Foot",-1)
+		if id<0:continue
+		var pose:=skeleton.global_transform*skeleton.get_bone_global_pose(id)
+		var sole:=pose*SOLE_MARKER
+		var lift:=absf(sole.y-global_position.y)
+		if lift<best and -pose.basis.x.normalized().y>.85:
+			best=lift
+			_pivot_side=side
+			_pivot_sole=sole
+
+func _turn_skin(delta:float, desired:float, allow_pivot:bool) -> void:
+	var error:=angle_difference(rotation.y,desired)
+	if not allow_pivot:
+		if _pivot_active:_release_pivot()
+	elif _pivot_active or absf(error)>PIVOT_START:
+		if not _pivot_active:
+			_pivot_active=true
+			_pivot_age=0.
+			_pick_pivot_support()
+		# Avoid backing out of a committed first step when the input fluctuates
+		# either side of the exact +PI/-PI antipode.
+		if absf(error)>2.92 and absf(_pivot_rate)>.01:
+			error=signf(_pivot_rate)*absf(error)
+		var target_rate:=clampf(14.*error,-PIVOT_MAX_RATE,PIVOT_MAX_RATE)
+		_pivot_rate=move_toward(_pivot_rate,target_rate,PIVOT_ACCEL*delta)
+		var step:=_pivot_rate*delta
+		if step*error<0.:step=0.
+		rotation.y+=clampf(step,-absf(error),absf(error))
+		_pivot_age+=delta
+		if absf(angle_difference(rotation.y,desired))<.017:
+			_release_pivot()
+		return
+	# Retain previous exact easing for eyes/held phone/swimming/vehicles, as
+	# well as ordinary look/turn motion which never enters a pivot.
+	rotation.y=lerp_angle(rotation.y,desired,1.-exp(-delta*13.))
+
 
 func set_instant_vehicle_pose(seated: bool, hold_pose := false) -> void:
 	# A district car seat is a pose, not the on-foot chair entry action.
@@ -425,7 +485,13 @@ func update_motion(delta: float, velocity: Vector3, sitting: bool, in_water: boo
 	jump_pose.advance(delta, velocity, on_floor, not sitting and _swim_weight<.01, jump_preparation)
 	jump_phase = jump_pose.phase
 	_drive_weight = move_toward(_drive_weight,_drive_desired,delta*4.8)
-	rotation.y = lerp_angle(rotation.y, yaw + PI, 1.0 - exp(-delta * 13.0))
+	var allow_pivot:=on_floor and not sitting and not in_water and not _swimming and jump_phase==&"grounded" and _swim_weight<.001
+	allow_pivot=allow_pivot and not first_person and not _phone_camera_active and _walk_crouch<.01 and not _carrying
+	allow_pivot=allow_pivot and _phone_weight<.001 and _phone_desired<.001 and not held_pose_update.is_valid() and not phone_ear_pose_update.is_valid()
+	allow_pivot=allow_pivot and _drive_weight<.001 and action_name.is_empty() and not _has_interaction_target
+	# For reduced cadence far away, skip procedural pivots: one update can
+	# span several physics frames and its old foot is unsuitable as a plant.
+	_turn_skin(delta,yaw+PI,allow_pivot and delta<=.044)
 	# The player's handset uses this already evaluated body heading and updates
 	# its world target before this same skin solve. NPC prop blending is retained.
 	if held_pose_update.is_valid():held_pose_update.call(delta)
@@ -993,7 +1059,7 @@ func get_foot_contact(side: float) -> Dictionary:
 	var foot_id:int=_bones.get(("L" if side<0 else "R")+" Foot",-1)
 	if foot_id<0:return {}
 	var pose:Transform3D=skeleton.global_transform*skeleton.get_bone_global_pose(foot_id)
-	var sole:=pose*Vector3(.100,.063,0)
+	var sole:=pose*SOLE_MARKER
 	var forward:=pose.basis.y.normalized()
 	var up:=-pose.basis.x.normalized()
 	var query:=PhysicsRayQueryParameters3D.create(sole+Vector3.UP*.16,sole-Vector3.UP*.18,1|16)
@@ -1034,7 +1100,7 @@ func _ground_feet(delta: float, preserve_swing:=false) -> void:
 			# A flat floor must not drag the swinging shoe down during toe-off.
 			# Follow terrain offset relative to the actor's support plane, not a
 			# constant ankle height. Airborne shoes smoothly release the offset.
-			var sole:=skeleton.global_transform*(foot*Vector3(.100,.063,0.))
+			var sole:=skeleton.global_transform*(foot*SOLE_MARKER)
 			var ground:float=(hit.position as Vector3).y
 			var lift:=sole.y-global_position.y
 			var terrain_delta:=ground-global_position.y
@@ -1043,8 +1109,20 @@ func _ground_feet(delta: float, preserve_swing:=false) -> void:
 		elif not hit.is_empty() and world.y-global_position.y < 0.23:
 			wanted = clampf((hit.position as Vector3).y+0.065-world.y,-0.16,0.19)
 		_feet_offset[side] = move_toward(float(_feet_offset[side]),wanted,delta*1.6)
-		if absf(_feet_offset[side])<0.003: continue
-		var destination := skeleton.to_local(world+Vector3.UP*float(_feet_offset[side]))
+		var turn_offset:=Vector3.ZERO
+		if _pivot_active and side==_pivot_side and _pivot_age<.15 and not hit.is_empty() and (hit.normal as Vector3).y>.86:
+			var sole:=skeleton.global_transform*(foot*SOLE_MARKER)
+			var floor_y:float=(hit.position as Vector3).y
+			var initial_support:=1.-smoothstep(.028,.074,absf(floor_y-_pivot_sole.y))
+			var lift:=1.-smoothstep(.035,.095,sole.y-floor_y)
+			var anchor:=(_pivot_sole-sole).slide(Vector3.UP)
+			# Short soft plant, not hard IK drag across an obstacle. Bound the
+			# horizontal reach and let the clip pick up the toe naturally.
+			var time_window:=1.-smoothstep(.045,.15,_pivot_age)
+			var reach:=1.-smoothstep(.13,.23,anchor.length())
+			turn_offset=anchor.limit_length(.13)*(initial_support*lift*time_window*reach)
+		if absf(_feet_offset[side])<.003 and turn_offset.length_squared()<.000009:continue
+		var destination:=skeleton.to_local(world+Vector3.UP*float(_feet_offset[side])+turn_offset)
 		var hip := skeleton.get_bone_global_pose(upper)
 		var knee := skeleton.get_bone_global_pose(lower)
 		var first := hip.origin.distance_to(knee.origin)

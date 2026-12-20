@@ -1,6 +1,6 @@
 extends Node
-## Opt-in clarity review for the isolated district visit. No world clock, lamp
-## positions, autosave, LAN, weather or original scene changes.
+## Primary Solo reads the market clock. Host, other visits and standalone art
+## previews retain their existing lighting; no independent time accumulator.
 const REGION_ATMOSPHERE := preload("region_atmosphere.gd")
 var atmosphere = REGION_ATMOSPHERE.new()
 const MODES := ["Рӯз","Шом","Шаб"]
@@ -19,6 +19,18 @@ var _sun: DirectionalLight3D
 var _neutral: Dictionary = {}
 var _shelter_receivers: Node
 var _mosque_threshold: Node
+
+# Cache three existing end states rather than duplicating the art direction.
+# All clock interpolation is in game minutes. No radiance or shadow refresh on
+# daytime/night plateaus; only changed minute buckets write scene parameters.
+const SKY_COLORS := [&"sky_zenith",&"sky_in_mist",&"soil_horizon",&"cloud_lit",&"cloud_under",&"sun_tint"]
+const SKY_RANGES := [&"sun_strength",&"cloud_strength"]
+var _clock: RefCounted
+var _states: Array[Dictionary] = []
+var _last_pose := Vector3i(-1,-1,-1)
+var _last_minute := -1
+
+func _ready() -> void: set_physics_process(false)
 
 func setup(view: SubViewport, ui: Control, avatar: Node3D, menu_rows: VBoxContainer = null) -> bool:
 	if view==null or ui==null or avatar==null or not is_instance_valid(avatar.camera):
@@ -92,16 +104,22 @@ func setup(view: SubViewport, ui: Control, avatar: Node3D, menu_rows: VBoxContai
 
 func set_mode(value: int) -> void:
 	if _sky==null or _sun==null: return
-	mode=clampi(value,0,2)
+	_set_period(clampi(value,0,2))
+	_apply_art(mode)
+
+func _set_period(value:int) -> void:
+	mode=value
 	if is_instance_valid(_mosque_threshold) and _mosque_threshold.has_method("set_district_lighting_mode"):
 		_mosque_threshold.set_district_lighting_mode(mode)
 	if is_instance_valid(_shelter_receivers):_shelter_receivers.set_shelter_daylight(mode==0)
 	lighting_mode_changed.emit(mode)
+	mode_button.text="Намоиш: "+MODES[mode]
+
+func _apply_art(mode: int) -> void:
 	# Keep diffuse moonlight for navigation. The night light has no shadows;
 	# its full daylight specular response otherwise catches polished tin and
 	# glass even in shelter. Preserve real local torches/fixtures and day/dusk.
 	_sun.light_specular = float(_neutral.sun_specular) * (.12 if mode == 2 else 1.0)
-	mode_button.text="Намоиш: "+MODES[mode]
 	if mode==0:
 		_sky.sky_top_color=_neutral.top
 		_sky.sky_horizon_color=_neutral.horizon
@@ -137,6 +155,83 @@ func set_mode(value: int) -> void:
 		_sun.light_color=Color("#bacbef")
 		_sun.shadow_enabled=false
 	atmosphere.apply(_env,_sky,_sun,mode)
+
+func bind_district_clock(source: RefCounted) -> void:
+	if source==null or not source.has_method("now") or _sky==null or _sun==null: return
+	_clock=source
+	_states.clear()
+	for k in 3:
+		_apply_art(k)
+		var m: ShaderMaterial=atmosphere._material
+		var params: Dictionary={}
+		for key in SKY_COLORS+SKY_RANGES: params[key]=m.get_shader_parameter(key)
+		_states.append({"params":params, "rotation":_sun.quaternion, "energy":_sun.light_energy,
+			"direct":_sun.light_color, "specular":_sun.light_specular, "shadows":_sun.shadow_enabled,
+			"ambient":_env.ambient_light_color, "fill":_env.ambient_light_energy,
+			"source":_env.ambient_light_source, "sky_factor":_env.ambient_light_sky_contribution,
+			"fog_mode":_env.fog_mode, "density":_env.fog_density, "fog_color":_env.fog_light_color,
+			"fog_energy":_env.fog_light_energy, "scatter":_env.fog_sun_scatter,
+			"depth_start":_env.fog_depth_begin,"depth_end":_env.fog_depth_end,"curve":_env.fog_depth_curve})
+	mode_button.hide()
+	_last_minute=-1
+	_last_pose=Vector3i(-1,-1,-1)
+	_physics_process(0.)
+	set_physics_process(true)
+
+# 05:00–06:00 night→twilight, 06:00–07:00 twilight→day; 17:30–18:30
+# day→twilight and 19:00–20:00 twilight→night. Static between those windows.
+static func clock_pose(minute:int)->Vector3i:
+	var m:=posmod(minute,1440)
+	if m<300 or m>=1200:return Vector3i(2,2,0)
+	if m<360:return Vector3i(2,1,m-300)
+	if m<420:return Vector3i(1,0,m-360)
+	if m<1050:return Vector3i(0,0,0)
+	if m<1110:return Vector3i(0,1,m-1050)
+	if m<1140:return Vector3i(1,1,0)
+	return Vector3i(1,2,m-1140)
+
+func _physics_process(_dt:float)->void:
+	if _clock==null: return
+	var minute:int=_clock.call("now")
+	if minute==_last_minute: return
+	_last_minute=minute
+	var pose:=clock_pose(minute)
+	if pose==_last_pose: return
+	_last_pose=pose
+	var w:=smoothstep(0.,60.,float(pose.z))
+	var chosen:=pose.y if w>=.5 else pose.x
+	if mode!=chosen: _set_period(chosen)
+	if pose.x==pose.y or pose.z==0:
+		_apply_art(pose.x)
+		return
+	var a:=_states[pose.x];var b:=_states[pose.y]
+	var discrete:=_states[chosen]
+	_sun.quaternion=(a.rotation as Quaternion).slerp(b.rotation,w)
+	_sun.light_color=(a.direct as Color).lerp(b.direct,w)
+	_sun.light_energy=lerpf(a.energy,b.energy,w)
+	_sun.light_specular=lerpf(a.specular,b.specular,w)
+	_sun.shadow_enabled=discrete.shadows
+	_env.ambient_light_color=(a.ambient as Color).lerp(b.ambient,w)
+	_env.ambient_light_energy=lerpf(a.fill,b.fill,w)
+	# Source/color and sky blend: fold sky contribution to zero before changing source.
+	_env.ambient_light_source=discrete.source
+	var aw:float=a.sky_factor if a.source==Environment.AMBIENT_SOURCE_SKY else 0.
+	var bw:float=b.sky_factor if b.source==Environment.AMBIENT_SOURCE_SKY else 0.
+	_env.ambient_light_sky_contribution=(lerpf(aw,0.,minf(2.*w,1.))+lerpf(0.,bw,maxf(2.*w-1.,0.))) if a.source!=b.source else lerpf(aw,bw,w)
+	_env.fog_mode=discrete.fog_mode
+	_env.fog_depth_begin=discrete.depth_start
+	_env.fog_depth_end=discrete.depth_end
+	_env.fog_depth_curve=discrete.curve
+	# A depth-mode density (~0.5) must never be fed into exponential fog (~0.001).
+	_env.fog_density=lerpf(a.density,b.density,w) if a.fog_mode==b.fog_mode else float(discrete.density)*absf(1.-2.*w)
+	_env.fog_light_color=(a.fog_color as Color).lerp(b.fog_color,w)
+	_env.fog_light_energy=lerpf(a.fog_energy,b.fog_energy,w)
+	_env.fog_sun_scatter=lerpf(a.scatter,b.scatter,w)
+	var mat:ShaderMaterial=atmosphere._material
+	mat.set_shader_parameter(&"clear_day",chosen==0)
+	for key in SKY_COLORS: mat.set_shader_parameter(key,(a.params[key] as Color).lerp(b.params[key],w))
+	for key in SKY_RANGES: mat.set_shader_parameter(key,lerpf(a.params[key],b.params[key],w))
+	mat.set_shader_parameter(&"sun_position",_sun.global_basis.z.normalized())
 
 func _set_torch(enabled: bool) -> void:
 	if not is_instance_valid(torch): return

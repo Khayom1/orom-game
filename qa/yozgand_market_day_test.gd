@@ -5,6 +5,7 @@ var failed := 0
 var game: Node3D
 var session: CanvasLayer
 var director: Node3D
+var changes := 0
 
 func _initialize() -> void: run.call_deferred()
 func check(ok: bool, title: String) -> bool:
@@ -21,6 +22,16 @@ func place(pos: Vector3) -> void:
 	session.visitor.global_position = foot
 	session.visitor.last_safe_position = foot
 	session.world.set_visit_focus(foot)
+func tap_desk() -> void:
+	var at: Vector2 = session.visit_controls.action_centers()[&"context"]
+	at = root.get_final_transform() * at
+	for pressed in [true,false]:
+		var event := InputEventScreenTouch.new()
+		event.index = 1; event.position = at; event.pressed = pressed
+		Input.parse_input_event(event)
+		Input.flush_buffered_events()
+		await process_frame
+
 func seek(minute: int) -> void:
 	director.clock.elapsed = float(minute - Day.START)
 func end() -> void:
@@ -49,6 +60,14 @@ func run() -> void:
 		check(transitions==1 and consistent and normal.cargo==&"stored","one correct opening and lot each day %s"%d)
 	check(Day.at(510).stall_open and not Day.at(1440+510).stall_open and Day.at(1440+522).stall_open,"extra loading delays downstream opening by 12 minutes")
 	check(Day.at(479).loader==&"loading" and Day.at(480).cargo==&"in_transit" and Day.at(504).seller==&"sorting" and Day.at(1020).seller==&"off_shift","phase boundaries")
+	# Pure ledger boundaries, expiry-free, exactly-once rewards over midnight.
+	check(clock.handle_docket(&"loader",Day.at(0))==&"shop_closed" and clock.docket_day<0,"closed shop makes no work")
+	check(clock.handle_docket(&"loader",Day.at(476))==&"accepted" and clock.handle_docket(&"loader",Day.at(477))==&"carry","one optional accepted errand")
+	check(clock.handle_docket(&"seller",Day.at(504))==&"wait_open" and clock.payments==0 and clock.docket_day==0,"arrival alone not enough to hand in")
+	check(clock.handle_docket(&"seller",Day.at(1040))==&"wait_next" and clock.docket_day==0,"accepted docket can wait without penalty")
+	check(clock.handle_docket(&"seller",Day.at(Day.DAY+523))==&"paid" and clock.earned_somoni==12 and clock.docket_day<0,"next-day payment remains possible")
+	check(clock.handle_docket(&"seller",Day.at(Day.DAY+523))==&"market_open" and clock.payments==1,"double hand-in cannot credit twice")
+	check(clock.handle_docket(&"loader",Day.at(Day.DAY+540))==&"done_today" and clock.handle_docket(&"loader",Day.at(2*Day.DAY+540))==&"accepted","no same-shift duplicate, fresh optional errand next day")
 	root.size = Vector2i(1280,720)
 	change_scene_to_file(ProjectSettings.get_setting("application/run/main_scene"))
 	await process_frame; await process_frame
@@ -67,6 +86,7 @@ func run() -> void:
 	if not check(is_instance_valid(session) and session.active(),"stock Solo running"): await end();return
 	director=session.world.get_node_or_null("DistrictMarketLife")
 	if not check(is_instance_valid(director),"stock Solo mounted director"): await end();return
+	director.market_docket_changed.connect(func(): changes += 1)
 	await frames(24)
 	check(director.workers.is_empty(),"no bodies in distant districts")
 	seek(476)
@@ -76,6 +96,18 @@ func run() -> void:
 	var loader := director.workers.get(&"loader") as CharacterBody3D
 	if not check(is_instance_valid(loader),"shop worker spawned on real shop approach"): await end();return
 	check(loader.is_on_floor() and loader.get_meta(&"market_duty")==&"loading" and loader.avatar.diagnostics().authored_skin,"loader grounded, loading and textured")
+	var shop_desk: Vector3 = director.desk_position(&"loader")
+	place(shop_desk + Vector3(0,0,1.30))
+	await frames(24)
+	check(session.visit_controls.context_action==&"district_market_docket" and "Гирифтани" in session.visit_controls.context_label,"existing touch context offers the task at the actual shop")
+	check(director.clock.docket_day<0,"walking by does not accept anything")
+	await tap_desk()
+	check(director.clock.docket_day==0 and "Варақа гирифта шуд" in director._paper_notice.text,"actual down/up touch accepts without a new button")
+	place(shop_desk+Vector3(0,0,8))
+	# A stale proximity prompt must not act from 8 m even before HUD refresh.
+	await tap_desk()
+	await frames(18)
+	check(session.visit_controls.context_action!=&"district_market_docket" and director.clock.payments==0 and director.clock.docket_day==0,"walking away clears prompt without changing the carried errand")
 	var initial := loader.global_position
 	seek(481);await frames(250)
 	check(loader.is_on_floor() and loader.get_meta(&"market_duty")==&"shop_shift" and loader.global_position.distance_to(initial)>1.0,"same worker walks to new post after dispatch")
@@ -91,13 +123,54 @@ func run() -> void:
 	var seller := director.workers.get(&"seller") as CharacterBody3D
 	if not check(is_instance_valid(seller),"Panj seller at real bazaar"): await end();return
 	check(not director.workers.has(&"loader") and seller.is_on_floor() and seller.get_meta(&"market_duty")==&"awaiting_delivery","far loader released, seller still waiting")
+	var market_desk: Vector3 = director.desk_position(&"seller")
+	# Approach from the open lane beside the seller's north/south walk,
+	# rather than leaving the observation body blocking the way.
+	var toward_gate := (bazaar[0]-market_desk).normalized()
+	place(market_desk - Vector3(toward_gate.z,0,-toward_gate.x)*1.30)
+	await frames(24)
+	check(session.visit_controls.context_action==&"district_market_docket" and session.visit_controls.context_label=="Вазъи бозор","Panj gives local open-hours status")
+	await tap_desk()
+	check("08:30" in director._paper_notice.text and director.clock.earned_somoni==0 and director.clock.docket_day==0,"actual closed bazaar touch preserves the task and gives opening time")
 	var was := seller.global_position
 	seek(505);await frames(200)
 	check(seller.get_meta(&"market_duty")==&"sorting" and seller.global_position.distance_to(was)>1.0 and seller.is_on_floor(),"arrival physically changes seller post")
 	seek(511);await frames(200)
 	check(director.state.stall_open and seller.get_meta(&"market_duty")==&"selling" and seller.global_position.distance_to(bazaar[2])<.55,"worker reaches selling post on foot")
-	seek(518);await frames(150)
-	check(seller.get_meta(&"market_duty")==&"selling" and seller.global_position.distance_to(bazaar[1])<.55,"seller walks back to check stock during open hours")
+	check("Супоридани" in session.visit_controls.context_label,"opening changes same context into hand-in")
+	# Menu and stale actions cannot complete a task.
+	session.visit_controls.menu_open = true
+	session.visit_controls.action_requested.emit(&"district_market_docket")
+	await frames(18)
+	check(not director._paper_notice.visible and director.clock.docket_day==0,"menu blocks stale action and hides feedback")
+	session.visit_controls.menu_open = false
+	await frames(24)
+	await tap_desk()
+	check(director.clock.docket_day<0 and director.clock.earned_somoni==12 and "қабул шуд" in director._paper_notice.text,"actual Panj touch closes errand and gives 12")
+	await tap_desk()
+	check(director.clock.earned_somoni==12 and director.clock.payments==1,"repeated real touch cannot double pay")
+	check(changes==2,"save hook signals only pickup and completion")
+	# Put the stationary observer briefly on the short stock lane. No
+	# movement trick, forced route, or turning off contact is permitted.
+	place(bazaar[1].lerp(bazaar[2],.25))
+	var min_gap := INF
+	var max_step := 0.0
+	var prior := seller.global_position
+	var met_blocker := false
+	seek(518)
+	for _i in 115:
+		await physics_frame
+		var sep: Vector3 = seller.global_position-session.visitor.global_position
+		var gap := Vector2(sep.x,sep.z).length()
+		min_gap = minf(min_gap,gap)
+		max_step = maxf(max_step,seller.global_position.distance_to(prior))
+		prior = seller.global_position
+		if gap < 1.10 and seller.destination.distance_to(bazaar[1]) < .05:
+			met_blocker = true
+	check(met_blocker and min_gap>=.56 and max_step<.18,"actual same-body encounters occupied lane without overlap/warp (%s m, %s m step)"%[min_gap,max_step])
+	place(bazaar[1]+Vector3(0,0,8))
+	await frames(115) # finish within the unchanged four-minute stock round
+	check(seller.get_meta(&"market_duty")==&"selling" and seller.global_position.distance_to(bazaar[1])<.55,"removing lane blocker lets same seller reach stock during open hours")
 	seek(524);await frames(150)
 	check(seller.global_position.distance_to(bazaar[2])<.55,"seller returns to the counter without a new spawn")
 	place(endpoint+Vector3(0,0,140));await frames(30)

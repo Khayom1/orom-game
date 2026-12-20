@@ -7,6 +7,7 @@ const Art = preload("res://game/model.gd")
 const RoadWear = preload("res://game/chashmasor_road_wear.gd")
 const StreetFinish = preload("res://game/chashmasor_streetscape.gd")
 const Grove = preload("res://game/chashmasor_grove.gd")
+const TreeMaker = preload("res://game/chashmasor_tree_mesh.gd")
 const MASK = preload("res://assets/town/chashmasor_paving.png")
 const GRAIN = preload("res://assets/surfaces/dry_river_pebbles.jpg")
 const PALE := Color("e7ddc1")
@@ -30,6 +31,7 @@ var _court_poses:Array[Transform3D]=[]
 var street_finish:Dictionary={}
 var use_panj_stone_detail:=false
 var solo_panj_curb_support:=false
+var solo_panj_matching_props:=false
 
 func build(camera_source:Callable) -> void:
 	# Main setting retains its original synchronous setup order.
@@ -162,7 +164,14 @@ func _bench(at: Vector3,yaw:float) -> void:
 	for j in 3:
 		_box(frame*Vector3(0,.636+j*.11,-.210),Vector3(1.91,.092,.048),WOOD,"cedar",yaw)
 	_block(frame*Vector3(0,.25,0),Vector3(1.91,.47,.48),yaw)
-	_block(frame*Vector3(0,.68,-.21),Vector3(1.91,.44,.055),yaw)
+	if solo_panj_matching_props:
+		# Keep the real board widths and their gaps. The old .44 m tall
+		# box extended below the lowest back board into open space.
+		for j in 3:
+			var board:=Art.collider(_body,frame*Vector3(0,.636+j*.11,-.210),Vector3(1.91,.092,.048),frame.basis)
+			board.set_meta("impact_material",&"wood")
+	else:
+		_block(frame*Vector3(0,.68,-.21),Vector3(1.91,.44,.055),yaw)
 
 func _lamp(at: Vector3,towards: float) -> void:
 	var out:=Vector3(towards,0,0)
@@ -434,7 +443,17 @@ func _groves(camera_source:Callable) -> void:
 		var shape:=Vector3(1.0+.13*cos(i*1.32),1.17+.28*sin(i*3.93),1.0+.14*sin(i*.82))
 		var pose:=Basis(Vector3.UP,2.399*i).scaled(shape*scale_factor)
 		_tree_points.append(Transform3D(pose,p))
-		_block(p+Vector3.UP*1.16,Vector3(.34*scale_factor,2.32,.34*scale_factor))
+		if solo_panj_matching_props:
+			var stem:=CollisionShape3D.new()
+			stem.name="BarkCore%02d"%i
+			stem.position=p
+			stem.set_meta("impact_material",&"wood")
+			var hull:=ConvexPolygonShape3D.new()
+			hull.points=TreeMaker.lower_bark_hull(_tree_points[i])
+			stem.shape=hull
+			_body.add_child(stem)
+		else:
+			_block(p+Vector3.UP*1.16,Vector3(.34*scale_factor,2.32,.34*scale_factor))
 	_grove=Grove.new()
 	_grove.name="GroveRenderer"
 	add_child(_grove)

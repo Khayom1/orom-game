@@ -394,6 +394,12 @@ func _open(source: PackedScene) -> void:
 			market_life.name = "DistrictMarketLife"
 			world.add_child(market_life)
 			market_life.setup(self)
+			var market_checkpoint=preload("res://game/yozgand/market_checkpoint.gd").new()
+			market_checkpoint.name="MarketCheckpoint"
+			world.add_child(market_checkpoint)
+			market_checkpoint.setup(market_life.clock)
+			if is_instance_valid(light_preview): light_preview.bind_district_clock(market_life.clock)
+			market_life.market_docket_changed.connect(market_checkpoint.flush)
 		if lan_role.is_empty():
 			if world.has_method("install_solo_landscape"):world.install_solo_landscape()
 			if is_instance_valid(world.get("family_layer")):

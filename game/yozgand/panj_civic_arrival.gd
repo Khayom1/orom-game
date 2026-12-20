@@ -158,6 +158,7 @@ func _new_realm() -> Node3D:
 	town.name = "PanjPublicRealm"
 	town.use_panj_stone_detail = true
 	town.solo_panj_curb_support = solo_arrival_contact_enabled
+	town.solo_panj_matching_props = solo_arrival_contact_enabled
 	town.position = Vector3(280.0, 92.0, 1530.0) - LEGACY_ARRIVAL
 	add_child(town)
 	return town

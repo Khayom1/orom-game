@@ -1,6 +1,8 @@
 extends Node3D
 ## First living-world slice, not a city-wide economy. Two site workers enact
 ## a district supply chain. No far-off character, vehicle, or route mesh ticks.
+signal market_docket_changed
+
 const Day := preload("res://game/yozgand/market_day.gd")
 const Civic := preload("res://game/yozgand/civic.json")
 const IN_RANGE := 40.0
@@ -8,6 +10,8 @@ const OUT_RANGE := 58.0
 const LOOKUP_INTERVAL := 0.25
 const ROLES := [&"loader", &"seller"]
 const MASK := 1 | 2 | 4 | 16
+const DOCKET_ACTION := &"district_market_docket"
+const DESK_RANGE := 2.35
 var clock := Day.new()
 var session: CanvasLayer
 var player: CharacterBody3D
@@ -24,6 +28,9 @@ var _refresh := 0.0
 var _last_minute := -1
 var state := {}
 var _shape := CapsuleShape3D.new()
+var _advertised := &""
+var _paper_notice: Label
+var _paper_notice_left := 0.0
 
 class Worker extends "res://game/npc.gd":
 	var duty: StringName
@@ -60,6 +67,24 @@ func setup(visit: CanvasLayer) -> void:
 		var side := Vector2(-pavement.y, pavement.x)
 		_shop = PackedVector2Array([gate+0.8*side+0.7*pavement,gate+0.8*side+3.0*pavement,gate+0.8*side+4.9*pavement])
 		break
+	# Reuse the current interaction slot and touch router. No new buttons,
+	# modal menus, keyboard shortcuts or action indices.
+	session.visit_controls.action_requested.connect(_docket_action)
+	_paper_notice = Label.new()
+	_paper_notice.name = "DistrictMarketFeedback"
+	_paper_notice.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_paper_notice.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_paper_notice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_paper_notice.add_theme_font_size_override("font_size", 23)
+	_paper_notice.add_theme_color_override("font_outline_color", Color("#15201b"))
+	_paper_notice.add_theme_constant_override("outline_size", 8)
+	_paper_notice.z_index = 5
+	_paper_notice.hide()
+	session.layer_ui.add_child(_paper_notice)
+	_paper_notice.anchor_left = .11
+	_paper_notice.anchor_right = .89
+	_paper_notice.anchor_top = .16
+	_paper_notice.anchor_bottom = .16
 
 func ground(x: float, z: float) -> float:
 	return land.visit_floor_at(x, z)
@@ -86,8 +111,14 @@ func _physics_process(delta: float) -> void:
 	if not tick:
 		for body in workers.values():
 			body.set_physics_process(false)
+		_clear_advertised()
+		_paper_notice.hide()
 		return
 	clock.advance(delta)
+	_paper_notice_left = maxf(_paper_notice_left - delta, 0.0)
+	var hud_ready := _can_use_desk()
+	_paper_notice.visible = hud_ready and _paper_notice_left > 0.0
+	if not hud_ready: _clear_advertised()
 	_refresh -= delta
 	if _refresh > 0: return
 	_refresh = LOOKUP_INTERVAL
@@ -96,6 +127,7 @@ func _physics_process(delta: float) -> void:
 		state = Day.at(_last_minute)
 		land.set_meta(&"solo_market_clock_minute", int(state.minute))
 	_resolve_sites()
+	if hud_ready: _advertise_desk()
 	for role: StringName in ROLES:
 		if not anchors.has(role): continue
 		var pts: PackedVector3Array = anchors[role]
@@ -120,6 +152,90 @@ func _physics_process(delta: float) -> void:
 			if not _watched(body.global_position):
 				workers.erase(role)
 				body.queue_free()
+
+func _can_use_desk() -> bool:
+	var c: Control = session.visit_controls
+	return session.active() and c.enabled and c.hud_visible and not c.menu_open and not c.vehicle_mode and not c.phone_focus and player.enabled and not player.in_water and not session._app_paused and session._app_focused and (not is_instance_valid(session.handset) or not session.handset.is_out()) and (not is_instance_valid(session.district_map) or not session.district_map.is_large_open())
+
+func _clear_advertised() -> void:
+	_advertised = &""
+	var c: Control = session.visit_controls
+	if c.context_action != DOCKET_ACTION: return
+	c.context_action = &""
+	c.context_label = ""
+	c.queue_redraw()
+
+func desk_position(role: StringName) -> Vector3:
+	if not anchors.has(role): return Vector3.INF
+	var points: PackedVector3Array = anchors[role]
+	return points[2] if role == &"loader" else points[1]
+
+func _reachable_desk() -> StringName:
+	var feet := player.global_position
+	for role: StringName in ROLES:
+		var at := desk_position(role)
+		if not at.is_finite() or absf(at.y-feet.y)>0.86 or at.distance_squared_to(feet)>DESK_RANGE*DESK_RANGE: continue
+		var ray := PhysicsRayQueryParameters3D.create(feet+Vector3.UP*1.32, at+Vector3.UP*1.04, 1|16)
+		ray.exclude = [player.get_rid()]
+		if get_world_3d().direct_space_state.intersect_ray(ray).is_empty(): return role
+	return &""
+
+func _advertise_desk() -> void:
+	var c: Control = session.visit_controls
+	if c.context_action not in [&"", DOCKET_ACTION]:
+		_advertised = &"" # A native door/seat interaction already owns the slot.
+		return
+	_advertised = _reachable_desk()
+	if _advertised.is_empty():
+		_clear_advertised()
+		return
+	var action := clock.docket_status(_advertised, state)
+	var label := "Вазъи бозор"
+	match action:
+		&"offer": label = "Гирифтани варақаи бор"
+		&"carry", &"done_today": label = "Варақаи бор"
+		&"shop_closed": label = "Вазъи мағоза"
+		&"hand_in": label = "Супоридани варақаи бор"
+	if c.context_action == DOCKET_ACTION and c.context_label == label: return
+	c.context_action = DOCKET_ACTION
+	c.context_label = label
+	c.context_icon = "hand"
+	c.queue_redraw()
+
+func _docket_action(action: StringName) -> void:
+	if action != DOCKET_ACTION or session.visit_controls.context_action != DOCKET_ACTION or not _can_use_desk(): return
+	var desk := _reachable_desk()
+	if desk.is_empty() or desk != _advertised: return
+	# Recheck the real current minute at the instant of the touch. A prompt
+	# seen just before the closing bell cannot award an after-hours delivery.
+	var shift := Day.at(clock.now())
+	var result := clock.handle_docket(desk, shift)
+	if result in [&"accepted", &"paid"]: market_docket_changed.emit()
+	var message := ""
+	match result:
+		&"accepted": message = "Варақа гирифта шуд. Онро ба бозори Панҷ баред. Мукофот: 12 сомонӣ. Муҳлат надорад."
+		&"carry": message = "Варақа бо шумост. Онро дар бозори Панҷ супоред."
+		&"done_today": message = "Кори имрӯза анҷом ёфт. Варақаи нав пагоҳ омода мешавад."
+		&"shop_closed": message = "Мағоза баста аст. Навбати корӣ аз 07:45 то 16:00."
+		&"wait_next":
+			var tomorrow := Day.at((int(shift.day)+1)*Day.DAY)
+			message = "Бозор баста аст. Пагоҳ соати %s мекушояд." % _time_text(int(tomorrow.open))
+		&"wait_open":
+			var phase := "Борро ҷудо мекунанд." if shift.seller == &"sorting" else "Бор ҳанӯз нарасидааст."
+			message = "%s Раста соати %s мекушояд." % [phase, _time_text(int(shift.open))]
+		&"market_open": message = "Раста кушода аст. Варақаро аз мағозаи Ёзғанд гирифтан мумкин."
+		&"paid": message = "Варақа қабул шуд. +%d сомонӣ. Ҷамъи ин бозӣ: %d сомонӣ." % [Day.DOCKET_PAY, clock.earned_somoni]
+	if not message.is_empty():
+		_paper_notice.text = message
+		_paper_notice_left = 5.0
+		_paper_notice.show()
+	# New intent is reflected immediately; reusing the same touch can never
+	# claim another reward because the ledger clears the docket first.
+	state = shift
+	_advertise_desk()
+
+func _time_text(minute: int) -> String:
+	return "%02d:%02d" % [floori(minute/60.0),posmod(minute,60)]
 
 func _watched(feet: Vector3) -> bool:
 	var cams: Array[Camera3D] = []

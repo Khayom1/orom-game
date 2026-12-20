@@ -25,8 +25,22 @@ static func resources()->Dictionary:
 	mat.set_shader_parameter("bark",BARK)
 	return {"meshes":[tree._mesh(0),tree._mesh(1),tree._mesh(2)],"material":mat}
 
-func _trunk(t:float)->Vector3:
+static func _trunk(t:float)->Vector3:
 	return Vector3(.15*sin(4.5*t)+.14*t*t,HEIGHT*t,.05*cos(t*5.2)-.24*t*t)
+
+# Conservative inner hull of the lowest two segments of the shared near
+# bark. It follows the authored centre line. Ignore roots, branches and leaves
+# where geometric gaps are intentional. Pose scale is baked into hull points;
+# the PhysicsServer never receives a nonuniformly scaled collision node.
+static func lower_bark_hull(pose:Transform3D)->PackedVector3Array:
+	var points:=PackedVector3Array()
+	for section:Vector2 in [Vector2(0.,.152),Vector2(.12,.126),Vector2(.31,.086)]:
+		var center:=_trunk(section.x)
+		if section.x==0.:center.y=-.052
+		for i in 8:
+			var rim:=Vector2.from_angle(TAU*float(i)/8.)*section.y
+			points.append(pose.basis*(center+Vector3(rim.x,0.,rim.y)))
+	return points
 
 func _limb(root:Vector3,direction:Vector3,len:float,rise:float,t:float,phase:float)->Vector3:
 	return root+direction*len*t+Vector3.UP*(rise*t+.17*sin(PI*t))+direction.cross(Vector3.UP)*sin(t*3.4)*phase

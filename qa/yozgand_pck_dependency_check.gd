@@ -50,6 +50,7 @@ const REQUIRED := {
 	"res://game/yozgand/solo_verge_walk.gd": "GDScript",
 	"res://game/yozgand/district_market_life.gd": "GDScript",
 	"res://game/yozgand/market_day.gd": "GDScript",
+	"res://game/yozgand/market_checkpoint.gd": "GDScript",
 	"res://game/yozgand/solo_verge_resident.gd": "GDScript",
 	"res://assets/characters/player.glb": "PackedScene",
 	"res://assets/characters/player_arms.glb": "PackedScene",
