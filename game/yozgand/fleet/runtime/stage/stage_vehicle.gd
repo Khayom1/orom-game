@@ -304,6 +304,31 @@ func resume_after_recovery(at:Vector3)->void:
 
 # Sensory readback only. No audio action, impulses or gameplay effects in
 # the physics callback. One strongest new hull contact survives a tick.
+# At a glancing impact the solver's inward normal belongs to the obstacle;
+# it can point mostly along the wheelbase even when it strikes the door.
+# Prefer the physically contacted face of the car's owned box when the hit
+# is unambiguously away from its corners. For corners/unrecognized hulls,
+# use the signed dominant normal exactly as before the face check.
+func _paint_hull_face(at:Vector3,inward:Vector3,shape_index:int)->int:
+ var normal_face := (0 if inward.z>0. else 1) if absf(inward.z)>=absf(inward.x) else (2 if inward.x>0. else 3)
+ if shape_index<0 or shape_index>=2:
+  return normal_face
+ var owner := shape_find_owner(shape_index)
+ var node := shape_owner_get_owner(owner) as CollisionShape3D
+ if not is_instance_valid(node) or not node.shape is BoxShape3D:
+  return normal_face
+ var half:Vector3 = (node.shape as BoxShape3D).size*.5
+ var local:Vector3 = node.transform.affine_inverse()*at
+ if absf(local.y)>half.y+.15:
+  return normal_face
+ var from_side := absf(absf(local.x)-half.x)
+ var from_bumper := absf(absf(local.z)-half.z)
+ if from_side<=.11 and absf(local.z)<half.z-.20:
+  return 2 if local.x<0. else 3
+ if from_bumper<=.11 and absf(local.x)<half.x-.20:
+  return 0 if local.z<0. else 1
+ return normal_face
+
 func _observe_contact_audio(state:PhysicsDirectBodyState3D)->void:
  _audio_tick+=1
  var before:=_audio_velocity
@@ -380,7 +405,7 @@ func _observe_contact_audio(state:PhysicsDirectBodyState3D)->void:
     var side := pose.basis*up
     var hit := pose*state.get_contact_local_position(i)
     if hit.is_finite():
-     var face := (0 if side.z>0. else 1) if absf(side.z)>=absf(side.x) else (2 if side.x>0. else 3)
+     var face := _paint_hull_face(hit,side,state.get_contact_local_shape(i))
      if face==paint_face and id==paint_collider:
       # A broad flat wall reports multiple corners; a pole remains a point.
       paint_point+=hit

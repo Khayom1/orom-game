@@ -95,8 +95,8 @@ var _walk_crouch := 0.
 var _pivot_active := false
 var _pivot_rate := 0.0
 var _pivot_age := 0.0
-var _pivot_side := ""
-var _pivot_sole := Vector3.ZERO
+var _turn_anchors:Dictionary = {}
+var _turn_corrections:Dictionary = {}
 const PIVOT_START := 1.92 # 110°, the large reversal rather than an ordinary turn.
 const PIVOT_MAX_RATE := 13.61 # 780°/s, at most 13° in one 60 Hz frame.
 const PIVOT_ACCEL := 104.72 # 6,000°/s²; build into the turn, then settle.
@@ -393,39 +393,69 @@ func _play_ground_gait(speed:float)->void:
 		animator.seek(at,false)
 		if arms_animator!=null and arms_animator.has_animation(gait):arms_animator.seek(at,false)
 
-func _release_pivot() -> void:
+func _release_pivot(keep_release:=false) -> void:
 	_pivot_active = false
 	_pivot_rate = 0.
 	_pivot_age = 0.
-	_pivot_side = ""
+	_turn_anchors.clear()
+	if not keep_release:_turn_corrections.clear()
 
-func _pick_pivot_support() -> void:
-	# The low, level sole in the last evaluated pose is the preferred plant.
-	# No extra ray: _ground_feet checks both ground height and support slope
-	# with its existing floor ray before using this near-field reference.
+func _seed_turn_contacts() -> void:
+	# Sample the last evaluated pose before the hips turn. Reuse the two
+	# existing support rays below to verify each prospective contact.
 	var view:=get_viewport().get_camera_3d()
 	if view!=null and view.global_position.distance_squared_to(global_position)>196.:return
-	var best:=.049
 	for side:String in ["L","R"]:
 		var id:int=_bones.get(side+" Foot",-1)
 		if id<0:continue
 		var pose:=skeleton.global_transform*skeleton.get_bone_global_pose(id)
 		var sole:=pose*SOLE_MARKER
-		var lift:=absf(sole.y-global_position.y)
-		if lift<best and -pose.basis.x.normalized().y>.85:
-			best=lift
-			_pivot_side=side
-			_pivot_sole=sole
+		if absf(sole.y-global_position.y)<.045 and -pose.basis.x.normalized().y>.85:
+			_turn_anchors[side]=sole
+
+func _turn_sole_correction(side:String,foot:Transform3D,hit:Dictionary,delta:float)->Vector3:
+	var wanted:=Vector3.ZERO
+	if _pivot_active and _pivot_age<=.31 and not hit.is_empty() and (hit.normal as Vector3).y>.88:
+		var pose:=skeleton.global_transform*foot
+		var sole:=pose*SOLE_MARKER
+		var floor_y:float=(hit.position as Vector3).y
+		var lift:=sole.y-floor_y
+		var flat:float=-pose.basis.x.normalized().y
+		# Both clips decide when each heel lands. A lifted or edge-on shoe
+		# relinquishes its anchor rather than dragging through its swing.
+		if lift>.082 or lift<-.067 or flat<.70:
+			_turn_anchors.erase(side)
+		elif lift<.032 and lift>-.045 and flat>.84 and not _turn_anchors.has(side):
+			_turn_anchors[side]=Vector3(sole.x,floor_y,sole.z)
+		if _turn_anchors.has(side):
+			var anchor:Vector3=_turn_anchors[side]
+			var offset:Vector3=(anchor-sole).slide(Vector3.UP)
+			var height_match:=1.-smoothstep(.026,.070,absf(floor_y-anchor.y))
+			var reach:=1.-smoothstep(.145,.235,offset.length())
+			var contact:=1.-smoothstep(.042,.080,lift)
+			var tail:=1.-smoothstep(.205,.305,_pivot_age)
+			wanted=offset.limit_length(.15)*(height_match*reach*contact*tail)
+	else:
+		_turn_anchors.erase(side)
+	var applied:Vector3=_turn_corrections.get(side,Vector3.ZERO)
+	# Retract a plant slower than it loads. Otherwise letting go adds the
+	# old IK offset to an already-moving shoe in a single fast frame.
+	if applied.dot(wanted)<0.:wanted=Vector3.ZERO
+	var rate:=1.0 if wanted.length_squared()<applied.length_squared() else 4.8
+	applied=applied.move_toward(wanted,delta*rate)
+	if not _pivot_active and applied.length_squared()<.000001:_turn_corrections.erase(side)
+	else:_turn_corrections[side]=applied
+	return applied
 
 func _turn_skin(delta:float, desired:float, allow_pivot:bool) -> void:
 	var error:=angle_difference(rotation.y,desired)
 	if not allow_pivot:
-		if _pivot_active:_release_pivot()
+		if _pivot_active or not _turn_corrections.is_empty():_release_pivot()
 	elif _pivot_active or absf(error)>PIVOT_START:
 		if not _pivot_active:
 			_pivot_active=true
 			_pivot_age=0.
-			_pick_pivot_support()
+			_seed_turn_contacts()
 		# Avoid backing out of a committed first step when the input fluctuates
 		# either side of the exact +PI/-PI antipode.
 		if absf(error)>2.92 and absf(_pivot_rate)>.01:
@@ -437,7 +467,7 @@ func _turn_skin(delta:float, desired:float, allow_pivot:bool) -> void:
 		rotation.y+=clampf(step,-absf(error),absf(error))
 		_pivot_age+=delta
 		if absf(angle_difference(rotation.y,desired))<.017:
-			_release_pivot()
+			_release_pivot(true)
 		return
 	# Retain previous exact easing for eyes/held phone/swimming/vehicles, as
 	# well as ordinary look/turn motion which never enters a pivot.
@@ -1109,18 +1139,7 @@ func _ground_feet(delta: float, preserve_swing:=false) -> void:
 		elif not hit.is_empty() and world.y-global_position.y < 0.23:
 			wanted = clampf((hit.position as Vector3).y+0.065-world.y,-0.16,0.19)
 		_feet_offset[side] = move_toward(float(_feet_offset[side]),wanted,delta*1.6)
-		var turn_offset:=Vector3.ZERO
-		if _pivot_active and side==_pivot_side and _pivot_age<.15 and not hit.is_empty() and (hit.normal as Vector3).y>.86:
-			var sole:=skeleton.global_transform*(foot*SOLE_MARKER)
-			var floor_y:float=(hit.position as Vector3).y
-			var initial_support:=1.-smoothstep(.028,.074,absf(floor_y-_pivot_sole.y))
-			var lift:=1.-smoothstep(.035,.095,sole.y-floor_y)
-			var anchor:=(_pivot_sole-sole).slide(Vector3.UP)
-			# Short soft plant, not hard IK drag across an obstacle. Bound the
-			# horizontal reach and let the clip pick up the toe naturally.
-			var time_window:=1.-smoothstep(.045,.15,_pivot_age)
-			var reach:=1.-smoothstep(.13,.23,anchor.length())
-			turn_offset=anchor.limit_length(.13)*(initial_support*lift*time_window*reach)
+		var turn_offset:=_turn_sole_correction(side,foot,hit,delta) if _pivot_active or _turn_corrections.has(side) else Vector3.ZERO
 		if absf(_feet_offset[side])<.003 and turn_offset.length_squared()<.000009:continue
 		var destination:=skeleton.to_local(world+Vector3.UP*float(_feet_offset[side])+turn_offset)
 		var hip := skeleton.get_bone_global_pose(upper)

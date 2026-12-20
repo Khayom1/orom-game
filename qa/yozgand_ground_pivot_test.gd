@@ -19,6 +19,7 @@ func _chart_actor(tag:String,start:Vector3,key:Key)->void:
 	var heading_resolved:=-1
 	var contact_samples:=0
 	var slip:Array[float]=[]
+	var in_turn_slip:Array[float]=[]
 	var soles:={}
 	var body_track:Array[String]=[]
 	var camera_track:Array[String]=[]
@@ -43,20 +44,24 @@ func _chart_actor(tag:String,start:Vector3,key:Key)->void:
 			heading_resolved=i-first_turn_frame
 		for side in [-1.,1.]:
 			var contact:Dictionary=actor.avatar.get_foot_contact(side)
-			var supported:bool=contact.get("supported",false) and step.length()>.01
+			var supported:bool=contact.get("supported",false)
 			if supported and soles.has(side):
 				var sole:Vector3=contact.sole
 				var last:Vector3=soles[side]
-				slip.append(Vector2(sole.x-last.x,sole.z-last.z).length()*60.)
-				contact_samples+=1
+				var ts:=Vector2(sole.x-last.x,sole.z-last.z).length()*60.
+				if first_turn_frame>=0 and i-first_turn_frame<=18:in_turn_slip.append(ts)
+				if step.length()>.01:
+					slip.append(ts);contact_samples+=1
 			if supported:soles[side]=contact.sole
 			else:soles.erase(side)
 	move_key(key,false)
 	await ticks(30)
-	slip.sort()
+	slip.sort();in_turn_slip.sort()
 	print("PIVOT_ACTOR ",JSON.stringify({"tag":tag,"peak_deg":angular_peak,
 		"first_turn_frame":first_turn_frame,"settle_under_6deg_frames":heading_resolved,
 		"floor_frames":floor_samples,"walking_sole_pairs":contact_samples,
+		"pivot_pairs":in_turn_slip.size(),"pivot_slip_p50":in_turn_slip[in_turn_slip.size()/2] if not in_turn_slip.is_empty() else -1.,
+		"pivot_slip_p90":in_turn_slip[int(.9*float(in_turn_slip.size()-1))] if not in_turn_slip.is_empty() else -1.,
 		"walking_slip_p50":slip[slip.size()/2] if not slip.is_empty() else -1.,
 		"body_hash":str(body_track).sha256_text(),"camera_hash":str(camera_track).sha256_text(),
 		"capsule_hash":str(shape_track).sha256_text()}))

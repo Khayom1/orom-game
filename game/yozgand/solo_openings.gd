@@ -13,6 +13,8 @@ const SPECS := [
 const ACTION:=&"district_opening"
 const REACH:=2.0
 const SPEED:=105.0
+const STEP_ASIDE_LABEL:="Каме ақиб равед"
+const REAPPROACH_M:=.35
 var leaves:Array[Dictionary]=[]
 var session:CanvasLayer
 var candidate:=-1
@@ -81,7 +83,8 @@ func setup(host:CanvasLayer)->void:
 		query.collision_mask=2|4|8|16 # actors, vehicles and movable props; not the fixed jamb.
 		query.margin=.025
 		leaves.append({"address":spec[0],"window":is_window,"body":body,"shape":shape,"query":query,
-			"closed":closed,"opened":opened,"goal_open":false,"moving":false,"blocked":false,"stream_paused":false})
+			"closed":closed,"opened":opened,"goal_open":false,"moving":false,"blocked":false,"stream_paused":false,
+			"blocked_player_foot":Vector3.INF,"retry_closed_opening":false})
 
 func _window_rails(body:Node3D,s:Vector3)->void:
 	var out:=SurfaceTool.new();out.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -128,6 +131,10 @@ func _nearest()->int:
 			found=i;best=d
 	return found
 
+func _player_still_at_block(row:Dictionary)->bool:
+	var at:Vector3=row.blocked_player_foot
+	return at.is_finite() and session.visitor.global_position.slide(Vector3.UP).distance_squared_to(at.slide(Vector3.UP))<REAPPROACH_M*REAPPROACH_M
+
 func refresh(delta:float)->void:
 	_refresh_time-=delta
 	if _refresh_time>0.:return
@@ -141,7 +148,9 @@ func refresh(delta:float)->void:
 	if candidate>=0:
 		var r:Dictionary=leaves[candidate]
 		var kind:="Тиреза" if r.window else "Дар"
-		if r.stream_paused:
+		if r.blocked and _player_still_at_block(r):
+			label=STEP_ASIDE_LABEL # same single, non-modal context caption
+		elif r.stream_paused or r.retry_closed_opening:
 			label=kind+(": идомаи кушодан" if r.goal_open else ": идомаи пӯшидан")
 		else:
 			label=kind+(": пӯшидан" if r.goal_open else ": кушодан")
@@ -154,10 +163,13 @@ func input_action(action:StringName)->bool:
 	var id:=_nearest()
 	if id<0 or id!=candidate:return true
 	var row:=leaves[id]
-	# Continue the still-pending direction only on a fresh reachable tap.
-	# A real obstruction is different: its next tap must still move away.
-	if row.stream_paused:row.stream_paused=false
-	else:row.goal_open=not bool(row.goal_open)
+	# A fully closed leaf can only open. If this player stopped its first
+	# sample, don't waste a tap by asking the leaf to close to its current
+	# pose. Partial swings, closing and all other obstructions still reverse
+	# on tap, so the player can always release an obstructed moving leaf.
+	if row.retry_closed_opening and _player_still_at_block(row):return true
+	if not row.stream_paused and not row.retry_closed_opening:row.goal_open=not bool(row.goal_open)
+	row.stream_paused=false;row.blocked_player_foot=Vector3.INF;row.retry_closed_opening=false
 	row.blocked=false;row.moving=true
 	if not id in _busy:_busy.append(id)
 	_refresh_time=0.;set_physics_process(true)
@@ -181,10 +193,16 @@ func _physics_process(delta:float)->void:
 			var sample:=lerpf(angle,next,float(step+1)/subdivisions)
 			var tr:=Transform3D(Basis(Vector3.UP,sample),body.position)
 			row.query.transform=body.get_parent_node_3d().global_transform*tr*row.shape.transform
-			if not body.get_world_3d().direct_space_state.intersect_shape(row.query,1).is_empty():
-				# Hold on the last safe position; the next tap moves away. Never
-				# push/teleport an actor or repeatedly query a body stuck in the arc.
-				row.blocked=true;break
+			var hits:=body.get_world_3d().direct_space_state.intersect_shape(row.query,1)
+			if not hits.is_empty():
+				# Same collision query and hold at the last safe sample. Only a
+				# confirmed local player contact on a door earns the HUD hint.
+				row.blocked=true
+				if not row.window and is_instance_valid(session.visitor) and hits[0].get("rid")==session.visitor.get_rid():
+					row.blocked_player_foot=session.visitor.global_position
+					row.retry_closed_opening=row.goal_open and is_equal_approx(body.rotation.y,row.closed)
+					_refresh_time=0.
+				break
 			body.rotation.y=sample
 		if row.blocked or is_equal_approx(body.rotation.y,target):
 			row.moving=false;_busy.remove_at(j)

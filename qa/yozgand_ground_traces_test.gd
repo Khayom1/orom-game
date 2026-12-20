@@ -31,6 +31,25 @@ func run()->void:
 	check(fx.sole_batch.multimesh.visible_instance_count==fx.prints.size() and dp.tr.basis.x.length()>.10 and dp.tr.basis.z.length()>.25,"instances carry shoe-sized world transforms")
 	count=fx.total_prints;await ticks(24)
 	check(fx.total_prints==count,"standing creates no prints")
+	var transforms_before:int=fx._print_transform_writes
+	var age_before:float=fx.prints.back().age
+	await ticks(70)
+	var dry_elapsed:float=fx.prints.back().age-age_before
+	check(fx._print_transform_writes==transforms_before and dry_elapsed>.8,
+		"steady real prints age without repeating stored transforms")
+	s.world.set_district_weather(.88,.84)
+	age_before=fx.prints.back().age
+	await ticks(65)
+	check(fx.prints.back().age-age_before>dry_elapsed*2.,
+		"existing uncovered footprint erodes faster during the district shower")
+	var dry_path:=start+perp*2.2
+	await pass_on_foot(dry_path,along)
+	var new_stamp:Dictionary=fx.prints.back().duplicate() if not fx.prints.is_empty() else {}
+	check(not new_stamp.is_empty() and new_stamp.damp>.5 and float(new_stamp.opacity)>float(dp.opacity)
+		and sound.damp_ground_weight(new_stamp.point)<.08,
+		"fresh earth print darkens from district wetness without changing native hydrology")
+	s.world.set_district_weather(0.,0.)
+	count=fx.total_prints
 	var a:=Vector2(-194.05,438.36);var b:=Vector2(-212.54,341.54);var lane:=(b-a).normalized()
 	await pass_on_foot((a+b)*.5,lane)
 	check(fx.total_prints==count and fx.prints.is_empty(),"actual paved-street walk leaves no earth prints; long relocation clears previous trail")
@@ -82,6 +101,20 @@ func run()->void:
 	await drive_patch(car,p.lerp(q,.48)+Vector2(-along.y,along.x)*float(car.get_vehicle_spec().track.x)*.5,along,100)
 	var humid:Array=fx.puffs.duplicate(true)
 	check(not humid.is_empty() and humid.all(func(v:Dictionary)->bool:return fx.ground.damp_ground_weight(v.point)<=.08 and fx.ground.tire_surface_at(v.point)==&"packed_dirt"),"moving mixed dry/damp support emits only from dry tires")
+	# Keep the same dry-ground solver points and change only district weather.
+	var dry_road := (a+b)*.5+Vector2(-lane.y,lane.x)*3.60
+	parked=fx.total_puffs
+	s.world.set_district_weather(.88,.84)
+	await drive_patch(car,dry_road,lane,145)
+	check(car.linear_velocity.length()>.80 and fx.total_puffs==parked and fx.puffs.is_empty(),
+		"automatic-weather intensity suppresses dust while a real vehicle moves")
+	s.world.set_district_weather(0.,.58)
+	await drive_patch(car,dry_road,lane,145)
+	check(car.linear_velocity.length()>.80 and fx.total_puffs==parked,
+		"no dust burst while the road is still drying")
+	s.world.set_district_weather(0.,0.)
+	await drive_patch(car,dry_road,lane,145)
+	check(fx.total_puffs>parked,"dry pavement edge re-enables true gravel wheel dust")
 	await wet_and_air_controls(car)
 	var pause_count:int=fx.total_puffs
 	s._show_options(true);await ticks(25);s._show_options(false)

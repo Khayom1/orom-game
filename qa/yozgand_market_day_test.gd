@@ -190,5 +190,5 @@ func run() -> void:
 	check(not director.state.stall_open and (not is_instance_valid(seller) or seller.get_meta(&"market_duty")==&"off_shift"),"end of trading triggers departure")
 	place(endpoint+Vector3(0,0,140));await frames(36)
 	place(bazaar[1]+Vector3(0,0,8));await frames(45)
-	check(director.workers.is_empty(),"no midnight/off-shift worker respawned")
+	check(not director.workers.has(&"seller") and not director.workers.has(&"loader"),"off-shift market workers do not respawn; other civic shifts remain independent")
 	await end()

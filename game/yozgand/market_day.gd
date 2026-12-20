@@ -8,6 +8,18 @@ const TRANSIT := 24
 const SORT := 6
 const CLOSE := 17 * 60
 const DOCKET_PAY := 12
+# Stable civilian ID, authentic site key and public outdoor duty times.
+# Offset phases prevent workers switching posts together. These are staging,
+# rounds and greeting only, not simulated lessons, medicine, or purchases.
+const SERVICES := {
+	&"school_keeper": ["school", false, "Нозими мактаби Ёзғанд", 420, 900, 28, 6],
+	&"clinic_attendant": ["clinic", false, "Корманди бунгоҳи тиббӣ", 450, 1050, 33, 9],
+	&"bus_dispatcher": ["bus", false, "Навбатдори истгоҳи Ёзғанд", 400, 1120, 26, 11],
+	&"water_keeper": ["water", false, "Нигоҳбони обтаъминкунӣ", 435, 965, 34, 14],
+	&"panj_grocery_clerk": ["shop", true, "Корманди мағозаи Панҷ", 500, 1080, 30, 6],
+	&"panj_pharmacy_assistant": ["pharmacy", true, "Ёрдамчии дорухонаи Панҷ", 475, 1070, 31, 10],
+	&"panj_hospital_orderly": ["hospital", true, "Ёрдамчии беморхонаи Панҷ", 410, 1170, 37, 15],
+}
 var elapsed := 0.0
 var docket_day := -1
 var last_completion_day := -1
@@ -47,9 +59,20 @@ static func at(absolute_minute: int) -> Dictionary:
 			seller = &"sorting"
 		else:
 			seller = &"selling"
-	return {"day": day, "minute": minute, "lot": day, "departure": departure,
+	var shift := {"day": day, "minute": minute, "lot": day, "departure": departure,
 		"arrival": arrival, "open": open, "cargo": cargo, "loader": loader,
 		"seller": seller, "stall_open": seller == &"selling"}
+	for role: StringName in SERVICES:
+		var spec: Array = SERVICES[role]
+		var begin := int(spec[3])
+		var end := int(spec[4])
+		var phase := posmod(minute - begin + int(spec[6]), int(spec[5]))
+		var duty := &"off_shift"
+		if minute >= begin and minute < end:
+			if minute < begin + 6 or minute >= end - 6: duty = &"handover"
+			else: duty = &"inspection" if phase < 9 else &"on_duty"
+		shift[role] = duty
+	return shift
 
 # Staff periodically walk back to check stock. Keep one canonical post policy
 # for both nearby bodies and workers materialized after an offscreen visit.
@@ -62,8 +85,10 @@ static func post(shift: Dictionary, role: StringName) -> int:
 		&"shop_shift":
 			since = posmod(int(shift.minute) - int(shift.departure),18)
 			return 1 if since >= 10 and since < 14 else 2
-		&"sorting", &"loading":
+		&"sorting", &"loading", &"inspection":
 			return 1
+		&"on_duty":
+			return 2
 	return 0
 
 # Paperwork is independent of the regular cargo shipment. Accept only when

@@ -1,6 +1,6 @@
 extends Node3D
-## First living-world slice, not a city-wide economy. Two site workers enact
-## a district supply chain. No far-off character, vehicle, or route mesh ticks.
+## District workday: supply chain and outdoor civic staff on existing sites.
+## Far workers have only a schedule. At most four bodies animate locally.
 signal market_docket_changed
 
 const Day := preload("res://game/yozgand/market_day.gd")
@@ -8,7 +8,8 @@ const Civic := preload("res://game/yozgand/civic.json")
 const IN_RANGE := 40.0
 const OUT_RANGE := 58.0
 const LOOKUP_INTERVAL := 0.25
-const ROLES := [&"loader", &"seller"]
+const DESKS := [&"loader", &"seller"]
+const MAX_LOCAL_WORKERS := 4
 const MASK := 1 | 2 | 4 | 16
 const DOCKET_ACTION := &"district_market_docket"
 const DESK_RANGE := 2.35
@@ -23,7 +24,8 @@ var wind := 0.28
 var nav := AStarGrid2D.new()
 var workers := {}
 var anchors := {}
-var _shop := PackedVector2Array()
+var _village_posts := {}
+var _all_roles: Array[StringName] = []
 var _refresh := 0.0
 var _last_minute := -1
 var state := {}
@@ -59,14 +61,25 @@ func setup(visit: CanvasLayer) -> void:
 	nav.cell_size = Vector2.ONE
 	# Only the small bounded local planner samples it; this is not a baked map.
 	nav.region = Rect2i(-1100, -1100, 5000, 7600)
+	_all_roles.assign(DESKS)
+	for role: StringName in Day.SERVICES: _all_roles.append(role)
 	for c: Dictionary in Civic.data:
-		if c.id != "shop": continue
 		var gate := Vector2(c.gate[0], c.gate[1])
 		var join := Vector2(c.join[0], c.join[1])
 		var pavement := (join - gate).normalized()
 		var side := Vector2(-pavement.y, pavement.x)
-		_shop = PackedVector2Array([gate+0.8*side+0.7*pavement,gate+0.8*side+3.0*pavement,gate+0.8*side+4.9*pavement])
-		break
+		if c.id == "shop":
+			_village_posts[&"loader"] = PackedVector2Array([gate+0.8*side+0.7*pavement,gate+0.8*side+3.0*pavement,gate+0.8*side+4.9*pavement])
+		for role: StringName in Day.SERVICES:
+			var spec: Array = Day.SERVICES[role]
+			if spec[1] or c.id != spec[0]: continue
+			# All points are outside the gate on its actual pedestrian approach,
+			# never at an invented house, in the road center, or indoors.
+			_village_posts[role] = PackedVector2Array([
+				gate.lerp(join,.24)+.80*side,
+				gate.lerp(join,.49)+.80*side,
+				gate.lerp(join,.74)+.80*side,
+			])
 	# Reuse the current interaction slot and touch router. No new buttons,
 	# modal menus, keyboard shortcuts or action indices.
 	session.visit_controls.action_requested.connect(_docket_action)
@@ -90,10 +103,11 @@ func ground(x: float, z: float) -> float:
 	return land.visit_floor_at(x, z)
 
 func _resolve_sites() -> void:
-	if not anchors.has(&"loader") and _shop.size() == 3:
+	for role: StringName in _village_posts:
+		if anchors.has(role): continue
 		var pts := PackedVector3Array()
-		for q in _shop: pts.append(Vector3(q.x, ground(q.x,q.y), q.y))
-		anchors[&"loader"] = pts
+		for q in _village_posts[role]: pts.append(Vector3(q.x, ground(q.x,q.y), q.y))
+		anchors[role] = pts
 	if anchors.has(&"seller"): return
 	var panj: Node3D = land.get("panj") as Node3D
 	if not is_instance_valid(panj) or not panj.built: return
@@ -104,6 +118,22 @@ func _resolve_sites() -> void:
 	for p: Vector3 in [Vector3(1.1,0,7.7), Vector3(1.1,0,4.0), Vector3(1.1,0,2.5)]:
 		a.append(bazaar.to_global(p))
 	anchors[&"seller"] = a
+	for role: StringName in Day.SERVICES:
+		var spec: Array = Day.SERVICES[role]
+		if not spec[1]: continue
+		var building: Node3D = panj.art.get(spec[0]) as Node3D
+		if not is_instance_valid(building) or not panj.gates.has(spec[0]): continue
+		var gate: Vector3 = panj.gates[spec[0]]
+		var towards_street := gate - building.global_position
+		towards_street.y = 0.0
+		towards_street = towards_street.normalized()
+		var side := Vector3(-towards_street.z,0,towards_street.x)
+		var posts := PackedVector3Array()
+		for distance: float in [0.55,2.25,3.95]:
+			var at := gate + .82*side + distance*towards_street
+			at.y = ground(at.x, at.z)
+			posts.append(at)
+		anchors[role] = posts
 
 func _physics_process(delta: float) -> void:
 	if not is_instance_valid(player): return
@@ -128,7 +158,12 @@ func _physics_process(delta: float) -> void:
 		land.set_meta(&"solo_market_clock_minute", int(state.minute))
 	_resolve_sites()
 	if hud_ready: _advertise_desk()
-	for role: StringName in ROLES:
+	var best_new := &""
+	var best_gap := IN_RANGE*IN_RANGE
+	var best_target := Vector3.ZERO
+	# Reuse bodies inside the outer radius; materialize at most one nearest
+	# eligible worker per lookup, instead of a simultaneous rig-load burst.
+	for role: StringName in _all_roles:
 		if not anchors.has(role): continue
 		var pts: PackedVector3Array = anchors[role]
 		var dist := player.global_position.distance_squared_to(pts[1])
@@ -140,10 +175,11 @@ func _physics_process(delta: float) -> void:
 		var duty: StringName = state[role]
 		var target: Vector3 = pts[Day.post(state, role)]
 		if not is_instance_valid(body):
-			if duty == &"off_shift" or dist > IN_RANGE * IN_RANGE: continue
-			body = _near_worker(role, target)
-			if body == null: continue
-			workers[role] = body
+			if duty != &"off_shift" and dist < best_gap and _would_fit(target):
+				best_gap = dist
+				best_new = role
+				best_target = target
+			continue
 		body.set_physics_process(true)
 		body.take_post(duty, target)
 		# A shift ends by walking back to the entrance. Never vanish during a
@@ -152,6 +188,11 @@ func _physics_process(delta: float) -> void:
 			if not _watched(body.global_position):
 				workers.erase(role)
 				body.queue_free()
+	if not best_new.is_empty() and workers.size() < MAX_LOCAL_WORKERS:
+		var created := _near_worker(best_new, best_target)
+		if is_instance_valid(created):
+			workers[best_new] = created
+			created.take_post(state[best_new], best_target)
 
 func _can_use_desk() -> bool:
 	var c: Control = session.visit_controls
@@ -172,7 +213,7 @@ func desk_position(role: StringName) -> Vector3:
 
 func _reachable_desk() -> StringName:
 	var feet := player.global_position
-	for role: StringName in ROLES:
+	for role: StringName in DESKS:
 		var at := desk_position(role)
 		if not at.is_finite() or absf(at.y-feet.y)>0.86 or at.distance_squared_to(feet)>DESK_RANGE*DESK_RANGE: continue
 		var ray := PhysicsRayQueryParameters3D.create(feet+Vector3.UP*1.32, at+Vector3.UP*1.04, 1|16)
@@ -253,23 +294,40 @@ func _watched(feet: Vector3) -> bool:
 			return true
 	return false
 
-func _near_worker(role: StringName, goal: Vector3) -> Worker:
-	if not goal.is_finite() or not land.valid_visit_position(goal): return null
+func _would_fit(goal: Vector3) -> bool:
+	return _supported_empty_feet(goal).is_finite()
+
+func _supported_empty_feet(goal: Vector3) -> Vector3:
+	if not goal.is_finite() or not land.valid_visit_position(goal): return Vector3.INF
 	var space := get_world_3d().direct_space_state
 	var ray := PhysicsRayQueryParameters3D.create(goal+Vector3.UP*0.75,goal-Vector3.UP*0.65,1)
 	var hit := space.intersect_ray(ray)
-	if hit.is_empty() or hit.normal.y < 0.78 or absf(hit.position.y-goal.y) > 0.30: return null
+	if hit.is_empty() or hit.normal.y < 0.78 or absf(hit.position.y-goal.y) > 0.30: return Vector3.INF
 	var feet: Vector3 = hit.position
 	var q := PhysicsShapeQueryParameters3D.new()
 	q.shape = _shape
 	q.collision_mask = MASK
 	q.transform = Transform3D(Basis.IDENTITY, feet+Vector3.UP*0.91)
-	if not space.intersect_shape(q, 1).is_empty(): return null
+	if not space.intersect_shape(q, 1).is_empty(): return Vector3.INF
+	return feet
+
+func _near_worker(role: StringName, goal: Vector3) -> Worker:
+	var feet := _supported_empty_feet(goal)
+	if not feet.is_finite(): return null
 	var w := Worker.new()
 	w.ecosystem = self
-	w.actor_id = "yozgand_shop_loader" if role == &"loader" else "panj_bazaar_seller"
-	w.display_name = "Борбардори мағоза" if role == &"loader" else "Фурӯшандаи бозор"
-	w.model_index = 4 # Reuse shipped human skin; not two unique authored outfits.
+	match role:
+		&"loader":
+			w.actor_id = "yozgand_shop_loader"
+			w.display_name = "Борбардори мағоза"
+		&"seller":
+			w.actor_id = "panj_bazaar_seller"
+			w.display_name = "Фурӯшандаи бозор"
+		_:
+			w.actor_id = String(role)
+			w.display_name = String(Day.SERVICES[role][2])
+	w.set_meta(&"district_job", role)
+	w.model_index = 4 # Reuse shipped human skin, not new styled characters.
 	w.water_height = func(_x: float, _z: float) -> float: return -INF
 	w.water_bed_height = ground
 	w.position = to_local(feet+Vector3.UP*0.035)

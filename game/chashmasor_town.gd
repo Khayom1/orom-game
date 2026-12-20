@@ -31,7 +31,7 @@ var _court_poses:Array[Transform3D]=[]
 var street_finish:Dictionary={}
 var use_panj_stone_detail:=false
 var solo_panj_curb_support:=false
-var solo_panj_matching_props:=false
+var matching_panj_prop_contacts:=false
 
 func build(camera_source:Callable) -> void:
 	# Main setting retains its original synchronous setup order.
@@ -164,7 +164,7 @@ func _bench(at: Vector3,yaw:float) -> void:
 	for j in 3:
 		_box(frame*Vector3(0,.636+j*.11,-.210),Vector3(1.91,.092,.048),WOOD,"cedar",yaw)
 	_block(frame*Vector3(0,.25,0),Vector3(1.91,.47,.48),yaw)
-	if solo_panj_matching_props:
+	if matching_panj_prop_contacts:
 		# Keep the real board widths and their gaps. The old .44 m tall
 		# box extended below the lowest back board into open space.
 		for j in 3:
@@ -443,7 +443,7 @@ func _groves(camera_source:Callable) -> void:
 		var shape:=Vector3(1.0+.13*cos(i*1.32),1.17+.28*sin(i*3.93),1.0+.14*sin(i*.82))
 		var pose:=Basis(Vector3.UP,2.399*i).scaled(shape*scale_factor)
 		_tree_points.append(Transform3D(pose,p))
-		if solo_panj_matching_props:
+		if matching_panj_prop_contacts:
 			var stem:=CollisionShape3D.new()
 			stem.name="BarkCore%02d"%i
 			stem.position=p

@@ -9,6 +9,8 @@ const MAX_PRINTS:=48
 const MAX_PUFFS:=24
 const TICK:=1./24.
 const ANCHOR_RANGE:=60.
+const RAIN_DUST_LIMIT:=.09
+const WET_DUST_LIMIT:=.16
 var visit:CanvasLayer
 var actor:CharacterBody3D
 var fleet:Node3D
@@ -28,6 +30,7 @@ var _tracked_car:RigidBody3D
 var _last_car:=Vector3.INF
 var _last_actor:=Vector3.INF
 var _anchor:=Vector3.INF
+var _print_transform_writes:=0 # diagnostic only, tied to the actual MultiMesh setter
 
 func setup(session:CanvasLayer)->void:
 	visit=session;actor=session.visitor;land=session.world;fleet=session.fleet
@@ -100,25 +103,32 @@ func _step(at:Vector3,kind:StringName,_intensity:float)->void:
 	var mat:=ground.material_at(support)
 	if mat!=&"earth" and mat!=&"damp_earth":return
 	var damp:=ground.damp_ground_weight(support)
+	var exposed:=ground.shelter_material_at(support).is_empty()
+	if exposed:
+		# The authored wetness fraction fades after a shower. It is presentation
+		# state only here: don't contaminate tire traction or shallow-water tests.
+		damp=maxf(damp,clampf(float(land.district_pavement_wetness)*.65,0.,1.))
 	var forward:=fwd.slide(n).normalized()
 	var right:=forward.cross(n)
 	var basis:=Basis(right*.117,n,-forward*.267)
 	var visual:=support+n*.010+Vector3.UP*ground.earth_art_lift_at(support,damp)
 	var tr:=Transform3D(basis,visual-_anchor)
-	var item:Dictionary={"tr":tr,"point":support,"side":_side,"damp":damp,"age":0.,"life":lerpf(21.,37.,damp),"opacity":lerpf(.40,.70,damp)}
+	var item:Dictionary={"tr":tr,"point":support,"side":_side,"damp":damp,"exposed":exposed,"age":0.,"life":lerpf(21.,37.,damp),"opacity":lerpf(.40,.70,damp)}
 	_side=-_side;total_prints+=1
 	if prints.size()>=MAX_PRINTS:prints.pop_front()
 	prints.append(item)
 	_draw_prints()
 
-func _draw_prints()->void:
+func _draw_prints(positions_changed:=true)->void:
 	var mm:=sole_batch.multimesh
 	for i in prints.size():
 		var m:=prints[i]
 		var fade:=1.-smoothstep(float(m.life)*.66,float(m.life),float(m.age))
-		mm.set_instance_transform(i,m.tr)
+		if positions_changed:
+			mm.set_instance_transform(i,m.tr)
+			_print_transform_writes+=1
 		mm.set_instance_custom_data(i,Color(float(m.opacity)*fade,m.damp,1. if m.side>0. else 0.,1.))
-	mm.visible_instance_count=prints.size()
+	if mm.visible_instance_count!=prints.size():mm.visible_instance_count=prints.size()
 
 func _physics_process(dt:float)->void:
 	if not is_instance_valid(actor) or _blocked():return
@@ -130,14 +140,22 @@ func _physics_process(dt:float)->void:
 	if _elapsed<TICK:return
 	var d:=_elapsed;_elapsed=0.
 	_mark_time+=d
+	var rain:=clampf(float(land.district_rain_amount),0.,1.)
 	if _mark_time>=.20 and not prints.is_empty():
+		var old_size:=prints.size()
+		var fade_started:=false
 		for i in range(prints.size()-1,-1,-1):
-			prints[i].age+=_mark_time
-			if prints[i].age>=prints[i].life:prints.remove_at(i)
-		_draw_prints()
+			var stamp:=prints[i]
+			var exposed:bool=rain>RAIN_DUST_LIMIT and stamp.exposed
+			stamp.age+=_mark_time*(1.+rain*2.5 if exposed else 1.)
+			if stamp.age>=stamp.life:prints.remove_at(i)
+			elif stamp.age>=stamp.life*.66:fade_started=true
+		# On a steady layer neither geometry nor material data should be uploaded
+		# every 0.2 s. Age-only fade updates custom data without moving old marks.
+		if old_size!=prints.size() or fade_started:_draw_prints(old_size!=prints.size())
 	if _mark_time>=.20:_mark_time=0.
 	for i in range(puffs.size()-1,-1,-1):
-		puffs[i].age+=d
+		puffs[i].age+=d*(1.+rain*2.)
 		if puffs[i].age>=puffs[i].life:puffs.remove_at(i)
 	if fleet.is_driver() and is_instance_valid(fleet.current):_drive(fleet.current,minf(d,.10))
 	if puffs.is_empty() and dust_batch.multimesh.visible_instance_count==0:return
@@ -156,6 +174,9 @@ func _drive(car:RigidBody3D,dt:float)->void:
 	if not _last_car.is_finite() or _last_car.distance_squared_to(at)>12.25:
 		_wheel_phase.fill(0.);_last_car=at;return
 	_last_car=at
+	if float(land.district_rain_amount)>RAIN_DUST_LIMIT or float(land.district_pavement_wetness)>WET_DUST_LIMIT:
+		_wheel_phase.fill(0.)
+		return # No restart burst or old wheel phase while rain/damp persists.
 	var v:=car.linear_velocity.slide(Vector3.UP)
 	var speed:=v.length()
 	if speed<.80:_wheel_phase.fill(0.);return
