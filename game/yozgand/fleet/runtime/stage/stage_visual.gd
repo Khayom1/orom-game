@@ -19,6 +19,8 @@ var lane_coat_day := true
 var _coat_atlas: Texture2D
 var _coat_shader: Shader
 var _coat_cache: Dictionary = {}
+var allow_cabin_finish := false
+var _cabin_finish_cache: Dictionary = {}
 
 func set_lane_day(enabled: bool) -> void:
 	lane_coat_day = enabled
@@ -129,6 +131,43 @@ func _paint(body: MeshInstance3D, label: String, rgb: String, lane := false) -> 
 			_paint_cache[key] = override
 		body.set_surface_override_material(i, _paint_cache[key])
 
+func _finish_cabin_mesh(part: MeshInstance3D, model: String) -> void:
+	if not allow_cabin_finish or part.mesh == null:
+		return
+	var molded := ""
+	var grip := ""
+	if model == ASTRA and part.name in [&"CabinTrim", &"WheelAndHorn"]:
+		molded = "Cockpit Grained vinyl"
+		grip = "Cockpit Leather"
+	elif model == COROLLA and part.name == &"CorollaCabin":
+		molded = "Cabin · upper"
+		grip = "Cabin · leather"
+	else:
+		return
+
+	for slot in part.mesh.get_surface_count():
+		var source := part.mesh.surface_get_material(slot) as StandardMaterial3D
+		if source == null:
+			continue
+		var key: String = source.resource_name
+		if key != molded and key != grip:
+			continue
+		if source.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED or source.cull_mode != BaseMaterial3D.CULL_DISABLED \
+				or source.emission_enabled or source.normal_enabled or source.ao_enabled or source.metallic != 0.0 \
+				or source.albedo_texture != null:
+			continue
+		if not _cabin_finish_cache.has(key):
+			# Existing PBR only: tame broad specular reflections without adding
+			# a painted grain pattern or changing the authored hue.
+			var matte := source.duplicate() as StandardMaterial3D
+			matte.resource_name = "Cabin Matte / " + key
+			var leather := key == grip
+			matte.roughness = .67 if leather else .82
+			matte.metallic_specular = .35 if leather else .29
+			_cabin_finish_cache[key] = matte
+		part.set_surface_override_material(slot, _cabin_finish_cache[key])
+
+
 func _relative_to(node: Node3D, stop: Node3D) -> Transform3D:
 	var pose := Transform3D.IDENTITY
 	while node != stop:
@@ -200,6 +239,8 @@ func _populate(parts: Dictionary, is_far: bool) -> bool:
 		target.append(shape)
 		for m: MeshInstance3D in _meshes(shape):
 			m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			if not is_far:
+				_finish_cabin_mesh(m, model)
 			if model == ASTRA:
 				_paint(m, "Enamel", parts.rgb, not is_far)
 		if not is_far:

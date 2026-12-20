@@ -266,6 +266,16 @@ func install_solo_landscape()->void:
 	preload("res://game/yozgand/props/dry_utility_foothold.gd").install(get_node_or_null("CivicDestinations/water") as Node3D)
 	if is_instance_valid(corridor):solo_route_signs=corridor.get_node_or_null("RouteRoadsideDetails")
 
+# Visual-only visit setting. Never modifies rain, clocks, friction, or support.
+func set_after_rain_preview(enabled: bool) -> void:
+	var surface := get_node_or_null("RoadsFieldsAndRills/RoadFieldSurface") as MeshInstance3D
+	if is_instance_valid(surface) and surface.mesh != null:
+		var finish := surface.mesh.surface_get_material(0) as ShaderMaterial
+		if finish != null:finish.set_shader_parameter("orom_after_rain_preview", enabled)
+	if is_instance_valid(corridor):
+		corridor.road_mat.set_shader_parameter("orom_after_rain_preview", enabled)
+	if is_instance_valid(panj):panj.set_after_rain_preview(enabled)
+
 func set_visit_focus(at: Vector3) -> void:
 	if is_instance_valid(solid_landscape):solid_landscape.update_focus(at)
 	if is_instance_valid(solo_route_signs):solo_route_signs.update_solo_contacts(at)

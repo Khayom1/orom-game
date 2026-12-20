@@ -541,6 +541,12 @@ func _build_options() -> void:
 		_show_options(false)
 		_set_clean_view(true))
 	rows.add_child(photo)
+	if primary and lan_role.is_empty() and world.has_method("set_after_rain_preview"):
+		var damp := _button("Пас аз борон\n(танҳо намоиш)")
+		damp.name = "ToggleAfterRainPreview"
+		damp.toggle_mode = true
+		damp.toggled.connect(Callable(world, "set_after_rain_preview"))
+		rows.add_child(damp)
 	if primary:
 		var title_button:=_button("Ба менюи асосӣ")
 		title_button.name="ReturnDistrictTitle"

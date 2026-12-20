@@ -1,6 +1,7 @@
 shader_type spatial;
 render_mode cull_disabled;
 #include "res://assets/yozgand_real/materials/normal_frame.gdshaderinc"
+#include "res://game/yozgand/paved_after_rain.gdshaderinc"
 uniform sampler2D dirt_study : hint_default_white,filter_linear_mipmap_anisotropic,repeat_enable;
 uniform bool dirt_study_ready=false;
 // Mipmapped linear data, only bound on explicit Ultra. The G/B channels are
@@ -57,6 +58,12 @@ void fragment(){
 		float grit_bank=smoothstep(.70,1.01,edge+body*.52);
 		soil=mix(soil,vec3(.487,.431,.338)+vec3(g*.36),grit_bank*.65);
 		rough=mix(.90,.81,patch);
+		if(orom_after_rain_preview){
+			float film=rain_paving_film(1.-smoothstep(.73,.94,edge),coarse.g,broad.g,coarse.r);
+			soil*=mix(1.,.54,film);
+			rough=mix(rough,.30,film);
+			spec=mix(spec,.46,film);
+		}
 	}else if(style<.39){
 		// Metric tyre gauge; tracks fade at junctions.
 		float compact=tint.a;

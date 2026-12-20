@@ -1,6 +1,7 @@
 shader_type spatial;
 render_mode cull_disabled;
 #include "res://game/yozgand/panj_surface_detail.gdshaderinc"
+#include "res://game/yozgand/paved_after_rain.gdshaderinc"
 // Reuse the district's single packed surface texture; never bake an extra atlas.
 uniform sampler2D aggregate_tile : hint_default_white, repeat_enable, filter_linear_mipmap_anisotropic;
 uniform bool ground_only = false;
@@ -71,6 +72,7 @@ void fragment(){
 	float soft_shoulder=smoothstep(hw+.78,hw+2.75,d+bed*1.4+weather*1.1);
 	result=mix(result,earth,soft_shoulder);
 	float op_rough=.93;
+	float op_spec=.19;
 	if(ground_only){
 		// Tended lawn flanks the public promenade. The outer banks stay
 		// drier and bridge into the district's silt; no duplicated turf mesh.
@@ -152,6 +154,14 @@ void fragment(){
 		result=mix(result,vec3(.621,.482,.257)+vec3(-.038*pips+chip*.17),tile*.86);
 		result=mix(result,vec3(.751,.720,.626)+vec3(chip*.13),paint);
 		op_rough=mix(.94-.10*repair,.98,edge);
+		if(orom_after_rain_preview){
+			float allowed=smoothstep(3.9,6.5,ahead)*(1.-smoothstep(18.,19.,ahead))
+				*(1.-smoothstep(hw-.48,hw-.18,d))*(1.-clamp(crossing,0.,1.));
+			float film=rain_paving_film(allowed,mid.g,macro_tex.g,mid.r);
+			result*=mix(1.,.54,film);
+			op_rough=mix(op_rough,.30,film);
+			op_spec=mix(op_spec,.46,film);
+		}
 	}
 	// Weathered stone and dust show at foot level, not an enlarged atlas.
 	vec4 photo=panj_detail_sample(world_m);
@@ -160,5 +170,5 @@ void fragment(){
 	result+=vec3(1.,.96,.84)*((photo.r-.5)*.37*relief);
 	NORMAL=layered_normal(VERTEX,NORMAL,world_m,photo.gb*2.-1.,relief);
 	ALBEDO=display_color(clamp(result,vec3(.033),vec3(.92)));
-	ROUGHNESS=op_rough;SPECULAR=.19;
+	ROUGHNESS=op_rough;SPECULAR=op_spec;
 }

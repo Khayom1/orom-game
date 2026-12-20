@@ -9,6 +9,9 @@ const CHARACTER_MIPS := {
 	"res://assets/characters/textures/kamol_m002_body_color.png": 10,
 }
 const REQUIRED := {
+	"res://game/yozgand/paved_after_rain.gdshaderinc": "ShaderInclude",
+	"res://assets/yozgand_real/streets_surface.gdshader": "Shader",
+	"res://game/yozgand/route_surface.gdshader": "Shader",
 	"res://game/yozgand/route_ground.gdshader": "Shader",
 	"res://game/yozgand/route_corridor.gd": "GDScript",
 	"res://assets/yozgand_real/courtyard_set.gd": "GDScript",

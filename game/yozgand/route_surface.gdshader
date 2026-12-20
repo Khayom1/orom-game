@@ -2,6 +2,7 @@ shader_type spatial;
 render_mode cull_disabled, diffuse_burley, specular_schlick_ggx;
 #include "res://game/yozgand/route_retro.gdshaderinc"
 #include "res://game/yozgand/panj_surface_detail.gdshaderinc"
+#include "res://game/yozgand/paved_after_rain.gdshaderinc"
 uniform float paint_return_energy : hint_range(0.0, 1.0) = 0.38;
 varying float bead_cover;
 varying float dielectric_f0;
@@ -66,9 +67,17 @@ void fragment(){
  float relief=mix(.18,.68,edge)*near_coverage*(1.-coverage*.83);
  result+=vec3(1.,.94,.82)*((photo.r-.5)*relief*.33);
  NORMAL=layered_normal(VERTEX,NORMAL,p,photo.gb*2.-1.,relief);
+ float rough=mix(.94-.1*repair-.058*core,.99,edge);
+ float spec=mix(.23,.10,edge);
+ if(orom_after_rain_preview){
+  float allowed=(1.-smoothstep(w-.55,w-.18,ax))*(1.-clamp(coverage,0.,1.));
+  float film=rain_paving_film(allowed,mid.g,land.g,mid.r);
+  result*=mix(1.,.54,film);
+  rough=mix(rough,.30,film);
+  spec=mix(spec,.46,film);
+ }
  ALBEDO=work_color(clamp(result,vec3(.05),vec3(.9)));
- ROUGHNESS=mix(.94-.1*repair-.058*core,.99,edge);
- float spec = mix(.23,.10,edge);
+ ROUGHNESS=rough;
  SPECULAR=spec;
  dielectric_f0=0.16 * spec * spec;
 }
