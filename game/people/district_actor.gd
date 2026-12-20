@@ -52,13 +52,16 @@ func update_art(near:bool)->bool:
 	var next:=sc.instantiate() as Node3D
 	var mesh0:MeshInstance3D=next.find_children("*","MeshInstance3D",true,false)[0]
 	var ap:AnimationPlayer=next.find_children("*","AnimationPlayer",true,false)[0]
-	if body_art:remove_child(body_art);body_art.free()
+	if body_art:
+		var old:=body_art;old.hide();Art.detach_rig_mesh(old);old.queue_free()
 	body_art=next;mesh=mesh0;anim=ap;is_near=near;current_clip=""
 	Art.tint(mesh,person)
 	var s:=Art.adult_scale(person);body_art.scale=Vector3.ONE*s;body_art.rotation.y=y_face
 	add_child(body_art);ap.callback_mode_process=AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
 	_play(false);ap.advance(phase*.73)
 	return true
+func _exit_tree()->void:
+	if is_instance_valid(body_art):Art.detach_rig_mesh(body_art)
 func _play(moving:bool)->void:
 	if not anim:return
 	var clip:="walk" if moving else "idle"

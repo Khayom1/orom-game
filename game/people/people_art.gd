@@ -5,6 +5,22 @@ const ROOT:="res://game/people/rigs/"
 var pool:={}
 var pending:={}
 var source:={}
+static func detach_rig_mesh(old:Node3D)->void:
+	# Drop the renderer instance's base while the source mesh and its override
+	# materials are *still alive*. Releasing Node + shader overrides together
+	# on one frame leaves stale renderer dependencies on GLES and headless.
+	for n:MeshInstance3D in old.find_children("*","MeshInstance3D",true,false):
+		if not n.mesh:continue
+		var previous:Mesh=n.mesh
+		var pins:Array[Material]=[]
+		for i in n.get_surface_override_material_count():
+			var m:=n.get_surface_override_material(i)
+			if m:pins.append(m)
+		n.mesh=null
+		# Godot 4.6 lazily flushes changed geometry dependencies before
+		# render. Retain old mesh/material resources through queued deletion.
+		n.set_meta(&"_retiring_mesh",previous)
+		n.set_meta(&"_retiring_materials",pins)
 func get_scene(key:String, near:bool)->PackedScene:
 	var path:=ROOT+key+("_LOD0.scn" if near else "_LOD1.scn")
 	if pool.has(path):return pool[path]

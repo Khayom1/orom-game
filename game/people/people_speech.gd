@@ -38,7 +38,10 @@ func _release()->void:
 	current_id=""
 	if is_instance_valid(session) and is_instance_valid(session.visit_controls):
 		var c:Control=session.visit_controls
-		if c.context_action==ACTION:c.context_action=&"";c.context_label="";c.queue_redraw()
+		if c.context_action==ACTION:
+			c.context_action=&"";c.context_label=""
+			if str(c.get_meta(&"qualified_context_identity","")).begins_with("person:"):c.remove_meta(&"qualified_context_identity")
+			c.queue_redraw()
 func _available()->bool:
 	var c:Control=session.visit_controls
 	return c.enabled and c.hud_visible and not c.menu_open and not c.phone_focus and not c.vehicle_mode and not session._app_paused and session._app_focused and player.enabled and (not is_instance_valid(session.handset) or not session.handset.is_out()) and (not is_instance_valid(session.district_map) or not session.district_map.is_large_open())
@@ -70,10 +73,17 @@ func poll()->void:
 	var c:Control=session.visit_controls
 	if c.context_action in [&"",ACTION]:
 		var nearest:=_nearest(2.35,true)
+		# A passer-by cannot keep a shop ledger, public drop box or till from
+		# advertising its own action simply by standing beside it.
+		var shop:Node=director.get_parent()
+		if not nearest.is_empty() and is_instance_valid(shop) and shop.has_method("_reachable_desk") and shop._can_use_desk() and shop._reachable_desk()!=&"":
+			_release();return
 		if nearest.is_empty():_release()
 		else:
 			var change:bool=c.context_action!=ACTION or nearest!=current_id;current_id=nearest
-			if change:c.context_action=ACTION;c.context_label="Суҳбат";c.context_icon="hand";c.queue_redraw()
+			if change:
+				c.context_action=ACTION;c.context_label="Суҳбат";c.context_icon="hand"
+				c.set_meta(&"qualified_context_identity","person:"+nearest);c.queue_redraw()
 	else:current_id=""
 	if snooze>0. or audio.playing:return
 	var nearest:=_nearest(8.5,false)
