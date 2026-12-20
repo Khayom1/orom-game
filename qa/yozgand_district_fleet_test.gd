@@ -34,6 +34,9 @@ func run()->void:
 		quit(2)
 		return
 	var f:Node3D=s.fleet
+	# This branch preserves the approved artwork, before optional custom optics.
+	ok(FileAccess.get_sha256("res://assets/yozgand_fleet/corolla_lod1.orom")=="a5bde75e39964ac10054ad6069bbcf5d26ff729af50b8dd294199e7a0f2f08a0","approved Corolla near asset unchanged")
+	ok(FileAccess.get_sha256("res://assets/yozgand_fleet/corolla_lod2.orom")=="c3cbea0be41a1d64b73b0e78a665e659095fa685e640d3ec37dbde7feb758e6b","approved Corolla far asset unchanged")
 	ok(f.parking_ready and f.cars.size()==4 and f.failures.is_empty(),"four mixed-fleet bodies: "+str(f.failures))
 	var tallies:Dictionary={}
 	var ids:Dictionary={}
@@ -91,12 +94,12 @@ func run()->void:
 			if seat==0:
 				ok(beam!=null and beam.visible and not beam.shadow_enabled and beam.spot_range>=18.,"driver HUD enables shadowless headlight "+id)
 				if car.model_key=="toyota_corolla_s_2012":
-					ok(corolla_glowing_emitters(car)==2,"authored lamps respond to driver HUD "+id)
+					ok(corolla_glowing_emitters(car)==0,"approved shell stays free of unapproved optics "+id)
 					ok(is_instance_valid(beam) and beam.spot_range==36.0 and beam.spot_angle==23.0 and beam.rotation.x<0.0,"Corolla uses a narrower down-aimed shadowless road beam "+id)
 					car.far_visual(true)
-					ok(corolla_glowing_emitters(car)==2,"headlamp state survives far LOD "+id)
+					ok(is_instance_valid(beam) and beam.visible,"road illumination survives far LOD "+id)
 					car.far_visual(false)
-					ok(corolla_glowing_emitters(car)==2,"headlamp state survives near LOD "+id)
+					ok(is_instance_valid(beam) and beam.visible,"road illumination survives near LOD "+id)
 					for other:RigidBody3D in cars:
 						if other!=car and other.model_key=="toyota_corolla_s_2012":
 							ok(corolla_glowing_emitters(other)==0,"shared Corolla geometry keeps separate headlamp state")

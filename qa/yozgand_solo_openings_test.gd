@@ -26,7 +26,7 @@ func run()->void:
 	await frames(5);game=current_scene
 	if not check(await title_button("SoloButton") and await mount(),"stock Solo title touch mounts"):await finish();return
 	openings=s.solo_openings;actor=s.visitor
-	if not check(is_instance_valid(openings) and openings.leaves.size()==4,"mounted original doors 121/122/123 and real left casement 121"):await finish();return
+	if not check(is_instance_valid(openings) and openings.leaves.size()>=5,"mounted original three entry doors, native casement and kitchen"):await finish();return
 	for id in [0,1]:
 		var row:Dictionary=openings.leaves[id]
 		var b:=row.body as AnimatableBody3D

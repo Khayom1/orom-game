@@ -18,6 +18,8 @@ var prop_aimed:=false
 var _prop_taps:Dictionary={}
 var _market_touch_owner:=-1
 var _market_touch_label:=""
+var opening_target_token := -1
+var _opening_taps:Dictionary={}
 
 func set_prop_hud(available:bool,equipped:bool,ready:bool,count:int,reloading:bool,aimed:bool,can_punch:bool=false)->void:
 	if prop_available==available and prop_equipped==equipped and prop_ready==ready and prop_charges==count and prop_reloading==reloading and prop_aimed==aimed and punch_available==can_punch:return
@@ -91,6 +93,10 @@ func _begin_action(action: StringName, owner: int) -> void:
 		return
 	# A tap must end on its own icon. An incoming drag or Android cancellation
 	# cannot accidentally equip/use it. No keyboard/global automatic equip.
+	if action==&"context" and context_action==&"district_opening" and owner!=-3:
+		_opening_taps[owner]=opening_target_token
+		_prop_taps[owner]=&"context"
+		return
 	if action in [&"solo_punch",&"prop_icon",&"prop_use",&"prop_aim",&"prop_refill",&"swim_depth",&"crouch_walk"]:
 		_prop_taps[owner]=action
 		return
@@ -107,15 +113,19 @@ func _release_finger(index:int,canceled:bool=false)->void:
 	if market_tap:_clear_market_touch()
 	var action:StringName=_prop_taps.get(index,&"")
 	_prop_taps.erase(index)
+	var target:int=_opening_taps.get(index,-1)
+	_opening_taps.erase(index)
 	super._release_finger(index,canceled)
 	if market_tap and not canceled and enabled and hud_visible and not menu_open and not vehicle_mode and not phone_focus and not _app_paused and _app_focused:
 		if context_action==MARKET_CONTEXT and context_label==market_label and not market_label.is_empty():_activate(&"context")
+	if action==&"context" and (context_action!=&"district_opening" or target<0 or target!=opening_target_token):return
 	if not canceled and not action.is_empty() and enabled and hud_visible and not menu_open and action_centers().has(action):
 		_activate(action)
 
 func reset_input()->void:
 	_clear_market_touch()
 	_prop_taps.clear()
+	_opening_taps.clear()
 	super.reset_input()
 
 func set_solo_crouch_hud(wet:bool,low:bool,blocked:bool)->void:
@@ -186,6 +196,16 @@ func _draw_icon(action: StringName, c: Vector2, s: float, ink: Color) -> void:
 				draw_line(c+direction*6*s,c+direction*15*s,ink,2*s,true)
 			draw_circle(c,2*s,Color("#ffe4a5") if prop_aimed else ink)
 			return
+	if action==&"context" and context_action==&"district_opening":
+		if context_icon=="window_opening":
+			_path(c,s,ink,[Vector2(-13,-11),Vector2(13,-11),Vector2(13,11),Vector2(-13,11),Vector2(-13,-11)])
+			draw_line(c+Vector2(0,-10)*s,c+Vector2(0,10)*s,ink,2*s,true)
+			draw_line(c+Vector2(-12,0)*s,c+Vector2(12,0)*s,ink,2*s,true)
+		else:
+			_path(c,s,ink,[Vector2(-12,12),Vector2(-12,-13),Vector2(12,-13),Vector2(12,12)])
+			_path(c,s,ink,[Vector2(-12,-12),Vector2(3,-8),Vector2(3,15),Vector2(-12,12)])
+			draw_circle(c+Vector2(-1,3)*s,1.8*s,ink)
+		return
 	if action==&"context" and context_icon=="vehicle_door":
 		var body:=PackedVector2Array([c+Vector2(-14,13)*s,c+Vector2(-14,-4)*s,c+Vector2(-7,-14)*s,c+Vector2(9,-14)*s,c+Vector2(15,-4)*s,c+Vector2(15,13)*s,c+Vector2(-14,13)*s])
 		draw_polyline(body,ink,2.2*s,true)
@@ -285,7 +305,7 @@ func _draw() -> void:
 			var at:Vector2=market_caption.at+Vector2(0.,i*market_caption.line_h)
 			draw_string_outline(market_caption.font,at,market_caption.lines[i],HORIZONTAL_ALIGNMENT_RIGHT,market_caption.width,market_caption.px,3,Color("152520"))
 			draw_string(market_caption.font,at,market_caption.lines[i],HORIZONTAL_ALIGNMENT_RIGHT,market_caption.width,market_caption.px,Color("fff3ce"))
-	if enabled and hud_visible and (context_icon=="vehicle_door" or context_action==&"district_opening") and not context_label.is_empty() and not vehicle_mode:
+	if enabled and hud_visible and context_icon=="vehicle_door" and not context_label.is_empty() and not vehicle_mode:
 		var centers:=action_centers()
 		if centers.has(&"context"):
 			var at:Vector2=centers[&"context"]

@@ -1,5 +1,6 @@
 extends Node
-## Three native entry leaves and one casement. No physics tick on idle leaves;
+## Original hinged entry leaves, courtyard casement, and fitted kitchen slider.
+## No physics tick on idle leaves;
 ## native house streaming removes distant bodies. This controller only exists in Solo.
 # Address, original leaf, original hull, hinge pivot, end rotation, optional
 # per-asset fitting along the authored open leaf axis (local Z).
@@ -86,6 +87,48 @@ func setup(host:CanvasLayer)->void:
 			"closed":closed,"opened":opened,"goal_open":false,"moving":false,"blocked":false,"stream_paused":false,
 			"blocked_player_foot":Vector3.INF,"retry_closed_opening":false})
 
+	_register_kitchen(homes.houses.get(130) as Node3D)
+	for row:Dictionary in preload("res://game/yozgand/props/shop_windows.gd").install(host.world):
+		row["blocked_player_foot"]=Vector3.INF
+		row["retry_closed_opening"]=false
+		leaves.append(row)
+
+func _register_kitchen(house:Node3D)->void:
+	# The real #130 asset already owns the front, metal pull and corresponding
+	# blocker. Its authored default is open. Keep that single render/physics pair;
+	# never add a second screen or place anything in neighboring thresholds.
+	if not house or not house.has_method("_slide"):return
+	var body:=house.get_node_or_null("SlideRail") as AnimatableBody3D
+	var shape:=house.get_node_or_null("SlideRail/LeafCollider") as CollisionShape3D
+	var mesh:=house.get_node_or_null("Visuals/slider") as Node3D
+	if not body or not mesh or not shape or not shape.shape is BoxShape3D:return
+	var sweep:=BoxShape3D.new()
+	var query:=PhysicsShapeQueryParameters3D.new();query.shape=sweep;query.margin=.025
+	query.collision_mask=2|4|8|16
+	leaves.append({"address":130,"slider":true,"window":false,"body":body,"shape":shape,"query":query,
+		"closed":house.CLOSED_X,"opened":house.OPEN_X,"goal_open":true,"moving":false,"blocked":false,"stream_paused":false,
+		"blocked_player_foot":Vector3.INF,"retry_closed_opening":false})
+
+func _advance_slide(row:Dictionary,dt:float)->void:
+	var b:AnimatableBody3D=row.body
+	var h:=b.get_parent_node_3d()
+	var left:float=b.position.x
+	var goal:float=row.opened if row.goal_open else row.closed
+	var right:=move_toward(left,goal,2.65*minf(dt,.05))
+	# The union of the start and end boxes is the EXACT swept volume for a
+	# nonrotating rail, including every intermediate point at low frame rate.
+	var query:PhysicsShapeQueryParameters3D=row.query
+	var col:=row.shape as CollisionShape3D
+	var actual:Vector3=(col.shape as BoxShape3D).size
+	(query.shape as BoxShape3D).size=actual+Vector3(absf(right-left),0,0)
+	var swept:=b.transform*col.transform
+	swept.origin.x+=(right-left)*.5
+	query.transform=h.global_transform*swept
+	if not b.get_world_3d().direct_space_state.intersect_shape(query,1).is_empty():
+		row.blocked=true;row.moving=false;return
+	h._slide(right)
+	row.moving=not is_equal_approx(right,goal)
+
 func _window_rails(body:Node3D,s:Vector3)->void:
 	var out:=SurfaceTool.new();out.begin(Mesh.PRIMITIVE_TRIANGLES)
 	for part:Array in [[Vector3(s.x*.5,-s.y*.5+.017,0),Vector3(s.x,.034,.035)],
@@ -119,8 +162,8 @@ func _nearest()->int:
 		# edge-on; the reachable jamb-side part must work from the front too.
 		if origin.distance_squared_to(shape.global_position)>9.:continue
 		var size:Vector3=(shape.shape as BoxShape3D).size
-		var axis:Vector3=Vector3.RIGHT*size.x if row.window else Vector3.BACK*size.z
-		for fraction in ([0.,.39,-.39,.515,-.515] if row.window else [0.,.39,-.39]):
+		var axis:Vector3=Vector3.RIGHT*size.x if (row.window or row.get("slider",false)) else Vector3.BACK*size.z
+		for fraction in ([0.,.39,-.39,.515,-.515] if row.window else ([0.,.39,-.39,.496,-.496] if row.get("slider",false) else [0.,.39,-.39])):
 			var point:=shape.to_global(axis*float(fraction))
 			var d:=origin.distance_squared_to(point)
 			if d>=best:continue
@@ -141,8 +184,9 @@ func refresh(delta:float)->void:
 	_refresh_time=.10
 	var c=session.visit_controls
 	if c.context_action not in [&"",ACTION]:
-		candidate=-1;return # higher priority seats and other native actions retain the prompt
+		candidate=-1;c.opening_target_token=-1;return # higher priority seats and other native actions retain the prompt
 	candidate=_nearest()
+	c.opening_target_token=candidate
 	var action:=ACTION if candidate>=0 else &""
 	var label:=""
 	if candidate>=0:
@@ -154,8 +198,9 @@ func refresh(delta:float)->void:
 			label=kind+(": идомаи кушодан" if r.goal_open else ": идомаи пӯшидан")
 		else:
 			label=kind+(": пӯшидан" if r.goal_open else ": кушодан")
-	if c.context_action==action and c.context_label==label:return
-	c.context_action=action;c.context_label=label;c.context_icon="hand";c.queue_redraw()
+	var icon:="hand" if candidate<0 else ("window_opening" if leaves[candidate].window else "house_opening")
+	if c.context_action==action and c.context_label==label and c.context_icon==icon:return
+	c.context_action=action;c.context_label=label;c.context_icon=icon;c.queue_redraw()
 
 func input_action(action:StringName)->bool:
 	if action!=ACTION:return false
@@ -185,6 +230,10 @@ func _physics_process(delta:float)->void:
 			# while out of coverage or automatically swing on return.
 			row.stream_paused=true
 			row.moving=false;_busy.remove_at(j);continue
+		if row.get("slider",false):
+			_advance_slide(row,delta)
+			if not row.moving:_busy.remove_at(j)
+			continue
 		var target:float=row.opened if row.goal_open else row.closed
 		var next:=move_toward(body.rotation.y,target,deg_to_rad(SPEED)*minf(delta,.05))
 		var angle:=body.rotation.y
