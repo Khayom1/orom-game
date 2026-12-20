@@ -61,13 +61,25 @@ def tile(index):
     layer = Image.new("RGBA", (CELL*SAMPLE, CELL*SAMPLE))
     draw = ImageDraw.Draw(layer)
     dark, light = PALETTES[index]
-    for i in range(8):
-        angle = i*2*pi/8+rng.uniform(-.27,.27)
-        u, v = cos(angle), sin(angle)
-        ox, oy = 64+u*8+rng.uniform(-7,7), 68+v*7+rng.uniform(-8,8)
-        sprig(draw,rng,ox,oy,angle,rng.uniform(34,46),dark,light,.93 if index%2 else 1.12)
-    # One shorter top spray and spaces in the lower crown.
-    sprig(draw,rng,57,63,-1.27,31,dark,light,1.05)
+    # Crown sprays share a curved woody rachis. Eight radial stamps had
+    # an implausible empty hub and almost identical daisy-shaped tufts.
+    # Existing atlas cells and gutters are retained at every mip.
+    lean = [-5, 7, -3, 9][index]
+    def stem(t):
+        return (58 + lean*t + 16*sin(t*2.6), 120 - 107*t)
+    draw.line([point(*stem(j/18)) for j in range(19)], fill=(97,88,53,255),width=2*SAMPLE)
+    for i in range(5):
+        t=.19+i*.145
+        for side in (-1,1):
+            x,y=stem(t+(0.025 if side>0 else 0))
+            length=(43-10*t+rng.uniform(-2,3))*(1-.07*(index%2))
+            angle=(-.45-.50*t if side>0 else -pi+.39+.50*t) + rng.uniform(-.14,.12)
+            # Leaf colors track the branch, not a speckled per-pixel tint.
+            depth=.84 if (i+int(side>0))%3==0 else 1.
+            palate=tuple(round(v*depth) for v in dark)
+            sprig(draw,rng,x,y,angle,length,palate,light,1.10 if i==0 else .96)
+    x,y=stem(.74)
+    sprig(draw,rng,x,y,-1.46,22,dark,light,.90)
     return layer.resize((CELL,CELL), Image.Resampling.LANCZOS)
 
 

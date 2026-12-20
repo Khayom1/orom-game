@@ -1,0 +1,168 @@
+{
+  "bazaar": {
+    "before": {
+      "draw": 136,
+      "fov": 61.0,
+      "gpu": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "key": "bazaar",
+      "msaa": 0,
+      "pixels": "(1280, 720)",
+      "pose": "[X: (-0.702338, 0.0, 0.711844), Y: (0.030498, 0.999082, 0.030091), Z: (-0.71119, 0.042844, -0.701693), O: (2861.954, 15.22667, 5566.355)]",
+      "primitives": 100371,
+      "quality": 2,
+      "renderer": "gl_compatibility",
+      "scale": 1.0,
+      "source": "stock menu Solo",
+      "workers": [
+        "seller",
+        "panj_grocery_clerk",
+        "panj_pharmacy_assistant"
+      ]
+    },
+    "after": {
+      "draw": 137,
+      "fov": 61.0,
+      "gpu": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "key": "bazaar",
+      "msaa": 0,
+      "pixels": "(1280, 720)",
+      "pose": "[X: (-0.702338, 0.0, 0.711844), Y: (0.030498, 0.999082, 0.030091), Z: (-0.71119, 0.042844, -0.701693), O: (2861.954, 15.22667, 5566.355)]",
+      "primitives": 97577,
+      "quality": 2,
+      "renderer": "gl_compatibility",
+      "scale": 1.0,
+      "source": "stock menu Solo",
+      "workers": [
+        "seller",
+        "panj_grocery_clerk",
+        "panj_pharmacy_assistant"
+      ]
+    },
+    "face_readout": {
+      "before": {
+        "scene_relative_luma_p10": 0.02226,
+        "scene_relative_luma_p90": 0.23695,
+        "p90_p10_ratio_with_0.05_floor": 3.971
+      },
+      "after": {
+        "scene_relative_luma_p10": 0.00626,
+        "scene_relative_luma_p90": 0.22454,
+        "p90_p10_ratio_with_0.05_floor": 4.88
+      }
+    }
+  },
+  "plaza": {
+    "before": {
+      "draw": 134,
+      "fov": 61.0,
+      "gpu": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "key": "plaza",
+      "msaa": 0,
+      "pixels": "(1280, 720)",
+      "pose": "[X: (-0.962736, 0.0, 0.270442), Y: (0.004576, 0.999857, 0.016289), Z: (-0.270403, 0.016919, -0.962599), O: (2860.753, 15.24667, 5558.079)]",
+      "primitives": 136363,
+      "quality": 2,
+      "renderer": "gl_compatibility",
+      "scale": 1.0,
+      "source": "stock menu Solo",
+      "workers": [
+        "seller"
+      ]
+    },
+    "after": {
+      "draw": 135,
+      "fov": 61.0,
+      "gpu": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "key": "plaza",
+      "msaa": 0,
+      "pixels": "(1280, 720)",
+      "pose": "[X: (-0.962736, 0.0, 0.270442), Y: (0.004576, 0.999857, 0.016289), Z: (-0.270403, 0.016919, -0.962599), O: (2860.753, 15.24667, 5558.079)]",
+      "primitives": 129369,
+      "quality": 2,
+      "renderer": "gl_compatibility",
+      "scale": 1.0,
+      "source": "stock menu Solo",
+      "workers": [
+        "seller"
+      ]
+    }
+  },
+  "school": {
+    "before": {
+      "draw": 168,
+      "fov": 61.0,
+      "gpu": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "key": "school",
+      "msaa": 0,
+      "pixels": "(1280, 720)",
+      "pose": "[X: (0.704795, 0.0, 0.709412), Y: (-0.000453, 1.0, 0.00045), Z: (-0.709411, -0.000639, 0.704794), O: (2874.196, 15.24667, 5563.156)]",
+      "primitives": 144553,
+      "quality": 2,
+      "renderer": "gl_compatibility",
+      "scale": 1.0,
+      "source": "stock menu Solo",
+      "workers": [
+        "seller",
+        "panj_grocery_clerk",
+        "panj_pharmacy_assistant",
+        "panj_hospital_orderly"
+      ]
+    },
+    "after": {
+      "draw": 168,
+      "fov": 61.0,
+      "gpu": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "key": "school",
+      "msaa": 0,
+      "pixels": "(1280, 720)",
+      "pose": "[X: (0.704795, 0.0, 0.709412), Y: (-0.000453, 1.0, 0.00045), Z: (-0.709411, -0.000639, 0.704794), O: (2874.196, 15.24667, 5563.156)]",
+      "primitives": 136153,
+      "quality": 2,
+      "renderer": "gl_compatibility",
+      "scale": 1.0,
+      "source": "stock menu Solo",
+      "workers": [
+        "seller",
+        "panj_grocery_clerk",
+        "panj_pharmacy_assistant",
+        "panj_hospital_orderly"
+      ]
+    }
+  },
+  "shelter": {
+    "before": {
+      "draw": 105,
+      "fov": 61.0,
+      "gpu": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "key": "shelter",
+      "msaa": 0,
+      "pixels": "(1280, 720)",
+      "pose": "[X: (-0.815466, 0.0, -0.578806), Y: (0.019074, 0.999457, -0.026872), Z: (0.578491, -0.032953, -0.815023), O: (2846.477, 15.23667, 5562.554)]",
+      "primitives": 82661,
+      "quality": 2,
+      "renderer": "gl_compatibility",
+      "scale": 1.0,
+      "source": "stock menu Solo",
+      "workers": [
+        "seller"
+      ]
+    },
+    "after": {
+      "draw": 105,
+      "fov": 61.0,
+      "gpu": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "key": "shelter",
+      "msaa": 0,
+      "pixels": "(1280, 720)",
+      "pose": "[X: (-0.815466, 0.0, -0.578806), Y: (0.019074, 0.999457, -0.026872), Z: (0.578491, -0.032953, -0.815023), O: (2846.477, 15.23667, 5562.554)]",
+      "primitives": 77045,
+      "quality": 2,
+      "renderer": "gl_compatibility",
+      "scale": 1.0,
+      "source": "stock menu Solo",
+      "workers": [
+        "seller"
+      ]
+    }
+  }
+}
