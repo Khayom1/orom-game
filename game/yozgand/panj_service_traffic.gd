@@ -52,7 +52,8 @@ func _crossings()->PackedFloat32Array:
 
 func _physics_process(dt:float)->void:
 	if not is_instance_valid(guide) or not is_instance_valid(guide.visit) or not guide.visit.active():return
-	if guide.visit._app_paused or not guide.visit._app_focused or guide.visit.visit_controls.menu_open:return
+	if guide.visit._app_paused or not guide.visit._app_focused:return
+	if guide.visit.visit_controls.menu_open and not guide.has_method("shared_service_clock"):return
 	_scan-=dt
 	if _scan<=0.:
 		_scan=.32 if _in_range else .70
@@ -64,6 +65,7 @@ func _poll()->void:
 	if not is_instance_valid(guide.town) or not guide.town.built or guide.visit.fleet.visual==null:return
 	var pos:Vector3=guide.visit.visitor.global_position
 	var d:float=pos.distance_squared_to(guide.town.to_global(guide.CENTRE))
+	if guide.has_method("nearest_interest2"):d=guide.nearest_interest2(guide.town.to_global(guide.CENTRE))
 	if d>UNLOAD_RADIUS*UNLOAD_RADIUS:
 		for key:StringName in cars.keys():
 			# A partial departed run is not marked complete. Its offscreen
@@ -80,7 +82,8 @@ func _poll()->void:
 	for key:StringName in cars.keys():
 		var car:RefCounted=cars[key]
 		var gap:float=pos.distance_squared_to(car.body.global_position)
-		if car.complete and (gap>70.*70. or gap>19.*19. and not _seen(car.body.global_position)):
+		var visible_to_any:float=guide.nearest_interest2(car.body.global_position) if guide.has_method("nearest_interest2") else gap
+		if car.complete and (visible_to_any>70.*70. or visible_to_any>19.*19. and not _seen(car.body.global_position)):
 			trips[key]=car.departure
 			car.release();cars.erase(key);continue
 		if car.near_model and gap<FAR_LOD*FAR_LOD:incumbent=key
@@ -117,6 +120,8 @@ func live_snapshot()->Array:
 		if cars.has(role):out.append(cars[role].snapshot())
 	return out
 
-func _exit_tree()->void:
+func clear_services()->void:
 	for key:StringName in cars:cars[key].release()
-	cars.clear()
+	cars.clear();_in_range=false
+
+func _exit_tree()->void:clear_services()

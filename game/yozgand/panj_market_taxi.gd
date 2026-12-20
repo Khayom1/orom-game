@@ -2,7 +2,7 @@ extends Node
 ## One civilian taxi in Solo. Real routes are the two authored public carriageways,
 ## not the bazaar's pedestrian spine. No changes to playable vehicles, HUD, seats,
 ## district time, networking, payment or saves.
-const Rural:=preload("res://game/rural_layout.gd")
+const PublicLoop:=preload("res://game/yozgand/panj_public_loop.gd")
 const Day:=preload("res://game/yozgand/market_day.gd")
 const Driver:=preload("res://game/character_visual.gd")
 const ServiceTraffic := preload("res://game/yozgand/panj_service_traffic.gd")
@@ -64,33 +64,16 @@ func setup(s:CanvasLayer,day:RefCounted)->void:
 	village.name="WestSharedTaxi"
 	add_child(village)
 	village.setup(visit,clock)
+	var ride:=preload("res://game/yozgand/solo_shared_ride.gd").new()
+	ride.name="SoloSharedTaxiRide";add_child(ride);ride.setup(visit,self,village)
+	visit.taxi_ride=ride
 
 func _build_path()->void:
-	var east:Array=Rural.CHASHMASOR_STREETS[1].points
-	var west:Array=Rural.CHASHMASOR_STREETS[0].points
-	# Start at the east stand; circle via the south junction, return via the north.
-	# Rounded corners stay within the asphalt strip, not a U-turn on a footpath.
-	var knots:=PackedVector3Array()
-	for i in range(5,east.size()):knots.append(east[i]-town.LEGACY_ARRIVAL)
-	for i in range(west.size()-2,-1,-1):knots.append(west[i]-town.LEGACY_ARRIVAL)
-	for i in range(1,5):knots.append(east[i]-town.LEGACY_ARRIVAL)
-	for _pass in 2:
-		var next:=PackedVector3Array()
-		for i in knots.size():
-			var a:=knots[i];var b:=knots[(i+1)%knots.size()]
-			next.append(a.lerp(b,.24));next.append(a.lerp(b,.76))
-		knots=next
-	road.bake_interval=.28
-	for p:Vector3 in knots:road.add_point(p)
-	road.add_point(knots[0])
-	loop_length=road.get_baked_length()
+	road=PublicLoop.build(town);loop_length=road.get_baked_length()
 	second_stop=road.get_closest_offset(Vector3(-13.05,0,-34.5))
 
 func _pose(s:float)->Transform3D:
-	var a:=road.sample_baked(fposmod(s,loop_length))
-	var back:=road.sample_baked(fposmod(s-.58,loop_length))
-	var ahead:=road.sample_baked(fposmod(s+.58,loop_length))
-	return town.global_transform*Transform3D(Basis.looking_at((ahead-back).normalized(),Vector3.UP),a+Vector3.UP*.025)
+	return PublicLoop.pose(town,road,loop_length,s)
 
 func _clear(pose:Transform3D)->bool:
 	_probe.transform=Transform3D(pose.basis,pose*HULL_UP)
@@ -186,7 +169,7 @@ func _mount(w:Vector2i)->void:
 	body.collision_layer=16;body.collision_mask=0
 	town.add_child(body);body.global_transform=pose
 	body.set_meta(&"impact_material",&"metal")
-	preload("res://game/yozgand/panj_service_car.gd").attach_grounding(body,.047)
+	preload("res://game/yozgand/panj_service_skin.gd").attach_grounding(body,.047)
 	var c:=CollisionShape3D.new();c.name="TaxiBody";c.shape=_hull;c.position=HULL_UP;body.add_child(c)
 	_probe.exclude=[body.get_rid()]
 	if not _set_model(visit.visitor.global_position.distance_to(body.global_position)<19.):

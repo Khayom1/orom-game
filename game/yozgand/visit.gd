@@ -34,6 +34,7 @@ var waypoint_panel: PanelContainer
 var navigation_button: Button
 var start_button: Button
 var drive_button: Button
+var taxi_ride:Node
 var visit_drive: Node
 var _queued_drive := false
 var _app_paused := false
@@ -722,6 +723,7 @@ func _suspend_main_world() -> void:
 
 func _action(action: StringName) -> void:
 	if is_instance_valid(district_map) and district_map.is_large_open():return
+	if is_instance_valid(taxi_ride) and taxi_ride.input_action(action):return
 	if action==&"crouch_walk":
 		if not visit_controls.menu_open and not visit_controls.vehicle_mode and (not is_instance_valid(handset) or not handset.is_out()):visitor.toggle_crouch_walk()
 		return

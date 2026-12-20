@@ -20,6 +20,8 @@ var _market_touch_owner:=-1
 var _market_touch_label:=""
 var opening_target_token := -1
 var _opening_taps:Dictionary={}
+var _context_press_kind:=&""
+var _context_press_identity := ""
 
 func set_prop_hud(available:bool,equipped:bool,ready:bool,count:int,reloading:bool,aimed:bool,can_punch:bool=false)->void:
 	if prop_available==available and prop_equipped==equipped and prop_ready==ready and prop_charges==count and prop_reloading==reloading and prop_aimed==aimed and punch_available==can_punch:return
@@ -79,13 +81,32 @@ func _review_market_touch(event: InputEvent) -> void:
 func _clear_market_touch()->void:
 	_market_touch_owner=-1
 	_market_touch_label=""
+	_context_press_kind=&""
+	_context_press_identity=""
+
+func _context_identity(kind:StringName)->String:
+	if kind==MARKET_CONTEXT:return "" # Existing docket identifies the operation by its caption.
+	return str(get_meta("qualified_context_identity",""))
+
+func _qualified_context(kind:StringName,label_text:String,identity:String)->bool:
+	match kind:
+		&"district_people_talk":return not label_text.is_empty() and identity.begins_with("person:") and identity.length()>7
+		&"talk":return not label_text.is_empty() and identity.begins_with("room-person:") and identity.length()>12
+		&"solo_shared_taxi_board":
+			var body:=identity.trim_prefix("taxi:")
+			return identity.begins_with("taxi:") and body.is_valid_int() and body.to_int()>0
+		MARKET_CONTEXT:return not label_text.is_empty()
+	return false
 
 func _begin_action(action: StringName, owner: int) -> void:
-	if action==&"context" and context_action==MARKET_CONTEXT and owner>=0:
+	if action==&"context" and context_action in [MARKET_CONTEXT,&"talk",&"district_people_talk",&"solo_shared_taxi_board"] and owner>=0:
 		# Capture the shown action, never transact on Android finger-down.
-		if _market_touch_owner<0:
+		var identity:=_context_identity(context_action)
+		if _market_touch_owner<0 and _qualified_context(context_action,context_label,identity):
+			_context_press_identity=identity
 			_market_touch_owner=owner
 			_market_touch_label=context_label
+			_context_press_kind=context_action
 		return
 	# The parent input router already owns this finger until up/cancel.
 	# A hold is sampled by the chassis; it is not a toggle or an action event.
@@ -110,6 +131,8 @@ func _begin_action(action: StringName, owner: int) -> void:
 func _release_finger(index:int,canceled:bool=false)->void:
 	var market_tap:=index>=0 and index==_market_touch_owner
 	var market_label:=_market_touch_label
+	var captured_kind:=_context_press_kind
+	var captured_identity:=_context_press_identity
 	if market_tap:_clear_market_touch()
 	var action:StringName=_prop_taps.get(index,&"")
 	_prop_taps.erase(index)
@@ -117,7 +140,7 @@ func _release_finger(index:int,canceled:bool=false)->void:
 	_opening_taps.erase(index)
 	super._release_finger(index,canceled)
 	if market_tap and not canceled and enabled and hud_visible and not menu_open and not vehicle_mode and not phone_focus and not _app_paused and _app_focused:
-		if context_action==MARKET_CONTEXT and context_label==market_label and not market_label.is_empty():_activate(&"context")
+		if context_action==captured_kind and context_label==market_label and _context_identity(context_action)==captured_identity and _qualified_context(captured_kind,market_label,captured_identity):_activate(&"context")
 	if action==&"context" and (context_action!=&"district_opening" or target<0 or target!=opening_target_token):return
 	if not canceled and not action.is_empty() and enabled and hud_visible and not menu_open and action_centers().has(action):
 		_activate(action)
