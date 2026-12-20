@@ -14,6 +14,8 @@ uniform vec3 sun_position = vec3(.42,.75,.5);
 uniform float cloud_strength=.54;
 uniform float sun_strength=.46;
 uniform bool clear_day=false;
+// Only the district clock sets this; all stock day/night and art presets remain exact.
+uniform float clock_sky_bridge=0.0;
 // Single, world-fixed angular lookup from a raycast through the historical 60 m DEM.
 // Only inside the measured clear-day ridge tint; no fake geometry or new peaks.
 uniform bool ultra_ridge_relief=false;
@@ -106,30 +108,41 @@ vec3 twilight_atmosphere(vec3 ray, bool background_pass) {
 	return c;
 }
 
-// Reuse the authored DEM silhouette used by the day sky. The ridge is a
-// background occlusion only at twilight; leave cubemap light and reflections
-// exactly as they were. Lower contrast at night avoids a fake glowing edge.
-vec3 twilight_ridges(vec3 c, vec3 ray){
-	float elevation=atan(ray.y,length(ray.xz));
-	float u=atan(ray.x,-ray.z)/6.2831853+.5;
-	vec3 profile=texture(valley_horizon,vec2(u,.5)).rgb*.18;
-	vec3 presence=step(vec3(.001),profile)*smoothstep(-.062,-.009,elevation);
-	vec3 masks=(vec3(1.)-smoothstep(profile-vec3(.0016),profile+vec3(.0016),vec3(elevation)))*presence;
-	float loss=max(masks.r*.34,max(masks.g*.25,masks.b*.15));
-	float contrast=cloud_strength>.01 ? 1. : .82;
-	return c*(1.-loss*contrast);
+// In the short clock hand-off, the body of the sky uses one shared gradient.
+// There is still one cloud family and at most one skyline lookup per pixel.
+// The real ridge silhouette remains present even at the exact midpoint.
+vec3 clock_bridge_sky(vec3 ray) {
+	float h=ray.y;
+	return mix(
+		mix(sky_in_mist.rgb,sky_zenith.rgb,pow(clamp(h,0.,1.),.67)),
+		mix(soil_horizon.rgb,soil_horizon.rgb*.77,smoothstep(.0,1.,-h)),
+		smoothstep(-.015,.16,-h));
+}
+
+vec3 clock_ridges(vec3 c, vec3 masks) {
+	float loss=max(masks.r*.30,max(masks.g*.22,masks.b*.14));
+	return c*(1.-loss);
 }
 
 void sky(){
-	if (clear_day) {
-		vec3 c=daylight_atmosphere(EYEDIR,!AT_CUBEMAP_PASS);
-		if(!AT_CUBEMAP_PASS && EYEDIR.y>-.065 && EYEDIR.y<.19){
-			float u=atan(EYEDIR.x,-EYEDIR.z)/6.2831853+.5;
-			float elevation=atan(EYEDIR.y,length(EYEDIR.xz));
-			vec3 profile=texture(valley_horizon,vec2(u,.5)).rgb*.18;
-			vec3 presence=step(vec3(.001),profile)*smoothstep(-.062,-.009,elevation);
-			vec3 masks=(vec3(1.)-smoothstep(profile-vec3(.0016),profile+vec3(.0016),vec3(elevation)))*presence;
-			// Further ridges are lighter and less contrasted than the first.
+	vec3 c=vec3(0.);
+	if (clock_sky_bridge<1.) {
+		if(clear_day) c=daylight_atmosphere(EYEDIR,!AT_CUBEMAP_PASS);
+		else c=twilight_atmosphere(EYEDIR,!AT_CUBEMAP_PASS);
+	}
+	vec3 bridge=vec3(0.);
+	if (clock_sky_bridge>0.) bridge=clock_bridge_sky(EYEDIR);
+	bool day_ridge=clear_day && EYEDIR.y<.19;
+	bool late_ridge=!clear_day && EYEDIR.y<.075;
+	bool bridge_ridge=clock_sky_bridge>0. && EYEDIR.y<.19;
+	if(!AT_CUBEMAP_PASS && EYEDIR.y>-.065 && (day_ridge || late_ridge || bridge_ridge)){
+		float u=atan(EYEDIR.x,-EYEDIR.z)/6.2831853+.5;
+		float elevation=atan(EYEDIR.y,length(EYEDIR.xz));
+		vec3 profile=texture(valley_horizon,vec2(u,.5)).rgb*.18;
+		vec3 presence=step(vec3(.001),profile)*smoothstep(-.062,-.009,elevation);
+		vec3 masks=(vec3(1.)-smoothstep(profile-vec3(.0016),profile+vec3(.0016),vec3(elevation)))*presence;
+		if (bridge_ridge) bridge=clock_ridges(bridge,masks);
+		if(day_ridge && clock_sky_bridge<1.){
 			vec3 haze=sky_in_mist.rgb;
 			c=mix(c,haze*vec3(.79,.85,.90),masks.b*.68);
 			c=mix(c,haze*vec3(.70,.77,.82),masks.g*.76);
@@ -139,16 +152,13 @@ void sky(){
 				float shape=(strata.r-.5)*2.;
 				float range=clamp(strata.g,0.,1.);
 				float opacity=max(masks.r,max(masks.g*.87,masks.b*.66))*strata.b;
-				// Far creases converge toward the actual atmospheric tint, not black.
 				c+=haze*(shape*(.132-.076*range)) * opacity;
 			}
+		} else if(late_ridge && clock_sky_bridge<1.) {
+			float loss=max(masks.r*.34,max(masks.g*.25,masks.b*.15));
+			float contrast=cloud_strength>.01 ? 1. : .82;
+			c*=1.-loss*contrast;
 		}
-		COLOR=max(c,vec3(0.));
-	} else {
-		vec3 c=twilight_atmosphere(EYEDIR,!AT_CUBEMAP_PASS);
-		if (!AT_CUBEMAP_PASS && EYEDIR.y>-.065 && EYEDIR.y<.075){
-			c=twilight_ridges(c,EYEDIR);
-		}
-		COLOR=max(c,vec3(0.));
 	}
+	COLOR=max(mix(c,bridge,clock_sky_bridge),vec3(0.));
 }

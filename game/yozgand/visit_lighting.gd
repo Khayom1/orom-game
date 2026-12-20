@@ -56,7 +56,8 @@ func setup(view: SubViewport, ui: Control, avatar: Node3D, menu_rows: VBoxContai
 		"ground":_sky.ground_horizon_color,"ambient":_env.ambient_light_energy,
 		"source":_env.ambient_light_source,"ambient_color":_env.ambient_light_color,
 		"sun_rotation":_sun.rotation_degrees,"sun_energy":_sun.light_energy,
-		"sun_color":_sun.light_color,"sun_specular":_sun.light_specular,"shadow":_sun.shadow_enabled
+		"sun_color":_sun.light_color,"sun_specular":_sun.light_specular,"shadow":_sun.shadow_enabled,
+		"shadow_opacity":_sun.shadow_opacity
 	}
 	var column:=VBoxContainer.new()
 	column.name="LightingPreviewControls"
@@ -116,6 +117,7 @@ func _set_period(value:int) -> void:
 	mode_button.text="Намоиш: "+MODES[mode]
 
 func _apply_art(mode: int) -> void:
+	_sun.shadow_opacity = _neutral.shadow_opacity
 	# Keep diffuse moonlight for navigation. The night light has no shadows;
 	# its full daylight specular response otherwise catches polished tin and
 	# glass even in shelter. Preserve real local torches/fixtures and day/dusk.
@@ -132,6 +134,7 @@ func _apply_art(mode: int) -> void:
 		_sun.light_color=_neutral.sun_color
 		_sun.shadow_enabled=_neutral.shadow
 		atmosphere.apply(_env,_sky,_sun,mode)
+		atmosphere._material.set_shader_parameter(&"clock_sky_bridge",0.)
 		return
 	_env.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR
 	if mode==1:
@@ -155,6 +158,7 @@ func _apply_art(mode: int) -> void:
 		_sun.light_color=Color("#bacbef")
 		_sun.shadow_enabled=false
 	atmosphere.apply(_env,_sky,_sun,mode)
+	atmosphere._material.set_shader_parameter(&"clock_sky_bridge",0.)
 
 func bind_district_clock(source: RefCounted) -> void:
 	if source==null or not source.has_method("now") or _sky==null or _sun==null: return
@@ -210,7 +214,13 @@ func _physics_process(_dt:float)->void:
 	_sun.light_color=(a.direct as Color).lerp(b.direct,w)
 	_sun.light_energy=lerpf(a.energy,b.energy,w)
 	_sun.light_specular=lerpf(a.specular,b.specular,w)
+	# Fade before the prior shadow-off threshold; never add frames of shadow
+	# map work. Reverse the easing when the morning brings shadows back.
 	_sun.shadow_enabled=discrete.shadows
+	var shadow_scale:=1.
+	if a.shadows and not b.shadows:shadow_scale=1.-smoothstep(.05,.50,w)
+	elif b.shadows and not a.shadows:shadow_scale=smoothstep(.50,.95,w)
+	_sun.shadow_opacity=float(_neutral.shadow_opacity)*shadow_scale
 	_env.ambient_light_color=(a.ambient as Color).lerp(b.ambient,w)
 	_env.ambient_light_energy=lerpf(a.fill,b.fill,w)
 	# Source/color and sky blend: fold sky contribution to zero before changing source.
@@ -229,6 +239,11 @@ func _physics_process(_dt:float)->void:
 	_env.fog_sun_scatter=lerpf(a.scatter,b.scatter,w)
 	var mat:ShaderMaterial=atmosphere._material
 	mat.set_shader_parameter(&"clear_day",chosen==0)
+	# The two authored cloud/ridge algorithms need not both run per pixel.
+	# Fade to the same cheap horizon shape on both sides of their hand-off.
+	var minute_in_blend:=float(pose.z)
+	var bridge:=smoothstep(12.,30.,minute_in_blend)*(1.-smoothstep(30.,48.,minute_in_blend)) if pose.x==0 or pose.y==0 else 0.
+	mat.set_shader_parameter(&"clock_sky_bridge",bridge)
 	for key in SKY_COLORS: mat.set_shader_parameter(key,(a.params[key] as Color).lerp(b.params[key],w))
 	for key in SKY_RANGES: mat.set_shader_parameter(key,lerpf(a.params[key],b.params[key],w))
 	mat.set_shader_parameter(&"sun_position",_sun.global_basis.z.normalized())
