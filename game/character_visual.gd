@@ -360,6 +360,30 @@ func _play(clip: String, blend: float = 0.24, speed: float = 1.0) -> void:
 		arms_animator.speed_scale = speed
 
 
+# Measured with the shipped Rocketbox sole marker on the two district skins.
+# One support phase is aligned between walk and stroll. The run clip begins
+# on the opposite foot. Keep time on the incoming leg rather than resetting
+# to its first frame every time a joystick hovers around a threshold.
+func _play_ground_gait(speed:float)->void:
+	var gait:="walk"
+	if speed>(2.14 if active_clip=="run" else 2.38):gait="run"
+	elif speed<(1.00 if active_clip=="stroll" else .82):gait="stroll"
+	if not animator.has_animation(gait):
+		gait="walk" if animator.has_animation("walk") else "idle"
+	var calibrated:=.70 if gait=="stroll" else (2.94 if gait=="run" else .99)
+	var cadence:=clampf(speed/(calibrated*maxf(body.scale.y,.1)),.18,2.40)
+	var from:=active_clip
+	var phase:=-1.
+	if from!=gait and from in ["stroll","walk","run"] and animator.current_animation_length>.001:
+		phase=animator.current_animation_position/animator.current_animation_length
+		if (from=="run")!=(gait=="run"):phase+=.5
+	_play(gait,.20,cadence)
+	if phase>=0. and active_clip==gait:
+		var at:=fposmod(phase,1.)*animator.get_animation(gait).length
+		animator.seek(at,false)
+		if arms_animator!=null and arms_animator.has_animation(gait):arms_animator.seek(at,false)
+
+
 func set_instant_vehicle_pose(seated: bool, hold_pose := false) -> void:
 	# A district car seat is a pose, not the on-foot chair entry action.
 	# Synchronize the flag before update_motion so it cannot enqueue that clip.
@@ -410,6 +434,7 @@ func update_motion(delta: float, velocity: Vector3, sitting: bool, in_water: boo
 	if arms_only != _first_person:
 		set_first_person(arms_only)
 	var speed: float = Vector2(velocity.x, velocity.z).length()
+	var free_ground_gait:=not in_water and _walk_crouch<.01 and _phone_weight<.01 and _drive_weight<.01
 	# Input always wins: standing/moving cancels an autonomous gesture immediately.
 	if speed > 0.25 and action_name in ["greet", "wave", "talk", "listen", "yawn"]:
 		action_name = ""
@@ -445,9 +470,12 @@ func update_motion(delta: float, velocity: Vector3, sitting: bool, in_water: boo
 			_play("idle",0.16)
 		elif _phone_weight > 0.2 and speed < 0.1:
 			_play("idle_breathe" if _phone_ear_blend>.02 else "phone_text",0.3)
-		elif speed > 2.7 and not in_water:
+		elif speed>(.08 if active_clip in ["stroll","walk","run"] else .12) and free_ground_gait:
+			_play_ground_gait(speed)
+			_idle_age=0.
+		elif not free_ground_gait and speed > 2.7 and not in_water:
 			_play("run", 0.18, clampf(speed / 3.3, 0.85, 1.45))
-		elif speed > 0.10:
+		elif not free_ground_gait and speed > 0.10:
 			_play("stroll" if speed < 0.9 else "walk", 0.22, clampf(speed / 1.4, 0.55, 1.55))
 			_idle_age = 0.0
 		else:
@@ -465,7 +493,7 @@ func update_motion(delta: float, velocity: Vector3, sitting: bool, in_water: boo
 	swim_pose.apply_legs(skeleton,_bones)
 	_apply_additive(skeleton, _bones, delta, sitting, on_floor, exertion)
 	if on_floor and not sitting and _swim_weight < 0.01 and not _has_interaction_target:
-		_ground_feet(delta)
+		_ground_feet(delta,free_ground_gait and active_clip in ["walk","run","stroll"] and action_name.is_empty())
 	if _walk_crouch>0.:CrouchMotion.apply_pose(self,skeleton,_bones,_walk_crouch)
 	if _first_person or (_phone_view_layers and _phone_camera_active):
 		_sync_first_person_arms()
@@ -986,7 +1014,7 @@ func diagnostics() -> Dictionary:
 		"bones": skeleton.get_bone_count() if skeleton != null else 0,
 		"clip": active_clip, "action": action_name, "first_person_arms": _first_person and arms != null}
 
-func _ground_feet(delta: float) -> void:
+func _ground_feet(delta: float, preserve_swing:=false) -> void:
 	# Close actors only; two support rays, never a second body simulation.
 	var view := get_viewport().get_camera_3d()
 	if view != null and view.global_position.distance_squared_to(global_position)>196.0: return
@@ -1002,7 +1030,17 @@ func _ground_feet(delta: float) -> void:
 		if owner_body!=null: query.exclude=[owner_body.get_rid()]
 		var hit := get_world_3d().direct_space_state.intersect_ray(query)
 		var wanted := 0.0
-		if not hit.is_empty() and world.y-global_position.y < 0.23:
+		if preserve_swing and not hit.is_empty():
+			# A flat floor must not drag the swinging shoe down during toe-off.
+			# Follow terrain offset relative to the actor's support plane, not a
+			# constant ankle height. Airborne shoes smoothly release the offset.
+			var sole:=skeleton.global_transform*(foot*Vector3(.100,.063,0.))
+			var ground:float=(hit.position as Vector3).y
+			var lift:=sole.y-global_position.y
+			var terrain_delta:=ground-global_position.y
+			var weight:=1.-smoothstep(.04,.14,lift)
+			wanted=clampf(maxf(terrain_delta*weight,ground-sole.y-.003),-.16,.19)
+		elif not hit.is_empty() and world.y-global_position.y < 0.23:
 			wanted = clampf((hit.position as Vector3).y+0.065-world.y,-0.16,0.19)
 		_feet_offset[side] = move_toward(float(_feet_offset[side]),wanted,delta*1.6)
 		if absf(_feet_offset[side])<0.003: continue

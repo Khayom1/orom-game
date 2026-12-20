@@ -19,6 +19,48 @@ var _last := Vector3.INF
 var _ground_layer: Node3D
 var landscape: Node3D
 var dressed := true
+const WOOD := preload("res://game/yozgand/solid_landscape.gd")
+var _wood_enabled := false
+var _wood: Node3D
+var _wood_registered := {}
+var _wood_last := Vector2i(2147483647,2147483647)
+
+func install_solo_road_wood() -> void:
+	_wood_enabled = true
+	if not dressed or is_instance_valid(_wood): return
+	_wood = WOOD.new()
+	_wood.name = "NearRoadTreeCores"
+	add_child(_wood)
+	_wood_registered.clear()
+	_wood_last = Vector2i(2147483647,2147483647)
+	if _last.is_finite(): _update_road_wood(_last)
+
+func _update_road_wood(at: Vector3) -> void:
+	if not is_instance_valid(_wood): return
+	var k := Vector2i(floori(at.x/WOOD.TILE),floori(at.z/WOOD.TILE))
+	if _wood_last == k: return
+	_wood_last = k
+	# The stem index streams a 3×3 neighbourhood of 32 m tiles. Art uses
+	# 82 m cells. Expand their search by a metre for the offset bark centres.
+	var lo := (Vector2(k)-Vector2.ONE)*WOOD.TILE-Vector2.ONE
+	var hi := (Vector2(k)+Vector2.ONE*2.)*WOOD.TILE+Vector2.ONE
+	for x in range(floori(lo.x/LANDSCAPE.CELL),floori(hi.x/LANDSCAPE.CELL)+1):
+		for z in range(floori(lo.y/LANDSCAPE.CELL),floori(hi.y/LANDSCAPE.CELL)+1):
+			var src := Vector2i(x,z)
+			if _wood_registered.has(src) or not landscape.spots.has(src): continue
+			_wood_registered[src] = true
+			var center: Vector2 = landscape._center(src)
+			for kind in 2: # orchard or upright poplar; never grass, scrub or crop rows
+				var records: Array = landscape.spots[src][kind]
+				if records.is_empty(): continue
+				var authored: Dictionary = landscape._instance_payload(src,kind,records)
+				for pose: Transform3D in authored.transforms:
+					pose.origin += Vector3(center.x,0.,center.y)
+					# Lower fork and root follow the same source mesh as the
+					# near tree; leave tapered branchlets and the crown passable.
+					_wood.record(pose,Vector3(.07,0.,.08),Vector3(.11,(4.5 if kind==0 else 10.1)*.32,-.05),.14 if kind==0 else .10)
+	_wood.update_focus(at)
+
 
 func setup(data: Dictionary, corridor: Node3D) -> void:
 	route = corridor
@@ -111,6 +153,7 @@ func update_focus(at: Vector3) -> void:
 		return
 	_last=at
 	landscape.update_focus(at)
+	_update_road_wood(at)
 	var p := Vector2(at.x,at.z)
 	var station: Vector3=route.nearest(p)
 	if not station.is_finite() or station.z>160.0:
@@ -136,6 +179,12 @@ func update_focus(at: Vector3) -> void:
 func set_landscape_dressed(value:bool,at:Vector3)->void:
 	if dressed==value:return
 	dressed=value
+	if _wood_enabled:
+		if dressed:install_solo_road_wood()
+		elif is_instance_valid(_wood):
+			remove_child(_wood)
+			_wood.queue_free()
+			_wood=null
 	_drop_all()
 	landscape.set_enabled(dressed,at)
 	_last=Vector3.INF;update_focus(at)

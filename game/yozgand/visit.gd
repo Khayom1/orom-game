@@ -390,6 +390,10 @@ func _open(source: PackedScene) -> void:
 			verge_walk.name="SoloVergeWalk"
 			world.add_child(verge_walk)
 			verge_walk.setup(self)
+			var market_life := preload("res://game/yozgand/district_market_life.gd").new()
+			market_life.name = "DistrictMarketLife"
+			world.add_child(market_life)
+			market_life.setup(self)
 		if lan_role.is_empty():
 			if world.has_method("install_solo_landscape"):world.install_solo_landscape()
 			if is_instance_valid(world.get("family_layer")):

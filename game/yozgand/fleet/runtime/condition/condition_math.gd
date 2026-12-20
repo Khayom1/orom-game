@@ -79,7 +79,37 @@ static func factors(c: Dictionary) -> Dictionary:
 static func _rolling(value: int, profile_factor: int) -> int:
  return value*profile_factor/10000
 
-static func step_with_profile(state: Dictionary, row: Dictionary, combustion: bool, started: bool, pack: Array) -> Dictionary:
+static func _apply_contact(state: Dictionary, row: Dictionary) -> int:
+ var c: Dictionary = state.components
+ var wear: Dictionary = state.wear_sub
+ var severity := 0
+ var dv: int = row.impact_delta_v_mm_s
+ if dv > 0:
+  var zone: String = row.impact_zone
+  var dv_over := maxi(0,dv-1200)
+  severity = mini(10000,dv_over*dv_over*10000/(19000*19000))
+  var distribution: Array = SHARES[zone]
+  for j in COMPONENTS.size():
+   var k: String = COMPONENTS[j]
+   c[k] = maxi(0,c[k]-severity*int(distribution[j])/10000)
+  if dv >= 12000:
+   var cap: Array = CAPS[zone]
+   c.body = mini(c.body,2000)
+   c[cap[0]] = mini(c[cap[0]],cap[1])
+  for k in COMPONENTS:
+   if c[k] == 0:
+    wear[k] = 0
+ return severity
+
+static func step_with_profile(state: Dictionary, row: Dictionary, combustion: bool, started: bool, pack: Array, free_drive: bool = false) -> Dictionary:
+ # The playable district has unlimited fuel and no maintenance grind. Contact
+ # damage is still explicit and odometers still progress; the workshop model
+ # below keeps its original fuel, wear and servicing rules for other clients.
+ if free_drive:
+  state.odometer_mm += int(row.distance_mm)
+  var hit: int = _apply_contact(state,row) if row.impact_delta_v_mm_s>0 else 0
+  return {"fuel_burned_ml":0,"impact_severity_bp":hit,"impact_severe":row.impact_delta_v_mm_s>=12000,
+   "coolant_hot":combustion and row.coolant_deci_c>1080}
  # 3000 = lcm(1000 mm/m, 60 ticks/s); the retained remainders therefore
  # preserve the exact LR119 formulas on any compatible uniform whole window.
  var rolling_factor: int = pack[3]
@@ -110,23 +140,7 @@ static func step_with_profile(state: Dictionary, row: Dictionary, combustion: bo
   var total: int = wear[k]+shares[j]
   c[k] = maxi(0,c[k]-total/WEAR_DEN)
   wear[k] = total%WEAR_DEN if c[k] > 0 else 0
- var severity := 0
- var dv: int = row.impact_delta_v_mm_s
- if dv > 0:
-  var zone: String = row.impact_zone
-  var dv_over := maxi(0,dv-1200)
-  severity = mini(10000,dv_over*dv_over*10000/(19000*19000))
-  var distribution: Array = SHARES[zone]
-  for j in COMPONENTS.size():
-   var k: String = COMPONENTS[j]
-   c[k] = maxi(0,c[k]-severity*int(distribution[j])/10000)
-  if dv >= 12000:
-   var cap: Array = CAPS[zone]
-   c.body = mini(c.body,2000)
-   c[cap[0]] = mini(c[cap[0]],cap[1])
-  for k in COMPONENTS:
-   if c[k] == 0:
-    wear[k] = 0
+ var severity := _apply_contact(state,row)
  var mult := 10000+int(row.load_bp)*24/100+rough*22/100
  var burn_num: int = driven*int(pack[1])*mult*9+(50*int(pack[2])*25000 if combustion and not row.powered else 0)
  var fuel_total: int = state.fuel_sub+burn_num
@@ -135,7 +149,7 @@ static func step_with_profile(state: Dictionary, row: Dictionary, combustion: bo
  state.fuel_sub = fuel_total%FUEL_DEN if state.fuel_ml > 0 else 0
  state.odometer_mm += mm
  return {"fuel_burned_ml":prior-int(state.fuel_ml),"impact_severity_bp":severity,
-  "impact_severe":dv>=12000,"coolant_hot":combustion and row.coolant_deci_c>1080}
+  "impact_severe":row.impact_delta_v_mm_s>=12000,"coolant_hot":combustion and row.coolant_deci_c>1080}
 
 static func repair_plan(k: String, old: int) -> Dictionary:
  if not JOB.has(k):

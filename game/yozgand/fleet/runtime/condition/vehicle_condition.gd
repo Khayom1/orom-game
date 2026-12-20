@@ -18,6 +18,18 @@ const MODES := ["road","towing","bay","repair"]
 const STOP_CODES := ["none","fuel","battery","tow","starter_wait","service","switched_off"]
 var _records := {}
 var _store_revision := 0
+var _free_drive: bool
+
+func _init(free_drive: bool = false) -> void:
+ _free_drive = free_drive
+
+# Policy belongs to the locally authored fleet, not to a remote checkpoint.
+# Never change shape/identity validation; only adapt an already-valid record.
+func _prepare_fuel(s: Dictionary) -> void:
+ if _free_drive:
+  s.fuel_ml = s.tank_ml
+  s.fuel_sub = 0
+  if s.last_stop == "fuel": s.last_stop = "none"
 
 func store_revision() -> int:
  return _store_revision
@@ -72,6 +84,7 @@ func _create(id: Variant, profile: String, trim_ref: String, fuel_ml: Variant) -
   "impact_serial":0,"damage_zone":"none","odometer_mm":0,"fuel_ml":data[0] if fuel_ml==-1 else fuel_ml,
   "tank_ml":data[0],"components":c,"wear_sub":wear,"fuel_sub":0,"combustion":false,"ignition":false,
   "towed":false,"mode":"road","last_move_mm":0,"last_start":false,"last_stop":"none","start_hold":0,"repair":null}
+ _prepare_fuel(start)
  return _save(start,"CREATED")
 
 func create_vehicle(vehicle_id: Variant, profile: Variant, fuel_ml: Variant = -1) -> Dictionary:
@@ -186,7 +199,7 @@ func tick_vehicle(vehicle_id: Variant, telemetry: Variant) -> Dictionary:
    live = true
    start = true
    s.start_hold = 15
- var effects := Math.step_with_profile(s,r,live,start,_pack(s))
+ var effects := Math.step_with_profile(s,r,live,start,[] if _free_drive else _pack(s),_free_drive)
  if r.impact_id>0:
   s.impact_serial = r.impact_id
   if effects.impact_severity_bp>0:
@@ -309,6 +322,7 @@ func validate_checkpoint_one(vehicle_id:String,raw:PackedByteArray)->bool:
 func restore_checkpoint_one(vehicle_id:String,raw:PackedByteArray)->Dictionary:
  var row:=_read_checkpoint_one(vehicle_id,raw)
  if row.is_empty() or _store_revision>=Math.MAX-2:return {}
+ _prepare_fuel(row)
  return _save(row,"REJOINED").view
 
 func snapshot() -> PackedByteArray:
@@ -423,6 +437,7 @@ func restore(snapshot_bytes: Variant, expected_store_revision: Variant) -> Dicti
   if not _valid_record(row,b.revision) or candidate.has(row.vehicle_id) or row.vehicle_id<=last:
    return _fail("RECORD")
   last = row.vehicle_id
+  _prepare_fuel(row)
   row.revision = next_rev
   candidate[row.vehicle_id] = row
  # No mutation until every row has passed. Invalidate stale per-vehicle

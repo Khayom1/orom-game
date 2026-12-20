@@ -70,7 +70,7 @@ var controls:Control
 var land:Node3D
 var session:CanvasLayer
 var camera:Camera3D
-var condition:=Condition.new()
+var condition:=Condition.new(true) # The playable district never consumes fuel/passive wear.
 var visual:RefCounted
 var _index:=0
 var _slots:Array=[]

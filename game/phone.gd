@@ -542,6 +542,10 @@ func district_weather_text() -> String:
 	return "Бе борон"
 
 func world_time() -> String:
+	# Only primary Solo publishes this clock. Archive climate and LAN stay intact.
+	if is_instance_valid(district_world) and district_world.has_meta(&"solo_market_clock_minute"):
+		var minute := int(district_world.get_meta(&"solo_market_clock_minute"))
+		return "%02d:%02d" % [floori(minute/60.0), posmod(minute,60)]
 	return Climate.display_time(float(conditions().hour))
 
 func format_time(hour: float) -> String:

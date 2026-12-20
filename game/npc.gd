@@ -50,6 +50,8 @@ var visuals_enabled := true
 var rng := RandomNumberGenerator.new()
 var _decision_timer := 0.0
 var _animation_timer := 0.0
+var _ground_anim_travel:=Vector2.ZERO
+var _ground_anim_time:=0.
 var _previous_stroke_phase := 0.0
 var _blocked_seconds := 0.0
 var _greeting_cooldown := 0.0
@@ -354,6 +356,13 @@ func _physics_process(delta: float) -> void:
 	# A temporary obstacle is not a reason to lose the owned destination or seat.
 	# The bounded local planner brakes, detours, or waits for passage to reopen.
 	_blocked_seconds=minf(_blocked_seconds,10.0)
+	if avatar!=null and is_on_floor() and not seated and not in_water:
+		var actual:=get_real_velocity()-get_platform_velocity()
+		_ground_anim_travel+=Vector2(actual.x,actual.z)*delta
+		_ground_anim_time+=delta
+	else:
+		_ground_anim_travel=Vector2.ZERO
+		_ground_anim_time=0.
 	_animation_timer += delta
 	var animation_interval := 0.0 if distance_to_player < 12.0 else (0.066 if distance_to_player<26.0 else 0.18)
 	# A tilted contact shape must follow the same heading/pitch as its skin,
@@ -365,9 +374,16 @@ func _physics_process(delta: float) -> void:
 			if avatar.has_method("set_swim_motion"):avatar.set_swim_motion(swim_motion.weight,swim_motion.glide)
 			if avatar.has_method("activity"):
 				avatar.activity(state if route.is_empty() else "walk", swimming, ecosystem.rain, ecosystem.wind)
-			avatar.call("update_motion", _animation_timer, velocity, seated,in_water,is_on_floor(),facing,false,0.8 if state == "flee" else 0.0)
+			var visual_motion:=velocity
+			if _ground_anim_time>.0001:
+				var measured:=_ground_anim_travel/_ground_anim_time
+				visual_motion.x=measured.x
+				visual_motion.z=measured.y
+			avatar.call("update_motion", _animation_timer, visual_motion, seated,in_water,is_on_floor(),facing,false,0.8 if state == "flee" else 0.0)
 			sync_swim_collision()
 			emit_water_stroke()
+		_ground_anim_travel=Vector2.ZERO
+		_ground_anim_time=0.
 		_animation_timer = 0.0
 		if avatar.has_method("set_gaze_target") and state=="attend" and _attended_observer(player_ref)!=null:
 			avatar.call("set_gaze_target", _attended_observer(player_ref).global_position + Vector3.UP * 1.40)

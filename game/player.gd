@@ -347,7 +347,14 @@ func _physics_process(delta: float) -> void:
 			body_facing=atan2(-velocity.x,-velocity.z)
 		# Switch visible arms at actual eye distance, avoiding a floating-arm zoom.
 		var close_view:=camera.global_position.distance_to(pivot.global_position)<0.38
-		avatar.call("update_motion", delta, velocity, sitting, in_water, is_on_floor(), body_facing, close_view, exertion)
+		var visual_motion:=velocity
+		if is_on_floor() and not in_water and not sitting and folded<.01:
+			# move_and_slide may have stopped an intended stride at a wall.
+			# Never spend that untravelled distance in the skin's gait.
+			var actual:=get_real_velocity()-get_platform_velocity()
+			visual_motion.x=actual.x
+			visual_motion.z=actual.z
+		avatar.call("update_motion", delta, visual_motion, sitting, in_water, is_on_floor(), body_facing, close_view, exertion)
 		var post_animation_capsule:Transform3D=swim_motion.capsule_transform(height_now,avatar.rotation.y-PI)
 		if collision_shape.transform!=post_animation_capsule:
 			collision_shape.transform=post_animation_capsule

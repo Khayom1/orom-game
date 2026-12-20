@@ -263,6 +263,7 @@ func install_solo_landscape()->void:
 	solid_landscape.name="NearbyWoodyStems"
 	add_child(solid_landscape)
 	solid_landscape.setup(self)
+	if is_instance_valid(route_context):route_context.install_solo_road_wood()
 	preload("res://game/yozgand/props/dry_utility_foothold.gd").install(get_node_or_null("CivicDestinations/water") as Node3D)
 	if is_instance_valid(corridor):solo_route_signs=corridor.get_node_or_null("RouteRoadsideDetails")
 
