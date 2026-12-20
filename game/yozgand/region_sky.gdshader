@@ -58,14 +58,17 @@ vec3 daylight_atmosphere(vec3 ray, bool background_pass) {
 		vec3 land=mix(sky_in_mist.rgb*vec3(.29,.26,.20),sky_in_mist.rgb*vec3(.50,.52,.44),smoothstep(-.45,.06,ray.y));
 		c=mix(c,land,ground);
 	}
-	if (y>.026) {
+	if (y>.06) {
 		vec2 axes=vec2(dot(ray.xz,vec2(.92,-.39)),dot(ray.xz,vec2(.39,.92)));
-		// Faint upper veils break the large blue areas without veiling detail.
-		vec2 upper=axes/max(.15,y+.19)*vec2(1.75,3.55)+vec2(-9.4,7.17);
-		float veil=field(upper)*.74+field(upper*2.2+15.1)*.26;
-		float cirrus=smoothstep(.57,.78,veil)*smoothstep(.08,.34,y);
-		c=mix(c,mix(c,cloud_lit.rgb,.7),cirrus*.21);
-		// Broken lower banks: tightly lit feathered edges, soft cool bases.
+		// Smoothstep's weight is exactly zero until the original .08 boundary.
+		// Avoid both noise fields below it, without changing any cloudy pixel.
+		if (y>.08) {
+			vec2 upper=axes/max(.15,y+.19)*vec2(1.75,3.55)+vec2(-9.4,7.17);
+			float veil=field(upper)*.74+field(upper*2.2+15.1)*.26;
+			float cirrus=smoothstep(.57,.78,veil)*smoothstep(.08,.34,y);
+			c=mix(c,mix(c,cloud_lit.rgb,.7),cirrus*.21);
+		}
+		// Broken lower banks: keep the original weight, exactly zero below .06.
 		vec2 lower=axes/max(.13,y+.09)*vec2(1.17,1.89)+vec2(17.15,-9.40);
 		float thick=daylight_banks(lower);
 		float dense=smoothstep(.525,.690,thick);
