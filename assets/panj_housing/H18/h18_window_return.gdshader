@@ -52,4 +52,17 @@ void fragment() {
 	AO_LIGHT_AFFECT=.16;
 	ALBEDO = wall * (vec3(1.0) + returns*vec3(0.31,0.39,0.50));
 	ROUGHNESS = 0.9;
+	// Exterior lower wall only. Opposite normals preserve each inside window
+	// return; the explicit physical facade plane excludes reveals and yard.
+	float exterior_face = smoothstep(.81,.94,-normalize(n).z);
+	float actual_front = 1.-smoothstep(.008,.035,abs(p.z+6.615));
+	if (exterior_face*actual_front>.001 && p.y>=-.04 && p.y<.72) {
+		float deposition=.049*sin(p.x*1.19)+.027*sin(p.x*2.71+.78);
+		float old_lime=1.-smoothstep(.14,.56,p.y+deposition);
+		float capillary=exterior_face*actual_front*old_lime*smoothstep(-.035,.035,p.y);
+		float mineral=capillary*(.92+.10*(coat.r-.50)*reveal);
+		ALBEDO*=mix(vec3(1.),vec3(.79,.76,.70),mineral);
+		ROUGHNESS=mix(ROUGHNESS,.97,.62*mineral);
+		SPECULAR=.5*(1.-.22*mineral);
+	}
 }

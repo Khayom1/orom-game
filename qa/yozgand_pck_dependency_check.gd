@@ -4,6 +4,9 @@ extends SceneTree
 
 const MAIN := "res://game/yozgand/district_main.tscn"
 const REQUIRED := {
+	"res://assets/panj_housing/H18/h18_window_return.gdshader": "Shader",
+	"res://assets/panj_yozgand/mosque/ayvon_entry_spill.gd": "GDScript",
+	"res://game/yozgand/visit_lighting.gd": "GDScript",
 	"res://game/yozgand/panj_school_pavers.gdshader": "Shader",
 	"res://game/yozgand/panj_arrival_surface.gdshader": "Shader",
 	"res://assets/yozgand_real/wall_root_ecology.gd": "GDScript",

@@ -4,11 +4,13 @@ extends Node3D
 const FINISH=preload("ayvon_entry_spill.gdshader")
 const PAVING_LIFT=.030
 const THRESHOLD_HALF_WIDTH=1.10
+const NIGHT_SPILL_GAIN:=.62
 var surface:MeshInstance3D
 var bounds:=Rect2()
 var _room:OmniLight3D
 var _tex:ShaderMaterial
 var _last_energy:=-1.0
+var _spill_gain:=1.0
 
 
 func _ready()->void:
@@ -76,10 +78,20 @@ func _source_visibility()->void:
 	_last_energy=-1.
 	_sync_energy()
 
+func set_district_lighting_mode(district_mode:int)->void:
+	# Limit the painted outward reflection, not the source lamp or scene
+	# exposure. Preserve the existing daytime/dusk entrance entirely.
+	var next_gain:float=NIGHT_SPILL_GAIN if district_mode==2 else 1.
+	if is_equal_approx(next_gain,_spill_gain):return
+	_spill_gain=next_gain
+	if is_instance_valid(_room) and is_instance_valid(_tex) and is_processing():
+		_sync_energy()
+
+
 func _sync_energy()->void:
 	# One existing, fixed-colour hall fixture in this isolated district. Only
 	# mirror its energy when changed; no scene scans, camera polling or lights.
-	var energy:=clampf(_room.light_energy,0.,1.)
+	var energy:=clampf(_room.light_energy,0.,1.)*_spill_gain
 	if energy==_last_energy:return
 	_last_energy=energy
 	surface.visible=energy>.001
