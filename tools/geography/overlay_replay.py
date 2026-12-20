@@ -5,7 +5,8 @@ import argparse,pathlib,zipfile
 p=argparse.ArgumentParser();p.add_argument('baseline');p.add_argument('output');args=p.parse_args()
 root=pathlib.Path(__file__).resolve().parents[2]
 paths=[*sorted((root/'assets/yozgand_west').glob('*')),*(root/'game/yozgand'/q for q in ('west_neighborhood.gd','west-neighborhood.json','yozgand_real.gd','world_contact.gd','district_minimap.gd'))]
-paths += [root/'qa'/'yozgand_world_physics_stress.gd',*sorted((root/'qa').glob('west_*.gd'))]
+paths += [*sorted((root/'assets/panj_quarter').glob('*')),root/'game/yozgand/panj_quarter.gd',root/'game/yozgand/panj_access_decks.gd',root/'game/yozgand/panj_civic_arrival.gd',root/'game/yozgand/panj_housing_walk.gdshader',root/'game/yozgand/district_shell_pages.gd',root/'game/yozgand/panj-quarter.json',root/'assets/yozgand_real/streets.gd',*sorted((root/'qa').glob('panj_quarter_*.gd'))]
+paths += [root/'qa'/'yozgand_real_life_cross_region_test.gd',root/'qa'/'yozgand_panj_lower_lane_test.gd',root/'qa'/'yozgand_world_physics_stress.gd',*sorted((root/'qa').glob('west_*.gd'))]
 patch={p.relative_to(root).as_posix():p for p in paths if p.is_file() and p.suffix!='.uid'}
 def source_name(p):
  if p.endswith('.remap'):p=p[:-6]

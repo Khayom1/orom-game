@@ -232,7 +232,17 @@ func _build_lower_homes() -> void:
 	# Only stream mesh/colliders on arrival. No per-frame housing code, new textures,
 	# door prompts or interiors. Explicitly listed for Android resource export.
 	var packed := load("res://game/yozgand/panj_lower_homes.scn") as PackedScene
-	if packed != null:add_child(packed.instantiate())
+	if packed != null:
+		var lane:=packed.instantiate()
+		add_child(lane)
+		var walk:=lane.get_node_or_null("NeighbourhoodFootpath") as MeshInstance3D
+		if walk:
+			# The source texture is channel-packed mineral, not a colour image.
+			# Give the old footpath a mineral finish without moving its edges.
+			var finish:=ShaderMaterial.new()
+			finish.shader=preload("res://game/yozgand/panj_housing_walk.gdshader")
+			finish.set_shader_parameter("mineral",preload("res://assets/yozgand_real/materials/packed_ground.webp"))
+			walk.material_override=finish
 
 func _build_hospital() -> void:
 	var hospital := _place(Hospital.new(), Rural.CHASHMASOR_HOSPITAL)

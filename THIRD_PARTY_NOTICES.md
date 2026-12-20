@@ -176,3 +176,5 @@ and the CC0/CC BY vehicle effects identified in the
 [Astra recording credits](assets/yozgand_astra_audio/CREDITS.txt) and
 [source/edit manifest](assets/yozgand_astra_audio/sources.json). The
 recorded Opel Astra 1.6 16V is not asserted to be the exact trim/year.
+
+Panj quarter: [road/building dataset licenses, extent, attribution and game-only road adapters](game/yozgand/PANJ-QUARTER.md).

@@ -45,8 +45,8 @@ class Context extends RefCounted:
 	func _vec(p:Array)->Vector2:return Vector2(p[0],p[1])
 
 	func _compile_geometry()->void:
-		for r in preload("res://game/yozgand/west_neighborhood.gd").combined_roads(VILLAGE.data.roads):
-			var major:bool=str(r.kind) in ["primary","secondary","trunk"]
+		for r in preload("res://game/yozgand/west_neighborhood.gd").combined_roads(VILLAGE.data.roads)+preload("res://game/yozgand/panj-quarter.json").data.roads+preload("res://game/yozgand/panj-quarter.json").data.game_access:
+			var major:bool=str(r.kind) in ["primary","secondary","trunk"] or bool(r.get("game_paved",false))
 			var track:bool=str(r.kind) in ["track","path","service","footway"]
 			for i in range(r.points.size()-1):
 				var a:=_vec(r.points[i])
@@ -145,6 +145,11 @@ class Context extends RefCounted:
 		# shelter-room traversal or physics query is involved.
 		var p:=Vector2(at.x,at.z)
 		var panj:=_land.get_node_or_null("PanjCivicArrival")
+		# The mapped/game-adapted street bins are cheap; no hundreds-of-triangles
+		# deck intersection in every tire/foot contact at the town plaza.
+		if panj and panj.contains_position(at):
+			for seg in _road_bins.get(Vector2i((p/ROAD_BIN_M).floor()),_empty_road_bin):
+				if seg[3]==&"paving" and Geometry2D.get_closest_point_to_segment(p,seg[0],seg[1]).distance_squared_to(p)<=float(seg[2])*float(seg[2]):return &"paving"
 		if panj and panj.contains_position(at):
 			if panj.solo_arrival_contact_enabled and panj.arrival_asphalt_at(at):return &"paving"
 			var local:Vector3=panj.to_local(at)+PANJ.LEGACY_ARRIVAL

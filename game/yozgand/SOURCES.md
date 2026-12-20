@@ -10,3 +10,5 @@ This is a fictional adaptation of the screenshot-confirmed village core, not a c
 - Mobile techniques: separate scene, no interiors in background buildings, grouped shared geometry and distance-limited detail, chunked vegetation and terrain, far family collision culling during visit. No physical Android performance claim or numerical AAA visual rating.
 
 The supplemental garden/hedge geometry and ground-cover mask are game-authored; neither horticulture nor plot division is geospatially verified. Frontage borders and weathering are plausible model detail; they are not legal parcel boundaries.
+
+Playable geography follow-ups: [western Ёзғанд approach](WEST-APPROACH.md) and [Панҷ public quarter](PANJ-QUARTER.md). These add source-backed road and roof candidates, not household counts or verified bounds.

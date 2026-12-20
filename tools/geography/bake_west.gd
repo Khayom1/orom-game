@@ -14,6 +14,10 @@ var road_tools:Dictionary={}
 var near_tiles:Dictionary={}
 var bounds:Dictionary={}
 var failed:=false
+var corridor:Node3D
+var panj:Node3D
+func town_ground(x:float,z:float)->float:return corridor.base_height(Vector2(x,z))
+
 
 func _initialize()->void:call_deferred("bake")
 
@@ -48,11 +52,37 @@ func bake()->void:
  var pads:Array=(load("res://world/yozgand/family_sites.json") as JSON).data.pads.duplicate(true)
  for site:Dictionary in (load("res://game/yozgand/civic.json") as JSON).data:pads.append(site.pad)
  terrain.configure_pads(pads)
+ var y:=Callable(terrain,"height_local")
+ if data.has("native_forward"):
+  corridor=load("res://game/yozgand/route_corridor.gd").new();root.add_child(corridor)
+  var route:JSON=load("res://game/yozgand/route.json");var dem:JSON=load("res://game/yozgand/corridor-dem.json")
+  if not corridor.setup(route.data,y,(load("res://game/yozgand/yozgand.json") as JSON).data.roads,dem.data):
+   printerr("Town datum unavailable");quit(2);return
+  panj=load("res://game/yozgand/panj_civic_arrival.gd").new()
+  panj.prepare(corridor.point_at(corridor.length_m),corridor.point_at(corridor.length_m-24.));root.add_child(panj)
+  corridor.terrain_modifier=Callable(panj,"shape_underlay");y=Callable(self,"town_ground")
  var kit:Node3D=KIT.new();root.add_child(kit)
- var st:Dictionary=await kit.build(data.buildings,Callable(terrain,"height_local"),[],{},false)
+ var st:Dictionary=await kit.build(data.buildings,y,[],{},false)
  var roads:Node3D=STREETS.new();root.add_child(roads)
- var lane_stats:Dictionary=roads.build(data.roads,[],Callable(terrain,"height_local"),{"north_verge_art":false})
- envelope=Node3D.new();envelope.name="WesternMappedApproach"
+ var visual_roads:Array=data.roads.duplicate(true)
+ # Keep source centerlines intact on the map. Replace only each deck-covered
+ # 18 m of old planar artwork, so the grade transition does not z-fight.
+ for adapter:Dictionary in data.get("game_access",[]):
+  for lr:Dictionary in visual_roads:
+   if lr.id!=adapter.source_road:continue
+   var path:Array=lr.points.duplicate(true)
+   var flip:=bool(adapter.trim_from_end)
+   if flip:path.reverse()
+   var trim:float=adapter.source_trim_m
+   while path.size()>1:
+    var p:=Vector2(path[0][0],path[0][1]);var q:=Vector2(path[1][0],path[1][1])
+    var length:=p.distance_to(q)
+    if length<=trim:trim-=length;path.pop_front();continue
+    p=p.lerp(q,trim/length);path[0]=[p.x,p.y];break
+   if flip:path.reverse()
+   lr.points=path
+ var lane_stats:Dictionary=roads.build(visual_roads,[],y,{"north_verge_art":false})
+ envelope=Node3D.new();envelope.name="PanjMappedQuarter" if data.has("native_forward") else "WesternMappedApproach"
  for cell:Node3D in kit.get_children():
   var high:=cell.get_node("FacadeNear") as MeshInstance3D
   var low:=cell.get_node("Envelopes") as MeshInstance3D
@@ -98,4 +128,6 @@ func bake()->void:
  var file:=FileAccess.open(dest+"/cells.json",FileAccess.WRITE)
  file.store_line(JSON.stringify({"tile_m":TILE,"cells":idx,"buildings":st.buildings,"roads":lane_stats.roads,"road_m":lane_stats.road_m}))
  print("WEST_BAKE ",JSON.stringify({"shells":st,"streets":lane_stats,"base_draw_groups":shell_tools.size(),"road_groups":road_tools.size(),"near_tile_files":idx.size(),"collision_groups":physics_bags.size()}))
+ if is_instance_valid(panj):panj.free()
+ if is_instance_valid(corridor):corridor.free()
  terrain.free();kit.free();roads.free();envelope.free();quit(1 if failed else 0)

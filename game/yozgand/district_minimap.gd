@@ -3,6 +3,7 @@ extends Control
 ## No camera, GPS, second world, collision query or writes to the visitor.
 signal map_open_changed(open: bool)
 
+const QUARTER=preload("res://game/yozgand/panj-quarter.json")
 const WEST = preload("res://game/yozgand/west_neighborhood.gd")
 const Village = preload("res://game/yozgand/yozgand.json")
 const Sites = preload("res://game/yozgand/civic.json")
@@ -114,9 +115,9 @@ func setup(world: Node3D, actor: Node3D) -> void:
 	for record in data.buildings:
 		if not hidden.has(record.id):
 			_add(_pairs(fits.get(record.id,record.footprint)),Layer.BUILDING,1,true)
-	for row in WEST.DATA.data.buildings:
+	for row in WEST.DATA.data.buildings+QUARTER.data.buildings:
 		_add(_pairs(row.footprint),Layer.BUILDING,1,true)
-	for road in WEST.combined_roads(data.roads):
+	for road in WEST.combined_roads(data.roads)+QUARTER.data.roads+QUARTER.data.game_access:
 		_add(_pairs(road.points),Layer.STREET,road.width_m)
 	if is_instance_valid(land) and is_instance_valid(land.get("corridor")):
 		var c: Node3D = land.get("corridor")
@@ -512,6 +513,10 @@ func _draw() -> void:
 		var legend: String="●  Шумо     ━  Роҳи асосӣ"
 		draw_string_outline(font,Vector2(20,size.y-23),legend,HORIZONTAL_ALIGNMENT_LEFT,-1,17,4,BASE)
 		draw_string(font,Vector2(20,size.y-23),legend,HORIZONTAL_ALIGNMENT_LEFT,-1,17,INK)
+		var credit:="© OpenStreetMap contributors · Microsoft"
+		var credit_pos:=Vector2(20,size.y-5)
+		draw_string_outline(font,credit_pos,credit,HORIZONTAL_ALIGNMENT_LEFT,maxf(size.x-110,60),12,3,BASE)
+		draw_string(font,credit_pos,credit,HORIZONTAL_ALIGNMENT_LEFT,maxf(size.x-110,60),12,MUTED)
 	else:
 		draw_arc(centre,r,0,TAU,100,Color("#a8c2af"),2.2,true)
 		draw_string_outline(font,centre+Vector2(-6,-r+18),"N",HORIZONTAL_ALIGNMENT_LEFT,-1,15,3,BASE)

@@ -100,7 +100,7 @@ func run()->void:
  if driving:
   pedal(91,&"accelerate",false);pedal(92,&"brake",true);await ticks(180)
  if end_offset<goal and bad=="":bad="did not reach end"
- check(bad.is_empty() and distance>800. and end_offset-start>800.,"native body travelled continuously from one RB08 access to another on western streets")
+ check(bad.is_empty() and distance>length*.95 and end_offset-start>length*.98,"native body travelled continuously between both mapped street access points")
  check(max_step<.85 and grounded>=measured*.97,"contact supported without relocation or anomalous physics jumps")
  if driving:check(flat(car.linear_velocity).length()<.3 and fleet.is_driver(),"native brakes stop without losing driver's seat")
  print("WEST_TRAVEL ",JSON.stringify({"mode":"driving" if driving else "walking","outer":outer,"path_m":length,"end_m":end_offset,"actual_body_m":distance,"max_step_m":max_step,"peak_axis_offset_m":peak_lateral,"ground_support":grounded,"samples":measured,"finish_speed_mps":flat(car.linear_velocity).length() if driving else 0.,"failure":bad,"end_position":str(body.global_position)}))
