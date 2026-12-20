@@ -3,6 +3,7 @@ const Rural=preload("res://game/rural_layout.gd")
 const SwimMotion=preload("res://game/swim_motion.gd")
 const SoloCargoContact=preload("res://game/yozgand/props/solo_cargo_contact.gd")
 const GroundStep=preload("res://game/yozgand/ground_step.gd")
+const CrouchMotion=preload("res://game/yozgand/crouch_motion.gd")
 ## Feet-origin body. All movement goes through Godot's physics solver.
 signal stepped(at: Vector3, surface: StringName, intensity: float)
 signal posture_changed(sitting: bool)
@@ -47,6 +48,7 @@ var _previous_stroke_phase := 0.0
 # contacts. No extra rays, contact bodies, timer nodes or map-wide simulation.
 var district_ground_motion := false
 var _ground_step:GroundStep
+var _crouch:CrouchMotion
 var footing_surface_at: Callable
 var footing_damp_at: Callable
 var footing_kind: StringName = &"ground"
@@ -103,6 +105,7 @@ func _ready() -> void:
 	camera.current = true
 
 func request_jump() -> void:
+	if request_crouch_stand():return
 	if not enabled or swimming:
 		return
 	if sitting:
@@ -112,6 +115,25 @@ func request_jump() -> void:
 func request_swim_depth() -> void:
 	if enabled and district_ground_motion and swimming and not sitting:
 		swim_motion.toggle_dive()
+
+func crouch_weight()->float:
+	return _crouch.weight() if _crouch!=null else 0.
+
+func crouch_active()->bool:
+	return _crouch!=null and _crouch.lower()
+
+func request_crouch_stand()->bool:
+	if not crouch_active():return false
+	_crouch.wants_low=false
+	return true
+
+func toggle_crouch_walk()->bool:
+	if not district_ground_motion or not enabled or sitting or in_water or swimming or _await_recovery_floor:return false
+	if crouch_active() and _crouch.wants_low:return request_crouch_stand()
+	if not is_on_floor():return false
+	if _crouch==null:_crouch=CrouchMotion.new()
+	_crouch.wants_low=true
+	return true
 
 func toggle_camera() -> void:
 	first_person = not first_person
@@ -142,6 +164,11 @@ func water_surface_at(x: float,z: float) -> float:
 
 func _physics_process(delta: float) -> void:
 	if not enabled:
+		if _crouch!=null and _crouch.lower() and collision_shape.disabled:
+			_crouch.reset()
+			(collision_shape.shape as CapsuleShape3D).height=_standing_height
+			collision_shape.position.y=_standing_height*.5
+			if avatar!=null and avatar.has_method("set_crouch_walk_pose"):avatar.set_crouch_walk_pose(0.)
 		velocity = Vector3.ZERO
 		if swim_motion.dive_enabled:swim_motion.reset_dive()
 		if district_ground_motion:_clear_land_state()
@@ -169,6 +196,15 @@ func _physics_process(delta: float) -> void:
 	swim_motion.sample(water_level,ground_y,global_position.y)
 	in_water = swim_motion.in_water
 	swimming = swim_motion.active
+	var height_now:=_standing_height
+	var folded:=0.
+	if _crouch!=null:
+		if in_water or swimming or sitting:_crouch.wants_low=false
+		var body_capsule:=collision_shape.shape as CapsuleShape3D
+		_crouch.tick(self,body_capsule,_standing_height,delta)
+		height_now=body_capsule.height
+		folded=_crouch.weight()
+		if _crouch.lower():running=false
 	coyote_time = 0.12 if is_on_floor() and not _await_recovery_floor else maxf(0.0, coyote_time - delta)
 	jump_buffer = maxf(0.0, jump_buffer - delta)
 	var direction := Basis(Vector3.UP, yaw) * Vector3(movement.x, 0.0, movement.y)
@@ -177,6 +213,9 @@ func _physics_process(delta: float) -> void:
 		speed = movement.length() * (1.8 if swimming else 1.45)
 		if swim_motion.dive_enabled and swim_motion.dive_weight>0.:
 			speed=lerpf(speed,movement.length()*1.38,swim_motion.dive_weight)
+	if folded>0. and controls!=null:
+		var slow:float=controls.travel_speed(WALK_SPEED*CrouchMotion.PACE,WALK_SPEED*CrouchMotion.PACE)
+		speed=lerpf(speed,slow,folded)
 	if sitting:
 		direction = Vector3.ZERO
 	var acceleration := 14.0 if is_on_floor() else 6.0
@@ -198,7 +237,7 @@ func _physics_process(delta: float) -> void:
 	var physical_facing:=anticipated_facing
 	if avatar!=null:
 		physical_facing=lerp_angle(avatar.rotation.y,anticipated_facing+PI,1.0-exp(-minf(delta,.25)*13.0))-PI
-	var capsule_pose:Transform3D=swim_motion.capsule_transform(_standing_height,physical_facing)
+	var capsule_pose:Transform3D=swim_motion.capsule_transform(height_now,physical_facing)
 	if collision_shape.transform!=capsule_pose:
 		collision_shape.transform=capsule_pose
 	floor_snap_length=0.0 if swimming else .4
@@ -278,6 +317,7 @@ func _physics_process(delta: float) -> void:
 			locomotion_speed=0.;distance_since_step=0.
 			_clear_land_state()
 			if swim_motion.dive_enabled:swim_motion.reset_dive()
+			if _crouch!=null:_crouch.wants_low=false
 			_await_recovery_floor=true
 			_update_camera(delta)
 			return
@@ -301,13 +341,14 @@ func _physics_process(delta: float) -> void:
 		if avatar.has_method("set_swimming"): avatar.set_swimming(swimming)
 		if avatar.has_method("set_swim_motion"):avatar.set_swim_motion(swim_motion.weight,swim_motion.glide)
 		if avatar.has_method("set_jump_preparation"): avatar.set_jump_preparation(jump_preparation)
+		if avatar.has_method("set_crouch_walk_pose"):avatar.set_crouch_walk_pose(folded*(1.-swim_motion.weight) if not sitting else 0.)
 		var body_facing:=seated_facing if sitting else yaw
 		if not sitting and not first_person and Vector2(velocity.x,velocity.z).length()>0.2:
 			body_facing=atan2(-velocity.x,-velocity.z)
 		# Switch visible arms at actual eye distance, avoiding a floating-arm zoom.
 		var close_view:=camera.global_position.distance_to(pivot.global_position)<0.38
 		avatar.call("update_motion", delta, velocity, sitting, in_water, is_on_floor(), body_facing, close_view, exertion)
-		var post_animation_capsule:Transform3D=swim_motion.capsule_transform(_standing_height,avatar.rotation.y-PI)
+		var post_animation_capsule:Transform3D=swim_motion.capsule_transform(height_now,avatar.rotation.y-PI)
 		if collision_shape.transform!=post_animation_capsule:
 			collision_shape.transform=post_animation_capsule
 		if swim_motion.dive_enabled:_observe_dive_air(delta)
@@ -357,6 +398,11 @@ func _update_camera(delta: float) -> void:
 		# eye clearance and its forward offset matter in prone swimming.
 		var eye:Vector3=to_local(avatar.head_position_world()+Vector3.UP*.065)
 		head_position=head_position.lerp(eye,swim_motion.weight)
+	var folded:=crouch_weight()
+	if folded>0. and swim_motion.weight<.01 and not sitting:
+		# Do not inherit foot-yaw or head bob in first person. Ease the upright
+		# eye datum by the same amount as the evaluated pelvis.
+		head_position.y-=.405*folded
 	pivot.position=pivot.position.lerp(head_position,smooth)
 	var desired_length := 0.0 if first_person else (1.84 if indoors else 3.5)
 	spring_arm.spring_length = lerpf(spring_arm.spring_length, desired_length, 1.0 - exp(-delta * 9.0))
@@ -410,6 +456,7 @@ func _land_horizontal(current:Vector2, target:Vector2, dt:float) -> Vector2:
 	return current.move_toward(target*pace*(1.-.16*absorbed),effort*(1.-.38*absorbed)*dt)
 
 func reset_motion() -> void:
+	if _crouch!=null:_crouch.wants_low=false
 	_clear_land_state()
 	if swim_motion.dive_enabled:swim_motion.reset_dive()
 	velocity = Vector3.ZERO

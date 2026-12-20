@@ -20,6 +20,7 @@ const REQUIRED := {
 	"res://game/yozgand/solid_landscape.gd": "GDScript",
 	"res://game/yozgand/world_contact.gd": "GDScript",
 	"res://game/yozgand/ground_step.gd": "GDScript",
+	"res://game/yozgand/crouch_motion.gd": "GDScript",
 	"res://game/yozgand/world_contact_catalog.gd": "GDScript",
 	"res://game/yozgand/roadside_shallow_film.gdshader": "Shader",
 	"res://game/npc.gd": "GDScript",

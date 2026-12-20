@@ -3,6 +3,10 @@ extends "res://game/touch_controls.gd"
 const PROP_NAME_TJ := "Макаров"
 var has_handset:=false
 var solo_handbrake_enabled:=false
+var solo_crouch_enabled:=false
+var _crouch_wet:=false
+var _crouch_low:=false
+var _crouch_stand_blocked:=false
 var prop_available:=false
 var prop_equipped:=false
 var punch_available:=false
@@ -22,6 +26,10 @@ func action_centers() -> Dictionary:
 	var shown := super.action_centers()
 	shown.erase(&"settings")
 	if not has_handset:shown.erase(&"phone")
+	if _offers_crouch_walk():
+		var screen:=viewport_size()
+		var k:=control_scale()
+		shown[&"crouch_walk"]=Vector2(screen.x-205.0*k,screen.y-325.0*k)
 	if _offers_handbrake():
 		var screen:=viewport_size()
 		var f:=control_scale()
@@ -60,7 +68,7 @@ func _begin_action(action: StringName, owner: int) -> void:
 		return
 	# A tap must end on its own icon. An incoming drag or Android cancellation
 	# cannot accidentally equip/use it. No keyboard/global automatic equip.
-	if action in [&"solo_punch",&"prop_icon",&"prop_use",&"prop_aim",&"prop_refill",&"swim_depth"]:
+	if action in [&"solo_punch",&"prop_icon",&"prop_use",&"prop_aim",&"prop_refill",&"swim_depth",&"crouch_walk"]:
 		_prop_taps[owner]=action
 		return
 	# A district door selects its seat with a single ordinary tap.
@@ -80,6 +88,14 @@ func _release_finger(index:int,canceled:bool=false)->void:
 func reset_input()->void:
 	_prop_taps.clear()
 	super.reset_input()
+
+func set_solo_crouch_hud(wet:bool,low:bool,blocked:bool)->void:
+	if wet==_crouch_wet and low==_crouch_low and blocked==_crouch_stand_blocked:return
+	_crouch_wet=wet;_crouch_low=low;_crouch_stand_blocked=blocked
+	queue_redraw()
+
+func _offers_crouch_walk()->bool:
+	return solo_crouch_enabled and enabled and hud_visible and not menu_open and not vehicle_mode and not phone_focus and not swimming_mode and not _crouch_wet
 
 func _offers_handbrake()->bool:
 	return solo_handbrake_enabled and enabled and hud_visible and vehicle_mode and driver_controls and not menu_open and not phone_focus
@@ -102,6 +118,13 @@ func _activate(action: StringName) -> void:
 	super._activate(action)
 
 func _draw_icon(action: StringName, c: Vector2, s: float, ink: Color) -> void:
+	if action==&"crouch_walk":
+		var tint:=Color("#ffd48b") if _crouch_stand_blocked else (Color("#b4ffcc") if _crouch_low else ink)
+		draw_circle(c+Vector2(4,-12)*s,3.4*s,tint,true)
+		_path(c,s,tint,[Vector2(2,-7),Vector2(-7,1),Vector2(3,5),Vector2(-1,13),Vector2(7,13)])
+		_path(c,s,tint,[Vector2(-4,-2),Vector2(6,0),Vector2(11,4)])
+		_path(c,s,tint,[Vector2(-7,1),Vector2(-12,10),Vector2(-17,10)])
+		return
 	if action==&"swim_depth":
 		var y:float=-1. if _swim_depth_mode==1 else 1.
 		_path(c,s,ink,[Vector2(-9.,y*1.),Vector2(0.,-y*8.),Vector2(9.,y*1.)])
@@ -146,6 +169,13 @@ var menu_open := false
 
 func _input(event: InputEvent) -> void:
 	if menu_open:return
+	if event is InputEventKey:
+		var key:=event as InputEventKey
+		var code:=key.physical_keycode if key.physical_keycode else key.keycode
+		if code==KEY_CTRL and _offers_crouch_walk() and not _app_paused and _app_focused:
+			if key.pressed and not key.echo:_activate(&"crouch_walk")
+			get_viewport().set_input_as_handled()
+			return
 	if not _prop_taps.is_empty():
 		if event is InputEventScreenTouch or event is InputEventScreenDrag:
 			if _prop_taps.has(event.index) and _action_at(event.position)!=_prop_taps[event.index]:_prop_taps.erase(event.index)

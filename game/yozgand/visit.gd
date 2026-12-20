@@ -264,6 +264,7 @@ func _open(source: PackedScene) -> void:
 	hud.add_child(visit_controls)
 	visit_controls.has_handset=primary
 	if primary and lan_role.is_empty():
+		visit_controls.solo_crouch_enabled=true
 		visit_controls.solo_handbrake_enabled=game.menu.get_settings().solo_handbrake
 	if not primary:
 		visit_controls.touch_scale = game.controls.touch_scale
@@ -634,6 +635,9 @@ func _physics_process(_delta: float) -> void:
 		fleet.pause_inputs(visit_controls.menu_open or _app_paused or not _app_focused)
 		fleet.tick(_delta,visit_drive)
 	if is_instance_valid(solo_openings):solo_openings.refresh(_delta)
+	if visit_controls.solo_crouch_enabled:
+		var posture=visitor._crouch
+		visit_controls.set_solo_crouch_hud(visitor.in_water or visitor.sitting or not visitor.enabled or (is_instance_valid(handset) and handset.is_out()),visitor.crouch_active(),posture!=null and posture.stand_blocked)
 	if visitor.swim_motion.dive_enabled:
 		var swimmer=visitor.swim_motion
 		visit_controls.set_solo_swim_hud(visitor.swimming,swimmer.dive_action(),swimmer.dive_air/swimmer.DIVE_AIR_SECONDS)
@@ -653,6 +657,10 @@ func _suspend_main_world() -> void:
 
 func _action(action: StringName) -> void:
 	if is_instance_valid(district_map) and district_map.is_large_open():return
+	if action==&"crouch_walk":
+		if not visit_controls.menu_open and not visit_controls.vehicle_mode and (not is_instance_valid(handset) or not handset.is_out()):visitor.toggle_crouch_walk()
+		return
+	if action in [&"phone",&"district_vehicle_enter",&"vehicle_enter"] and visitor.request_crouch_stand():return
 	if is_instance_valid(sidearm) and sidearm.input_action(action):return
 	# Drawing and looking at the phone are deliberately different actions.
 	if is_instance_valid(handset):

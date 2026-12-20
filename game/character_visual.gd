@@ -6,6 +6,7 @@ signal action_event(action: String, phase: String)
 
 const JumpPose = preload("res://game/jump_pose.gd")
 const SwimPose = preload("res://game/swim_pose.gd")
+const CrouchMotion=preload("res://game/yozgand/crouch_motion.gd")
 var jump_pose := JumpPose.new()
 var swim_pose := SwimPose.new()
 var _physical_swim_pose := Vector2(-1,-1)
@@ -90,6 +91,7 @@ var _speech_energy := 0.0
 var _mouth_meshes: Array[Dictionary] = []
 var _feet_offset := {"L":0.0,"R":0.0}
 var _vertical_speed := 0.0
+var _walk_crouch := 0.
 
 
 
@@ -261,6 +263,9 @@ func set_driving_pose(right: Vector3, left: Vector3, weight: float, grip_strengt
 
 func set_jump_preparation(weight: float) -> void:
 	jump_preparation = clampf(weight, 0.0, 1.0)
+
+func set_crouch_walk_pose(weight:float)->void:
+	_walk_crouch=weight
 
 func set_swimming(active: bool) -> void:
 	_swimming = active
@@ -461,6 +466,7 @@ func update_motion(delta: float, velocity: Vector3, sitting: bool, in_water: boo
 	_apply_additive(skeleton, _bones, delta, sitting, on_floor, exertion)
 	if on_floor and not sitting and _swim_weight < 0.01 and not _has_interaction_target:
 		_ground_feet(delta)
+	if _walk_crouch>0.:CrouchMotion.apply_pose(self,skeleton,_bones,_walk_crouch)
 	if _first_person or (_phone_view_layers and _phone_camera_active):
 		_sync_first_person_arms()
 	_tick_blink(delta)
