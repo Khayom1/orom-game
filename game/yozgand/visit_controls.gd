@@ -1,5 +1,6 @@
 extends "res://game/touch_controls.gd"
 ## Old optional visits remain isolated; the primary district has its own handset.
+const PROP_NAME_TJ := "Макаров"
 var has_handset:=false
 var prop_available:=false
 var prop_equipped:=false
@@ -111,9 +112,30 @@ func _input(event: InputEvent) -> void:
 			if event.device!=InputEvent.DEVICE_ID_EMULATION and _prop_taps.has(-2) and _action_at(event.position)!=_prop_taps[-2]:_prop_taps.erase(-2)
 	super._input(event)
 
+func _prop_name_layout() -> Dictionary:
+	if not enabled or not hud_visible or not prop_available or not prop_equipped or menu_open or vehicle_mode or phone_focus:
+		return {}
+	var screen := viewport_size()
+	var k := control_scale()
+	var label_edge := screen.x - 93.0*k # left of the existing charge hit rectangle
+	var font := ThemeDB.fallback_font
+	var px := maxi(12,roundi(15*k))
+	var width := font.get_string_size(PROP_NAME_TJ,HORIZONTAL_ALIGNMENT_LEFT,-1,px).x
+	var ascent := font.get_ascent(px)
+	var descent := font.get_descent(px)
+	var baseline := 112.0*k+(ascent-descent)*.5 # below camera / phone tap circles
+	var pos := Vector2(label_edge-width,baseline)
+	if pos.x < 6.0 or baseline-ascent < 4.0 or baseline+descent > screen.y-4.0:
+		return {}
+	return {"text":PROP_NAME_TJ,"at":pos,"px":px,"ink":Rect2(pos-Vector2(2.,ascent+2.),Vector2(width+4.,ascent+descent+4.))}
+
 func _draw() -> void:
 	if menu_open:return
 	super._draw()
+	var caption := _prop_name_layout()
+	if not caption.is_empty():
+		draw_string_outline(ThemeDB.fallback_font,caption.at,caption.text,HORIZONTAL_ALIGNMENT_LEFT,-1,caption.px,2,Color("#112024"))
+		draw_string(ThemeDB.fallback_font,caption.at,caption.text,HORIZONTAL_ALIGNMENT_LEFT,-1,caption.px,Color("#fff4cf"))
 	if enabled and hud_visible and prop_available and prop_equipped:
 		var k:=control_scale()
 		var size_px:=maxi(12,roundi(17*k))

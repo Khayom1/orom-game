@@ -68,6 +68,13 @@ func hidden_controls()->bool:
 	var a:Dictionary=c.action_centers()
 	return not a.has(AIM) and not a.has(FIRE) and not a.has(REFILL) and not c.prop_ready and not c.prop_aimed
 
+func caption_does_not_capture(ink:Rect2)->bool:
+	var screen := Rect2(Vector2.ZERO,c.viewport_size())
+	if not ink.has_area() or not screen.encloses(ink):return false
+	for point:Vector2 in [ink.position,ink.get_center(),ink.end,Vector2(ink.end.x,ink.position.y),Vector2(ink.position.x,ink.end.y)]:
+		if c._action_at(point)!=&"":return false
+	return true
+
 func no_equip()->bool:
 	return prop.phase==HIDDEN and (not is_instance_valid(prop.view) or not prop.view.visible) and hidden_controls()
 
@@ -173,6 +180,7 @@ func run()->void:
 	var ordinary:Dictionary=c.action_centers()
 	check(ordinary.size()==baseline.size() and ordinary.has_all(baseline),"ordinary HUD retains stock actions, unarmed punch and equip icons")
 	check(no_equip() and not is_instance_valid(prop.view),"no visible, preloaded, or ready accessory at spawn")
+	check(c._prop_name_layout().is_empty(),"holstered Solo has no equipment label")
 	if not check(ordinary.has(ICON),"equip icon available on foot"):await finish();return
 	if not s.visitor.first_person:touch(&"camera");await frames(4)
 	check(s.visitor.first_person and no_equip(),"camera switch cannot draw")
@@ -196,6 +204,7 @@ func run()->void:
 	if not check(await phase_is(READY),"draw animation finishes into ready"):await finish();return
 	check(prop.view._draw>=1. and c.prop_equipped and c.prop_ready and not c.prop_aimed,"completed animation before actions; not aimed")
 	check(c.action_centers().has_all([ICON,FIRE,AIM,REFILL]),"only armed HUD exposes aim, action and count text hit target")
+	check(c._prop_name_layout().get("text","")=="Макаров","equipped Solo shows the actual game prop name")
 	if taking:await snapshot("02-equipped")
 	touch(AIM);await frames(3)
 	check(prop.aimed and c.prop_aimed,"dedicated aim icon toggles reticle")
@@ -211,6 +220,17 @@ func run()->void:
 			var local:Vector2=c.action_centers()[action]
 			all_ok=all_ok and Rect2(Vector2.ZERO,c.viewport_size()).has_point(local) and c._action_at(local)==action
 		check(all_ok,"native hit regions remain distinct and on-screen at "+str(size))
+		var name_layout:Dictionary=c._prop_name_layout()
+		var k:float=c.control_scale()
+		var ink:Rect2=name_layout.get("ink",Rect2())
+		var icon:Vector2=c.action_centers()[ICON]
+		check(caption_does_not_capture(ink) and ink.end.x<icon.x-36.0*k,"name fits without a new touch control at "+str(size))
+		var regular_scale:float=c.touch_scale
+		c.touch_scale=regular_scale*1.30
+		var large_ink:Rect2=c._prop_name_layout().get("ink",Rect2())
+		var large_icon:Vector2=c.action_centers()[ICON]
+		check(caption_does_not_capture(large_ink) and large_ink.end.x<large_icon.x-36.0*c.control_scale(),"name remains separate with enlarged controls at "+str(size))
+		c.touch_scale=regular_scale
 		touch(ICON);await phase_is(HIDDEN)
 		var q:=at(ICON);screen(q,true);await frames(2)
 		check(no_equip(),"unreleased equip stays hidden at "+str(size))
@@ -243,6 +263,7 @@ func run()->void:
 	check(await phase_is(HIDDEN) and no_equip(),"lowering finishes without auto-draw")
 	touch(ICON);await frames(2);touch(&"phone");await frames(4)
 	check(s.handset.is_out() and no_equip() and not c.action_centers().has(ICON),"stock phone interrupts draw")
+	check(c._prop_name_layout().is_empty(),"phone HUD has no equipment label")
 	touch(&"phone");await frames(45)
 	check(no_equip() and c.action_centers().has(ICON),"pocketing phone does not re-equip")
 	touch(ICON);await phase_is(READY)

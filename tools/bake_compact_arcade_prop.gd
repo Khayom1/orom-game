@@ -1,6 +1,6 @@
 extends SceneTree
 ## Authoring geometry uses arbitrary illustration coordinates; none of these shapes
-## represent internal parts. The crest, lozenge-panel and audio are original art.
+## represent internal parts. All surfaces, colour blocking and audio are original art.
 const DIR = "res://game/yozgand/props/"
 const RATE = 16000
 var tri := SurfaceTool.new()
@@ -60,32 +60,26 @@ func shell(axis:int, rings:Array, tint:String)->void:
 		for j:int in 8:face(centers[i],rows[i][j],rows[i][(j+1)%8],outward)
 
 func body()->void:
-	# A single closed metal-coloured casting with a diffuse highlight along its crown.
-	shell(2,[[0,1.25,-11.7,1.50,1.34],[0,1.55,-11.2,1.82,1.71],[0,1.6,-7,1.88,1.78],[0,1.6,3.45,1.97,1.81],[0,1.45,4.25,1.66,1.55]],"465566")
-	shell(2,[[0,.02,-11.0,1.40,.35],[0,-.08,-10.48,1.72,.63],[0,-.23,-1.0,1.77,.85],[0,-.34,3.66,1.72,.75],[0,-.22,4.4,1.0,.52]],"293642")
-	# Two polished rails, rear scalloping and one enamel maker's mark; no moving workings.
+	# Макаров, OROM solo illustration. The softly rounded graphite crown and oxblood
+	# palm colour are readable at hand scale without markings or texture maps.
+	# All forms are solid, decorative and use the old game's hand-contact envelope.
+	# The front closes as one uninterrupted convex cap (no opening or inset).
+	shell(2,[[0,1.52,-11.77,.70,.73],[0,1.48,-11.66,1.10,1.11],[0,1.46,-11.38,1.51,1.46],[0,1.48,-10.85,1.77,1.71],[0,1.53,-9.72,1.83,1.78],[0,1.57,-4.45,1.88,1.82],[0,1.54,1.70,1.96,1.85],[0,1.49,2.91,1.93,1.82],[0,1.45,3.60,1.77,1.69],[0,1.39,4.06,1.48,1.43],[0,1.33,4.26,1.05,1.05]],"52606c")
+	shell(2,[[0,-.12,-10.52,1.32,.37],[0,-.20,-9.94,1.59,.55],[0,-.28,-5.10,1.68,.68],[0,-.31,-1.25,1.84,.86],[0,-.33,2.35,1.85,.91],[0,-.26,3.73,1.59,.75],[0,-.20,4.32,1.04,.45]],"343e49")
+	# Soft folded silhouette at the join, drawn as a continuous dark edging.
 	for side:float in [-1.,1.]:
-		shell(2,[[side*1.86,.71,-10.8,.065,.095],[side*1.89,.73,.2,.07,.09]],"8b9da6")
-		for j:int in 7:
-			var z:float=.05+j*.43
-			shell(1,[[side*1.94,1.06,z+.17,.055,.10],[side*1.95,2.14,z-.16,.044,.073]],"283641")
-		shell(0,[[side*1.86,1.65,-5.45,.95,.29],[side*1.9,1.65,-5.45,.92,.26]],"ad9462")
-	shell(2,[[0,3.12,-11.35,.21,.28],[0,3.34,-10.68,.23,.35],[0,3.22,-10.18,.20,.24]],"28323d")
-	shell(2,[[0,3.29,2.47,.78,.30],[0,3.38,3.10,.90,.34],[0,3.36,3.67,.77,.28]],"2f3a45")
-	# Deep mulberry moulded grip with a shield and two rows of lozenge embossing.
-	shell(1,[[0,-6.92,2.45,1.40,1.78],[0,-6.52,2.5,1.66,2.00],[0,-1.79,1.72,1.78,2.10],[0,-.53,1.32,1.60,2.10]],"583731")
+		shell(2,[[side*1.64,.35,-9.80,.075,.085],[side*1.84,.39,-5.30,.095,.10],[side*1.91,.41,1.86,.08,.11],[side*1.69,.37,3.15,.055,.075]],"414a53")
+	# Curved palm at the existing wrist anchor; broad colour areas hold up on mobile.
+	shell(1,[[0,-6.90,2.55,1.30,1.67],[0,-6.72,2.52,1.51,1.87],[0,-6.24,2.50,1.68,1.99],[0,-5.14,2.36,1.79,2.07],[0,-3.53,2.11,1.84,2.14],[0,-2.21,1.80,1.82,2.23],[0,-1.28,1.54,1.74,2.12],[0,-.64,1.46,1.52,1.99]],"623b36")
 	for side:float in [-1.,1.]:
-		shell(0,[[side*1.58,-3.55,2.28,1.57,2.59],[side*1.78,-3.55,2.28,1.31,2.38]],"815046")
-		shell(0,[[side*1.77,-2.23,2.28,.62,.64],[side*1.83,-2.23,2.28,.51,.52]],"be9a60")
-		shell(0,[[side*1.831,-2.23,2.28,.35,.35],[side*1.85,-2.23,2.28,.25,.25]],"5c372b")
-		for row:int in 4:
-			for j:int in 3:
-				shell(0,[[side*1.77,-3.40-row*.43,1.57+j*.62+(row%2)*.21,.17,.12],[side*1.81,-3.40-row*.43,1.57+j*.62+(row%2)*.21,.105,.07]],"956354")
-	# Graphic loop silhouette and solid seal at the front; no bore or internal parts.
-	shell(1,[[0,-.36,-5.15,.67,.5],[0,-1.9,-4.82,.58,.40],[0,-2.68,-4.25,.51,.36]],"3c4751")
-	shell(2,[[0,-2.6,-4.33,.52,.35],[0,-2.92,-3.45,.60,.35],[0,-2.88,-1.16,.65,.32],[0,-2.47,-.18,.65,.40]],"3d4850")
-	shell(2,[[0,1.77,-11.74,.79,.83],[0,1.77,-11.78,.65,.66]],"253541")
-	# The district avatar supplies the actual wrist and hand (including in third person).
+		shell(0,[[side*1.47,-3.68,2.23,1.70,2.49],[side*1.72,-3.73,2.23,1.57,2.34],[side*1.86,-3.72,2.21,1.29,2.08],[side*1.90,-3.73,2.22,1.12,1.91]],"986558")
+		# Three broad, purely graphic folds (not a manufacturer's emblem).
+		for j:int in 3:
+			var h:=float(j)*.54
+			shell(2,[[side*1.87,-4.60+h,1.22,.065,.055],[side*1.92,-4.45+h,1.62,.085,.080],[side*1.93,-4.23+h,2.34,.085,.090],[side*1.92,-4.21+h,2.72,.06,.06]],"794d45")
+	# A closed polygonal sweep in profile. No moving parts or separate controls.
+	shell(1,[[0,-.56,-4.81,.65,.56],[0,-1.25,-4.73,.58,.47],[0,-1.94,-4.48,.50,.41],[0,-2.39,-4.04,.48,.34]],"424c57")
+	shell(2,[[0,-2.34,-4.23,.43,.32],[0,-2.60,-3.68,.50,.34],[0,-2.78,-2.72,.54,.34],[0,-2.80,-1.65,.57,.35],[0,-2.61,-.81,.62,.36],[0,-2.27,-.14,.65,.43]],"424c57")
 
 func pack_mesh(file:String, kind:int)->void:
 	tri=SurfaceTool.new();tri.begin(Mesh.PRIMITIVE_TRIANGLES);tally=0
@@ -110,6 +104,7 @@ func pack_mesh(file:String, kind:int)->void:
 	if kind==2:m.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED;m.cull_mode=BaseMaterial3D.CULL_DISABLED
 	else:m.roughness=.46;m.metallic=.24;m.rim_enabled=true;m.rim=.15
 	tri.set_material(m);tri.index()
+	if kind==0:m.resource_scene_unique_id="Material_Illustration"
 	var mesh:=tri.commit()
 	var err:=ResourceSaver.save(mesh,DIR+file,ResourceSaver.FLAG_COMPRESS)
 	print(file,": ",tally," triangles, result ",err)
@@ -148,6 +143,9 @@ func pack_sound(label:String, secs:float, seed_value:int)->void:
 	if err!=OK:quit(1)
 
 func _initialize()->void:
-	pack_mesh("compact_body.res",0);pack_mesh("compact_token.res",1);pack_mesh("compact_spark.res",2)
+	pack_mesh("compact_body.res",0)
+	if "--body-only" in OS.get_cmdline_user_args():
+		quit();return
+	pack_mesh("compact_token.res",1);pack_mesh("compact_spark.res",2)
 	pack_sound("shot",.27,391);pack_sound("swap",.095,392);pack_sound("seat",.14,393);pack_sound("empty",.06,394);pack_sound("fabric",.16,395)
 	quit()
