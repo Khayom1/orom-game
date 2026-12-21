@@ -120,6 +120,14 @@ void fragment(){
 		}
 		soil=plot;
 		rough=.98;spec=.07;
+	}else if(style>.76 && style<.79){
+		// Seasonal fine silt. No permanent blue ribbon, no invented river.
+		float core=1.-smoothstep(.18,.99,edge+body*.18);
+		float damp=clamp(district_pavement_wetness,0.,1.)*core;
+		soil=mix(vec3(.423,.359,.244),vec3(.258,.224,.166),(.21+.79*damp)*core);
+		soil+=vec3(.43*g+.15*body+.08*cloud);
+		rough=.97-.27*damp;
+		spec=.07+.11*damp;
 	}else if(style<.85 && hw<.15){
 		// Seasonal roadside runnel: silt dries back into the bank between damp pockets.
 		float wet=smoothstep(.34,.66,coarse.g*.63+broad.g*.37);

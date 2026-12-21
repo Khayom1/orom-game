@@ -3,6 +3,7 @@ extends Control
 ## No camera, GPS, second world, collision query or writes to the visitor.
 signal map_open_changed(open: bool)
 
+const SWALE = preload("res://assets/yozgand_real/field_swale.gd")
 const QUARTER=preload("res://game/yozgand/panj-quarter.json")
 const WEST = preload("res://game/yozgand/west_neighborhood.gd")
 const Village = preload("res://game/yozgand/yozgand.json")
@@ -125,7 +126,8 @@ func setup(world: Node3D, actor: Node3D) -> void:
 		pins.append({"p":_pairs([site.gate])[0], "label":site.label})
 	for field in data.fields:
 		_add(_pairs(field.polygon),Layer.FIELD,1,true)
-	_add(_pairs(data.north_ditch),Layer.WATER,1.6)
+	# Seasonal game drains, not a permanent open river or an administrative edge.
+	for run in SWALE.LINES:_add(_pairs(run),Layer.FIELD,1.)
 	for record in data.buildings:
 		if not hidden.has(record.id):
 			_add(_pairs(fits.get(record.id,record.footprint)),Layer.BUILDING,1,true)
