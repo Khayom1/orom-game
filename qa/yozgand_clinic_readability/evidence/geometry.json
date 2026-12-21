@@ -1,0 +1,29 @@
+{
+  "sha_original": "8ebadd4c38b476e71acae7fb41f5918ebd43bd67b9a104565d4ab271430c05fd",
+  "sha_revised": "45ed0f56544c396bdfef20f23f2807e81db0aa0a060e6c442010a561b7f503a1",
+  "source_bytes_before": 547608,
+  "source_bytes_after": 544476,
+  "surfaces": 5,
+  "triangles": 6286,
+  "new_vertices": 0,
+  "position_changes": 28,
+  "UV_changes": 8,
+  "protected_diffuse_pixels_exact": 662232,
+  "source_label_texels_before": [
+    186,
+    40.2
+  ],
+  "source_label_texels_after": [
+    368,
+    80
+  ],
+  "new_textures": 0,
+  "gate_source_visibility_before": {
+    "visible_samples": 216,
+    "examined_samples": 377
+  },
+  "gate_source_visibility_after": {
+    "visible_samples": 377,
+    "examined_samples": 377
+  }
+}

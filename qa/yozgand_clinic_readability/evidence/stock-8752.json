@@ -1,0 +1,47 @@
+{
+  "source": "8752bb6eeb53c879225d9a201749d1041dc73c28",
+  "game_pack_sha256": "c24b28a6982bcc8bdcac914060e958e5adb3b96e2151da47fbb331af62cecd4f",
+  "scenario": "Stock title to High to Solo; existing native village rural medical point; eye-height QA spectator on approach, clean game view. Single matched capture per revision.",
+  "limits": "Desktop software GLES/llvmpipe; no device FPS, temperature, bundled/public APK or network claim. New render changes by two-resource isolated import overlay. Original working import settings and UIDs retained.",
+  "before": {
+    "anchors": 10,
+    "camera": "[X: (-0.992862, 0.0, 0.119271), Y: (-0.002123, 0.999842, -0.017673), Z: (-0.119252, -0.017801, -0.992704), O: (-121.2159, 0.053287, -171.4099)]",
+    "collision_shapes": 76,
+    "pose": "arrival",
+    "profile": "high",
+    "render_device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "resolution": "(960, 540)",
+    "scale": 1.0,
+    "visible_draws": 472,
+    "visible_primitives": 261774,
+    "world": "Yozgand",
+    "png_sha256": "72e9c212dc15760d03cb48a6838f7ee745068efaa2f039dc89386a0a5fa64d51",
+    "objectdb_shutdown_warning": true,
+    "import_uid_warnings": 0,
+    "reported_shutdown_warning_sizes": [
+      349524,
+      349524
+    ]
+  },
+  "after": {
+    "anchors": 10,
+    "camera": "[X: (-0.992862, 0.0, 0.119271), Y: (-0.002123, 0.999842, -0.017673), Z: (-0.119252, -0.017801, -0.992704), O: (-121.2159, 0.053287, -171.4099)]",
+    "collision_shapes": 76,
+    "pose": "arrival",
+    "profile": "high",
+    "render_device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "resolution": "(960, 540)",
+    "scale": 1.0,
+    "visible_draws": 472,
+    "visible_primitives": 261774,
+    "world": "Yozgand",
+    "png_sha256": "19f9098b2a6d4bc7f888ea899f712513222303334ec334ed9b8543d0b8f35bc5",
+    "objectdb_shutdown_warning": true,
+    "import_uid_warnings": 0,
+    "reported_shutdown_warning_sizes": [
+      349524,
+      349524
+    ]
+  },
+  "changed_pixels_above_8": 31220
+}

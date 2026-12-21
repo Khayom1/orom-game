@@ -1,0 +1,129 @@
+{
+  "before": {
+    "anchor_sha256": "045e461342187f90307944220f9aa4483fd83c0e750b82926636036a5e075f14",
+    "anchors": 10,
+    "collider_sha256": "64534c8f7351cc67d4ee5b6561390305b16276b64f6a71c04682e64cfe7cb75e",
+    "collision_shapes": 76,
+    "errors": [],
+    "glass": [
+      [
+        "shell",
+        0.239999994635582,
+        0.119999997317791,
+        0.200000002980232,
+        4
+      ]
+    ],
+    "surfaces": [
+      [
+        "shell",
+        "FirstAid_BakedPalette",
+        4058
+      ],
+      [
+        "shell",
+        "WindowGlass",
+        32
+      ],
+      [
+        "inside",
+        "FirstAid_BakedPalette",
+        1232
+      ],
+      [
+        "yard",
+        "FirstAid_BakedPalette",
+        904
+      ],
+      [
+        "yard",
+        "OrchardLeafSpray",
+        60
+      ]
+    ],
+    "triangles": 6286,
+    "views": {
+      "arrival": {
+        "draws": 25,
+        "primitives": 6286,
+        "png_sha256": "c4754aa05a0a3b50ad341b85f57689bc786eeb9e6d3e8a7082d37e6bffa2d7bf"
+      },
+      "fascia": {
+        "draws": 25,
+        "primitives": 6286,
+        "png_sha256": "5f2ef449d89cab098c946486cea74521fa9e8f4702d402ca9837d03e466decbe"
+      },
+      "notice": {
+        "draws": 14,
+        "primitives": 6286,
+        "png_sha256": "d553a3f414ad96ffbfd231d7a3b9f7d71613985e08eb40fee0f39ac8145ee224"
+      }
+    },
+    "imported_texture_and_scene_bytes": 740851,
+    "sum_deflated_imported_payload_bytes": 726264
+  },
+  "after": {
+    "anchor_sha256": "045e461342187f90307944220f9aa4483fd83c0e750b82926636036a5e075f14",
+    "anchors": 10,
+    "collider_sha256": "64534c8f7351cc67d4ee5b6561390305b16276b64f6a71c04682e64cfe7cb75e",
+    "collision_shapes": 76,
+    "errors": [],
+    "glass": [
+      [
+        "shell",
+        0.239999994635582,
+        0.0,
+        0.159999996423721,
+        4
+      ]
+    ],
+    "surfaces": [
+      [
+        "shell",
+        "FirstAid_BakedPalette",
+        4058
+      ],
+      [
+        "shell",
+        "WindowGlass",
+        32
+      ],
+      [
+        "inside",
+        "FirstAid_BakedPalette",
+        1232
+      ],
+      [
+        "yard",
+        "FirstAid_BakedPalette",
+        904
+      ],
+      [
+        "yard",
+        "OrchardLeafSpray",
+        60
+      ]
+    ],
+    "triangles": 6286,
+    "views": {
+      "arrival": {
+        "draws": 25,
+        "primitives": 6286,
+        "png_sha256": "cc8ad13c0b964e95f90cb600dccf48fbc92a57ff709a740e173f557e511e1494"
+      },
+      "fascia": {
+        "draws": 25,
+        "primitives": 6286,
+        "png_sha256": "c81801e9e0941357e5ee720f276f34788fed03495dd7d57fce2ed37cbf77a97b"
+      },
+      "notice": {
+        "draws": 14,
+        "primitives": 6286,
+        "png_sha256": "b1b07434a521e39d268274718f9d735145260a19cabe79b95e05d1f0c6cc844d"
+      }
+    },
+    "imported_texture_and_scene_bytes": 667209,
+    "sum_deflated_imported_payload_bytes": 655591
+  },
+  "scope": "Matched native isolated service asset, software GLES/llvmpipe, 832x468 with the same sky and light. No whole-game or physical-device inference."
+}
