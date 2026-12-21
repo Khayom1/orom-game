@@ -6,6 +6,9 @@ var shuttle:Node
 var ride:Node
 var hud:Control
 
+func short_mode()->bool:
+	return "--local-smoke" in OS.get_cmdline_user_args() or "--panj-smoke" in OS.get_cmdline_user_args()
+
 func tap_pos(p:Vector2,down:bool,cancel:=false)->void:
 	var e:=InputEventScreenTouch.new()
 	e.index=4;e.position=root.get_final_transform()*p;e.pressed=down;e.canceled=cancel
@@ -63,9 +66,9 @@ func drive(body:AnimatableBody3D,d:int)->bool:
 		if stuck>420:break
 		if i%9==0:samples+=1;support+=int(c.supported(body.global_transform))
 		if c.s>=note:print("SHUTTLE_PROGRESS direction=",d," station=",c.s," v=",c.speed," path=",path);note+=550.
-		if "--local-smoke" in OS.get_cmdline_user_args() and c.s>190.:break
+		if short_mode() and c.s>190.:break
 	print("TAXI_PASSENGER_ROUTE ",{"d":d,"physical_m":path,"station":c.s,"peak_step":peak,"top_mps":peak_v,"supported":support,"samples":samples,"stuck_ticks":stuck,"retained":ride.aboard,"mode":shuttle.mode,"car_at":body.global_position,"player_at":actor.global_position})
-	if "--local-smoke" in OS.get_cmdline_user_args():
+	if short_mode():
 		return check(path>180. and not jumped and ride.aboard and support==samples and peak_v>2.7,"short native ride actually drives while the passenger follows the same supported vehicle")
 	return check(not jumped and not ride.aboard and shuttle.stops==d+1 and path>7100. and support==samples and peak_v>7.,
 		"full physical passenger leg ends on the existing supported right-hand arrival curb")
@@ -81,7 +84,8 @@ func run()->void:
 	var owned:Array[int]=[]
 	for v:Node3D in game.session.fleet.cars:owned.append(v.get_instance_id())
 	check(owned.size()==4,"four initial private owners")
-	var rank:Transform3D=shuttle.leg(0).pose(0.)
+	var first:=1 if "--panj-smoke" in OS.get_cmdline_user_args() else 0
+	var rank:Transform3D=shuttle.leg(first).pose(0.)
 	var previous:Vector3=rank*Vector3(1.84,0,5.4)
 	previous.y=world.visit_floor_at(previous.x,previous.z)+.075
 	place(previous)
@@ -92,18 +96,18 @@ func run()->void:
 	for _i in 420:
 		if shuttle.at_stop(true):break
 		await physics_frame
-	if not check(shuttle.at_stop(true),"cab appears away from view at the real village rank"):
+	if not check(shuttle.at_stop(true),"cab appears away from view at the selected physical rank"):
 		print("RANK_REFUSED ",shuttle.rank_denials," state=",shuttle.mode," feet=",actor.global_position,
 			" camera=",actor.get_viewport().get_camera_3d().global_position," rank=",rank.origin,
 			" ready=",shuttle.regional.route.ready," enabled=",actor.enabled," open=",director.clock.now(),
 			" lanes=",shuttle.leg(0).limit_m,"/",shuttle.leg(1).limit_m)
 		quit(1);return
 	var taxi:AnimatableBody3D=shuttle.vehicle()
-	if not await prepare_board(taxi) or not await drive(taxi,0):quit(1);return
-	if "--local-smoke" in OS.get_cmdline_user_args():
+	if not await prepare_board(taxi) or not await drive(taxi,first):quit(1);return
+	if short_mode():
 		game.return_to_menu();await ticks(15)
 		check(not is_instance_valid(game.session),"ordinary title return releases the moving passenger lease")
-		print("SHUTTLE_TOUCH_SMOKE ",checks-failures,"/",checks);quit(1 if failures else 0);return
+		print("SHUTTLE_PANJ_TOUCH_SMOKE " if first==1 else "SHUTTLE_TOUCH_SMOKE ",checks-failures,"/",checks);quit(1 if failures else 0);return
 	await ticks(270)
 	if not check(shuttle.direction==1 and shuttle.vehicle()==taxi and shuttle.at_stop(true) and actor.is_on_floor(),"same car offers real return from existing Panj curb; passenger stands on its verge"):quit(1);return
 	if not await prepare_board(taxi) or not await drive(taxi,1):quit(1);return

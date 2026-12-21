@@ -9,9 +9,12 @@ Reproduce in a locally hydrated 80ef1df checkout with the candidate:
 python3 tools/refresh_district_export.py --check
 godot --headless --path . --script res://qa/yozgand_shuttle_track_contract.gd
 godot --headless --path . --fixed-fps 60 --script res://qa/yozgand_shuttle_passenger.gd -- --android-safe-profile --local-smoke
+godot --headless --path . --fixed-fps 60 --script res://qa/yozgand_shuttle_passenger.gd -- --android-safe-profile --panj-smoke
 godot --headless --path . --fixed-fps 60 --script res://qa/yozgand_shuttle_passenger.gd -- --android-safe-profile
 ```
 
 The last gate is both full trips on the same physically driven car. No model count, physical phone FPS, Internet or broad game-readiness claim follows from the scope.
 
 [Verified village-end smoke](REGIONAL_PASSENGER_SMOKE.json): ordinary grounded approach 5.37 m (150/150 floor samples), rejected cancelled gesture, then one valid touch in the existing door icon. The player rode the same visible cab 190.00 m without relocation and all 254 native wheel-support samples passed. Title return while moving now clears the passenger lease without a detached transform warning. This is not the two-leg acceptance.
+
+[Full uninterrupted two-leg proof](REGIONAL_PASSENGER_FULL.json): native Solo 18/18. A real touch passenger travelled 7,319.11 m from Ёзғанд to Панҷ and 7,438.75 m back in the **same** taxi. They got out on the right at both ends, walked normally to the Panj door, and re-boarded with a new valid touch. All 10,510 sampled wheel-support checks passed; no engine warnings or errors on this full run. The same exact four privately owned Opel/Corolla bodies were present before and after. Independent Panj boarding smoke was also 11/11 (391/391 support), distinct from the end-to-end proof. A separate legacy-taxi compatibility check is not covered by this receipt.
