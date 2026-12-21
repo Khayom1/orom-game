@@ -23,3 +23,12 @@ With an empty project/CWD and fresh profile, load the same exported PCK in Godot
 ```
 
 Optional further arguments `res://path/to/changed.gd` require those specific scripts to load as instantiable classes without constructing them. The baseline decoded 383 typed selections with zero failures: 154 scenes (4,838 stored node declarations), 44 images, 55 audio streams, 28 JSON resources, 36 shaders, 6 shader includes, and 60 other native resources. Reading a shader is not compiling it on Mali; a positive scene state count is not proof of visual quality or campus layout. Keep the regular stock Solo/Friends runs and physical GPU measurements separate. A matching Linux WebRTC library may be placed under the otherwise empty QA project's `addons/webrtc_native/lib` for desktop replay; never supply loose gameplay assets there.
+
+### Do hard source bindings resolve in the pack?
+
+```sh
+python3 tools/android/verify_script_preloads.py "$PCK" --source "$CHECKOUT" \
+  --sha256 "$RECORDED_STOCK_EXPORT_DIGEST"
+```
+
+This refuses a mismatched source stamp, dirty/untracked authored scripts, missing compiled or imported targets and unresolved literal `preload("…")` / path-based `extends`. It does not infer dynamic strings or hardware performance. The old `42a0ce4` artifact had *all* its explicitly selected files and even printed a standalone dependency count of 190/190, but Godot also printed compile errors: both its road and minimap scripts referred to one omitted field-drain script. The strict published shell wrapper rejects those engine errors. This offline gate independently identified both conflicting locations. The corrected `8752bb6` pack resolves all 426 literal bindings across 195 authored GDScript files. Test newly composed checkout/pack pairs; an authored-source replay with arbitrary loose files is not the same environment.
