@@ -52,7 +52,7 @@ func run()->void:
   var exit_yard:=xy(door)-direction.normalized()*1.25
   check(xy(gate).distance_to(gate_est)<.002 and lot.get_meta("orom_household")==row.household_id,"canonical identity and actual street gate")
   var members:PackedStringArray=stage.household_member_ids(int(row.address))
-  var correct:=members.size()==int(row.resident_count) and lot.get_meta("orom_resident_ids")==members and int(lot.get_meta("orom_residents"))==members.size()
+  var correct:bool=members.size()==int(row.resident_count) and lot.get_meta("orom_resident_ids")==members and int(lot.get_meta("orom_residents"))==members.size()
   for member:String in members:
    correct=correct and not members_seen.has(member);members_seen[member]=true
   check(correct,"original individual identities registered exactly once "+str(int(row.address)))

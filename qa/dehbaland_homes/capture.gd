@@ -27,6 +27,7 @@ func run()->void:
   await physics_frame
   if is_instance_valid(game.session) and not game._loading and game.session.active() and game.session.fleet.parking_ready:break
  if not game.session:quit(3);return
+ print("DEHB_CAPTURE session ready at tick ",Engine.get_physics_frames())
  s=game.session;view=s.viewport;s._set_clean_view(true)
  if not s.visitor.first_person:s.visitor.toggle_camera()
  var stage:Node3D=s.world.get_node_or_null("DehbalandHouseholds")
@@ -39,11 +40,14 @@ func run()->void:
   var exterior:=edge-inward*5.25+side*3.2
   var feet:=Vector3(exterior.x,s.world.visit_floor_at(exterior.x,exterior.y)+.16,exterior.y)
   var target:=Vector3(row.origin_xz[0],feet.y+(2.55 if row.storeys==2 else 1.85),row.origin_xz[1])
+  print("DEHB_CAPTURE aiming at ",addr," from ",feet)
   set_observer(feet,target)
   for i in 420:
    clock.elapsed=736.-476.;await physics_frame
+   if i%90==0:print("DEHB_CAPTURE loading ",addr," sample ",i," active ",stage.active.keys())
    if i>23 and stage.active.has(addr):break
   if not stage.active.has(addr):quit(5);return
   set_observer(feet,target);await ticks(12)
+  print("DEHB_CAPTURE drawing ",addr)
   await photo(out,"home-%d-exterior"%addr)
  game.return_to_menu();await ticks(10);quit()

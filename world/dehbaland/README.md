@@ -28,3 +28,5 @@ godot --headless --fixed-fps 60 --script res://qa/dehbaland_homes/stock_passage.
 OROM_EXPECT_HOUSES=1 godot --headless --fixed-fps 60 --script res://qa/dehbaland_homes/lifecycle.gd -- --android-safe-profile
 ```
 Run the same lifecycle script with OROM_EXPECT_HOUSES=0 against the unmodified stock pack for a matched control. The environment value affects which test assertions are expected; it never enables game assets. With Python GDAL/pyproj add `--osm public-west.osm --roofs footprints.csv.gz` to validate the frozen licensed source inputs. `make_plan.py` rebuilds the small review diagram. `capture.gd` reads the actual Solo visitor camera without downscaling or a detached model preview. This branch supplies no APK, smartphone FPS/thermal measurements or remote-client gameplay proof.
+
+[Exact normal-visit Android pack comparison, player walks, roster links and matched lifecycle results](../../qa/dehbaland_homes/normal_visit_evidence.json).
