@@ -1,0 +1,100 @@
+{
+  "accepted_parent_sha": "37d9b1f066dd8bebf18926b8e6695375bd69a38b",
+  "accepted_parent_tree": "738c83e2a133e713c9ee3e4142be7c470bf915e3",
+  "route_candidate": "5dd8521df1eb109e4acdb637c777094865e57543",
+  "gait_candidate": "dd389a86c87f6a4e198c9cd4094033e64de1cfbb",
+  "production_paths_route": [
+    {
+      "path": "docs/people-sprint/PUBLIC_SCHOOL_WALK.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8b53184a41ef5c8ee3050983f340eb5e5fb27622",
+      "expected_base_blob": null
+    },
+    {
+      "path": "export_presets.cfg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a1613faf7830c318c9a7c280b132dd1cbfd64360",
+      "expected_base_blob": "58f123b2fbeb838d726afbcacce54d2a14b20cbf"
+    },
+    {
+      "path": "game/people/district_actor.gd",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fa6c25ce5ad19766933e9cc4c875e97ab1983ffe",
+      "expected_base_blob": "874ae5dc2abc267c9b7905a70a97264c1fc1a3b3"
+    },
+    {
+      "path": "game/people/people_speech.gd",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "169cc192a2a4fd6e8968e6bf0ee43d1849ce2a02",
+      "expected_base_blob": "2b854ca78a898ab7f4f88410a1c93b051cd87a06"
+    },
+    {
+      "path": "game/people/village_home_verge.gd",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fbfdf98c7cac16ea97c4034419190769ef79fc48",
+      "expected_base_blob": "15f3c4fa4b2bd8a63ba49ea0d9f77a0368eee8be"
+    },
+    {
+      "path": "game/people/village_passage.gd",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0658bddf040434b36f65fb0eb17a97ae157b66b6",
+      "expected_base_blob": "9d69a0702753e196f908e2566ff44944e350e305"
+    },
+    {
+      "path": "game/people/village_route_follower.gd",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6956294857e8a42eca6988c6e9cb6dc7c687d982",
+      "expected_base_blob": null
+    },
+    {
+      "path": "qa/district_people/village_followed_stock.gd",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f2cb9e8ebb96ae102c443b5715172fec27617019",
+      "expected_base_blob": null
+    },
+    {
+      "path": "qa/yozgand_pck_dependency_check.gd",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "de980eba4d18bd1c49acdab5e6daf35a19f1457d",
+      "expected_base_blob": "a32eecd6abec96b6bb05649a46e51038622fcf36"
+    }
+  ],
+  "production_paths_gait": [
+    {
+      "path": "docs/people-sprint/PUPIL_CADENCE.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0a4552365aae3896a5720e80d479b3968cfa07eb",
+      "expected_base_blob": null
+    },
+    {
+      "path": "game/people/district_actor.gd",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9bf655e875f6c36cd598b72abceeb623e5bb79a3",
+      "expected_base_blob": "874ae5dc2abc267c9b7905a70a97264c1fc1a3b3"
+    },
+    {
+      "path": "qa/district_people/pupil_stride_review.gd",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3f406644627dfe3271baca378bcc3bdaff3ab66f",
+      "expected_base_blob": null
+    }
+  ],
+  "only_overlap": "game/people/district_actor.gd",
+  "combined_actor_blob_expected": "fc9d7b217b084a5c6b7aed6cac2f339336dfc8c0",
+  "if_both_selected": "Use all route entries, append the gait notes/QA files, replace the route actor target with combined_actor_blob_expected after validating that it contains crossing_lock plus student-only cadence. Do not take the gait-only actor or it would drop the road conversation guard.",
+  "manifest_hygiene": "If accepted parent changes, compare its blob at every expected path. Preserve any new runtime paths/ground scene files/wardrobe from the other lanes. Do not replace export_presets.cfg wholesale if another feature changed it; regenerate the source allowlist after hydration, assert every other new row retained and exactly add the follower GDscript. For resource checker append its own typed item after the prior three village scripts, retaining other checker edits.",
+  "verified_unmerged": "Two independent work lanes. No new integration tree, no vehicle/housing/assets, no APK, no main modifications.",
+  "combined_actor_blob_in_repository": "fc9d7b217b084a5c6b7aed6cac2f339336dfc8c0"
+}
