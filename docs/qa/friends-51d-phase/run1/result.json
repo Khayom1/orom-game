@@ -1,0 +1,69 @@
+{
+  "started_utc": "2026-12-21T05:58:02.936643+00:00",
+  "finished_utc": "2026-12-21T06:11:35.836088+00:00",
+  "launcher_max_gap_s": 2.273,
+  "launcher_steps": 3071,
+  "launcher_gaps_ge_3s": 0,
+  "roles": {
+    "host": {
+      "exit": 0,
+      "verdict": [
+        "10/10"
+      ],
+      "measure": {
+        "afternoon": 195,
+        "car_snapshots": 715,
+        "first_loss_ms": -1,
+        "from": 480.84,
+        "light_modes": [
+          0,
+          1,
+          2
+        ],
+        "longest_observation_gap_ms": 7703,
+        "lost": 0,
+        "max_close_civic": 1,
+        "max_consecutive_lost_samples": 0,
+        "max_nodes": 6771,
+        "morning": 186,
+        "night": 69,
+        "player_snapshots": 6964,
+        "samples": 730,
+        "shift_gap": 17,
+        "to": 1271.447,
+        "wall_seconds": 790.607
+      },
+      "errors": []
+    },
+    "guest": {
+      "exit": 0,
+      "verdict": [
+        "9/9"
+      ],
+      "measure": {
+        "afternoon": 196,
+        "car_snapshots": 710,
+        "first_loss_ms": -1,
+        "from": 480.54151,
+        "light_modes": [
+          0,
+          1,
+          2
+        ],
+        "longest_observation_gap_ms": 8798,
+        "lost": 0,
+        "max_close_civic": 1,
+        "max_consecutive_lost_samples": 0,
+        "max_nodes": 6768,
+        "morning": 187,
+        "night": 69,
+        "player_snapshots": 7153,
+        "samples": 736,
+        "shift_gap": 18,
+        "to": 1271.2986288046,
+        "wall_seconds": 790.785
+      },
+      "errors": []
+    }
+  }
+}

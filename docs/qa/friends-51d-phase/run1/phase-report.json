@@ -1,0 +1,474 @@
+{
+  "collector_rows": 781,
+  "aggregate_load_1min_range": [
+    1.69,
+    4.59
+  ],
+  "host": {
+    "native_observer_samples": 156,
+    "flagged_observer_spans": 25,
+    "max_phase_edges_ms": [
+      1991.36,
+      2071.881,
+      2814.355,
+      0.0,
+      0.0
+    ],
+    "largest_phase_spans": [
+      {
+        "category": "outside-script-windows",
+        "elapsed_us": 2814355,
+        "from_edge": 1,
+        "idle_frame": 9320,
+        "physics_frame": 11552,
+        "ticks_us": 222687760,
+        "to_edge": 2,
+        "external_seen_bracket": [
+          219665,
+          222947
+        ]
+      },
+      {
+        "category": "idle-script-window",
+        "elapsed_us": 2071881,
+        "from_edge": 2,
+        "idle_frame": 9320,
+        "physics_frame": 11552,
+        "ticks_us": 224759641,
+        "to_edge": 3,
+        "external_seen_bracket": [
+          223431,
+          225034
+        ]
+      },
+      {
+        "category": "physics-script-window",
+        "elapsed_us": 1991360,
+        "from_edge": 0,
+        "idle_frame": 14023,
+        "physics_frame": 21194,
+        "ticks_us": 461714062,
+        "to_edge": 1,
+        "external_seen_bracket": [
+          461493,
+          462610
+        ]
+      },
+      {
+        "category": "idle-script-window",
+        "elapsed_us": 1370864,
+        "from_edge": 2,
+        "idle_frame": 19405,
+        "physics_frame": 27201,
+        "ticks_us": 567352414,
+        "to_edge": 3,
+        "external_seen_bracket": [
+          567296,
+          568302
+        ]
+      },
+      {
+        "category": "outside-script-windows",
+        "elapsed_us": 1073067,
+        "from_edge": 1,
+        "idle_frame": 11495,
+        "physics_frame": 15653,
+        "ticks_us": 323715896,
+        "to_edge": 0,
+        "external_seen_bracket": [
+          322058,
+          324186
+        ]
+      },
+      {
+        "category": "physics-script-window",
+        "elapsed_us": 928219,
+        "from_edge": 0,
+        "idle_frame": 13899,
+        "physics_frame": 20839,
+        "ticks_us": 448531751,
+        "to_edge": 1,
+        "external_seen_bracket": [
+          447085,
+          448628
+        ]
+      },
+      {
+        "category": "physics-script-window",
+        "elapsed_us": 828579,
+        "from_edge": 0,
+        "idle_frame": 11290,
+        "physics_frame": 15265,
+        "ticks_us": 313519586,
+        "to_edge": 1,
+        "external_seen_bracket": [
+          313388,
+          314627
+        ]
+      },
+      {
+        "category": "physics-script-window",
+        "elapsed_us": 797248,
+        "from_edge": 0,
+        "idle_frame": 12856,
+        "physics_frame": 18649,
+        "ticks_us": 389872128,
+        "to_edge": 1,
+        "external_seen_bracket": [
+          389445,
+          390403
+        ]
+      }
+    ],
+    "largest_strict_observation_gaps": [
+      {
+        "game_gap_ms": 7703,
+        "seen_bracket_ms": [
+          227000,
+          227985
+        ],
+        "phase_after": "playing",
+        "prior_minute": 678,
+        "prior_seats": 24,
+        "inner_samples": 4,
+        "inner_wall_ms": [
+          3126,
+          3660
+        ],
+        "inner_counters": {
+          "main_running_ms": 3188,
+          "main_runnable_wait_ms": 14,
+          "all_cpu_ms": 3740,
+          "minor_faults": 38,
+          "major_faults": 0,
+          "main_io_delay_ticks": 0,
+          "io_rchar": 8074,
+          "io_syscr": 10,
+          "io_read_bytes": 0,
+          "io_write_bytes": 0
+        },
+        "possibly_overlapping_phase_spans": [
+          {
+            "category": "outside-script-windows",
+            "duration_us": 2814355,
+            "seen": [
+              219665,
+              222947
+            ]
+          },
+          {
+            "category": "idle-script-window",
+            "duration_us": 2071881,
+            "seen": [
+              223431,
+              225034
+            ]
+          },
+          {
+            "category": "outside-script-windows",
+            "duration_us": 690298,
+            "seen": [
+              224906,
+              225933
+            ]
+          },
+          {
+            "category": "physics-script-window",
+            "duration_us": 532377,
+            "seen": [
+              225863,
+              227122
+            ]
+          }
+        ]
+      },
+      {
+        "game_gap_ms": 4545,
+        "seen_bracket_ms": [
+          215504,
+          216649
+        ],
+        "phase_after": "playing",
+        "prior_minute": 671,
+        "prior_seats": 24,
+        "inner_samples": 3,
+        "inner_wall_ms": [
+          2279,
+          2282
+        ],
+        "inner_counters": {
+          "main_running_ms": 1956,
+          "main_runnable_wait_ms": 10,
+          "all_cpu_ms": 2350,
+          "minor_faults": 1482,
+          "major_faults": 0,
+          "main_io_delay_ticks": 0,
+          "io_rchar": 314886,
+          "io_syscr": 390,
+          "io_read_bytes": 0,
+          "io_write_bytes": 4096
+        },
+        "possibly_overlapping_phase_spans": []
+      },
+      {
+        "game_gap_ms": 3009,
+        "seen_bracket_ms": [
+          313388,
+          314627
+        ],
+        "phase_after": "playing",
+        "prior_minute": 769,
+        "prior_seats": 24,
+        "inner_samples": 1,
+        "possibly_overlapping_phase_spans": [
+          {
+            "category": "idle-script-window",
+            "duration_us": 589973,
+            "seen": [
+              309571,
+              310618
+            ]
+          },
+          {
+            "category": "physics-script-window",
+            "duration_us": 828579,
+            "seen": [
+              313388,
+              314627
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "guest": {
+    "native_observer_samples": 155,
+    "flagged_observer_spans": 25,
+    "max_phase_edges_ms": [
+      4583.035,
+      1340.86,
+      1800.053,
+      0.0,
+      0.0
+    ],
+    "largest_phase_spans": [
+      {
+        "category": "physics-script-window",
+        "elapsed_us": 4583035,
+        "from_edge": 0,
+        "idle_frame": 9306,
+        "physics_frame": 11484,
+        "ticks_us": 224918659,
+        "to_edge": 1,
+        "external_seen_bracket": [
+          224906,
+          225933
+        ]
+      },
+      {
+        "category": "outside-script-windows",
+        "elapsed_us": 1800053,
+        "from_edge": 1,
+        "idle_frame": 14210,
+        "physics_frame": 21258,
+        "ticks_us": 461307646,
+        "to_edge": 2,
+        "external_seen_bracket": [
+          459595,
+          461737
+        ]
+      },
+      {
+        "category": "physics-script-window",
+        "elapsed_us": 1748361,
+        "from_edge": 0,
+        "idle_frame": 11574,
+        "physics_frame": 15586,
+        "ticks_us": 324146434,
+        "to_edge": 1,
+        "external_seen_bracket": [
+          323982,
+          324990
+        ]
+      },
+      {
+        "category": "idle-script-window",
+        "elapsed_us": 1340860,
+        "from_edge": 2,
+        "idle_frame": 19586,
+        "physics_frame": 27256,
+        "ticks_us": 567138921,
+        "to_edge": 3,
+        "external_seen_bracket": [
+          567296,
+          568302
+        ]
+      },
+      {
+        "category": "physics-script-window",
+        "elapsed_us": 1172656,
+        "from_edge": 0,
+        "idle_frame": 11367,
+        "physics_frame": 15196,
+        "ticks_us": 313310480,
+        "to_edge": 1,
+        "external_seen_bracket": [
+          313388,
+          314627
+        ]
+      },
+      {
+        "category": "idle-script-window",
+        "elapsed_us": 1161886,
+        "from_edge": 2,
+        "idle_frame": 14092,
+        "physics_frame": 20891,
+        "ticks_us": 448444896,
+        "to_edge": 3,
+        "external_seen_bracket": [
+          448037,
+          449151
+        ]
+      },
+      {
+        "category": "physics-script-window",
+        "elapsed_us": 1104491,
+        "from_edge": 0,
+        "idle_frame": 6317,
+        "physics_frame": 7677,
+        "ticks_us": 148335000,
+        "to_edge": 1,
+        "external_seen_bracket": [
+          147729,
+          148932
+        ]
+      },
+      {
+        "category": "outside-script-windows",
+        "elapsed_us": 795419,
+        "from_edge": 3,
+        "idle_frame": 14229,
+        "physics_frame": 21296,
+        "ticks_us": 462833085,
+        "to_edge": 0,
+        "external_seen_bracket": [
+          462608,
+          463740
+        ]
+      }
+    ],
+    "largest_strict_observation_gaps": [
+      {
+        "game_gap_ms": 8798,
+        "seen_bracket_ms": [
+          227963,
+          229477
+        ],
+        "phase_after": "playing",
+        "prior_minute": 678,
+        "prior_seats": 24,
+        "inner_samples": 5,
+        "inner_wall_ms": [
+          4331,
+          4384
+        ],
+        "inner_counters": {
+          "main_running_ms": 4221,
+          "main_runnable_wait_ms": 110,
+          "all_cpu_ms": 4760,
+          "minor_faults": 38,
+          "major_faults": 0,
+          "main_io_delay_ticks": 0,
+          "io_rchar": 8074,
+          "io_syscr": 10,
+          "io_read_bytes": 0,
+          "io_write_bytes": 0
+        },
+        "possibly_overlapping_phase_spans": [
+          {
+            "category": "outside-script-windows",
+            "duration_us": 696228,
+            "seen": [
+              219665,
+              222947
+            ]
+          },
+          {
+            "category": "physics-script-window",
+            "duration_us": 4583035,
+            "seen": [
+              224906,
+              225933
+            ]
+          }
+        ]
+      },
+      {
+        "game_gap_ms": 3454,
+        "seen_bracket_ms": [
+          415877,
+          416856
+        ],
+        "phase_after": "playing",
+        "prior_minute": 872,
+        "prior_seats": 24,
+        "inner_samples": 2,
+        "inner_wall_ms": [
+          1108,
+          1118
+        ],
+        "inner_counters": {
+          "main_running_ms": 1006,
+          "main_runnable_wait_ms": 0,
+          "all_cpu_ms": 1120,
+          "minor_faults": 76,
+          "major_faults": 0,
+          "main_io_delay_ticks": 0,
+          "io_rchar": 16148,
+          "io_syscr": 20,
+          "io_read_bytes": 0,
+          "io_write_bytes": 0
+        },
+        "possibly_overlapping_phase_spans": [
+          {
+            "category": "idle-script-window",
+            "duration_us": 689795,
+            "seen": [
+              415877,
+              416856
+            ]
+          }
+        ]
+      },
+      {
+        "game_gap_ms": 3297,
+        "seen_bracket_ms": [
+          214513,
+          215546
+        ],
+        "phase_after": "playing",
+        "prior_minute": 670,
+        "prior_seats": 24,
+        "inner_samples": 1,
+        "possibly_overlapping_phase_spans": [
+          {
+            "category": "physics-script-window",
+            "duration_us": 680198,
+            "seen": [
+              213368,
+              214514
+            ]
+          },
+          {
+            "category": "idle-script-window",
+            "duration_us": 707523,
+            "seen": [
+              214513,
+              215546
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
