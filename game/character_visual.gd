@@ -115,6 +115,18 @@ var _turn_corrections:Dictionary = {}
 const PIVOT_START := 1.92 # 110°, the large reversal rather than an ordinary turn.
 const PIVOT_MAX_RATE := 13.61 # 780°/s, at most 13° in one 60 Hz frame.
 const PIVOT_ACCEL := 104.72 # 6,000°/s²; build into the turn, then settle.
+# A gait can end with one shoe well behind the idle stance. Resolve the
+# loaded foot first, then place it under the hips, rather than sliding two
+# feet across the floor throughout the walk-to-idle crossfade.
+var _brake_from:Dictionary={}
+var _brake_load:="L"
+var _brake_age:=0.
+var _brake_origin:=Vector3.ZERO
+var _brake_restart:=false
+var _brake_dip:=0.
+const BRAKE_RESTART_TIME:=.115
+const BRAKE_CHANGEOVER:=.22
+const BRAKE_SETTLED:=.49
 const SOLE_MARKER := Vector3(.100,.063,0.)
 
 
@@ -516,6 +528,77 @@ func _play_ground_gait(speed:float)->void:
 		animator.seek(at,false)
 		if arms_animator!=null and arms_animator.has_animation(gait):arms_animator.seek(at,false)
 
+func _begin_brake_step()->void:
+	var camera:=get_viewport().get_camera_3d()
+	if camera!=null and camera.global_position.distance_squared_to(global_position)>196.:return
+	var left:int=_bones.get("L Foot",-1)
+	var right:int=_bones.get("R Foot",-1)
+	if left<0 or right<0:return
+	var l:=skeleton.global_transform*(skeleton.get_bone_global_pose(left)*SOLE_MARKER)
+	var r:=skeleton.global_transform*(skeleton.get_bone_global_pose(right)*SOLE_MARKER)
+	if absf(minf(l.y,r.y)-global_position.y)>.085:return
+	_brake_from={"L":l,"R":r}
+	_brake_origin=global_position
+	_brake_restart=false
+	_brake_dip=0.
+	_brake_load="L" if l.y<=r.y else "R"
+	_brake_age=0.
+
+func _brake_weight_transfer(delta:float)->void:
+	# A long stride cannot flatten the old shoe and keep a straight knee at
+	# full standing height. Shift the skin pelvis down only by the reach it
+	# actually lacks; the actor, camera, capsule and ankle targets stay put.
+	var leg:=_brake_load
+	var pelvis:int=_bones.get("Pelvis",-1)
+	var thigh:int=_bones.get(leg+" Thigh",-1)
+	var calf:int=_bones.get(leg+" Calf",-1)
+	var foot:int=_bones.get(leg+" Foot",-1)
+	if mini(mini(pelvis,thigh),mini(calf,foot))<0:return
+	var desired:=0.
+	if not _brake_restart:
+		var basis:=skeleton.global_transform
+		var h:Vector3=basis*skeleton.get_bone_global_pose(thigh).origin
+		var k:Vector3=basis*skeleton.get_bone_global_pose(calf).origin
+		var f:Transform3D=basis*skeleton.get_bone_global_pose(foot)
+		var sole:=f*SOLE_MARKER
+		var start:Vector3=_brake_from[leg]
+		var phase:=smoothstep(BRAKE_CHANGEOVER,BRAKE_SETTLED,_brake_age)
+		var to:=f.origin+(start-sole).slide(Vector3.UP)*(1.-phase)
+		to.y+=(_brake_origin.y+.002-sole.y)*(1.-phase)
+		var radius:=h.distance_to(k)+k.distance_to(f.origin)-.006
+		var dxz:=Vector2(to.x-h.x,to.z-h.z).length_squared()
+		var max_vertical:=sqrt(maxf(.001,radius*radius-dxz))
+		desired=clampf(h.y-to.y-max_vertical,0.,.105)*(1.-phase)
+	_brake_dip=move_toward(_brake_dip,desired,delta*(1.05 if desired>_brake_dip else .68))
+	if _brake_dip>.0001:
+		var p:=skeleton.get_bone_global_pose(pelvis)
+		p.origin-=skeleton.global_basis.inverse()*(Vector3.UP*_brake_dip)
+		skeleton.set_bone_global_pose(pelvis,p)
+
+func _brake_sole_step(side:String,foot:Transform3D,hit:Dictionary,ground_offset:float)->Vector3:
+	if hit.is_empty() or (hit.normal as Vector3).y<.88:return Vector3.ZERO
+	var sole:=skeleton.global_transform*(foot*SOLE_MARKER)
+	var start:Vector3=_brake_from[side]
+	if _brake_restart:
+		# Movement is immediate. Only the skin blends from its most recent
+		# placement, so a quick joystick re-press cannot snap the knee/heel.
+		var new_sole:=sole+Vector3.UP*ground_offset
+		return (start-new_sole).limit_length(.38)*(1.-smoothstep(0.,BRAKE_RESTART_TIME,_brake_age))
+	var loaded:=side==_brake_load
+	var phase:=clampf((_brake_age-BRAKE_CHANGEOVER)/(BRAKE_SETTLED-BRAKE_CHANGEOVER),0.,1.) if loaded else clampf(_brake_age/BRAKE_CHANGEOVER,0.,1.)
+	var mix_amount:=smoothstep(0.,1.,phase)
+	var offset:=(start-sole).slide(Vector3.UP)
+	var ground:float=hit.position.y
+	if absf(ground-_brake_origin.y)>.12:return Vector3.ZERO
+	# Arc vanishes at both contact points. Short/near-neutral stops need
+	# no conspicuous stamp. A shoe already airborne can descend as authored.
+	var distance:=offset.length()
+	var rise:=clampf(distance*.30,0.,.063)*pow(sin(PI*phase),2.)
+	var landed:=maxf(start.y,ground+.002)
+	if loaded:landed=lerpf(landed,ground+.002,smoothstep(0.,.095,_brake_age))
+	var target_y:float=lerpf(landed,maxf(ground+.002,sole.y+ground_offset+_brake_dip),mix_amount)+rise
+	return offset.limit_length(.39)*(1.-mix_amount)+Vector3.UP*(target_y-sole.y-ground_offset)
+
 func _release_pivot(keep_release:=false) -> void:
 	_pivot_active = false
 	_pivot_rate = 0.
@@ -674,6 +757,7 @@ func update_motion(delta: float, velocity: Vector3, sitting: bool, in_water: boo
 	if arms_only != _first_person:
 		set_first_person(arms_only)
 	var speed: float = Vector2(velocity.x, velocity.z).length()
+	var last_gait:=active_clip=="walk" or active_clip=="run" or active_clip=="stroll"
 	var free_ground_gait:=not in_water and _walk_crouch<.01 and _phone_weight<.01 and _drive_weight<.01
 	# Input always wins: standing/moving cancels an autonomous gesture immediately.
 	if speed > 0.25 and action_name in ["greet", "wave", "talk", "listen", "yawn"]:
@@ -726,6 +810,22 @@ func update_motion(delta: float, velocity: Vector3, sitting: bool, in_water: boo
 				_idle_change = _rng.randf_range(5.5, 12.0)
 			var idle_clips: Array[String] = ["idle", "idle_breathe", "idle_look_around"]
 			_play(idle_clips[_idle_index], 0.65, 1.0 + clampf(exertion, 0.0, 1.0) * 0.25)
+	# Only unencumbered near, grounded, low-speed bodies. The capsule and
+	# upper-body animation never change. No new raycasts or extra nodes.
+	var brake_ok:=allow_pivot and not _pivot_active and not market_overlay and delta<=.045
+	if not _brake_from.is_empty():
+		_brake_age+=delta
+		if not brake_ok or _brake_age>=(BRAKE_RESTART_TIME if _brake_restart else BRAKE_SETTLED) or _brake_origin.distance_squared_to(global_position)>(.81 if _brake_restart else .0144):
+			_brake_from.clear()
+		elif not _brake_restart and speed>=.12:
+			_brake_restart=true
+			_brake_age=0.
+			_brake_origin=global_position
+			for side:String in ["L","R"]:
+				var id:int=_bones[side+" Foot"]
+				_brake_from[side]=skeleton.global_transform*(skeleton.get_bone_global_pose(id)*SOLE_MARKER)
+	elif brake_ok and speed<.12 and last_gait and active_clip.begins_with("idle"):
+		_begin_brake_step()
 	# Reset additive IK/gaze before sampling the next authored pose.
 	skeleton.reset_bone_poses()
 	animator.advance(delta)
@@ -733,6 +833,7 @@ func update_motion(delta: float, velocity: Vector3, sitting: bool, in_water: boo
 	swim_pose.apply_legs(skeleton,_bones)
 	_apply_additive(skeleton, _bones, delta, sitting, on_floor, exertion)
 	if market_overlay and market_eligible and _market_layer!=Vector4.ZERO:_market_apply(skeleton,_bones)
+	if not _brake_from.is_empty():_brake_weight_transfer(delta)
 	if on_floor and not sitting and _swim_weight < 0.01 and not _has_interaction_target:
 		_ground_feet(delta,free_ground_gait and active_clip in ["walk","run","stroll"] and action_name.is_empty())
 	if _walk_crouch>0.:CrouchMotion.apply_pose(self,skeleton,_bones,_walk_crouch)
@@ -1287,6 +1388,7 @@ func _ground_feet(delta: float, preserve_swing:=false) -> void:
 		_feet_offset[side] = move_toward(float(_feet_offset[side]),wanted,delta*1.6)
 		var turn_offset:=_turn_sole_correction(side,foot,hit,delta) if _pivot_active or _turn_corrections.has(side) else Vector3.ZERO
 		if not _market_plants.is_empty():turn_offset+=_market_sole_step(side,foot,hit)
+		if not _brake_from.is_empty():turn_offset+=_brake_sole_step(side,foot,hit,float(_feet_offset[side]))
 		if absf(_feet_offset[side])<.003 and turn_offset.length_squared()<.000009:continue
 		var destination:=skeleton.to_local(world+Vector3.UP*float(_feet_offset[side])+turn_offset)
 		var hip := skeleton.get_bone_global_pose(upper)
