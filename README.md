@@ -19,3 +19,9 @@ Do not call this finished until the scene is visually reviewed, the APK is insta
 Run `python tools/fetch_assets.py`, `python tools/generate_audio.py`, `python -m unittest discover -s tests -v`, `godot --headless --editor --import`, `python tools/configure_imports.py`, `godot --headless --editor --import`, then `godot --headless -- --smoke-test` with the relevant dependencies installed.
 
 This is the native Godot source candidate adapted from the original 0.1.0 archive for CI. No APK, visual quality or actual device-performance claim is made until those tests have run.
+
+## Project communication / Муошират бо Dot-и Рауф
+
+[Канали муоширати OROM — Хайём ва Dot-и Рауф (Issue #98)](https://github.com/Khayom1/orom-game/issues/98).
+
+With Rauf's authorization, his Dot can read new project requests, acknowledge each request, record its status and indicate whether help is needed in the issue comments. No repetitive personal-chat reports are required. Share only authorized project information; do not post secrets or private conversations. This channel does not authorize changes to game code.
