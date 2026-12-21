@@ -471,6 +471,15 @@ func _portal_motion(wish:Vector3,dt:float)->Vector3:
 			if hit.get_normal(j).y>.76 and is_instance_valid(support) and is_instance_valid(support.get_parent()) and support.get_parent().has_method(&"walkable_portal_hint"):
 				marked_floor=true;break
 		if marked_floor:break
+	if not marked_floor:
+		# Terrain can supply the support at the authored slab seam. Only
+		# permit the fallback inside the same streamed, registered house.
+		for entry in get_tree().get_nodes_in_group(&"orom_marked_house_passages"):
+			var home:=entry as Node3D
+			if not is_instance_valid(home) or home.get_world_3d()!=get_world_3d():continue
+			var at:=home.to_local(global_position)
+			if absf(at.x)<7. and absf(at.z)<7. and at.y>=-.18 and at.y<3.34:
+				marked_floor=true;break
 	if not marked_floor:return Vector3.ZERO
 	if _portal_probe==null:
 		_portal_probe=PhysicsShapeQueryParameters3D.new()
@@ -498,18 +507,35 @@ func _portal_step(body:Object,part:Object,wish:Vector3,dt:float)->Vector3:
 	if heading==Vector3.ZERO:return Vector3.ZERO
 	heading.y=0.
 	var step:=heading.normalized()*.87*dt
-	if not _pinch_clear(step):return Vector3.ZERO
+	if not _pinch_clear(step,shape):
+		# A parallel sweep can still touch the face when the capsule sits
+		# flush against timber. First take a small step away from that
+		# face; still test the full capsule and reachable supporting floor.
+		var through:=wish-heading*wish.dot(heading)
+		step=(heading.normalized()-through.normalized()*.55).normalized()*.87*dt
+		if not _pinch_clear(step,shape):return Vector3.ZERO
 	_portal_hold=.15
 	return step/dt
 
-func _pinch_clear(offset:Vector3)->bool:
+func _pinch_clear(offset:Vector3,jamb:Node=null)->bool:
 	var here:=global_transform
 	if terrain_ready.is_valid() and not bool(terrain_ready.call(here.origin+offset)):return false
 	if playable_position.is_valid() and not bool(playable_position.call(here.origin+offset)):return false
 	# Whole capsule horizontal sweep and endpoint support. Walls, rails and
 	# vehicles all keep their collision; no jump, floor hole, or roadside fall.
-	if test_move(here,offset,null,.002):return false
 	if _pinch_hit==null:_pinch_hit=KinematicCollision3D.new()
+	if test_move(here,offset,_pinch_hit,.002):
+		if not is_instance_valid(jamb) or _pinch_hit.get_depth()>.003:return false
+		for j in _pinch_hit.get_collision_count():
+			var normal:=_pinch_hit.get_normal(j)
+			if normal.y<.76 and _pinch_hit.get_collider_shape(j)!=jamb:return false
+			if normal.dot(offset.normalized())<-.005:return false
+		# Only a skin-level tangent contact may be due to coplanar support.
+		# Confirm a second full sweep 2 mm above the floor and still walk
+		# with the unswitched character solver from the original feet.
+		var skin_start:=here
+		skin_start.origin.y+=.002
+		if test_move(skin_start,offset,null,.001):return false
 	here.origin+=offset+Vector3.UP*.065
 	return test_move(here,Vector3.DOWN*.215,_pinch_hit,.001) and _pinch_hit.get_normal().y>.77
 

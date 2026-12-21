@@ -79,6 +79,7 @@ func run()->void:
   var direct:=await step_stick(h,Vector2(side*.969,.246),120)
   await ticks(8)
   var endx:=local_xz(h).x
+  if "--stock-heading" not in OS.get_cmdline_user_args():check(side*endx>=1.55,"complete walking clearance beyond the far jamb")
   var reversed:=await step_stick(h,Vector2(-side,0),12)
   var from:=local_xz(h);var routeback:=[]
   if abs(from.x)>.62:routeback.append(xy(h.to_global(Vector3(from.x,0,3.2))))

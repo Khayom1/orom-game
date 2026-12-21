@@ -130,6 +130,7 @@ func _apron(lot:Node3D,gate:Vector3,edge:Vector2)->void:
 class H22Passages extends "res://assets/panj_housing/H22/house.gd":
  func _ready()->void:
   super._ready()
+  add_to_group(&"orom_marked_house_passages")
   _register_passages()
  # Authored openings, not navigation through arbitrary geometry. Each entry names
  # the two *solid* wall pieces beside one lintel. A wall shared by two doors can
