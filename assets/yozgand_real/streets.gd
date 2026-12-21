@@ -222,14 +222,15 @@ func build(roads:Array,fields:Array,elevation_callable:Callable,options:Dictiona
 	# The old border overlay traced the polygon used to crop the owner's map.
 	# It was neither a measured stream nor a plausible continuous downhill run.
 	stats.field_swale_m=0.
-	for k in SWALE.LINES.size():
-		var run:=_points(SWALE.LINES[k])
-		var half:=float(SWALE.HALF_M[k])
-		# The bank and bed use the same pre-existing draw. Keep their offsets
-		# above the existing field artwork (.041m) but below adjacent kerbs.
-		_strip(run,0.,half,.061,Color("#897a55"),.44,1.75)
-		_strip(run,0.,half*.66,.068,Color("#74694d"),.78,1.75)
-		for i in range(1,run.size()):stats.field_swale_m+=run[i].distance_to(run[i-1])
+	if SWALE.matches_roads(roads):
+		for k in SWALE.LINES.size():
+			var run:=_points(SWALE.LINES[k])
+			var half:=float(SWALE.HALF_M[k])
+			# The bank and bed use the same pre-existing draw. Keep their offsets
+			# above the existing field artwork (.041m) but below adjacent kerbs.
+			_strip(run,0.,half,.061,Color("#897a55"),.44,1.75)
+			_strip(run,0.,half*.66,.068,Color("#74694d"),.78,1.75)
+			for i in range(1,run.size()):stats.field_swale_m+=run[i].distance_to(run[i-1])
 	var arr:=[];arr.resize(Mesh.ARRAY_MAX)
 	var normals:=PackedVector3Array();normals.resize(_v.size());normals.fill(Vector3.UP)
 	arr[Mesh.ARRAY_VERTEX]=_v;arr[Mesh.ARRAY_NORMAL]=normals;arr[Mesh.ARRAY_COLOR]=_color
