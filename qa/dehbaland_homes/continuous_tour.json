@@ -1,0 +1,28 @@
+{
+  "checks": 8,
+  "failed": 0,
+  "grounded": 11592,
+  "in_trip_teleports": 0,
+  "one_initial_setup": true,
+  "passed_waypoints": 104,
+  "physical_xz_m": 866.374174673794,
+  "physics_ticks": 11592,
+  "visits": [
+    145,
+    146,
+    143,
+    142,
+    144,
+    141
+  ],
+  "worst_step": 0.0853603556752205,
+  "source": "Ordinary six-home pack cd0c77fefe10c84824883851da9bfc43a6e4e557d31b5c93c34ab7fd3b21de59; gameplay visitor using native Linux Godot 4.6.3/Jolt, measured physical X/Z. No A35 or real property claims.",
+  "cumulative_distance_on_return_to_street": [
+    "145 160.446193795302",
+    "146 406.11086428487",
+    "143 595.859627905869",
+    "142 702.893511598129",
+    "144 752.066310077105",
+    "141 861.417171560912"
+  ]
+}
