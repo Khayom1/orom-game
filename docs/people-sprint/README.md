@@ -27,3 +27,22 @@ Nearby speakers now articulate their own original weighted jaw from the shipped 
 ## Shared village campus
 
 Subsequent native integration connects the 21 formerly register-only pupils to the existing two-room rural school, distinct from Panj's 48. Younger children use 11 of room A's 12 real chairs; older children use 10 of room B's 12. The two village teachers have the same roster identities already assigned there, one at each physical teaching station. This is a fictional local game catchment and 08:00–12:00 timetable, not a real school census or new replica of a specific school in Деҳбаланд. Asset markers and collision geometry come from OROM's existing small school. The placement gate is `qa/district_people/village_campus.gd`; physical station/road tests belong to the geography lane. Walking entrance/dismissal is assessed separately from desk occupancy. No new house, student or network replication packet is implied.
+
+### Watched village arrivals and dismissal
+
+In Solo, the 21 village pupils now use the existing gate apron, entrance ramp,
+corridor and classroom doors. Their chair-side transfer faces the measured desk;
+the seated representation relinquishes the identity before the walking version is
+displayed. At dismissal they continue through the entry and out to the public
+verge. The two Panj cohorts remain separate. A player arriving halfway through
+the day sees the elapsed timetable; a player who stays sees the queue physically
+advance. No pupil is moved past an obstruction to keep the clock on time.
+
+Run `qa/district_people/village_pupil_paths.gd` for a compact native
+collision/animation fixture (real campus and pupil rigs, flat external
+verge); `village_pupil_stock.gd` exercises the actual Solo menu, world, school,
+roster and streaming director. `friends_classroom.gd` separately checks two
+passive observers on a synchronized clock; it is **not** a transport test or a
+claim that walking children are already replicated. The simulation is local to
+the school; it doesn't depict every pupil's journey from their house. These
+checks measure behavior, not a visual-parity score or FPS on a phone.

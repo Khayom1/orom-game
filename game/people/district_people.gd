@@ -27,6 +27,7 @@ var sites_epoch:=0
 var cached_epoch:=-1
 var step:=0.
 var pool:=Pool.new()
+var village_motion:=preload("res://game/people/village_passage.gd").new()
 var village_school:Node3D
 var village:=preload("res://game/people/village_workday.gd").new()
 var passage:=preload("res://game/people/school_passage.gd").new()
@@ -170,6 +171,8 @@ func _physics_process(dt:float)->void:
 	var class_rows:=[];var candidates:=[]
 	for p:Dictionary in rows.values():
 		var d:Dictionary=duties[p.id];if not available.has(d.site):continue
+		if village_motion.seated.has(p.id) or village_motion.trips.has(p.id):continue
+		if village_school.bound and village_school.presentation.has(p.id) and d.site=="y_school":continue
 		if d.activity in ["village_lesson","village_study_break"]:continue
 		if d.activity in ["class","class_break"]:
 			class_rows.append(p);continue
@@ -181,11 +184,13 @@ func _physics_process(dt:float)->void:
 	candidates.sort_custom(func(a:Array,b:Array)->bool:return a[0]<b[0])
 	last_candidates=candidates.size()
 	passage.pre(self,class_rows)
+	var near_village:bool=village_school.bound and here.distance_squared_to(village_school.school.to_global(Vector3(-20.64,.095,-1.15)))<46.*46.
+	village_motion.tick(self,village_school,stamp,near_village,INTERVAL)
 	for id:String in walkers.keys():
 		var actor:CharacterBody3D=walkers[id];var d:Dictionary=duties[id]
 		if actor.global_position.distance_squared_to(here)>OUT_M*OUT_M:
 			_remove(id);continue
-		if passage.trip.has(id):continue
+		if passage.trip.has(id) or village_motion.trips.has(id):continue
 		if actor.site!=d.site or d.activity in ["class","class_break"]:
 			# Visible shifts end by returning to the threshold. Once the viewer
 			# looks away the seat may take ownership; never teleport this body.
@@ -209,7 +214,7 @@ func _physics_process(dt:float)->void:
 			var best:="";var worst:=maxf(float(pick[0])+9.*9.,17.*17.)
 			for id:String in walkers:
 				var old:CharacterBody3D=walkers[id]
-				if passage.trip.has(id):continue
+				if passage.trip.has(id) or village_motion.trips.has(id):continue
 				var cost:=old.global_position.distance_squared_to(here)
 				if cost>worst and (not _watched(old.global_position) or cost>39.*39.):
 					best=id;worst=cost
@@ -231,7 +236,12 @@ func _physics_process(dt:float)->void:
 			elif d.activity=="teach" and d.site=="panj_school" and is_instance_valid(classroom):a.rest_look=classroom.school.to_global(Vector3(-2.,.8,0))
 			elif village.targets.has(d.site):a.rest_look=village.targets[d.site]
 			bodies_mounted+=1;break
-	village_school.show_at(stamp,here,walkers)
+	if near_village:
+		village_school.room.set_observer(here)
+		var village_seated:=[]
+		for id:String in village_motion.seated:village_seated.append(village_school.presentation[id])
+		village_school.room.draw_class(village_seated,walkers,stamp)
+	elif village_school.bound and village_school.room.seated_count>0:village_school.room.release()
 	if is_instance_valid(classroom):
 		if player.global_position.distance_to(classroom.global_position)<42.:
 			classroom.set_observer(player.global_position)

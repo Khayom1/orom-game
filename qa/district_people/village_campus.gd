@@ -73,7 +73,7 @@ func run()->void:
 	check(staff==2,"two existing roster teachers occupying separate classrooms")
 	look_at_feet(b.global_position);set_clock(677);await frames(80)
 	check(campus.occupied_seats()==seats,"same enrolled children on revisiting other room during morning")
-	set_clock(755);await frames(60)
+	set_clock(820);await frames(60)
 	check(campus.occupied_seats().is_empty(),"later Panj shift cannot duplicate the village roster")
 	look_at_feet(a.global_position);set_clock(570+1440);await frames(100)
 	check(campus.occupied_seats()==seats,"next morning restores stable identities and chairs")
