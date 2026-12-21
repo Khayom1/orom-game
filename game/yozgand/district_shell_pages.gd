@@ -21,6 +21,7 @@ var peak_pages:=0
 
 var directory:String
 var retiring:=false
+var serial_reads:=false
 
 # Leave the actual base and all collision at once when leaving its region.
 # Keep only this tiny detached loader alive until its one outstanding async
@@ -45,6 +46,7 @@ func _exit_tree()->void:
 
 
 func configure(base:PackedScene,manifest:Array,folder:String,shell_material:Material,street_material:Material)->void:
+ serial_reads=DisplayServer.get_name()=="headless"
  directory=folder
  skin=shell_material
  envelope=base.instantiate()
@@ -89,18 +91,27 @@ func _process(_delta:float)->void:
    failed[i]=true;push_warning("District facade detail unavailable: "+path)
   else:
    var res:=ResourceLoader.load_threaded_get(path) as PackedScene
-   if res!=null and _dist2(i,last)<=LEAVE_M*LEAVE_M:
-    var page:=res.instantiate() as Node3D
-    var pos:Array=pages[i].origin;page.position=Vector3(float(pos[0]),0,float(pos[1]))
-    for v:MeshInstance3D in page.get_children():v.material_override=skin
-    add_child(page);active[i]=page;loads+=1;peak_pages=maxi(peak_pages,active.size())
-   else:ignored+=1
+   install(i,res)
  if retiring:
   queue_free();set_process(false);return
  if not queued.is_empty():
   var i:=queued.pop_front() as int
-  if ResourceLoader.load_threaded_request(_path(i),"PackedScene",false,ResourceLoader.CACHE_MODE_REUSE)==OK:
+  if serial_reads:
+   # Headless DummyRenderer cannot safely realize region-scoped meshes from
+   # worker threads. Preserve the one-read/one-mount/frame limit; hardware
+   # and software graphical renderers continue using the asynchronous path.
+   install(i,ResourceLoader.load(_path(i),"PackedScene",ResourceLoader.CACHE_MODE_REUSE) as PackedScene)
+  elif ResourceLoader.load_threaded_request(_path(i),"PackedScene",false,ResourceLoader.CACHE_MODE_REUSE)==OK:
    read_index=i
   else:
    failed[i]=true;push_warning("District facade detail request failed: "+_path(i))
  if read_index<0 and queued.is_empty():set_process(false)
+
+func install(i:int,res:PackedScene)->void:
+ if res==null:
+  failed[i]=true;push_warning("District facade not readable: "+_path(i));return
+ if retiring or _dist2(i,last)>LEAVE_M*LEAVE_M:ignored+=1;return
+ var page:=res.instantiate() as Node3D
+ var pos:Array=pages[i].origin;page.position=Vector3(float(pos[0]),0,float(pos[1]))
+ for v:MeshInstance3D in page.get_children():v.material_override=skin
+ add_child(page);active[i]=page;loads+=1;peak_pages=maxi(peak_pages,active.size())
