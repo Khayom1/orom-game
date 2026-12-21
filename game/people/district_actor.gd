@@ -32,6 +32,7 @@ var lod_time:=0.
 var wait_time:=0.
 var blocked_ticks:=0
 var rest_look:=Vector3.INF
+var crossing_lock:=false
 var guided:=false
 var guided_arrived:=false
 var transit_seconds:=0.

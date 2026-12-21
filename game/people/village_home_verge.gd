@@ -35,9 +35,12 @@ func path(d:Node3D,c:Node3D,first:int,last:int)->PackedVector3Array:
 	_ground[key]=result
 	return result
 func clear_to_cross(d:Node3D,c:Node3D,now:float)->bool:
-	if now-_last_poll<.10:return _pass
 	var aa:Vector2=XZ[NEAR_CURB];var bb:Vector2=XZ[FAR_CURB]
 	var a:Vector3=c.school.to_global(Vector3(aa.x,0,aa.y));var b:Vector3=c.school.to_global(Vector3(bb.x,0,bb.y))
+	return clear_between(d,Vector2(a.x,a.z),Vector2(b.x,b.z),now)
+func clear_between(d:Node3D,from:Vector2,to:Vector2,now:float)->bool:
+	if now-_last_poll<.10:return _pass
+	var a:=Vector3(from.x,0.,from.y);var b:=Vector3(to.x,0.,to.y)
 	var across:Vector3=(b-a).normalized();across.y=0.;across=across.normalized()
 	var road:=Vector3(across.z,0.,-across.x)
 	var center:Vector3=(a+b)*.5

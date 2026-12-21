@@ -77,6 +77,7 @@ const REQUIRED := {
 	"res://game/people/village_classroom.gd": "GDScript",
 	"res://game/people/village_passage.gd": "GDScript",
 	"res://game/people/village_home_verge.gd": "GDScript",
+	"res://game/people/village_route_follower.gd": "GDScript",
 	"res://game/yozgand/panj_service_traffic.gd": "GDScript",
 	"res://game/yozgand/west_shared_taxi.gd": "GDScript",
 	"res://game/yozgand/district_room_civilians.gd": "GDScript",

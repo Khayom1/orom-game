@@ -71,6 +71,7 @@ func _los(p:Vector3)->bool:
 	return director.get_world_3d().direct_space_state.intersect_ray(query).is_empty()
 func _identity(id:String)->Dictionary:
 	var a:CharacterBody3D=director.walkers.get(id)
+	if is_instance_valid(a) and a.crossing_lock:return {}
 	if is_instance_valid(a):return {"where":a.global_position+Vector3.UP*(1.18 if a.person.category=="student" else 1.44),"action":a.activity,"p":a.person,"actor":a}
 	var room:Node3D=director.room_for(id)
 	if room:return {"where":room.point(room.seated[id])+Vector3.UP*.62,"action":"class","p":director.rows[id],"actor":null}
