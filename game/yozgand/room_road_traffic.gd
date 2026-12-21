@@ -1,4 +1,5 @@
 extends Node
+const RoadVehicles:=preload("res://game/yozgand/road_vehicle_catalog.gd")
 ## Optional compatible Friends-only transport adapter. All occupancy, throttle
 ## and yielding belong to the host. The guest only interpolates a host-reported
 ## metre station on the same surveyed road, never a separate guest AI/collider.
@@ -56,18 +57,18 @@ func _dist(at:Vector3)->float:
 	var d:float=visit.visitor.global_position.distance_squared_to(at)
 	for p:Vector3 in _observers:d=minf(d,p.distance_squared_to(at))
 	return d
-func _eye(at:Vector3)->bool:
-	return Vision.observed(visit,world,at)
+func _eye(at:Vector3,profile:Dictionary={})->bool:
+	return Vision.observed(visit,world,at,profile)
 func _room_local_cap(f:Vector3)->bool:
 	var count:=0
 	for id:int in live:
 		if live[id].body.global_position.distance_squared_to(f)<(WINDOW+12.)*(WINDOW+12.):count+=1
 	return count<MAX_LOCAL
-func _permit(at:Vector3)->bool:
+func _permit(at:Vector3,profile:Dictionary={})->bool:
 	var own:Vector3=visit.visitor.global_position
 	var local:=own.distance_squared_to(at)
 	var allowed:=local<=114.*114. and _room_local_cap(own)
-	if local<FAR_VIS*FAR_VIS and _eye(at):return false
+	if local<FAR_VIS*FAR_VIS and _eye(at,profile):return false
 	for p:Vector3 in _observers:
 		var d:=p.distance_squared_to(at)
 		# The host does not assume a guest camera direction. First create at
@@ -97,7 +98,7 @@ func _physics_process(dt:float)->void:
 			var tr:RefCounted=route.outbound if sample.dir==0 else route.inbound
 			var n:Node3D=g.node
 			var last:=n.global_position;var yaw:=n.global_rotation.y
-			n.global_transform=tr.pose(s)
+			n.global_transform=tr.road_pose(s,g.wide)
 			var move:=n.global_position.distance_to(last)
 			if move>.0001 and move<1.15:
 				g.skin._roll(move,clampf(atan(2.62*wrapf(n.global_rotation.y-yaw,-PI,PI)/move),-.5,.5))
@@ -143,12 +144,17 @@ func _dispatch()->void:
 		var tr:RefCounted=route.outbound if row.direction==0 else route.inbound
 		var at:Vector3=tr.point(row.station)
 		var d:=_dist(at)
-		if d>WINDOW*WINDOW or not _permit(at):continue
-		options.append([d,row,tr])
+		if d>WINDOW*WINDOW:continue
+		var spec:=RoadVehicles.spec_for(Times.PRESETS[row.style],row.id,row.direction,"corridor")
+		if spec.get("traffic_profile",{}).get("wide_trunk",false):
+			if not tr.wide_admits(row.station):continue
+			at=tr.wide_point(row.station)
+		if not _permit(at,spec.get("traffic_profile",{})):continue
+		options.append([d,row,tr,spec])
 	options.sort_custom(func(a,b):return a[0]<b[0])
 	for opt:Array in options:
 		var row:Dictionary=opt[1];var car:=Car.new()
-		var spec:Dictionary=Times.PRESETS[row.style].duplicate();spec.driver_id="panj_traffic_"+str(row.id)
+		var spec:Dictionary=opt[3];spec.driver_id="panj_traffic_"+str(row.id)
 		if car.mount(self,row,opt[2],spec):
 			live[row.id]=car;peak_bodies=maxi(peak_bodies,live.size());break
 func capture_road_frame(observer:Vector3)->Array:
@@ -196,14 +202,16 @@ func _guest_lod()->void:
 		var pose:Transform3D=tr.pose(row.to);var d:=viewer.distance_squared_to(pose.origin)
 		if not row.armed or d>245.*245.:_remove_ghost(id);continue
 		if not ghosts.has(id):
-			if d<FAR_VIS*FAR_VIS and _eye(pose.origin):continue
+			var spec:Dictionary=RoadVehicles.spec_for(Times.PRESETS[posmod(id+(2 if row.dir==1 else 0),Times.PRESETS.size())],id,row.dir,"corridor")
+			var wide:bool=spec.get("traffic_profile",{}).get("wide_trunk",false)
+			if wide:pose=tr.road_pose(row.to,true)
+			if d<FAR_VIS*FAR_VIS and _eye(pose.origin,spec.get("traffic_profile",{})):continue
 			var n:=Node3D.new();n.name="RegionalTrafficProxy_"+str(id);n.set_meta("trip",id);n.set_meta("replicated",true)
 			world.add_child(n);n.global_transform=pose
-			var spec:Dictionary=Times.PRESETS[posmod(id+(2 if row.dir==1 else 0),Times.PRESETS.size())].duplicate()
 			spec.driver_id="panj_traffic_"+str(id)
 			var skin:=RoadSkin.new()
 			if not skin.mount(n,visit.fleet.visual,spec.role,spec):n.queue_free();continue
-			ghosts[id]={"node":n,"skin":skin,"s":row.to}
+			ghosts[id]={"node":n,"skin":skin,"s":row.to,"wide":wide}
 		if ghosts[id].skin.near_model and d<24.*24.:best=-1.;winner=id
 		elif d<best:best=d;winner=id
 	var count:=0

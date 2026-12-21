@@ -1,4 +1,5 @@
 extends Node
+const RoadVehicles:=preload("res://game/yozgand/road_vehicle_catalog.gd")
 ## Local civilian through-traffic on the mapped Yozgand–Panj corridor.
 ## Only the authorized Solo mount owns this; never start a second guest AI.
 const Route:=preload("res://game/yozgand/regional_traffic_route.gd")
@@ -21,6 +22,7 @@ var _day:=-10000
 var _now:=0.
 var peak_live:=0
 var peak_detail:=0
+var _detail_owner:WeakRef
 var materializations:=0
 var rejected_visibility:=0
 var last_rows:=0
@@ -34,8 +36,8 @@ func setup(s:CanvasLayer,c:RefCounted)->void:
 func solo_pullaside()->RefCounted:return pull_aside
 func road_space()->PhysicsDirectSpaceState3D:return world.get_world_3d().direct_space_state
 
-func _visible(p:Vector3)->bool:
-	return Vision.observed(visit,world,p)
+func _visible(p:Vector3,profile:Dictionary={})->bool:
+	return Vision.observed(visit,world,p,profile)
 
 func _physics_process(dt:float)->void:
 	if not is_instance_valid(visit) or not visit.active() or visit._app_paused or not visit._app_focused or visit.visit_controls.menu_open:return
@@ -55,6 +57,27 @@ func _drop(id:int,completed:bool)->void:
 		var idx:int=clampi(car.track.dist.bsearch(car.s),0,car.track.times.size()-1)
 		_delays[id]=maxf(0.,_now-float(car.depart)-float(car.track.times[idx]))
 	car.release();live.erase(id)
+func refresh_visual_tier()->void:
+	# One near rig across both road systems. A 6m hysteresis band retains a
+	# followed car; turning around at the boundary cannot churn near scenes.
+	var focus:Vector3=visit.visitor.global_position
+	var owner:RefCounted=_detail_owner.get_ref() if _detail_owner else null
+	if is_instance_valid(owner) and is_instance_valid(owner.body) and owner.skin.near_model:
+		if owner.body.global_position.distance_squared_to(focus)<24.*24.:return
+		owner.skin.set_detail(false)
+	_detail_owner=null
+	var local_node:=get_node_or_null("LocalRoadTraffic")
+	var candidate:RefCounted=null;var nearest:=18.*18.
+	var groups:Array=[live]
+	if is_instance_valid(local_node):groups.append(local_node.live)
+	for group:Dictionary in groups:
+		for car:RefCounted in group.values():
+			if not is_instance_valid(car.body) or not is_instance_valid(car.skin_root):continue
+			var d:=focus.distance_squared_to(car.body.global_position)
+			if d<nearest:nearest=d;candidate=car
+	if candidate and candidate.skin.set_detail(true):
+		_detail_owner=weakref(candidate);peak_detail=maxi(peak_detail,1)
+
 func _refresh()->void:
 	if visit.fleet.visual==null:return
 	var today:=floori(_now/Times.DAY)
@@ -65,22 +88,15 @@ func _refresh()->void:
 		for k:int in _done.keys():
 			if k<(today-1)*100:_done.erase(k)
 	var p:Vector3=visit.visitor.global_position
-	var winner:=-10000;var best:=18.*18.
 	for id:int in live.keys():
 		var car:RefCounted=live[id];var at:Vector3=car.body.global_position
 		var d:=p.distance_squared_to(at)
-		var observed:bool=_visible(at) if d>OUT_M*OUT_M or car.hold_time>4. else false
+		var observed:bool=_visible(at,car.spec.get("traffic_profile",{})) if d>OUT_M*OUT_M or car.hold_time>4. else false
 		# By 190 m the road skin is fully beyond its 164–182 m authored visibility
 		# envelope, including the car shell. Never pop a visible car at 149 m.
 		if d>INVISIBLE_M*INVISIBLE_M or (d>OUT_M*OUT_M and not observed):
 			_drop(id,car.hold_time>0.);continue
-		if car.skin.near_model and d<24.*24.:best=-1.;winner=id
-		elif d<best:best=d;winner=id
-	var count:=0
-	for id:int in live:
-		var car:RefCounted=live[id];car.skin.set_detail(id==winner)
-		if car.skin.near_model:count+=1
-	peak_detail=maxi(peak_detail,count)
+	refresh_visual_tier()
 	if live.size()>=Times.MAX_ACTIVE:return
 	var options:Array=[]
 	var rows:=Times.candidates(_now,route,_delays,true)
@@ -99,16 +115,20 @@ func _refresh()->void:
 			if is_instance_valid(local) and not local._space_between(at):continue
 		# Entirely off-camera activation, even a phone camera, not a fade in
 		# at a visible bend or beside a new player.
-		if _visible(at):rejected_visibility+=1;continue
-		options.append([d,row,tr])
+		var preset:=RoadVehicles.spec_for(Times.PRESETS[row.style],id,row.direction,"corridor")
+		if preset.get("traffic_profile",{}).get("wide_trunk",false):
+			if not tr.wide_admits(row.station):continue
+			at=tr.wide_point(row.station)
+		if _visible(at,preset.get("traffic_profile",{})):rejected_visibility+=1;continue
+		options.append([d,row,tr,preset])
 	options.sort_custom(func(a,b):return a[0]<b[0])
 	for choice:Array in options:
-		var row:Dictionary=choice[1];var preset:Dictionary=Times.PRESETS[row.style].duplicate()
+		var row:Dictionary=choice[1];var preset:Dictionary=choice[3]
 		preset.driver_id="panj_traffic_"+str(row.id)
 		var car:=Car.new()
 		if car.mount(self,row,choice[2],preset):
 			live[row.id]=car;materializations+=1;peak_live=maxi(peak_live,live.size())
-			last_spawn_watched=_visible(car.body.global_position)
+			last_spawn_watched=_visible(car.body.global_position,preset.get("traffic_profile",{}))
 			spawn_positions.append(car.body.global_position)
 			if spawn_positions.size()>12:spawn_positions.pop_front()
 			break

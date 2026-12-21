@@ -1,6 +1,7 @@
 extends RefCounted
 ## Shared visible skin only. Works on an authoritative chassis or inert
 ## multiplayer Node3D, and never creates an AI, RPC, seat or collision object.
+const RoadVehicles:=preload("road_vehicle_catalog.gd")
 const Retire:=preload("transit_visual_retire.gd")
 const Driver := preload("res://game/character_visual.gd")
 const GROUND_MESH := preload("res://game/yozgand/panj_service_contact.tres")
@@ -21,11 +22,13 @@ var _wheels:Array[Node3D]=[]
 var _wheel_bases:Array[Basis]=[]
 var _lamps:Array[MeshInstance3D]=[]
 var _lamp_state:=false
+var _radius:=ROLL_RADIUS
 var _phase:=0.
 var _steer:=0.
 
 func mount(root:Node3D,source:RefCounted,key:StringName,details:Dictionary)->bool:
 	body=root;visual=source;role=key;spec=details
+	_radius=float(spec.traffic_profile.radius_m) if spec.has("traffic_profile") else (.306 if WORK_SCENES.has(role) else ROLL_RADIUS)
 	# A seated, publicly visible NPC is never a local first-person avatar.
 	# This also applies to the non-physics guest skin/group.
 	if not body.has_meta(&"district_job"):body.set_meta(&"district_job",role)
@@ -38,7 +41,13 @@ func set_detail(want_near:bool)->bool:
 	var model:String=spec.get("model","opel_astra_g")
 	var dedicated:=WORK_SCENES.has(role)
 	var shape:Node3D
-	if dedicated:
+	if spec.has("traffic_profile"):
+		var profile:Dictionary=spec.traffic_profile
+		# Path literals are data, not preloads. Only near cars materialize
+		# detailed interiors. Godot shares meshes/materials between instances.
+		var packed:=load(String(profile.near if want_near else profile.far)) as PackedScene
+		if packed:shape=packed.instantiate() as Node3D
+	elif dedicated:
 		var sc:=load(String(WORK_SCENES[role][1 if want_near else 0])) as PackedScene
 		if sc!=null:shape=sc.instantiate() as Node3D
 	else:shape=visual._premium(model,"premium_near" if want_near else "premium_far")
@@ -51,7 +60,7 @@ func set_detail(want_near:bool)->bool:
 	near_model=want_near;_wheels.clear();_wheel_bases.clear()
 	for mesh:MeshInstance3D in shell.find_children("*","MeshInstance3D",true,false):
 		mesh.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		if not dedicated:visual._paint(mesh,"Enamel",str(spec.tint),false)
+		if not dedicated and not spec.has("traffic_profile"):visual._paint(mesh,"Enamel",str(spec.tint),false)
 		if str(role).begins_with("regional_"):
 			mesh.visibility_range_end=173.
 			mesh.visibility_range_end_margin=9.
@@ -65,6 +74,7 @@ func set_detail(want_near:bool)->bool:
 			driver=Driver.new();driver.name="ServiceDriver";driver.model_index=int(spec.driver_model)
 			driver.position=(Vector3(-.341,.505,.082) if model=="toyota_corolla_s_2012" else Vector3(-.36,.446,.005))+Vector3(0,-.51,-.46)
 			if dedicated:driver.position=Vector3(-.36,.203,-.34)
+			if spec.has("traffic_profile"):driver.position=RoadVehicles.vector(spec.traffic_profile.driver_base)
 			driver.rotation.y=PI
 			driver.set_meta(&"actor_id",spec.driver_id);body.add_child(driver)
 			if driver.ready_for_animation:
@@ -110,6 +120,9 @@ func _decorate()->void:
 	for side:float in [-1.,1.]:
 		var m:=MeshInstance3D.new();m.mesh=lens;m.position=Vector3(side*.66,.74,2.004)
 		if WORK_SCENES.has(role):m.position=Vector3(side*.68,.742,2.036)
+		if spec.has("traffic_profile"):
+			var tail:=RoadVehicles.vector(spec.traffic_profile.brake_lamp)
+			m.position=Vector3(side*tail.x,tail.y,tail.z)
 		m.visible=false;m.visibility_range_end=29.;m.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		body.add_child(m);_lamps.append(m)
 
@@ -120,7 +133,7 @@ func _braking(on:bool)->void:
 
 func _roll(step:float,steer:float)->void:
 	_steer=steer
-	_phase=fmod(_phase+step/(.306 if WORK_SCENES.has(role) else ROLL_RADIUS),TAU)
+	_phase=fmod(_phase+step/_radius,TAU)
 	for i in _wheels.size():
 		_wheels[i].basis=(Basis(Vector3.UP,steer) if i<2 else Basis.IDENTITY)*Basis(Vector3.RIGHT,-_phase)*_wheel_bases[i]
 

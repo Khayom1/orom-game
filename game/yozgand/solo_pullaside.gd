@@ -147,8 +147,9 @@ func _other_route(other:CollisionObject3D)->Dictionary:
 
 func _support(p:Transform3D,car:RefCounted)->bool:
  var space:PhysicsDirectSpaceState3D=manager.road_space()
- for x in [-.66,.66]:
-  for z in [-1.25,1.3]:
+ for z in [car.front_axle,car.rear_axle]:
+  var half:float=car.rear_tread_half if z==car.rear_axle else car.tread_half
+  for x in [-half,half]:
    var foot:Vector3=p*Vector3(x,0,z)
    var hit:=space.intersect_ray(PhysicsRayQueryParameters3D.create(foot+Vector3.UP*.58,foot-Vector3.UP*.44,car.support_mask))
    if hit.is_empty() or hit.normal.y<.78 or absf(hit.position.y-foot.y)>.24:return false

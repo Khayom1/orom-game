@@ -54,15 +54,21 @@ func refresh(remote_poses:Array,host:Vector3)->void:
 		if b!=null:pages[k]=b
 	max_pages=maxi(max_pages,pages.size())
 func _page(k:int)->StaticBody3D:
-	# Copy the **same four indexed triangles** for carriageway strip [2,3,4]
-	# of the existing seven-column cross section. No new centerline/spline,
-	# shoulders/terrain model, visible mesh, shadow or scene-stream mutation.
+	# Native cross-section triangles only. Most pages need only the existing
+	# carriageway [2,3,4]; the two signed layovers also use native gravel.
+	# No new centerline, terrain heights, visible mesh, or stream mutation.
 	var span:Vector2i=road.cell_ranges[k]
 	var vertices:=PackedVector3Array()
 	for j in range(span.x,span.y):
 		if road.visible_interval[j]==0:continue
 		var a:PackedVector3Array=road._ring(j);var b:PackedVector3Array=road._ring(j+1)
-		for col in range(2,4):
+		# Include only the two actual minibus layover tapers' packed gravel
+		# verge, from the same native cross-section. No remote invented road.
+		var ring_station:float=road.station[j]
+		var a_stop:=ceilf((road.highway_stations.x+80.)/56.)*56.+28.
+		var b_stop:=floorf((road.highway_stations.y-108.)/56.)*56.+28.
+		var turnout:=minf(absf(ring_station-a_stop),absf(ring_station-b_stop))<=54.
+		for col in range(1 if turnout else 2,5 if turnout else 4):
 			var six:=[a[col],b[col],a[col+1],a[col+1],b[col],b[col+1]]
 			for t:int in [0,3]:
 				var largest:=0.

@@ -1,4 +1,5 @@
 extends Node
+const RoadVehicles:=preload("res://game/yozgand/road_vehicle_catalog.gd")
 ## Local civilian travel on source-mapped lanes; stock regional timetable,
 ## owned cars and city service routes retain their own identities.
 const PATHS=preload("res://game/yozgand/local_traffic_paths.json")
@@ -85,17 +86,14 @@ func _refresh()->void:
  if visit.fleet.visual==null:return
  var focus:Vector3=visit.visitor.global_position
  var here:=Vector2(focus.x,focus.z)
- var closest:=-1;var best:=18.*18.
  for id:int in live.keys():
   var car:RefCounted=live[id];var at:Vector3=car.body.global_position;var d:=at.distance_squared_to(focus)
   # Never evict a nearby vehicle because quota changed, camera turned, its
   # schedule ended, or it rounded a corner. A followed car keeps the same body.
   var terminal_far:bool=car.hold_time>TERMINAL_DWELL_S and d>TERMINAL_KEEP_M*TERMINAL_KEEP_M
-  if d>FAR_M*FAR_M or (d>OUT_M*OUT_M or terminal_far) and not Sight.observed(visit,world,at):
+  if d>FAR_M*FAR_M or (d>OUT_M*OUT_M or terminal_far) and not Sight.observed(visit,world,at,car.spec.get("traffic_profile",{})):
    _release(id);continue
-  if d<best:best=d;closest=id
- var can_detail:=not _other_near_detail()
- for id:int in live:live[id].skin.set_detail(id==closest and can_detail)
+ parent_road.refresh_visual_tier()
  if live.size()>=PANJ_DAY_CAP:return
  var night:bool=fposmod(now(),DAY)<330. or fposmod(now(),DAY)>1250.
  var choices:Array=[]
@@ -114,13 +112,14 @@ func _refresh()->void:
   if g>IN_M*IN_M:continue
   if g<27.*27.:rejections_near+=1;continue
   var at:Vector3=t.point(s)
-  if Sight.observed(visit,world,at):rejected_visibility+=1;continue
+  var spec:=RoadVehicles.spec_for(Times.PRESETS[posmod(id,Times.PRESETS.size())],id,0,item.zone)
+  if Sight.observed(visit,world,at,spec.get("traffic_profile",{})):rejected_visibility+=1;continue
   if not _space_between(at):continue
-  choices.append([g,id,s])
+  choices.append([g,id,s,spec])
  choices.sort_custom(func(a:Array,b:Array)->bool:return a[0]<b[0])
  for candidate:Array in choices:
   var id:int=candidate[1];var t:RefCounted=registry[id].track
-  var spec:Dictionary=Times.PRESETS[posmod(id,Times.PRESETS.size())].duplicate()
+  var spec:Dictionary=candidate[3]
   spec.driver_id="local_commuter_"+str(id)
   var car:=Car.new()
   var row:={"id":id,"direction":0,"station":candidate[2],"depart":floori(now()-candidate[2]/t.cruise)}
@@ -140,10 +139,6 @@ func _space_between(at:Vector3)->bool:
    for key in service.cars:
     if service.cars[key].body.global_position.distance_squared_to(at)<25.*25.:return false
  return true
-func _other_near_detail()->bool:
- for id in parent_road.live:
-  if parent_road.live[id].skin.near_model:return true
- return false
 func _exit_tree()->void:
  for id:int in live:live[id].release()
  live.clear()

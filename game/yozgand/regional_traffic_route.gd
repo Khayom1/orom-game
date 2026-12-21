@@ -32,6 +32,24 @@ class Track extends RefCounted:
 	var speed:=PackedFloat32Array()
 	var limit_m:=0.
 	var seconds:=0.
+	# Safe public minibus segment: the native РБ08 carriageway, excluding
+	# narrow village/town ends. Stations remain in the existing packet space.
+	var wide_first:=-1.
+	var wide_last:=-1.
+	func wide_admits(s:float)->bool:return wide_first>=0. and s>=wide_first+7. and s<=wide_last-7.
+	func wide_point(s:float)->Vector3:
+		var a:=clampf(s,wide_first,wide_last)
+		var p:=pose(a)
+		# The outer gravel verge goes to +/-5m; slide from the lane to a
+		# stop just inside that existing shoulder. No new road or teleport.
+		var edge:=minf(a-wide_first,wide_last-a)
+		return p.origin+p.basis.x*2.27*(1.-smoothstep(0.,38.,edge))
+	func road_pose(s:float,wide:bool)->Transform3D:
+		if not wide:return pose(s)
+		var t:=clampf(s,wide_first,wide_last)
+		if minf(t-wide_first,wide_last-t)>40.:return pose(t)
+		var d:=wide_point(t+.55)-wide_point(t-.55)
+		return Transform3D(Basis.looking_at(d.normalized(),Vector3.UP),wide_point(t))
 	func append(p:Vector3,cap:float)->void:
 		if not pts.is_empty():
 			var d:=pts[-1].distance_to(p)
@@ -118,6 +136,14 @@ func _highway(t:Track,s:float,signum:float)->void:
 	var cap:=lerpf(6.15,11.65,trunk)
 	cap=lerpf(3.55,cap,smoothstep(0.,55.,geo.length_m-s))
 	t.append(Vector3(q.x,y,q.y),cap)
+	# Select quieter straight layover intervals halfway between the native
+	# delineators (56m spacing). Leave 80m clear at both road transitions.
+	if geo.highway_stations.is_finite():
+		var start:=ceilf((geo.highway_stations.x+80.)/56.)*56.+28.
+		var finish:=floorf((geo.highway_stations.y-108.)/56.)*56.+28.
+		if s>=start and s<=finish:
+			if t.wide_first<0.:t.wide_first=t.limit_m
+			t.wide_last=t.limit_m
 
 func advance()->void:
 	if ready or not _running:return
