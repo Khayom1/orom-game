@@ -20,7 +20,7 @@ import json
 
 ROOT = Path(__file__).resolve().parents[1]
 SCENARIOS = {
-    'lan': 'room_civic_peer', 'contact': 'yozgand_lan_replica_capsule_peer',
+    'lan': 'room_civic_peer', 'pause': 'room_pause_resume_peer', 'contact': 'yozgand_lan_replica_capsule_peer',
     'internet': 'room_civic_code_peer', 'journey': 'room_civic_journey_peer',
     'rejoin': 'room_civic_rejoin_peer', 'soak': 'room_civic_soak_peer', 'lan-rejoin': 'room_local_menu_rejoin', 'weather': 'room_civic_weather_peer',
 }

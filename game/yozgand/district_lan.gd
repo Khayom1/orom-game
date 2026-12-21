@@ -504,6 +504,7 @@ func _publish_roster()->void:
 
 @rpc("authority","call_remote","reliable",0)
 func _room_roster(epochs:Vector3i)->void:
+	if _expired_playing_guest():return
 	if role!="guest" or not _mounted or _api.get_remote_sender_id()!=1 or local_slot<1 or epochs.x!=1 or epochs[local_slot]<=0:return
 	var first:=phase=="loading"
 	phase="playing";_until=Time.get_ticks_msec()+IDLE_MS
@@ -549,6 +550,14 @@ func player_ready(slot:int)->bool:
 	return _net_connected() and phase=="playing" and slot!=local_slot and _groups.has(slot)
 
 func room_player_count()->int:return _groups.size()
+
+# Polling may deliver buffered host snapshots *before* this Node's _process
+# runs after a mobile-style long suspend. If this already-mounted guest's
+# existing deadline is past, a buffered frame must not restart it. Background
+# handling, IDLE_MS, connection/loading grace and the actual normal rejoin are
+# unchanged. End once in _process rather than while SceneMultiplayer is polling.
+func _expired_playing_guest()->bool:
+	return role=="guest" and phase=="playing" and _until>0 and Time.get_ticks_msec()>=_until
 
 func _has_host_link()->bool:
 	return role=="guest" and _peer_live and phase=="playing" and _net_connected()
@@ -693,6 +702,7 @@ func _relay_pose(slot:int,seq:int,p:Vector3,yaw:float,v:Vector3,flags:int)->void
 
 @rpc("authority","call_remote","unreliable_ordered",1)
 func _host_pose(slot:int,epoch:int,seq:int,p:Vector3,yaw:float,v:Vector3,flags:int)->void:
+	if _expired_playing_guest():return
 	if role!="guest" or int(_groups.get(slot,0))!=epoch or not _pose_valid(p,yaw,v,flags):return
 	_until=Time.get_ticks_msec()+IDLE_MS
 	_accept_pose_slot(slot,seq,p,yaw,v,flags)
