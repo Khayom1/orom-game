@@ -23,3 +23,42 @@ For art direction only, compare against Rockstar Games' [San Andreas](https://ww
 The village workday uses only already accepted fruit-tree/vine coordinates held by the real scene; if a plant or supporting floor is missing, its worker is not staged there. It respects the prior 40-house identity/routine register. An afternoon public-forecourt/familiar-neighbor visit is authored game behavior, not attribution of religion or ownership to anyone outside OROM.
 
 Nearby speakers now articulate their own original weighted jaw from the shipped Tajik sound's RMS envelope (18 samples/s, packed as 4-bit text; all 32 clips together ~2.6 KB). Pausing/interruption restores the neutral jaw. This is syllable timing, not microphone-driven speech, full phoneme lip reading, or new face scans. The 6 authored identities keep their exact facial proportions; others receive conservative, stable shape ratios on the articulated head (jaw, hair, eyes stay attached).
+
+## Shared village campus
+
+Subsequent native integration connects the 21 formerly register-only pupils to the existing two-room rural school, distinct from Panj's 48. Younger children use 11 of room A's 12 real chairs; older children use 10 of room B's 12. The two village teachers have the same roster identities already assigned there, one at each physical teaching station. This is a fictional local game catchment and 08:00–12:00 timetable, not a real school census or new replica of a specific school in Деҳбаланд. Asset markers and collision geometry come from OROM's existing small school. The placement gate is `qa/district_people/village_campus.gd`; physical station/road tests belong to the geography lane. Walking entrance/dismissal is assessed separately from desk occupancy. No new house, student or network replication packet is implied.
+
+### Watched village arrivals and dismissal
+
+In Solo, the 21 village pupils now use the existing gate apron, entrance ramp,
+corridor and classroom doors. Their chair-side transfer faces the measured desk;
+the seated representation relinquishes the identity before the walking version is
+displayed. At dismissal they continue through the entry and out to the public
+verge. The two Panj cohorts remain separate. A player arriving halfway through
+the day sees the elapsed timetable; a player who stays sees the queue physically
+advance. No pupil is moved past an obstruction to keep the clock on time.
+
+Run `qa/district_people/village_pupil_paths.gd` for a compact native
+collision/animation fixture (real campus and pupil rigs, flat external
+verge); `village_pupil_stock.gd` exercises the actual Solo menu, world, school,
+roster and streaming director. `friends_classroom.gd` separately checks two
+passive observers on a synchronized clock; it is **not** a transport test or a
+claim that walking children are already replicated. The simulation is local to
+the school; it doesn't depict every pupil's journey from their house. These
+checks measure behavior, not a visual-parity score or FPS on a phone.
+
+After leaving the school, pupils share the measured 78 m road approach toward
+Деҳбаланд instead of choosing the road direction by seat number. It follows
+the school-side verge of 377212635, waits before the РБ08 crossing, and continues
+on the verge of 666756977. These are OROM walking positions, not an assertion
+that the real road has a marked crosswalk. [Survey and native capsule proof](https://github.com/Khayom1/orom-game/blob/45d479267c58e22727b349745359baf05c8050fe/qa/settlement_routes/school_shoulder_evidence.json).
+The native traffic fixture `qa/district_people/village_curb_traffic.gd` uses a
+layer-16 moving vehicle body; during a blocked or closing gap a pupil stays on
+the near verge instead of stepping in front of it.
+
+The live pedestrian budget remains seven **total district walkers**, including
+the teachers, not seven per classroom. Pupil gait and chair transfers use the
+existing character rigs. At most two of the school walkers can upgrade to their
+original near mesh; the same district update cannot swap multiple walker rigs.
+If a returning pupil stays with the observer outside the school radius, the
+public-side trip can finish without loading a fresh classroom behind them.

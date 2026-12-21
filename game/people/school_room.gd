@@ -4,6 +4,7 @@ extends Node3D
 ## instance may own an identity, never both. Chairs are measured, not a grid.
 const Chairs:=preload("res://game/people/chairs.json")
 const Art:=preload("res://game/people/people_art.gd")
+var slots:Array=[]
 var people_art:RefCounted
 var school:Node3D
 var seated:={}
@@ -15,11 +16,11 @@ var near_seats:={}
 var near_view:=Vector3.INF
 var _reset_before_refresh:=false
 var refreshes:=0
-func configure(building:Node3D,cache:RefCounted)->void:
-	school=building;people_art=cache
+func configure(building:Node3D,cache:RefCounted,authored:Array=[])->void:
+	school=building;people_art=cache;slots=Chairs.data if authored.is_empty() else authored
 	global_transform=school.global_transform
 func point(slot:int)->Vector3:
-	var c:Array=Chairs.data[slot]
+	var c:Array=slots[slot]
 	return to_global(Vector3(c[0],c[1],c[2]))
 func set_observer(viewer:Vector3)->void:near_view=viewer
 func _closeups(enrolled:Array,active:Dictionary,section:int)->void:
@@ -43,7 +44,7 @@ func _closeups(enrolled:Array,active:Dictionary,section:int)->void:
 		if not sc:continue
 		var n:=preload("res://game/people/seated_near.gd").new()
 		add_child(n)
-		var chair:Array=Chairs.data[p.seat];n.position=Vector3(chair[0],chair[1],chair[2]);n.rotation.y=float(chair[3])
+		var chair:Array=slots[p.seat];n.position=Vector3(chair[0],chair[1],chair[2]);n.rotation.y=float(chair[3])
 		n.setup(p,sc,note);near_seats[id]=n;_reset_before_refresh=true;break
 func draw_class(enrolled:Array,active:Dictionary,stamp:int)->void:
 	var marks:PackedStringArray=[];var rows:=[];var occupied_slots:={}
@@ -76,7 +77,7 @@ func draw_class(enrolled:Array,active:Dictionary,stamp:int)->void:
 	for k:String in batches:
 		var mm:MultiMesh=batches[k].multimesh;var arr:Array=sets.get(k,[])
 		for i in arr.size():
-			var row:Dictionary=arr[i];var chair:Array=Chairs.data[row.seat]
+			var row:Dictionary=arr[i];var chair:Array=slots[row.seat]
 			var b:=Basis(Vector3.UP,chair[3]).scaled(Vector3.ONE*Art.adult_scale(row))
 			mm.set_instance_transform(i,Transform3D(b,Vector3(chair[0],chair[1],chair[2])))
 			mm.set_instance_color(i,Art.palette(row))

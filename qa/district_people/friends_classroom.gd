@@ -29,6 +29,9 @@ func run()->void:
 		s.world.panj=Town.new();s.world.add_child(s.world.panj)
 		var sc:=School.new();s.world.panj.add_child(sc);s.world.panj.art.school=sc
 		s.visitor=CharacterBody3D.new();s.world.add_child(s.visitor)
+		var civic:=Node3D.new();civic.name="CivicDestinations";s.world.add_child(civic)
+		var village:Node3D=load("res://assets/panj_yozgand/small_school/school.tscn").instantiate()
+		village.name="school";civic.add_child(village);village.position=Vector3(620,0,490)
 		var c:=Component.new();s.world.add_child(c);c.setup(s,clock_read)
 		copies.append(c)
 	for m:float in [-1.,484.,506.,765.,1300.,-1.]:
@@ -43,6 +46,21 @@ func run()->void:
 	expect(copies[0].occupied_seats().size()==24 and copies[1].occupied_seats().is_empty(),"remote viewers outside area do not instantiate")
 	copies[1].session.visitor.position=Vector3.ZERO;copies[1]._physics_process(.4)
 	expect(copies[0].occupied_seats()==copies[1].occupied_seats(),"late arriving client same cohort")
+	for c:Node3D in copies:c.session.visitor.position=Vector3(600,0,489)
+	for m:float in [540.,710.,755.]:
+		minute=m
+		for c:Node3D in copies:
+			c._physics_process(.4);c._physics_process(.4)
+		var first:Dictionary=copies[0].occupied_village_seats();var second:Dictionary=copies[1].occupied_village_seats()
+		expect(first==second,"21-seat catchment agrees between independent passive views")
+		expect(first.size()==(21 if m<720. else 0),"two physical village rooms on shared morning calendar "+str(m))
+		expect(copies[0].occupied_seats().is_empty() and copies[1].occupied_seats().is_empty(),"no concurrent Panj batch loaded at village")
+	minute=540.;copies[1].session.visitor.position=Vector3.ZERO
+	for c:Node3D in copies:c._physics_process(.4)
+	expect(copies[0].occupied_village_seats().size()==21 and copies[1].occupied_village_seats().is_empty(),"one village viewer's presence does not teleport the other")
+	minute=-1.
+	for c:Node3D in copies:c._physics_process(.4)
+	expect(copies[0].occupied_village_seats().is_empty(),"unnegotiated source releases rural seats")
 	var people:=root.find_children("*","CharacterBody3D",true,false)
 	expect(people.size()==2,"only two observers, no competing mobile NPC physics")
 	for c:Node3D in copies:c.session.queue_free()
