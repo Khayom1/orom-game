@@ -9,9 +9,10 @@ const DYE:=&"work_dye"
 var passes:=0
 var misses:=0
 func _initialize()->void:run.call_deferred()
-func check(ok:bool,label:String)->void:
+func check(ok:bool,label:String)->bool:
 	passes+=1
 	if not ok:misses+=1;printerr("CLINIC_WEAR_FAIL ",label)
+	return ok
 func on(material:ShaderMaterial)->bool:
 	if not material or material.shader!=Fabric:return false
 	var value:Variant=material.get_shader_parameter(DYE)

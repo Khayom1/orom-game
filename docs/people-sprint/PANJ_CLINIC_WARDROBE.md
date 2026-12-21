@@ -23,3 +23,9 @@ A presentation-only copy preserves the canonical row and ID. The cloth shader us
 ## Validation boundary
 
 Run the native material fixture in qa/district_people/panj_clinic_workwear.gd against a package containing this source to check canonical rows, active and negative scopes, both shipped rig tiers and the source fabric materials. Then compare paired normal Solo Panj clinic indoor views at the same observer and time. For that camera only, verify the actor label and actual line of sight, not just frustum membership. Until then this is a source candidate with an existing market reference and a deliberate palette design; no new gameplay screenshot, phone FPS, or GTA comparison is claimed.
+
+## Native material witness
+
+The 8b diagnostic replay (unchanged Android-preset game with only these three source files overlaid) passed **225/225** on Godot 4.6.3 desktop headless. It checked all 159 original rows, only the five named scheduled profiles, and 15 direct original LOD mounts across those same identities. Skin/geometry, selected garment textures, tangent normals, AO, and non-clothing surfaces matched the source; unrelated scope stayed unchanged. This is not a screenshot or a full in-game clinic entry capture.
+
+The market reference was the original 80ef stock aisle at minute 574 (800×450). Roster, scheduler, original cloth shader, palette helper and separate Panj workwear modules have identical Git blobs between that source and 8b. Existing outdoor medical footage is the rural Ёзғанд first-aid site, not this Panj clinic.
