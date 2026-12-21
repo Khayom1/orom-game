@@ -22,3 +22,7 @@ This optional review instantiates the actual OROM scenes from the original two-v
 godot --headless --fixed-fps 60 --path . --script res://qa/dehbaland_homes/stock_passage.gd -- --android-safe-profile --dehbaland-six-preview
 ```
 For a private Android resource replay use `qa/dehbaland_homes/prepare_explicit_preview.py` **only on a disposable hydrated checkout** to extend its native export selection. Hydrate the original player/arms/Kamol source assets and existing WebRTC addon from the clean base before exporting; do not use a pack that drops base content. `capture.gd` uses the actual first-person Solo camera outside each original courtyard. No business/person is contacted and no imagery is imported into the game.
+
+[Review map of the six fictional addresses](../../qa/dehbaland_homes/plan.svg).
+[Native packaged evidence, including failed or unresolved observations](../../qa/dehbaland_homes/pack_evidence.json).
+The fresh private resource pack is 4,273,512 bytes larger, retains all 1,234 baseline paths, and was walked with the stock player via all six native entries. This optional branch leaves ordinary gameplay unchanged. It is not an Android release or a handset performance test.

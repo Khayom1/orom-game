@@ -18,6 +18,7 @@ func set_observer(feet:Vector3,target:Vector3)->void:
  var v:=target-(feet+Vector3.UP*1.52);a.yaw=atan2(-v.x,-v.z);a.pitch=atan2(v.y,Vector2(v.x,v.z).length())
 func run()->void:
  var out:=OS.get_environment("OROM_CAPTURE")
+ var only:=int(OS.get_environment("OROM_ADDRESS"))
  if not DirAccess.dir_exists_absolute(out) or DisplayServer.get_name()=="headless":quit(2);return
  root.size=Vector2i(960,540);RenderingServer.set_render_loop_enabled(false)
  change_scene_to_file(ProjectSettings.get_setting("application/run/main_scene"));await ticks(6)
@@ -32,7 +33,9 @@ func run()->void:
  if not stage:quit(4);return
  var clock=s.world.get_node("DistrictMarketLife").clock
  for row:Dictionary in stage.SITES.data.sites:
-  var addr:=int(row.address);var g:=Vector2(row.gate_xz[0],row.gate_xz[1]);var edge:=Vector2(row.road_edge_xz[0],row.road_edge_xz[1]);var inward:=edge.direction_to(g);var side:=inward.orthogonal()
+  var addr:=int(row.address)
+  if only!=0 and only!=addr:continue
+  var g:=Vector2(row.gate_xz[0],row.gate_xz[1]);var edge:=Vector2(row.road_edge_xz[0],row.road_edge_xz[1]);var inward:=edge.direction_to(g);var side:=inward.orthogonal()
   var exterior:=edge-inward*5.25+side*3.2
   var feet:=Vector3(exterior.x,s.world.visit_floor_at(exterior.x,exterior.y)+.16,exterior.y)
   var target:=Vector3(row.origin_xz[0],feet.y+(2.55 if row.storeys==2 else 1.85),row.origin_xz[1])

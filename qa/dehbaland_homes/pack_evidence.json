@@ -1,0 +1,72 @@
+{
+  "source_candidate": "6ed58225beefda8be73bf620e947919b8c045d88",
+  "pack": {
+    "base_sha256": "40ea90b30509f3a0cf50f10006328a6ecd05bc286d864794f34733efecab70ad",
+    "base_bytes": 106680608,
+    "stage_sha256": "bd81a33690b366367342d492add27d8313b3b361bd87a0cf07bbc9f4943db8f5",
+    "stage_bytes": 110954120,
+    "base_entries": 1234,
+    "stage_entries": 1300,
+    "added_entries": 66,
+    "unchanged_existing_entries": 1232,
+    "existing_paths_with_changed_payload": [
+      ".godot/uid_cache.bin",
+      "game/yozgand/yozgand_real.gdc"
+    ],
+    "missing": []
+  },
+  "scope": "Freshly exported private Android resource pack; Linux Godot 4.6.3, Jolt; not an APK or phone benchmark.",
+  "active_run_1": {
+    "checks": 24,
+    "drops": 7,
+    "errors": {},
+    "failed": 0,
+    "loads": 7,
+    "peak_near": 6,
+    "addresses": [
+      141,
+      142,
+      143,
+      144,
+      145,
+      146
+    ],
+    "targets": 60,
+    "grounded": 3161,
+    "ticks": 3161,
+    "maximum_native_step_m": 0.0859969258308411,
+    "maximum_gate_register_error_m": 8.63167442730628e-05,
+    "generic_objectdb_shutdown_warning": true
+  },
+  "active_run_2_verbose": {
+    "checks": 24,
+    "drops": 7,
+    "errors": {},
+    "failed": 0,
+    "loads": 7,
+    "peak_near": 6,
+    "addresses": [
+      141,
+      142,
+      143,
+      144,
+      145,
+      146
+    ],
+    "targets": 60,
+    "grounded": 3160,
+    "ticks": 3160,
+    "maximum_native_step_m": 0.0859969258308411,
+    "maximum_gate_register_error_m": 8.63167442730628e-05,
+    "generic_objectdb_shutdown_warning": false
+  },
+  "default_without_preview": {
+    "checks": 5,
+    "failures": 0,
+    "existing_native_homes": 20,
+    "player_cars": 4,
+    "extra_manager_at_marker": false
+  },
+  "control_inputs_retained": "578/578 original generator selections; 10 native storage, player-car, audio and notice hashes preserved",
+  "notes": "One generic native ObjectDB shutdown warning in first traversal; not reproduced by same verbose replay. No house nodes or active physics remained after walking away in either run. That alone does not identify origin or prove general lifecycle stability."
+}
