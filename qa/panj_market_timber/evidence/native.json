@@ -1,0 +1,171 @@
+{
+  "source": {
+    "changed_vertex_tints": 1072,
+    "total_vertices": 53762,
+    "source_bytes": 2342772,
+    "revised_bytes": 2342772,
+    "editable_buffer_only": "COLOR_0",
+    "position_limits": [
+      [
+        -9.579999923706055,
+        0.8349999785423279,
+        -4.197000026702881
+      ],
+      [
+        9.579999923706055,
+        2.6110000610351562,
+        4.197000026702881
+      ]
+    ],
+    "source_sha256": "48776d33911454398e29e8598c9c1cd2d691b6628a2fbdf567ebfd03f08121b8",
+    "revised_sha256": "55073dca70cbb4789c889bb8470da7f45d2c5740205bb3510a6563cac2bbfec4",
+    "max_tint_gain": 1.6483541131019592,
+    "outside_wood_tints_changed": 0,
+    "texture_bytes_changed": 0
+  },
+  "captures": [
+    {
+      "camera": "shade",
+      "draw_calls": 5,
+      "method": "gl_compatibility",
+      "pose": "[X: (-0.999985, 0.0, -0.005525), Y: (-0.001525, 0.961123, 0.276115), Z: (0.00531, 0.27612, -0.961109), O: (-6.26, 1.63, 0.68)]",
+      "resolution": [
+        640,
+        360
+      ],
+      "scale": 1.0,
+      "visible_primitives": 37527
+    },
+    {
+      "camera": "aisle",
+      "draw_calls": 5,
+      "method": "gl_compatibility",
+      "pose": "[X: (-0.999201, 0.0, 0.039968), Y: (0.002187, 0.998501, 0.054687), Z: (-0.039908, 0.054731, -0.997703), O: (0.15, 1.66, -4.1)]",
+      "resolution": [
+        640,
+        360
+      ],
+      "scale": 1.0,
+      "visible_primitives": 37527
+    },
+    {
+      "camera": "fruit-control",
+      "draw_calls": 5,
+      "method": "gl_compatibility",
+      "pose": "[X: (0.996175, 0.0, 0.087384), Y: (0.024438, 0.9601, -0.278587), Z: (-0.083897, 0.279657, 0.956427), O: (-4.0, 1.63, 7.22)]",
+      "resolution": [
+        640,
+        360
+      ],
+      "scale": 1.0,
+      "visible_primitives": 37527
+    }
+  ],
+  "crops": {
+    "rear boards": {
+      "camera": "shade",
+      "box": [
+        322,
+        12,
+        430,
+        118
+      ],
+      "same_rgb": 547,
+      "pixels": 11448,
+      "gt4": 9604,
+      "max_delta": 20,
+      "median_luma": [
+        19.9948,
+        24.1416
+      ],
+      "p90_luma": [
+        26.6246,
+        34.611399999999996
+      ]
+    },
+    "loaf stamp": {
+      "camera": "shade",
+      "box": [
+        68,
+        154,
+        113,
+        194
+      ],
+      "same_rgb": 1799,
+      "pixels": 1800,
+      "gt4": 0,
+      "max_delta": 1,
+      "median_luma": [
+        70.279,
+        70.279
+      ],
+      "p90_luma": [
+        88.49399999999999,
+        88.49399999999999
+      ]
+    },
+    "loafs in front": {
+      "camera": "shade",
+      "box": [
+        425,
+        143,
+        494,
+        182
+      ],
+      "same_rgb": 2029,
+      "pixels": 2691,
+      "gt4": 233,
+      "max_delta": 16,
+      "median_luma": [
+        48.2974,
+        48.2974
+      ],
+      "p90_luma": [
+        76.34719999999999,
+        76.34719999999999
+      ]
+    },
+    "untouched sunlit pavers": {
+      "camera": "aisle",
+      "box": [
+        450,
+        316,
+        621,
+        355
+      ],
+      "same_rgb": 6669,
+      "pixels": 6669,
+      "gt4": 0,
+      "max_delta": 0,
+      "median_luma": [
+        214.17139999999998,
+        214.17139999999998
+      ],
+      "p90_luma": [
+        244.95999999999998,
+        244.95999999999998
+      ]
+    },
+    "fruit": {
+      "camera": "fruit-control",
+      "box": [
+        16,
+        175,
+        56,
+        187
+      ],
+      "same_rgb": 384,
+      "pixels": 480,
+      "gt4": 0,
+      "max_delta": 1,
+      "median_luma": [
+        42.5762,
+        42.5762
+      ],
+      "p90_luma": [
+        57.4726,
+        57.4726
+      ]
+    }
+  }
+}
