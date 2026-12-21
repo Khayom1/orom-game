@@ -38,9 +38,80 @@
     "qa_stock_entries": 1268
   },
   "limitations": [
-    "The latter branch guard only returns early when no active visit/controls exist; the source-stamped full replay is separate from this staging evidence.",
+    "The separate staging run proves observer-loss retirement. The guarded exact replay proves the full followed route and separate compiled observer thresholds; the ordinary school path is retested. Neither is a signed phone install.",
     "No address linkage or real-school population claim.",
     "Only one selected pupil was continuously followed in this stock test. Unobserved pupils do not simulate the full return.",
     "No handset FPS, network-replicated pupil walking, or GTA quality rating."
-  ]
+  ],
+  "guarded_exact_replay": {
+    "native_stock": [
+      "FOLLOW_SUMMARY bog_family_01_n02 followed_cap=1 walkers=4 loc=(-203.8517, 1.274651, 483.6255) travel=518.048997060163 grounded=25794/25794 step=0.02054139040411 rise=0.00181651115417 second_cross_ticks=270 occupied_hold_samples=60 gait_ticks=25478",
+      "VILLAGE_FOLLOW_NATIVE 8/8"
+    ],
+    "packed_bounds": [
+      "NATIVE_FOLLOW_BOUNDS 7/7"
+    ],
+    "original_first_crossing": [
+      "VILLAGE_CURB_TRAFFIC 18/18"
+    ],
+    "original_school_path": [
+      "VILLAGE_PUPIL_PATHS 6/6 maxwalkers=7 max_step=0.05164156109095 vertical=0.0689962208271 floor_samples=137769 crossed=21 unique=21/21"
+    ],
+    "pack_replay": [
+      "export selections 595 missing 0 []",
+      "exact-preserved native storage, model/audio and notice entries 1268 control hashes 10",
+      "SHIPPING PCK 40dde2bea08c73297c0af25fd1dec53a75f0b8b9f530378e56a93c9ed4cdf4c4",
+      "QA-only ZIP 6c7db8ab6b692fad40e83865e94ffd9f49b1cbe6758fdf064c5cfbe45ac21db4"
+    ],
+    "strict_closure": {
+      "compiled_import_targets": 493,
+      "distinct_targets": 301,
+      "literal_bindings": 453,
+      "missing": [],
+      "pck_sha256": "40dde2bea08c73297c0af25fd1dec53a75f0b8b9f530378e56a93c9ed4cdf4c4",
+      "remap_import_descriptors": 493,
+      "scope": "Literal GDScript preload and path-based extends only; not dynamic load, UID, shader, or runtime acceptance.",
+      "scripts_scanned": 207,
+      "source_commit": "5dd8521df1eb109e4acdb637c777094865e57543",
+      "uid_references_not_file_verified": []
+    },
+    "pack_bytes": 106935488,
+    "pack_byte_differences": {
+      "since_school": {
+        "original_count": 1266,
+        "current_count": 1268,
+        "added": [
+          "game/people/village_route_follower.gd.remap",
+          "game/people/village_route_follower.gdc"
+        ],
+        "removed": [],
+        "changed": [
+          ".godot/uid_cache.bin",
+          "assets/build_info.json",
+          "game/people/district_actor.gdc",
+          "game/people/people_speech.gdc",
+          "game/people/village_home_verge.gdc",
+          "game/people/village_passage.gdc"
+        ],
+        "identical_count": 1260
+      },
+      "since_unguarded": {
+        "original_count": 1268,
+        "current_count": 1268,
+        "added": [],
+        "removed": [],
+        "changed": [
+          ".godot/uid_cache.bin",
+          "assets/build_info.json",
+          "game/people/village_route_follower.gdc"
+        ],
+        "identical_count": 1265
+      }
+    },
+    "native_resource_gate": [
+      "PCK_DEPENDENCIES 197/197"
+    ],
+    "runtime_errors_in_these_exact_runs": []
+  },
+  "full_route_guarded_pass": true
 }
