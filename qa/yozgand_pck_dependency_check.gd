@@ -13,6 +13,9 @@ const CHARACTER_MIPS := {
 	"res://assets/characters/textures/kamol_m002_body_color.png": 10,
 }
 const REQUIRED := {
+	"res://assets/yozgand_real/field_swale.gd": "GDScript",
+	"res://assets/yozgand_real/streets.gd": "GDScript",
+	"res://game/yozgand/district_minimap.gd": "GDScript",
 	"res://game/yozgand/panj_lower_homes.gd": "GDScript",
 	"res://game/yozgand/panj_lower_homes.scn": "PackedScene",
 	"res://game/yozgand/panj_market_customers.gd": "GDScript",

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """List the district's bundled files; do not export the entire coastal game."""
 from pathlib import Path
+import argparse
 import json
 import re
 
@@ -47,7 +48,7 @@ EXCLUDED = {
 def manifest(path):
     return json.loads((ROOT / path).read_text())
 
-def main():
+def main(check_only=False):
     files={ENTRY}
     addresses={row["address"] for row in manifest("world/yozgand/family_sites.json")["placements"]}
     files.update(row["scene"].removeprefix("res://") for row in
@@ -78,8 +79,18 @@ def main():
     new="export_files=PackedStringArray("+", ".join(json.dumps("res://"+p) for p in sorted(files))+")"
     source,count=re.subn(r"^export_files=.*$",lambda _:new,cfg.read_text(),count=1,flags=re.MULTILINE)
     assert count==1
-    cfg.write_text(source)
+    # Run after pinned source assets are hydrated. Never silently validate the
+    # obsolete selection when a new nested preload was added to source.
+    if "assets/yozgand_real/field_swale.gd" not in files:
+        raise SystemExit("Required authored field-drain dependency missing from closure")
+    if check_only:
+        if cfg.read_text() != source:
+            raise SystemExit("Stale Android export list; hydrate the game assets, then run tools/refresh_district_export.py")
+    else:
+        cfg.write_text(source)
     print(f"{len(files)} explicit district resources")
 
 if __name__=="__main__":
-    main()
+    cli=argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--check", action="store_true", help="Validate without modifying the checked-in Android export list (requires hydrated assets)")
+    main(cli.parse_args().check)
