@@ -4,6 +4,7 @@ extends "res://game/yozgand/district_market_life.gd"
 ## twice. The host supplies one room timeline; each phone samples the same
 ## analytic motion on the public footpath even when the host is in another town.
 ## Only nearby people acquire a visual rig. They are not authoritative blockers.
+const RetireVisuals := preload("res://game/yozgand/transit_visual_retire.gd")
 const Rural := preload("res://game/rural_layout.gd")
 const KEYS := [&"loader",&"seller",&"school_keeper",&"clinic_attendant",&"bus_dispatcher",&"water_keeper",&"panj_grocery_clerk",&"panj_pharmacy_assistant",&"panj_hospital_orderly"]
 const VOICES := ["shop","market","work","clinic","bus","water","shop","clinic","clinic"]
@@ -47,7 +48,8 @@ func _build_drop_box(_site: Node3D) -> void:
 
 func _clear_people() -> void:
 	_clear_talk();hearing.clear()
-	for role: StringName in workers: workers[role].queue_free()
+	for role: StringName in workers:
+		RetireVisuals.detach(workers[role]);workers[role].queue_free()
 	workers.clear(); tracks.clear(); _anim_age.clear(); _evaluated=-1
 
 func _resolve_feet(role: StringName) -> PackedVector3Array:
@@ -88,7 +90,7 @@ func _nearby() -> void:
 		var eligible:bool=state[role] not in [&"off_shift",&"taxi_shift"]
 		if workers.has(role):
 			if not eligible or d>OUT_RANGE*OUT_RANGE:
-				workers[role].queue_free();workers.erase(role);tracks.erase(role);_anim_age.erase(role)
+				RetireVisuals.detach(workers[role]);workers[role].queue_free();workers.erase(role);tracks.erase(role);_anim_age.erase(role)
 			continue
 		if eligible and d<best_d and not _resolve_feet(role).is_empty():
 			best=role;best_d=d

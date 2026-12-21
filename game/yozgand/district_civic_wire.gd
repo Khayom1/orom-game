@@ -56,7 +56,7 @@ func mounted(world: Node3D, actor: CharacterBody3D) -> void:
 func reset() -> void:
 	services.reset();_features.clear();_local_caps=0;_guest_caps=0;_attempts=0;_say_by_slot.clear();_say_by_role.clear();_utterance=0;_last_utterance=-1
 	if is_instance_valid(view):
-		view.hide(); view.queue_free()
+		view._clear_people();view.hide();view.queue_free()
 	view=null; epoch_ms=-1; due=-1; nonce=0; tx=-1; rx=-1; offset=0.; enabled=false
 	peers.clear(); received=0; sent=0
 
