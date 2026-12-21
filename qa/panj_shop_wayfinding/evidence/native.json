@@ -1,0 +1,193 @@
+{
+  "checks": 176,
+  "details": {
+    "grocery_far": {
+      "new_bounds": [
+        "(3.533096, 2.124948, 2.830923)",
+        "(3.586689, 2.540966, 3.453963)"
+      ],
+      "new_geo": [
+        [
+          52,
+          36
+        ],
+        [
+          8,
+          12
+        ]
+      ],
+      "original_geo": [
+        [
+          1260,
+          618
+        ],
+        [
+          720,
+          618
+        ]
+      ],
+      "textures": {
+        "albedo_texture": "dfbff58cc5589dc9687d4dd6bbc99c4d4ff8bee2cf8b00ff138241fe1e89cfdf"
+      }
+    },
+    "grocery_near": {
+      "new_bounds": [
+        "(3.531899, 2.124934, 2.829977)",
+        "(3.587886, 2.542974, 3.453903)"
+      ],
+      "new_geo": [
+        [
+          262,
+          170
+        ],
+        [
+          8,
+          12
+        ]
+      ],
+      "original_geo": [
+        [
+          27443,
+          20687
+        ],
+        [
+          14004,
+          20687
+        ]
+      ],
+      "textures": {
+        "albedo_texture": "8d5d267189d17de66ff30a47c86247e811d4a5d2083ffe2e028579f31ea5f94a",
+        "metallic_texture": "528580ddbb6747771484c2e0fe68003e3423cee4443f97a90ee7626a24eec893",
+        "normal_texture": "264a792f9881593c2d746ed47160d41bdbc9066b353d018d5fb9ddef260ad229",
+        "roughness_texture": "528580ddbb6747771484c2e0fe68003e3423cee4443f97a90ee7626a24eec893"
+      }
+    },
+    "pharmacy_far": {
+      "new_bounds": [
+        "(3.533917, 2.124964, 2.830923)",
+        "(3.585927, 2.540943, 3.453963)"
+      ],
+      "new_geo": [
+        [
+          48,
+          32
+        ],
+        [
+          8,
+          12
+        ]
+      ],
+      "original_geo": [
+        [
+          1028,
+          504
+        ],
+        [
+          596,
+          504
+        ]
+      ],
+      "textures": {
+        "albedo_texture": "f8b9e185de13f1237a7c295dfaafe5cf0bb26c357acb846fab37bef3881b4868"
+      }
+    },
+    "pharmacy_near": {
+      "new_bounds": [
+        "(3.533917, 2.12498, 2.829998)",
+        "(3.585927, 2.542982, 3.453988)"
+      ],
+      "new_geo": [
+        [
+          188,
+          116
+        ],
+        [
+          8,
+          12
+        ]
+      ],
+      "original_geo": [
+        [
+          25373,
+          15561
+        ],
+        [
+          11242,
+          15561
+        ]
+      ],
+      "textures": {
+        "albedo_texture": "1bba9f7f19beb7717790c4ad0b46e9c73055ac7ec438facdec926203e8872e3b",
+        "metallic_texture": "62311d2da96313b9594257ee4c1aa6e74395cea2ce54c57cfcaf665dfb22354f",
+        "normal_texture": "cec71a42bb8ed93cdb9fbda6ec3f770068e53e1edfffb98a0d54a281dc5ef718",
+        "roughness_texture": "62311d2da96313b9594257ee4c1aa6e74395cea2ce54c57cfcaf665dfb22354f"
+      }
+    }
+  },
+  "errors": [],
+  "original_test_results": [
+    "Portable storefront pack cold load: 2 scenes; PASS",
+    "Portable storefront pack cold load: 2 scenes; PASS",
+    "Storefront checks=130 failed=0 stock_ticks=7084 airborne=0 walls=0"
+  ],
+  "visual_draws": [
+    "SHOP_FRAME grocery-original-street 6 20691",
+    "SHOP_FRAME grocery-original-reverse 10 20691",
+    "SHOP_FRAME grocery-original-entry 10 20691",
+    "SHOP_FRAME grocery-original-distant 3 618",
+    "SHOP_FRAME grocery-revised-street 6 20861",
+    "SHOP_FRAME grocery-revised-reverse 10 20861",
+    "SHOP_FRAME grocery-revised-entry 10 20861",
+    "SHOP_FRAME grocery-revised-distant 3 654",
+    "SHOP_FRAME pharmacy-original-street 6 15573",
+    "SHOP_FRAME pharmacy-original-reverse 10 15573",
+    "SHOP_FRAME pharmacy-original-entry 10 15573",
+    "SHOP_FRAME pharmacy-original-distant 3 504",
+    "SHOP_FRAME pharmacy-revised-street 6 15689",
+    "SHOP_FRAME pharmacy-revised-reverse 10 15689",
+    "SHOP_FRAME pharmacy-revised-entry 10 15689",
+    "SHOP_FRAME pharmacy-revised-distant 3 536"
+  ],
+  "source_files": {
+    "grocery_near.scn": {
+      "before": [
+        942514,
+        "d6a11a7d2b58cd24538063ea17b6b76c032220106a35c24237d1d112f9453e9f"
+      ],
+      "after": [
+        946022,
+        "c5ffde85b158d5b1c2418815c1005b4cfdc1604e92805e8bd7d41fb8c18a18a6"
+      ]
+    },
+    "grocery_far.scn": {
+      "before": [
+        66852,
+        "648435a892f2ace654ec3617deac087d6da6bf10832e6bb4bf40c76bd100c9e3"
+      ],
+      "after": [
+        67323,
+        "779ac1f5bc2a05d085cea4fc755cea4952dede1b5a9078e590547f14dcc114f2"
+      ]
+    },
+    "pharmacy_near.scn": {
+      "before": [
+        696670,
+        "63f619965bafa25ea9e5a152bda135818000212f52903d4bfc6ce6807050de87"
+      ],
+      "after": [
+        698464,
+        "bc03fd8367ad25e2a0a90c6e29337074568af4bf84d39049ae482bb65bce1580"
+      ]
+    },
+    "pharmacy_far.scn": {
+      "before": [
+        65148,
+        "c3a442a1abe655412f4154a86fd7c349826e9ef93614284f63edbe34ce45d1d5"
+      ],
+      "after": [
+        66064,
+        "b1d4aaab7e9378352f57967cc214ff95b55e836f96f15218ffa5f538cba184c8"
+      ]
+    }
+  }
+}

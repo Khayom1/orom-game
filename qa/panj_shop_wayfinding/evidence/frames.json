@@ -1,0 +1,138 @@
+{
+  "grocery-street": {
+    "visible_changed_by_gt8": 2016,
+    "delta_bbox": [
+      402,
+      163,
+      463,
+      270
+    ],
+    "native": [
+      832,
+      468
+    ],
+    "sha256": [
+      "463968e18865dcf2d69802a46f286aaa4d44e6e0608e3e7bbf4ff8ff61fc23f1",
+      "be5f533ce1d6f7fd3ef598221db5e2a49bddca8af76a2464321acc93c086cf82"
+    ]
+  },
+  "grocery-reverse": {
+    "visible_changed_by_gt8": 3048,
+    "delta_bbox": [
+      403,
+      200,
+      470,
+      322
+    ],
+    "native": [
+      832,
+      468
+    ],
+    "sha256": [
+      "defdbfde064a60011438667dc9e33f296850e6e53c9cfe204a302a4b69180a21",
+      "10eedf0a177cba713eea51e507532114640983ba1e5a6592b14e1d3e3446729c"
+    ]
+  },
+  "grocery-entry": {
+    "visible_changed_by_gt8": 1200,
+    "delta_bbox": [
+      679,
+      178,
+      714,
+      258
+    ],
+    "native": [
+      832,
+      468
+    ],
+    "sha256": [
+      "3ea1719667c4c150706642695265aa9b38f15b472964f3a154de7a4e437b79a6",
+      "fa75d50186d636910cd15b86ba2709999bd177143ee745c611623230304426e1"
+    ]
+  },
+  "grocery-distant": {
+    "visible_changed_by_gt8": 34,
+    "delta_bbox": [
+      412,
+      226,
+      418,
+      230
+    ],
+    "native": [
+      832,
+      468
+    ],
+    "sha256": [
+      "393b95ff42df87bd65133fde8c3f5d56f80fbc7a90d8540631c1da237d02f345",
+      "11f6588d19102c5162f81fbc55fb8e4f655108687a7dfbc6684996b4417015fa"
+    ]
+  },
+  "pharmacy-street": {
+    "visible_changed_by_gt8": 2019,
+    "delta_bbox": [
+      402,
+      163,
+      463,
+      270
+    ],
+    "native": [
+      832,
+      468
+    ],
+    "sha256": [
+      "866768afef94359318371888efa3b8917af64ff8370c224966b73af1553c06a3",
+      "ef1ded05d5328ca024aaab00d24b56344cf6f952f05ac5ca585483ebb6f36957"
+    ]
+  },
+  "pharmacy-reverse": {
+    "visible_changed_by_gt8": 2959,
+    "delta_bbox": [
+      403,
+      200,
+      470,
+      322
+    ],
+    "native": [
+      832,
+      468
+    ],
+    "sha256": [
+      "eee7507d2e90d9e699818e61581bb3d1b8f6ee46dce88a9406e5605b2feffddc",
+      "e412cda09989b1b048a8c50c42569e74dfade3ae5226c4894c0eb9f773c9f659"
+    ]
+  },
+  "pharmacy-entry": {
+    "visible_changed_by_gt8": 1262,
+    "delta_bbox": [
+      679,
+      174,
+      714,
+      258
+    ],
+    "native": [
+      832,
+      468
+    ],
+    "sha256": [
+      "02889879ba73b3a7983327371bc36d5e484bd03a41375a07e7da5ab0d47bffd6",
+      "44dde5f38f723ac2877cb29e1b84df93675011a5abbefd253e3030d7e1dfa181"
+    ]
+  },
+  "pharmacy-distant": {
+    "visible_changed_by_gt8": 35,
+    "delta_bbox": [
+      412,
+      226,
+      418,
+      230
+    ],
+    "native": [
+      832,
+      468
+    ],
+    "sha256": [
+      "d4f16ed8694de67b8dfd06637276e7b63de7be2644fd44acaa26633c2f06883b",
+      "599851ac6e7529e3ed5bd0e70ca5b54edf65e201b10ecefcb3059aa9a4dbf5d0"
+    ]
+  }
+}
