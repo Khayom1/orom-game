@@ -25,6 +25,7 @@ var offset := 0.
 var enabled := false
 var peers := {}
 var services:=Services.new()
+var road_wire:=preload("res://game/yozgand/district_room_road_wire.gd").new()
 var _features:={}
 var _guest_caps:=0
 var _local_caps:=0
@@ -47,6 +48,7 @@ func mounted(world: Node3D, actor: CharacterBody3D) -> void:
 	view.mount(world,actor,self)
 	services.mount(self,world)
 	_local_caps=8 # shared conversation gesture
+	if ResourceLoader.exists(road_wire.PATH,"Script"):_local_caps|=road_wire.CAP
 	if services.weather_available:_local_caps|=32
 	if services._available_school:_local_caps|=1
 	if services._available_fleet:_local_caps|=2
@@ -54,6 +56,7 @@ func mounted(world: Node3D, actor: CharacterBody3D) -> void:
 	if ResourceLoader.exists("res://game/people/voices/work_0.res"):_local_caps|=4
 
 func reset() -> void:
+	road_wire.clear()
 	services.reset();_features.clear();_local_caps=0;_guest_caps=0;_attempts=0;_say_by_slot.clear();_say_by_role.clear();_utterance=0;_last_utterance=-1
 	if is_instance_valid(view):
 		view._clear_people();view.hide();view.queue_free()
@@ -61,7 +64,7 @@ func reset() -> void:
 	peers.clear(); received=0; sent=0
 
 func forget(id: int) -> void:
-	peers.erase(id);_features.erase(id);services.forget(id)
+	peers.erase(id);_features.erase(id);services.forget(id);road_wire.had.erase(id)
 
 func _ready_room(now: int) -> bool:
 	if lan.role!="host" or not lan._mounted or lan.phase!="playing": return false
@@ -87,7 +90,7 @@ func features()->int:
 	return mask
 
 func tick(now: int) -> void:
-	services.tick(now)
+	services.tick(now);road_wire.tick(self,now)
 	if lan.role!="guest" or not lan._has_host_link() or now<due: return
 	# Only poll mounted participants: no extra control traffic in a lobby.
 	due=now+(STABLE_MS if enabled else HELLO_MS)
@@ -102,6 +105,8 @@ func tick(now: int) -> void:
 func _packet(id: int, data: PackedByteArray) -> void:
 	if epoch_ms<0 or lan.phase!="playing" or data.size()<7 or data.decode_u32(0)!=MAGIC:return
 	var now:=Time.get_ticks_msec()
+	if data[4]==road_wire.KIND:
+		road_wire.apply(self,id,data,now);return
 	if data[4]==Services.FRAME:
 		services.receive(id,data,now);return
 	if data[4]==ASK and data.size()==7 and lan.role=="host":
@@ -119,7 +124,7 @@ func _packet(id: int, data: PackedByteArray) -> void:
 	if data[4]==POLL and data.size() in [7,8] and lan.role=="host" and lan._active_source(id)>0:
 		if peers.has(id) and now-int(peers[id])<450:return
 		peers[id]=now
-		if data.size()==8:_features[id]=int(data[7])&63
+		if data.size()==8:_features[id]=int(data[7])&127
 		var reply:=PackedByteArray(); reply.resize(13 if data.size()==8 else 12)
 		if data.size()==8:reply[12]=features()
 		reply.encode_u32(0,MAGIC); reply[4]=TIME; reply.encode_u16(5,data.decode_u16(5))
