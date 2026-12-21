@@ -44,8 +44,14 @@ class Track extends RefCounted:
 		var i:=_index(t)
 		return pts[i].lerp(pts[i+1],clampf((t-dist[i])/maxf(.001,dist[i+1]-dist[i]),0.,1.))
 	func pose(s:float)->Transform3D:
-		var h:=(point(s+1.08)-point(s-1.08)).normalized()
-		return Transform3D(Basis.looking_at(h,Vector3.UP),point(s))
+		# Braking scans intentionally look beyond either terminus. Clamp the
+		# observation station before sampling the tangent, not after: beyond
+		# the terminus both previous samples otherwise become the same point.
+		var t:=clampf(s,0.,limit_m)
+		var h:=point(t+1.08)-point(t-1.08)
+		if h.length_squared()<.000001:
+			var i:=_index(t);h=pts[i+1]-pts[i]
+		return Transform3D(Basis.looking_at(h.normalized(),Vector3.UP),point(t))
 	func cap(s:float)->float:return speed[_index(s)]
 	func estimate(age_seconds:float)->float:
 		var t:=clampf(age_seconds,0.,seconds)
