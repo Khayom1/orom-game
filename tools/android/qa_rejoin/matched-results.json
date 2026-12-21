@@ -1,0 +1,83 @@
+{
+  "kind": "ordinary local LAN two-process title-menu rejoin; diagnostic native Linux only",
+  "engine": "Godot 4.6.3 official Linux",
+  "unchanged_rejoin_timeout_s": 85,
+  "gates": {
+    "direct-37d": {
+      "source": "37d9b1f066dd8bebf18926b8e6695375bd69a38b",
+      "qa_zip_sha256": "5ae66c487c236d1aa3a074b8d8c835208399267ea985593414feb259a4a0e6a3",
+      "observer_sha256": "9131dbba56da6deef7bf9519bffd782d032477f330fa97b490d18855f987ad31",
+      "native_seconds": 59.186,
+      "largest_external_monitor_interval_s": 0.661,
+      "host_gate": [
+        "18",
+        "18"
+      ],
+      "guest_gate": [
+        "25",
+        "25"
+      ],
+      "diagnostics": [],
+      "guest_rejoins": [
+        {
+          "join_to_observed_mounted_ms": 8138,
+          "join_to_fresh_pose_and_car_ms": 9010,
+          "finished_shells": 279,
+          "complete_cells": 128,
+          "exterior_stage_ms": 3385,
+          "max_adjacent_cell_emission_gap_ms": 225,
+          "max_observed_frame_gap_at_exteriors_ms": 254
+        },
+        {
+          "join_to_observed_mounted_ms": 13940,
+          "join_to_fresh_pose_and_car_ms": 14585,
+          "finished_shells": 279,
+          "complete_cells": 128,
+          "exterior_stage_ms": 5326,
+          "max_adjacent_cell_emission_gap_ms": 460,
+          "max_observed_frame_gap_at_exteriors_ms": 725
+        }
+      ]
+    },
+    "direct-51d": {
+      "source": "51d99b4bae063a93053cb91faea991d73a6572d7",
+      "qa_zip_sha256": "8cab84db16fb245046e577174e5113f8a0a71636a533e69061f6113ed4d4715f",
+      "observer_sha256": "9131dbba56da6deef7bf9519bffd782d032477f330fa97b490d18855f987ad31",
+      "native_seconds": 63.458,
+      "largest_external_monitor_interval_s": 1.206,
+      "host_gate": [
+        "18",
+        "18"
+      ],
+      "guest_gate": [
+        "25",
+        "25"
+      ],
+      "diagnostics": [],
+      "guest_rejoins": [
+        {
+          "join_to_observed_mounted_ms": 11453,
+          "join_to_fresh_pose_and_car_ms": 12320,
+          "finished_shells": 279,
+          "complete_cells": 128,
+          "exterior_stage_ms": 3184,
+          "max_adjacent_cell_emission_gap_ms": 100,
+          "max_observed_frame_gap_at_exteriors_ms": 298
+        },
+        {
+          "join_to_observed_mounted_ms": 21765,
+          "join_to_fresh_pose_and_car_ms": 22370,
+          "finished_shells": 279,
+          "complete_cells": 128,
+          "exterior_stage_ms": 7325,
+          "max_adjacent_cell_emission_gap_ms": 1354,
+          "max_observed_frame_gap_at_exteriors_ms": 1411
+        }
+      ]
+    }
+  },
+  "adverse_history": [
+    "51d first uninstrumented gate: host 8/9 and guest 12/13; guest entered exteriors during second world but never logged foliage, mount, or peer readiness before fixture timeout. Guest shutdown during partial world had ObjectDB/resources/allocator warnings. No per-cell observer was present in that earlier run.",
+    "These ordinary green runs do not reverse either the intermittent earlier ordinary failure or the separate sustained two-client soak failures. Do not use these results to infer Internet reachability, Android device FPS/thermal behavior, release readiness, or a guaranteed cause."
+  ]
+}
