@@ -246,7 +246,8 @@ func _physics_process(dt:float)->void:
 			for at:Vector3 in path:
 				if free_at(at):feet=at;break
 			if not feet.is_finite():continue
-			var a:=Actor.new();a.setup(p,d.site,d.activity,path,pool)
+			var appearance:=Pool.work_presentation(p,d.site,d.activity)
+			var a:=Actor.new();a.setup(appearance,d.site,d.activity,path,pool)
 			a.position=to_local(feet+Vector3.UP*.035);add_child(a);walkers[id]=a;a.update_art(false)
 			if d.activity=="teach" and d.site=="y_school" and village_school.bound:a.rest_look=village_school.teacher_look(int(p.rank))
 			elif d.activity=="teach" and d.site=="panj_school" and is_instance_valid(classroom):a.rest_look=classroom.school.to_global(Vector3(-2.,.8,0))

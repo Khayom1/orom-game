@@ -8,12 +8,32 @@ var source:={}
 var near_clock:={}
 const Fabric:=preload("res://game/people/school_fabric.gdshader")
 const Hair:=preload("res://game/people/school_hair.gdshader")
+# Original color directions for existing Panj shifts; not a real hospital's
+# official uniform. Profiles describe a garment, never replace a person.
+const PANJ_CLINIC_FABRIC:={
+	"shirin":["health_service",Color("#5897a8")],
+	"p015_n02":["health_service",Color("#547c95")],
+	"p039_n02":["health_service",Color("#42968a")],
+	"p016_n02":["clinic_admin",Color("#bc9972")],
+	"p037_n03":["clinic_admin",Color("#a88a70")],
+}
+const CLINIC_DYE_KEY:="_panj_clinic_fabric"
+static func work_presentation(row:Dictionary,site:String,activity:String)->Dictionary:
+	if site!="panj_hospital" or row.category!="adult" or row.own_art:return row
+	var detail:Array=PANJ_CLINIC_FABRIC.get(row.id,[])
+	if detail.is_empty() or row.role!=detail[0]:return row
+	if activity!=row.role and not (row.id=="p015_n02" and activity=="night_round"):return row
+	# Cosmetic copy consumed only by this native actor. The director still
+	# owns the original ID and timetable. Keep work clothes as they leave.
+	var presentation:=row.duplicate()
+	presentation[CLINIC_DYE_KEY]=detail[1]
+	return presentation
 static func style(p:Dictionary)->Color:
 	if p.own_art:return Color(0,0,0,0)
 	var h:=String(p.id).hash()
 	var cloth_seed:=h^(h>>11)^(h>>19)
 	return Color(float(1+posmod(cloth_seed,9))/10.,float(posmod(h>>4,100))/99.,float(posmod(h>>10,100))/99.,float(posmod(h>>16,100))/99.)
-static func authored_variant(mat:BaseMaterial3D,near_instance:bool,traits:Color,waist:float,head_top:float)->Material:
+static func authored_variant(mat:BaseMaterial3D,near_instance:bool,traits:Color,waist:float,head_top:float,work_dye:Color=Color.TRANSPARENT)->Material:
 	if not mat or not mat.albedo_texture:return mat
 	var hair:bool="hairstyle" in mat.resource_name.to_lower()
 	# Only the opaque cloth and alpha-cut hairstyle are replaced. Keep true
@@ -28,6 +48,8 @@ static func authored_variant(mat:BaseMaterial3D,near_instance:bool,traits:Color,
 	if hair:v.set_shader_parameter(&"alpha_cut",mat.alpha_scissor_threshold);v.set_shader_parameter(&"crown_y",head_top)
 	else:
 		v.set_shader_parameter(&"waist",waist);v.set_shader_parameter(&"shirt_band",.14)
+		if work_dye.a>.99:
+			v.set_shader_parameter(&"work_dye",work_dye)
 		var channel:=[Vector4(1,0,0,0),Vector4(0,1,0,0),Vector4(0,0,1,0),Vector4(0,0,0,1),Vector4(.333,.333,.333,0)]
 		if mat.normal_enabled and mat.normal_texture:
 			v.set_shader_parameter(&"has_normal",true);v.set_shader_parameter(&"normals",mat.normal_texture);v.set_shader_parameter(&"normal_strength",mat.normal_scale)
@@ -106,10 +128,11 @@ static func _clothes(mat:BaseMaterial3D)->bool:
 static func tint(mesh:MeshInstance3D,person:Dictionary)->void:
 	if bool(person.own_art):return
 	var tr:=style(person);var height:=mesh.get_aabb().size.y
+	var work_dye:Color=person.get(CLINIC_DYE_KEY,Color.TRANSPARENT)
 	for j in mesh.mesh.get_surface_count():
 		var mat:=mesh.mesh.surface_get_material(j) as BaseMaterial3D
 		if mat:
-			var rendered:=authored_variant(mat,true,tr,height*.48,mesh.get_aabb().end.y)
+			var rendered:=authored_variant(mat,true,tr,height*.48,mesh.get_aabb().end.y,work_dye)
 			if rendered!=mat:mesh.set_surface_override_material(j,rendered)
 static func adult_scale(person:Dictionary)->float:
 	if person.own_art:return 1.

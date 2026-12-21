@@ -1,0 +1,77 @@
+{
+  "base": "8b330dbbdcbcbd15162cc30579092229ec234bd2",
+  "work_scope": "Named on-duty Panj hospital only. Existing stock market frame unchanged. No figure added or removed.",
+  "market_reference_solo_png_sha256": "8424e4ba2d8f7576b1215ff746fdbb7d4845b9d9dc608aa8cdcc4f126eee8ef4",
+  "clinic_shader_only_not_real_uniform": true,
+  "roster_unchanged_rows": 159,
+  "roster_sha256": "86ee23800d9c2552a11184480a8c8dcaf8654083f9bc9a331639933502bf171a",
+  "original_market_visible_palette_ids": {
+    "p022_n01": {
+      "palette_slot": 8,
+      "has_small_stripes": true
+    },
+    "bog_rustam": {
+      "palette_slot": 3,
+      "has_small_stripes": false
+    },
+    "p040_n01": {
+      "palette_slot": 9,
+      "has_small_stripes": true
+    }
+  },
+  "clinic_profiles": [
+    {
+      "id": "shirin",
+      "role": "health_service",
+      "art": "F01M01",
+      "original_hashed_style": {
+        "palette_slot": 1,
+        "has_small_stripes": false
+      },
+      "authored_srgb_chip": "5897a8"
+    },
+    {
+      "id": "p015_n02",
+      "role": "health_service",
+      "art": "F01M02",
+      "original_hashed_style": {
+        "palette_slot": 1,
+        "has_small_stripes": true
+      },
+      "authored_srgb_chip": "547c95"
+    },
+    {
+      "id": "p039_n02",
+      "role": "health_service",
+      "art": "F01M02",
+      "original_hashed_style": {
+        "palette_slot": 5,
+        "has_small_stripes": true
+      },
+      "authored_srgb_chip": "42968a"
+    },
+    {
+      "id": "p016_n02",
+      "role": "clinic_admin",
+      "art": "F01M01",
+      "original_hashed_style": {
+        "palette_slot": 3,
+        "has_small_stripes": true
+      },
+      "authored_srgb_chip": "bc9972"
+    },
+    {
+      "id": "p037_n03",
+      "role": "clinic_admin",
+      "art": "F01M01",
+      "original_hashed_style": {
+        "palette_slot": 6,
+        "has_small_stripes": false
+      },
+      "authored_srgb_chip": "a88a70"
+    }
+  ],
+  "min_interrole_delta_e76_srgb_chip_only": 40.04243524415689,
+  "perceptual_limit": "Simple sRGB chip math before real material and lighting. Not an in-game observation or FPS proof.",
+  "unchanged_disk_resources": true
+}

@@ -15,6 +15,9 @@ uniform bool has_rough=false;
 uniform sampler2D roughmap : hint_default_white,filter_linear_mipmap;
 uniform vec4 rough_channel=vec4(1.,0.,0.,0.);
 uniform vec4 actor_style=vec4(0.);
+// One original reserved garment tint for an on-duty named Panj clinician or
+// desk worker. Other cloth keeps exactly its previous hashed style.
+uniform vec4 work_dye : source_color=vec4(0.);
 uniform bool individual=false;
 uniform float waist=.08;
 uniform float shirt_band=.15;
@@ -41,7 +44,7 @@ void fragment(){
 	vec3 original=texture(cloth,UV).rgb*surface_color.rgb;
 	float slot=floor(style.r*10.+.5);
 	float l=dot(original,vec3(.27,.58,.15));
-	vec3 dyed=dye(slot)*pow(max(l,.0001),.70)*1.47;
+	vec3 dyed=mix(dye(slot),work_dye.rgb,step(.99,work_dye.a))*pow(max(l,.0001),.70)*1.47;
 	// Miniature stripe whose average converges to the base color with distance.
 	float lines=local_weave.y*38.+style.b*6.;
 	float edge=abs(fract(lines)-.5);
