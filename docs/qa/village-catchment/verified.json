@@ -1,0 +1,116 @@
+{
+  "observed_on": "2026-12-21",
+  "game_source_commit": "37d9b1f066dd8bebf18926b8e6695375bd69a38b",
+  "sole_parent": "80ef1df2712631eec31e283a66966926c00de37d",
+  "source_tree": "738c83e2a133e713c9ee3e4142be7c470bf915e3",
+  "environment": "Godot 4.6.3; Linux desktop running an exact Android-preset native pack. Headless native Jolt physics except the explicitly labelled real first-person screenshot; no physical handset.",
+  "package": {
+    "pck_sha256": "c336e9699def547035037fd6c81ed4ed353b1499a8e3bdbd50c1cb2d572ce486",
+    "pck_bytes": 106931196,
+    "qa_replay_sha256": "5ae66c487c236d1aa3a074b8d8c835208399267ea985593414feb259a4a0e6a3",
+    "qa_replay_byte_preserved_game_entries": 1266,
+    "old_export_selections": 591,
+    "retained_original_selections": 591,
+    "new_selection_count": 594,
+    "added": [
+      "game/people/village_classroom.gd",
+      "game/people/village_home_verge.gd",
+      "game/people/village_passage.gd"
+    ],
+    "native_resource_gate": [
+      "PCK_DEPENDENCIES 196/196"
+    ],
+    "literal_compile_closure": {
+      "compiled_import_targets": 492,
+      "distinct_targets": 300,
+      "literal_bindings": 451,
+      "missing": [],
+      "pck_sha256": "c336e9699def547035037fd6c81ed4ed353b1499a8e3bdbd50c1cb2d572ce486",
+      "remap_import_descriptors": 492,
+      "scope": "Literal GDScript preload and path-based extends only; not dynamic load, UID, shader, or runtime acceptance.",
+      "scripts_scanned": 206,
+      "source_commit": "37d9b1f066dd8bebf18926b8e6695375bd69a38b",
+      "uid_references_not_file_verified": []
+    }
+  },
+  "in_world": {
+    "notes": "Native Solo from ordinary title. Two in-game time seeks; one observer at the school; no NPC positions injected. 21 original identities walked through the building in both directions. The through-traffic observer reports only rows actually resident and zero does not imply a real car encounter at every crossing. Last curb passage is not a journey to a home.",
+    "observations": [
+      "STOCK_SHARED_TRAFFIC peak=1 unique_during_crossings=[6] observations=808 overlap=0 curb_holds=12 sampled=38",
+      "VILLAGE_STOCK_ROUTES articulated=21 maxnear=2 crossed_RB08=21 bothdirs IDs=21 distinct, threshold in/out 21/21 cap=7 max_delta=0.02097026258707 vertical=0.00999999046326",
+      "PEOPLE_NATIVE 12/12"
+    ],
+    "runtime_messages": []
+  },
+  "existing_actors_and_teachers": {
+    "checks": [
+      "VILLAGE_CAMPUS_NEAR 11+10 source IDs; staff=2 unique=21 total visual nodes/furniture unchanged",
+      "PEOPLE_NATIVE 78/78"
+    ],
+    "runtime_messages": [
+      "ERROR: unimplemented base type encountered in renderer scene cull",
+      "ERROR: 1 RID allocations of type 'N13RendererDummy9DummyMeshE' were leaked at exit."
+    ],
+    "note": "The baseline headless renderer occasionally reports a scene-cull/DummyMesh error while loading exterior pages. The original trace points at district_shell_pages.gd:93; this passing identity/seat count does not erase the error."
+  },
+  "genuine_civilian_car_compound_fixture": {
+    "scope": "Two production car controllers and their packaged Opel/Corolla collision hulls on a synthetic straight strip native simulation; no injected game traversal",
+    "observations": [
+      "PACKAGED_PEDESTRIAN_CAR opel_astra_g distance=108.134411111114 approach=249 crossing=53 release=241 unsafe=0 casts=244",
+      "PACKAGED_PEDESTRIAN_CAR toyota_corolla_s_2012 distance=108.134411111114 approach=249 crossing=53 release=241 unsafe=0 casts=244",
+      "PACKAGED_SCHOOL_CAR 8/8"
+    ]
+  },
+  "passive_views": {
+    "scope": "Independent classroom components using the same clock, not two network clients",
+    "summary": [
+      "SHARED_SCHOOL_NATIVE 26/26"
+    ]
+  },
+  "additional_curb_component": [
+    "VILLAGE_CURB_TRAFFIC 18/18"
+  ],
+  "older_sibling_observed_gate": {
+    "source": "478083d4a9cf4d567f73759cee5d8ef65721b6ff",
+    "observations": [
+      "VILLAGE_STOCK_ROUTES articulated=21 maxnear=2 crossed_RB08=21 bothdirs IDs=21 distinct, threshold in/out 21/21 cap=7 max_delta=0.02098476327956 vertical=0.00999999046326",
+      "PEOPLE_NATIVE 10/10"
+    ],
+    "runtime_messages": []
+  },
+  "screenshot": {
+    "source_commit": "478083d4a9cf4d567f73759cee5d8ef65721b6ff",
+    "exact_android_preset_game_pck": "d9a2d830432da5cf4920896b688c95ef798325b35b9341d57d10884f1bf449d9",
+    "scene": "Normal native Solo. Younger students in one of the two rooms of the existing village school; original player camera. No staging of pupils or room assets.",
+    "photo_grade": "Desktop llvmpipe OpenGL compatibility; in-game High. Not evidence from an Android phone or a performance/quality equivalence.",
+    "resolution_px": [
+      960,
+      540
+    ],
+    "file": "rural-lesson.webp",
+    "original_png_sha256": "fe9a14d5b22aac5d9d34933e3b7fddb25dac260b3dfa04ae563fe22f92450f6d",
+    "published_lossless_webp_sha256": "b1d86480056a7e24a511b6977aac7568e1e652fb8b37ae14fce3d99bcb557d0c",
+    "webp_bytes": 183086,
+    "runtime_summary": [
+      "RURAL_FRAME_21 0 (960, 540) viewer=(-168.9463, 2.02101, 335.9772) eye=[X: (0.974588, -0.0, -0.224005), Y: (-0.026988, 0.992716, -0.117418), Z: (0.222373, 0.12048, 0.967489), O: (-168.9463, 3.57101, 335.9772)] seats=21 close=2 quality=2 draws=537 prims=507510"
+    ]
+  },
+  "outside_scope": [
+    "Phone FPS, heat and real carrier connectivity",
+    "Physical multiplayer replication of street walking",
+    "Validated return to an individual family house",
+    "AAA/GTA comparison score",
+    "Real school records or surveyed crosswalk"
+  ],
+  "headless_page_loader_followup": {
+    "scope": "Independent QA-only overlay of 2 staging-equivalent renderer/page reader scripts. Not a production build.",
+    "diagnostic_QA_zip_sha256": "e9d12976cad9945ccc124d1fc081d122b06fa22ac84d640a0de8c0c05a2556ba",
+    "first_unmodified_school_report": "78/78, one scene cull error and one DummyMesh RID exit message",
+    "unmodified_repeat": "78/78, zero engine/script warnings/errors",
+    "staging_candidate_runs": [
+      "78/78, zero engine/script warnings/errors",
+      "78/78, zero engine/script warnings/errors"
+    ],
+    "no_causality_claim": "An intermittent baseline failure is not cleared by a clean control or two clean staged trials."
+  }
+}
