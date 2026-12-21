@@ -1,0 +1,82 @@
+{
+  "scope": "private Android-profile Godot 4.6.3 native resources, replayed in stock Solo under Linux headless, not an APK or a phone/graphics grade",
+  "tracked_runtime_commit": "89c35ad9611575fab76089ebf1fd1880cfa514b8",
+  "native_package_source_identity": "9ed95ad78675765f94f497e55be7daef5f324f88",
+  "native_qa_only_note": "The first independent QA script parse failed before game launch; explicit integer annotations repaired the harness. All package source and native archive bytes were unchanged for the successful replay.",
+  "native_log_sha256": "9aa162eb48da60e7a4f92f5a03ffedf80db565bb02a827a1ae404d465278c187",
+  "pack_closure": {
+    "selection_count": 617,
+    "previous_resources_all_preserved": 1330,
+    "added_size_bytes": 18424,
+    "base_sha256": "3ac95be1e576cda4e2390ac9ac9917248bfacbf5ea6c1af309cb4687768a9071",
+    "candidate_sha256": "2bdb6b346a59927a0396d716a5e8a9327f5df7bfad5cc55cefdc509aebae7779",
+    "parent_commit": "8b330dbbdcbcbd15162cc30579092229ec234bd2",
+    "candidate_commit": "9ed95ad78675765f94f497e55be7daef5f324f88",
+    "base_bytes": 111188024,
+    "candidate_bytes": 111206448,
+    "base_entries": 1330,
+    "candidate_entries": 1337,
+    "added": [
+      ".godot/exported/133200997/export-dfac509ea98d7a6cf7be63f0d4317ad6-house.scn",
+      "assets/panj_housing/H23/geometry.gd.remap",
+      "assets/panj_housing/H23/geometry.gdc",
+      "assets/panj_housing/H23/house.tscn.remap",
+      "world/dehbaland_p023/placement.gd.remap",
+      "world/dehbaland_p023/placement.gdc",
+      "world/dehbaland_p023/site.json"
+    ],
+    "changed_existing": [
+      ".godot/uid_cache.bin",
+      "assets/build_info.json",
+      "game/yozgand/yozgand_real.gdc"
+    ],
+    "missing": [],
+    "compiled_house": ".godot/exported/133200997/export-dfac509ea98d7a6cf7be63f0d4317ad6-house.scn"
+  },
+  "native_checks": {
+    "passed": 18,
+    "total": 18,
+    "runtime_renderer_errors": 0,
+    "addresses": [
+      147
+    ],
+    "colliders": 45,
+    "fixed_spawn_count": 1,
+    "grounded": 1553,
+    "linked_people": 3,
+    "metres": 100.059202994104,
+    "new_households": 0,
+    "peak_step_m": 0.0797467976808548,
+    "room_routes": 6,
+    "surfaces_triangles": 2150,
+    "ticks": 1553,
+    "waypoints": 45
+  },
+  "preserved": "6 previously staged Debland houses, 20 Yozgand houses, four cars, original roster/school/scheduler/chart files; no new occupant registration",
+  "recovery_source": {
+    "archival_draft": "2633f814ec88127775fd2a856e8a5fa15f54464a",
+    "historical_binding_with_native_12_of_12": "7de8fdde1c7f80f6a9ca4177cd9a01a1ff213444",
+    "procedural_geometry_blob": "39d5387244ea1eea582305d71ae207cd79af45bb"
+  },
+  "house_plan_audit": {
+    "tip_count": 475,
+    "unique_tip_commits": 470,
+    "paths_screened": 499551,
+    "other_remaining_native_layouts_found": 0,
+    "other_existing_fictional_plans": 13,
+    "real_household_claim": false
+  },
+  "chart_scope": {
+    "existing_fictional_labels": [
+      141,
+      142,
+      143,
+      144,
+      145,
+      146
+    ],
+    "new_chart_label_for_147": false,
+    "placed_game_gate_plate": "147",
+    "walk_test_is_not_an_added_route_or_map_navigation_feature": true
+  }
+}
