@@ -1,0 +1,246 @@
+{
+  "host": [
+    {
+      "engine_sample_gap_ms": 55836,
+      "observed_wall_end_ms": 747658,
+      "observed_interval_ms": 55926,
+      "prior_game_minute": 1087,
+      "prior_seats": 0,
+      "endpoint_phase": "playing",
+      "main_running_ms_delta": 24475,
+      "main_runnable_wait_ms_delta": 31007,
+      "main_dispatches_delta": 444,
+      "all_cpu_ms_delta": 35560,
+      "kernel_samples": 11,
+      "native_main_states": {
+        "R": 11,
+        "S": 0,
+        "D": 0,
+        "T": 0
+      },
+      "rss_mb_max": 502.2,
+      "aggregate_load1_range": [
+        6.66,
+        9.13
+      ]
+    },
+    {
+      "engine_sample_gap_ms": 31033,
+      "observed_wall_end_ms": 681183,
+      "observed_interval_ms": 31011,
+      "prior_game_minute": 1087,
+      "prior_seats": 0,
+      "endpoint_phase": "playing",
+      "main_running_ms_delta": 12380,
+      "main_runnable_wait_ms_delta": 17955,
+      "main_dispatches_delta": 559,
+      "all_cpu_ms_delta": 19600,
+      "kernel_samples": 6,
+      "native_main_states": {
+        "R": 6,
+        "S": 0,
+        "D": 0,
+        "T": 0
+      },
+      "rss_mb_max": 502.2,
+      "aggregate_load1_range": [
+        7.15,
+        8.92
+      ]
+    },
+    {
+      "engine_sample_gap_ms": 17452,
+      "observed_wall_end_ms": 214692,
+      "observed_interval_ms": 17213,
+      "prior_game_minute": 634,
+      "prior_seats": 24,
+      "endpoint_phase": "playing",
+      "main_running_ms_delta": 12250,
+      "main_runnable_wait_ms_delta": 4921,
+      "main_dispatches_delta": 147,
+      "all_cpu_ms_delta": 17630,
+      "kernel_samples": 8,
+      "native_main_states": {
+        "R": 8,
+        "S": 0,
+        "D": 0,
+        "T": 0
+      },
+      "rss_mb_max": 498.3,
+      "aggregate_load1_range": [
+        8.58,
+        9.33
+      ]
+    },
+    {
+      "engine_sample_gap_ms": 13154,
+      "observed_wall_end_ms": 779327,
+      "observed_interval_ms": 13519,
+      "prior_game_minute": 1087,
+      "prior_seats": 0,
+      "endpoint_phase": "playing",
+      "main_running_ms_delta": 10971,
+      "main_runnable_wait_ms_delta": 1771,
+      "main_dispatches_delta": 327,
+      "all_cpu_ms_delta": 14850,
+      "kernel_samples": 8,
+      "native_main_states": {
+        "R": 8,
+        "S": 0,
+        "D": 0,
+        "T": 0
+      },
+      "rss_mb_max": 502.2,
+      "aggregate_load1_range": [
+        6.67,
+        7.44
+      ]
+    },
+    {
+      "engine_sample_gap_ms": 5435,
+      "observed_wall_end_ms": 785115,
+      "observed_interval_ms": 5788,
+      "prior_game_minute": 1087,
+      "prior_seats": 0,
+      "endpoint_phase": "playing",
+      "main_running_ms_delta": 5142,
+      "main_runnable_wait_ms_delta": 562,
+      "main_dispatches_delta": 372,
+      "all_cpu_ms_delta": 6450,
+      "kernel_samples": 6,
+      "native_main_states": {
+        "R": 6,
+        "S": 0,
+        "D": 0,
+        "T": 0
+      },
+      "rss_mb_max": 502.2,
+      "aggregate_load1_range": [
+        7.23,
+        7.25
+      ]
+    }
+  ],
+  "guest": [
+    {
+      "engine_sample_gap_ms": 22680,
+      "observed_wall_end_ms": 681183,
+      "observed_interval_ms": 22867,
+      "prior_game_minute": 1085,
+      "prior_seats": 0,
+      "endpoint_phase": "idle",
+      "main_running_ms_delta": 9576,
+      "main_runnable_wait_ms_delta": 12823,
+      "main_dispatches_delta": 191,
+      "all_cpu_ms_delta": 15960,
+      "kernel_samples": 4,
+      "native_main_states": {
+        "R": 3,
+        "S": 1,
+        "D": 0,
+        "T": 0
+      },
+      "rss_mb_max": 501.1,
+      "aggregate_load1_range": [
+        7.61,
+        8.92
+      ]
+    },
+    {
+      "engine_sample_gap_ms": 20392,
+      "observed_wall_end_ms": 712099,
+      "observed_interval_ms": 20367,
+      "prior_game_minute": 1085,
+      "prior_seats": 0,
+      "endpoint_phase": "idle",
+      "main_running_ms_delta": 9923,
+      "main_runnable_wait_ms_delta": 16830,
+      "main_dispatches_delta": 150,
+      "all_cpu_ms_delta": 12620,
+      "kernel_samples": 5,
+      "native_main_states": {
+        "R": 5,
+        "S": 0,
+        "D": 0,
+        "T": 0
+      },
+      "rss_mb_max": 492.4,
+      "aggregate_load1_range": [
+        7.24,
+        9.13
+      ]
+    },
+    {
+      "engine_sample_gap_ms": 17733,
+      "observed_wall_end_ms": 214692,
+      "observed_interval_ms": 17213,
+      "prior_game_minute": 634,
+      "prior_seats": 24,
+      "endpoint_phase": "playing",
+      "main_running_ms_delta": 11170,
+      "main_runnable_wait_ms_delta": 5612,
+      "main_dispatches_delta": 190,
+      "all_cpu_ms_delta": 17450,
+      "kernel_samples": 8,
+      "native_main_states": {
+        "R": 8,
+        "S": 0,
+        "D": 0,
+        "T": 0
+      },
+      "rss_mb_max": 498.8,
+      "aggregate_load1_range": [
+        8.58,
+        9.33
+      ]
+    },
+    {
+      "engine_sample_gap_ms": 17516,
+      "observed_wall_end_ms": 837175,
+      "observed_interval_ms": 17853,
+      "prior_game_minute": 1085,
+      "prior_seats": 0,
+      "endpoint_phase": "idle",
+      "main_running_ms_delta": 10685,
+      "main_runnable_wait_ms_delta": 25286,
+      "main_dispatches_delta": 202,
+      "all_cpu_ms_delta": 15490,
+      "kernel_samples": 2,
+      "native_main_states": {
+        "R": 1,
+        "S": 1,
+        "D": 0,
+        "T": 0
+      },
+      "rss_mb_max": 492.4,
+      "aggregate_load1_range": [
+        8.9,
+        11.06
+      ]
+    },
+    {
+      "engine_sample_gap_ms": 16277,
+      "observed_wall_end_ms": 730977,
+      "observed_interval_ms": 18878,
+      "prior_game_minute": 1085,
+      "prior_seats": 0,
+      "endpoint_phase": "idle",
+      "main_running_ms_delta": 8310,
+      "main_runnable_wait_ms_delta": 3459,
+      "main_dispatches_delta": 103,
+      "all_cpu_ms_delta": 8850,
+      "kernel_samples": 6,
+      "native_main_states": {
+        "R": 6,
+        "S": 0,
+        "D": 0,
+        "T": 0
+      },
+      "rss_mb_max": 492.4,
+      "aggregate_load1_range": [
+        6.66,
+        7.62
+      ]
+    }
+  ]
+}

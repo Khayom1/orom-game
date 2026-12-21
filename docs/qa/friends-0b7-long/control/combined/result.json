@@ -1,0 +1,73 @@
+{
+  "launcher_max_gap_s": 20.202,
+  "launcher_steps": 2483,
+  "launcher_gaps_ge_3s": 12,
+  "roles": {
+    "host": {
+      "exit": 1,
+      "verdict": [
+        "8/10"
+      ],
+      "measure": {
+        "afternoon": 176,
+        "car_snapshots": 472,
+        "first_loss_ms": 629143,
+        "from": 489.819,
+        "light_modes": [
+          0,
+          2,
+          1
+        ],
+        "longest_observation_gap_ms": 55836,
+        "lost": 45,
+        "max_close_civic": 1,
+        "max_consecutive_lost_samples": 45,
+        "max_nodes": 6783,
+        "morning": 160,
+        "night": 0,
+        "player_snapshots": 3134,
+        "samples": 528,
+        "shift_gap": 13,
+        "to": 1294.082,
+        "wall_seconds": 804.263
+      },
+      "errors": [
+        "FAIL host stable honest 13-minute native two-player session",
+        "FAIL host normal clock crossed morning, shift turnover, afternoon, sunset and night"
+      ]
+    },
+    "guest": {
+      "exit": 1,
+      "verdict": [
+        "6/9"
+      ],
+      "measure": {
+        "afternoon": 175,
+        "car_snapshots": 0,
+        "first_loss_ms": 162159,
+        "from": 489.9473,
+        "light_modes": [
+          0,
+          1
+        ],
+        "longest_observation_gap_ms": 22680,
+        "lost": 82,
+        "max_close_civic": 1,
+        "max_consecutive_lost_samples": 79,
+        "max_nodes": 6824,
+        "morning": 161,
+        "night": 0,
+        "player_snapshots": 0,
+        "samples": 566,
+        "shift_gap": 15,
+        "to": -1.0,
+        "wall_seconds": 803.621
+      },
+      "errors": [
+        "FAIL guest stable honest 13-minute native two-player session",
+        "FAIL guest normal clock crossed morning, shift turnover, afternoon, sunset and night",
+        "FAIL guest municipal crowd budget and supported real player preserved"
+      ]
+    }
+  }
+}

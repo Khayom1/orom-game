@@ -1,0 +1,69 @@
+{
+  "launcher_max_gap_s": 8.399,
+  "launcher_steps": 2808,
+  "launcher_gaps_ge_3s": 2,
+  "roles": {
+    "host": {
+      "exit": 0,
+      "verdict": [
+        "10/10"
+      ],
+      "measure": {
+        "afternoon": 160,
+        "car_snapshots": 629,
+        "first_loss_ms": -1,
+        "from": 481.373,
+        "light_modes": [
+          0,
+          2,
+          1
+        ],
+        "longest_observation_gap_ms": 13749,
+        "lost": 0,
+        "max_close_civic": 1,
+        "max_consecutive_lost_samples": 0,
+        "max_nodes": 6769,
+        "morning": 173,
+        "night": 66,
+        "player_snapshots": 4432,
+        "samples": 660,
+        "shift_gap": 17,
+        "to": 1271.936,
+        "wall_seconds": 790.563
+      },
+      "errors": []
+    },
+    "guest": {
+      "exit": 1,
+      "verdict": [
+        "8/9"
+      ],
+      "measure": {
+        "afternoon": 161,
+        "car_snapshots": 632,
+        "first_loss_ms": 499322,
+        "from": 481.09592,
+        "light_modes": [
+          0,
+          1,
+          2
+        ],
+        "longest_observation_gap_ms": 11340,
+        "lost": 3,
+        "max_close_civic": 1,
+        "max_consecutive_lost_samples": 3,
+        "max_nodes": 6774,
+        "morning": 173,
+        "night": 66,
+        "player_snapshots": 4974,
+        "samples": 654,
+        "shift_gap": 17,
+        "to": 1271.70793066559,
+        "wall_seconds": 790.68
+      },
+      "errors": [
+        "FAIL guest stable honest 13-minute native two-player session"
+      ]
+    }
+  }
+}
