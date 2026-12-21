@@ -1,0 +1,208 @@
+{
+  "scope": "Original Godot 4.6.3/Jolt native desktop stock Solo, existing 3ff plus optional six-house source stage. No phone, no physical performance test and no assertion of resident presence.",
+  "rejected_first_lifecycle": {
+    "checks": 23,
+    "failed": 1,
+    "loads": 972,
+    "drops": 0,
+    "peak_near": 6
+  },
+  "cause_and_correction": "JSON numeric values are floating point; mixed float and integer Dictionary keys caused repeated instantiation. Normalize runtime address keys to int at every boundary and guard installation by existing identity. Reject any residual scene child or excess load count.",
+  "corrected": {
+    "checks": 24,
+    "drops": 7,
+    "errors": {},
+    "failed": 0,
+    "loads": 7,
+    "peak_near": 6,
+    "records": [
+      {
+        "address": 141.0,
+        "gate_error_m": 6.103515625e-05,
+        "go": {
+          "distance_from_last_target": 0.150587722659111,
+          "grounded": 222,
+          "passed": 5,
+          "stop": [
+            -198.279708862305,
+            1.31882667541504,
+            502.643218994141
+          ],
+          "targets": 5,
+          "ticks": 222,
+          "worst_step": 0.0793482065200806
+        },
+        "return": {
+          "distance_from_last_target": 0.13964532315731,
+          "grounded": 251,
+          "passed": 5,
+          "stop": [
+            -205.899597167969,
+            1.26879262924194,
+            488.440765380859
+          ],
+          "targets": 5,
+          "ticks": 251,
+          "worst_step": 0.0814885348081589
+        },
+        "visitors": 4.0
+      },
+      {
+        "address": 142.0,
+        "gate_error_m": 6.103515625e-05,
+        "go": {
+          "distance_from_last_target": 0.147681504487991,
+          "grounded": 257,
+          "passed": 5,
+          "stop": [
+            -278.439361572266,
+            0.874232411384583,
+            493.417266845703
+          ],
+          "targets": 5,
+          "ticks": 257,
+          "worst_step": 0.0857039541006088
+        },
+        "return": {
+          "distance_from_last_target": 0.156467914581299,
+          "grounded": 290,
+          "passed": 5,
+          "stop": [
+            -271.241851806641,
+            0.824140667915344,
+            510.883422851562
+          ],
+          "targets": 5,
+          "ticks": 290,
+          "worst_step": 0.0860222652554512
+        },
+        "visitors": 3.0
+      },
+      {
+        "address": 143.0,
+        "gate_error_m": 0.0,
+        "go": {
+          "distance_from_last_target": 0.159060582518578,
+          "grounded": 270,
+          "passed": 5,
+          "stop": [
+            -336.376434326172,
+            0.999115884304047,
+            515.5146484375
+          ],
+          "targets": 5,
+          "ticks": 270,
+          "worst_step": 0.0791329368948936
+        },
+        "return": {
+          "distance_from_last_target": 0.155014351010323,
+          "grounded": 300,
+          "passed": 5,
+          "stop": [
+            -330.673614501953,
+            1.15037143230438,
+            534.620056152344
+          ],
+          "targets": 5,
+          "ticks": 300,
+          "worst_step": 0.0789165794849396
+        },
+        "visitors": 5.0
+      },
+      {
+        "address": 144.0,
+        "gate_error_m": 3.0517578125e-05,
+        "go": {
+          "distance_from_last_target": 0.155892878770828,
+          "grounded": 238,
+          "passed": 5,
+          "stop": [
+            -257.267547607422,
+            0.875583291053772,
+            526.921081542969
+          ],
+          "targets": 5,
+          "ticks": 238,
+          "worst_step": 0.0786085277795792
+        },
+        "return": {
+          "distance_from_last_target": 0.153133124113083,
+          "grounded": 266,
+          "passed": 5,
+          "stop": [
+            -267.156921386719,
+            0.811060309410095,
+            513.008850097656
+          ],
+          "targets": 5,
+          "ticks": 266,
+          "worst_step": 0.0818382874131203
+        },
+        "visitors": 4.0
+      },
+      {
+        "address": 145.0,
+        "gate_error_m": 3.0517578125e-05,
+        "go": {
+          "distance_from_last_target": 0.150289252400398,
+          "grounded": 255,
+          "passed": 5,
+          "stop": [
+            -296.274749755859,
+            1.52321708202362,
+            347.015563964844
+          ],
+          "targets": 5,
+          "ticks": 255,
+          "worst_step": 0.0792354866862297
+        },
+        "return": {
+          "distance_from_last_target": 0.147551983594894,
+          "grounded": 283,
+          "passed": 5,
+          "stop": [
+            -292.408569335938,
+            1.41632103919983,
+            365.059753417969
+          ],
+          "targets": 5,
+          "ticks": 283,
+          "worst_step": 0.0810557156801224
+        },
+        "visitors": 4.0
+      },
+      {
+        "address": 146.0,
+        "gate_error_m": 8.63167442730628e-05,
+        "go": {
+          "distance_from_last_target": 0.15602420270443,
+          "grounded": 250,
+          "passed": 5,
+          "stop": [
+            -396.603302001953,
+            0.351631671190262,
+            466.272186279297
+          ],
+          "targets": 5,
+          "ticks": 250,
+          "worst_step": 0.0793016329407692
+        },
+        "return": {
+          "distance_from_last_target": 0.152888864278793,
+          "grounded": 278,
+          "passed": 5,
+          "stop": [
+            -414.123260498047,
+            0.233938857913017,
+            471.516723632812
+          ],
+          "targets": 5,
+          "ticks": 278,
+          "worst_step": 0.0808462649583817
+        },
+        "visitors": 6.0
+      }
+    ]
+  },
+  "nearby_source_roofs_checked": 726
+}

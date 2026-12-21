@@ -19,6 +19,8 @@ const HYDRO: Script = preload(BASE + "roadside_hydrology.gd")
 const HYDRO_DATA: JSON = preload(BASE + "roadside_hydrology.json")
 const SCHOOL_THRESHOLD: Script = preload("res://assets/yozgand_real/school_threshold.gd")
 const WEST:Script=preload("res://game/yozgand/west_neighborhood.gd")
+const DEHBALAND_PREVIEW_PATH:="res://world/dehbaland/preview_placer.gd"
+var staged_households:Node3D
 var west_neighborhood:Node3D
 var panj_quarter:Node3D
 var settlement_plants:Node3D
@@ -69,6 +71,16 @@ func _build_district() -> void:
 			if id not in excluded:
 				excluded.append(id)
 	terrain = TERRAIN.instantiate()
+	var stage_six:bool="--dehbaland-six-preview" in OS.get_cmdline_user_args() or bool(ProjectSettings.get_setting("orom/review/dehbaland_native_homes",false))
+	var stage_script:Script
+	if stage_six:
+		stage_script=load(DEHBALAND_PREVIEW_PATH) as Script
+		if stage_script==null:
+			_initial_build_failure("Review assets for six local houses are missing")
+			return
+		stage_script.add_pads(pads)
+		for row:Dictionary in stage_script.SITES.data.sites:
+			barriers.append({"polygon":row.corners})
 	terrain.configure_pads(pads)
 	add_child(terrain)
 	var elevation := Callable(terrain, "height_local")
@@ -200,6 +212,10 @@ func _build_district() -> void:
 	west_neighborhood=WEST.new();west_neighborhood.name="WesternNeighborhood"
 	add_child(west_neighborhood)
 	west_neighborhood.setup(background._mat,road_mesh.get_node("RoadFieldSurface").mesh.surface_get_material(0))
+	if stage_six:
+		staged_households=stage_script.new();staged_households.name="OptionalDehbalandHouseholds"
+		add_child(staged_households)
+		staged_households.setup(terrain,road_mesh.get_node("RoadFieldSurface").mesh.surface_get_material(0))
 	panj_quarter=preload("res://game/yozgand/panj_quarter.gd").new();panj_quarter.name="PanjMappedQuarter"
 	add_child(panj_quarter)
 	panj_quarter.setup(background._mat,road_mesh.get_node("RoadFieldSurface").mesh.surface_get_material(0),panj,corridor)
@@ -304,6 +320,7 @@ func set_district_weather(rain: float, wetness: float) -> void:
 	if is_instance_valid(panj): panj.set_pavement_wetness(wetness)
 
 func set_visit_focus(at: Vector3) -> void:
+	if is_instance_valid(staged_households):staged_households.update_focus(at)
 	if is_instance_valid(west_neighborhood):west_neighborhood.update_focus(at)
 	if is_instance_valid(settlement_plants):settlement_plants.update_focus(at)
 	if is_instance_valid(panj_quarter):panj_quarter.update_focus(at)
