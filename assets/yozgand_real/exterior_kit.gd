@@ -7,6 +7,8 @@ const NEAR_DISTANCE = 95.0
 const EPS = .001
 const STARTUP_BATCH_CELLS := 6
 const STARTUP_SOFT_USEC := 55_000
+# Cooperative startup only: the no-yield builder and published cell contents stay identical.
+const STARTUP_RECORD_USEC := 22_000
 # Curated plaster families for one coherent OROM lane. IDs bind existing
 # background envelopes only; this is not a record of real facade treatments.
 const EAST_LANE_FINISH := {
@@ -1213,7 +1215,16 @@ func build(records:Array,elevation:Callable=Callable(),excluded_ids:Array=[],yar
 				batch = 0
 				batch_started = Time.get_ticks_usec()
 			batch += 1
+		var staged_records := 0
 		for row in bins[k]:
+			# A record owns only private construction arrays. Yield before the next
+			# complete building, never between publishing its mesh and collision.
+			if stagger_initial_build and staged_records > 0 and Time.get_ticks_usec()-batch_started >= STARTUP_RECORD_USEC:
+				await get_tree().process_frame
+				if not is_inside_tree() or is_queued_for_deletion(): return {}
+				batch_started=Time.get_ticks_usec()
+				batch=1
+			staged_records+=1
 			var id=str(row.id)
 			if seen.has(id):_stats.duplicates+=1; continue
 			if not _one(row,elevation,k):_stats.skipped_invalid+=1;continue
@@ -1222,6 +1233,12 @@ func build(records:Array,elevation:Callable=Callable(),excluded_ids:Array=[],yar
 		if not _cells.has(k):continue
 		var zone=_cells[k]
 		if not zone.bags[0].v.size():continue
+		if stagger_initial_build and staged_records > 0 and Time.get_ticks_usec()-batch_started >= STARTUP_RECORD_USEC:
+			# Mesh upload and matching physics now remain one atomic publication.
+			await get_tree().process_frame
+			if not is_inside_tree() or is_queued_for_deletion(): return {}
+			batch_started=Time.get_ticks_usec()
+			batch=1
 		var group=Node3D.new();group.name="ShellCell_%d_%d"%[k.x,k.y]
 		group.set_meta("yoz_exterior_zone",true);group.position=Vector3(k.x*CELL,0,k.y*CELL)
 		add_child(group);_stats.cells+=1
