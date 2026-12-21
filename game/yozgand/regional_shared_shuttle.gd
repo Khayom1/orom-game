@@ -7,7 +7,10 @@ const VILLAGE_DEPARTURE:=0.0
 const VILLAGE_ARRIVAL_BEFORE_TAIL:=24.0
 # Separate berth on the same existing bypass, not the market taxi's stop.
 const PANJ_BERTH_BEFORE_SHARED_CURB:=24.0
-const RANK_RANGE:=58.0
+const PANJ_PULL_OUT:=2.70
+# Do not station a second vehicle simply because a player is browsing the
+# adjacent civic block or testing the distinct local taxi. Hire is curb-local.
+const RANK_RANGE:=18.0
 const IN_SERVICE_FROM:=335
 const IN_SERVICE_TO:=1310
 const DRIVER:=&"road_taxi_driver"
@@ -34,16 +37,33 @@ class StreetLeg extends RefCounted:
 	var limit_m:float
 	var prefix:RefCounted
 	var prefix_length:float
-	func _init(t:RefCounted,a:float,b:float,tail_before_join:RefCounted=null,join_length:=0.)->void:
+	var entry_shift:float
+	var exit_shift:float
+	const RAMP:=14.
+	func _init(t:RefCounted,a:float,b:float,tail_before_join:RefCounted=null,join_length:=0.,entry:=0.,exit:=0.)->void:
 		original=t;from_station=a;prefix=tail_before_join;prefix_length=join_length;limit_m=b-a+prefix_length
-	func pose(m:float)->Transform3D:
-		var s:=clampf(m,0.,limit_m)
+		entry_shift=entry;exit_shift=exit
+	func _road(s:float)->Transform3D:
 		if prefix!=null and s<prefix_length:return prefix.pose(prefix.limit_m-prefix_length+s)
 		return original.pose(from_station+s-prefix_length)
+	func _lateral(s:float)->float:
+		return entry_shift*(1.-smoothstep(0.,RAMP,s))+exit_shift*smoothstep(limit_m-RAMP,limit_m,s)
+	func _edge(s:float)->Vector3:
+		var road:=_road(s)
+		return road.origin+road.basis.x*_lateral(s)
+	func _in_ramp(s:float)->bool:
+		return (entry_shift!=0. and s<RAMP+1.15) or (exit_shift!=0. and s>limit_m-RAMP-1.15)
+	func pose(m:float)->Transform3D:
+		var s:=clampf(m,0.,limit_m)
+		if not _in_ramp(s):return _road(s)
+		var ahead:=_edge(minf(limit_m,s+.72))
+		var back:=_edge(maxf(0.,s-.72))
+		var h:=ahead-back
+		return Transform3D(Basis.looking_at(h.normalized(),Vector3.UP) if h.length_squared()>.0001 else _road(s).basis,_edge(s))
 	func cap(m:float)->float:
 		var s:=clampf(m,0.,limit_m)
-		if prefix!=null and s<prefix_length:return prefix.cap(prefix.limit_m-prefix_length+s)
-		return original.cap(from_station+s-prefix_length)
+		var road_cap:float=prefix.cap(prefix.limit_m-prefix_length+s) if prefix!=null and s<prefix_length else original.cap(from_station+s-prefix_length)
+		return minf(road_cap,2.65) if _in_ramp(s) else road_cap
 
 func setup(s:CanvasLayer,r:Node,c:RefCounted)->void:
 	visit=s;world=s.world;regional=r;clock=c
@@ -53,11 +73,11 @@ func road_space()->PhysicsDirectSpaceState3D:
 
 func leg(d:int,through_tail:=false)->StreetLeg:
 	var t:RefCounted=regional.route.outbound if d==0 else regional.route.inbound
-	if d==0:return StreetLeg.new(t,VILLAGE_DEPARTURE,t.limit_m-PANJ_BERTH_BEFORE_SHARED_CURB)
+	if d==0:return StreetLeg.new(t,VILLAGE_DEPARTURE,t.limit_m-PANJ_BERTH_BEFORE_SHARED_CURB,null,0.,0.,PANJ_PULL_OUT)
 	var tail:float=t.limit_m-(VILLAGE_ARRIVAL_BEFORE_TAIL if not through_tail else 0.)
 	# Begin return at the same berth, travel the actual remaining bypass
 	# before joining the already coincident inbound track. Never reposition.
-	return StreetLeg.new(t,0.,tail,regional.route.outbound,PANJ_BERTH_BEFORE_SHARED_CURB)
+	return StreetLeg.new(t,0.,tail,regional.route.outbound,PANJ_BERTH_BEFORE_SHARED_CURB,PANJ_PULL_OUT,0.)
 
 func vehicle()->AnimatableBody3D:
 	return car.body if car!=null and is_instance_valid(car.body) else null
