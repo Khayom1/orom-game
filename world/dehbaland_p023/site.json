@@ -1,0 +1,54 @@
+{
+  "screen_id": "H04",
+  "road": "west:666756980",
+  "dimensions_m": [
+    21,
+    27
+  ],
+  "gate_xz": [
+    -248.911,
+    494.0
+  ],
+  "road_edge_xz": [
+    -246.282,
+    500.574
+  ],
+  "corners_xz": [
+    [
+      -268.687,
+      472.831
+    ],
+    [
+      -249.189,
+      465.032
+    ],
+    [
+      -239.162,
+      490.101
+    ],
+    [
+      -258.66,
+      497.9
+    ]
+  ],
+  "centroid_xz": [
+    -253.925,
+    481.466
+  ],
+  "raw_lot_relief_m": 0.342,
+  "approved_lot_clearance_m": 8.0,
+  "min_existing_source_buffer_clearance_m": 0.81,
+  "min_approved_apron_clearance_m": 12.194,
+  "apron_length_m": 7.08,
+  "apron_raw_grade_percent": 0.303,
+  "road_offset_m": 2.02,
+  "address": 147,
+  "household_id": "household_p023",
+  "house_id": "H23",
+  "native_scene": "res://assets/panj_housing/H23/house.tscn",
+  "local_gate_xz": [
+    2.45,
+    -13.5
+  ],
+  "fictional_game_only": true
+}

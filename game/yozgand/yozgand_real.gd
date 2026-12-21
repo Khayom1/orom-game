@@ -21,6 +21,8 @@ const SCHOOL_THRESHOLD: Script = preload("res://assets/yozgand_real/school_thres
 const WEST:Script=preload("res://game/yozgand/west_neighborhood.gd")
 const DEHBALAND_HOMES:Script=preload("res://world/dehbaland/house_placer.gd")
 var dehbaland_homes:Node3D
+const DEHBALAND_P023:Script=preload("res://world/dehbaland_p023/placement.gd")
+var dehbaland_147:Node3D
 var west_neighborhood:Node3D
 var panj_quarter:Node3D
 var settlement_plants:Node3D
@@ -72,6 +74,8 @@ func _build_district() -> void:
 				excluded.append(id)
 	terrain = TERRAIN.instantiate()
 	DEHBALAND_HOMES.add_pads(pads)
+	DEHBALAND_P023.add_pad(pads)
+	barriers.append({"polygon":DEHBALAND_P023.SITE.data.corners_xz})
 	for row:Dictionary in DEHBALAND_HOMES.SITES.data.sites:
 		barriers.append({"polygon":row.corners})
 	terrain.configure_pads(pads)
@@ -205,6 +209,9 @@ func _build_district() -> void:
 	dehbaland_homes=DEHBALAND_HOMES.new();dehbaland_homes.name="DehbalandHouseholds"
 	add_child(dehbaland_homes)
 	dehbaland_homes.setup(terrain,road_mesh.get_node("RoadFieldSurface").mesh.surface_get_material(0))
+	dehbaland_147=DEHBALAND_P023.new();dehbaland_147.name="DehbalandAddress147"
+	add_child(dehbaland_147)
+	dehbaland_147.setup(terrain,road_mesh.get_node("RoadFieldSurface").mesh.surface_get_material(0))
 	west_neighborhood=WEST.new();west_neighborhood.name="WesternNeighborhood"
 	add_child(west_neighborhood)
 	west_neighborhood.setup(background._mat,road_mesh.get_node("RoadFieldSurface").mesh.surface_get_material(0))
@@ -313,6 +320,7 @@ func set_district_weather(rain: float, wetness: float) -> void:
 
 func set_visit_focus(at: Vector3) -> void:
 	if is_instance_valid(dehbaland_homes):dehbaland_homes.update_focus(at)
+	if is_instance_valid(dehbaland_147):dehbaland_147.update_focus(at)
 	if is_instance_valid(west_neighborhood):west_neighborhood.update_focus(at)
 	if is_instance_valid(settlement_plants):settlement_plants.update_focus(at)
 	if is_instance_valid(panj_quarter):panj_quarter.update_focus(at)
