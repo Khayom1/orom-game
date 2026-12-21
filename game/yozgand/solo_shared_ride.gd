@@ -11,6 +11,7 @@ const HANDLE:=Vector3(.87,.89,-.16)
 var session:CanvasLayer
 var city:Node
 var west:Node
+var regional:Node
 var actor:CharacterBody3D
 var controls:Control
 var aboard:=false
@@ -29,8 +30,8 @@ var _shape:=CapsuleShape3D.new()
 var _q:=PhysicsShapeQueryParameters3D.new()
 var total_rides:=0
 
-func setup(s:CanvasLayer,panj:Node,village:Node)->void:
-	session=s;city=panj;west=village;actor=s.visitor;controls=s.visit_controls
+func setup(s:CanvasLayer,panj:Node,village:Node,intercity:Node=null)->void:
+	session=s;city=panj;west=village;regional=intercity;actor=s.visitor;controls=s.visit_controls
 	_shape.radius=.30;_shape.height=1.74
 	_q.shape=_shape;_q.collision_mask=MASK;_q.margin=.035
 	# Follow the authoritative chassis after both taxi controllers moved.
@@ -38,22 +39,26 @@ func setup(s:CanvasLayer,panj:Node,village:Node)->void:
 
 func _vehicle(source:Node)->AnimatableBody3D:
 	if not is_instance_valid(source):return null
+	if source==regional:return regional.vehicle()
 	if source==city:return city.body
 	if source==west and is_instance_valid(west.car):return west.car.body
 	return null
 
 func _speed(source:Node)->float:
+	if source==regional and is_instance_valid(regional) and regional.car!=null:return regional.car.speed
 	if source==city:return city.speed
 	if source==west and is_instance_valid(west.car):return west.car.speed
 	return INF
 
 func _stops(source:Node)->int:
+	if source==regional and is_instance_valid(regional):return regional.stops
 	if source==city:return city.service_stops
 	if source==west and is_instance_valid(west.car):return west.car.served.size()
 	return 0
 
 func _at_stop(source:Node,boarding:bool)->bool:
 	if _vehicle(source)==null or _speed(source)>.085:return false
+	if source==regional:return regional.at_stop(boarding)
 	if source==city:
 		if city._in_service and city._dwell>(.35 if boarding else .02):return true
 		return not boarding and not city._in_service
@@ -73,7 +78,7 @@ func _can_reach(car:AnimatableBody3D)->bool:
 func _candidate()->Node:
 	if not _idle():return null
 	var found:Node=null;var best:=INF
-	for source:Node in [city,west]:
+	for source:Node in [city,west,regional]:
 		var v:=_vehicle(source)
 		if v==null or not _at_stop(source,true) or v.has_meta(HOLD) or not _can_reach(v):continue
 		var gap:=actor.global_position.distance_squared_to(v.to_global(HANDLE))
@@ -145,6 +150,7 @@ func _board(source:Node)->void:
 	_last_safe=safe;_safe_basis=v.global_basis.orthonormalized()
 	_previous_fp=actor.first_person
 	v.set_meta(HOLD,get_instance_id())
+	if source==regional:regional.begin_ride(v)
 	current=v;line=source;aboard=true;inside=false;_look=Vector2.ZERO
 	_boarding_stops=_stops(line);total_rides+=1
 	current.tree_exiting.connect(_vehicle_exiting,CONNECT_ONE_SHOT)
@@ -229,8 +235,11 @@ func _leave(at:Vector3)->void:
 		if current.tree_exiting.is_connected(_vehicle_exiting):current.tree_exiting.disconnect(_vehicle_exiting)
 		if current.has_meta(HOLD):current.remove_meta(HOLD)
 	if is_instance_valid(actor):
-		if is_instance_valid(session) and is_instance_valid(session.handset):session.handset.pocket()
-		if at.is_finite():actor.global_position=at;actor.last_safe_position=at
+		# The taxi can exit after the visitor was detached during a menu
+		# return. Restore local flags, but never write a detached world pose.
+		if actor.is_inside_tree():
+			if is_instance_valid(session) and is_instance_valid(session.handset):session.handset.pocket()
+			if at.is_finite():actor.global_position=at;actor.last_safe_position=at
 		actor.enabled=true;actor.first_person=_previous_fp
 		if is_instance_valid(actor.avatar):
 			actor.avatar.set_instant_vehicle_pose(false);actor.avatar.set_first_person(_previous_fp);actor.avatar.position=Vector3.ZERO

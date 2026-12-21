@@ -1,0 +1,33 @@
+{
+  "exact_direct_candidate": "73c99b4c9d706ef46a5b0fd817207bf330bbae6c",
+  "candidate_tree": "01ccc0d76e6f75f298f7a1540854f0725ffaa3ca",
+  "scheduler_parent": "51d99b4bae063a93053cb91faea991d73a6572d7",
+  "unmodified_stock_51d_pck_sha256": "6a4405d318da0d16039e2ccf7e89ff6f4fa200ff9633d260464d340f866651eb",
+  "combined_QA_overlay_sha256": "19416506caf2a7a413045444c926160b95c970d749df0a39db63064cd64c78cf",
+  "unchanged_QA_and_stock_entries_verified": 1736,
+  "explicit_exports": {
+    "stock": 594,
+    "optional": 595,
+    "only_new": "game/yozgand/regional_shared_shuttle.gd"
+  },
+  "active_two_cabs": {
+    "native_checks": "7/7",
+    "observation": {
+      "town_local_lane_separation": 2.70031809806824,
+      "live_ticks": 4069,
+      "closest_two_cabs": 2.70050978660583,
+      "parked_shift": 0.0,
+      "local_stops": 2,
+      "local_wheel_m": 174.840276506903
+    }
+  },
+  "Panj_touch_and_supported_inbound": {
+    "native_checks": "11/11",
+    "metres_actually_ridden": 189.211282607866,
+    "samples_supported": 397,
+    "total_support_checks": 397,
+    "safe_bound_title_exit": true
+  },
+  "pullout_track_contract": "16/16",
+  "scope": "Exactly verified Android-profile 51d stock game resources with three optional Solo gameplay sources overlaid, native Linux tests, no duplicated owned car or online state. Not a signed handset package, public Internet, or Android performance test. No engine errors/warnings in these three tests. Prior full 80ef-based shutdown-only ObjectDB warning remains unresolved. A longer verbose repeat on 51d was stopped intentionally before completion to prioritize Android and Network release checks."
+}

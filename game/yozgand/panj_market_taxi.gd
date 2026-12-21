@@ -65,11 +65,13 @@ func setup(s:CanvasLayer,day:RefCounted)->void:
 	village.name="WestSharedTaxi"
 	add_child(village)
 	village.setup(visit,clock)
-	var ride:=preload("res://game/yozgand/solo_shared_ride.gd").new()
-	ride.name="SoloSharedTaxiRide";add_child(ride);ride.setup(visit,self,village)
-	visit.taxi_ride=ride
 	var regional:=preload("res://game/yozgand/regional_traffic.gd").new()
 	regional.name="RegionalRoadTraffic";add_child(regional);regional.setup(visit,clock)
+	var shuttle:=preload("res://game/yozgand/regional_shared_shuttle.gd").new()
+	shuttle.name="RegionalSharedShuttle";add_child(shuttle);shuttle.setup(visit,regional,clock)
+	var ride:=preload("res://game/yozgand/solo_shared_ride.gd").new()
+	ride.name="SoloSharedTaxiRide";add_child(ride);ride.setup(visit,self,village,shuttle)
+	visit.taxi_ride=ride
 
 func _build_path()->void:
 	road=PublicLoop.build(town);loop_length=road.get_baked_length()
