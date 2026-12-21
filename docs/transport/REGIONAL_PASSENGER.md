@@ -13,3 +13,5 @@ godot --headless --path . --fixed-fps 60 --script res://qa/yozgand_shuttle_passe
 ```
 
 The last gate is both full trips on the same physically driven car. No model count, physical phone FPS, Internet or broad game-readiness claim follows from the scope.
+
+[Verified village-end smoke](REGIONAL_PASSENGER_SMOKE.json): ordinary grounded approach 5.37 m (150/150 floor samples), rejected cancelled gesture, then one valid touch in the existing door icon. The player rode the same visible cab 190.00 m without relocation and all 254 native wheel-support samples passed. Title return while moving now clears the passenger lease without a detached transform warning. This is not the two-leg acceptance.

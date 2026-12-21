@@ -1,0 +1,36 @@
+{
+  "source_commit": "ab4b724c2d1395b46e3e092ca6a8fc0a2e5f0786",
+  "parent_game": "80ef1df2712631eec31e283a66966926c00de37d",
+  "scope": "Desktop Linux headless native stock Solo, Godot 4.6.3; prototype lane only. Full round trip, handset frame rate, crash heat, internet not inferred from this short gate.",
+  "route_contract": "11/11 native",
+  "ordinary_touch_unit": "49/49 native",
+  "yard_start": "Within existing public verge, single pre-ride test-arranged position/camera. No cabin, vehicle, or passenger coordinates changed after boarding besides ordinary runtime.",
+  "short_ride_assertions": "11/11",
+  "warnings": 0,
+  "errors": 0,
+  "actual_foot_ground": 150,
+  "foot_samples": 150,
+  "foot_walk_m": 5.3714,
+  "actually_driven_m": 190.00049791616,
+  "wheel_supported": 254,
+  "wheel_sampled": 254,
+  "max_chassis_tick_m": 0.10250375419855,
+  "stations": {
+    "outbound_rank": [
+      -112.414,
+      -19.18002
+    ],
+    "Panj_berth": [
+      2856.24,
+      5535.848
+    ],
+    "village_return_alight": [
+      -88.4269,
+      -21.30556
+    ]
+  },
+  "passed_cancel_then_true_touch": true,
+  "passed_boarded_title_teardown": true,
+  "export_selection_added": 1,
+  "private_fleet_save_network_files_changed": false
+}
