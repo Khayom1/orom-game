@@ -1,0 +1,50 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS host actual Friends title controls
+PASS host actual Host title controls
+PASS host real authenticated private peer waiting for Start
+OROM_STARTUP title
+PASS host actual native Host starts room
+OROM_STARTUP resources
+OROM_STARTUP world
+OROM_STARTUP terrain
+OROM_STARTUP valley
+OROM_STARTUP route
+OROM_STARTUP streets
+OROM_STARTUP homes
+OROM_STARTUP approaches
+OROM_STARTUP public_sites
+OROM_STARTUP exteriors
+OROM_STARTUP foliage
+OROM_STARTUP undergrowth
+OROM_STARTUP village_details
+OROM_STARTUP orchard
+OROM_STARTUP courtyards
+OROM_STARTUP ready
+OROM_STARTUP view
+OROM_STARTUP ready
+PASS host real local peers exchange player and car snapshots
+PASS host calendar, school and sky share negotiated host clock
+PASS host both players on real school approach during long session
+ROOM_SOAK host minute=544 samples=60 lost=0 nodes=6757
+ROOM_SOAK host minute=605 samples=120 lost=0 nodes=6757
+ROOM_SOAK host minute=665 samples=180 lost=0 nodes=6766
+ROOM_SOAK host minute=728 samples=240 lost=0 nodes=6767
+ROOM_SOAK host minute=792 samples=300 lost=0 nodes=6767
+ROOM_SOAK host minute=859 samples=360 lost=0 nodes=6769
+ROOM_SOAK host minute=927 samples=420 lost=0 nodes=6769
+ROOM_SOAK_GAP host gap_ms=3709 phase=playing prior_minute=967 prior_seats=24
+ROOM_SOAK_GAP host gap_ms=38856 phase=playing prior_minute=972 prior_seats=24
+ROOM_SOAK_GAP host gap_ms=19256 phase=playing prior_minute=972 prior_seats=24
+ROOM_SOAK_GAP host gap_ms=5997 phase=playing prior_minute=972 prior_seats=24
+ROOM_SOAK_GAP host gap_ms=9134 phase=playing prior_minute=972 prior_seats=24
+ROOM_SOAK host minute=1064 samples=480 lost=22 nodes=6769
+ROOM_SOAK_GAP host gap_ms=3231 phase=playing prior_minute=972 prior_seats=24
+ROOM_SOAK host minute=1128 samples=540 lost=82 nodes=6769
+ROOM_SOAK host minute=1188 samples=600 lost=142 nodes=6769
+ROOM_SOAK host minute=1250 samples=660 lost=202 nodes=6769
+ROOM_SOAK_MEASURE host {"afternoon":166,"car_snapshots":447,"first_loss_ms":530152,"from":481.659,"light_modes":[0],"longest_observation_gap_ms":38856,"lost":222,"max_close_civic":1,"max_consecutive_lost_samples":222,"max_nodes":6769,"morning":198,"night":0,"player_snapshots":4372,"samples":680,"shift_gap":20,"to":1271.766,"wall_seconds":790.107}
+FAIL host stable honest 13-minute native two-player session
+FAIL host normal clock crossed morning, shift turnover, afternoon, sunset and night
+PASS host municipal crowd budget and supported real player preserved
+C9_NATIVE host 8/10

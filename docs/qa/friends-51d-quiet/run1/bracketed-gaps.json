@@ -1,0 +1,232 @@
+{
+  "samples": 777,
+  "min_max_aggregate_loadavg1": [
+    1.23,
+    5.71
+  ],
+  "max_collector_read_span_ms": 3388,
+  "host": {
+    "observed_gap_events": 6,
+    "largest": [
+      {
+        "engine_gap_ms": 38856,
+        "end_observed_within_ms": [
+          565587,
+          566711
+        ],
+        "end_uncertainty_ms": 1124,
+        "guaranteed_inside_range_ms": [
+          527855,
+          565587
+        ],
+        "samples_completely_inside": 20,
+        "phase_after_gap": "playing",
+        "prior_game_minute": 972,
+        "prior_seats": 24,
+        "inner_counter_elapsed_bounds_ms": [
+          35455,
+          35553
+        ],
+        "inner_main_cpu_ms": 23980,
+        "inner_main_runnable_wait_ms": 10637
+      },
+      {
+        "engine_gap_ms": 19256,
+        "end_observed_within_ms": [
+          584908,
+          586086
+        ],
+        "end_uncertainty_ms": 1178,
+        "guaranteed_inside_range_ms": [
+          566830,
+          584908
+        ],
+        "samples_completely_inside": 13,
+        "phase_after_gap": "playing",
+        "prior_game_minute": 972,
+        "prior_seats": 24,
+        "inner_counter_elapsed_bounds_ms": [
+          16227,
+          16284
+        ],
+        "inner_main_cpu_ms": 15433,
+        "inner_main_runnable_wait_ms": 744
+      },
+      {
+        "engine_gap_ms": 9134,
+        "end_observed_within_ms": [
+          603692,
+          605001
+        ],
+        "end_uncertainty_ms": 1309,
+        "guaranteed_inside_range_ms": [
+          595867,
+          603692
+        ],
+        "samples_completely_inside": 6,
+        "phase_after_gap": "playing",
+        "prior_game_minute": 972,
+        "prior_seats": 24,
+        "inner_counter_elapsed_bounds_ms": [
+          7585,
+          7589
+        ],
+        "inner_main_cpu_ms": 6834,
+        "inner_main_runnable_wait_ms": 422
+      },
+      {
+        "engine_gap_ms": 5997,
+        "end_observed_within_ms": [
+          590477,
+          591389
+        ],
+        "end_uncertainty_ms": 912,
+        "guaranteed_inside_range_ms": [
+          585392,
+          590477
+        ],
+        "samples_completely_inside": 4,
+        "phase_after_gap": "playing",
+        "prior_game_minute": 972,
+        "prior_seats": 24,
+        "inner_counter_elapsed_bounds_ms": [
+          3316,
+          3426
+        ],
+        "inner_main_cpu_ms": 2718,
+        "inner_main_runnable_wait_ms": 72
+      },
+      {
+        "engine_gap_ms": 3709,
+        "end_observed_within_ms": [
+          524441,
+          525585
+        ],
+        "end_uncertainty_ms": 1144,
+        "guaranteed_inside_range_ms": [
+          521876,
+          524441
+        ],
+        "samples_completely_inside": 3,
+        "phase_after_gap": "playing",
+        "prior_game_minute": 967,
+        "prior_seats": 24,
+        "inner_counter_elapsed_bounds_ms": [
+          2310,
+          2310
+        ],
+        "inner_main_cpu_ms": 2116,
+        "inner_main_runnable_wait_ms": 129
+      }
+    ]
+  },
+  "guest": {
+    "observed_gap_events": 6,
+    "largest": [
+      {
+        "engine_gap_ms": 36072,
+        "end_observed_within_ms": [
+          567676,
+          568712
+        ],
+        "end_uncertainty_ms": 1036,
+        "guaranteed_inside_range_ms": [
+          532640,
+          567676
+        ],
+        "samples_completely_inside": 18,
+        "phase_after_gap": "idle",
+        "prior_game_minute": 977,
+        "prior_seats": 24,
+        "inner_counter_elapsed_bounds_ms": [
+          33460,
+          33461
+        ],
+        "inner_main_cpu_ms": 21866,
+        "inner_main_runnable_wait_ms": 11368
+      },
+      {
+        "engine_gap_ms": 8437,
+        "end_observed_within_ms": [
+          580711,
+          584042
+        ],
+        "end_uncertainty_ms": 3331,
+        "guaranteed_inside_range_ms": [
+          575605,
+          580711
+        ],
+        "samples_completely_inside": 4,
+        "phase_after_gap": "idle",
+        "prior_game_minute": 977,
+        "prior_seats": 24,
+        "inner_counter_elapsed_bounds_ms": [
+          3048,
+          3317
+        ],
+        "inner_main_cpu_ms": 2994,
+        "inner_main_runnable_wait_ms": 0
+      },
+      {
+        "engine_gap_ms": 7302,
+        "end_observed_within_ms": [
+          574736,
+          576738
+        ],
+        "end_uncertainty_ms": 2002,
+        "guaranteed_inside_range_ms": [
+          569436,
+          574736
+        ],
+        "samples_completely_inside": 4,
+        "phase_after_gap": "idle",
+        "prior_game_minute": 977,
+        "prior_seats": 24,
+        "inner_counter_elapsed_bounds_ms": [
+          3906,
+          3912
+        ],
+        "inner_main_cpu_ms": 3704,
+        "inner_main_runnable_wait_ms": 184
+      },
+      {
+        "engine_gap_ms": 4154,
+        "end_observed_within_ms": [
+          530924,
+          532356
+        ],
+        "end_uncertainty_ms": 1432,
+        "guaranteed_inside_range_ms": [
+          528202,
+          530924
+        ],
+        "samples_completely_inside": 2,
+        "phase_after_gap": "playing",
+        "prior_game_minute": 973,
+        "prior_seats": 24,
+        "inner_counter_elapsed_bounds_ms": [
+          889,
+          892
+        ],
+        "inner_main_cpu_ms": 719,
+        "inner_main_runnable_wait_ms": 0
+      },
+      {
+        "engine_gap_ms": 3892,
+        "end_observed_within_ms": [
+          599203,
+          600378
+        ],
+        "end_uncertainty_ms": 1175,
+        "guaranteed_inside_range_ms": [
+          596486,
+          599203
+        ],
+        "samples_completely_inside": 0,
+        "phase_after_gap": "idle",
+        "prior_game_minute": 977,
+        "prior_seats": 24
+      }
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS guest actual Friends title controls
+PASS guest host local lobby ready
+PASS guest actual Guest joins private localhost
+OROM_STARTUP title
+OROM_STARTUP resources
+OROM_STARTUP world
+OROM_STARTUP terrain
+OROM_STARTUP valley
+OROM_STARTUP route
+OROM_STARTUP streets
+OROM_STARTUP homes
+OROM_STARTUP approaches
+OROM_STARTUP public_sites
+OROM_STARTUP exteriors
+OROM_STARTUP foliage
+OROM_STARTUP undergrowth
+OROM_STARTUP village_details
+OROM_STARTUP orchard
+OROM_STARTUP courtyards
+OROM_STARTUP ready
+OROM_STARTUP view
+OROM_STARTUP ready
+PASS guest real local peers exchange player and car snapshots
+PASS guest calendar, school and sky share negotiated host clock
+PASS guest both players on real school approach during long session
+ROOM_SOAK guest minute=544 samples=60 lost=0 nodes=6755
+ROOM_SOAK guest minute=605 samples=120 lost=0 nodes=6755
+ROOM_SOAK guest minute=665 samples=180 lost=0 nodes=6755
+ROOM_SOAK guest minute=728 samples=240 lost=0 nodes=6764
+ROOM_SOAK guest minute=791 samples=300 lost=0 nodes=6764
+ROOM_SOAK guest minute=857 samples=360 lost=0 nodes=6764
+ROOM_SOAK guest minute=924 samples=420 lost=0 nodes=6766
+ROOM_SOAK_GAP guest gap_ms=3220 phase=playing prior_minute=968 prior_seats=24
+ROOM_SOAK_GAP guest gap_ms=4154 phase=playing prior_minute=973 prior_seats=24
+ROOM_SOAK_GAP guest gap_ms=36072 phase=idle prior_minute=977 prior_seats=24
+ROOM_SOAK_GAP guest gap_ms=7302 phase=idle prior_minute=977 prior_seats=24
+ROOM_SOAK_GAP guest gap_ms=8437 phase=idle prior_minute=977 prior_seats=24
+ROOM_SOAK_GAP guest gap_ms=3892 phase=idle prior_minute=977 prior_seats=24
+ROOM_SOAK guest minute=-1 samples=480 lost=17 nodes=6766
+ROOM_SOAK guest minute=-1 samples=540 lost=77 nodes=6766
+ROOM_SOAK guest minute=-1 samples=600 lost=137 nodes=6766
+ROOM_SOAK guest minute=-1 samples=660 lost=197 nodes=6766
+ROOM_SOAK_MEASURE guest {"afternoon":170,"car_snapshots":0,"first_loss_ms":532906,"from":481.04396,"light_modes":[0],"longest_observation_gap_ms":36072,"lost":237,"max_close_civic":1,"max_consecutive_lost_samples":237,"max_nodes":6766,"morning":198,"night":0,"player_snapshots":0,"samples":700,"shift_gap":20,"to":-1.0,"wall_seconds":790.894}
+FAIL guest stable honest 13-minute native two-player session
+FAIL guest normal clock crossed morning, shift turnover, afternoon, sunset and night
+FAIL guest municipal crowd budget and supported real player preserved
+C9_NATIVE guest 6/9
