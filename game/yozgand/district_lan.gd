@@ -1,4 +1,5 @@
 extends Node
+const RetireVisuals := preload("res://game/yozgand/transit_visual_retire.gd")
 ## A private district for one host and up to two guests. Only this node has a network API.
 ## RPCs exchange fixed primitives, not scene paths, objects, or resource names.
 signal status_changed(message: String)
@@ -316,7 +317,7 @@ func _drop_peer() -> void:
 	_goal=Vector3.ZERO; _speed=Vector3.ZERO; _facing=0.0; _flags=0
 	for row:Dictionary in _avatars.values():
 		if is_instance_valid(row.actor):
-			row.actor.hide();row.actor.queue_free()
+			RetireVisuals.detach(row.actor);row.actor.queue_free()
 	_avatars.clear()
 	_voice_presence=false
 	remote_actor=null; remote_visual=null; remote_ear_phone=null; _remote_ear_mix=0.0
@@ -516,7 +517,7 @@ func _set_roster(epochs:Vector3i)->void:
 		if previous>0 and previous!=epochs[slot]:
 			_groups.erase(slot);_car_seq.erase(slot)
 			if _avatars.has(slot):
-				_avatars[slot].actor.hide();_avatars[slot].actor.queue_free();_avatars.erase(slot)
+				RetireVisuals.detach(_avatars[slot].actor);_avatars[slot].actor.queue_free();_avatars.erase(slot)
 			if is_instance_valid(_fleet):_fleet.clear_peer_car_state(slot)
 		if epochs[slot]<=0:continue
 		_groups[slot]=epochs[slot]
