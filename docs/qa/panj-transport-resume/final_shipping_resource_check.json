@@ -1,0 +1,84 @@
+{
+  "source_commit": "80ef1df2712631eec31e283a66966926c00de37d",
+  "source_tree": "55dd4dcc2e40717e2b6161929484a2bd486ca2d5",
+  "parent": "1799702e82426ff050ee54907db251a07dda5365",
+  "shipping_files": 1260,
+  "shipping_manifest_selections": 591,
+  "shipping_pck_sha256": "b3510d66b76ff29d8277c52b0b928b47498541958775575ab70952f50f24c4c4",
+  "shipping_pck_bytes": 106913776,
+  "comparison_8752_pck_bytes": 106798556,
+  "delta_since_8752_bytes_including_Friends": 115220,
+  "raw_PCK_audit": "36/36 required contracts. The 4 original owned car packs and both LODs of each new working body matched the checkout byte for byte. No raw package shared publicly.",
+  "qa_zip_sha256": "29d745b21a8aa04764e46025ea2adc883d14161348ee6d3e013010a249c9a468",
+  "replay": "All 1,260 shipping entries retained unchanged; test scripts only were added. Native Linux Godot 4.6.3 GodotPhysics3D at 60 simulation ticks/sec. Not 60 rendered FPS.",
+  "results": {
+    "art": {
+      "result": "VAN_NATIVE 58/58 bytes=77700",
+      "engine_errors": 0,
+      "warnings": 0
+    },
+    "skeleton": {
+      "result": "SERVICE_CABIN_FIT 16/16",
+      "engine_errors": 0,
+      "warnings": 0
+    },
+    "terminal": {
+      "result": "REGIONAL_TERMINAL_TANGENTS 20/20",
+      "engine_errors": 0,
+      "warnings": 0
+    },
+    "stock_live_contact": {
+      "result": "REGIONAL_LIVE 15/15",
+      "engine_errors": 0,
+      "warnings": 0
+    },
+    "market_circuit": {
+      "result": "PANJ_SERVICE_NATIVE 19/19",
+      "engine_errors": 0,
+      "warnings": 0
+    }
+  },
+  "stock_contact_measured": {
+    "trip": 2,
+    "stop_m": 3.4214301109314,
+    "CarCarGap": 5.7160062789917,
+    "pops_refused": 2,
+    "profile_max_jump": 0.12331882119179,
+    "casts": 142,
+    "player_delta_xz": 0.0,
+    "max_near": 1,
+    "delay_regain_m": 14.6922951247539
+  },
+  "market_measured": {
+    "tire_support": 1400,
+    "tire_total": 1400,
+    "stationed_hulls": 350,
+    "static_blockers": 0,
+    "missed_ground": 0,
+    "pedestrian_displacement_m": 0.0,
+    "completed_trip_m": 174.840013000412
+  },
+  "separate_exact_source_retirement_gates": {
+    "Friends": {
+      "result": "ROOM_VISUAL_RETIRE 128/128",
+      "engine_errors": 0,
+      "warnings": 0
+    },
+    "stock_vehicle_LoD": {
+      "result": "TRANSIT_SKIN_LIFECYCLE 9/9",
+      "engine_errors": 0,
+      "warnings": 0
+    },
+    "working_vehicle_LoD_private_fixture": {
+      "result": "WORK_VAN_RIG_LIFECYCLE 9/9",
+      "engine_errors": 0,
+      "warnings": 0
+    }
+  },
+  "not_certified": [
+    "physical Samsung Galaxy A35 FPS or heat",
+    "public Internet and two phones",
+    "GTA visual parity",
+    "signed end-user APK installation"
+  ]
+}
