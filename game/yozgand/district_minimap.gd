@@ -8,6 +8,9 @@ const QUARTER=preload("res://game/yozgand/panj-quarter.json")
 const WEST = preload("res://game/yozgand/west_neighborhood.gd")
 const Village = preload("res://game/yozgand/yozgand.json")
 const Sites = preload("res://game/yozgand/civic.json")
+const DehbalandHomes = preload("res://world/dehbaland/house_sites.json")
+const HOMESTEAD_OUTLINE_ZOOM:=0.85
+const HOMESTEAD_NUMBER_ZOOM:=2.75
 const Homes = preload("res://world/yozgand/family_sites.json")
 const Roadside = preload("res://game/yozgand/corridor-context.json")
 const Fits = preload("res://game/yozgand/route_play_clearance.json")
@@ -34,6 +37,8 @@ var land: Node3D
 var visitor: Node3D
 var lines: Array[Dictionary] = []
 var pins: Array[Dictionary] = []
+# Authored game plots only; never merge them into OSM features or the moving public minimap.
+var _home_chart:Array[Dictionary]=[]
 var route_points := PackedVector2Array()
 var extent := Rect2()
 var map_center := Vector2.ZERO
@@ -107,6 +112,16 @@ func setup(world: Node3D, actor: Node3D) -> void:
 	visitor = actor
 	lines.clear()
 	pins.clear()
+	_home_chart.clear()
+	if is_instance_valid(land) and is_instance_valid(land.get_node_or_null("DehbalandHouseholds")):
+		for row:Dictionary in DehbalandHomes.data.sites:
+			var ring:=_pairs(row.corners)
+			if ring.size()!=4:continue
+			ring.append(ring[0])
+			var box:=Rect2(ring[0],Vector2.ZERO)
+			for v:Vector2 in ring:box=box.expand(v)
+			var apron:=_pairs([row.gate_xz,row.road_edge_xz])
+			_home_chart.append({"number":int(row.address),"ring":ring,"walk":apron,"box":box.expand(apron[1]),"center":_pairs([row.pad_center_xz])[0]})
 	_invoice_pin = Vector2.INF
 	route_points.clear()
 	var data: Dictionary = Village.data
@@ -511,6 +526,12 @@ func _draw() -> void:
 				_circle_line(centre,(raw[i-1]-origin)*scale_m,(raw[i]-origin)*scale_m,r-3,COLORS[kind],width)
 	var font := get_theme_default_font()
 	if large:
+		var homes:=_visible_home_plots(area,scale_m)
+		for plot:Dictionary in homes:
+			var outline:=PackedVector2Array()
+			for point:Vector2 in plot.ring:outline.append(centre+(point-origin)*scale_m)
+			draw_polyline(outline,COLORS[Layer.BUILDING],clampf(scale_m,.9,2.),true)
+			draw_line(centre+(plot.walk[0]-origin)*scale_m,centre+(plot.walk[1]-origin)*scale_m,COLORS[Layer.WALK],clampf(1.1*scale_m,1.,2.5),true)
 		if zoom>=1.15:
 			for pin in pins:
 				var v: Vector2=centre+(pin.p-origin)*scale_m
@@ -522,9 +543,18 @@ func _draw() -> void:
 				var point:=centre+(Vector2(town[0])-origin)*scale_m
 				_town_name(font,point,town[1])
 				town_bounds.append(Rect2(point+Vector2(-7,-32),Vector2(115,42)))
-		for row:Dictionary in _site_labels(font,centre,origin,scale_m,town_bounds):
+		var civic_labels:=_site_labels(font,centre,origin,scale_m,town_bounds)
+		for row:Dictionary in civic_labels:
 			draw_rect(row.box,Color("#172622ed"))
 			draw_string(font,row.at,row.label,HORIZONTAL_ALIGNMENT_LEFT,-1,SITE_LABEL_SIZE,Color("#fff5d8"))
+		var blocked:Array[Rect2]=town_bounds.duplicate()
+		for row:Dictionary in civic_labels:blocked.append(row.box)
+		blocked.append(Rect2(centre+(player_point()-origin)*scale_m-Vector2(14,14),Vector2(28,28)))
+		var inv:=invoice_pin_pixel()
+		if inv.is_finite():blocked.append(Rect2(inv-Vector2(15,15),Vector2(30,30)))
+		for label:Dictionary in _home_numbers(homes,font,centre,origin,scale_m,blocked):
+			draw_string_outline(font,label.at,label.text,HORIZONTAL_ALIGNMENT_LEFT,-1,15,3,BASE)
+			draw_string(font,label.at,label.text,HORIZONTAL_ALIGNMENT_LEFT,-1,15,INK)
 	var invoice:=invoice_pin_pixel()
 	if invoice.is_finite():
 		draw_circle(invoice,13.,BASE,true,-1.,true)
@@ -552,6 +582,30 @@ func _draw() -> void:
 		draw_arc(centre,r,0,TAU,100,Color("#a8c2af"),2.2,true)
 		draw_string_outline(font,centre+Vector2(-6,-r+18),"N",HORIZONTAL_ALIGNMENT_LEFT,-1,15,3,BASE)
 		draw_string(font,centre+Vector2(-6,-r+18),"N",HORIZONTAL_ALIGNMENT_LEFT,-1,15,INK)
+
+# Read-only overlay, drawn only on the open map at neighborhood zoom.
+# Rings correspond to the fictional plotted yard, not a surveyed building or title.
+func _visible_home_plots(area:Rect2,scale_m:float)->Array[Dictionary]:
+	var out:Array[Dictionary]=[]
+	if not large or scale_m<HOMESTEAD_OUTLINE_ZOOM:return out
+	for plot:Dictionary in _home_chart:
+		if area.intersects(plot.box,true):out.append(plot)
+	return out
+
+func _home_numbers(plots:Array[Dictionary],font:Font,centre:Vector2,origin:Vector2,scale_m:float,blocked:Array[Rect2])->Array[Dictionary]:
+	var out:Array[Dictionary]=[]
+	if not large or scale_m<HOMESTEAD_NUMBER_ZOOM:return out
+	var area:=Rect2(12,89,maxf(0.,size.x-24.),maxf(0.,size.y-144.))
+	var used:Array[Rect2]=blocked.duplicate();used.append(locate_button.get_rect().grow(6));used.append(close_button.get_rect().grow(6))
+	for p:Dictionary in plots:
+		var text:="№"+str(p.number)
+		var mid:Vector2=centre+(p.center-origin)*scale_m
+		var w:=ceilf(font.get_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,-1,15).x)+4.
+		var box:=Rect2(mid-Vector2(w*.5,10.),Vector2(w,20.))
+		if not area.encloses(box) or used.any(func(r:Rect2)->bool:return r.intersects(box)):continue
+		used.append(box.grow(3))
+		out.append({"text":text,"box":box,"at":box.position+Vector2(2,15)})
+	return out
 
 # Fit labels in native 2D canvas space, not in the world render target.
 # Protect map chrome and already-visible labels; the tiny minimap stays quiet.
