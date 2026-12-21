@@ -1,0 +1,181 @@
+{
+  "checks": 4,
+  "failed": 0,
+  "first_hit": [],
+  "ground": 5217,
+  "obstacles": [],
+  "path": [
+    [
+      -183.55,
+      347.56
+    ],
+    [
+      -184.89,
+      350.8
+    ],
+    [
+      -201.63,
+      343.86
+    ],
+    [
+      -207.87,
+      341.28
+    ],
+    [
+      -208.51,
+      341.04
+    ],
+    [
+      -216.74,
+      339.96
+    ],
+    [
+      -219.1,
+      340.33
+    ],
+    [
+      -243.92,
+      343.36
+    ],
+    [
+      -253.9,
+      347.86
+    ],
+    [
+      -256.0,
+      348.78
+    ],
+    [
+      -321.88,
+      378.0
+    ],
+    [
+      -390.26,
+      408.49
+    ],
+    [
+      -395.12,
+      411.25
+    ],
+    [
+      -398.38,
+      412.72
+    ],
+    [
+      -401.4,
+      414.06
+    ],
+    [
+      -406.9,
+      415.86
+    ],
+    [
+      -428.95,
+      425.68
+    ],
+    [
+      -430.24,
+      426.17
+    ],
+    [
+      -430.16,
+      431.28
+    ],
+    [
+      -429.51,
+      433.4
+    ],
+    [
+      -406.0,
+      490.86
+    ],
+    [
+      -381.15,
+      551.4
+    ],
+    [
+      -379.49,
+      554.03
+    ],
+    [
+      -363.29,
+      547.56
+    ],
+    [
+      -296.4,
+      520.86
+    ],
+    [
+      -232.69,
+      495.4
+    ],
+    [
+      -203.72,
+      483.57
+    ]
+  ],
+  "rays": 5217,
+  "walks": [
+    {
+      "end": 595.660339355469,
+      "grounded": 7654,
+      "lateral": 0.617564082145691,
+      "length": 596.041259765625,
+      "spikes": [],
+      "ticks": 7654,
+      "worst_step": 0.127985134720802,
+      "worst_xyz": [
+        -239.187973022461,
+        1.36420512199402,
+        342.782287597656
+      ],
+      "worst_y": -0.101126074790955
+    },
+    {
+      "end": 595.714660644531,
+      "grounded": 7694,
+      "lateral": 0.643224954605103,
+      "length": 596.041137695312,
+      "spikes": [],
+      "ticks": 7694,
+      "worst_step": 0.0787030756473541,
+      "worst_xyz": [
+        -389.424285888672,
+        0.312431991100311,
+        531.2421875
+      ],
+      "worst_y": -0.00702515244483948
+    }
+  ],
+  "place_node": {
+    "osm": 11339182577,
+    "map_source": "https://www.openstreetmap.org/node/11339182577",
+    "lat": 37.2878863,
+    "lon": 69.0604168,
+    "xyz_frame_xz_metres": [
+      -205.11255,
+      480.0768
+    ],
+    "meaning": "public settlement marker, not a house, village boundary or enrollment record"
+  },
+  "review_source_commit": "1405cb42e2986faa3ea2701a150792dc670646b1",
+  "native_test_pack_sha256": "2e04bf02d64a383f74634ceffcaaacabb98140e302fee1ecb83459da0cca47d7",
+  "source_roads": [
+    "osm:377212635:0",
+    "osm:377422928:0",
+    "osm:666756977:0",
+    "west:666756977",
+    "west:377212629",
+    "west:666756980"
+  ],
+  "scope": "Fictional game shoulders and unsignalled crossing on the mapped streets. Reference height historical Copernicus, no claim of real walkable width, depth, traffic, or line markings. Stops on public road side, not at a parcel or house. Focused native Solo. Not an Android phone benchmark.",
+  "first_attempt": {
+    "two_traversals_finished": true,
+    "unacceptable_step_m": 0.21481484,
+    "coordinate": [
+      -398.7,
+      412.24
+    ],
+    "fix": "Small deflection within the existing shoulder; previous 0.20 m continuity gate unchanged."
+  }
+}
