@@ -186,11 +186,27 @@ func _physics_process(dt:float)->void:
 	passage.pre(self,class_rows)
 	var near_village:bool=village_school.bound and here.distance_squared_to(village_school.school.to_global(Vector3(-20.64,.095,-1.15)))<46.*46.
 	village_motion.tick(self,village_school,stamp,near_village,INTERVAL)
+	# The two nearest school walkers may use their real authored close mesh,
+	# as seated pupils do. Reuse the district's single swap per update.
+	var close_ids:={};var close_count:=0
+	if not village_motion.trips.is_empty():
+		var near_ranks:=[]
+		for pid:String in village_motion.trips:
+			if not walkers.has(pid):continue
+			var v:CharacterBody3D=walkers[pid];var cost:=v.global_position.distance_squared_to(here)
+			if v.is_near:close_count+=1
+			if cost<(13.*13. if v.is_near else 9.*9.):near_ranks.append([cost,pid])
+		near_ranks.sort_custom(func(a:Array,b:Array)->bool:return a[0]<b[0])
+		for i in mini(2,near_ranks.size()):close_ids[near_ranks[i][1]]=true
 	for id:String in walkers.keys():
 		var actor:CharacterBody3D=walkers[id];var d:Dictionary=duties[id]
 		if actor.global_position.distance_squared_to(here)>OUT_M*OUT_M:
 			_remove(id);continue
-		if passage.trip.has(id) or village_motion.trips.has(id):continue
+		if village_motion.trips.has(id):
+			if not actor.seated_transit and _swaps==0 and actor.is_near!=close_ids.has(id) and (actor.is_near or close_count<2):
+				if actor.update_art(close_ids.has(id)):_swaps=1
+			continue
+		if passage.trip.has(id):continue
 		if actor.site!=d.site or d.activity in ["class","class_break"]:
 			# Visible shifts end by returning to the threshold. Once the viewer
 			# looks away the seat may take ownership; never teleport this body.

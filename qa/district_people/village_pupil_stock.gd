@@ -47,7 +47,7 @@ func run()->void:
 	look_at_feet(sc.to_global(Vector3(-10.25,.095,1.38)))
 	var logic=director.village_motion
 	var seen:={};var crossing_in:={};var crossing_out:={};var moved:={}
-	var max_lift:=0.;var max_delta:=0.;var positions:={};var max_active:=0
+	var near_seen:={};var maximum_close:=0;var max_lift:=0.;var max_delta:=0.;var positions:={};var max_active:=0
 	var dismiss_only:bool="--dismissal-only" in OS.get_cmdline_user_args()
 	for phase:int in 2:
 		if dismiss_only and phase==0:continue
@@ -56,12 +56,14 @@ func run()->void:
 		for i in 33000:
 			var m:int=start+mini(128,i/60)
 			set_clock(m);await physics_frame
+			var closen:=0
 			for id:String in logic.trips:
 				if not director.walkers.has(id):continue
 				var a:CharacterBody3D=director.walkers[id];var loc:Vector3=sc.to_local(a.global_position)
 				if positions.has(id):
 					var dif:Vector3=a.global_position-positions[id];max_delta=maxf(max_delta,Vector2(dif.x,dif.z).length());max_lift=maxf(max_lift,absf(dif.y))
 				positions[id]=a.global_position;seen[id]=true
+				if a.is_near:near_seen[id]=true;closen+=1
 				if loc.x>-12.57 and loc.x< -12.18 and absf(loc.z)<.72 and a.current_clip=="walk":
 					if phase==0:crossing_in[id]=true
 					else:crossing_out[id]=true
@@ -69,20 +71,21 @@ func run()->void:
 				if a.distance_walked>3.:moved[id]=true
 			for id:String in positions.keys():
 				if not logic.trips.has(id):positions.erase(id)
-			max_active=maxi(max_active,director.walkers.size())
+			max_active=maxi(max_active,director.walkers.size());maximum_close=maxi(maximum_close,closen)
 			if i%3600==0:print("STOCK_VILLAGE ",phase," tick=",i," in=",logic.handoffs_in," out=",logic.handoffs_out," seats=",c.room.seated_count," bodies=",director.walkers.keys())
 			if phase==1 and i>3600 and i%3600==0:
 				for id:String in logic.trips:
 					if not director.walkers.has(id):continue
 					var actor:CharacterBody3D=director.walkers[id]
 					print("VILLAGE_STOCK_CONTACT ",id," ",logic.trips[id]," local=",sc.to_local(actor.global_position)," next=",sc.to_local(actor.road[actor.foot_index])," goal=",actor.guided_arrived," blocked=",actor.blocked_ticks)
-			if (phase==0 and logic.handoffs_in==21 and c.room.seated_count==21) or (phase==1 and logic.handoffs_out==21 and c.room.seated_count==0):break
+			if (phase==0 and logic.handoffs_in==21 and c.room.seated_count==21) or (phase==1 and logic.handoffs_out==21 and logic.crossed==21 and c.room.seated_count==0):break
 		for id:String in logic.trips:
 			if not director.walkers.has(id):continue
 			var a:CharacterBody3D=director.walkers[id]
 			print("STOCK_PORT ",id,"=",logic.trips[id]," pos=",sc.to_local(a.global_position)," dest=",sc.to_local(a.road[a.foot_index])," blocked=",a.blocked_ticks)
-		check((c.room.seated_count==21 and crossing_in.size()==21) if phase==0 else (c.room.seated_count==0 and crossing_out.size()==21),"all 21 complete native transit phase "+str(phase))
+		check((c.room.seated_count==21 and crossing_in.size()==21) if phase==0 else (c.room.seated_count==0 and crossing_out.size()==21 and logic.crossed==21),"all 21 complete native transit phase "+str(phase))
 		positions.clear()
 	check(seen.size()==21 and moved.size()==21 and max_active<=director.WALKERS and max_delta<.15 and max_lift<.44,"21 unique native walkers, stream budget and continuous position")
-	print("VILLAGE_STOCK_ROUTES ",seen.size()," distinct, threshold in/out ",crossing_in.size(),"/",crossing_out.size()," cap=",max_active," max_delta=",max_delta," vertical=",max_lift)
+	check(near_seen.size()>0 and maximum_close<=2,"two-rig limit for watched pupils")
+	print("VILLAGE_STOCK_ROUTES articulated=",near_seen.size()," maxnear=",maximum_close," crossed_RB08=",logic.crossed," bothdirs IDs=",seen.size()," distinct, threshold in/out ",crossing_in.size(),"/",crossing_out.size()," cap=",max_active," max_delta=",max_delta," vertical=",max_lift)
 	await finish()

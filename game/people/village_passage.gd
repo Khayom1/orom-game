@@ -18,11 +18,14 @@ var handoffs_out := 0
 var pulse := 0.
 var last_launch := -99.
 var _routes := {}
+var _ordered:Array=[]
+var verge:=preload("res://game/people/village_home_verge.gd").new()
+var crossed:=0
 func clear(d:Node3D)->void:
 	for id:String in trips.keys():
 		if d.walkers.has(id):d._remove(id)
 	trips.clear();routed_after_gate.clear();seated.clear();left.clear();arrived.clear()
-	populated=false;last_stamp=-1;pulse=0.;last_launch=-99.
+	verge.clear();populated=false;last_stamp=-1;pulse=0.;last_launch=-99.
 
 func _rank(p:Dictionary)->int:
 	var slot:=int(p.seat)
@@ -53,6 +56,13 @@ func _seat_base(c:Node3D,p:Dictionary,a:CharacterBody3D)->Vector3:
 
 func _launch(d:Node3D,c:Node3D,p:Dictionary,out:bool)->bool:
 	if d.walkers.has(p.id) or d.walkers.size()>=d.WALKERS or not d.pool.get_scene(p.art,false):return false
+	if out:
+		# A and B feed opposite ends of the single T-shaped hall. Two pupils
+		# approaching its central turn head-on would pin each other 0.25 m
+		# from the same vertex. The next chair is released only after that
+		# short indoor right-of-way clears; outside groups still walk together.
+		for id:String in trips:
+			if trips[id]=="out" and d.walkers.has(id) and c.school.to_local(d.walkers[id].global_position).x< -12.20:return false
 	var path:=route(d,c,p).duplicate()
 	if path.is_empty():return false
 	if out:path.reverse()
@@ -73,9 +83,18 @@ func _launch(d:Node3D,c:Node3D,p:Dictionary,out:bool)->bool:
 	last_launch=pulse
 	return true
 func tick(d:Node3D,c:Node3D,stamp:int,nearby:bool,dt:float)->void:
-	if not c.bound or not nearby:
-		if populated:clear(d)
-		return
+	if not c.bound:return
+	if not nearby:
+		# An observer who follows a child outside the campus can still see
+		# that same body on the public approach. Never stream new students
+		# from the distant school just to fill the street.
+		var following:=false
+		for id:String in routed_after_gate:
+			if d.walkers.has(id) and d.walkers[id].global_position.distance_squared_to(d.player.global_position)<d.OUT_M*d.OUT_M:
+				following=true;break
+		if not following:
+			if populated:clear(d)
+			return
 	var m:=posmod(stamp,1440)
 	if last_stamp!=-1 and (stamp<last_stamp or stamp-last_stamp>2 or floori(float(stamp)/1440.)!=floori(float(last_stamp)/1440.)):clear(d)
 	if not populated:
@@ -103,22 +122,19 @@ func tick(d:Node3D,c:Node3D,stamp:int,nearby:bool,dt:float)->void:
 				if a.transit_seconds<=0.:
 					d._remove(id);trips.erase(id);seated[id]=true;arrived[id]=true;handoffs_in+=1
 			"out":
-				# Continue outside the gates and down the public lane. The
-				# starting apron is clear for the next pupil immediately.
-				var exit:=PackedVector3Array()
-				var sign_z:float=1. if int(p.seat)%2 else -1.
-				var trace:Array[Vector2]=[Vector2(.65,0.),Vector2(1.55,.12*sign_z)]
-				# Keep walking along the public-side verge, not into the road or
-				# into a stationary crowd at the gate. Distinct near positions.
-				for z:float in [2.,5.,9.,15.,23.,34.,46.]:
-					trace.append(Vector2(1.55+.16*float(int(p.seat)%3),sign_z*z))
-				for xz:Vector2 in trace:
-					var f:Vector3=d.foot(c.school.to_global(Vector3(xz.x,0.,xz.y)))
-					if not f.is_finite():break
-					exit.append(f)
-				if exit.size()<3:continue
-				a.follow_once(exit);trips[id]="leaving";routed_after_gate[id]=true
+				var road:PackedVector3Array=verge.path(d,c,0,verge.NEAR_CURB)
+				if road.is_empty():continue
+				a.follow_once(road);trips[id]="to_curb";routed_after_gate[id]=true
 				handoffs_out+=1
+			"to_curb":
+				if not verge.clear_to_cross(d,c,pulse):continue
+				var road:PackedVector3Array=verge.path(d,c,verge.NEAR_CURB,verge.FAR_CURB)
+				if road.is_empty():continue
+				a.follow_once(road);trips[id]="crossing"
+			"crossing":
+				var road:PackedVector3Array=verge.path(d,c,verge.FAR_CURB,verge.LAST)
+				if road.is_empty():continue
+				a.follow_once(road);trips[id]="leaving";crossed+=1
 			"leaving":
 				# At the end of a real route withdraw only when beyond stream
 				# distance or hidden by actual local geometry.
@@ -129,10 +145,11 @@ func tick(d:Node3D,c:Node3D,stamp:int,nearby:bool,dt:float)->void:
 					hidden=not d.get_world_3d().direct_space_state.intersect_ray(ray).is_empty()
 				if hidden or d.player.global_position.distance_squared_to(a.global_position)>d.OUT_M*d.OUT_M:
 					d._remove(id);left[id]=true;trips.erase(id);routed_after_gate.erase(id)
-	if m<FIRST or (m>LAST and seated.is_empty()) or trips.size()-routed_after_gate.size()>=LIMIT or pulse-last_launch<2.:return
-	var sorted:Array=c.presentation.keys()
-	sorted.sort_custom(func(a:String,b:String)->bool:return _rank(c.presentation[a])<_rank(c.presentation[b]))
-	for id:String in sorted:
+	if not nearby or m<FIRST or (m>LAST and seated.is_empty()) or trips.size()-routed_after_gate.size()>=LIMIT or pulse-last_launch<2.:return
+	if _ordered.is_empty():
+		_ordered=c.presentation.keys()
+		_ordered.sort_custom(func(a:String,b:String)->bool:return _rank(c.presentation[a])<_rank(c.presentation[b]))
+	for id:String in _ordered:
 		if trips.has(id) or left.has(id):continue
 		var p:Dictionary=c.presentation[id];var rank:=_rank(p)
 		var out:=m>=BELL

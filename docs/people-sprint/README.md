@@ -46,3 +46,19 @@ passive observers on a synchronized clock; it is **not** a transport test or a
 claim that walking children are already replicated. The simulation is local to
 the school; it doesn't depict every pupil's journey from their house. These
 checks measure behavior, not a visual-parity score or FPS on a phone.
+
+After leaving the school, pupils share the measured 78 m road approach toward
+Деҳбаланд instead of choosing the road direction by seat number. It follows
+the school-side verge of 377212635, waits before the РБ08 crossing, and continues
+on the verge of 666756977. These are OROM walking positions, not an assertion
+that the real road has a marked crosswalk. [Survey and native capsule proof](https://github.com/Khayom1/orom-game/blob/45d479267c58e22727b349745359baf05c8050fe/qa/settlement_routes/school_shoulder_evidence.json).
+The native traffic fixture `qa/district_people/village_curb_traffic.gd` uses a
+layer-16 moving vehicle body; during a blocked or closing gap a pupil stays on
+the near verge instead of stepping in front of it.
+
+The live pedestrian budget remains seven **total district walkers**, including
+the teachers, not seven per classroom. Pupil gait and chair transfers use the
+existing character rigs. At most two of the school walkers can upgrade to their
+original near mesh; the same district update cannot swap multiple walker rigs.
+If a returning pupil stays with the observer outside the school radius, the
+public-side trip can finish without loading a fresh classroom behind them.

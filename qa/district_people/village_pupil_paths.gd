@@ -20,7 +20,7 @@ func run()->void:
 	var civic:=Node3D.new();civic.name="CivicDestinations";w.add_child(civic)
 	var sc:Node3D=load("res://assets/panj_yozgand/small_school/school.tscn").instantiate()
 	sc.name="school";civic.add_child(sc)
-	var ground:=StaticBody3D.new();var cs:=CollisionShape3D.new();var shape:=BoxShape3D.new();shape.size=Vector3(120,.2,120)
+	var ground:=StaticBody3D.new();var cs:=CollisionShape3D.new();var shape:=BoxShape3D.new();shape.size=Vector3(180,.2,180)
 	cs.shape=shape;ground.add_child(cs);ground.position.y=-.2;w.add_child(ground)
 	var c:=Campus.new();d.add_child(c)
 	check(c.bind(w,d.pool),"original 24 chair markers on real school")
@@ -59,7 +59,7 @@ func run()->void:
 				watch_ids[id]=true
 			for id:String in positions.keys():
 				if not d.walkers.has(id):positions.erase(id)
-			if (phase==0 and logic.handoffs_in==21 and c.room.seated_count==21) or (phase==1 and logic.handoffs_out==21 and c.room.seated_count==0):break
+			if (phase==0 and logic.handoffs_in==21 and c.room.seated_count==21) or (phase==1 and logic.handoffs_out==21 and logic.crossed==21 and c.room.seated_count==0):break
 		print("VILLAGE_PHASE ",phase," walking=",watch_ids.size()," arrived=",logic.handoffs_in," departed=",logic.handoffs_out," still seated=",c.room.seated_count," gates=",gates_in.size(),"/",gates_out.size()," remaining=",logic.trips," elapsed=",logic.pulse)
 		for id:String in logic.trips:
 			var a:CharacterBody3D=d.walkers[id]
@@ -69,7 +69,7 @@ func run()->void:
 			check(gates_in.size()==21 and c.room.seated_count==21,"all 21 walked past threshold and sat")
 			# Seek to 11:59, then observe the entire dismissal continuously.
 			logic.tick(d,c,719,true,.30);positions.clear()
-		else:check(gates_out.size()==21 and logic.handoffs_out==21,"all 21 passed threshold outward before verge retirement")
+		else:check(gates_out.size()==21 and logic.handoffs_out==21 and logic.crossed==21,"all 21 passed threshold outward before verge retirement")
 	check(maxwalkers<=7 and max_step<.12 and max_lift<.44 and was_floor>1000,"bounded actors advance physically on ground")
-	print("VILLAGE_PUPIL_PATHS ",checked-errors,"/",checked," maxwalkers=",maxwalkers," max_step=",max_step," vertical=",max_lift," floor_samples=",was_floor," unique=",gates_in.size(),"/",gates_out.size())
+	print("VILLAGE_PUPIL_PATHS ",checked-errors,"/",checked," maxwalkers=",maxwalkers," max_step=",max_step," vertical=",max_lift," floor_samples=",was_floor," crossed=",logic.crossed," unique=",gates_in.size(),"/",gates_out.size())
 	d.queue_free();w.queue_free();pl.queue_free();await process_frame;quit(0 if errors==0 else 1)
