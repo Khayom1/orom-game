@@ -180,6 +180,7 @@ func _materialize()->void:
 
 func _remove(id:int)->void:
 	if not ghosts.has(id):return
+	ghosts[id].skin.retire()
 	var n:Node3D=ghosts[id].node
 	if is_instance_valid(n):n.hide();n.queue_free()
 	ghosts.erase(id)

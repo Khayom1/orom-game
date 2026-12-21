@@ -73,6 +73,8 @@ func aim_inputs(s:float,v:float)->void:
 	pressed(KEY_W,v<target-.28)
 	pressed(KEY_SPACE,v>target+.35)
 
+func same_contiguous_station(previous_s:float,s:float,_step_m:float)->bool:
+	return absf(s-previous_s)<=4.
 func report(goal:float, stopped:float)->void:
 	var contacts:Array=[]
 	for b:Node3D in car.get_colliding_bodies():contacts.append(str(b.get_path()))
@@ -109,7 +111,7 @@ func run()->void:
 		var v:=horizontal(car.linear_velocity).length()
 		var advance:=p.distance_to(previous)
 		if advance>.75: first_fault="discontinuous body step";break
-		if absf(s-last_s)>4.0: first_fault="station jumped";break
+		if not same_contiguous_station(last_s,s,advance): first_fault="station jumped";break
 		driven+=advance; peak_step=maxf(peak_step,advance);peak_lane=maxf(peak_lane,map.z);peak_speed=maxf(peak_speed,v)
 		previous=p;last_s=s;furthest=maxf(furthest,s)
 		if s>=next_note:

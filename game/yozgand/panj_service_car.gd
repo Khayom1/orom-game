@@ -152,6 +152,7 @@ func tick(dt:float)->void:
 		mode=&"servicing";_braking(true)
 
 func release()->void:
+	skin.retire()
 	if is_instance_valid(body):
 		body.collision_layer=0;body.hide();body.queue_free()
 	body=null
