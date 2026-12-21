@@ -1,0 +1,16 @@
+{
+  "checks": 14,
+  "failed": 0,
+  "large_view_numbers": [
+    "№141",
+    "№142",
+    "№143",
+    "№144",
+    "№145",
+    "№146"
+  ],
+  "native_line_count": 977,
+  "new_hud_controls": 0,
+  "unchanged_existing_map_sha256": "ccfeecc48579a54ec3b171a97a0165f3e3b812f62fdb88beca89cdeeacbf3893",
+  "scope": "Native Godot 4.6.3 headless Control, actual map rendering-code geometry and label layout with a minimal land node, no FPS or screenshot claims. Zero new normal-HUD labels, buttons, or map/GIS features. Existing public geometry and pin bytes unchanged within the same fixture."
+}
