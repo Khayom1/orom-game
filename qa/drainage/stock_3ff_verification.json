@@ -1,0 +1,305 @@
+{
+  "scope": "Exact integrated Android 3ff exported content replay under native Linux Godot 4.6.3/Jolt. Runtime source patch only; no Android device, no network run, no FPS claim. See verification.json for the separate older standalone native replay.",
+  "baseline_commit": "3ff069ae9e6492ab056063401476d35b9ffd1d53",
+  "stock_android_pck_sha256": "40ea90b30509f3a0cf50f10006328a6ecd05bc286d864794f34733efecab70ad",
+  "candidate_source_commit": "1405cb42e2986faa3ea2701a150792dc670646b1",
+  "candidate_tree": "cd96fcfe95cf8d595c4a8d8c5ee0d53898fe4784",
+  "terrain_changes": [
+    "assets/yozgand_real/streets.gd",
+    "assets/yozgand_real/field_swale.gd",
+    "assets/yozgand_real/streets_surface.gdshader",
+    "game/yozgand/district_minimap.gd"
+  ],
+  "older_unscoped_patch": "646d373a36aaf076c42d8524958d6ca45ec74183; not integration candidate",
+  "old": {
+    "stock_join": {
+      "baseline": true,
+      "checks": 10,
+      "current_mask": 1,
+      "failed": 0,
+      "field_reaches": 0,
+      "indexed_lines": 1494,
+      "walks": {
+        "128/0": {
+          "end": 5.45365047454834,
+          "grounded": 84,
+          "lateral": 0.000151870946865529,
+          "length": 5.8000111579895,
+          "ticks": 84,
+          "worst_step": 0.0791963636875153
+        },
+        "128/1": {
+          "end": 5.43767499923706,
+          "grounded": 83,
+          "lateral": 0.000128685976960696,
+          "length": 5.80001211166382,
+          "ticks": 83,
+          "worst_step": 0.0782052725553513
+        },
+        "130/0": {
+          "end": 12.9843282699585,
+          "grounded": 180,
+          "lateral": 9.73320275079459e-05,
+          "length": 13.3782644271851,
+          "ticks": 180,
+          "worst_step": 0.0798994079232216
+        },
+        "130/1": {
+          "end": 13.0286226272583,
+          "grounded": 181,
+          "lateral": 0.000369006971595809,
+          "length": 13.3782634735107,
+          "ticks": 181,
+          "worst_step": 0.0781555324792862
+        },
+        "134/0": {
+          "end": 2.46907496452332,
+          "grounded": 46,
+          "lateral": 0.000669270113576204,
+          "length": 2.79999446868896,
+          "ticks": 46,
+          "worst_step": 0.0788830816745758
+        },
+        "134/1": {
+          "end": 2.46690464019775,
+          "grounded": 45,
+          "lateral": 0.00191132794134319,
+          "length": 2.79999446868896,
+          "ticks": 45,
+          "worst_step": 0.0763764902949333
+        },
+        "139/0": {
+          "end": 15.4103660583496,
+          "grounded": 243,
+          "lateral": 0.0985184013843536,
+          "length": 15.7776908874512,
+          "ticks": 243,
+          "worst_step": 0.0808135122060776
+        },
+        "139/1": {
+          "end": 15.3850955963135,
+          "grounded": 212,
+          "lateral": 0.000692259811330587,
+          "length": 15.7776899337769,
+          "ticks": 212,
+          "worst_step": 0.0779114738106728
+        }
+      }
+    },
+    "field_gate": {
+      "baseline": true,
+      "checks": 13,
+      "failed": 0,
+      "field_m": 0,
+      "ground": 210,
+      "legacy_m": 779.380790710449,
+      "reaches": [
+        {
+          "fall": 0.147356676737466,
+          "length": 34.6874160766602,
+          "rise": 0.0,
+          "samples": 46
+        },
+        {
+          "fall": 0.239586708068847,
+          "length": 88.8368244171143,
+          "rise": 0.0,
+          "samples": 118
+        },
+        {
+          "fall": 0.0390000000000006,
+          "length": 33.9683685302734,
+          "rise": 0.0,
+          "samples": 46
+        }
+      ],
+      "samples": 210,
+      "walks": [
+        {
+          "end": 68.2911376953125,
+          "grounded": 883,
+          "lateral": 0.116123698651791,
+          "length": 68.6557922363281,
+          "ticks": 883,
+          "worst_step": 0.0783920586109161
+        },
+        {
+          "end": 68.2722244262695,
+          "grounded": 884,
+          "lateral": 0.110801696777344,
+          "length": 68.6558074951172,
+          "ticks": 884,
+          "worst_step": 0.0783432871103287
+        },
+        {
+          "end": 122.41722869873,
+          "grounded": 1577,
+          "lateral": 0.409819900989532,
+          "length": 122.805137634277,
+          "ticks": 1577,
+          "worst_step": 0.0823288336396217
+        },
+        {
+          "end": 122.453956604004,
+          "grounded": 1580,
+          "lateral": 0.40679931640625,
+          "length": 122.80517578125,
+          "ticks": 1580,
+          "worst_step": 0.0783432871103287
+        }
+      ],
+      "worst_floor_delta": 4.36147053584079e-07
+    },
+    "native_zip_sha256": "045f18255e357a6b0c47883d11fb4cdf416327310eaaf1fc550993336bcdcf8a"
+  },
+  "strict": {
+    "stock_join": {
+      "baseline": false,
+      "checks": 10,
+      "current_mask": 0,
+      "failed": 0,
+      "field_reaches": 3,
+      "indexed_lines": 1496,
+      "walks": {
+        "128/0": {
+          "end": 5.45365047454834,
+          "grounded": 84,
+          "lateral": 0.000151870946865529,
+          "length": 5.8000111579895,
+          "ticks": 84,
+          "worst_step": 0.0791963636875153
+        },
+        "128/1": {
+          "end": 5.43767499923706,
+          "grounded": 83,
+          "lateral": 0.000128685976960696,
+          "length": 5.80001211166382,
+          "ticks": 83,
+          "worst_step": 0.0782052725553513
+        },
+        "130/0": {
+          "end": 12.9843282699585,
+          "grounded": 180,
+          "lateral": 9.73320275079459e-05,
+          "length": 13.3782644271851,
+          "ticks": 180,
+          "worst_step": 0.0798994079232216
+        },
+        "130/1": {
+          "end": 13.0285472869873,
+          "grounded": 181,
+          "lateral": 0.000364356325007975,
+          "length": 13.3782634735107,
+          "ticks": 181,
+          "worst_step": 0.0781432464718819
+        },
+        "134/0": {
+          "end": 2.46907496452332,
+          "grounded": 46,
+          "lateral": 0.000669270113576204,
+          "length": 2.79999446868896,
+          "ticks": 46,
+          "worst_step": 0.0788830816745758
+        },
+        "134/1": {
+          "end": 2.46690011024475,
+          "grounded": 45,
+          "lateral": 0.00191132794134319,
+          "length": 2.79999446868896,
+          "ticks": 45,
+          "worst_step": 0.07637719810009
+        },
+        "139/0": {
+          "end": 15.4106035232544,
+          "grounded": 243,
+          "lateral": 0.0986153408885002,
+          "length": 15.7776908874512,
+          "ticks": 243,
+          "worst_step": 0.0808135122060776
+        },
+        "139/1": {
+          "end": 15.3850955963135,
+          "grounded": 212,
+          "lateral": 0.000692259811330587,
+          "length": 15.7776899337769,
+          "ticks": 212,
+          "worst_step": 0.0779114738106728
+        }
+      }
+    },
+    "field_gate": {
+      "baseline": false,
+      "checks": 13,
+      "failed": 0,
+      "field_m": 157.492609024048,
+      "ground": 210,
+      "legacy_m": 0.0,
+      "reaches": [
+        {
+          "fall": 0.147356676737466,
+          "length": 34.6874160766602,
+          "rise": 0.0,
+          "samples": 46
+        },
+        {
+          "fall": 0.239586708068847,
+          "length": 88.8368244171143,
+          "rise": 0.0,
+          "samples": 118
+        },
+        {
+          "fall": 0.0390000000000006,
+          "length": 33.9683685302734,
+          "rise": 0.0,
+          "samples": 46
+        }
+      ],
+      "samples": 210,
+      "walks": [
+        {
+          "end": 68.2911376953125,
+          "grounded": 883,
+          "lateral": 0.116123698651791,
+          "length": 68.6557922363281,
+          "ticks": 883,
+          "worst_step": 0.0783920586109161
+        },
+        {
+          "end": 68.2722244262695,
+          "grounded": 884,
+          "lateral": 0.110801696777344,
+          "length": 68.6558074951172,
+          "ticks": 884,
+          "worst_step": 0.0783432871103287
+        },
+        {
+          "end": 122.41722869873,
+          "grounded": 1577,
+          "lateral": 0.409819900989532,
+          "length": 122.805137634277,
+          "ticks": 1577,
+          "worst_step": 0.0823288336396217
+        },
+        {
+          "end": 122.453956604004,
+          "grounded": 1580,
+          "lateral": 0.40679931640625,
+          "length": 122.80517578125,
+          "ticks": 1580,
+          "worst_step": 0.0783432871103287
+        }
+      ],
+      "worst_floor_delta": 4.36147053584079e-07
+    },
+    "region_scope": {
+      "lengths": [
+        0.0,
+        0.0,
+        0.0,
+        157.492609024048
+      ],
+      "success": true
+    },
+    "native_zip_sha256": "2e04bf02d64a383f74634ceffcaaacabb98140e302fee1ecb83459da0cca47d7"
+  }
+}
