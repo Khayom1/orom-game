@@ -15,6 +15,7 @@ func start()->void:
 func cancel(actor:CharacterBody3D)->void:
 	elapsed=-1.
 	actor.avatar.solo_punch_weight=0.
+	actor.avatar.solo_gesture_shape=0.
 
 func tick(delta:float,owner:CanvasLayer,ceramics:Node3D)->void:
 	var actor:CharacterBody3D=owner.visitor
@@ -29,7 +30,13 @@ func tick(delta:float,owner:CanvasLayer,ceramics:Node3D)->void:
 	var origin:Vector3=actor.global_position+Vector3.UP*1.21
 	var direction:Vector3=(basis.z*cos(actor.pitch)+Vector3.UP*sin(actor.pitch)).normalized()
 	var travel:=smoothstep(.035,CONTACT_TIME,elapsed)*(1.-smoothstep(CONTACT_TIME,.33,elapsed))
-	actor.avatar.solo_punch_target=origin-basis.x*lerpf(.26,.15,travel)+direction*lerpf(.19,.59,travel)+Vector3.UP*.22
+	# The presented animation traces a distinct pickup, arc and settling beat.
+	# These visual offsets never feed the scenery contact or change gameplay.
+	var pickup:=smoothstep(0.,.044,elapsed)*(1.-smoothstep(.045,.13,elapsed))
+	var settle:=smoothstep(.19,.27,elapsed)*(1.-smoothstep(.27,.41,elapsed))
+	var arc:=sin(PI*travel)
+	actor.avatar.solo_gesture_shape=travel-.34*pickup-.18*settle
+	actor.avatar.solo_punch_target=origin-basis.x*(lerpf(.26,.15,travel)+.035*pickup+.033*arc)+direction*(lerpf(.19,.59,travel)-.048*pickup)+Vector3.UP*(.22+.035*arc-.034*settle)
 	# Render the closed hand above the bottom edge of the gameplay lens.
 	actor.avatar.solo_punch_basis=Basis(direction,basis.x.cross(direction).normalized(),basis.x)
 	actor.avatar.solo_punch_weight=smoothstep(0.,.07,elapsed)*(1.-smoothstep(.22,DURATION,elapsed))

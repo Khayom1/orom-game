@@ -16,6 +16,7 @@ var _uv2:=PackedVector2Array()
 var _ind:=PackedInt32Array()
 var _m: MeshInstance3D
 var _north_art:=true
+var _shoe_faces:=PackedVector3Array()
 
 func _v2(p:Variant)->Vector2:
 	if p is Vector2: return p
@@ -67,6 +68,8 @@ func _strip(p:PackedVector2Array,off:float,half:float,dy:float,col:Color,st:floa
 		_add(line[i]+normal*(off+half),dy,vc,st,Vector2(half,dist),half)
 		if prev>=0:
 			_tri(prev,prev+1,id+1);_tri(prev,id+1,id)
+			# Only walkable strips, not foliage blades, field crops or walls.
+			_shoe_faces.append_array(PackedVector3Array([_v[prev],_v[prev+1],_v[id+1],_v[prev],_v[id+1],_v[id]]))
 		prev=id
 # Clip each convex DEM half-cell to the field; every vertex then lies on the
 # identical terrain plane even across a sharply changing DEM diagonal. No long
@@ -203,6 +206,7 @@ func _road(r:Dictionary,junctions:Array)->void:
 	stats.roads+=1
 func build(roads:Array,fields:Array,elevation_callable:Callable,options:Dictionary={})->Dictionary:
 	if _m!=null and is_instance_valid(_m):remove_child(_m);_m.queue_free()
+	_shoe_faces.clear()
 	_height=elevation_callable
 	_north_art=bool(options.get("north_verge_art",true))
 	_v.clear();_color.clear();_uv.clear();_uv2.clear();_ind.clear()
@@ -253,6 +257,8 @@ func build(roads:Array,fields:Array,elevation_callable:Callable,options:Dictiona
 			mat.set_shader_parameter("valley_macro",VALLEY_MACRO)
 		mesh.surface_set_material(0,mat)
 		_m=MeshInstance3D.new();_m.mesh=mesh;_m.name="RoadFieldSurface";_m.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF;add_child(_m)
+		if not _shoe_faces.is_empty():preload("res://game/people/shoe_support.gd").install(_m,_shoe_faces)
+		_shoe_faces.clear()
 		stats.surfaces=1
 	_v.clear();_color.clear();_uv.clear();_uv2.clear();_ind.clear()
 	return stats

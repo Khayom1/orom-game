@@ -405,7 +405,7 @@ func _build_floor() -> void:
 	line.mesh = approach.commit()
 	line.material_override = road
 	line.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(line)
+	add_child(line);preload("res://game/people/shoe_support.gd").install(line)
 
 func _arrival_material(ground_only: bool) -> ShaderMaterial:
 	var m:=ShaderMaterial.new()

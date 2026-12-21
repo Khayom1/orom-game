@@ -55,8 +55,8 @@ func run()->void:
 			if a.person.address==house and a.is_on_floor():household+=1;ids[id]=true
 			if a.distance_walked>.10:frames_walked+=1
 		home_hits[house]=household
-		check(household>0,"resident found at game address "+str(house))
-	for plan:Array in [["y_clinic",574],["y_water",574],["y_bus",574],["y_shop",575],["y_school",577],["panj_school",482],["panj_school",768],["panj_hospital",542],["panj_hospital",1265],["panj_reception",574],["panj_bazaar",600],["panj_shop",590],["panj_reception",1041],["panj_hospital",632]]:
+		check(household==0,"off-duty household is inside after closing "+str(house))
+	for plan:Array in [["y_clinic",574],["y_shop",575],["y_school",577],["panj_school",482],["panj_school",768],["panj_hospital",542],["panj_hospital",1265],["panj_reception",574],["panj_bazaar",600],["panj_shop",590],["panj_reception",1041],["panj_pharmacy",550],["panj_hospital",632]]:
 		var site:String=plan[0];var m:int=plan[1]
 		if site.begins_with("panj_") and not director.landmarks.has(site):
 			look_at_feet(session.world.panj.approach_origin);await frames(270)
@@ -81,5 +81,5 @@ func run()->void:
 	print("PEOPLE_CENSUS homes=",JSON.stringify(home_hits)," actual_distinct=",ids.size()," rendered_students=",seats.size()," service_walkers=",services.size()," samples_moved=",frames_walked)
 	print("PEOPLE_SITES ",JSON.stringify(snapshots))
 	check(seats.size()==48,"both real school groups in this run; unique rendered seats")
-	check(ids.size()>=75,"large lower bound of distinct visible identities, not roster count")
+	check(ids.size()>=55,"both physical school cohorts and at least seven distinct working adults actually observed")
 	await finish()

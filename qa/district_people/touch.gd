@@ -1,5 +1,5 @@
 extends SceneTree
-## Real stock interaction with qualified touch release. No manual calls to play speech.
+## Real title -> Solo, existing walkers, no simulated resident, no manual speech calls.
 const S:=preload("res://game/people/district_schedule.gd")
 var pass_count:=0
 var fail_count:=0
@@ -39,63 +39,54 @@ func run()->void:
 	director=market.get_node_or_null("DistrictResidents") if market else null
 	if not check(director!=null,"new canonical people director under stock market"):await finish();return
 	var c:Control=session.visit_controls;var speech:Node=director.speech
-	speech.mute_for_qa=true;speech.snooze=1e6
-	look_at_feet(director.landmarks.y_clinic[0]+Vector3.BACK*1.4);set_clock(574);await frames(170)
-	var found:=""
-	for id:String in director.walkers:
-		var a:CharacterBody3D=director.walkers[id]
-		if a.site!="y_clinic":continue
-		for v:Vector3 in [Vector3.BACK, Vector3.FORWARD,Vector3.LEFT,Vector3.RIGHT]:
-			look_at_feet(a.global_position+v*1.1);await frames(24)
-			if c.context_action==speech.ACTION and not speech.current_id.is_empty() and c.action_centers().has(&"context"):
-				found=speech.current_id;break
-		if found!="":break
-	if not check(found!="","clinic visitor naturally offers native conversation icon; current="+str(c.context_action)):await finish();return
-	var at:Vector2=root.get_final_transform()*c.action_centers()[&"context"]
-	var old:int=speech.tap_count
-	check(c.get_meta(&"qualified_context_identity","")=="person:"+found,"identity bound to the real offered conversation")
-	touch(at,true);await process_frame
-	check(speech.tap_count==old,"down never speaks")
-	touch(at,false);await process_frame
-	check(speech.tap_count==old+1 and speech.last_speaker==found and speech.audio.stream!=null,"one full release speaks with the right canonical voice")
-	check(speech.caption.visible and String(director.rows[found].name) in speech.caption.text and speech.last_line in speech.caption.text,"matching named Tajik caption")
-	var speaking_actor:CharacterBody3D=director.walkers[found];var peak:=0.;var silent:=0
-	for i in 55:
-		await physics_frame;peak=maxf(peak,speaking_actor.mouth_level)
-		if speaking_actor.mouth_level<.2:silent+=1
-	check(peak>.48 and silent>0,"the visible speaking actor uses real clip-specific mouth envelope, not a looping sine")
-	speech.audio.stop();speech._end_pose()
-	check(is_zero_approx(speaking_actor.mouth_level),"interrupted voice closes original jaw")
-	old=speech.tap_count;touch(at,true);await process_frame
-	touch(at,false,true);await process_frame
-	check(speech.tap_count==old,"Android cancelled touch is silent")
-	touch(at,true);await process_frame;drag(at+Vector2(-120,-114));await process_frame;touch(at,false);await process_frame
-	check(speech.tap_count==old,"drag-out then release on icon is silent")
-	touch(at,true);await process_frame
-	# Move to the second real resident in this same clinic, preserving unchanged hand and caption.
-	var swapped:=""
-	for id:String in director.walkers:
-		var a:CharacterBody3D=director.walkers[id]
-		if a.site!="y_clinic" or id==found:continue
-		for v:Vector3 in [Vector3.BACK,Vector3.FORWARD,Vector3.LEFT,Vector3.RIGHT]:
-			look_at_feet(a.global_position+v*.80);await frames(21)
-			if c.context_action==speech.ACTION and not speech.current_id.is_empty() and speech.current_id!=found:
-				swapped=speech.current_id;break
-		if swapped!="":break
-	check(swapped!="" and c.context_label=="Суҳбат","real clinic provider changed while same hand held; from="+found+" to="+swapped)
-	touch(at,false);await process_frame
-	check(speech.tap_count==old,"changing a person under same icon+caption cannot commit")
-	touch(at,true);await process_frame;c.hud_visible=false;touch(at,false);await process_frame;c.hud_visible=true
-	check(speech.tap_count==old,"hidden control does not speak")
-	# Verify relinquishing this controller never clears another subsystem's lease.
-	c.context_action=&"solo_shared_taxi_board";c.set_meta(&"qualified_context_identity","taxi:876543")
-	speech._release()
-	check(c.context_action==&"solo_shared_taxi_board" and c.get_meta(&"qualified_context_identity","")=="taxi:876543","audio cannot steal taxi lease")
-	print("PEOPLE_TOUCH id=",found," other=",swapped," explicit=",speech.tap_count," rendered_caption=",speech.last_line)
+
+	var bazaar:bool="--bazaar" in OS.get_cmdline_user_args()
+	if "--village-clinic" in OS.get_cmdline_user_args():
+		look_at_feet(director.landmarks.y_clinic[0]+Vector3.BACK*1.4);set_clock(574)
+	else:
+		# The current village consultation has one doctor behind a real wall.
+		# Observe an actual overlapping appointment on the Panj roster instead
+		# of placing a second doctor or allowing conversations through walls.
+		set_clock(554 if bazaar else 638);look_at_feet(session.world.panj.approach_origin)
+		for i in 550:
+			await physics_frame
+			if is_instance_valid(director.classroom):break
+		var building:Node3D=session.world.panj.art.get("bazaar" if bazaar else "hospital")
+		if not check(is_instance_valid(building),"Panj destination actually loaded"):await finish();return
+		look_at_feet(building.to_global(Vector3(1.2,0,3.35) if bazaar else Vector3(3.23,0,.74)))
+
+	var ids:Array[String]=[];var lines:Array[String]=[];var pos:Array[Vector3]=[]
+	var no_button:=true;var same_actor:=false;var saw_voice:=false;var mouth_peak:=0.
+	var count:int=speech.ambient_count;var old:int=speech.completed
+	for i in 2000:
+		await physics_frame
+		no_button=no_button and c.context_action not in [&"talk",&"district_people_talk"]
+		if speech.ambient_count>count:
+			count=speech.ambient_count
+			# Deliberately exercise physics/audio clock mismatch without turning
+			# off the actual audio, staging a fake NPC or modifying the roster.
+			if "--clock-drift" in OS.get_cmdline_user_args():Engine.time_scale=1.32 if ids.is_empty() else 1.
+			ids.append(speech.last_speaker);lines.append(speech.caption.text);pos.append(speech.audio.global_position)
+			saw_voice=saw_voice or (speech.audio.playing and speech.audio.stream!=null and speech.audio.stream.get_length()>.5)
+			if not speech.pair.is_empty():
+				var a:Node3D=speech._body(speech.pair[0]);var b:Node3D=speech._body(speech.pair[1])
+				same_actor=same_actor or (a==b)
+				print("NATURAL_TURN ",speech.last_speaker," ",speech.caption.text," ",speech.audio.stream.resource_path," site=",speech.pair[0].site)
+		if director.walkers.has(speech.last_speaker):mouth_peak=maxf(mouth_peak,director.walkers[speech.last_speaker].mouth_level)
+		if speech.completed>old:break
+	Engine.time_scale=1.
+	check(no_button,"no NPC hand-offer on the stock HUD")
+	check(ids.size()==2 and ids[0]!=ids[1] and not same_actor,"two distinct existing people took turns unaided "+str(ids))
+	check(pos.size()==2 and pos[0].distance_to(pos[1])>.2 and pos[0].distance_to(pos[1])<=speech.RANGE,"audio emitted from two nearby distinct bodies")
+	check(lines.size()==2 and lines[0]!=lines[1] and saw_voice,"different matching text and playing native voice streams")
+	check(mouth_peak>.15,"syllables drove real resident jaw")
+	check(speech.audio.max_polyphony==1 and speech.completed>old,"non-overlapping exchange finished")
+	var prior:int=speech.ambient_count;await frames(320)
+	check(speech.ambient_count==prior,"courtesy cooldown; no chorus")
+	look_at_feet(Vector3(635,0,630));await frames(95)
+	check(not speech.audio.playing and not speech.caption.visible and speech.pair.is_empty(),"leaving area clears caption/voice/partner")
+	var prior_kind:StringName=c.context_action;var prior_label:String=c.context_label
+	speech.pause()
+	check(c.context_action==prior_kind and c.context_label==prior_label,"speech shutdown leaves other controls untouched")
+	print("NATURAL_TOTAL scans=",speech.scan_count," peak=",mouth_peak," pairs=",speech.completed)
 	await finish()
-func touch(at:Vector2,down:bool,cancel:bool=false)->void:
-	var e:=InputEventScreenTouch.new();e.index=2;e.position=at;e.pressed=down;e.canceled=cancel
-	Input.parse_input_event(e);Input.flush_buffered_events()
-func drag(at:Vector2)->void:
-	var e:=InputEventScreenDrag.new();e.index=2;e.position=at;e.relative=Vector2(-120,-114)
-	Input.parse_input_event(e);Input.flush_buffered_events()

@@ -57,7 +57,7 @@ func duty(p:Dictionary,base:Dictionary,stamp:int)->Dictionary:
 	if (m>=START-18+gate_lag and m<START) or (m>=END and m<END+17+gate_lag):
 		return {"site":"y_school","activity":"village_gate" if m<START else "village_dismissal","lane":lane}
 	if m>=END+17+gate_lag and m<1040:
-		return {"site":("home_%d"%int(p.address)) if p.village=="yozgand" else "","activity":"after_school","lane":lane}
+		return {"site":"","activity":"after_school","lane":lane}
 	return base
 func show_at(stamp:int,eye:Vector3,active:Dictionary,closeup:bool=true)->void:
 	if not bound:return

@@ -8,7 +8,6 @@ const Car:=preload("res://game/yozgand/regional_traffic_car.gd")
 const Vision:=preload("regional_traffic_visibility.gd")
 const IN_M:=114.
 const OUT_M:=149.
-const INVISIBLE_M:=190.
 var pull_aside:=preload("solo_pullaside.gd").new()
 var visit:CanvasLayer
 var world:Node3D
@@ -23,6 +22,7 @@ var _now:=0.
 var peak_live:=0
 var peak_detail:=0
 var _detail_owner:WeakRef
+var _detail_changed_frame:=-1000
 var materializations:=0
 var rejected_visibility:=0
 var last_rows:=0
@@ -33,6 +33,8 @@ func setup(s:CanvasLayer,c:RefCounted)->void:
 	route.begin(world);pull_aside.setup(self)
 	var local:=preload("res://game/yozgand/local_road_traffic.gd").new()
 	local.name="LocalRoadTraffic";add_child(local);local.setup(self)
+	var service:=preload("res://game/yozgand/school_taxi_service.gd").new()
+	service.name="SchoolMarketTaxis";add_child(service);service.setup(self)
 func solo_pullaside()->RefCounted:return pull_aside
 func road_space()->PhysicsDirectSpaceState3D:return world.get_world_3d().direct_space_state
 
@@ -62,21 +64,27 @@ func refresh_visual_tier()->void:
 	# followed car; turning around at the boundary cannot churn near scenes.
 	var focus:Vector3=visit.visitor.global_position
 	var owner:RefCounted=_detail_owner.get_ref() if _detail_owner else null
-	if is_instance_valid(owner) and is_instance_valid(owner.body) and owner.skin.near_model:
-		if owner.body.global_position.distance_squared_to(focus)<24.*24.:return
-		owner.skin.set_detail(false)
-	_detail_owner=null
+	var keep:bool=is_instance_valid(owner) and is_instance_valid(owner.body) and owner.skin.near_model and owner.body.global_position.distance_squared_to(focus)<24.*24.
+	# Hold a close owner for half a second after promotion, so orbit/pan
+	# does not churn meshes when a player quickly looks back and forth.
+	if keep and (Engine.get_physics_frames()-_detail_changed_frame<30 or _visible(owner.body.global_position,owner.spec.get("traffic_profile",{}))):return
 	var local_node:=get_node_or_null("LocalRoadTraffic")
 	var candidate:RefCounted=null;var nearest:=18.*18.
 	var groups:Array=[live]
 	if is_instance_valid(local_node):groups.append(local_node.live)
 	for group:Dictionary in groups:
 		for car:RefCounted in group.values():
-			if not is_instance_valid(car.body) or not is_instance_valid(car.skin_root):continue
+			if car==owner or not is_instance_valid(car.body) or not is_instance_valid(car.skin_root):continue
 			var d:=focus.distance_squared_to(car.body.global_position)
-			if d<nearest:nearest=d;candidate=car
+			# Never spend our one detailed driver and cabin on a car behind the
+			# active cameras when another car passes in front at arm's length.
+			if d<nearest and _visible(car.body.global_position,car.spec.get("traffic_profile",{})):
+				nearest=d;candidate=car
+	if keep and not candidate:return
+	if is_instance_valid(owner) and is_instance_valid(owner.body) and owner.skin.near_model:owner.skin.set_detail(false)
+	_detail_owner=null
 	if candidate and candidate.skin.set_detail(true):
-		_detail_owner=weakref(candidate);peak_detail=maxi(peak_detail,1)
+		_detail_owner=weakref(candidate);_detail_changed_frame=Engine.get_physics_frames();peak_detail=maxi(peak_detail,1)
 
 func _refresh()->void:
 	if visit.fleet.visual==null:return
@@ -92,9 +100,11 @@ func _refresh()->void:
 		var car:RefCounted=live[id];var at:Vector3=car.body.global_position
 		var d:=p.distance_squared_to(at)
 		var observed:bool=_visible(at,car.spec.get("traffic_profile",{})) if d>OUT_M*OUT_M or car.hold_time>4. else false
-		# By 190 m the road skin is fully beyond its 164–182 m authored visibility
-		# envelope, including the car shell. Never pop a visible car at 149 m.
-		if d>INVISIBLE_M*INVISIBLE_M or (d>OUT_M*OUT_M and not observed):
+		# Use one continuous envelope: beyond the drawable sphere an approaching
+		# car is kept warm, then the ordinary observed check takes over. A hard
+		# 190 m cutoff here would strand a slow car between the two ranges.
+		var warm:bool=d<=Vision.FORWARD_OUT*Vision.FORWARD_OUT and d>OUT_M*OUT_M and Vision.beyond_visible_ahead(visit,world,at)
+		if d>Vision.FORWARD_OUT*Vision.FORWARD_OUT or d>OUT_M*OUT_M and not observed and not warm:
 			_drop(id,car.hold_time>0.);continue
 	refresh_visual_tier()
 	if live.size()>=Times.MAX_ACTIVE:return
@@ -106,7 +116,7 @@ func _refresh()->void:
 		if live.has(id) or _done.has(id) or row.complete:continue
 		var tr:RefCounted=route.outbound if row.direction==0 else route.inbound
 		var at:Vector3=tr.point(row.station);var d:=p.distance_squared_to(at)
-		if d>IN_M*IN_M:continue
+		if d>Vision.FORWARD_IN*Vision.FORWARD_IN:continue
 		# Supplementary trips must not materialize close behind the player or
 		# bunch with a delayed highway/town car, even when both are off camera.
 		if posmod(id,100)>=64:
@@ -119,6 +129,9 @@ func _refresh()->void:
 		if preset.get("traffic_profile",{}).get("wide_trunk",false):
 			if not tr.wide_admits(row.station):continue
 			at=tr.wide_point(row.station)
+		# A driver looking straight ahead must not have to turn away to meet
+		# oncoming traffic. Prime the same scheduled body beyond its draw range.
+		if d>IN_M*IN_M and not Vision.beyond_visible_ahead(visit,world,at):continue
 		if _visible(at,preset.get("traffic_profile",{})):rejected_visibility+=1;continue
 		options.append([d,row,tr,preset])
 	options.sort_custom(func(a,b):return a[0]<b[0])

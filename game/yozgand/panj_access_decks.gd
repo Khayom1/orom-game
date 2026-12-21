@@ -55,7 +55,7 @@ func setup(town:Node3D,route:Node3D,st:Material,roads:Array)->void:
    start=false;old_l=l;old_r=r;prior=far
   bounds.append(box.grow(.015));triangles.append(tris)
  t.index();var mesh:=MeshInstance3D.new();mesh.name="StreetAdapters";mesh.mesh=t.commit();mesh.material_override=st
- mesh.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF;add_child(mesh)
+ mesh.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF;add_child(mesh);preload("res://game/people/shoe_support.gd").install(mesh)
  var body:=StaticBody3D.new();body.name="GroundTransition";body.collision_layer=1;body.collision_mask=0
  var hit:=CollisionShape3D.new();var solid:=ConcavePolygonShape3D.new();solid.backface_collision=true;solid.set_faces(physical);hit.shape=solid
  body.add_child(hit);add_child(body)

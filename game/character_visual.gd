@@ -66,6 +66,9 @@ const LOCAL_PHONE_ARMS_LAYER := 1 << 18
 var solo_punch_target := Vector3.ZERO
 var solo_punch_basis := Basis.IDENTITY
 var solo_punch_weight := 0.0 # Nonzero only during a local scenery gesture.
+var solo_gesture_shape:=0. # Signed silhouette envelope; the controller owns duration.
+var _gait_bank:=Vector2.ZERO
+var _gait_last_speed:=0.
 var accessory_contact: Callable # Optional author-provided wrist frame for a local held prop.
 var held_pose_update: Callable
 var phone_ear_pose_update: Callable
@@ -104,6 +107,9 @@ var _market_step_age:=0.
 var _market_stance:="L"
 var _market_settling:=false
 const MARKET_STEP_TIME:=.29
+const ShoeHull=preload("res://game/people/sole_hulls.gd")
+var _sole_sets:Dictionary={}
+var _shoe_support:=preload("res://game/people/shoe_support.gd").new()
 var _feet_offset := {"L":0.0,"R":0.0}
 var _vertical_speed := 0.0
 var _walk_crouch := 0.
@@ -182,6 +188,7 @@ func _ready() -> void:
 				mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 				mesh.extra_cull_margin = 1.8
 			arms.visible = false
+	for side:String in ["L","R"]:_sole_sets[side]=ShoeHull.markers(MODELS[model_index].get_file().get_basename(),side)
 	ready_for_animation = true
 	_play("idle", 0.0)
 	animator.advance(0.0)
@@ -536,7 +543,7 @@ func _begin_brake_step()->void:
 	if left<0 or right<0:return
 	var l:=skeleton.global_transform*(skeleton.get_bone_global_pose(left)*SOLE_MARKER)
 	var r:=skeleton.global_transform*(skeleton.get_bone_global_pose(right)*SOLE_MARKER)
-	if absf(minf(l.y,r.y)-global_position.y)>.085:return
+	if absf(minf(l.y,r.y)-global_position.y-_shoe_support.lift)>.085:return
 	_brake_from={"L":l,"R":r}
 	_brake_origin=global_position
 	_brake_restart=false
@@ -564,7 +571,7 @@ func _brake_weight_transfer(delta:float)->void:
 		var start:Vector3=_brake_from[leg]
 		var phase:=smoothstep(BRAKE_CHANGEOVER,BRAKE_SETTLED,_brake_age)
 		var to:=f.origin+(start-sole).slide(Vector3.UP)*(1.-phase)
-		to.y+=(_brake_origin.y+.002-sole.y)*(1.-phase)
+		to.y+=(_brake_origin.y+_shoe_support.lift+.002-sole.y)*(1.-phase)
 		var radius:=h.distance_to(k)+k.distance_to(f.origin)-.006
 		var dxz:=Vector2(to.x-h.x,to.z-h.z).length_squared()
 		var max_vertical:=sqrt(maxf(.001,radius*radius-dxz))
@@ -589,7 +596,7 @@ func _brake_sole_step(side:String,foot:Transform3D,hit:Dictionary,ground_offset:
 	var mix_amount:=smoothstep(0.,1.,phase)
 	var offset:=(start-sole).slide(Vector3.UP)
 	var ground:float=hit.position.y
-	if absf(ground-_brake_origin.y)>.12:return Vector3.ZERO
+	if absf(ground-_brake_origin.y-_shoe_support.lift)>.12:return Vector3.ZERO
 	# Arc vanishes at both contact points. Short/near-neutral stops need
 	# no conspicuous stamp. A shoe already airborne can descend as authored.
 	var distance:=offset.length()
@@ -616,7 +623,7 @@ func _seed_turn_contacts() -> void:
 		if id<0:continue
 		var pose:=skeleton.global_transform*skeleton.get_bone_global_pose(id)
 		var sole:=pose*SOLE_MARKER
-		if absf(sole.y-global_position.y)<.045 and -pose.basis.x.normalized().y>.85:
+		if absf(sole.y-global_position.y-_shoe_support.lift)<.045 and -pose.basis.x.normalized().y>.85:
 			_turn_anchors[side]=sole
 
 func _turn_sole_correction(side:String,foot:Transform3D,hit:Dictionary,delta:float)->Vector3:
@@ -713,11 +720,17 @@ func update_motion(delta: float, velocity: Vector3, sitting: bool, in_water: boo
 	var contact_action: String = ""
 	var finished_action: String = ""
 	animation_clock += delta
+	var free_stance:=not sitting and not in_water and not _swimming and _drive_weight<.001
+	var surface_lift:=_shoe_support.root_lift(self,delta,on_floor and free_stance,not free_stance)
 	_vertical_speed = velocity.y
 	swim_pose.advance(delta,_swimming,velocity,_physical_swim_pose)
 	_physical_swim_pose = Vector2(-1,-1)
 	_swim_weight = swim_pose.weight
 	swim_pose.apply_body(self)
+	# SwimPose owns the authored body/arms origins, even when its weight is
+	# zero on dry land. Compose AFTER that writer; do not overwrite it.
+	body.position.y+=surface_lift
+	if arms!=null:arms.position.y+=surface_lift
 	jump_pose.advance(delta, velocity, on_floor, not sitting and _swim_weight<.01, jump_preparation)
 	jump_phase = jump_pose.phase
 	_drive_weight = move_toward(_drive_weight,_drive_desired,delta*4.8)
@@ -731,6 +744,7 @@ func update_motion(delta: float, velocity: Vector3, sitting: bool, in_water: boo
 	var market_eligible:=allow_pivot and action_name.is_empty() and not _has_interaction_target
 	if market_overlay:
 		_market_update(delta,Vector2(velocity.x,velocity.z).length(),market_eligible)
+	var yaw_before:=rotation.y
 	var market_turn:=false
 	if market_overlay and market_eligible and _market_target.is_finite() and _market_layer.x>.1:
 		# Finish braking before turning towards the counter/partner. Rotate the
@@ -757,6 +771,17 @@ func update_motion(delta: float, velocity: Vector3, sitting: bool, in_water: boo
 	if arms_only != _first_person:
 		set_first_person(arms_only)
 	var speed: float = Vector2(velocity.x, velocity.z).length()
+	# Authored loops remain authoritative. Add a smooth upper-body lag
+	# on braking/turning so the person does not pivot like a single board.
+	# No camera, contact, capsule, held-object or root motion is displaced.
+	var dynamic_ok:=allow_pivot and not market_overlay and not accessory_contact.is_valid() and solo_punch_weight<.001 and delta>0. and delta<=.045
+	if dynamic_ok:
+		var accel:=clampf((speed-_gait_last_speed)/delta,-6.,6.)
+		var turn_rate:=clampf(angle_difference(yaw_before,rotation.y)/delta,-4.,4.)
+		var wanted:=Vector2(accel*.012,turn_rate*.024*smoothstep(.20,1.2,speed))
+		_gait_bank=_gait_bank.lerp(wanted,1.-exp(-10.*delta))
+	else:_gait_bank=Vector2.ZERO
+	_gait_last_speed=speed
 	var last_gait:=active_clip=="walk" or active_clip=="run" or active_clip=="stroll"
 	var free_ground_gait:=not in_water and _walk_crouch<.01 and _phone_weight<.01 and _drive_weight<.01
 	# Input always wins: standing/moving cancels an autonomous gesture immediately.
@@ -884,6 +909,14 @@ func _apply_additive(rig: Skeleton3D, bones: Dictionary, delta: float,
 	if chest >= 0:
 		var breath: float = sin(animation_clock * (1.6 + exertion * 1.6)) * (0.0025 + exertion * 0.004)
 		rig.set_bone_pose_scale(chest, Vector3(1.0, 1.0 + breath, 1.0 + breath))
+	if chest>=0 and _gait_bank.length_squared()>.000006:
+		var upper:=rig.get_bone_global_pose(chest)
+		upper.basis=Basis(Vector3.RIGHT,_gait_bank.x)*Basis(Vector3.BACK,-_gait_bank.y)*upper.basis
+		rig.set_bone_global_pose(chest,upper)
+		if head>=0:
+			var gaze:=rig.get_bone_global_pose(head)
+			gaze.basis=Basis(Vector3.BACK,_gait_bank.y*.62)*Basis(Vector3.RIGHT,-_gait_bank.x*.46)*gaze.basis
+			rig.set_bone_global_pose(head,gaze)
 	# Free limbs follow the physical stroke first. Explicit held-object and
 	# release poses below retain final authority over the occupied right arm.
 	swim_pose.apply_arms(self,rig,bones)
@@ -926,6 +959,17 @@ func _apply_additive(rig: Skeleton3D, bones: Dictionary, delta: float,
 		_pose_hand_basis(rig,bones,"L",global_basis*Basis(Vector3.DOWN,Vector3.LEFT,Vector3.FORWARD),_phone_weight)
 		_grip_fingers(rig,bones,"L",0.05,_phone_weight)
 	elif solo_punch_weight > .001:
+		# Original stylised upper-body overlay. Spine silhouette and trailing
+		# free arm follow the same signed motion arc; don't disturb base legs.
+		if chest>=0:
+			var gesture:=rig.get_bone_global_pose(chest)
+			gesture.basis=Basis(Vector3.UP,solo_gesture_shape*.20)*Basis(Vector3.RIGHT,solo_gesture_shape*.065)*gesture.basis
+			rig.set_bone_global_pose(chest,gesture)
+		var free_arm:int=bones.get("L UpperArm",-1)
+		if free_arm>=0:
+			var arm_pose:=rig.get_bone_global_pose(free_arm)
+			arm_pose.basis=Basis(Vector3.RIGHT,-solo_gesture_shape*.17)*arm_pose.basis
+			rig.set_bone_global_pose(free_arm,arm_pose)
 		_reach_hand(rig,bones,"R",solo_punch_target,solo_punch_weight)
 		_pose_hand_basis(rig,bones,"R",solo_punch_basis,solo_punch_weight)
 		_grip_fingers(rig,bones,"R",1.45,solo_punch_weight)
@@ -1369,9 +1413,16 @@ func _ground_feet(delta: float, preserve_swing:=false) -> void:
 		if upper<0 or lower<0 or foot_id<0: continue
 		var foot := skeleton.get_bone_global_pose(foot_id)
 		var world := skeleton.global_transform*foot.origin
-		var query := PhysicsRayQueryParameters3D.create(world+Vector3.UP*0.28,world-Vector3.UP*0.33,1|16)
+		var foot_pose:=skeleton.global_transform*foot
+		var sole_probe:=ShoeHull.lowest(_sole_sets[side],foot_pose,Vector3.UP) if not _sole_sets[side].is_empty() else foot_pose*SOLE_MARKER
+		var query := PhysicsRayQueryParameters3D.create(sole_probe+Vector3.UP*.33,sole_probe-Vector3.UP*.36,1|16)
 		if owner_body!=null: query.exclude=[owner_body.get_rid()]
 		var hit := get_world_3d().direct_space_state.intersect_ray(query)
+		var physical_contact:=Vector3.INF
+		if not hit.is_empty():
+			physical_contact=hit.position
+			var surface:Vector3=hit.position
+			surface.y=_shoe_support.skin_y(self,surface);hit.position=surface
 		var wanted := 0.0
 		if preserve_swing and not hit.is_empty():
 			# A flat floor must not drag the swinging shoe down during toe-off.
@@ -1379,8 +1430,8 @@ func _ground_feet(delta: float, preserve_swing:=false) -> void:
 			# constant ankle height. Airborne shoes smoothly release the offset.
 			var sole:=skeleton.global_transform*(foot*SOLE_MARKER)
 			var ground:float=(hit.position as Vector3).y
-			var lift:=sole.y-global_position.y
-			var terrain_delta:=ground-global_position.y
+			var lift:=sole.y-global_position.y-_shoe_support.lift
+			var terrain_delta:=ground-global_position.y-_shoe_support.lift
 			var weight:=1.-smoothstep(.04,.14,lift)
 			wanted=clampf(maxf(terrain_delta*weight,ground-sole.y-.003),-.16,.19)
 		elif not hit.is_empty() and world.y-global_position.y < 0.23:
@@ -1389,6 +1440,12 @@ func _ground_feet(delta: float, preserve_swing:=false) -> void:
 		var turn_offset:=_turn_sole_correction(side,foot,hit,delta) if _pivot_active or _turn_corrections.has(side) else Vector3.ZERO
 		if not _market_plants.is_empty():turn_offset+=_market_sole_step(side,foot,hit)
 		if not _brake_from.is_empty():turn_offset+=_brake_sole_step(side,foot,hit,float(_feet_offset[side]))
+		if not hit.is_empty() and _brake_from.is_empty() and not _pivot_active and _market_plants.is_empty():
+			# The heel, not the ball marker, is lowest on first contact. Never
+			# pull an airborne toe down; only remove a measured intersection.
+			var inset:=float((hit.position as Vector3).y)-sole_probe.y
+			inset=maxf(inset,ShoeHull.edge_inset(self,_shoe_support,_sole_sets[side],foot_pose,sole_probe,physical_contact,hit.normal))
+			_feet_offset[side]=maxf(float(_feet_offset[side]),clampf(inset,-.16,.19))
 		if absf(_feet_offset[side])<.003 and turn_offset.length_squared()<.000009:continue
 		var destination:=skeleton.to_local(world+Vector3.UP*float(_feet_offset[side])+turn_offset)
 		var hip := skeleton.get_bone_global_pose(upper)

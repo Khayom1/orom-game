@@ -2,15 +2,10 @@ extends RefCounted
 ## Shared, single-surface props. Shapes are rendered geometry only, not physics
 ## props, UI, gameplay pickups or duplicated texture uploads.
 static var meshes:Dictionary={}
-static func kind(p:Dictionary)->String:
-	if p.category=="student":return "exercise"
-	match String(p.role):
-		"teaching":return "lesson"
-		"health_service","clinic_admin":return "clinic"
-		"public_reception":return "desk"
-		"orchard_work","gardening","food_processing","baker":return "basket"
-		"shop_work","cold_storage","water_service","transport","minibus_service":return "ledger"
-	return ""
+# Possessions belong to a task, not to someone's name/profession. The teacher
+# explains with free hands, and a seller only carries produce while stocking.
+static func kind_for(site:String,activity:String)->String:
+	return "basket" if site=="panj_bazaar" and activity=="stock_stall" else ""
 static func tri(s:SurfaceTool,a:Vector3,b:Vector3,c:Vector3,color:Color)->void:
 	var n:=(b-a).cross(c-a).normalized()
 	for v:Vector3 in [a,c,b]:
@@ -48,21 +43,4 @@ static func get_mesh(k:String)->ArrayMesh:
 			var a:=TAU*ix/7.;var p:=Vector3(cos(a)*.085,-.137,sin(a)*.085)
 			var fruit:=Color("#94703d") if ix%2 else Color("#a4543e")
 			prism(s,7,.018,.036,p,.024,fruit);prism(s,7,.036,.017,p+Vector3.UP*.024,.022,fruit.lightened(.14))
-	else:
-		var cover:=Color("#435c69")
-		match k:
-			"exercise":cover=Color("#698769")
-			"lesson":cover=Color("#6f4737")
-			"clinic":cover=Color("#558078")
-			"desk":cover=Color("#56667b")
-			"ledger":cover=Color("#82704d")
-		var size:=Vector3(.127,.008,.192) if k=="exercise" else Vector3(.171,.008,.238)
-		var off:=Vector3(0,0,size.z*.36)
-		box(s,off+Vector3.DOWN*.008,size,cover.darkened(.14))
-		box(s,off+Vector3.UP*.002,size*Vector3(.965,2.2,.966),Color("#d9d2b7"))
-		box(s,off+Vector3.UP*.014,size,cover)
-		box(s,off+Vector3(-size.x*.43,.020,0),Vector3(.012,.004,.202 if k!="exercise" else .163),cover.lightened(.26))
-		box(s,off+Vector3(.019,.020,.022),Vector3(.054,.002,.029),Color("#cabf9b"))
-		if k in ["clinic","desk"]:
-			box(s,off+Vector3(0,.022,size.z*.42),Vector3(.075,.009,.024),Color("#939287"))
 	s.index();var out:=s.commit();meshes[k]=out;return out

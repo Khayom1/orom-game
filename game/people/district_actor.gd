@@ -2,17 +2,20 @@ extends CharacterBody3D
 ## Visible civilian locomotion. Targets are checked against the real game
 ## surfaces at the site, and motion goes through the same solid layer as players.
 const Art:=preload("res://game/people/people_art.gd")
+const Gait:=preload("res://game/people/resident_gait.gd")
 var person:Dictionary
 var site:=""
 var activity:=""
 var road:=PackedVector3Array()
 var foot_index:=0
+var _shoe_support:=preload("res://game/people/shoe_support.gd").new()
 var direction:=1
 var reached:=0
 var y_face:=0.
 var standing:=0.
 var hold:=0.
 var speaking:=0.
+var listener_point:=Vector3.INF
 var mouth_level:=0.
 var phase:=0.
 var distance_walked:=0.
@@ -22,6 +25,7 @@ var body_art:Node3D
 var mesh:MeshInstance3D
 var anim:AnimationPlayer
 var current_clip:=""
+var gait_speed:=0.
 var is_near:=false
 var capsule:CollisionShape3D
 var speed:=1.05
@@ -59,6 +63,8 @@ func update_art(near:bool)->bool:
 	if is_instance_valid(body_art) and near==is_near:return true
 	var sc:PackedScene=art_pool.get_scene(person.art,near)
 	if sc==null:return false
+	var phase_before:=Gait.phase_of(anim)
+	var clip_before:=current_clip
 	var next:=sc.instantiate() as Node3D
 	var mesh0:MeshInstance3D=next.find_children("*","MeshInstance3D",true,false)[0]
 	var ap:AnimationPlayer=next.find_children("*","AnimationPlayer",true,false)[0]
@@ -72,18 +78,26 @@ func update_art(near:bool)->bool:
 	modifier.name="CivicGesture"
 	var rig:Skeleton3D=next.find_children("*","Skeleton3D",true,false)[0]
 	modifier.bind(self,rig)
+	if near:preload("res://game/people/sole_floor_pose.gd").new().bind(self,rig,person.art)
 	ap.callback_mode_process=AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
-	_play(false);ap.advance(phase*.73)
+	current_clip=clip_before if clip_before in ["walk","idle"] else "idle"
+	Gait.resume(ap,current_clip,phase_before if phase_before>=0. else phase)
+	ap.speed_scale=Gait.cadence(person.art,s,gait_speed) if current_clip=="walk" else 1.
 	return true
 func _exit_tree()->void:
 	if is_instance_valid(body_art):Art.detach_rig_mesh(body_art)
-func _play(moving:bool)->void:
+func _play(speed_now:float,dt:float)->void:
 	if not anim:return
-	var clip:="walk" if moving else "idle"
+	# Distance travelled after collision, not requested velocity: a resident
+	# against a wall settles, and a slow first frame cannot lock their gait.
+	gait_speed=lerpf(gait_speed,speed_now,1.-exp(-18.*dt))
+	var walking:=speed_now>(.075 if current_clip=="walk" else .16)
+	var clip:="walk" if walking else "idle"
 	if clip!=current_clip:
-		var a:=anim.get_animation(clip);if a:a.loop_mode=Animation.LOOP_LINEAR
-		anim.play(clip,.19,1. if not moving else clampf(Vector2(velocity.x,velocity.z).length()/1.12,.55,1.22))
+		anim.get_animation(clip).loop_mode=Animation.LOOP_LINEAR
+		anim.play(clip,.17 if walking else .23)
 		current_clip=clip
+	anim.speed_scale=Gait.cadence(person.art,body_art.scale.y,gait_speed) if walking else 1.
 func reassign(next_activity:String,new_path:PackedVector3Array)->void:
 	if road==new_path and activity==next_activity:return
 	guided=false;guided_arrived=false
@@ -102,8 +116,7 @@ func return_to_chair(chair:Vector3,yaw:float)->void:
 	sitting_down=true;seated_transit=true;transit_seconds=.7;fold=0.;chair_yaw=yaw
 	departure_vector=chair-global_position;velocity=Vector3.ZERO
 func face_listener(listener:Vector3)->void:
-	var v:=listener-global_position
-	if v.length_squared()>.01:y_face=atan2(v.x,v.z)
+	listener_point=listener
 	speaking=2.5
 func set_voice_level(value:float)->void:mouth_level=clampf(value,0.,1.)
 func _physics_process(dt:float)->void:
@@ -138,6 +151,7 @@ func _physics_process(dt:float)->void:
 	velocity.x=move_toward(velocity.x,hv.x,3.7*dt);velocity.z=move_toward(velocity.z,hv.y,3.7*dt)
 	velocity.y=-.08 if is_on_floor() else maxf(-12.,velocity.y-12.*dt)
 	move_and_slide()
+	body_art.position.y=_shoe_support.root_lift(self,dt,is_on_floor())
 	var traveled:=Vector2(global_position.x-old.x,global_position.z-old.z).length()
 	distance_walked+=traveled
 	if hv.length_squared()>.25 and traveled<.006 and is_on_floor():wait_time+=dt
@@ -147,11 +161,20 @@ func _physics_process(dt:float)->void:
 		if not guided:
 			direction=-direction;foot_index=clampi(foot_index+direction,0,road.size()-1)
 		standing=.7+phase*.7;wait_time=0.;blocked_ticks+=1
+	if speaking>0. and listener_point.is_finite():
+		# A conversation starts by looking toward the partner, not by
+		# teleporting the whole body's heading between rendered frames.
+		var offset:=listener_point-global_position
+		if Vector2(offset.x,offset.z).length_squared()>.01:
+			var error:=angle_difference(y_face,atan2(offset.x,offset.z))
+			y_face+=clampf(error*(1.-exp(-5.2*dt)),-2.8*dt,2.8*dt)
+	elif speaking<=0.:
+		listener_point=Vector3.INF
 	if speaking<=0. and standing>0. and rest_look.is_finite():
 		var gaze:=rest_look-global_position
 		if gaze.length_squared()>.01:y_face=lerp_angle(y_face,atan2(gaze.x,gaze.z),1.-exp(-4.5*dt))
 	body_art.rotation.y=y_face
 	step_count+=1
-	_play(traveled>dt*.20)
+	_play(traveled/maxf(dt,.0001),dt)
 	var interval:=1./30. if is_near else 1./15.
 	if lod_time>=interval:anim.advance(lod_time);lod_time=0.

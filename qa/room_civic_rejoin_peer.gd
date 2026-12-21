@@ -5,7 +5,7 @@ extends "res://qa/room_civic_code_peer.gd"
 func compare()->void:
 	var net:Node=game.lan;var old_world:=map.get_instance_id();var me:int=net.local_slot
 	var wire=net._civic
-	if not check(await wait_for(func()->bool:return wire.minutes()>=0. and (wire.features()&15)==15,15.),"first session negotiated compatible civilian content"):return
+	if not check(await wait_for(func()->bool:return wire.minutes()>=0. and (wire.features()&15)==7,15.),"first session negotiated compatible civilian content"):return
 	var old_clock:float=wire.minutes()
 	if role=="host":
 		if not check(await wait_for(func()->bool:return net._invites.has(1) and net._invites[1].checkpoint.size()>0,14.),"host received real guest checkpoint before signal loss"):return

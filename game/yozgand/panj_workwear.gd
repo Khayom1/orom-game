@@ -52,6 +52,7 @@ func _ready()->void:
 	item.mesh=_kit_mesh()
 	item.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	socket.add_child(item)
+	item.hide()
 	visual.accessory_contact=_wrist_frame
 
 func _physics_process(delta:float)->void:
@@ -61,7 +62,8 @@ func _physics_process(delta:float)->void:
 		var h:Vector3=wearer.get_real_velocity()
 		var busy:bool=wearer.get_meta(&"market_duty",&"")==&"inspection" and wearer.is_on_floor() and Vector2(h.x,h.z).length()<.16 and wearer.global_position.distance_to(wearer.destination)<.55
 		still=still+sample_time if busy else 0.
-		working=still>.26 and still<3.65
+		working=still>.26 and still<3.65 and not wearer.has_meta(&"market_phase")
+		item.visible=working
 		sample_time=0.
 	inspection=move_toward(inspection,float(working),delta*(1.25 if working else 1.65))
 	if inspection>.05 and wearer.global_position.distance_squared_to(wearer.ecosystem.player.global_position)<144.:

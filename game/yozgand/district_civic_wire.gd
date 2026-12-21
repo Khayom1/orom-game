@@ -46,7 +46,7 @@ func mounted(world: Node3D, actor: CharacterBody3D) -> void:
 	world.add_child(view)
 	view.mount(world,actor,self)
 	services.mount(self,world)
-	_local_caps=8 # shared conversation gesture
+	_local_caps=0 # no tap-to-greet capability on either side of a mixed room
 	if services.weather_available:_local_caps|=32
 	if services._available_school:_local_caps|=1
 	if services._available_fleet:_local_caps|=2
@@ -108,7 +108,7 @@ func _packet(id: int, data: PackedByteArray) -> void:
 		var slot:int=lan._active_source(id)
 		if slot>0 and peers.has(id): _speak(slot,int(data[5]),now)
 		return
-	if data[4]==REPLY and data.size()==10 and lan.role=="guest" and id==1 and lan._has_host_link() and minutes()>=0.:
+	if data[4]==REPLY and (features()&8)!=0 and data.size()==10 and lan.role=="guest" and id==1 and lan._has_host_link() and minutes()>=0.:
 		var index:=int(data[5]);var slot:=int(data[6]);var order:=data.decode_u16(7)
 		var gap:=posmod(order-_last_utterance,65536)
 		if slot>2 or index>=Life.KEYS.size() or (_last_utterance>=0 and (gap==0 or gap>=32768)):return

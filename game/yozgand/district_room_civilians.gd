@@ -23,9 +23,7 @@ var _anim_age := {}
 var _schedule := {}
 var _evaluated := -1
 var _rig_available := false
-var talk_near := -1
 var last_greeting: Dictionary = {}
-var _offer_timer := 0.
 var hearing := {}
 var _nominal_paths := {}
 
@@ -39,15 +37,13 @@ func mount(terrain: Node3D, observer: CharacterBody3D, channel: RefCounted) -> v
 	_prepare_sites()
 	var main:Node=channel.lan.get_parent()
 	session=main.get("session") as CanvasLayer if main and "session" in main else null
-	if is_instance_valid(session) and is_instance_valid(session.visit_controls):
-		session.visit_controls.action_requested.connect(_civilian_action)
 	_rig_available=ResourceLoader.exists(Rig.MODELS[4])
 
 func _build_drop_box(_site: Node3D) -> void:
 	pass # Physical inventory / economy is owned by Solo; no duplicate collision.
 
 func _clear_people() -> void:
-	_clear_talk();hearing.clear()
+	hearing.clear()
 	for role: StringName in workers:
 		RetireVisuals.detach(workers[role]);workers[role].queue_free()
 	workers.clear(); tracks.clear(); _anim_age.clear(); _evaluated=-1
@@ -132,9 +128,6 @@ func _physics_process(delta: float) -> void:
 		_schedule.clear()
 		for step in range(1,8):_schedule[step]=Day.at(whole-step)
 		for role: StringName in workers:tracks[role]=_track(role)
-	_offer_timer-=delta
-	if _offer_timer<=0.:
-		_offer_timer=.15; _offer_talk()
 	focus_seconds-=delta
 	if focus_seconds<=0:
 		focus_seconds=LOOKUP_INTERVAL;_nearby()
@@ -144,6 +137,12 @@ func _physics_process(delta: float) -> void:
 		b.global_position=frame.origin
 		b.destination=tr.to
 		b.set_meta(&"market_duty",state[role])
+		# A passive replica uses the same stationary inspection window as the
+		# local worker. Never carry a ledger along a path/through a handover.
+		var kit:=b.get_node_or_null("PanjShiftKit")
+		if is_instance_valid(kit) and is_instance_valid(kit.item):
+			var age:float=time-float(tr.start)-float(tr.seconds)
+			kit.item.visible=state[role]==&"inspection" and age>.26 and age<3.65
 		_anim_age[role]=float(_anim_age[role])+delta
 		var dist:=b.global_position.distance_squared_to(player.global_position)
 		if float(_anim_age[role])<(1./15. if dist>24.*24. else 1./30.):continue
@@ -186,48 +185,6 @@ func nominal_position(index:int, stamp:float) -> Vector3:
 		_nominal_paths[role]=points
 	return pose(_track_for(role,_nominal_paths[role]),stamp).origin
 
-func _talk_enabled() -> bool:
-	if not is_instance_valid(session) or not session.active() or session._app_paused or not session._app_focused:return false
-	var c:Control=session.visit_controls
-	return enabled_last and (wire.features()&8)!=0 and player.enabled and not player.in_water and c.enabled and c.hud_visible and not c.menu_open and not c.vehicle_mode and not c.phone_focus and (not session.handset or not session.handset.is_out()) and (not session.district_map or not session.district_map.is_large_open())
-
-func _clear_talk() -> void:
-	if talk_near<0:return
-	talk_near=-1
-	if not is_instance_valid(session) or not is_instance_valid(session.visit_controls):return
-	var c:Control=session.visit_controls
-	if str(c.get_meta("qualified_context_identity","")).begins_with("room-person:"):c.remove_meta("qualified_context_identity")
-	if c.context_action!=&"talk":return
-	c.context_action=&"";c.context_label="";c.queue_redraw()
-
-func _nearest_speaker() -> int:
-	var best:=-1;var best_sq:=2.55*2.55
-	for role:StringName in workers:
-		var pos:Vector3=workers[role].global_position
-		var d:=pos.distance_squared_to(player.global_position)
-		if d>=best_sq or absf(pos.y-player.global_position.y)>.65:continue
-		var ray:=PhysicsRayQueryParameters3D.create(player.global_position+Vector3.UP*1.45,pos+Vector3.UP*1.45,1|16)
-		ray.exclude=[player.get_rid()]
-		if not get_world_3d().direct_space_state.intersect_ray(ray).is_empty():continue
-		best=KEYS.find(role);best_sq=d
-	return best
-
-func _offer_talk() -> void:
-	if not _talk_enabled():_clear_talk();return
-	var c:Control=session.visit_controls
-	if c.context_action not in [&"",&"talk"]:_clear_talk();return
-	var nearest:=_nearest_speaker()
-	if nearest<0:_clear_talk();return
-	var label:String=workers[KEYS[nearest]].get_meta("display_name")
-	var identity:="room-person:"+str(KEYS[nearest])
-	if c.context_action==&"talk" and c.context_label==label and talk_near==nearest and str(c.get_meta("qualified_context_identity",""))==identity:return
-	c.set_meta("qualified_context_identity",identity)
-	talk_near=nearest;c.context_action=&"talk";c.context_label=label;c.context_icon="hand";c.queue_redraw()
-
-func _civilian_action(action:StringName) -> void:
-	if action!=&"talk" or talk_near<0 or not _talk_enabled() or _nearest_speaker()!=talk_near:return
-	wire.request_greeting(talk_near)
-
 func hear_civic(index:int, slot:int, order:int, source_position:Vector3) -> void:
 	if index<0 or index>=KEYS.size() or not workers.has(KEYS[index]):return
 	var role:StringName=KEYS[index];var b:Replica=workers[role]
@@ -245,6 +202,3 @@ func hear_civic(index:int, slot:int, order:int, source_position:Vector3) -> void
 	b.avatar.play_action("talk" if is_instance_valid(audio.stream) else "wave")
 	hearing[role]={"at":source_position,"start":Time.get_ticks_msec(),"duration":duration}
 	last_greeting={"role":index,"slot":slot,"order":order,"clip":path if is_instance_valid(audio.stream) else "","at":source_position}
-
-func _exit_tree() -> void:
-	_clear_talk()

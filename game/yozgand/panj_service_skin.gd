@@ -119,7 +119,9 @@ func _decorate()->void:
 	lens.size=Vector3(.19,.048,.014);lens.material=red
 	for side:float in [-1.,1.]:
 		var m:=MeshInstance3D.new();m.mesh=lens;m.position=Vector3(side*.66,.74,2.004)
-		if WORK_SCENES.has(role):m.position=Vector3(side*.68,.742,2.036)
+		if WORK_SCENES.has(role):
+			lens.size=Vector3(.135,.042,.011)
+			m.position=Vector3(side*.68,.749,2.074)
 		if spec.has("traffic_profile"):
 			var tail:=RoadVehicles.vector(spec.traffic_profile.brake_lamp)
 			m.position=Vector3(side*tail.x,tail.y,tail.z)

@@ -43,25 +43,14 @@ func run()->void:
 	check(director.landmarks.size()>=28,"20 authored home placements, eight registered village civic sites")
 	var v:RefCounted=director.village
 	await frames(45)
-	check(v.initialized and v.orchards.size()>0 and v.gardens.size()>0,"actual accepted tree and grape rows indexed")
-	var found:Dictionary={};var plants:=0;var genuine:=0;var max_walk:=0.
+	check(v.initialized and not v.neighbors.is_empty(),"known households have real neighbor gates")
 	var m:=540
 	set_clock(m);await frames(38)
+	var valid:=true
 	for id:String in director.duties:
 		var duty:Dictionary=director.duties[id]
-		if v.targets.has(duty.site):found[duty.site]=id
-	check(found.size()>=4,"occupations distributed across grounded actual agricultural sites")
-	for site:String in found:
-		var at:Vector3=director.landmarks[site][0]
-		look_at_feet(at+Vector3(3.1,0,-1.8))
-		for i in 185:set_clock(m);await physics_frame
-		for id:String in director.walkers:
-			var a:CharacterBody3D=director.walkers[id]
-			if a.site!=site:continue
-			if a.is_on_floor() and a.body_art!=null and a.rest_look==v.targets[site] and a.road.size()>=2:
-				plants+=1;genuine+=1 if a.person.role in ["orchard_work","gardening"] else 0;max_walk=maxf(max_walk,a.distance_walked)
-				expect_path(a,at)
-	check(plants>=4 and plants==genuine and max_walk>.25,"real named farmers grounded and walking beside their row")
+		if duty.site.begins_with("work_orchard_") or duty.site.begins_with("work_vines_"):valid=false
+	check(valid,"trees and trellises do not manufacture unauthorized extra jobs")
 	var seen:Dictionary={};var near_count:=0
 	for t in range(954,1026):
 		for p:Dictionary in director.rows.values():
@@ -76,8 +65,5 @@ func run()->void:
 			var a:CharacterBody3D=director.walkers[id]
 			if a.site==site and a.activity==kind and a.body_art!=null and a.is_on_floor():near_count+=1;break
 	check(seen.has("neighbor_visit") and seen.has("community_visit") and near_count==2,"both authored social visits appear naturally")
-	print("VILLAGE_WORKDAY trees=",v.orchards.size()," vines=",v.gardens.size()," active_sites=",found.size()," site_correct=",plants," max_walk=",max_walk," social=",seen)
+	print("VILLAGE_WORKDAY neighbor_visits=",near_count," social=",seen)
 	await finish()
-func expect_path(a:CharacterBody3D,at:Vector3)->void:
-	for p:Vector3 in a.road:
-		check(p.distance_to(at)<6.5 and abs(p.y-session.world.visit_floor_at(p.x,p.z))<.55,"route stays in actual asset apron with native floor "+a.person.id)

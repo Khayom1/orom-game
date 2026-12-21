@@ -69,15 +69,112 @@ func child_mesh(parent:Node3D,n:String,m:Mesh,at:=Vector3.ZERO)->MeshInstance3D:
  parent.add_child(node);node.owner=hull;return node
 func stripe(side:float,from:float,to:float,y:float,h:float,c:Color,width:=.831):
  var x:=side*width;face(p(x,y,from),p(x,y+h,from),p(x,y+h,to),p(x,y,to),c,p(side,0,0))
+# Coherent, swept lens outlines instead of two floating rectangular cubes.
+# Godot's stored vertex colors are linear, composed on the original 6 draws.
+func front_lens(side:float,clinic:bool,close:bool)->void:
+ var s:=side
+ var dark:=Color("#303a3d")
+ var glass_tone:=Color("#cccac1") if clinic else Color("#d8d1bd")
+ var outer:=.744
+ var inner:=.36 if clinic else .40
+ var upper:=.782 if clinic else .755
+ face(p(s*inner,.641,-2.074),p(s*outer,.652,-2.039),p(s*outer,upper,-2.039),p(s*inner,upper-.044,-2.074),dark,Vector3.FORWARD)
+ face(p(s*(inner+.02),.659,-2.080),p(s*(outer-.016),.666,-2.048),p(s*(outer-.016),upper-.014,-2.048),p(s*(inner+.02),upper-.059,-2.080),glass_tone,Vector3.FORWARD)
+ # Small amber corner strip; target shape respects the existing collider.
+ face(p(s*.726,.658,-2.067),p(s*.764,.660,-2.045),p(s*.764,upper-.044,-2.045),p(s*.726,upper-.026,-2.067),Color("#c8914a"),Vector3.FORWARD)
+ if not close:return
+ for j in (4 if clinic else 3):
+  var x:=inner+.039+j*.061
+  var z:=lerpf(-2.083,-2.049,(x-inner)/(outer-inner))
+  face(p(s*x,.668,z),p(s*(x+.009),.669,z+.001),p(s*(x+.009),upper-.054,z+.001),p(s*x,upper-.053,z),Color("#a7a8a6"),Vector3.FORWARD)
+
+func fascia(clinic:bool,close:bool)->void:
+ var dark:=Color("#2e3537")
+ var metal:=Color("#8e9691")
+ var left:=.338 if clinic else .388
+ var y:=.709 if clinic else .700
+ face(p(-left,.616,-2.093),p(left,.616,-2.093),p(left,y,-2.093),p(-left,y,-2.093),dark,Vector3.FORWARD)
+ if close:
+  for j in range(3 if clinic else 2):
+   var h:=.635+.023*j
+   face(p(-left+.022,h,-2.097),p(left-.022,h,-2.097),p(left-.023,h+.008,-2.097),p(-left+.023,h+.008,-2.097),metal,Vector3.FORWARD)
+  # The bumper is a formed wraparound part, not a plank in front of the front tires.
+  section([ring(-2.105,.668,.457,.585,.035),ring(-2.056,.744,.431,.590,.051),ring(-1.978,.785,.437,.592,.058)],rail if clinic else dark)
+  box(p(0,.531,-2.110),p(.344,.069,.01),Color("#cbcfc5"))
+  for side:float in [-1.,1.]:
+   var s:=side
+   face(p(s*.486,.479,-2.108),p(s*.63,.48,-2.108),p(s*.628,.508,-2.108),p(s*.486,.511,-2.108),dark if clinic else metal,Vector3.FORWARD)
+
+func cab_detail(s:float,clinic:bool)->void:
+ var col:=Color("#3a4445")
+ var glass_outline:=Color("#38494d")
+ var upper:=1.756
+ var front:=p(s*.738,upper,-.613);var rear:=p(s*.761,upper,.224)
+ beam(front,rear,.027,glass_outline)
+ beam(rear,p(s*.814,1.04,.215),.026,glass_outline)
+ beam(p(s*.814,1.04,.215),p(s*.799,1.048,-1.087),.024,glass_outline)
+ # Small lower seams with deliberate gaps at the sill and wheel wells.
+ beam(p(s*.832,.99,.219),p(s*.829,.479,.219),.009,col)
+ beam(p(s*.83,.479,.209),p(s*.83,.481,-.895),.009,col)
+ beam(p(s*.83,.482,-.898),p(s*.834,.99,-.986),.009,col)
+ box(p(s*.838,1.027,.098),p(.024,.037,.153),col)
+ box(p(s*.850,1.028,.096),p(.009,.012,.104),Color("#9aaba9"))
+ # Three connected mirror sections taper into the real old mirror bounds.
+ beam(p(s*.812,1.263,-.769),p(s*.868,1.293,-.771),.048,col)
+ # Side-facing mirror housing/reflection fit the approved original .917m limit.
+ box(p(s*.872,1.311,-.764),p(.066,.102,.13),col)
+ box(p(s*.875,1.311,-.697),p(.054,.080,.010),Color("#82999d"))
+ # Windscreen wipers and two tire-safe lower side reflectors.
+ var low:=p(s*.407,1.066,-1.143);var high:=p(s*.553,1.183,-1.072)
+ beam(low,high,.011,trim)
+ stripe(s,-.62,-.46,.478,.021,Color("#bd9b53"),.839)
+ if not clinic:stripe(s,.61,.77,.78,.024,Color("#8e694e"),.846)
+
+func clinic_tail(close:bool)->void:
+ var dark:=Color("#535e60")
+ for s:float in [-1.,1.]:
+  # Glazing, painted seals and distinct twin loading leaves.
+  box(p(s*.388,1.493,2.025),p(.656,.396,.015),dark)
+  if close:
+   face(p(s*.106,1.317,2.035),p(s*.674,1.328,2.035),p(s*.668,1.642,2.035),p(s*.107,1.662,2.035),Color("#69858b"),Vector3.BACK)
+   box(p(s*.569,1.019,2.046),p(.103,.029,.035),trim)
+   for y in [.93,1.746]:box(p(s*.755,y,2.031),p(.045,.079,.013),steel)
+  box(p(s*.681,.743,2.055),p(.159,.105,.026),Color("#803237"))
+  if close:box(p(s*.68,.693,2.066),p(.113,.025,.008),Color("#d0b68d"))
+ if close:
+  box(p(0,1.235,2.041),p(.012,1.131,.014),dark)
+  # Broad rear step and aerodynamic, roof-flush vent lid.
+  section([ring(1.995,.702,.449,.560,.036),ring(2.071,.662,.461,.535,.024)],rail)
+  section([ring(1.137,.153,1.987,2.004,.007),ring(1.211,.182,1.987,2.026,.011),ring(1.54,.184,1.987,2.024,.011)],Color("#a1afae"))
+  for j in 4:
+   var z:=1.242+j*.056
+   face(p(-.117,2.027,z),p(.117,2.027,z),p(.118,2.027,z+.012),p(-.118,2.027,z+.012),dark,Vector3.UP)
+
+func cargo_tail(close:bool)->void:
+ var dark:=Color("#464944")
+ face(p(-.769,.783,2.036),p(.769,.783,2.036),p(.769,1.045,2.036),p(-.769,1.045,2.036),Color("#829391"),Vector3.BACK)
+ for s:float in [-1.,1.]:
+  box(p(s*.681,.742,2.056),p(.170,.087,.024),Color("#7f3733"))
+  if close:
+   box(p(s*.681,.701,2.070),p(.136,.022,.007),Color("#bf935f"))
+   box(p(s*.777,.908,2.045),p(.036,.178,.015),dark)
+   box(p(s*.487,.825,2.048),p(.098,.037,.028),steel)
+ if close:
+  for j in range(2):
+   var y:=.883+j*.072
+   face(p(-.698,y,2.052),p(.698,y,2.052),p(.687,y+.009,2.052),p(-.687,y+.009,2.052),dark,Vector3.BACK)
+  section([ring(2.047,.746,.503,.575,.025),ring(2.092,.701,.507,.569,.023)],dark)
+  box(p(0,.712,2.073),p(.294,.061,.017),Color("#d4cfba"))
+
 func build(key:String,close:bool)->void:
- details=close;parts=0;paint=mat(.12,.6);clear=mat(.30,.26)
+ details=close;parts=0;paint=mat(.10,.48);clear=mat(.21,.20)
  clear.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
  opaque=open_tool(paint);glass=open_tool(clear);hull=Node3D.new();hull.name="ClinicTransfer" if key=="clinic" else "ProduceCarrier"
  var clinic:=key=="clinic";painted=Color("#d0d6cc") if clinic else Color("#8a9d9e")
  var side_color:=Color("#398884") if clinic else Color("#8a6b4b")
  var glazing:=Color("#718f9990") if close else Color("#536976")
  # Undersill and bonnet radially chamfered; a low chassis doesn't fill four wheel wells.
- section([ring(-2.065,.72,.44,.76,.07),ring(-1.92,.823,.42,.87,.085),ring(-1.17,.829,.46,1.01,.065),ring(-.88,.829,.44,1.02,.06)],painted)
+ section([ring(-2.065,.72,.44,.76 if clinic else .73,.07),ring(-1.964,.782,.427,.83 if clinic else .77,.08),ring(-1.79,.813,.42,.885 if clinic else .817,.074),ring(-1.17,.829,.46,1.01,.065),ring(-.88,.829,.44,1.02,.06)],painted)
  section([ring(-1.98,.69,.39,.61,.06),ring(-1.63,.69,.36,.61,.06),ring(1.91,.69,.36,.61,.06),ring(2.045,.67,.4,.60,.06)],trim)
  section([ring(-1.17,.827,.53,1.043,.055),ring(-.98,.827,.46,1.043,.055),ring(.22,.827,.43,1.043,.055),ring(.34,.819,.52,1.03,.05)],painted)
  # Cab roof and slope-glazed windscreen; cabin is visibly hollow.
@@ -89,22 +186,12 @@ func build(key:String,close:bool)->void:
   beam(p(s*.815,1.01,.264),p(s*.764,1.81,.285),.085,painted)
   face(p(s*.792,1.045,-1.10),p(s*.732,1.756,-.611),p(s*.754,1.756,.228),p(s*.807,1.045,.217),glazing,p(s,.04,0),glass if close else opaque)
   if close:
-   box(p(s*.846,1.283,-.765),p(.078,.038,.038),trim)
-   box(p(s*.879,1.313,-.77),p(.075,.125,.175),trim)
-   box(p(s*.831,1.013,.125),p(.027,.036,.134),trim)
-   beam(p(s*.83,.56,.256),p(s*.83,1.02,.256),.013,trim)
+   cab_detail(s,clinic)
    box(p(s*.71,.943,-.28),p(.094,.15,.31),trim)
-   # Door and foot step edge, formed body not a floating board.
    box(p(s*.776,.4,-.22),p(.125,.055,.89),rail)
    stripe(s,-.948,.20,.795,.105,side_color)
-  # Slim grille assembly, dipped lenses, bumper, indicator and tail lamp units.
-  box(p(s*.585,.682,-2.061),p(.341,.135,.044),trim)
-  box(p(s*.582,.685,-2.088),p(.303,.099,.018),lamp)
-  if close:
-   for xx in [-.079,-.024,.031,.085]:
-    box(p(s*(.582+xx),.681,-2.099),p(.007,.073,.004),Color("#b2b8ac"))
-  box(p(s*.733,.679,-2.062),p(.058,.092,.046),Color("#db9e49"))
-  box(p(s*.68,.72,2.008),p(.138,.138,.04),Color("#a5483f"))
+  front_lens(s,clinic,close)
+ fascia(clinic,close)
  if close:
   box(p(0,1.018,-.92),p(1.47,.15,.28),trim)
   # Seat cushions and backrests support the measured seated rig, not
@@ -120,10 +207,12 @@ func build(key:String,close:bool)->void:
   for a:float in [0.,PI,1.5*PI]:beam(hub,hub+.153*(side*cos(a)+lift*sin(a)),.024,trim)
   beam(p(-.36,.923,-.755),hub,.075,trim)
   box(hub,p(.099,.071,.048),trim)
-  box(p(0,.689,-2.07),p(.819,.163,.048),trim)
-  for l in 3:box(p(0,.650+l*.041,-2.097),p(.77,.012,.009),steel)
-  box(p(0,.519,-2.114),p(.353,.075,.008),Color("#d8dbca"))
-  box(p(0,.49,-2.079),p(1.47,.142,.082),rail)
+  # Dash seams, instrument binnacle and a textile insert on each seat.
+  box(p(-.36,1.093,-.850),p(.28,.050,.144),trim)
+  box(p(.268,1.080,-.921),p(.25,.013,.061),rail)
+  for seat:float in [-.36,.363]:
+   box(p(seat,.763,.029),p(.303,.012,.307),Color("#58605c"))
+   box(p(seat,.963,.183),p(.297,.303,.019),Color("#596761"))
  if clinic:
   # Raised clinic body with uninterrupted painted quarters and upper daylight band.
   section([ring(.27,.784,.61,1.89,.066),ring(.46,.827,.545,1.993,.075),ring(1.86,.827,.53,1.993,.075),ring(2.025,.789,.61,1.91,.063)],painted)
@@ -133,12 +222,7 @@ func build(key:String,close:bool)->void:
    stripe(s,.518,1.09,1.39,.320,Color("#506c77"),.835)
    stripe(s,1.14,1.81,1.39,.320,Color("#627e83"),.835)
    if close:box(p(s*.842,1.114,1.127),p(.028,.125,.038),rail)
-  if close:
-   for s in [-1.,1.]:
-    box(p(s*.39,1.5,2.03),p(.61,.35,.022),Color("#65808a"))
-    box(p(s*.52,1.006,2.046),p(.078,.03,.035),trim)
-   box(p(0,1.23,2.044),p(.018,1.14,.016),trim)
-   box(p(0,1.994,1.36),p(.37,.069,.43),steel)
+  clinic_tail(close)
  else:
   # Cab bulkhead; lower pickup bed, exposed ribs, loads, canvas and lash ties.
   box(p(0,1.347,.33),p(1.54,.86,.085),painted)
@@ -164,6 +248,15 @@ func build(key:String,close:bool)->void:
      for dy in [.89,1.008,1.119]:
       box(p(cx,dy,cz+.149),p(.604,.043,.018),Color("#bf965e"))
      for n in 3:box(p(cx-.18+.18*n,1.152,cz),p(.123,.073,.126),Color("#bf7852") if j==1 else Color("#83904e"))
+  cargo_tail(close)
+  if close:
+   # Wind tensioned canvas seams and thin tie corners, without noisy busywork.
+   for z in [.617,.923,1.225]:
+    beam(p(-.668,1.799,z),p(.668,1.799,z),.013,Color("#79816a"))
+   for side in [-1.,1.]:
+    var s:=float(side)
+    stripe(s,.418,1.894,.77,.022,Color("#535f5d"),.847)
+    stripe(s,.516,1.823,1.029,.026,Color("#9caeaa"),.847)
  # Four fenders trace the wheel travel rims rather than closing them with square boxes.
  for z in [-1.273,1.292]:
   for side in [-1.,1.]:

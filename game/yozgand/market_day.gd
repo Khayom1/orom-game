@@ -105,6 +105,10 @@ static func at(absolute_minute: int) -> Dictionary:
 			var last_taxi := CLOSE-1-posmod(CLOSE-1-open, TAXI_INTERVAL)
 			if minute >= open-TAXI_SHIFT_LEAD and minute < last_taxi+TAXI_SHIFT_TAIL:
 				duty = &"taxi_shift"
+		# Legacy keys are retained for compatibility with existing room replicas
+		# and saves. No guard is generated at a water tap; actual named teachers
+		# now own the two village classrooms, not a separate school gate guard.
+		if role in [&"water_keeper",&"school_keeper"]:duty=&"off_shift"
 		shift[role] = duty
 	return shift
 

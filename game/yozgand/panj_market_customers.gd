@@ -62,7 +62,10 @@ func _motion(b: CharacterBody3D, kind: StringName, look: Vector3 = Vector3.INF) 
 func _show_work_kit(b: CharacterBody3D,show: bool) -> void:
 	var kit:=b.get_node_or_null("PanjShiftKit")
 	if is_instance_valid(kit) and is_instance_valid(kit.item):
-		kit.item.visible=show
+		# Returning to work is not itself a stock check. The worker's
+		# next stationary inspection owns visibility, not the commute.
+		if not show:kit.working=false;kit.inspection=0.
+		kit.item.hide()
 
 func _walk(b: CharacterBody3D,goal: Vector3,phase: StringName) -> void:
 	b.set_meta(&"market_phase",phase)

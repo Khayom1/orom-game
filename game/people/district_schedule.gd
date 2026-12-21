@@ -4,26 +4,70 @@ extends RefCounted
 const PEOPLE:=preload("res://game/people/roster.json")
 const PANJ_SCHOOL:="panj_town_existing"
 const RECEPTION := {"id":"panj_public_desk","name":"Навбатдори қабулгоҳи милитсия","address":0,"village":"","age":36,"role":"public_reception","rank":0,"category":"adult","art":"F01M01","own_art":false,"school":"","shift":"","seat":-1}
-const WORK := {"teaching":["panj_school","y_school"],"health_service":["panj_hospital","y_clinic"],"clinic_admin":["panj_hospital","y_clinic"],"shop_work":["y_shop","panj_shop"],"baker":["panj_bazaar","y_shop"],"food_processing":["panj_bazaar","y_shop"],"water_service":["y_water"],"minibus_service":["y_bus"],"transport":["y_bus"],"tea_service":["panj_bazaar"],"public_reception":["panj_reception"]}
+# Stable assignments to authored facilities; one row = one actual adult, not
+# a new NPC. Site/lane denotes a physical station, with successive shifts using
+# the same station at DIFFERENT times. Roster "role" is biographical, not a
+# license to create a worker at an arbitrary house, water tap or empty field.
+# [site, duty family, start inclusive, finish exclusive, station]
+const POSTS := {
+	"gulnora":["panj_school","teacher",450,744,0],
+	"p017_n02":["panj_school","teacher",744,1025,0],
+	"p012_n01":["y_school","teacher",465,726,0],
+	"p027_n01":["y_school","teacher",465,726,1],
+	"shirin":["panj_hospital","doctor",420,810,0],
+	"p029_n03":["panj_hospital","doctor",810,1140,0],
+	"p015_n02":["panj_hospital","doctor",1140,420,0],
+	"p039_n02":["panj_hospital","doctor",510,1000,1],
+	"p010_n01":["y_clinic","doctor",445,775,0],
+	"p026_n02":["y_clinic","doctor",775,1070,0],
+	"p016_n02":["panj_pharmacy","pharmacist",490,790,0],
+	"p037_n03":["panj_pharmacy","pharmacist",790,1090,0],
+	"mehrona":["y_shop","shopkeeper",438,766,0],
+	"p014_n02":["y_shop","shopkeeper",766,1095,0],
+	"bog_mavluda":["panj_shop","shopkeeper",490,815,0],
+	"p024_n02":["panj_shop","shopkeeper",815,1100,0],
+	"bog_rustam":["panj_bazaar","vendor",490,857,0],
+	"p019_n01":["panj_bazaar","vendor",515,920,1],
+	"p025_n01":["panj_bazaar","vendor",857,1045,0],
+	"cha_nigina":["panj_bazaar","vendor",920,1045,1],
+	"panj_public_desk":["panj_reception","police",435,900,0],
+	"p031_n02":["panj_reception","police",900,1370,0],
+	"p014_n01":["panj_reception","police",1370,435,0],
+	"p036_n02":["panj_reception","police",545,1020,1],
+}
+static func assigned(p:Dictionary, m:int)->Dictionary:
+	var post:Array=POSTS.get(p.id,[])
+	if post.is_empty():return {}
+	var begin:int=post[2];var end:int=post[3]
+	if not ((m>=begin and m<end) if begin<end else (m>=begin or m<end)):return {}
+	var station:int=post[4];var task:String
+	var restock:=posmod(m-begin+station*9,31)<8
+	match String(post[1]):
+		"teacher":
+			var start:=480 if post[0]=="y_school" else (465 if begin<700 else 750)
+			task="teach" if posmod(m-start,48)<39 else "school_break"
+		"doctor":task="night_round" if begin>end else "health_service"
+		"shopkeeper":task="stock_shelf" if restock else "shop_counter"
+		"pharmacist":task="pharmacy_stock" if restock else "pharmacy_counter"
+		"vendor":task="stock_stall" if restock else "sell_produce"
+		"police":task="reception" if station==0 else "police_round"
+	var r:=result(post[0],task,station)
+	r["profession"]=post[1];return r
 const KNOWN_ONLY := [&"study_elsewhere",&"sleep",&"indoors",&"journey"]
 static func result(site:String, activity:String, lane:int)->Dictionary:
 	return {"site":site,"activity":activity,"lane":lane}
 static func at(p:Dictionary, stamp:int)->Dictionary:
+	var private_duty:=preload("res://game/people/private_car_owners.gd").scheduled_duty(String(p.id),stamp)
+	if not private_duty.is_empty():return private_duty
 	var m:=posmod(stamp,1440)
 	var rank:=int(p.rank)
 	var day:=floori(float(stamp)/1440.)
 	var phase:=posmod(rank,5)
-	var yard:="home_%d"%int(p.address) if p.village=="yozgand" else ""
-	var v:Dictionary=result(yard,"family",phase)
-	# Farhod has his own pre-existing canonical native representation next to #122.
+	var v:Dictionary=result("","indoors",phase)
 	if p.id=="farhod":return result("","existing_verge",0)
-	if p.role=="public_reception":
-		return result("panj_reception","reception",0) if m>=435 and m<1090 else result("","off_shift",0)
-	# One scheduled hospital shift overlaps the handover. This is a game duty,
-	# not a claim about real doctors or night staffing at the mapped village.
-	if p.role=="health_service" and rank==2:
-		if m>=1110 or m<435:return result("panj_hospital","night_round",rank)
-		if m<970:return result("","off_night_shift",rank)
+	var shift:=assigned(p,m)
+	if not shift.is_empty():return shift
+	if p.id=="panj_public_desk":return result("","off_shift",0)
 	if m<385 or m>=1210:return result("","sleep",0)
 	if p.category=="pre_school":return result("","indoors",0) # never stage solitary toddlers on roads
 	if p.category=="student":
@@ -56,26 +100,18 @@ static func at(p:Dictionary, stamp:int)->Dictionary:
 	if p.category=="elder" and posmod(addr+day,5)==0:
 		var appointment:=575+posmod(addr*3,105)
 		if m>=appointment and m<appointment+33:return result("panj_hospital","waiting",phase)
-	if p.category=="adult" and p.role not in ["teaching","health_service","clinic_admin","public_reception"]:
-		var visit_time:=1008+posmod(addr*7,41)
-		if m>=visit_time and m<visit_time+28:
+	if p.category=="adult" and posmod(addr+day,3)!=0:
+		# Rotate errand days and start times across the open day. A whole
+		# household must not flood the same counter at the same minute.
+		var seed:=String(p.id).hash()
+		var visit_time:=525+posmod(seed+day*23,465)
+		if m>=visit_time and m<visit_time+19+posmod(seed,10):
 			match posmod(addr+day,4):
 				0:return result("panj_bazaar","shopping",phase)
 				1:return result("panj_shop","shopping",phase)
 				2:return result("panj_reception","paperwork",phase)
 				_:return result("y_shop","errand",phase)
-	var sites:Array=WORK.get(p.role,[])
-	if sites.size()>0 and m<1020+phase:
-		var site:String=sites[rank%sites.size()]
-		if p.role=="teaching":
-			if site=="panj_school":
-				var lesson_teacher:bool=(m<739 and rank==0) or (m>=739 and rank==2)
-				if lesson_teacher:return result(site,"teach" if posmod(m-(465 if m<739 else 750),48)<39 else "school_break",rank)
-				if rank==4 and ((m>=445 and m<480) or (m>=714 and m<767) or m>=994):return result(site,"school_gate",rank)
-				return v
-			return result(site,"teach" if posmod(m-465,48)<39 else "school_break",rank)
-		return result(site,String(p.role),rank)
-	if m>=1020 and m<1080 and not yard.is_empty() and posmod(rank+day,4)==0:return result("y_shop","errand",phase)
-	if p.role in ["gardening","orchard_work","retired","tailoring","mechanic","woodwork","phone_repair","cold_storage"]:
-		return result(yard,String(p.role),phase)
+	# Unassigned residents go out with a household errand/visit, not to pretend
+	# to work. Most of their day is spent in the offscreen household.
+	if m>=1020 and m<1080 and p.village=="yozgand" and posmod(addr+rank+day,11)==0:return result("y_shop","errand",phase)
 	return v

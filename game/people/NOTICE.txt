@@ -168,3 +168,5 @@ inputs remain CC0. The optional meshoptimizer MIT and Khronos validator
 Apache-2.0 dependencies are authoring-only. No downloaded upstream archives,
 personal content, development dependencies or caches are included in this
 actor checkpoint.
+
+Colleague exchanges reuse OROM’s original offline low/ask_02, high/busy_01, low/ask_01 and high/reassure_01 recordings from assets/audio/voices/tg, in that order. Same MMS license above; no microphone, network speech service or real person’s voice is used.

@@ -1,4 +1,5 @@
 extends Node
+const Owners:=preload("res://game/people/private_car_owners.gd")
 const RoadVehicles:=preload("res://game/yozgand/road_vehicle_catalog.gd")
 ## Local civilian travel on source-mapped lanes; stock regional timetable,
 ## owned cars and city service routes retain their own identities.
@@ -22,6 +23,9 @@ var parent_road:Node
 var registry:Dictionary={}
 var live:Dictionary={}
 var _timeline:Dictionary={}
+var _owner_delays:Dictionary={}
+var _owner_finished:Dictionary={}
+var _owner_days:Dictionary={}
 const TERMINAL_KEEP_M:=88.
 const TERMINAL_DWELL_S:=12.
 var _build:=0
@@ -54,9 +58,23 @@ func _advance_registry()->void:
    var period:float=track.seconds+(0. if track.loop else 30.+float(id%23))
    registry[extra]=item
    _timeline[extra]={"anchor":0.,"s":phase+.5*period*track.cruise}
+ # Reuse the exact supported one-way lane in each direction. Only two short
+ # routed household errands, under the ordinary 2-car village/1-near budgets.
+ for leg:Dictionary in Owners.entries(_build,row):
+  var journey:=Track.new();journey.setup(world,leg)
+  var oid:int=leg.id
+  registry[oid]={"zone":row.zone,"track":journey,"loop":false,"roads":row.roads,"primary":oid,"owner":leg.owner,"departure":leg.departure,"returning":leg.returning}
  _build+=1
 func _virtual(id:int,at:float)->float:
- var item:Dictionary=registry[id];var t:RefCounted=item.track;var row:Dictionary=_timeline[id]
+ var item:Dictionary=registry[id];var t:RefCounted=item.track;var row:Dictionary
+ if item.has("owner"):
+  var day:=floori(at/DAY)
+  if _owner_finished.get(id,-99999)==day:return -1.
+  var delay_row:Array=_owner_delays.get(id,[])
+  var delay:float=delay_row[1] if delay_row.size()==2 and delay_row[0]==day else 0.
+  var elapsed:=fposmod(at,DAY)-float(item.departure)-delay
+  return elapsed*t.cruise if elapsed>=0. and elapsed<t.seconds else -1.
+ row=_timeline[id]
  var age:float=maxf(0.,at-float(row.anchor))
  var progression:float=row.s/t.cruise+age
  if t.loop:return fposmod(progression,t.seconds)*t.cruise
@@ -69,7 +87,19 @@ func _release(id:int)->void:
  var car:RefCounted=live[id];var t:RefCounted=registry[id].track
  # Preserve actual delayed station on leaving the physics bubble; a tracked
  # driver never jumps ahead to catch up with its nominal timetable.
- _timeline[id].anchor=now();_timeline[id].s=car.s
+ if registry[id].has("owner"):
+  var d:int=_owner_days.get(id,floori(now()/DAY))
+  var dep:=float(registry[id].departure)
+  if car.hold_time>0.:_owner_finished[id]=d
+  else:_owner_delays[id]=[d,maxf(0.,now()-float(d)*DAY-dep-car.s/t.cruise)]
+  # Keep a genuinely delayed outbound trip + shop dwell ahead of the return.
+  if not registry[id].returning:
+   var lost:=maxf(0.,now()-float(d)*DAY-dep-car.s/t.cruise)
+   if lost>0.:_owner_delays[id+1]=[d,lost]
+  var civil:=parent_road.get_node_or_null("SchoolMarketTaxis")
+  if is_instance_valid(civil) and is_instance_valid(civil.d):civil._cease(registry[id].owner)
+ else:
+  _timeline[id].anchor=now();_timeline[id].s=car.s
  # A sibling driving this very strip still uses its sampled heights.
  var primary:int=registry[id].primary
  if not live.has(primary+SECOND_ID_DELTA if id==primary else primary):t.heights.clear()
@@ -91,7 +121,8 @@ func _refresh()->void:
   # Never evict a nearby vehicle because quota changed, camera turned, its
   # schedule ended, or it rounded a corner. A followed car keeps the same body.
   var terminal_far:bool=car.hold_time>TERMINAL_DWELL_S and d>TERMINAL_KEEP_M*TERMINAL_KEEP_M
-  if d>FAR_M*FAR_M or (d>OUT_M*OUT_M or terminal_far) and not Sight.observed(visit,world,at,car.spec.get("traffic_profile",{})):
+  var warm:bool=not terminal_far and d>OUT_M*OUT_M and d<=Sight.FORWARD_OUT*Sight.FORWARD_OUT and Sight.beyond_visible_ahead(visit,world,at)
+  if not warm and (d>FAR_M*FAR_M or (d>OUT_M*OUT_M or terminal_far) and not Sight.observed(visit,world,at,car.spec.get("traffic_profile",{}))):
    _release(id);continue
  parent_road.refresh_visual_tier()
  if live.size()>=PANJ_DAY_CAP:return
@@ -100,19 +131,22 @@ func _refresh()->void:
  for id:int in registry:
   if live.has(id):continue
   var item:Dictionary=registry[id];var t:RefCounted=item.track
-  if not t.bounds.grow(IN_M).has_point(here):continue
+  if not t.bounds.grow(Sight.FORWARD_IN).has_point(here):continue
   # New slots are daylight admissions only: no nearby driver is culled when
   # the day ends. Narrow lanes retain the same spacing and hull guards.
   var limit:=1 if night else (PANJ_DAY_CAP if item.zone=="panj" else VILLAGE_DAY_CAP)
   if live.size()>=limit:continue
   if night and (id!=int(item.primary) or posmod(id,3)!=0):continue
+  if item.has("owner") and live.has(id-1 if item.returning else id+1):continue
   var s:=_virtual(id,now())
   if s<0. or not t.loop and (s<7. or t.limit_m-s<16.):continue
   var flat:Vector2=t.flat(s);var g:=here.distance_squared_to(flat)
-  if g>IN_M*IN_M:continue
+  if g>Sight.FORWARD_IN*Sight.FORWARD_IN:continue
   if g<27.*27.:rejections_near+=1;continue
   var at:Vector3=t.point(s)
+  if g>IN_M*IN_M and not Sight.beyond_visible_ahead(visit,world,at):continue
   var spec:=RoadVehicles.spec_for(Times.PRESETS[posmod(id,Times.PRESETS.size())],id,0,item.zone)
+  if item.has("owner"):spec=Owners.appearance(item.owner,spec)
   if Sight.observed(visit,world,at,spec.get("traffic_profile",{})):rejected_visibility+=1;continue
   if not _space_between(at):continue
   choices.append([g,id,s,spec])
@@ -120,11 +154,17 @@ func _refresh()->void:
  for candidate:Array in choices:
   var id:int=candidate[1];var t:RefCounted=registry[id].track
   var spec:Dictionary=candidate[3]
-  spec.driver_id="local_commuter_"+str(id)
+  var own:String=registry[id].get("owner","")
+  var civil:=parent_road.get_node_or_null("SchoolMarketTaxis")
+  if own.is_empty():spec.driver_id="local_commuter_"+str(id)
+  elif not is_instance_valid(civil) or not is_instance_valid(civil.d) or not civil._ensure_lease(own):continue
   var car:=Car.new()
   var row:={"id":id,"direction":0,"station":candidate[2],"depart":floori(now()-candidate[2]/t.cruise)}
   if car.mount(self,row,t,spec):
+   if not own.is_empty():
+    _owner_days[id]=floori(now()/DAY);car.body.set_meta(&"private_owner",own)
    live[id]=car;materializations+=1;peak_live=maxi(peak_live,live.size());break
+  elif not own.is_empty():civil._cease(own)
 func _space_between(at:Vector3)->bool:
  for group:Dictionary in [live,parent_road.live]:
   for key in group:

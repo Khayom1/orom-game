@@ -53,6 +53,7 @@ func configure(base:PackedScene,manifest:Array,folder:String,shell_material:Mate
  for node:Node in envelope.get_children():
   if node is MeshInstance3D:
    node.material_override=street_material if String(node.name).begins_with("Lane_") else skin
+   if String(node.name).begins_with("Lane_"):preload("res://game/people/shoe_support.gd").install(node)
    node.visibility_range_end=FAR_SKIN_M
  add_child(envelope)
  pages=manifest

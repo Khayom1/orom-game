@@ -4,6 +4,7 @@ extends Node3D
 ## game clock; a client cannot invent arrival or grant an interaction.
 const Calendar:=preload("res://game/people/district_schedule.gd")
 const Art:=preload("res://game/people/people_art.gd")
+const Gait:=preload("res://game/people/resident_gait.gd")
 const MAX_PEOPLE:=5
 const MAX_AGE:=2.40
 const BLEND:=.16 # display only, stop at last actual authoritative anchor
@@ -17,14 +18,21 @@ class Figure extends Node3D:
 	var old_face:=0.
 	var blend:=1.
 	var walking:=false
+	var gait_speed:=1.
 	var activity:=""
 	var time_since_update:=0.
 	var anim_tick:=0.
 	var clip:=""
 	var near_rig:=false
+	var shoe_support:=preload("res://game/people/shoe_support.gd").new()
 	func _exit_tree()->void:
 		if is_instance_valid(body_art):Art.detach_rig_mesh(body_art)
 	func sample(at:Vector3,yaw:float,moving:bool,job:String,initial:bool)->void:
+		# The sender supplies positions and a walking flag, not a locomotion
+		# command. Use consecutive authoritative anchors, not interpolant speed.
+		if moving and not initial and time_since_update>.025 and time_since_update<MAX_AGE:
+			var displacement:=Vector2(at.x-feet.x,at.z-feet.z).length()
+			if displacement<4.:gait_speed=clampf(displacement/time_since_update,0.,2.4)
 		previous=position;old_face=rotation.y;feet=at;facing=yaw;walking=moving;activity=job
 		set_meta(&"activity",job);time_since_update=0.
 		if initial or previous.distance_squared_to(at)>4.*4.:
@@ -35,6 +43,7 @@ class Figure extends Node3D:
 		if is_instance_valid(body_art) and close_==near_rig:return false
 		var scene:PackedScene=assets.get_scene(person.art,close_ if body_art else false)
 		if not scene:return false
+		var phase_before:=Gait.phase_of(anim)
 		if body_art:
 			var old:=body_art;old.hide();Art.detach_rig_mesh(old);old.queue_free()
 			near_rig=close_
@@ -45,8 +54,10 @@ class Figure extends Node3D:
 		add_child(body_art)
 		anim=body_art.find_children("*","AnimationPlayer",true,false)[0]
 		anim.callback_mode_process=AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
-		clip="";animate(0.)
-		if anim:anim.advance(float(posmod(String(person.id).hash(),557))/79.)
+		clip="walk" if walking and time_since_update<MAX_AGE else "idle"
+		var seed_phase:=float(posmod(String(person.id).hash(),557))/557.
+		Gait.resume(anim,clip,phase_before if phase_before>=0. else seed_phase)
+		animate(0.)
 		return true
 	func animate(dt:float)->void:
 		if not is_instance_valid(anim):return
@@ -54,12 +65,14 @@ class Figure extends Node3D:
 		if now!=clip:
 			var take:=anim.get_animation(now)
 			if take:take.loop_mode=Animation.LOOP_LINEAR;anim.play(now,.15);clip=now
+		anim.speed_scale=Gait.cadence(person.art,body_art.scale.y,gait_speed) if now=="walk" else 1.
 		anim_tick+=dt
 		if anim_tick>(.034 if near_rig else .067):anim.advance(anim_tick);anim_tick=0.
 	func tick(dt:float)->void:
 		time_since_update+=dt
 		blend=minf(1.,blend+dt/BLEND);var k:=smoothstep(0.,1.,blend)
 		position=previous.lerp(feet,k);rotation.y=lerp_angle(old_face,facing,k)
+		if is_instance_valid(body_art):body_art.position.y=shoe_support.root_lift(self,dt,true)
 		animate(dt)
 var session:CanvasLayer
 var artists:=Art.new()

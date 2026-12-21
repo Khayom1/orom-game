@@ -90,17 +90,12 @@ func run()->void:
 	if not staff.is_empty():
 		var a:CharacterBody3D=director.walkers[staff];var pf:Vector3=a.global_position
 		look_at_feet(pf+Vector3.BACK*1.2);await frames(32)
-		var nearest:String=director.speech._nearest(2.35,true)
-		check(not nearest.is_empty(),"supported nearby conversation")
-		if nearest!="":
-			director.speech._speak(nearest,true)
-			check(director.speech.caption.visible and director.speech.last_line.length()>12,"named Tajik spoken caption")
-			check(director.speech.audio.stream!=null,"real matching offline Tajik voice loaded")
+		check(session.visit_controls.context_action not in [&"district_people_talk",&"talk"],"walking up to a person never adds a sound button")
 	look_at_feet(director.landmarks.home_121[0]+Vector3.BACK*3.0);set_clock(1160);await frames(210)
 	var household:=0
 	for id:String in director.walkers:
 		if director.walkers[id].person.address==121:household+=1
-	check(household>=1,"canonical original family visible at their own real home")
+	check(household==0,"off-duty household is inside, not permanently displayed on the gate")
 	check(not director.walkers.has("farhod"),"no second Farhod")
 	look_at_feet(Vector3(635,0,630));await frames(95)
 	check(director.walkers.is_empty() and room.seated_count==0,"distant district releases crowd bodies and batches")
