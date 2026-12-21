@@ -1,0 +1,361 @@
+{
+ "schema": 1,
+ "kind": "six_fictional_game_households_not_real_addresses_or_occupants",
+ "sources": {
+  "archive": "1051fd75c40384baa3c3eaf6a980f7c54e4ce645",
+  "normal_visit_base": "80ef1df2712631eec31e283a66966926c00de37d",
+  "initial_placement_check": "3ff069ae9e6492ab056063401476d35b9ffd1d53",
+  "openstreetmap_sha256": "598cf493eb4fd7cf88f7a9758fbc259d30f0fbd7f2ead1c1d73186aca2c5f5a0",
+  "microsoft_footprints_sha256": "72ec655c3e7cd6f4d6e5c61cfb382ac13bd30a18672842bc70caa1e21d4ff5c8"
+ },
+ "sites": [
+  {
+   "address": 141,
+   "house_id": "H04",
+   "household_id": "bog_family_01",
+   "resident_count": 4,
+   "storeys": 1,
+   "scene": "res://assets/panj_housing/H04/house.tscn",
+   "road": "west:666756980",
+   "origin_xz": [
+    -196.619,
+    506.795
+   ],
+   "yaw_deg": -158.1996,
+   "gate_xz": [
+    -205.1607,
+    490.2865
+   ],
+   "road_edge_xz": [
+    -205.785,
+    488.727
+   ],
+   "corners": [
+    [
+     -185.385,
+     511.457
+    ],
+    [
+     -204.883,
+     519.256
+    ],
+    [
+     -214.91,
+     494.186
+    ],
+    [
+     -195.412,
+     486.388
+    ]
+   ],
+   "delta_m": 0.104,
+   "setback_m": 1.4,
+   "nearest_source_obstacle_m": 0.878,
+   "anchors": {
+    "gate": "Anchors/Gate",
+    "front": "Anchors/Door",
+    "interior": "Anchors/Hall"
+   },
+   "lot_size": [
+    21,
+    27
+   ],
+   "pad_center_xz": [
+    -200.148,
+    502.822
+   ],
+   "register_address": "debland-01",
+   "native_scene_git_tree": "62c076eb3bfef1c1cc6bd89aab97082fa33b93e3"
+  },
+  {
+   "address": 142,
+   "house_id": "H06",
+   "household_id": "bog_family_03",
+   "resident_count": 3,
+   "storeys": 1,
+   "scene": "res://assets/panj_housing/H06/house.tscn",
+   "road": "west:666756980",
+   "origin_xz": [
+    -280.015,
+    489.478
+   ],
+   "yaw_deg": -158.1996,
+   "gate_xz": [
+    -272.5986,
+    507.3736
+   ],
+   "road_edge_xz": [
+    -271.351,
+    510.601
+   ],
+   "corners": [
+    [
+     -264.714,
+     504.306
+    ],
+    [
+     -284.212,
+     512.105
+    ],
+    [
+     -294.239,
+     487.036
+    ],
+    [
+     -274.741,
+     479.237
+    ]
+   ],
+   "delta_m": 0.073,
+   "setback_m": 3.1,
+   "nearest_source_obstacle_m": 0.11,
+   "anchors": {
+    "gate": "Gate",
+    "front": "Porch",
+    "interior": "Hall"
+   },
+   "lot_size": [
+    21,
+    27
+   ],
+   "pad_center_xz": [
+    -279.476,
+    495.671
+   ],
+   "register_address": "debland-02",
+   "native_scene_git_tree": "b0a26e9c7921f5a18d55fad22cabfc5cad48dd75"
+  },
+  {
+   "address": 143,
+   "house_id": "H07",
+   "household_id": "cha_family_01",
+   "resident_count": 5,
+   "storeys": 2,
+   "scene": "res://assets/panj_housing/H07/house.tscn",
+   "road": "west:666756980",
+   "origin_xz": [
+    -337.971,
+    511.528
+   ],
+   "yaw_deg": 21.8004,
+   "gate_xz": [
+    -331.5092,
+    532.5303
+   ],
+   "road_edge_xz": [
+    -330.774,
+    534.369
+   ],
+   "corners": [
+    [
+     -354.516,
+     508.668
+    ],
+    [
+     -331.304,
+     499.384
+    ],
+    [
+     -319.791,
+     528.167
+    ],
+    [
+     -343.004,
+     537.451
+    ]
+   ],
+   "delta_m": 0.413,
+   "setback_m": 1.4,
+   "nearest_source_obstacle_m": 0.999,
+   "anchors": {
+    "gate": "Destinations/RoadGate",
+    "front": "Destinations/Entrance",
+    "interior": "Destinations/GuestRoom"
+   },
+   "lot_size": [
+    25,
+    31
+   ],
+   "pad_center_xz": [
+    -337.154,
+    518.418
+   ],
+   "register_address": "debland-03",
+   "native_scene_git_tree": "70641a30226a8189e0d4278c3c384367e8bc09ba"
+  },
+  {
+   "address": 144,
+   "house_id": "H09",
+   "household_id": "cha_family_03",
+   "resident_count": 4,
+   "storeys": 1,
+   "scene": "res://assets/panj_housing/H09/house.tscn",
+   "road": "west:666756980",
+   "origin_xz": [
+    -255.931,
+    530.842
+   ],
+   "yaw_deg": 21.8004,
+   "gate_xz": [
+    -266.4411,
+    514.7977
+   ],
+   "road_edge_xz": [
+    -267.065,
+    513.238
+   ],
+   "corners": [
+    [
+     -274.333,
+     517.954
+    ],
+    [
+     -254.835,
+     510.156
+    ],
+    [
+     -244.808,
+     535.225
+    ],
+    [
+     -264.306,
+     543.023
+    ]
+   ],
+   "delta_m": 0.184,
+   "setback_m": 1.4,
+   "nearest_source_obstacle_m": 0.82,
+   "anchors": {
+    "gate": "Anchors/Gate",
+    "front": "Anchors/Door",
+    "interior": "Anchors/Hall"
+   },
+   "lot_size": [
+    21,
+    27
+   ],
+   "pad_center_xz": [
+    -259.57,
+    526.59
+   ],
+   "register_address": "debland-04",
+   "native_scene_git_tree": "1dccd2b23bb08fd7c391d4bbfe95a906e5ed7e5f"
+  },
+  {
+   "address": 145,
+   "house_id": "H21",
+   "household_id": "household_p021",
+   "resident_count": 4,
+   "storeys": 1,
+   "scene": "res://assets/panj_housing/H21/house.tscn",
+   "road": "west:666756977",
+   "origin_xz": [
+    -298.013,
+    343.11
+   ],
+   "yaw_deg": 23.98058,
+   "gate_xz": [
+    -293.8848,
+    361.7403
+   ],
+   "road_edge_xz": [
+    -292.511,
+    364.829
+   ],
+   "corners": [
+    [
+     -312.625,
+     340.526
+    ],
+    [
+     -293.437,
+     331.991
+    ],
+    [
+     -282.464,
+     356.66
+    ],
+    [
+     -301.651,
+     365.195
+    ]
+   ],
+   "delta_m": 0.25,
+   "setback_m": 3.1,
+   "nearest_source_obstacle_m": 0.404,
+   "anchors": {
+    "gate": "Anchors/Gate",
+    "front": "Anchors/Entrance",
+    "interior": "Anchors/Living"
+   },
+   "lot_size": [
+    21,
+    27
+   ],
+   "pad_center_xz": [
+    -297.544,
+    348.593
+   ],
+   "register_address": "debland-05",
+   "native_scene_git_tree": "9d686bfdcf3222469edce3835476b7f1f3b5b17f"
+  },
+  {
+   "address": 146,
+   "house_id": "H22",
+   "household_id": "household_p022",
+   "resident_count": 6,
+   "storeys": 2,
+   "scene": "res://assets/panj_housing/H22/house.tscn",
+   "road": "west:377212629",
+   "origin_xz": [
+    -391.668,
+    464.247
+   ],
+   "yaw_deg": 112.31046,
+   "gate_xz": [
+    -412.3344,
+    470.7816
+   ],
+   "road_edge_xz": [
+    -413.888,
+    471.42
+   ],
+   "corners": [
+    [
+     -407.589,
+     482.346
+    ],
+    [
+     -417.08,
+     459.218
+    ],
+    [
+     -388.4,
+     447.449
+    ],
+    [
+     -378.91,
+     470.578
+    ]
+   ],
+   "delta_m": 0.447,
+   "setback_m": 1.4,
+   "nearest_source_obstacle_m": 0.192,
+   "anchors": {
+    "gate": "Stops/EntryGate",
+    "front": "Stops/FrontDoor",
+    "interior": "Stops/FrontDoor"
+   },
+   "lot_size": [
+    25,
+    31
+   ],
+   "pad_center_xz": [
+    -397.995,
+    464.898
+   ],
+   "register_address": "debland-06",
+   "native_scene_git_tree": "1f872972173d30df138f993d30f9c105c23906c6"
+  }
+ ]
+}

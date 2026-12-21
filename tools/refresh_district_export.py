@@ -12,6 +12,12 @@ REFERENCES = re.compile(r'["\']res://([^"\'\r\n]+)["\']')
 RELATIVE = re.compile(r'\b(?:preload|load)\(["\']([^"\'\r\n]+)["\']\)')
 # These are streamed by service type, not hard-referenced by the PackedScene.
 DYNAMIC = (
+    # These six previously archived indigenous house layouts are looked up
+    # through the register by path at runtime, not loaded as six eager scenes.
+    "world/dehbaland/house_placer.gd", "world/dehbaland/house_sites.json",
+    "assets/panj_housing/H04/house.tscn", "assets/panj_housing/H06/house.tscn",
+    "assets/panj_housing/H07/house.tscn", "assets/panj_housing/H09/house.tscn",
+    "assets/panj_housing/H21/house.tscn", "assets/panj_housing/H22/house.tscn",
     "assets/panj_service_bodies/*.scn",
     "assets/panj_quarter/*.scn", "assets/panj_quarter/cells.json",
     "assets/yozgand_west/*.scn", "assets/yozgand_west/cells.json",
