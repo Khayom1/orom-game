@@ -38,7 +38,7 @@
     "qa_stock_entries": 1268
   },
   "limitations": [
-    "The separate staging run proves observer-loss retirement. The guarded exact replay proves the full followed route and separate compiled observer thresholds; the ordinary school path is retested. Neither is a signed phone install.",
+    "Both staging and the exact guarded replay prove the full followed route and observer-loss retirement. The distinct compiled scope fixtures prove observer limits and retain original school behavior. No signed phone install.",
     "No address linkage or real-school population claim.",
     "Only one selected pupil was continuously followed in this stock test. Unobserved pupils do not simulate the full return.",
     "No handset FPS, network-replicated pupil walking, or GTA quality rating."
@@ -111,7 +111,11 @@
     "native_resource_gate": [
       "PCK_DEPENDENCIES 197/197"
     ],
-    "runtime_errors_in_these_exact_runs": []
+    "runtime_errors_in_these_exact_runs": [],
+    "native_observer_loss": [
+      "VILLAGE_FOLLOW_NATIVE 4/4"
+    ],
+    "observer_loss_scope": "Normal native Solo in the same compiled pack. An existing pupil accepted the optional leg while watched, then was retired without finishing after the observer turned away. No engine/script/warning output in this run."
   },
   "full_route_guarded_pass": true
 }
