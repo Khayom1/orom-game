@@ -40,7 +40,7 @@ func clear()->void:
 	actors.clear();gate.clear();history.clear()
 
 func seen(d:Node3D,a:CharacterBody3D,range_m:float)->bool:
-	if d.session.visit_controls.vehicle_mode:return false
+	if not is_instance_valid(d.session) or not is_instance_valid(d.session.visit_controls) or d.session.visit_controls.vehicle_mode:return false
 	if d.player.global_position.distance_squared_to(a.global_position)>range_m*range_m:return false
 	var cam:=d.get_viewport().get_camera_3d()
 	if not is_instance_valid(cam) or not d._watched(a.global_position):return false
