@@ -2,6 +2,7 @@ extends Node
 ## One civilian taxi in Solo. Real routes are the two authored public carriageways,
 ## not the bazaar's pedestrian spine. No changes to playable vehicles, HUD, seats,
 ## district time, networking, payment or saves.
+const Retire:=preload("transit_visual_retire.gd")
 const PublicLoop:=preload("res://game/yozgand/panj_public_loop.gd")
 const Day:=preload("res://game/yozgand/market_day.gd")
 const Driver:=preload("res://game/character_visual.gd")
@@ -67,6 +68,8 @@ func setup(s:CanvasLayer,day:RefCounted)->void:
 	var ride:=preload("res://game/yozgand/solo_shared_ride.gd").new()
 	ride.name="SoloSharedTaxiRide";add_child(ride);ride.setup(visit,self,village)
 	visit.taxi_ride=ride
+	var regional:=preload("res://game/yozgand/regional_traffic.gd").new()
+	regional.name="RegionalRoadTraffic";add_child(regional);regional.setup(visit,clock)
 
 func _build_path()->void:
 	road=PublicLoop.build(town);loop_length=road.get_baked_length()
@@ -206,7 +209,7 @@ func _set_model(near_model:bool)->bool:
 	var model:Node3D=visit.fleet.visual._premium(MODEL,"premium_near" if near_model else "premium_far")
 	if model==null:return false
 	if is_instance_valid(shell):
-		shell.hide()
+		Retire.detach(shell)
 		shell.queue_free()
 	shell=model;shell.position.z-=.037;body.add_child(shell)
 	_detail=near_model;_wheels.clear();_wheel_rest.clear()
@@ -220,5 +223,5 @@ func _set_model(near_model:bool)->bool:
 
 func _release()->void:
 	_probe.exclude=[]
-	body.queue_free();body=null;driver=null;shell=null
+	Retire.detach(body);body.queue_free();body=null;driver=null;shell=null
 	_wheels.clear();_wheel_rest.clear();speed=0.;mode=&"closed"
