@@ -1,0 +1,56 @@
+{
+  "source_commit": "a31e9403c36cad57ee7faad3fc1605d3a36b00a3",
+  "sole_parent": "37d9b1f066dd8bebf18926b8e6695375bd69a38b",
+  "android_allowlist_before_after": [
+    594,
+    594
+  ],
+  "scope": "Native Godot 4.6.3 runs of the exact compiled Android-preset resource pack on Linux desktop. Controlled physical ground, slopes and obstacle. No phone, whole-town, frame-rate, Friends, or GTA equivalence claim.",
+  "native_dependencies": [
+    "PCK_DEPENDENCIES 196/196"
+  ],
+  "literal_compile_closure": {
+    "compiled_import_targets": 492,
+    "distinct_targets": 300,
+    "literal_bindings": 451,
+    "missing": [],
+    "pck_sha256": "6cdc9f4662f5bb460b3e753374f9ec96579ab1c4a6ecaf88b96b7e65a5917054",
+    "remap_import_descriptors": 492,
+    "scope": "Literal GDScript preload and path-based extends only; not dynamic load, UID, shader, or runtime acceptance.",
+    "scripts_scanned": 206,
+    "source_commit": "a31e9403c36cad57ee7faad3fc1605d3a36b00a3",
+    "uid_references_not_file_verified": []
+  },
+  "native_flat_tracks": [
+    "OROM_STRIDE_PROXY F01M01 age=37.0 near=true stable_floor=295/295 low_ankle_windows=20 median_drift_m=0.04677464347333 signed_median_z=-0.00640678405762 p90=0.05209504533559 clip_speed=0.91336691379547 walk_speed=1.22391173520562",
+    "OROM_STRIDE_PROXY F01M02 age=34.0 near=true stable_floor=295/295 low_ankle_windows=21 median_drift_m=0.04979598743375 signed_median_z=-0.01219165325165 p90=0.05640291329473 clip_speed=0.88762629032135 walk_speed=1.17560682046138",
+    "OROM_STRIDE_PROXY F02M03 age=67.0 near=true stable_floor=295/295 low_ankle_windows=18 median_drift_m=0.03904620773392 signed_median_z=0.01006746292114 p90=0.04031495907111 clip_speed=0.7094395160675 walk_speed=0.8049147442327",
+    "ADULT_EXPLORATORY_STRIDE_GATE 3/3"
+  ],
+  "native_signed_grades_turns_props": [
+    "ADULT_TURNS F01M01 grounded=840/840 dirs=[-2, -1, 2, 1] max_step_m=0.02040478773415 max_prop_joint_m=0.0 lod_changes=4 prop_lods=5 play_range=0.47999998927116..0.91337096691132",
+    "ADULT_GRADE F01M01 signed_dir=1 grounded=501/501 rise_or_fall_m=1.13014560937881 slope_error_m=0.00272414505482 max_prop_joint_m=0.0 prop_samples=751",
+    "ADULT_GRADE F01M01 signed_dir=-1 grounded=509/509 rise_or_fall_m=1.10998904705048 slope_error_m=0.00390709042549 max_prop_joint_m=0.0 prop_samples=764",
+    "ADULT_TURNS F01M02 grounded=869/869 dirs=[-2, -1, 2, 1] max_step_m=0.01959991455078 max_prop_joint_m=0.0 lod_changes=4 prop_lods=5 play_range=0.47999998927116..0.89061343669891",
+    "ADULT_GRADE F01M02 signed_dir=1 grounded=521/521 rise_or_fall_m=1.13023096323013 slope_error_m=0.0027247095108 max_prop_joint_m=0.0 prop_samples=781",
+    "ADULT_GRADE F01M02 signed_dir=-1 grounded=527/527 rise_or_fall_m=1.11072409152985 slope_error_m=0.00393890380859 max_prop_joint_m=0.0 prop_samples=791",
+    "ADULT_TURNS F02M03 grounded=1230/1230 dirs=[-2, -1, 2, 1] max_step_m=0.01342435460538 max_prop_joint_m=0.0 lod_changes=4 prop_lods=5 play_range=0.5457227230072..0.71231764554977",
+    "ADULT_GRADE F02M03 signed_dir=1 grounded=756/756 rise_or_fall_m=1.12973356246948 slope_error_m=0.00272407487035 max_prop_joint_m=0.0 prop_samples=1",
+    "ADULT_GRADE F02M03 signed_dir=-1 grounded=740/740 rise_or_fall_m=1.10726082324982 slope_error_m=0.0040005749464 max_prop_joint_m=0.0 prop_samples=1",
+    "ADULT_TURNS F01M01 grounded=823/823 dirs=[-2, -1, 2, 1] max_step_m=0.02085388824344 max_prop_joint_m=0.0 lod_changes=4 prop_lods=5 play_range=0.47999998927116..0.94578438997269",
+    "ADULT_BLOCKED pos=(0.0, 0.000837, -3.014384) blocked_checks=2 clip=idle",
+    "ADULT_MOTION_NATIVE 29/29"
+  ],
+  "exact_package_byte_delta": {
+    "added": [],
+    "removed": [],
+    "changed": [
+      ".godot/uid_cache.bin",
+      "assets/build_info.json",
+      "game/people/district_actor.gdc"
+    ],
+    "identical": 1263
+  },
+  "matched_unmodified_native_control_count": "26/26",
+  "runtime_engine_or_script_diagnostics": []
+}
