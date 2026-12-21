@@ -8,6 +8,8 @@ const UP := Vector3(0,.85,0)
 const ACCEL := 1.22
 const BRAKE := 2.75
 const LATERAL_LIMIT := 1.8
+var collider_center:=UP
+var collider_size:=SIZE
 var guide:Node
 var role:StringName
 var spec:Dictionary
@@ -45,13 +47,18 @@ func pose(trip_station:float)->Transform3D:
 
 func clear_at(p:Transform3D)->bool:
 	if guide.has_method("remote_road_occupied") and guide.remote_road_occupied(p):return false
-	_probe.transform=Transform3D(p.basis,p*UP)
+	_probe.transform=Transform3D(p.basis,p*collider_center)
 	return guide.town.get_world_3d().direct_space_state.intersect_shape(_probe,1).is_empty()
 
 func start(ref_guide:Node,key:StringName,w:Vector2i,route:Dictionary,crossings:PackedFloat32Array,at_start:bool=false)->bool:
 	guide=ref_guide;role=key;spec=TimeTable.RUNS[key];plan=route;departure=w.x
 	cross_offsets=crossings
-	_shape.size=SIZE;_probe.shape=_shape;_probe.margin=.045
+	if role==&"clinic_transport" or role==&"market_supply":
+		# Allows both mirrors, high roof and rear step. The same box drives
+		# the visible chassis and the look-ahead admission/yield query.
+		collider_size=Vector3(1.84,1.90 if role==&"clinic_transport" else 1.74,4.24)
+		collider_center=Vector3(0,0.14+collider_size.y*.5,0)
+	_shape.size=collider_size;_probe.shape=_shape;_probe.margin=.045
 	_probe.collision_mask=1|2|4|8|16
 	_cross_shape.size=Vector3(5.0,1.75,2.35)
 	_cross.shape=_cross_shape;_cross.margin=.025;_cross.collision_mask=2|4
@@ -74,7 +81,7 @@ func start(ref_guide:Node,key:StringName,w:Vector2i,route:Dictionary,crossings:P
 	body.set_meta(&"district_job",role)
 	body.set_meta(&"dispatch_minute",departure)
 	guide.town.add_child(body);body.global_transform=p
-	var col:=CollisionShape3D.new();col.name="ServiceBody";col.shape=_shape;col.position=UP
+	var col:=CollisionShape3D.new();col.name="ServiceBody";col.shape=_shape;col.position=collider_center
 	body.add_child(col);_probe.exclude=[body.get_rid()]
 	if not skin.mount(body,guide.visit.fleet.visual,key,spec):
 		release()
@@ -109,7 +116,7 @@ func _pedestrian_crossing_ahead()->float:
 		var p:Transform3D=guide._pose(original)
 		_cross.transform=Transform3D(p.basis,p*Vector3(0,.90,0))
 		if not guide.town.get_world_3d().direct_space_state.intersect_shape(_cross,1).is_empty():
-			return maxf(0.,dist-SIZE.z*.5-1.05)
+			return maxf(0.,dist-collider_size.z*.5-1.05)
 	return INF
 
 func tick(dt:float)->void:

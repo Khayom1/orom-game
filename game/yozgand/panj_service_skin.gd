@@ -5,6 +5,11 @@ const Retire:=preload("transit_visual_retire.gd")
 const Driver := preload("res://game/character_visual.gd")
 const GROUND_MESH := preload("res://game/yozgand/panj_service_contact.tres")
 const ROLL_RADIUS := .301
+# Baked original local body kits; these strings do not load distant unused vans.
+const WORK_SCENES := {
+ &"clinic_transport":["res://assets/panj_service_bodies/clinic_far.scn","res://assets/panj_service_bodies/clinic_near.scn"],
+ &"market_supply":["res://assets/panj_service_bodies/market_far.scn","res://assets/panj_service_bodies/market_near.scn"],
+}
 var body:Node3D
 var visual:RefCounted
 var spec:Dictionary
@@ -31,17 +36,22 @@ func mount(root:Node3D,source:RefCounted,key:StringName,details:Dictionary)->boo
 func set_detail(want_near:bool)->bool:
 	if is_instance_valid(shell) and near_model==want_near:return true
 	var model:String=spec.get("model","opel_astra_g")
-	var shape:Node3D=visual._premium(model,"premium_near" if want_near else "premium_far")
+	var dedicated:=WORK_SCENES.has(role)
+	var shape:Node3D
+	if dedicated:
+		var sc:=load(String(WORK_SCENES[role][1 if want_near else 0])) as PackedScene
+		if sc!=null:shape=sc.instantiate() as Node3D
+	else:shape=visual._premium(model,"premium_near" if want_near else "premium_far")
 	if shape==null:return false
 	if is_instance_valid(shell):
 		Retire.detach(shell);shell.queue_free()
 	shell=shape
-	if model=="opel_astra_g":shell.position.z=-.037
+	if not dedicated and model=="opel_astra_g":shell.position.z=-.037
 	body.add_child(shell)
 	near_model=want_near;_wheels.clear();_wheel_bases.clear()
 	for mesh:MeshInstance3D in shell.find_children("*","MeshInstance3D",true,false):
 		mesh.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		visual._paint(mesh,"Enamel",str(spec.tint),false)
+		if not dedicated:visual._paint(mesh,"Enamel",str(spec.tint),false)
 		if str(role).begins_with("regional_"):
 			mesh.visibility_range_end=173.
 			mesh.visibility_range_end_margin=9.
@@ -54,9 +64,18 @@ func set_detail(want_near:bool)->bool:
 		if not is_instance_valid(driver):
 			driver=Driver.new();driver.name="ServiceDriver";driver.model_index=int(spec.driver_model)
 			driver.position=(Vector3(-.341,.505,.082) if model=="toyota_corolla_s_2012" else Vector3(-.36,.446,.005))+Vector3(0,-.51,-.46)
+			if dedicated:driver.position=Vector3(-.36,.203,-.34)
 			driver.rotation.y=PI
 			driver.set_meta(&"actor_id",spec.driver_id);body.add_child(driver)
-			if driver.ready_for_animation:driver.set_instant_vehicle_pose(true,true)
+			if driver.ready_for_animation:
+				driver.set_instant_vehicle_pose(true,true)
+				if dedicated:
+					# Pose once when the local cab is visible. Holding these
+					# chassis-local bone angles needs no per-frame IK or RPC.
+					var neutral_grips:Array[Basis]=[]
+					driver.set_driving_pose(body.to_global(Vector3(-.207,1.146,-.364)),body.to_global(Vector3(-.513,1.146,-.364)),1.,.72,neutral_grips,false)
+					driver.update_motion(.24,Vector3.ZERO,true,false,true,0.,false)
+					driver.animator.pause()
 	elif is_instance_valid(driver):
 		Retire.detach(driver);driver.queue_free();driver=null
 	return true
@@ -74,12 +93,15 @@ func _decorate()->void:
 		var ink:=StandardMaterial3D.new();ink.albedo_color=Color(spec.stripe);ink.roughness=.65
 		var stripe:=BoxMesh.new();stripe.size=Vector3(.013,.092,1.48);stripe.material=ink
 		for side:float in [-1.,1.]:
-			var band:=MeshInstance3D.new();band.name="ServiceStripe";band.mesh=stripe
-			band.position=Vector3(side*.843,.797,.08)
-			band.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF;body.add_child(band)
+			if not WORK_SCENES.has(role):
+				var band:=MeshInstance3D.new();band.name="ServiceStripe";band.mesh=stripe
+				band.position=Vector3(side*.843,.797,.08)
+				band.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF;body.add_child(band)
 			var text:=Label3D.new();text.text=str(spec.label);text.font_size=52
 			text.pixel_size=.00144;text.outline_size=1;text.modulate=Color.WHITE
-			text.position=Vector3(side*.852,.801,.06);text.rotation.y=side*PI*.5
+			text.position=Vector3(side*.852,.801,.06)
+			if WORK_SCENES.has(role):text.position=Vector3(side*.837,.859,-.328)
+			text.rotation.y=side*PI*.5
 			text.visibility_range_end=27.;text.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF;body.add_child(text)
 	# Brake indicators are unlit surfaces, not real lights: no new lights or shadows.
 	var red:=StandardMaterial3D.new();red.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
@@ -87,6 +109,7 @@ func _decorate()->void:
 	lens.size=Vector3(.19,.048,.014);lens.material=red
 	for side:float in [-1.,1.]:
 		var m:=MeshInstance3D.new();m.mesh=lens;m.position=Vector3(side*.66,.74,2.004)
+		if WORK_SCENES.has(role):m.position=Vector3(side*.68,.742,2.036)
 		m.visible=false;m.visibility_range_end=29.;m.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		body.add_child(m);_lamps.append(m)
 
@@ -97,7 +120,7 @@ func _braking(on:bool)->void:
 
 func _roll(step:float,steer:float)->void:
 	_steer=steer
-	_phase=fmod(_phase+step/ROLL_RADIUS,TAU)
+	_phase=fmod(_phase+step/(.306 if WORK_SCENES.has(role) else ROLL_RADIUS),TAU)
 	for i in _wheels.size():
 		_wheels[i].basis=(Basis(Vector3.UP,steer) if i<2 else Basis.IDENTITY)*Basis(Vector3.RIGHT,-_phase)*_wheel_bases[i]
 

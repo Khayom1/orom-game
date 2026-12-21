@@ -19,19 +19,29 @@ func _stock()->Array[int]:
 func _static_clearance(car:RefCounted)->void:
 	var len:float=route.loop_length
 	var space:=world.get_world_3d().direct_space_state
-	var overlaps:=0;var floor_misses:=0;var checked:=0
+	var overlaps:=0;var floor_misses:=0;var checked:=0;var wheels:=0;var axle_misses:=0
 	var query:=PhysicsShapeQueryParameters3D.new()
 	query.shape=car._shape;query.collision_mask=1
 	query.margin=.045
 	for i in range(ceili(len*2.)):
 		var p:Transform3D=car.pose(float(i)*.5)
-		query.transform=Transform3D(p.basis,p*car.UP)
+		query.transform=Transform3D(p.basis,p*car.collider_center)
 		if not space.intersect_shape(query,1).is_empty():overlaps+=1
 		var ray:=PhysicsRayQueryParameters3D.create(p.origin+Vector3.UP*.55,p.origin-Vector3.UP*.42,1)
 		var hit:=space.intersect_ray(ray)
 		if hit.is_empty() or hit.normal.y<.86:floor_misses+=1
+		if car.skin.WORK_SCENES.has(car.role):
+			for wx:float in [-.754,.754]:
+				for wz:float in [-1.273,1.292]:
+					var at:Vector3=p*Vector3(wx,0,wz)
+					var tire:=space.intersect_ray(PhysicsRayQueryParameters3D.create(at+Vector3.UP*.5,at-Vector3.UP*.42,1))
+					wheels+=1
+					if tire.is_empty() or tire.normal.y<.86 or absf(tire.position.y-at.y)>.22:axle_misses+=1
 		checked+=1
 	check(overlaps==0 and floor_misses==0,"entire service loop has ordinary native support and no static body overlap at 0.5 m intervals")
+	check(car.body.get_node("ServiceBody").position.is_equal_approx(car.collider_center) and car.body.get_node("ServiceBody").shape==car._shape,"visible chassis and planned sweep agree")
+	if wheels>0:check(wheels==4*checked and axle_misses==0,"all four original van axles supported")
+	print("SERVICE_AXLES supported=",wheels-axle_misses,"/",wheels)
 	print("SERVICE_STATIC probes=",checked," blockers=",overlaps," floor_misses=",floor_misses)
 
 func _stop_clearance()->void:
