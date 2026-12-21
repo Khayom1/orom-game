@@ -1,0 +1,22 @@
+{
+  "GLES": {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "renderer": "gl_compatibility",
+    "captures": 12,
+    "checks": 294,
+    "width": 640,
+    "height": 360,
+    "draws_each": 3,
+    "primitives_each": 944
+  },
+  "Vulkan Mobile": {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "renderer": "mobile",
+    "captures": 12,
+    "checks": 294,
+    "width": 640,
+    "height": 360,
+    "draws_each": 3,
+    "primitives_each": 944
+  }
+}

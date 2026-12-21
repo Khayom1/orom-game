@@ -69,10 +69,14 @@ func observe(now: int) -> void:
 
 func _set_level(next: int) -> void:
 	level = next
+	if _view.has_meta(&"orom_breeze_bank"):
+		var link:WeakRef=_view.get_meta(&"orom_breeze_bank")
+		var bank:Node=link.get_ref()
+		if is_instance_valid(bank):bank.configure_canopy(int(_view.get_meta(&"orom_breeze_quality",0)),level)
 	_good = 0
 	_bad = 0
 	# Larger pixel error picks the already-authored distant mesh LOD earlier;
-	# no new draws, no scale/HUD changes, no material replacement.
+	# no new draws or scale/HUD changes. Canopy drops to its stock material at level 2.
 	_view.mesh_lod_threshold = _base_lod * [1.0, 1.5, 2.25][level]
 	# A rare, session-only buffer switch (after sustained load, never each frame).
 	# Release multisample bandwidth before touching the native image/HUD.

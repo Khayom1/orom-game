@@ -1,6 +1,6 @@
 extends Node3D
 ## OROM: landscape dressing inspired by the approved Yozgand area, not a tree census.
-## x=east, z=south (m). No textures, transparency, physics bodies, per-tree nodes, or process().
+## x=east, z=south (m). Shared meshes, leaf atlas and cutout material; no per-tree nodes or process().
 ## build(data, height_local_callable, excluded_polygons) returns integer diagnostics.
 const CELL := 96.0
 const SWITCH := 146.0
@@ -21,6 +21,38 @@ var _edge:=PackedVector2Array()
 var _height:Callable
 var _mat:StandardMaterial3D
 var _leaf_material:StandardMaterial3D
+# Only the three shared near woody meshes may change material. Distant LOD,
+# shadows stay enabled and trunk collision never changes when motion is disabled.
+const BREEZE_SHADER := preload("res://assets/yozgand_real/canopy_breeze.gdshader")
+const BREEZE_SPECIES := [Vector4(3.232,10.1,.079,.86), Vector4(2.176,6.8,.093,.71), Vector4(1.44,4.5,.054,1.08)]
+var _breeze_materials:Array[ShaderMaterial]=[]
+var _air:=Vector2(.75,.30)
+var _breeze_quality:=0
+
+func configure_canopy(quality:int,pressure:int)->void:
+	_breeze_quality=clampi(quality,0,3)
+	if _near.size()<3:return
+	var active:=_breeze_quality>=2 and pressure<2
+	if active and _breeze_materials.is_empty():
+		for k in 3:
+			var m:=ShaderMaterial.new()
+			m.shader=BREEZE_SHADER;m.set_shader_parameter(&"atlas",_leaf_material.albedo_texture)
+			m.set_shader_parameter(&"species",BREEZE_SPECIES[k]);m.set_shader_parameter(&"wind_world",_air)
+			_breeze_materials.append(m)
+	for k in 3:
+		var next_material:Material=_leaf_material
+		if active:
+			next_material=_breeze_materials[k]
+			_breeze_materials[k].set_shader_parameter(&"reach",72.0 if _breeze_quality==3 and pressure==0 else (50.0 if pressure==0 else 34.0))
+		if _near[k].surface_get_material(0)!=next_material:_near[k].surface_set_material(0,next_material)
+
+func set_breeze_weather(rain:float,drift:Vector2)->void:
+	var wet:=clampf(rain,0.,1.)
+	var dry:=Vector2(.75,.30)
+	var next:=dry.lerp(drift.normalized() if drift.length_squared()>.0001 else dry.normalized(),wet).limit_length(1.)
+	if _air.distance_squared_to(next)<.000016:return
+	_air=next
+	for m:ShaderMaterial in _breeze_materials:m.set_shader_parameter(&"wind_world",_air)
 var _uv:=PackedVector2Array()
 var _near:Array=[]
 var _far:Array=[]

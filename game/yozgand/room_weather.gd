@@ -33,7 +33,9 @@ func amounts(stamp:float)->Vector2:
 	return Vector2(_peak*smoothstep(0.,SHOWER_RAMP,scaled_age)*(1.-smoothstep(_span-SHOWER_RAMP,_span,scaled_age)),
 		_peak*smoothstep(1.,16.,scaled_age)*(1.-smoothstep(_span,_span+_drying,scaled_age)))
 func clear_weather()->void:
-	if is_instance_valid(_land) and active_weather:_land.set_district_weather(0.,0.)
+	if is_instance_valid(_land) and active_weather:
+		_land.set_district_weather(0.,0.)
+		_update_breeze(0.,Vector2.ZERO)
 	active_weather=false
 	if is_instance_valid(_drops):_drops.hide()
 func _physics_process(delta:float)->void:
@@ -50,6 +52,7 @@ func _physics_process(delta:float)->void:
 	var v:=amounts(float(clock.call()))
 	if v==Vector2.ZERO:clear_weather();return
 	active_weather=true;_land.set_district_weather(v.x,v.y)
+	_update_breeze(v.x,_wind)
 	if v.x<.025:
 		if is_instance_valid(_drops):_drops.hide()
 		return

@@ -54,6 +54,7 @@ func tick(delta: float, visit: CanvasLayer) -> void:
 		_age += delta
 	if _age >= _span + _drying:
 		_land.set_district_weather(0., 0.)
+		_update_breeze(0.,Vector2.ZERO)
 		if is_instance_valid(_drops): _drops.hide()
 		_span = 0.0
 		_until_rain = _random.randf_range(BETWEEN_SHOWERS.x, BETWEEN_SHOWERS.y)
@@ -65,6 +66,7 @@ func tick(delta: float, visit: CanvasLayer) -> void:
 	if _update_in <= 0.0:
 		_update_in = UPDATE_STEP
 		_land.set_district_weather(rain, wetness)
+		_update_breeze(rain,_wind)
 	if rain < .025:
 		if is_instance_valid(_drops): _drops.hide()
 		return
@@ -121,3 +123,9 @@ func _build_drops() -> void:
 	_drops.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 	_drops.hide()
 	add_child(_drops)
+
+func _update_breeze(amount:float,drift:Vector2)->void:
+	if not is_instance_valid(_view) or not _view.has_meta(&"orom_breeze_bank"):return
+	var link:WeakRef=_view.get_meta(&"orom_breeze_bank")
+	var bank:Node=link.get_ref()
+	if is_instance_valid(bank):bank.set_breeze_weather(amount,drift)

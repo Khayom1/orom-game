@@ -430,6 +430,11 @@ func _open(source: PackedScene) -> void:
 			_local_weather.name = "DistrictLocalWeather"
 			world.add_child(_local_weather)
 			_local_weather.setup(world, viewport, light_preview, _quality())
+		var bank:=world.get_node_or_null("OrchardsCourtyardsAndTreeLines")
+		if is_instance_valid(bank) and bank.has_method("configure_canopy"):
+			bank.configure_canopy(_quality(),0)
+			viewport.set_meta(&"orom_breeze_bank",weakref(bank))
+			viewport.set_meta(&"orom_breeze_quality",_quality())
 		_setup_district_sound(light_preview)
 		if game.mobile_startup_profile and _quality() > 0:
 			_frame_guard = preload("res://game/yozgand/android_frame_guard.gd").new()

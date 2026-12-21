@@ -1,0 +1,78 @@
+{
+  "near": {
+    "static": {
+      "pixels_changed": 12,
+      "pixels_over_8": 0,
+      "max_channel_difference": 1
+    },
+    "pressure": {
+      "pixels_changed": 0,
+      "pixels_over_8": 0,
+      "max_channel_difference": 0
+    },
+    "phases": {
+      "1": {
+        "vs_calm": {
+          "pixels_changed": 35453,
+          "pixels_over_8": 6303,
+          "max_channel_difference": 214
+        },
+        "lower_region_over_8": 0,
+        "lower_region_subject_pixels": 1392
+      },
+      "3": {
+        "vs_calm": {
+          "pixels_changed": 25504,
+          "pixels_over_8": 1211,
+          "max_channel_difference": 213
+        },
+        "lower_region_over_8": 0,
+        "lower_region_subject_pixels": 1392
+      },
+      "5": {
+        "vs_calm": {
+          "pixels_changed": 35360,
+          "pixels_over_8": 7507,
+          "max_channel_difference": 214
+        },
+        "lower_region_over_8": 0,
+        "lower_region_subject_pixels": 1392
+      }
+    }
+  },
+  "distant": {
+    "static": {
+      "pixels_changed": 0,
+      "pixels_over_8": 0,
+      "max_channel_difference": 0
+    },
+    "pressure": {
+      "pixels_changed": 0,
+      "pixels_over_8": 0,
+      "max_channel_difference": 0
+    },
+    "phases": {
+      "1": {
+        "vs_calm": {
+          "pixels_changed": 0,
+          "pixels_over_8": 0,
+          "max_channel_difference": 0
+        }
+      },
+      "3": {
+        "vs_calm": {
+          "pixels_changed": 0,
+          "pixels_over_8": 0,
+          "max_channel_difference": 0
+        }
+      },
+      "5": {
+        "vs_calm": {
+          "pixels_changed": 0,
+          "pixels_over_8": 0,
+          "max_channel_difference": 0
+        }
+      }
+    }
+  }
+}
