@@ -22,6 +22,10 @@ var body_art:Node3D
 var mesh:MeshInstance3D
 var anim:AnimationPlayer
 var current_clip:=""
+# Adult-only walk calibration against the three existing rigs. Young pupils'
+# clips and preschool movement remain unchanged in this independent branch.
+const ADULT_STRIDE_AT_1X:={"F01M01":1.34,"F01M02":1.32,"F02M03":1.13}
+var adult_stride_reference:=0.
 var is_near:=false
 var capsule:CollisionShape3D
 var speed:=1.05
@@ -66,7 +70,9 @@ func update_art(near:bool)->bool:
 		var old:=body_art;old.hide();Art.detach_rig_mesh(old);old.queue_free()
 	body_art=next;mesh=mesh0;anim=ap;is_near=near;current_clip=""
 	Art.tint(mesh,person)
-	var s:=Art.adult_scale(person);body_art.scale=Vector3.ONE*s;body_art.rotation.y=y_face
+	var s:=Art.adult_scale(person)
+	adult_stride_reference=float(ADULT_STRIDE_AT_1X.get(person.art,0.))*s if person.category in ["adult","elder"] else 0.
+	body_art.scale=Vector3.ONE*s;body_art.rotation.y=y_face
 	add_child(body_art)
 	var modifier:=preload("res://game/people/context_pose.gd").new()
 	modifier.name="CivicGesture"
@@ -77,13 +83,16 @@ func update_art(near:bool)->bool:
 	return true
 func _exit_tree()->void:
 	if is_instance_valid(body_art):Art.detach_rig_mesh(body_art)
-func _play(moving:bool)->void:
+func _play(moving:bool,planar_speed:float=0.)->void:
 	if not anim:return
 	var clip:="walk" if moving else "idle"
 	if clip!=current_clip:
 		var a:=anim.get_animation(clip);if a:a.loop_mode=Animation.LOOP_LINEAR
-		anim.play(clip,.19,1. if not moving else clampf(Vector2(velocity.x,velocity.z).length()/1.12,.55,1.22))
+		anim.play(clip,.19,1. if not moving or adult_stride_reference>0. else clampf(Vector2(velocity.x,velocity.z).length()/1.12,.55,1.22))
 		current_clip=clip
+	if adult_stride_reference>0.:
+		var cadence:=clampf(planar_speed/adult_stride_reference,.48,1.33) if moving else 1.
+		if absf(anim.speed_scale-cadence)>.015:anim.speed_scale=cadence
 func reassign(next_activity:String,new_path:PackedVector3Array)->void:
 	if road==new_path and activity==next_activity:return
 	guided=false;guided_arrived=false
@@ -152,6 +161,6 @@ func _physics_process(dt:float)->void:
 		if gaze.length_squared()>.01:y_face=lerp_angle(y_face,atan2(gaze.x,gaze.z),1.-exp(-4.5*dt))
 	body_art.rotation.y=y_face
 	step_count+=1
-	_play(traveled>dt*.20)
+	_play(traveled>dt*.20,traveled/maxf(dt,.001))
 	var interval:=1./30. if is_near else 1./15.
 	if lod_time>=interval:anim.advance(lod_time);lod_time=0.
