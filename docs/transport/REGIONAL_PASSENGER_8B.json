@@ -1,0 +1,53 @@
+{
+  "tested_runtime_commit": "a544644adddd6c10cb95649dcc1f71b56ce63e2b",
+  "stock_native_commit": "8b330dbbdcbcbd15162cc30579092229ec234bd2",
+  "optional_source_tree": "d359a9aacb8b31bc8bed6fcb612b63889f418d1a",
+  "base_QA_sha256": "6142f2c359dde03d3dd61115e5260fc8db04925dc4fdaac78532aad272d24558",
+  "optional_QA_sha256": "d0ec0e33451254ffbb4ef5e140aa87b7214dfb3e19c81fe1f318a4bf4e306cdb",
+  "unchanged_game_and_QA_entries": 1807,
+  "runtime_replacements": [
+    "game/yozgand/panj_market_taxi.gd",
+    "game/yozgand/regional_shared_shuttle.gd",
+    "game/yozgand/solo_shared_ride.gd"
+  ],
+  "explicit_Android_selections": {
+    "base": 613,
+    "optional": 614
+  },
+  "scope": "temporary local nonshipping Linux native replay; not a raw export or APK",
+  "Panj_two_cab_coexistence": {
+    "fixture": "qa/yozgand_shuttle_rank_coexist.gd",
+    "native_checks": "7/7",
+    "engine_errors": 0,
+    "warnings": [],
+    "town_local_lane_separation": 2.70031809806824,
+    "live_ticks": 4069,
+    "closest_two_cabs": 2.70050978660583,
+    "parked_shift": 0.0,
+    "local_stops": 2,
+    "local_wheel_m": 174.840276506903
+  },
+  "existing_full_ride": {
+    "scope": "Earlier pullout-corrected runtime intact byte for byte. 14,756.69 physical metres and 10,508 supports. Not repeated on 8b during Network quiet. One generic Godot ObjectDB shutdown warning in that earlier complete trip is still undiagnosed; not a gameplay crash."
+  },
+  "no_integration_changes": [
+    "Friends scheduler/wire",
+    "new six village homes",
+    "terrain and grading",
+    "original 2+2 owned cars",
+    "saves and identity",
+    "network settings"
+  ],
+  "village_passive_fairness": {
+    "scope": "Ordinary Solo game timetable; one fixture-staged observer/clock, no boarding or forced spawn. Measured logical admission geometry/timing, not handset or multiplayer performance.",
+    "masked_quarter_m_samples": 18,
+    "first_clear_at_m": 4.5,
+    "scheduled_id": 1,
+    "admitted_id": 1,
+    "admitted_station_m": 6.12041090362557,
+    "schedule_age_seconds": 1.19999999999953,
+    "unwatched_eligible_ticks": 41,
+    "eligible_footprint_occupied": true,
+    "parking_ever_watched": false
+  }
+}
