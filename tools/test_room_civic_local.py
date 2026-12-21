@@ -20,7 +20,7 @@ import json
 
 ROOT = Path(__file__).resolve().parents[1]
 SCENARIOS = {
-    'lan': 'room_civic_peer', 'road': 'room_road_commuter_peer', 'contact': 'yozgand_lan_replica_capsule_peer',
+    'lan': 'room_civic_peer', 'road': 'room_road_commuter_peer', 'pause': 'room_pause_resume_peer', 'contact': 'yozgand_lan_replica_capsule_peer',
     'internet': 'room_civic_code_peer', 'journey': 'room_civic_journey_peer',
     'rejoin': 'room_civic_rejoin_peer', 'soak': 'room_civic_soak_peer', 'lan-rejoin': 'room_local_menu_rejoin', 'weather': 'room_civic_weather_peer',
 }
@@ -42,7 +42,7 @@ def local_certificate(work):
 async def run(args, work):
     files=[]; procs=[]; broker=None; tls=None
     evidence=work/'pair';evidence.mkdir()
-    env=dict(os.environ,WRANGLER_SEND_METRICS='false',GODOT_SILENCE_ROOT_WARNING='1',CI='true')
+    env=dict(os.environ,WRANGLER_SEND_METRICS='false',CLOUDFLARE_CF_FETCH_ENABLED='false',NO_UPDATE_NOTIFIER='1',WRANGLER_HIDE_BANNER='true',GODOT_SILENCE_ROOT_WARNING='1',CI='true')
     timing = {'samples': 0, 'max_interval_s': 0.0, 'intervals_over_3s': 0}
     async def observe_scheduler():
         prev = time.monotonic()
@@ -68,7 +68,9 @@ async def run(args, work):
                 '--inspector-port','28746','--persist-to',str(work/'local-state'),
                 '--var','ENABLE_SIGNALING:1','--var','ENABLE_RELAY:1','--var','MAX_GUESTS:2',
                 cwd=worker,env=env,stdout=blog,stderr=blog,start_new_session=True)
-            for _ in range(120):
+            # A cold local workerd process can take longer than the game's join timeout
+            # under a shared build machine. No OROM connection exists at this point.
+            for _ in range(480):
                 if broker.returncode is not None: raise RuntimeError('Local worker did not start')
                 try: _,conn=await asyncio.open_connection('127.0.0.1',28743);conn.close();break
                 except OSError: await asyncio.sleep(.25)
@@ -101,8 +103,10 @@ async def run(args, work):
         await asyncio.wait_for(asyncio.gather(*(p.wait() for p in procs)),args.timeout)
         for role,p in zip(('host','guest'),procs):
             log=(evidence/(role+'.log')).read_text(errors='replace')
-            failures=[x for x in log.splitlines() if x.startswith(('FAIL ','SCRIPT ERROR:'))]
+            failures=[x for x in log.splitlines() if x.startswith(('FAIL ','SCRIPT ERROR:', 'ERROR:'))]
             verdict=re.findall(r'^(?:C9_NATIVE|ROOM_CIVIC_WSS) '+role+r' (\d+)/(\d+)\s*$',log,re.M)
+            leaks = [x for x in log.splitlines() if ('ObjectDB instances leaked at exit' in x or re.search(r'\bRIDs? (?:of type .+ )?(?:were )?leaked', x, flags=re.I))]
+            failures += leaks
             if p.returncode or failures or len(verdict)!=1 or verdict[0][0]!=verdict[0][1]:
                 raise RuntimeError(f'{role}: exit {p.returncode}, verdict {verdict} '+str(failures[-3:]))
             print(role,f'{verdict[0][0]}/{verdict[0][1]}')
