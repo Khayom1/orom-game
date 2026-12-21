@@ -1,0 +1,41 @@
+{
+  "arrival": {
+    "pixels_different": 84107,
+    "pixels_above_4": 31304,
+    "max_channel": 83,
+    "native_size": [
+      832,
+      468
+    ],
+    "sha256": [
+      "cc8ad13c0b964e95f90cb600dccf48fbc92a57ff709a740e173f557e511e1494",
+      "6e0abb7899513984a1edfe27acc6ae278657eb910df4b7504fc5f319346758ac"
+    ]
+  },
+  "street": {
+    "pixels_different": 35747,
+    "pixels_above_4": 13692,
+    "max_channel": 108,
+    "native_size": [
+      832,
+      468
+    ],
+    "sha256": [
+      "606ae5ad1ba592c54dc440c8cf5e34324fa168f9c9bb3203feb37bacdf22c0a0",
+      "61b0d2d4632fadcb87f268692dfb334590867929f8d8d081b3158df47f3ac5fb"
+    ]
+  },
+  "notice": {
+    "pixels_different": 0,
+    "pixels_above_4": 0,
+    "max_channel": 0,
+    "native_size": [
+      832,
+      468
+    ],
+    "sha256": [
+      "b1b07434a521e39d268274718f9d735145260a19cabe79b95e05d1f0c6cc844d",
+      "b1b07434a521e39d268274718f9d735145260a19cabe79b95e05d1f0c6cc844d"
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "only_two_street_front_panels_changed": true,
+  "both_images_byte_identical": true,
+  "protected_gate_roof_signs_window_leaf_material": true,
+  "surfaces": 5,
+  "triangle_counts": [
+    6286,
+    6290
+  ],
+  "vertex_records": [
+    12790,
+    12798
+  ],
+  "panel_height_m": 1.43,
+  "joint_height_m": 0.24,
+  "coplanar_face_overlap": false,
+  "source_bytes": [
+    544476,
+    544756
+  ]
+}

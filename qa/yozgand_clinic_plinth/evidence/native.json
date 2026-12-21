@@ -1,0 +1,54 @@
+{
+  "anchor_sha256": "045e461342187f90307944220f9aa4483fd83c0e750b82926636036a5e075f14",
+  "anchors": 10,
+  "collider_sha256": "64534c8f7351cc67d4ee5b6561390305b16276b64f6a71c04682e64cfe7cb75e",
+  "collision_shapes": 76,
+  "errors": [],
+  "glass": [
+    [
+      "shell",
+      0.239999994635582,
+      0.0,
+      0.159999996423721,
+      4
+    ]
+  ],
+  "surfaces": [
+    [
+      "shell",
+      "FirstAid_BakedPalette",
+      4058
+    ],
+    [
+      "shell",
+      "WindowGlass",
+      32
+    ],
+    [
+      "inside",
+      "FirstAid_BakedPalette",
+      1232
+    ],
+    [
+      "yard",
+      "FirstAid_BakedPalette",
+      908
+    ],
+    [
+      "yard",
+      "OrchardLeafSpray",
+      60
+    ]
+  ],
+  "triangles": 6290,
+  "normal_import_bytes": [
+    667209,
+    667287
+  ],
+  "isolated_frame_draws_both": {
+    "arrival": 25,
+    "street": 25,
+    "notice": 14
+  },
+  "same_texture_imports": true
+}
