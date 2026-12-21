@@ -15,12 +15,14 @@ import signal
 import ssl
 import subprocess
 import tempfile
+import time
+import json
 
 ROOT = Path(__file__).resolve().parents[1]
 SCENARIOS = {
     'lan': 'room_civic_peer', 'contact': 'yozgand_lan_replica_capsule_peer',
     'internet': 'room_civic_code_peer', 'journey': 'room_civic_journey_peer',
-    'rejoin': 'room_civic_rejoin_peer', 'soak': 'room_civic_soak_peer', 'weather': 'room_civic_weather_peer',
+    'rejoin': 'room_civic_rejoin_peer', 'soak': 'room_civic_soak_peer', 'lan-rejoin': 'room_local_menu_rejoin', 'weather': 'room_civic_weather_peer',
 }
 
 
@@ -41,6 +43,18 @@ async def run(args, work):
     files=[]; procs=[]; broker=None; tls=None
     evidence=work/'pair';evidence.mkdir()
     env=dict(os.environ,WRANGLER_SEND_METRICS='false',GODOT_SILENCE_ROOT_WARNING='1',CI='true')
+    timing = {'samples': 0, 'max_interval_s': 0.0, 'intervals_over_3s': 0}
+    async def observe_scheduler():
+        prev = time.monotonic()
+        while True:
+            await asyncio.sleep(.25)
+            now = time.monotonic()
+            span = now - prev
+            timing['samples'] += 1
+            timing['max_interval_s'] = max(timing['max_interval_s'], round(span, 3))
+            timing['intervals_over_3s'] += int(span >= 3)
+            prev = now
+    monitor = asyncio.create_task(observe_scheduler()) if args.flow == 'soak' else None
     try:
         if args.flow in {'internet','journey','rejoin','weather'}:
             if not args.wrangler: raise ValueError('Supply the preinstalled executable via --wrangler')
@@ -95,6 +109,10 @@ async def run(args, work):
             for line in log.splitlines():
                 if line.startswith(('COOP_CIVIC_MEASURE','ROOM_JOURNEY_METRICS','ROOM_SOAK_MEASURE','C9_GUEST_CAPSULE_CONTINUITY')):print(line)
     finally:
+        if monitor is not None:
+            monitor.cancel()
+            await asyncio.gather(monitor,return_exceptions=True)
+            print('ROOM_SOAK_MONITOR',json.dumps(timing,sort_keys=True))
         for p in procs:
             if p.returncode is None:p.terminate();await p.wait()
         if tls:tls.close();await tls.wait_closed()
@@ -104,6 +122,8 @@ async def run(args, work):
         # per-client private profiles, test CA keys, or persisted broker state.
         if args.logs:
             args.logs.mkdir(parents=True,exist_ok=True)
+            if monitor is not None:
+                (args.logs/'launcher-timing.json').write_text(json.dumps(timing,sort_keys=True)+'\n')
             for side in ('host','guest'):
                 source=evidence/(side+'.log')
                 if source.exists():
