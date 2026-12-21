@@ -1,0 +1,54 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS guest actual Friends title controls
+PASS guest host local lobby ready
+PASS guest actual Guest joins private localhost
+OROM_STARTUP title
+OROM_STARTUP resources
+OROM_STARTUP world
+OROM_STARTUP terrain
+OROM_STARTUP valley
+OROM_STARTUP route
+OROM_STARTUP streets
+OROM_STARTUP homes
+OROM_STARTUP approaches
+OROM_STARTUP public_sites
+OROM_STARTUP exteriors
+OROM_STARTUP foliage
+OROM_STARTUP undergrowth
+OROM_STARTUP village_details
+OROM_STARTUP orchard
+OROM_STARTUP courtyards
+OROM_STARTUP ready
+OROM_STARTUP view
+OROM_STARTUP ready
+PASS guest real local peers exchange player and car snapshots
+PASS guest calendar, school and sky share negotiated host clock
+PASS guest both players on real school approach during long session
+ROOM_SOAK guest minute=545 samples=60 lost=0 nodes=6762
+ROOM_SOAK_GAP guest gap_ms=3417 phase=playing prior_minute=563 prior_seats=24
+ROOM_SOAK_GAP guest gap_ms=3412 phase=playing prior_minute=573 prior_seats=24
+ROOM_SOAK_GAP guest gap_ms=4039 phase=playing prior_minute=581 prior_seats=24
+ROOM_SOAK_GAP guest gap_ms=4366 phase=playing prior_minute=585 prior_seats=24
+ROOM_SOAK_GAP guest gap_ms=5480 phase=playing prior_minute=592 prior_seats=24
+ROOM_SOAK_GAP guest gap_ms=4623 phase=playing prior_minute=599 prior_seats=24
+ROOM_SOAK_GAP guest gap_ms=4503 phase=playing prior_minute=619 prior_seats=24
+ROOM_SOAK_GAP guest gap_ms=3395 phase=playing prior_minute=629 prior_seats=24
+ROOM_SOAK_GAP guest gap_ms=3880 phase=playing prior_minute=632 prior_seats=24
+ROOM_SOAK guest minute=640 samples=120 lost=0 nodes=6762
+ROOM_SOAK guest minute=705 samples=180 lost=0 nodes=6775
+ROOM_SOAK_GAP guest gap_ms=57415 phase=idle prior_minute=706 prior_seats=24
+ROOM_SOAK_GAP guest gap_ms=3232 phase=idle prior_minute=706 prior_seats=24
+ROOM_SOAK guest minute=-1 samples=240 lost=59 nodes=6775
+ROOM_SOAK guest minute=-1 samples=300 lost=119 nodes=6775
+ROOM_SOAK guest minute=-1 samples=360 lost=179 nodes=6775
+ROOM_SOAK guest minute=-1 samples=420 lost=239 nodes=6775
+ROOM_SOAK guest minute=-1 samples=480 lost=299 nodes=6775
+ROOM_SOAK guest minute=-1 samples=540 lost=359 nodes=6775
+ROOM_SOAK guest minute=-1 samples=600 lost=419 nodes=6775
+ROOM_SOAK guest minute=-1 samples=660 lost=479 nodes=6775
+ROOM_SOAK_MEASURE guest {"afternoon":0,"car_snapshots":0,"first_loss_ms":281736,"from":481.87192,"light_modes":[0],"longest_observation_gap_ms":57415,"lost":482,"max_close_civic":1,"max_consecutive_lost_samples":482,"max_nodes":6775,"morning":143,"night":0,"player_snapshots":0,"samples":663,"shift_gap":0,"to":-1.0,"wall_seconds":790.375}
+FAIL guest stable honest 13-minute native two-player session
+FAIL guest normal clock crossed morning, shift turnover, afternoon, sunset and night
+FAIL guest municipal crowd budget and supported real player preserved
+C9_NATIVE guest 6/9
