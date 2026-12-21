@@ -72,6 +72,23 @@ func _at(b: CharacterBody3D,p: Vector3) -> bool:
 	var delta := b.global_position-p
 	return b.route.is_empty() and Vector2(delta.x,delta.z).length()<.54 and absf(delta.y)<.6 and b.is_on_floor()
 
+# Transit markers are not desks. A parked vehicle can physically cover one
+# indefinitely. Only bypass a nearby marker after the real actor has stopped
+# against a blocker, and only when a stationary vehicle occupies that marker.
+# The next task still runs through normal capsule/slope/route validation.
+func _covered(b: CharacterBody3D, goal: Vector3) -> bool:
+	if not b.obstacle_steering.waiting or b.global_position.distance_squared_to(goal)>5.0*5.0:return false
+	var q:=PhysicsShapeQueryParameters3D.new()
+	q.shape=b.collision_shape.shape;q.collision_mask=16
+	q.transform=Transform3D(Basis.IDENTITY,goal+Vector3.UP*.85)
+	for hit in b.get_world_3d().direct_space_state.intersect_shape(q,4):
+		var car:=hit.collider as RigidBody3D
+		if is_instance_valid(car) and car.linear_velocity.length_squared()<.04:return true
+	return false
+
+func _transit_reached(b: CharacterBody3D,goal: Vector3)->bool:
+	return _at(b,goal) or _covered(b,goal)
+
 func _slot(i: int,shift: Dictionary) -> int:
 	var minute:=int(shift.get("minute",0))
 	for j in DAY_PARTS.size():
@@ -150,7 +167,7 @@ func step(d: Node3D, dt: float) -> void:
 				_motion(b,&"")
 				var target:=walk[row.waypoint]
 				_walk(b,target,&"to_market")
-				if _at(b,target):
+				if _transit_reached(b,target):
 					row.waypoint+=1
 					if row.waypoint>=walk.size():row.phase=&"enter"
 			&"enter":
@@ -196,11 +213,18 @@ func step(d: Node3D, dt: float) -> void:
 				if _at(b,aisle):row.phase=&"commute_home";row.waypoint=walk.size()-1
 			&"commute_home":
 				_walk(b,walk[row.waypoint],&"return_to_work")
-				if _at(b,walk[row.waypoint]):
+				if _transit_reached(b,walk[row.waypoint]):
 					row.waypoint-=1
 					if row.waypoint<0:row.phase=&"stash_purchase"
 			&"stash_purchase":
 				var post:Vector3=row.work_post
+				if _covered(b,post):
+					# A covered *workplace* cannot be skipped like a transit marker.
+					# Choose one of this same employee's real duty posts, never a
+					# point on a road or a different site. Wait if all are covered.
+					for other:Vector3 in d.anchors[role]:
+						if other.distance_squared_to(post)>.25 and d._would_fit(other):
+							post=other;row.work_post=post;break
 				_walk(b,post,&"return_to_work")
 				if _at(b,post):
 					# Bag disappears at the existing workplace only, after transit.

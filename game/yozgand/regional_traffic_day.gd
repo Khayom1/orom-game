@@ -14,20 +14,26 @@ const PRESETS:=[
 	{"model":"opel_astra_g","tint":"9daba2","role":&"regional_courier","driver_model":4,"driver_id":&"regional_driver","label":"БОР","stripe":"61513d"},
 	{"model":"opel_astra_g","tint":"a69d8f","role":&"regional_civilian","driver_model":0,"driver_id":&"regional_driver","label":"","stripe":"736957"},
 ]
-static func candidates(minute:float,router:RefCounted,delays:Dictionary={})->Array:
+static func candidates(minute:float,router:RefCounted,delays:Dictionary={},extra_solo:bool=false)->Array:
 	var out:Array=[]
 	var day:=floori(minute/DAY)
 	for day_index in [day-1,day]:
 		for direction in 2:
 			var track:RefCounted=router.outbound if direction==0 else router.inbound
-			var duration:float=track.seconds
 			var first:=FIRST+(23 if direction==1 else 0)
 			for n in range(ceili(float(LAST-first+1)/CADENCE)):
 				var depart:int=day_index*DAY+first+n*CADENCE
 				var id:int=day_index*100+direction*32+n
-				var age:=minute-float(depart)-float(delays.get(id,0.))
-				if age<0. or age>duration+18.:continue
-				var style:=posmod(id+(2 if direction==1 else 0),PRESETS.size())
-				var s:float=track.estimate(age)
-				out.append({"id":id,"direction":direction,"depart":depart,"station":s,"style":style,"complete":s>=track.limit_m-.03})
+				_append(out,minute,track,delays,direction,depart,id)
+				# Preserve original IDs/times. Mid-gap daytime departures use a
+				# disjoint ID range; never alter the Friends wire timetable.
+				if extra_solo and n%2==0 and depart+28<=day_index*DAY+LAST:
+					_append(out,minute,track,delays,direction,depart+28,day_index*100+64+direction*16+floori(n*.5))
 	return out
+
+static func _append(out:Array,minute:float,track:RefCounted,delays:Dictionary,direction:int,depart:int,id:int)->void:
+	var age:=minute-float(depart)-float(delays.get(id,0.))
+	if age<0. or age>track.seconds+18.:return
+	var style:=posmod(id+(2 if direction==1 else 0),PRESETS.size())
+	var s:float=track.estimate(age)
+	out.append({"id":id,"direction":direction,"depart":depart,"station":s,"style":style,"complete":s>=track.limit_m-.03})

@@ -9,7 +9,7 @@ func run()->void:
  var mgr=world.find_child("LocalRoadTraffic",true,false)
  if not check(is_instance_valid(mgr),"local manager present"):quit(1);return
  for _i in 1200:
-  if mgr.registry.size()==mgr.PATHS.data.tracks.size():break
+  if mgr.routes_ready():break
   await physics_frame
  var id:=-1;var minute:=0.;var start:=0.;var stage_point:=Vector3.ZERO;var tr:RefCounted
  for m in range(520,1120):

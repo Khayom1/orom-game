@@ -8,6 +8,7 @@ const Vision:=preload("regional_traffic_visibility.gd")
 const IN_M:=114.
 const OUT_M:=149.
 const INVISIBLE_M:=190.
+var pull_aside:=preload("solo_pullaside.gd").new()
 var visit:CanvasLayer
 var world:Node3D
 var clock:RefCounted
@@ -27,9 +28,10 @@ var last_spawn_watched:=false
 var spawn_positions:Array=[]
 func setup(s:CanvasLayer,c:RefCounted)->void:
 	visit=s;world=s.world;clock=c
-	route.begin(world)
+	route.begin(world);pull_aside.setup(self)
 	var local:=preload("res://game/yozgand/local_road_traffic.gd").new()
 	local.name="LocalRoadTraffic";add_child(local);local.setup(self)
+func solo_pullaside()->RefCounted:return pull_aside
 func road_space()->PhysicsDirectSpaceState3D:return world.get_world_3d().direct_space_state
 
 func _visible(p:Vector3)->bool:
@@ -81,7 +83,7 @@ func _refresh()->void:
 	peak_detail=maxi(peak_detail,count)
 	if live.size()>=Times.MAX_ACTIVE:return
 	var options:Array=[]
-	var rows:=Times.candidates(_now,route,_delays)
+	var rows:=Times.candidates(_now,route,_delays,true)
 	last_rows=rows.size()
 	for row:Dictionary in rows:
 		var id:int=row.id
@@ -89,6 +91,12 @@ func _refresh()->void:
 		var tr:RefCounted=route.outbound if row.direction==0 else route.inbound
 		var at:Vector3=tr.point(row.station);var d:=p.distance_squared_to(at)
 		if d>IN_M*IN_M:continue
+		# Supplementary trips must not materialize close behind the player or
+		# bunch with a delayed highway/town car, even when both are off camera.
+		if posmod(id,100)>=64:
+			if d<27.*27.:continue
+			var local:=get_node_or_null("LocalRoadTraffic")
+			if is_instance_valid(local) and not local._space_between(at):continue
 		# Entirely off-camera activation, even a phone camera, not a fade in
 		# at a visible bend or beside a new player.
 		if _visible(at):rejected_visibility+=1;continue

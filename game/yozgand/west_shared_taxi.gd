@@ -99,3 +99,29 @@ func junction_speed_limit(vehicle:RefCounted)->float:
 	if _merge_clear<1.20:return 0.
 	_merge_done=true;waits_at_merge+=1
 	return 99.
+
+
+# The taxi keeps priority in a genuine opposed-lane encounter. Leave a
+# bumper buffer while the civilian finds room; the normal route then flows
+# without a signal, extra steering, movement override or a forced pass.
+func opposing_lane_gap(vehicle:RefCounted)->float:
+	var regional:=get_parent().get_node_or_null("RegionalRoadTraffic")
+	if not is_instance_valid(regional):return INF
+	var nearby:=false
+	for group:Node in [regional,regional.get_node_or_null("LocalRoadTraffic")]:
+		if not is_instance_valid(group):continue
+		for peer:RefCounted in group.live.values():
+			if is_instance_valid(peer.body) and peer.body.global_position.distance_squared_to(vehicle.body.global_position)<12.*12. and peer.body.global_basis.z.dot(vehicle.body.global_basis.z)<-.55:
+				nearby=true;break
+		if nearby:break
+	if not nearby:return INF
+	var space:=town.get_world_3d().direct_space_state
+	for ahead:float in [.55,1.5,2.5,4.1,5.7,7.4]:
+		var p:Transform3D=vehicle.pose(vehicle.station+ahead)
+		vehicle._probe.transform=Transform3D(p.basis,p*vehicle.collider_center)
+		for found:Dictionary in space.intersect_shape(vehicle._probe,5):
+			var n:Node3D=found.collider as Node3D
+			if not is_instance_valid(n) or not n.has_meta(&"route_trip_id") or n.global_basis.z.dot(vehicle.body.global_basis.z)>-.55:continue
+			var rel:Vector3=vehicle.body.to_local(n.global_position)
+			if rel.z< -3.:return -rel.z
+	return INF

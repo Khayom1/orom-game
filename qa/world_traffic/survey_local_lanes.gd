@@ -7,9 +7,11 @@ func run()->void:
  var mgr=world.find_child("LocalRoadTraffic",true,false)
  if not check(is_instance_valid(mgr),"stock mount owns the local civilian dispatcher"):quit(1);return
  for _i in 800:
-  if mgr.registry.size()==mgr.PATHS.data.tracks.size():break
+  if mgr.routes_ready():break
   await physics_frame
- if not check(mgr.registry.size()==mgr.PATHS.data.tracks.size(),"registry finished admitting all shipped tracks"):quit(1);return
+ var strips:Dictionary={}
+ for spec:Dictionary in mgr.registry.values():strips[spec.track.get_instance_id()]=true
+ if not check(mgr.routes_ready() and strips.size()==mgr.PATHS.data.tracks.size(),"registry finished admitting all shipped tracks"):quit(1);return
  var samples:=0;var bad_ground:=0;var blocked:=0
  var clips:Dictionary={};var first:Array=[];var per:Dictionary={}
  var checked:Dictionary={};var focus:=Vector2.INF
@@ -18,6 +20,7 @@ func run()->void:
  var space:=world.get_world_3d().direct_space_state
  for id:int in mgr.registry:
   var row:Dictionary=mgr.registry[id];var tr=row.track
+  if int(row.primary)!=id:continue # two trips may share one surveyed strip
   var ground:=0;var block:=0;var steps:=0
   for i in range(0,ceili(tr.limit_m),4):
    var flat:Vector2=tr.flat(i);var pose:Transform3D=tr.pose(i)

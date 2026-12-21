@@ -391,6 +391,7 @@ func _place(i:int)->void:
 	sound.name="AstraVehicleSound" if car.model_key=="opel_astra_g" else "CorollaVehicleSound"
 	car.add_child(sound)
 	sound.setup(car,_road_under_car)
+	if is_instance_valid(session.district_sound):sound.set_exterior_bus(session.district_sound.exterior_bus)
 	sound.set_enabled(_voice_enabled)
 	sound.start_parked()
 	_sound_by_car[car]=sound
@@ -704,33 +705,48 @@ func _context(action:StringName,label:String)->void:
 	controls.context_icon="vehicle_door" if action==&"district_vehicle_enter" else "hand"
 	controls.queue_redraw()
 
-# Keep the two front lamps as one unshadowed beam on mobile. No light is
-# allocated until a driver enables it, and parked vehicles draw no lights.
+# Actual independent left/right origins; two unshadowed lights only on an
+# illuminated vehicle. Low and high reuse the same nodes, including both LODs.
+func _set_beam_mode(car:RigidBody3D,mode:int)->void:
+	mode=clampi(mode,0,2)
+	if int(car.get_meta(&"beam_mode",0))==mode:return
+	car.set_meta(&"beam_mode",mode)
+	var toyota:bool=car.model_key=="toyota_corolla_s_2012"
+	var high:=mode==2
+	var datum:Vector3=car.get_visual_datum_local_m()
+	for side:int in [-1,1]:
+		var node_name:="DistrictBeamLeft" if side<0 else "DistrictBeamRight"
+		var spot:=car.get_node_or_null(node_name) as SpotLight3D
+		if spot==null and mode!=0:
+			spot=SpotLight3D.new();spot.name=node_name
+			spot.shadow_enabled=false
+			spot.light_color=Color("#fff0d7" if toyota else "#fff1cc")
+			car.add_child(spot)
+		if spot==null:continue
+		if mode!=0:
+			# Measured front optic centres; start forward of the optical cover.
+			var half_width:=((.62 if high else .73) if toyota else (.55 if high else .63))
+			spot.position=datum+Vector3(side*half_width,.68 if toyota else .65,-2.12 if toyota else -2.05)
+			spot.rotation=Vector3(deg_to_rad(-1.9 if high else -5.0),deg_to_rad(-float(side)*(2.0 if high else 7.0)),0.)
+			spot.spot_angle=15.0 if high else 25.0
+			spot.spot_angle_attenuation=1.0
+			spot.spot_attenuation=.62 if high else .78
+			spot.spot_range=76.0 if high else 32.0
+			spot.light_energy=5.2 if high else 2.45
+		spot.visible=mode!=0
+	car.set_drive_lamps(mode,bool(car.get_meta(&"service_stops_lit",false)))
+
+# The existing room wire can safely carry on/off; older peers use a low beam.
 func _set_headlights(car:RigidBody3D,on:bool)->void:
-	var beam:=car.get_node_or_null("DistrictLowBeam") as SpotLight3D
-	if beam==null:
-		if not on:return
-		beam=SpotLight3D.new()
-		beam.name="DistrictLowBeam"
-		var corolla:bool=car.get("model_key")=="toyota_corolla_s_2012"
-		beam.light_color=Color("#fff0d7" if corolla else "#fff1cc")
-		beam.light_energy=3.2 if corolla else 3.0
-		beam.spot_range=36.0 if corolla else 26.0
-		beam.spot_angle=23.0 if corolla else 26.0
-		if corolla:
-			beam.spot_angle_attenuation=1.7
-			beam.spot_attenuation=1.5
-		beam.shadow_enabled=false
-		var dims:Vector3=car.get_meta("hull_dims")
-		beam.position=car.get_visual_datum_local_m()+Vector3(0.,dims.y*.43,-dims.z*.5-.04)
-		beam.rotation.x=deg_to_rad(-5.)
-		car.add_child(beam)
-	beam.visible=on
-	if car.get("model_key")=="toyota_corolla_s_2012":car.set_corolla_low_beam(on)
+	_set_beam_mode(car,1 if on else 0)
 
 func _headlights_on(car:RigidBody3D)->bool:
-	var beam:=car.get_node_or_null("DistrictLowBeam") as SpotLight3D
-	return is_instance_valid(beam) and beam.visible
+	return int(car.get_meta(&"beam_mode",0))>0
+
+func _set_stop_lamps(car:RigidBody3D,braking:bool)->void:
+	if bool(car.get_meta(&"service_stops_lit",false))==braking:return
+	car.set_meta(&"service_stops_lit",braking)
+	car.set_drive_lamps(int(car.get_meta(&"beam_mode",0)),braking)
 
 func input_action(action:StringName)->bool:
 	if not aboard:
@@ -756,7 +772,7 @@ func input_action(action:StringName)->bool:
 		return true
 	if action==&"lights":
 		if is_driver() and not _paused and not controls.menu_open and not controls.phone_focus:
-			_set_headlights(current,not _headlights_on(current))
+			_set_beam_mode(current,(int(current.get_meta(&"beam_mode",0))+1)%3)
 		return true
 	if action==&"horn":
 		if is_driver() and is_instance_valid(car_sound):car_sound.horn()
@@ -773,6 +789,7 @@ func pause_inputs(paused:bool)->void:
 	_paused=paused
 	if is_driver() and is_instance_valid(current) and paused:
 		current.request_control(0.,1.,0.,true,0.)
+		_set_stop_lamps(current,true)
 
 func _message(s:String)->void:
 	_alert.text=s;_notice=3.
@@ -876,7 +893,8 @@ func _safe_exit(car:RigidBody3D,seat:int)->Dictionary:
 	return {"at":at,"door":chosen} if at.is_finite() else {}
 
 func _complete_leave(at:Vector3,chosen:int,notify_owner:=true)->void:
-	if is_driver():_set_headlights(current,false)
+	if is_driver():
+		_set_headlights(current,false);_set_stop_lamps(current,false)
 	if is_instance_valid(session.handset):session.handset.pocket()
 	if is_driver():
 		current.request_control(0.,1.,0.,true,0.)
@@ -922,6 +940,7 @@ func _drive(delta:float)->void:
 	if brake:axes=Vector3(0,0,1)
 	var handbrake:float=controls.rear_brake_input() if lan_role.is_empty() and not brake else 0.0
 	current.request_control(axes.x,axes.z,axes.y,brake,0.,handbrake)
+	_set_stop_lamps(current,axes.z>.04 or current.service_brake_applied())
 	var grounded:int=0
 	for row:Dictionary in current.get_telemetry().get("wheels",[]):
 		if row.get("grounded",false):grounded+=1

@@ -84,6 +84,12 @@ func _make_player(label:String)->AudioStreamPlayer3D:
 	if label.begins_with("engine"):player.position=Vector3(0.,.42,-1.45)
 	return player
 
+# Keep each existing source; an acoustic view change never restarts a loop or
+# creates a duplicate. The scene-private bus filters the physical exterior.
+func set_exterior_bus(bus:StringName)->void:
+	for p:AudioStreamPlayer3D in _players.values():p.bus=bus
+	for p:AudioStreamPlayer3D in _fx:p.bus=bus
+
 func is_audible()->bool:return _enabled and _focused and _app_active
 
 func set_enabled(value:bool)->void:

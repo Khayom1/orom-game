@@ -85,6 +85,12 @@ func far_visual(far: bool) -> void:
  if not _art.is_empty() and far!=_far_visual and _visual_cache.set_far(_art,far):
   _far_visual=far
 
+func service_brake_applied() -> bool:
+ return _brake > .04
+
+func set_drive_lamps(mode: int, brake: bool) -> void:
+ if not _art.is_empty():_visual_cache.set_drive_lamps(_art,mode,brake)
+
 func set_corolla_low_beam(enabled: bool) -> void:
  if not _art.is_empty():
   _visual_cache.set_corolla_low_beam(_art, enabled)

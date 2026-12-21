@@ -45,6 +45,34 @@ class Worker extends "res://game/npc.gd":
 		remove_meta("interaction_label")
 	func _decide() -> void:
 		pass # Only the district director may change the assigned post.
+	func allows_detour(at:Vector3)->bool:
+		# Select alternate steps only on the apron/verge and authored pedestrian
+		# crossings. A stationary obstruction is not permission to wander out
+		# into free-flowing traffic. Normal forward travel still uses its path.
+		if not String(actor_id).begins_with("panj_"):return true
+		var town:Node3D=ecosystem.land.panj
+		if not is_instance_valid(town) or not town.built:return true
+		var legacy:Vector3=town.to_local(at)+town.LEGACY_ARRIVAL
+		var point:=Vector2(legacy.x,legacy.z)
+		for row:Dictionary in WaterLayout.CHASHMASOR_STREETS:
+			var width:float=row.width+.30
+			for i in row.points.size()-1:
+				var a:Vector3=row.points[i];var z:Vector3=row.points[i+1]
+				if not Rect2(Vector2(a.x,a.z),Vector2.ZERO).expand(Vector2(z.x,z.z)).grow(width).has_point(point):continue
+				if Geometry2D.get_closest_point_to_segment(point,Vector2(a.x,a.z),Vector2(z.x,z.z)).distance_squared_to(point)>width*width:continue
+				# Market commute lanes run up the central fork from (280,1483)
+				# with authored lateral offsets up to 1.05 m. Keep the whole
+				# actual crossing usable, not only its mathematical centre.
+				if point.y>=1482.5 and point.y<=1504.:
+					# The fork is a shared road/pedestrian crossing. Give the
+					# crossing enough lateral room to walk behind a van that
+					# has already yielded; never follow the van down its lane.
+					var crossing_half:=3.15 if point.y>=1492. and point.y<=1500. else 1.52
+					if absf(point.x-280.)<=crossing_half:return true
+				for crossing:Array in WaterLayout.CHASHMASOR_WALKS:
+					if Geometry2D.get_closest_point_to_segment(point,crossing[0],crossing[1]).distance_squared_to(point)<1.12*1.12:return true
+				return false
+		return not town.arrival_asphalt_at(at)
 	func take_post(new_duty: StringName, target: Vector3) -> void:
 		if duty == new_duty and destination.is_equal_approx(target): return
 		duty = new_duty

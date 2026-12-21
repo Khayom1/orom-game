@@ -88,14 +88,16 @@ func run()->void:
 			ok(f.aboard and f.current==car and f.seat_index==seat and f.is_driver()==(seat==0),"board correct car and seat %s:%d"%[id,seat])
 			if not f.aboard or f.current!=car:break
 			s.visit_controls._activate(&"lights")
-			var beam:=car.get_node_or_null("DistrictLowBeam") as SpotLight3D
+			var beam:=car.get_node_or_null("DistrictBeamLeft") as SpotLight3D
+			var right:=car.get_node_or_null("DistrictBeamRight") as SpotLight3D
 			if seat!=0:
+				ok(right==null or not right.visible,"passenger cannot enable right lamp "+id)
 				ok(beam==null or not beam.visible,"passenger cannot switch on beams "+id)
 			if seat==0:
-				ok(beam!=null and beam.visible and not beam.shadow_enabled and beam.spot_range>=18.,"driver HUD enables shadowless headlight "+id)
+				ok(right!=null and right.visible and not right.shadow_enabled and beam!=null and beam.visible and not beam.shadow_enabled and beam.spot_range>=18.,"driver HUD enables shadowless headlight "+id)
 				if car.model_key=="toyota_corolla_s_2012":
 					ok(corolla_glowing_emitters(car)==0,"approved shell stays free of unapproved optics "+id)
-					ok(is_instance_valid(beam) and beam.spot_range==36.0 and beam.spot_angle==23.0 and beam.rotation.x<0.0,"Corolla uses a narrower down-aimed shadowless road beam "+id)
+					ok(is_instance_valid(beam) and beam.spot_range==32.0 and beam.spot_angle==25.0 and beam.rotation.x<0.0,"Corolla uses a narrower down-aimed shadowless road beam "+id)
 					car.far_visual(true)
 					ok(is_instance_valid(beam) and beam.visible,"road illumination survives far LOD "+id)
 					car.far_visual(false)
@@ -104,7 +106,9 @@ func run()->void:
 						if other!=car and other.model_key=="toyota_corolla_s_2012":
 							ok(corolla_glowing_emitters(other)==0,"shared Corolla geometry keeps separate headlamp state")
 				s.visit_controls._activate(&"lights")
-				ok(beam==null or not beam.visible,"second driver tap switches beam off "+id)
+				ok(beam!=null and right!=null and right.visible and beam.visible and beam.spot_range==76. and right.spot_range==76.,"second driver tap switches both beams to high "+id)
+				s.visit_controls._activate(&"lights")
+				ok(beam!=null and right!=null and not beam.visible and not right.visible,"third tap switches both beams off "+id)
 				if car.model_key=="toyota_corolla_s_2012":
 					ok(corolla_glowing_emitters(car)==0,"headlamp material restores on driver switch off "+id)
 				s.visit_controls._activate(&"lights")

@@ -1,0 +1,170 @@
+{
+  "candidate": {
+    "checks": 27,
+    "passed": 27,
+    "samples": {
+      "opel_astra_g_again": {
+        "bus": "DistrictRoadView_384701575687",
+        "distance": 7.47311496734619,
+        "event": {
+          "door_close": 1,
+          "engine_start": 1
+        },
+        "hf_ratio": 0.00626841273123473,
+        "n": 24576,
+        "nvoices": 9,
+        "peak": 0.0122545147314668,
+        "rms_db": -49.1095129988039
+      },
+      "opel_astra_g_chase": {
+        "bus": "DistrictRoadView_384701575687",
+        "distance": 7.47295475006104,
+        "event": {
+          "door_close": 1,
+          "engine_start": 1
+        },
+        "hf_ratio": 0.00752346449568183,
+        "n": 28672,
+        "nvoices": 9,
+        "peak": 0.0142648294568062,
+        "rms_db": -49.4158342217515
+      },
+      "opel_astra_g_driver": {
+        "bus": "DistrictRoadView_384701575687",
+        "distance": 1.79747247695923,
+        "event": {
+          "door_close": 1,
+          "engine_start": 1
+        },
+        "hf_ratio": 0.00492797276072912,
+        "n": 28672,
+        "nvoices": 9,
+        "peak": 0.00662891007959843,
+        "rms_db": -55.4950549482225
+      },
+      "toyota_corolla_s_2012_again": {
+        "bus": "DistrictRoadView_384701575687",
+        "distance": 7.47335052490234,
+        "event": {
+          "door_close": 1,
+          "engine_start": 1
+        },
+        "hf_ratio": 0.00587386206496177,
+        "n": 28672,
+        "nvoices": 9,
+        "peak": 0.0122622707858682,
+        "rms_db": -48.9121613126676
+      },
+      "toyota_corolla_s_2012_chase": {
+        "bus": "DistrictRoadView_384701575687",
+        "distance": 7.47335577011108,
+        "event": {
+          "door_close": 1,
+          "engine_start": 1
+        },
+        "hf_ratio": 0.00689060055692901,
+        "n": 28672,
+        "nvoices": 9,
+        "peak": 0.0142879709601402,
+        "rms_db": -49.4405570731497
+      },
+      "toyota_corolla_s_2012_driver": {
+        "bus": "DistrictRoadView_384701575687",
+        "distance": 1.76366245746613,
+        "event": {
+          "door_close": 1,
+          "engine_start": 1
+        },
+        "hf_ratio": 0.00478594429729449,
+        "n": 28672,
+        "nvoices": 9,
+        "peak": 0.0067595737054944,
+        "rms_db": -55.3626177294383
+      }
+    }
+  },
+  "code30": {
+    "checks": 11,
+    "passed": 11,
+    "samples": {
+      "opel_astra_g_again": {
+        "bus": "Master",
+        "distance": 7.47311353683472,
+        "event": {
+          "door_close": 1,
+          "engine_start": 1
+        },
+        "hf_ratio": 0.0062028276888484,
+        "n": 28672,
+        "nvoices": 9,
+        "peak": 0.0132715916261077,
+        "rms_db": -48.9585534462613
+      },
+      "opel_astra_g_chase": {
+        "bus": "Master",
+        "distance": 7.47295475006104,
+        "event": {
+          "door_close": 1,
+          "engine_start": 1
+        },
+        "hf_ratio": 0.00734822344919695,
+        "n": 28672,
+        "nvoices": 9,
+        "peak": 0.0142670245841146,
+        "rms_db": -49.4054724695178
+      },
+      "opel_astra_g_driver": {
+        "bus": "Master",
+        "distance": 1.79747319221497,
+        "event": {
+          "door_close": 1,
+          "engine_start": 1
+        },
+        "hf_ratio": 0.00602029110300711,
+        "n": 28672,
+        "nvoices": 9,
+        "peak": 0.0691583752632141,
+        "rms_db": -35.1193836792363
+      },
+      "toyota_corolla_s_2012_again": {
+        "bus": "Master",
+        "distance": 7.47335052490234,
+        "event": {
+          "door_close": 1,
+          "engine_start": 1
+        },
+        "hf_ratio": 0.00578417281352507,
+        "n": 28672,
+        "nvoices": 9,
+        "peak": 0.0122621636837721,
+        "rms_db": -48.8660968732663
+      },
+      "toyota_corolla_s_2012_chase": {
+        "bus": "Master",
+        "distance": 7.47335529327393,
+        "event": {
+          "door_close": 1,
+          "engine_start": 1
+        },
+        "hf_ratio": 0.00700557894513476,
+        "n": 28672,
+        "nvoices": 9,
+        "peak": 0.0142875034362078,
+        "rms_db": -49.3956479602254
+      },
+      "toyota_corolla_s_2012_driver": {
+        "bus": "Master",
+        "distance": 1.76366245746613,
+        "event": {
+          "door_close": 1,
+          "engine_start": 1
+        },
+        "hf_ratio": 0.00574177917973872,
+        "n": 24576,
+        "nvoices": 9,
+        "peak": 0.0702561885118484,
+        "rms_db": -34.9951520671041
+      }
+    }
+  }
+}

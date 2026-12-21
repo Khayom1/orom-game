@@ -26,7 +26,7 @@ func run()->void:
 	var mgr:=world.find_child("LocalRoadTraffic",true,false)
 	if not check(is_instance_valid(mgr),"local traffic mounted by normal stock Solo without a button"):quit(1);return
 	for i in 1800:
-		if mgr.registry.size()>=mgr.PATHS.data.tracks.size():break
+		if mgr.routes_ready():break
 		await physics_frame
 	await ticks(120)
 	var per_zone:={"panj":{},"village":{}}
@@ -78,6 +78,6 @@ func run()->void:
 	check(valid_positions and density.panj>=2 and density.village>=2,"offscreen schedule spreads across distinct mapped neighbourhoods without physical actors")
 	var own:Array=[]
 	for n:Node in game.session.fleet.cars:own.append(n.get_instance_id())
-	check(own.size()==4 and mgr.live.size()<=2,"player parking roster stays separate from bounded street population")
+	check(own.size()==4 and mgr.live.size()<=3,"player parking roster stays separate from bounded street population")
 	print("WORLD_COVERAGE ",JSON.stringify({"routes":tracks,"logical_panj":per_zone.panj.size(),"logical_village":per_zone.village.size(),"audited_samples":checked,"sampled_road_ids":{"panj":road_hits.panj.keys(),"village":road_hits.village.keys()},"outside_road":off_road,"first_misses":missed,"daytime_snapshots":per_day}))
 	game.return_to_menu();await ticks(10);quit(int(failures>0))

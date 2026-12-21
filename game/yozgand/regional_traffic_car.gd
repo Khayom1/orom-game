@@ -32,6 +32,11 @@ var _blocked:=false
 var _supported:=true
 var casts:=0
 var hold_time:=0.
+var _yield_wait:=0.
+var _yield_retry:=0.
+var _yield_probe:=0
+var _yield_peer:=0
+var _pullout:RefCounted
 
 func at(offset:float)->Transform3D:return track.pose(offset)
 func clear_at(p:Transform3D)->bool:
@@ -52,6 +57,7 @@ func mount(manager:Node,row:Dictionary,path:RefCounted,preset:Dictionary)->bool:
 	var corolla:bool=spec.model=="toyota_corolla_s_2012"
 	_shape.size=Vector3(1.77,1.29,4.55) if corolla else Vector3(1.73,1.29,4.14)
 	_probe.shape=_shape;_probe.margin=.075;_probe.collision_mask=GUARD
+	if host.has_method("solo_pullaside"):_pullout=host.solo_pullaside()
 	if host.has_method("traffic_guard_mask"):
 		_probe.collision_mask=host.traffic_guard_mask()
 		support_mask=host.traffic_support_mask()
@@ -116,12 +122,28 @@ func _inspect()->void:
 	if not _supported:safe=0.
 	_blocked=is_finite(safe)
 	_safe=sqrt(2.*BRAKE*maxf(0.,safe-1.05-speed*.16)) if _blocked else 99.
+	# On a genuinely conflicting lane, stop before the bumpers meet. This
+	# leaves the retreat swept hull free; untouched lanes keep stock braking.
+	if is_instance_valid(_pullout) and _pullout.near_opposing(self):
+		var opposite:CollisionObject3D=_pullout._approach(self)
+		if is_instance_valid(opposite):
+			var gap:float=-body.to_local(opposite.global_position).z
+			_safe=minf(_safe,.76*sqrt(2.*BRAKE*maxf(0.,gap-6.35)))
+			_blocked=true
 
 func tick(dt:float)->void:
 	if not is_instance_valid(body):return
+	if is_instance_valid(_pullout) and _pullout.active(self):
+		_pullout.tick(self,dt);return
 	_scan-=dt
 	if _scan<=0.:_inspect()
 	var remaining:=INF if circuit else maxf(0.,float(track.limit_m)-s)
+	if is_instance_valid(_pullout) and _blocked and speed<.065 and remaining>4.:
+		_yield_wait+=dt;_yield_retry-=dt
+		if _yield_wait>=1.35 and _yield_retry<=0.:
+			_yield_retry=.19
+			if _pullout.try_start(self):return
+	else:_yield_wait=0.;_yield_retry=0.;_yield_probe=0
 	var goal:=minf(_turn,minf(_safe,sqrt(2.*BRAKE*remaining)))
 	skin._braking(goal+.14<speed or speed<.1 and (_blocked or remaining<.1))
 	speed=move_toward(speed,goal,(BRAKE if goal<speed else ACC)*dt)
@@ -135,6 +157,8 @@ func tick(dt:float)->void:
 	elif _blocked:mode=&"yielding"
 	else:mode=&"driving"
 func release()->void:
+	if is_instance_valid(_pullout):_pullout.cancel(self)
+	_pullout=null
 	skin.retire()
 	if is_instance_valid(body):body.collision_layer=0;body.hide();body.queue_free()
 	body=null

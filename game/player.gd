@@ -65,6 +65,18 @@ var playable_floor: Callable
 var last_safe_position := Vector3(0, 1, 7)
 var collision_shape: CollisionShape3D
 var _standing_height := 1.74
+# Resolve a pinch at walking speed, never by changing collision layers or position.
+var _pinch_time := 0.
+var _pinch_contacts := 0
+var _pinch_heading := Vector3.ZERO
+var _pinch_escape := Vector3.ZERO
+var _pinch_left := 0.
+var _pinch_retry := 0.
+var _portal_hold := 0.
+var _portal_stationary := 0.
+var _portal_probe_wait := 0.
+var _portal_probe:PhysicsShapeQueryParameters3D
+var _pinch_hit:KinematicCollision3D
 
 func _ready() -> void:
 	name = "Player"
@@ -164,6 +176,7 @@ func water_surface_at(x: float,z: float) -> float:
 
 func _physics_process(delta: float) -> void:
 	if not enabled:
+		_reset_pinch()
 		if _crouch!=null and _crouch.lower() and collision_shape.disabled:
 			_crouch.reset()
 			(collision_shape.shape as CapsuleShape3D).height=_standing_height
@@ -283,7 +296,19 @@ func _physics_process(delta: float) -> void:
 		if step_lift:
 			velocity.x=step_move.x/delta
 			velocity.z=step_move.z/delta
+	var pinch_ok := district_ground_motion and supported_before and not _await_recovery_floor and not sitting and not in_water and not step_lift and jump_buffer<=0. and velocity.y<=0. and speed>.35
+	if pinch_ok:
+		var wish:=direction.normalized()
+		var nudge := _pinch_motion(wish,delta)
+		if nudge==Vector3.ZERO:nudge=_portal_motion(wish,delta)
+		if nudge!=Vector3.ZERO:
+			velocity.x=nudge.x
+			velocity.z=nudge.z
+	else:
+		_reset_pinch()
 	move_and_slide()
+	if pinch_ok and is_on_floor():
+		_sample_pinch(previous, delta)
 	if step_lift:
 		if not is_on_floor():apply_floor_snap()
 		# Keep the first camera update at the old eye height, then ease naturally.
@@ -308,6 +333,7 @@ func _physics_process(delta: float) -> void:
 	if is_on_floor() and not in_water and (in_bounds or not restricted_visit) and (not district_ground_motion or not invalid_pose):
 		last_safe_position = global_position
 	if invalid_pose:
+		_reset_pinch()
 		global_position = last_safe_position + Vector3.UP * 0.1
 		velocity = Vector3.ZERO
 		if district_ground_motion:
@@ -368,6 +394,124 @@ func _physics_process(delta: float) -> void:
 		var strength := clampf(-impact_velocity / 8.0, 0.28, 0.82) if landing_contact else (0.8 if sprint_step and not wet else 0.42)
 		stepped.emit(global_position, &"water" if wet else &"ground", strength)
 	_update_camera(delta)
+
+func _reset_pinch()->void:
+	_pinch_time=0.;_pinch_contacts=0;_pinch_left=0.;_pinch_retry=0.;_pinch_heading=Vector3.ZERO
+	_portal_hold=0.;_portal_stationary=0.;_portal_probe_wait=0.
+
+func _sample_pinch(previous:Vector3, dt:float)->void:
+	var travelled:=Vector2(global_position.x-previous.x,global_position.z-previous.z).length()
+	_portal_stationary=0. if travelled>.10*dt+0.003 else _portal_stationary+dt
+	if travelled>.10*dt+0.003:
+		_pinch_time=0.;_pinch_contacts=0
+		_pinch_left=maxf(0.,_pinch_left-travelled)
+		return
+	if _pinch_left>0.:
+		_pinch_left=0.
+	for i in get_slide_collision_count():
+		var collision:=get_slide_collision(i)
+		for j in collision.get_collision_count():
+			if absf(collision.get_normal(j).y)>.45:continue
+			var other:=collision.get_collider(j) as CollisionObject3D
+			if is_instance_valid(other):
+				_pinch_contacts|=other.collision_layer&(1|16)
+	if not is_on_wall():
+		_pinch_time=0.;_pinch_contacts=0
+		return
+	_pinch_time+=dt
+
+func _pinch_motion(wish:Vector3,dt:float)->Vector3:
+	if _pinch_heading!=Vector3.ZERO and _pinch_heading.dot(wish)<.75:
+		_pinch_left=0.;_pinch_time=0.;_pinch_contacts=0;_portal_hold=0.;_portal_stationary=0.
+	_pinch_heading=wish
+	_pinch_retry=maxf(0.,_pinch_retry-dt)
+	# Try only after a real stationary wall+car pinch; ordinary walls and curbs
+	# remain under the player's input with no extra casts.
+	if _pinch_left<=0. and _pinch_time>=.25 and _pinch_contacts==(1|16) and _pinch_retry<=0.:
+		_pinch_retry=.36
+		var choice:=Vector3.ZERO
+		var score:=-INF
+		for angle:float in [45.,-45.,75.,-75.,105.,-105.,135.,-135.,180.]:
+			var heading:=wish.rotated(Vector3.UP,deg_to_rad(angle))
+			var reach:=.56 if absf(angle)<=105. else .43
+			if not _pinch_clear(heading*reach):continue
+			var candidate:=heading.dot(wish)
+			if candidate>score:
+				score=candidate;choice=heading;_pinch_left=reach
+		if choice==Vector3.ZERO:return Vector3.ZERO
+		_pinch_escape=choice
+	if _pinch_left<=0.:return Vector3.ZERO
+	var advance:=minf(_pinch_left,1.15*dt)
+	if not _pinch_clear(_pinch_escape*advance):
+		_pinch_left=0.
+		return Vector3.ZERO
+	return _pinch_escape*(advance/dt)
+
+func _portal_motion(wish:Vector3,dt:float)->Vector3:
+	_portal_hold=maxf(0.,_portal_hold-dt)
+	_portal_probe_wait=maxf(0.,_portal_probe_wait-dt)
+	if _portal_stationary<.20 and _portal_hold<=0.:return Vector3.ZERO
+	if is_on_wall():
+		for i in get_slide_collision_count():
+			var hit:=get_slide_collision(i)
+			for j in hit.get_collision_count():
+				if absf(hit.get_normal(j).y)>.50:continue
+				var guided:=_portal_step(hit.get_collider(j),hit.get_collider_shape(j),wish,dt)
+				if guided!=Vector3.ZERO:return guided
+	# A capsule wedged at the intersection of the floor and this jamb may
+	# report only floor contacts in Godot. Verify neighboring geometry once
+	# a real movement stall is measured, never merely because a wall is near.
+	if _portal_probe_wait>0.:return Vector3.ZERO
+	_portal_probe_wait=.14
+	var marked_floor:=false
+	for i in get_slide_collision_count():
+		var hit:=get_slide_collision(i)
+		for j in hit.get_collision_count():
+			var support:=hit.get_collider(j) as StaticBody3D
+			if hit.get_normal(j).y>.76 and is_instance_valid(support) and is_instance_valid(support.get_parent()) and support.get_parent().has_method(&"walkable_portal_hint"):
+				marked_floor=true;break
+		if marked_floor:break
+	if not marked_floor:return Vector3.ZERO
+	if _portal_probe==null:
+		_portal_probe=PhysicsShapeQueryParameters3D.new()
+		var sphere:=SphereShape3D.new();sphere.radius=.41
+		_portal_probe.shape=sphere
+		_portal_probe.collision_mask=1
+	_portal_probe.transform.origin=global_position+Vector3.UP*.69+wish*.025
+	for found:Dictionary in get_world_3d().direct_space_state.intersect_shape(_portal_probe,5):
+		var wall:=found.collider as StaticBody3D
+		if not is_instance_valid(wall) or not is_instance_valid(wall.get_parent()) or not wall.get_parent().has_method(&"walkable_portal_hint"):continue
+		var shape:=wall.shape_owner_get_owner(wall.shape_find_owner(int(found.shape)))
+		var guided:=_portal_step(wall,shape,wish,dt)
+		if guided!=Vector3.ZERO:
+			_portal_probe_wait=0.
+			return guided
+	return Vector3.ZERO
+
+func _portal_step(body:Object,part:Object,wish:Vector3,dt:float)->Vector3:
+	var wall:=body as StaticBody3D
+	var shape:=part as Node
+	if not is_instance_valid(wall) or wall is AnimatableBody3D or not is_instance_valid(shape):return Vector3.ZERO
+	var home:=wall.get_parent()
+	if not is_instance_valid(home) or not home.has_method(&"walkable_portal_hint"):return Vector3.ZERO
+	var heading:Vector3=home.walkable_portal_hint(shape,global_position,wish)
+	if heading==Vector3.ZERO:return Vector3.ZERO
+	heading.y=0.
+	var step:=heading.normalized()*.87*dt
+	if not _pinch_clear(step):return Vector3.ZERO
+	_portal_hold=.15
+	return step/dt
+
+func _pinch_clear(offset:Vector3)->bool:
+	var here:=global_transform
+	if terrain_ready.is_valid() and not bool(terrain_ready.call(here.origin+offset)):return false
+	if playable_position.is_valid() and not bool(playable_position.call(here.origin+offset)):return false
+	# Whole capsule horizontal sweep and endpoint support. Walls, rails and
+	# vehicles all keep their collision; no jump, floor hole, or roadside fall.
+	if test_move(here,offset,null,.002):return false
+	if _pinch_hit==null:_pinch_hit=KinematicCollision3D.new()
+	here.origin+=offset+Vector3.UP*.065
+	return test_move(here,Vector3.DOWN*.215,_pinch_hit,.001) and _pinch_hit.get_normal().y>.77
 
 func _observe_dive_air(delta:float) -> void:
 	# Check the actual animated eyes against the bounded water at their own
@@ -463,6 +607,7 @@ func _land_horizontal(current:Vector2, target:Vector2, dt:float) -> Vector2:
 	return current.move_toward(target*pace*(1.-.16*absorbed),effort*(1.-.38*absorbed)*dt)
 
 func reset_motion() -> void:
+	_reset_pinch()
 	if _crouch!=null:_crouch.wants_low=false
 	_clear_land_state()
 	if swim_motion.dive_enabled:swim_motion.reset_dive()

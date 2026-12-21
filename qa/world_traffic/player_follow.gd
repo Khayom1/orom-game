@@ -109,7 +109,7 @@ func run()->void:
 	if not check(is_instance_valid(mgr),"requested zone has a real traffic manager, not a demo fixture"):quit(1);return
 	if zone!="trunk":
 		for i in 1800:
-			if mgr.registry.size()>=mgr.PATHS.data.tracks.size():break
+			if mgr.routes_ready():break
 			await physics_frame
 	var scenario:=pick_trunk() if zone=="trunk" else pick_local()
 	if not check(not scenario.is_empty(),"found a scheduled route with an upcoming mapped turn"):quit(1);return
@@ -177,5 +177,5 @@ func run()->void:
 	check(looked_off>=12 and reacquired,"turning the camera away and back does not replace the followed car")
 	check(max_gap<65. and min_gap>4.6 and max_dev<4.4 and distance>=52.,"player advances on driveable lane at safe following distance without pushes")
 	check(wheels>25 and supported>=wheels*.94 and roster()==start_ids and start_ids.size()==4 and fleet.current==owned,"native tyres stay supported and all four owner cars keep their identities")
-	check(peak>0 and peak<=(1 if zone=="village" else 2),"bounded number of local traffic hulls")
+	check(peak>0 and peak<=({"panj":3,"village":2,"trunk":2}[zone]),"bounded number of local traffic hulls")
 	await finish_qa()

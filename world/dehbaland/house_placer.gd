@@ -89,7 +89,9 @@ func _install(row:Dictionary,scene:PackedScene)->void:
  var lot:=Node3D.new();lot.name="Address%d"%row.address;lot.set_meta("fictional_game_address",row.address);lot.set_meta("orom_household",row.household_id)
  var members:=household_member_ids(id)
  lot.set_meta("orom_residents",members.size());lot.set_meta("orom_resident_ids",members);lot.set_meta("orom_storeys",row.storeys)
- var house:=scene.instantiate() as Node3D;house.name="NativeHome";lot.add_child(house)
+ var house:=scene.instantiate() as Node3D
+ if id==146:house.set_script(H22Passages)
+ house.name="NativeHome";lot.add_child(house)
  house.rotation.y=deg_to_rad(float(row.yaw_deg));house.position=Vector3(p.x,height,p.y)
  if not house.has_node(row.anchors.gate) or not house.has_node(row.anchors.front):
   lot.free();errors[id]="missing native gate or front";return
@@ -122,3 +124,65 @@ func _apron(lot:Node3D,gate:Vector3,edge:Vector2)->void:
  var arr:=[];arr.resize(Mesh.ARRAY_MAX);arr[Mesh.ARRAY_VERTEX]=v;arr[Mesh.ARRAY_NORMAL]=normals;arr[Mesh.ARRAY_TEX_UV]=uv;arr[Mesh.ARRAY_TEX_UV2]=kind;arr[Mesh.ARRAY_COLOR]=colors;arr[Mesh.ARRAY_INDEX]=ix
  var m:=ArrayMesh.new();m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arr);var vis:=MeshInstance3D.new();vis.name="CompactedGateApron";vis.mesh=m;vis.material_override=art;vis.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF;lot.add_child(vis)
  var body:=StaticBody3D.new();body.name="ApronSupport";body.collision_layer=1;body.collision_mask=0;var hit:=CollisionShape3D.new();var solid:=ConcavePolygonShape3D.new();solid.backface_collision=true;solid.set_faces(m.get_faces());hit.shape=solid;body.add_child(hit);lot.add_child(body)
+
+# The six historic scene trees remain byte-identical. Extend only this live
+# district instance; no inherited mesh/LOD/collision behavior is replaced.
+class H22Passages extends "res://assets/panj_housing/H22/house.gd":
+ func _ready()->void:
+  super._ready()
+  _register_passages()
+ # Authored openings, not navigation through arbitrary geometry. Each entry names
+ # the two *solid* wall pieces beside one lintel. A wall shared by two doors can
+ # serve either, but never chooses a portal on a different floor or behind input.
+ # Vector3 = threshold center (feet height); all 13 openings are 1.34 m wide.
+ const PORTALS := [
+  [10,12,Vector3(0.,0.,-6.4),true],
+  [99,101,Vector3(-.97,0.,-3.35),false],
+  [101,103,Vector3(-.97,0.,3.15),false],
+  [104,106,Vector3(.97,0.,-3.15),false],
+  [106,108,Vector3(.97,0.,-.40),false],
+  [108,110,Vector3(.97,0.,3.20),false],
+  [115,117,Vector3(4.79,0.,2.05),false],
+  [118,120,Vector3(-.97,3.16,-2.12),false],
+  [120,122,Vector3(-.97,3.16,2.40),false],
+  [122,124,Vector3(-.97,3.16,4.80),false],
+  [125,127,Vector3(.97,3.16,-3.40),false],
+  [127,129,Vector3(.97,3.16,.25),false],
+  [129,131,Vector3(.97,3.16,4.),false],
+ ]
+ const HALF_CLEAR_FINISH := .635 # 1.34 rough less two 3.5 cm visible timber reveals
+ const JAMB_BAND := .345 # ±.98 m: rough half-opening .67 + capsule .29 + .02 m skin
+ var _portal_by_shape:Dictionary={}
+
+ func _register_passages()->void:
+  for portal:Array in PORTALS:
+   for i in 2:
+    var side:=get_node_or_null("Static/Box%d"%int(portal[i])) as CollisionShape3D
+    if side==null:continue
+    if not _portal_by_shape.has(side):_portal_by_shape[side]=[]
+    _portal_by_shape[side].append(portal)
+
+ # Called only after a real static wall contact has already blocked held walking
+ # input. The answer is a unit direction, not a move. Player still sweeps its
+ # ordinary capsule; this method never changes position, controls or collision.
+ func walkable_portal_hint(shape:Node,feet_world:Vector3,intent_world:Vector3)->Vector3:
+  if not _portal_by_shape.has(shape):return Vector3.ZERO
+  var p:=to_local(feet_world)
+  var d:=global_basis.inverse()*intent_world;d.y=0.
+  if d.length_squared()<.0001:return Vector3.ZERO
+  d=d.normalized()
+  var best:=INF;var hint:=Vector3.ZERO
+  for portal:Array in _portal_by_shape[shape]:
+   var gap:Vector3=p-Vector3(portal[2])
+   var along_z:bool=portal[3]
+   var normal:=Vector3.BACK if along_z else Vector3.RIGHT
+   var axis:=Vector3.RIGHT if along_z else Vector3.BACK
+   var across:=gap.dot(normal);var side:=gap.dot(axis)
+   var forward:=d.dot(normal);var lateral:=d.dot(axis)
+   # Both faces of this wall are usable; require intent toward this
+   # particular throat, not retreat, parallel travel, or a deliberate turn away.
+   if absf(gap.y)>.17 or absf(across)>.47 or (absf(across)>.12 and across*forward>=-.007) or absf(forward)<.64:continue
+   if side*lateral>.28 or absf(side)<.34 or absf(side)>HALF_CLEAR_FINISH+JAMB_BAND or absf(side)>=best:continue
+   best=absf(side)
+   hint=-axis*signf(side)
+  return (global_basis*hint).normalized() if best<INF else Vector3.ZERO

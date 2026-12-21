@@ -10,6 +10,10 @@ const IN_M:=108.
 const OUT_M:=165.
 const FAR_M:=205.
 const DAY:=1440.
+const VILLAGE_DAY_CAP:=2
+const PANJ_DAY_CAP:=3
+const SECOND_ID_DELTA:=10003
+const SECOND_MIN_M:=650.
 var visit:CanvasLayer
 var world:Node3D
 var clock:RefCounted
@@ -27,24 +31,35 @@ var rejected_visibility:=0
 var rejections_near:=0
 func setup(reg:Node)->void:
  parent_road=reg;visit=reg.visit;world=reg.world;clock=reg.clock
+func solo_pullaside()->RefCounted:return parent_road.pull_aside
 func road_space()->PhysicsDirectSpaceState3D:return world.get_world_3d().direct_space_state
 func now()->float:return float(clock.START)+clock.elapsed
+func routes_ready()->bool:return _build>=PATHS.data.tracks.size()
 func _advance_registry()->void:
  var data:Array=PATHS.data.tracks
  if _build>=data.size():return
  var row:Dictionary=data[_build];var track:=Track.new();track.setup(world,row)
  if track.limit_m>60.:
   var id:=1000000+_build
-  registry[id]={"zone":row.zone,"track":track,"loop":row.loop,"roads":row.roads}
+  var item:={"zone":row.zone,"track":track,"loop":row.loop,"roads":row.roads,"primary":id}
+  registry[id]=item
   # Inactive intervals at depots, not randomly regenerated positions.
-  _timeline[id]={"anchor":0.,"s":fposmod(float((_build+3)*173),track.limit_m),"delay":0.}
+  var phase:=fposmod(float((_build+3)*173),track.limit_m)
+  _timeline[id]={"anchor":0.,"s":phase}
+  # Different driver, same road and same trip period. Half-cycle offset
+  # gives real headway without accumulating virtual cars or duplicating rails.
+  if track.limit_m>=SECOND_MIN_M:
+   var extra:=id+SECOND_ID_DELTA
+   var period:float=track.seconds+(0. if track.loop else 30.+float(id%23))
+   registry[extra]=item
+   _timeline[extra]={"anchor":0.,"s":phase+.5*period*track.cruise}
  _build+=1
 func _virtual(id:int,at:float)->float:
  var item:Dictionary=registry[id];var t:RefCounted=item.track;var row:Dictionary=_timeline[id]
  var age:float=maxf(0.,at-float(row.anchor))
  var progression:float=row.s/t.cruise+age
  if t.loop:return fposmod(progression,t.seconds)*t.cruise
- var phase:=fposmod(progression,t.seconds+30.+float(id%23))
+ var phase:=fposmod(progression,t.seconds+30.+float(int(item.primary)%23))
  return phase*t.cruise if phase<t.seconds else -1.
 func logical_station(id:int)->float:
  if live.has(id):return live[id].s
@@ -53,7 +68,10 @@ func _release(id:int)->void:
  var car:RefCounted=live[id];var t:RefCounted=registry[id].track
  # Preserve actual delayed station on leaving the physics bubble; a tracked
  # driver never jumps ahead to catch up with its nominal timetable.
- _timeline[id].anchor=now();_timeline[id].s=car.s;t.heights.clear()
+ _timeline[id].anchor=now();_timeline[id].s=car.s
+ # A sibling driving this very strip still uses its sampled heights.
+ var primary:int=registry[id].primary
+ if not live.has(primary+SECOND_ID_DELTA if id==primary else primary):t.heights.clear()
  car.release();live.erase(id)
 func _physics_process(dt:float)->void:
  if not is_instance_valid(visit) or not visit.active() or visit._app_paused or not visit._app_focused or visit.visit_controls.menu_open:return
@@ -76,18 +94,20 @@ func _refresh()->void:
   if d>FAR_M*FAR_M or (d>OUT_M*OUT_M or terminal_far) and not Sight.observed(visit,world,at):
    _release(id);continue
   if d<best:best=d;closest=id
- for id:int in live:live[id].skin.set_detail(id==closest and not _other_near_detail())
- if live.size()>=2:return
+ var can_detail:=not _other_near_detail()
+ for id:int in live:live[id].skin.set_detail(id==closest and can_detail)
+ if live.size()>=PANJ_DAY_CAP:return
  var night:bool=fposmod(now(),DAY)<330. or fposmod(now(),DAY)>1250.
  var choices:Array=[]
  for id:int in registry:
   if live.has(id):continue
   var item:Dictionary=registry[id];var t:RefCounted=item.track
   if not t.bounds.grow(IN_M).has_point(here):continue
-  # On a village lane only one local commuter is allowed near the player.
-  var limit:=2 if item.zone=="panj" and not night else 1
+  # New slots are daylight admissions only: no nearby driver is culled when
+  # the day ends. Narrow lanes retain the same spacing and hull guards.
+  var limit:=1 if night else (PANJ_DAY_CAP if item.zone=="panj" else VILLAGE_DAY_CAP)
   if live.size()>=limit:continue
-  if night and posmod(id,3)!=0:continue
+  if night and (id!=int(item.primary) or posmod(id,3)!=0):continue
   var s:=_virtual(id,now())
   if s<0. or not t.loop and (s<7. or t.limit_m-s<16.):continue
   var flat:Vector2=t.flat(s);var g:=here.distance_squared_to(flat)

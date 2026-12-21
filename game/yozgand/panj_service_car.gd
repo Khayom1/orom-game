@@ -140,6 +140,11 @@ func tick(dt:float)->void:
 				safe=minf(safe,maxf(0.,ahead-1.34-speed*.27));break
 		_waiting=is_finite(safe)
 		_brake_cap=sqrt(maxf(0.,2.*BRAKE*safe)) if _waiting else 99.
+		if guide.has_method("opposing_lane_gap"):
+			var gap:float=guide.opposing_lane_gap(self)
+			if is_finite(gap):
+				_brake_cap=minf(_brake_cap,.76*sqrt(2.*BRAKE*maxf(0.,gap-6.35)))
+				_waiting=true
 		if guide.has_method("junction_speed_limit"):
 			var priority_cap:float=guide.junction_speed_limit(self)
 			if priority_cap<_brake_cap:

@@ -1,0 +1,635 @@
+{
+  "scope": "Native Linux Godot 4.6.3 headless Solo, Android-safe profile; visual minimap comparison identifies game coordinates, no device APK/FPS/network verdict",
+  "photo_runtime": "fee198f, v10 + exact screenshot bay marker only",
+  "photo_solver_sha256": "46a7465fcccf1b040aa54d6696dd2993a9d4b41ba85701fe0d4fd3090713ed84",
+  "results": {
+    "photo_stock_open": {
+      "attempts": 0,
+      "collision": 0,
+      "completed": 0,
+      "crossing": false,
+      "local": 2.63606666666669,
+      "lost": 0,
+      "max": 0.0675118938088417,
+      "minimum": 5.07859182357788,
+      "no_speed_frames_taxi": 2534,
+      "parked": true,
+      "parked_car_motion": 0.0,
+      "phases": {
+        "driving": 8,
+        "yielding": 2572
+      },
+      "reverse": 0.0,
+      "spacing": 3.8,
+      "stamp": 1305.0,
+      "starts": 0,
+      "stock": true,
+      "supported_pullout_ticks": 0,
+      "taxi": 0.150938888888959,
+      "ticks": 2580,
+      "yield_frames": 2464,
+      "passes": 6,
+      "failures": 0
+    },
+    "photo_fee198f_open": {
+      "attempts": 22,
+      "collision": 0,
+      "completed": 1,
+      "crossing": true,
+      "local": 90.7332546013471,
+      "lost": 0,
+      "max": 0.112567827105522,
+      "minimum": 2.27063417434692,
+      "no_speed_frames_taxi": 494,
+      "parked": true,
+      "parked_car_motion": 0.0,
+      "phases": {
+        "driving": 1398,
+        "pulling_aside": 334,
+        "rejoining_lane": 334,
+        "waiting_to_pass": 118,
+        "yielding": 396
+      },
+      "reverse": 8.03114480047952,
+      "spacing": 3.8,
+      "stamp": 1305.0,
+      "starts": 1,
+      "stock": false,
+      "supported_pullout_ticks": 786,
+      "taxi": 209.187987207593,
+      "ticks": 2580,
+      "yield_frames": 334,
+      "passes": 6,
+      "failures": 0
+    },
+    "photo_fee198f_closed": {
+      "attempts": 157,
+      "closed_bay": true,
+      "collision": 0,
+      "completed": 0,
+      "crossing": false,
+      "local": 2.63606666666669,
+      "lost": 0,
+      "max": 0.0675118938088417,
+      "minimum": 5.21600198745728,
+      "no_speed_frames_taxi": 2577,
+      "parked": true,
+      "parked_car_motion": 0.0,
+      "phases": {
+        "driving": 8,
+        "yielding": 2572
+      },
+      "reverse": 0.0,
+      "spacing": 3.8,
+      "stamp": 1305.0,
+      "starts": 0,
+      "stock": false,
+      "supported_pullout_ticks": 0,
+      "taxi": 0.00618055555560204,
+      "ticks": 2580,
+      "yield_frames": 2507,
+      "passes": 6,
+      "failures": 0
+    },
+    "schedule_morning_old": {
+      "body_replacements": 0,
+      "both_stopped_frames": 1870,
+      "completed": 0,
+      "first": [
+        32,
+        [
+          -445.77,
+          1.29,
+          153.67
+        ],
+        [
+          -465.09,
+          1.03,
+          128.01
+        ],
+        404.84938844401,
+        432.682710257407
+      ],
+      "frames_off_camera_after_pair": 0,
+      "gap_m": 4.47057056427002,
+      "interpenetration_frames": 0,
+      "last": [
+        2159,
+        [
+          -455.3,
+          1.16,
+          139.59
+        ],
+        [
+          -458.97,
+          1.14,
+          137.05
+        ],
+        421.851508926137,
+        443.597782783749,
+        "yielding",
+        "yielding"
+      ],
+      "longest_stop": 1870,
+      "max_step_m": 0.0747186988592148,
+      "minute": 473.0,
+      "moved": [
+        17.0021204821269,
+        10.9150725263418
+      ],
+      "nearby_at_first": [
+        1000010
+      ],
+      "nose_frames": 1936,
+      "overlaps": 0,
+      "pair_frames": 2128,
+      "passing_taxi_ahead_before_return": false,
+      "player_center_gap_m": 33.1991310119629,
+      "private_center_gap_m": 99.0,
+      "private_move_m": 0.0,
+      "probes": 0,
+      "recovery_phase_frames": {
+        "driving": 221,
+        "yielding": 1907
+      },
+      "reverse_m": 0.0,
+      "rotate": 0.42,
+      "side": 34.0,
+      "started": 0,
+      "stopped_at": [
+        290,
+        [
+          -455.3,
+          1.16,
+          139.59
+        ],
+        [
+          -458.97,
+          1.14,
+          137.05
+        ],
+        0.828168034553528,
+        -0.560479879379272
+      ],
+      "swap": 0,
+      "target": 1000010,
+      "unsupported_manoeuvre_frames": 0,
+      "passes": 8,
+      "failures": 0
+    },
+    "schedule_dusk_old": {
+      "body_replacements": 0,
+      "both_stopped_frames": 1837,
+      "completed": 0,
+      "first": [
+        32,
+        [
+          -376.76,
+          -1.06,
+          30.02
+        ],
+        [
+          -344.71,
+          -1.58,
+          11.23
+        ],
+        611.114902054849,
+        219.151150361255
+      ],
+      "frames_off_camera_after_pair": 0,
+      "gap_m": 4.66233348846436,
+      "interpenetration_frames": 0,
+      "last": [
+        2159,
+        [
+          -359.74,
+          -1.42,
+          21.07
+        ],
+        [
+          -356.65,
+          -1.44,
+          17.58
+        ],
+        630.342332610404,
+        232.675543941269,
+        "yielding",
+        "yielding"
+      ],
+      "longest_stop": 1837,
+      "max_step_m": 0.0833653882145882,
+      "minute": 1162.0,
+      "moved": [
+        19.2274305555544,
+        13.5243935800135
+      ],
+      "nearby_at_first": [
+        1010013
+      ],
+      "nose_frames": 1900,
+      "overlaps": 0,
+      "pair_frames": 2128,
+      "passing_taxi_ahead_before_return": false,
+      "player_center_gap_m": 32.7327880859375,
+      "private_center_gap_m": 99.0,
+      "private_move_m": 0.0,
+      "probes": 0,
+      "recovery_phase_frames": {
+        "driving": 257,
+        "yielding": 1871
+      },
+      "reverse_m": 0.0,
+      "rotate": 0.42,
+      "side": 34.0,
+      "started": 0,
+      "stopped_at": [
+        323,
+        [
+          -359.74,
+          -1.42,
+          21.07
+        ],
+        [
+          -356.65,
+          -1.44,
+          17.58
+        ],
+        0.470093607902527,
+        0.882616579532623
+      ],
+      "swap": 0,
+      "target": 1010013,
+      "unsupported_manoeuvre_frames": 0,
+      "passes": 8,
+      "failures": 0
+    },
+    "schedule_morning_v9c": {
+      "body_replacements": 0,
+      "both_stopped_frames": 323,
+      "completed": 1,
+      "first": [
+        32,
+        [
+          -445.77,
+          1.29,
+          153.67
+        ],
+        [
+          -465.09,
+          1.03,
+          128.01
+        ],
+        404.84938844401,
+        432.682710257407
+      ],
+      "frames_off_camera_after_pair": 0,
+      "gap_m": 2.27203702926636,
+      "interpenetration_frames": 0,
+      "last": [
+        2159,
+        [
+          -480.72,
+          0.51,
+          102.02
+        ],
+        [
+          -422.69,
+          1.39,
+          190.65
+        ],
+        467.216641319271,
+        508.330770699223,
+        "driving",
+        "driving"
+      ],
+      "longest_stop": 323,
+      "max_step_m": 0.112540826201439,
+      "minute": 473.0,
+      "moved": [
+        62.3672528752602,
+        75.6480604418163
+      ],
+      "nearby_at_first": [
+        1000010
+      ],
+      "nose_frames": 793,
+      "overlaps": 0,
+      "pair_frames": 2128,
+      "passing_taxi_ahead_before_return": true,
+      "player_center_gap_m": 32.8825416564941,
+      "player_clear": -1,
+      "player_in": -1,
+      "player_overlap_frames": 0,
+      "player_wait_frames": 0,
+      "private_center_gap_m": 99.0,
+      "private_move_m": 0.0,
+      "probes": 22,
+      "recovery_phase_frames": {
+        "driving": 928,
+        "pulling_aside": 334,
+        "rejoining_lane": 334,
+        "waiting_to_pass": 118,
+        "yielding": 414
+      },
+      "reverse_m": 8.03149744783877,
+      "rotate": 0.42,
+      "side": 34.0,
+      "started": 1,
+      "stopped_at": [
+        328,
+        [
+          -455.26,
+          1.16,
+          139.63
+        ],
+        [
+          -459.25,
+          1.14,
+          136.64
+        ],
+        0.828168034553528,
+        -0.560479879379272
+      ],
+      "swap": 1,
+      "target": 1000010,
+      "unsupported_manoeuvre_frames": 0,
+      "passes": 9,
+      "failures": 0
+    },
+    "schedule_dusk_v9c": {
+      "body_replacements": 0,
+      "both_stopped_frames": 348,
+      "completed": 1,
+      "first": [
+        32,
+        [
+          -376.76,
+          -1.06,
+          30.02
+        ],
+        [
+          -344.71,
+          -1.58,
+          11.23
+        ],
+        611.114902054849,
+        219.151150361255
+      ],
+      "frames_off_camera_after_pair": 0,
+      "gap_m": 2.27206492424011,
+      "interpenetration_frames": 0,
+      "last": [
+        2159,
+        [
+          -335.92,
+          -1.65,
+          8.38
+        ],
+        [
+          -470.67,
+          -0.22,
+          74.8
+        ],
+        657.329997345598,
+        361.047236953978,
+        "driving",
+        "driving"
+      ],
+      "longest_stop": 348,
+      "max_step_m": 0.112531736493111,
+      "minute": 1162.0,
+      "moved": [
+        46.2150952907492,
+        141.896086592723
+      ],
+      "nearby_at_first": [
+        1010013
+      ],
+      "nose_frames": 885,
+      "overlaps": 0,
+      "pair_frames": 2128,
+      "passing_taxi_ahead_before_return": true,
+      "player_center_gap_m": 32.2922477722168,
+      "player_clear": -1,
+      "player_in": -1,
+      "player_overlap_frames": 0,
+      "player_wait_frames": 0,
+      "private_center_gap_m": 99.0,
+      "private_move_m": 0.0,
+      "probes": 23,
+      "recovery_phase_frames": {
+        "driving": 687,
+        "pulling_aside": 479,
+        "rejoining_lane": 479,
+        "waiting_to_pass": 66,
+        "yielding": 417
+      },
+      "reverse_m": 12.0228457513731,
+      "rotate": 0.42,
+      "side": 34.0,
+      "started": 1,
+      "stopped_at": [
+        342,
+        [
+          -359.69,
+          -1.42,
+          21.04
+        ],
+        [
+          -356.57,
+          -1.44,
+          17.54
+        ],
+        0.470092922449112,
+        0.882616937160492
+      ],
+      "swap": 1,
+      "target": 1010013,
+      "unsupported_manoeuvre_frames": 0,
+      "passes": 9,
+      "failures": 0
+    },
+    "morning_pedestrian_v8": {
+      "body_replacements": 0,
+      "both_stopped_frames": 714,
+      "completed": 1,
+      "first": [
+        32,
+        [
+          -445.77,
+          1.29,
+          153.67
+        ],
+        [
+          -465.09,
+          1.03,
+          128.01
+        ],
+        404.84938844401,
+        432.682710257407
+      ],
+      "frames_off_camera_after_pair": 0,
+      "gap_m": 2.26673865318298,
+      "interpenetration_frames": 0,
+      "last": [
+        2159,
+        [
+          -457.53,
+          1.11,
+          136.29
+        ],
+        [
+          -424.9,
+          1.38,
+          187.39
+        ],
+        425.835942894471,
+        504.394733306724,
+        "driving",
+        "servicing"
+      ],
+      "longest_stop": 714,
+      "max_step_m": 0.112528279423714,
+      "minute": 473.0,
+      "moved": [
+        20.9865544504609,
+        71.7120230493167
+      ],
+      "nearby_at_first": [
+        1000010
+      ],
+      "nose_frames": 1256,
+      "overlaps": 0,
+      "pair_frames": 2128,
+      "passing_taxi_ahead_before_return": true,
+      "player_center_gap_m": 8.57681369781494,
+      "player_clear": 1073,
+      "player_in": 468,
+      "player_overlap_frames": 0,
+      "player_wait_frames": 542,
+      "private_center_gap_m": 99.0,
+      "private_move_m": 0.0,
+      "probes": 47,
+      "recovery_phase_frames": {
+        "driving": 312,
+        "pulling_aside": 479,
+        "rejoining_lane": 479,
+        "waiting_to_pass": 53,
+        "yielding": 805
+      },
+      "reverse_m": 12.0213831641886,
+      "rotate": 0.42,
+      "side": 34.0,
+      "started": 1,
+      "stopped_at": [
+        328,
+        [
+          -455.26,
+          1.16,
+          139.63
+        ],
+        [
+          -459.25,
+          1.14,
+          136.64
+        ],
+        0.828168034553528,
+        -0.560479879379272
+      ],
+      "swap": 1,
+      "target": 1000010,
+      "unsupported_manoeuvre_frames": 0,
+      "passes": 5,
+      "failures": 0
+    },
+    "morning_parked_v8": {
+      "body_replacements": 0,
+      "both_stopped_frames": 323,
+      "completed": 1,
+      "first": [
+        32,
+        [
+          -445.77,
+          1.29,
+          153.67
+        ],
+        [
+          -465.09,
+          1.03,
+          128.01
+        ],
+        404.84938844401,
+        432.682710257407
+      ],
+      "frames_off_camera_after_pair": 0,
+      "gap_m": 2.27203702926636,
+      "interpenetration_frames": 0,
+      "last": [
+        2159,
+        [
+          -480.72,
+          0.51,
+          102.02
+        ],
+        [
+          -422.69,
+          1.39,
+          190.65
+        ],
+        467.216641319271,
+        508.330770699223,
+        "driving",
+        "driving"
+      ],
+      "longest_stop": 323,
+      "max_step_m": 0.112540826201439,
+      "minute": 473.0,
+      "moved": [
+        62.3672528752602,
+        75.6480604418163
+      ],
+      "nearby_at_first": [
+        1000010
+      ],
+      "nose_frames": 793,
+      "overlaps": 0,
+      "pair_frames": 2128,
+      "passing_taxi_ahead_before_return": true,
+      "player_center_gap_m": 32.8825416564941,
+      "private_center_gap_m": 4.44841527938843,
+      "private_move_m": 0.0,
+      "probes": 22,
+      "recovery_phase_frames": {
+        "driving": 928,
+        "pulling_aside": 334,
+        "rejoining_lane": 334,
+        "waiting_to_pass": 118,
+        "yielding": 414
+      },
+      "reverse_m": 8.03149744783877,
+      "rotate": 0.42,
+      "side": 34.0,
+      "started": 1,
+      "stopped_at": [
+        328,
+        [
+          -455.26,
+          1.16,
+          139.63
+        ],
+        [
+          -459.25,
+          1.14,
+          136.64
+        ],
+        0.828168034553528,
+        -0.560479879379272
+      ],
+      "swap": 1,
+      "target": 1000010,
+      "unsupported_manoeuvre_frames": 0,
+      "passes": 10,
+      "failures": 0
+    }
+  }
+}

@@ -32,6 +32,50 @@ var _period_id:=0
 var _wind_target:=-28.0
 var _events:=0
 var _last_kind:StringName=&""
+# The driver's ear is ~1.7 m from the engine instead of ~7.5 m in chase view.
+# Stock inverse-distance attenuation alone made the cabin louder and brighter.
+const CLOSED_CABIN_DB := -20.0
+const CLOSED_CABIN_HZ := 1500.0
+var exterior_bus:StringName=&"Master"
+var _cabin_filter:AudioEffectLowPassFilter
+var _cabin_blend:=0.
+var _listen_fleet:Node
+var _listen_taxi:Node
+
+func bind_vehicle_view(visit:CanvasLayer)->void:
+	if not is_instance_valid(visit) or _cabin_filter!=null:return
+	_listen_fleet=visit.get("fleet");_listen_taxi=visit.get("taxi_ride")
+	exterior_bus=StringName("DistrictRoadView_"+str(get_instance_id()))
+	AudioServer.add_bus()
+	var idx:=AudioServer.bus_count-1
+	AudioServer.set_bus_name(idx,exterior_bus)
+	AudioServer.set_bus_send(idx,&"Master")
+	_cabin_filter=AudioEffectLowPassFilter.new()
+	_cabin_filter.db=AudioEffectFilter.FILTER_12DB
+	_cabin_filter.resonance=.7
+	_cabin_filter.cutoff_hz=20000.
+	AudioServer.add_bus_effect(idx,_cabin_filter)
+	AudioServer.set_bus_effect_enabled(idx,0,false)
+	_wind.bus=exterior_bus;_bird.bus=exterior_bus
+	if is_instance_valid(_listen_fleet):
+		for sound in _listen_fleet._sound_by_car.values():sound.set_exterior_bus(exterior_bus)
+
+func _vehicle_view(dt:float)->void:
+	if _cabin_filter==null:return
+	var fleet:=_listen_fleet
+	var taxi:=_listen_taxi
+	var inside:bool=is_instance_valid(fleet) and fleet.aboard and fleet._interior and is_instance_valid(fleet.camera) and fleet.camera.current
+	if not inside:inside=is_instance_valid(taxi) and taxi.aboard and taxi.inside and is_instance_valid(taxi.camera) and taxi.camera.current
+	var blend:=move_toward(_cabin_blend,1. if inside else 0.,dt*7.)
+	if blend==_cabin_blend:return
+	var idx:=AudioServer.get_bus_index(exterior_bus)
+	if idx<=0:return
+	# Log-frequency fade and gain ramp avoid a hard pop on repeated toggles.
+	if _cabin_blend==0.:AudioServer.set_bus_effect_enabled(idx,0,true)
+	_cabin_blend=blend
+	_cabin_filter.cutoff_hz=exp(lerpf(log(20000.),log(CLOSED_CABIN_HZ),blend))
+	AudioServer.set_bus_volume_db(idx,CLOSED_CABIN_DB*blend)
+	if blend==0.:AudioServer.set_bus_effect_enabled(idx,0,false)
 
 func setup(land:Node3D, actor:CharacterBody3D)->void:
 	if is_instance_valid(_actor) or land==null or actor==null or not actor.has_signal("stepped"):return
@@ -77,6 +121,11 @@ func _exit_tree()->void:
 	if is_instance_valid(_actor) and _actor.is_connected("stepped",_on_contact):
 		_actor.disconnect("stepped",_on_contact)
 	_period=Callable()
+	_listen_fleet=null;_listen_taxi=null
+	var idx:=AudioServer.get_bus_index(exterior_bus)
+	if idx>0:AudioServer.remove_bus(idx)
+	exterior_bus=&"Master"
+	_cabin_filter=null
 	for track in [_foot,_bird,_wind]:
 		if is_instance_valid(track):
 			track.stop()
@@ -84,6 +133,7 @@ func _exit_tree()->void:
 
 func _process(delta:float)->void:
 	if not is_instance_valid(_actor) or not is_instance_valid(_land):return
+	_vehicle_view(delta)
 	_contact_clock+=delta
 	_room_clock-=delta
 	if _room_clock<=0.0:

@@ -13,6 +13,44 @@ var _cache: Dictionary = {}
 var _paint_cache: Dictionary = {}
 const COROLLA_LOW_BEAM_NODES := ["Corolla_LowBeam_Emitter_L", "Corolla_LowBeam_Emitter_R"]
 var _corolla_emitter_on: Dictionary = {}
+var _optic_shader:Shader
+var _optics:Dictionary={}
+# Source Code30 packs merge active and passive chambers into existing surfaces.
+# Mask in authored mesh coordinates. In particular Toyota uses ONE material
+# for front reflectors, fog bowls and bits of the rear: never light all of it.
+const OPTIC_SURFACE := """
+shader_type spatial;
+render_mode cull_disabled;
+uniform vec4 base : source_color;
+uniform float metal;
+uniform float rough;
+uniform float spec;
+uniform float coat;
+uniform float coat_r;
+uniform float level;
+uniform bool toyota;
+uniform bool housing;
+varying vec3 local_p;
+void vertex(){local_p=VERTEX;}
+void fragment(){
+ ALBEDO=base.rgb;METALLIC=metal;ROUGHNESS=rough;SPECULAR=spec;CLEARCOAT=coat;CLEARCOAT_ROUGHNESS=coat_r;
+ float front=toyota ? step(local_p.z,-1.65) : step(1.65,abs(local_p.z));
+ float axle=abs(local_p.x);
+ float side=1.-smoothstep(.08,.15,abs(axle-(toyota?.74:.63)));
+ float inner=1.-smoothstep(.05,.11,abs(axle-(toyota?.60:.49)));
+ float area=front*smoothstep(.51,.57,local_p.y);
+ float emitted=area*(2.9*side+4.0*inner*step(1.5,level));
+ // Corolla far simplification closes the bowls with a black, opaque housing.
+ // Locate only the two optical apertures on that existing surface. Bumper,
+ // grille, interior, fog lamps and the transparent glazing remain unlit.
+ if(housing){
+  float low_r=length((vec2(axle,local_p.y)-vec2(.716,.690))/vec2(.067,.038));
+  float high_r=length((vec2(axle,local_p.y)-vec2(.633,.683))/vec2(.048,.032));
+  emitted=step(local_p.z,-1.92)*(2.9*(1.-smoothstep(.72,1.,low_r))+4.0*(1.-smoothstep(.70,1.,high_r))*step(1.5,level));
+ }
+ EMISSION=vec3(1.,.91,.69)*emitted;
+}
+"""
 # The parked-lane texture is only opened for High near Astra enamel.
 var allow_lane_coat := false
 var lane_coat_day := true
@@ -202,6 +240,62 @@ func update_astra(parts: Dictionary, velocity: Vector3, steering: float, rpm: fl
 		gate = Vector2(-1.45, 1)
 	controls.GearLever.basis = Basis(Vector3.BACK, deg_to_rad(9.0 * gate.x)) * Basis(Vector3.RIGHT, deg_to_rad(11.0 * gate.y))
 
+# Cache only the two steer-independent rear/front surfaces per tier. No
+# per-frame traversal, mesh duplication, rear point lights, or extra draw pass.
+func _bind_drive_lamps(parts:Dictionary,bound:Node3D,is_far:bool)->void:
+	var rows:Array=[]
+	var toyota:bool=parts.model==COROLLA
+	for mesh:MeshInstance3D in _meshes(bound):
+		if mesh.mesh==null:continue
+		for slot:int in mesh.mesh.get_surface_count():
+			var m:=mesh.mesh.surface_get_material(slot) as StandardMaterial3D
+			if m==null:continue
+			var front:bool=m.resource_name==("EXT | Optical reflector" if toyota else "Dipped")
+			front=front or (toyota and is_far and m.resource_name=="EXT | Textured black bumper polymer")
+			var rear:bool=m.resource_name==("EXT | Ruby lens" if toyota else "Stop")
+			if front or rear:rows.append([mesh,slot,m,front])
+	parts["far_lamps" if is_far else "near_lamps"]=rows
+	_apply_drive_lamps(parts,rows)
+
+func _apply_drive_lamps(parts:Dictionary,rows:Array)->void:
+	var mode:int=parts.get("beam_level",0)
+	var brake:bool=parts.get("service_braking",false)
+	for row:Array in rows:
+		var mesh:=row[0] as MeshInstance3D
+		if not is_instance_valid(mesh):continue
+		var m:=row[2] as StandardMaterial3D
+		var front:bool=row[3]
+		if (front and mode==0) or (not front and not brake and mode==0):
+			mesh.set_surface_override_material(row[1],null);continue
+		var variant:=mode if front else (2 if brake else 1)
+		var key:=str(m.get_instance_id())+":"+str(variant)
+		if not _optics.has(key):
+			if front:
+				if _optic_shader==null:_optic_shader=Shader.new();_optic_shader.code=OPTIC_SURFACE
+				var lamp:=ShaderMaterial.new();lamp.shader=_optic_shader
+				lamp.set_shader_parameter("base",m.albedo_color)
+				lamp.set_shader_parameter("metal",m.metallic)
+				lamp.set_shader_parameter("rough",m.roughness)
+				lamp.set_shader_parameter("spec",m.metallic_specular)
+				lamp.set_shader_parameter("coat",m.clearcoat if m.clearcoat_enabled else 0.)
+				lamp.set_shader_parameter("coat_r",m.clearcoat_roughness)
+				lamp.set_shader_parameter("level",float(mode))
+				lamp.set_shader_parameter("toyota",parts.model==COROLLA)
+				lamp.set_shader_parameter("housing",m.resource_name=="EXT | Textured black bumper polymer")
+				_optics[key]=lamp
+			else:
+				var red:=m.duplicate() as StandardMaterial3D
+				red.emission_enabled=true;red.emission=Color("#ff1911")
+				red.emission_energy_multiplier=3.1 if brake else .25
+				_optics[key]=red
+		mesh.set_surface_override_material(row[1],_optics[key])
+
+func set_drive_lamps(parts:Dictionary,mode:int,brake:bool)->void:
+	parts["beam_level"]=clampi(mode,0,2);parts["service_braking"]=brake
+	for key in ["far_lamps","near_lamps"]:
+		if parts.has(key):_apply_drive_lamps(parts,parts[key])
+	if parts.model==COROLLA:set_corolla_low_beam(parts,mode!=0)
+
 # The clear outer cover remains transparent; only the two actual low-beam
 # optics glow. The mesh bank is shared but switch state remains per instance.
 func set_corolla_low_beam(parts: Dictionary, enabled: bool) -> void:
@@ -351,6 +445,7 @@ func _populate(parts: Dictionary, is_far: bool) -> bool:
 			target.append(tire)
 	if parts.has("impacts") and model in [ASTRA, COROLLA]:
 		_apply_finish_impacts(parts,target[0])
+	if model in [ASTRA,COROLLA]:_bind_drive_lamps(parts,target[0],is_far)
 	if model == COROLLA and parts.get("low_beam", false):
 		set_corolla_low_beam(parts, true)
 	return true
@@ -409,11 +504,13 @@ func set_far(parts: Dictionary, far: bool) -> bool:
 		return false
 	if far:
 		parts.erase("instruments")
+	parts.erase("near_lamps" if far else "far_lamps")
 	_release(parts.near if far else parts.far)
 	return true
 
 func discard_premium_detail_cache(model: String) -> void:
 	# The other family's wheels, cabin and distant models remain intact.
 	_cache.erase(model + "/premium_near")
+	_optics.clear()
 	if model==ASTRA:_paint_cache.clear()
 	elif model==COROLLA:_corolla_emitter_on.clear()

@@ -45,6 +45,7 @@ var _path_cells:Array[Vector2i]=[]
 var _edge:=0
 var _goal_index:=-1
 var _goal_cell:=Vector2i.ZERO
+var _local_rejoin:=false
 var _attempts:=0
 var _excluded:Array[RID]=[]
 var _shape:CapsuleShape3D
@@ -229,6 +230,7 @@ func _cell(at:Vector3)->Vector2i:
 func _supported(actor:CharacterBody3D,cell:Vector2i)->bool:
 	var at:=_point(cell)
 	at.y=float(actor.ecosystem.ground(at.x,at.z))
+	if actor.has_method("allows_detour") and not actor.allows_detour(at):return false
 	var navigation:AStarGrid2D=actor.ecosystem.nav
 	var nav_cell:=Vector2i(roundi(at.x/navigation.cell_size.x),roundi(at.z/navigation.cell_size.y))
 	if not at.is_finite() or not navigation.region.has_point(nav_cell):return false
@@ -271,6 +273,21 @@ func _advance(actor:CharacterBody3D)->void:
 				if cell.x<1 or cell.y<1 or cell.x>=SIDE-1 or cell.y>=SIDE-1:continue
 				if Vector2(_original[index].x-_origin.x,_original[index].z-_origin.z).length()<1.4:continue
 				if not _grid.is_point_solid(cell):_goal_index=index;_goal_cell=cell;break
+		# Long authored legs may end well outside this local grid. Rejoin
+		# the *same leg* at a verified forward cell, then retain its full
+		# original waypoint list. Never treat this as reaching the final post.
+		if _goal_index<0 and actor.has_method("allows_detour") and not _original.is_empty():
+			var v:=Vector2(_original[0].x-_origin.x,_original[0].z-_origin.z)
+			if v.length()>(HALF-1)*CELL:
+				var axis:=v.normalized()
+				var lateral:=Vector2(-axis.y,axis.x)
+				for along:float in [6.5,5.25,4.0]:
+					for side:float in [0.0,.9,-.9,1.7,-1.7]:
+						var dest:=Vector2(_origin.x,_origin.z)+axis*along+lateral*side
+						var near:=_cell(Vector3(dest.x,_origin.y,dest.y))
+						if not _grid.is_point_solid(near):
+							_goal_index=0;_goal_cell=near;_local_rejoin=true;break
+					if _goal_index>=0:break
 		if _goal_index<0:_failed();return
 		_path_cells.assign(_grid.get_id_path(Vector2i(HALF,HALF),_goal_cell,false))
 		if _path_cells.is_empty() or _path_cells.size()>MAX_LOCAL_PATH:_failed();return
@@ -278,7 +295,8 @@ func _advance(actor:CharacterBody3D)->void:
 		for cell in _path_cells:_path.append(_point(cell))
 		var exact:Vector3=_original[_goal_index]
 		exact.y=float(actor.ecosystem.ground(exact.x,exact.z))
-		_path.append(exact);_edge=0;_phase="validate"
+		if not _local_rejoin:_path.append(exact)
+		_edge=0;_phase="validate"
 	if _phase=="validate":
 		var done:=0
 		while _edge<_path.size()-1 and done<8:
@@ -305,7 +323,7 @@ func _advance(actor:CharacterBody3D)->void:
 				if a.normalized().dot(b.normalized())>.999:continue
 			result.append(_path[index])
 		var local_count:=result.size()
-		for index in range(_goal_index+1,_original.size()):result.append(_original[index])
+		for index in range(0 if _local_rejoin else _goal_index+1,_original.size()):result.append(_original[index])
 		# Match the existing durable rural route limit. A bounded search must
 		# never make a valid household/world checkpoint impossible to save.
 		if result.size()>MAX_SAVED_ROUTE:_failed();return
@@ -318,7 +336,7 @@ func _failed()->void:
 	_cancel();_retry=minf(3.8,1.15+float(failed_searches)*.45)
 
 func _cancel()->void:
-	_phase="";_grid=null;_heights.clear();_original.clear();_path.clear();_path_cells.clear();_goal_index=-1
+	_phase="";_grid=null;_heights.clear();_original.clear();_path.clear();_path_cells.clear();_goal_index=-1;_local_rejoin=false
 
 func diagnostics()->Dictionary:
 	return {"waiting":waiting,"searching":not _phase.is_empty(),"phase":_phase,"sampled_cells":_cursor if not _phase.is_empty() else 0,"searches":searches,"detours":detours,"failed_searches":failed_searches,"cancellations":cancellations,"physics_queries":physics_queries,"max_slice_usec":max_slice_usec,"waiting_seconds":waiting_seconds,"peak_global_queries_per_physics_tick":_peak_frame_queries,"query_limit":MAX_QUERIES_PER_FRAME,"active_job_limit":MAX_ACTIVE,"local_grid_cells":CELLS,"soft_work_usec":SOFT_WORK_USEC}

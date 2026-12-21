@@ -513,6 +513,7 @@ func _setup_district_sound(visual_clock:Node)->void:
 	district_sound.name="PanjDistrictSound"
 	world.add_child(district_sound)
 	district_sound.setup(world,visitor)
+	district_sound.bind_vehicle_view(self)
 	if visitor.district_ground_motion:
 		visitor.footing_surface_at=Callable(district_sound,"material_at")
 		visitor.footing_damp_at=Callable(district_sound,"damp_ground_weight")

@@ -1,6 +1,10 @@
 # Solo street traffic: Yozgand, the western neighborhood and Panj
 
-This adds driving trips to existing, mapped streets, not new roads. The original
+**Code 30 baseline.** The original numbers and replays below describe the first
+traffic pass. For the higher-density Solo update, see [street density, before
+and after](street-density-paired.md) and [the updated timetable](solo-day-traffic.md).
+
+This added driving trips to existing, mapped streets, not new roads. The original
 regional dispatcher still owns the village–Panj through road. Local cars do not
 merge onto it. The main road and its junction envelope (15 m from the centerline)
 are excluded from the local controller so two independent authorities cannot put
