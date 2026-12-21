@@ -187,6 +187,7 @@ func observe_guest()->void:
 		mark("guest-trace.json",proof)
 		check(proof.proxy_m>7.5 and proof.received_car_packets>=4,"Guest observed exact Host through live native snapshots")
 		check(deep_overlap>0,"baseline reproducibly enters local capsule with an already-solid remote proxy")
+func qa_local_port()->int:return 28478
 func run()->void:
 	var a:=OS.get_cmdline_user_args()
 	if a.size()<2 or a[0] not in ["host","guest"]:quit(2);return
@@ -195,7 +196,7 @@ func run()->void:
 	change_scene_to_file(ProjectSettings.get_setting("application/run/main_scene"))
 	await frames(8);game=current_scene
 	if game==null or not is_instance_valid(game.lan):quit(2);return
-	game.lan.session_port=28478
+	game.lan.session_port=qa_local_port()
 	if role=="host":game.lan.bind_address="127.0.0.1"
 	if not check(await tap("FriendButton"),"actual Friends title controls"):quit(1);return
 	if role=="host":
