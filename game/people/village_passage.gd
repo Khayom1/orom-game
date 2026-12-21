@@ -21,11 +21,12 @@ var _routes := {}
 var _ordered:Array=[]
 var verge:=preload("res://game/people/village_home_verge.gd").new()
 var crossed:=0
+var extension:=preload("village_route_follower.gd").new()
 func clear(d:Node3D)->void:
 	for id:String in trips.keys():
 		if d.walkers.has(id):d._remove(id)
 	trips.clear();routed_after_gate.clear();seated.clear();left.clear();arrived.clear()
-	verge.clear();populated=false;last_stamp=-1;pulse=0.;last_launch=-99.
+	verge.clear();extension.clear();populated=false;last_stamp=-1;pulse=0.;last_launch=-99.
 
 func _rank(p:Dictionary)->int:
 	var slot:=int(p.seat)
@@ -110,8 +111,12 @@ func tick(d:Node3D,c:Node3D,stamp:int,nearby:bool,dt:float)->void:
 	for id:String in trips.keys():
 		if not d.walkers.has(id):
 			if routed_after_gate.has(id):left[id]=true;routed_after_gate.erase(id)
-			trips.erase(id);continue
+			extension.forget(id);trips.erase(id);continue
 		var a:CharacterBody3D=d.walkers[id]
+		if trips[id]=="public_shoulder":
+			if extension.update(d,a,id,dt,pulse):
+				d._remove(id);left[id]=true;trips.erase(id);routed_after_gate.erase(id)
+			continue
 		if not a.guided_arrived:continue
 		var p:Dictionary=c.presentation[id]
 		match trips[id]:
@@ -127,15 +132,17 @@ func tick(d:Node3D,c:Node3D,stamp:int,nearby:bool,dt:float)->void:
 				a.follow_once(road);trips[id]="to_curb";routed_after_gate[id]=true
 				handoffs_out+=1
 			"to_curb":
-				if not verge.clear_to_cross(d,c,pulse):continue
+				if a.speaking>0. or not verge.clear_to_cross(d,c,pulse):continue
 				var road:PackedVector3Array=verge.path(d,c,verge.NEAR_CURB,verge.FAR_CURB)
 				if road.is_empty():continue
-				a.follow_once(road);trips[id]="crossing"
+				a.follow_once(road);a.crossing_lock=true;trips[id]="crossing"
 			"crossing":
 				var road:PackedVector3Array=verge.path(d,c,verge.FAR_CURB,verge.LAST)
 				if road.is_empty():continue
-				a.follow_once(road);trips[id]="leaving";crossed+=1
+				a.follow_once(road);a.crossing_lock=false;trips[id]="leaving";crossed+=1
 			"leaving":
+				if extension.begin(d,a,id,pulse):
+					trips[id]="public_shoulder";continue
 				# At the end of a real route withdraw only when beyond stream
 				# distance or hidden by actual local geometry.
 				var cam:Camera3D=d.get_viewport().get_camera_3d()

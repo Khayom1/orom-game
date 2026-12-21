@@ -1,0 +1,116 @@
+{
+  "base_commit": "8b330dbbdcbcbd15162cc30579092229ec234bd2",
+  "base_tree": "9555e985b2afa40d9ceaf49961fd64601c8cf085",
+  "isolated_verified_inputs": {
+    "route": "5dd8521df1eb109e4acdb637c777094865e57543",
+    "pupil": "dd389a86c87f6a4e198c9cd4094033e64de1cfbb",
+    "adult": "a31e9403c36cad57ee7faad3fc1605d3a36b00a3"
+  },
+  "tracked_changes": [
+    {
+      "path": "docs/people-sprint/PUBLIC_SCHOOL_WALK.md",
+      "lane": "route",
+      "expected_base_blob": null,
+      "candidate_blob": "8b53184a41ef5c8ee3050983f340eb5e5fb27622"
+    },
+    {
+      "path": "game/people/people_speech.gd",
+      "lane": "route",
+      "expected_base_blob": "2b854ca78a898ab7f4f88410a1c93b051cd87a06",
+      "candidate_blob": "169cc192a2a4fd6e8968e6bf0ee43d1849ce2a02"
+    },
+    {
+      "path": "game/people/village_home_verge.gd",
+      "lane": "route",
+      "expected_base_blob": "15f3c4fa4b2bd8a63ba49ea0d9f77a0368eee8be",
+      "candidate_blob": "fbfdf98c7cac16ea97c4034419190769ef79fc48"
+    },
+    {
+      "path": "game/people/village_passage.gd",
+      "lane": "route",
+      "expected_base_blob": "9d69a0702753e196f908e2566ff44944e350e305",
+      "candidate_blob": "0658bddf040434b36f65fb0eb17a97ae157b66b6"
+    },
+    {
+      "path": "game/people/village_route_follower.gd",
+      "lane": "route",
+      "expected_base_blob": null,
+      "candidate_blob": "6956294857e8a42eca6988c6e9cb6dc7c687d982"
+    },
+    {
+      "path": "qa/district_people/village_followed_stock.gd",
+      "lane": "route",
+      "expected_base_blob": null,
+      "candidate_blob": "f2cb9e8ebb96ae102c443b5715172fec27617019"
+    },
+    {
+      "path": "qa/yozgand_pck_dependency_check.gd",
+      "lane": "route",
+      "expected_base_blob": "a32eecd6abec96b6bb05649a46e51038622fcf36",
+      "candidate_blob": "de980eba4d18bd1c49acdab5e6daf35a19f1457d"
+    },
+    {
+      "path": "docs/people-sprint/PUPIL_CADENCE.md",
+      "lane": "pupil",
+      "expected_base_blob": null,
+      "candidate_blob": "0a4552365aae3896a5720e80d479b3968cfa07eb"
+    },
+    {
+      "path": "qa/district_people/pupil_stride_review.gd",
+      "lane": "pupil",
+      "expected_base_blob": null,
+      "candidate_blob": "3f406644627dfe3271baca378bcc3bdaff3ab66f"
+    },
+    {
+      "path": "docs/people-sprint/ADULT_CADENCE.md",
+      "lane": "adult",
+      "expected_base_blob": null,
+      "candidate_blob": "56235c2fa8316da12ff091e6d9873b95836a3033"
+    },
+    {
+      "path": "qa/district_people/adult_stride_review.gd",
+      "lane": "adult",
+      "expected_base_blob": null,
+      "candidate_blob": "d346a5d819ec4ebeec6efeff01914a68bdc4589f"
+    },
+    {
+      "path": "qa/district_people/adult_motion_regression.gd",
+      "lane": "adult",
+      "expected_base_blob": null,
+      "candidate_blob": "687cbb8e81817670ff268c1d2fff499ee7a5aafa"
+    },
+    {
+      "path": "game/people/district_actor.gd",
+      "lane": "composed runtime: route crossing-lock plus pupil and adult/elder cadence",
+      "expected_base_blob": "874ae5dc2abc267c9b7905a70a97264c1fc1a3b3",
+      "candidate_blob": "997d111e5652d0f63e4976633679e0a7a23afd17",
+      "source_blobs": {
+        "route": "fa6c25ce5ad19766933e9cc4c875e97ab1983ffe",
+        "pupil": "9bf655e875f6c36cd598b72abceeb623e5bb79a3",
+        "adult": "1838b25d85f770559b9822cac3b6e86050d28c61"
+      }
+    },
+    {
+      "path": "export_presets.cfg",
+      "lane": "one additive Android resource; preserve exact ordering and selections of parent",
+      "expected_base_blob": "7d89cff6611b9547839bfdd244466da4d6fd32f4",
+      "candidate_blob": "0d691eeb330ae4ba953a077a98184e54b6db16e2"
+    }
+  ],
+  "package_selection_check": {
+    "original": 613,
+    "retained": 613,
+    "current": 614,
+    "added": [
+      "res://game/people/village_route_follower.gd"
+    ],
+    "removed": []
+  },
+  "overlap_resolution": "Route crossing_lock stays a native actor variable. Student category uses original student per-rig values/range; adult and elder use their separately measured values/range. Other categories and unknown rigs retain the original clip logic. No unrelated changes staged.",
+  "source_only": "No combined resource pack, stock render, Android device/Friends test, branch promotion, or GTA claim. Base blobs and patch scopes audited; existing QA docs refer to the exact independent runs, not to this composition.",
+  "if_follower_is_not_selected": {
+    "how": "Keep only the adult and pupil docs/QA; omit all route rows (including export preset and resource checker) and use the combined actor with its sole crossing_lock declaration removed. Other production files stay at 8b. This optional selection is not committed or tested as a separate composition.",
+    "gait_only_actor_blob": "5c355323fd8cb5f45c9e30e7984f5d7dc1e45a88"
+  },
+  "static_audit": "Source scope only: preserved original native solution paths and clip fallback, disjoint category tests and independent cadence calibration limits, no housing/transport/scene/asset edits, and exact preservation of older Android export selections and section options."
+}
