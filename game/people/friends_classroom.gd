@@ -9,11 +9,13 @@ var session:CanvasLayer
 var clock:Callable
 var cache:=Pool.new()
 var room:Node3D
+var village:Node3D
 var countdown:=0.
 var synced_minute:=-1
 var cohort:Array=[]
 func setup(s:CanvasLayer,clock_source:Callable)->void:
 	assert(s!=null and clock_source.is_valid());session=s;clock=clock_source
+	village=preload("res://game/people/village_classroom.gd").new();village.name="SharedVillageClassrooms";add_child(village)
 func _physics_process(dt:float)->void:
 	if not is_instance_valid(session) or not clock.is_valid():return
 	if not session.active() or session._app_paused or not session._app_focused:return
@@ -23,7 +25,10 @@ func _physics_process(dt:float)->void:
 	if time<0. or not is_finite(time):
 		synced_minute=-1;cohort.clear()
 		if is_instance_valid(room):room.release()
+		if is_instance_valid(village):village.clear()
 		return
+	if village.bound or village.bind(session.world,cache):
+		village.show_at(floori(time),session.visitor.global_position,{},false)
 	var panj:Node3D=session.world.get("panj")
 	if not is_instance_valid(panj) or not panj.built or not panj.art.has("school"):
 		if is_instance_valid(room):room.release()
@@ -42,3 +47,6 @@ func _physics_process(dt:float)->void:
 	room.draw_class(cohort,{},m)
 func occupied_seats()->Dictionary:
 	return room.seated.duplicate() if is_instance_valid(room) else {}
+
+func occupied_village_seats()->Dictionary:
+	return village.occupied_seats() if is_instance_valid(village) else {}

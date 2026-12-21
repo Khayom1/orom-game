@@ -27,6 +27,8 @@ var sites_epoch:=0
 var cached_epoch:=-1
 var step:=0.
 var pool:=Pool.new()
+var village_motion:=preload("res://game/people/village_passage.gd").new()
+var village_school:Node3D
 var village:=preload("res://game/people/village_workday.gd").new()
 var passage:=preload("res://game/people/school_passage.gd").new()
 var classroom:Node3D
@@ -50,6 +52,7 @@ func setup(s:CanvasLayer,clock:Callable)->void:
 	for h:Dictionary in Houses.data.placements:
 		var p:=Vector2(h.gate_xz[0],h.gate_xz[1]);var q:=Vector2(h.road_join_xz[0],h.road_join_xz[1])
 		landmarks["home_%d"%int(h.address)]=[Vector3(p.x,0,p.y),Vector3(q.x,0,q.y)]
+	village_school=preload("res://game/people/village_classroom.gd").new();village_school.name="SharedVillageCatchment";add_child(village_school)
 	speech=Speech.new();speech.name="LocalConversation";add_child(speech);speech.setup(self)
 func _anchors()->void:
 	var town:Node3D=land.get("panj")
@@ -82,6 +85,7 @@ func free_at(v:Vector3)->bool:
 func _route(p:Dictionary,d:Dictionary)->PackedVector3Array:
 	var site:String=d.site
 	if village.targets.has(site):return village.work_path(self,site,int(d.lane))
+	if site=="y_school" and village_school.bound and d.activity=="teach":return village_school.teacher_path(self,int(p.rank))
 	var marker:Array=landmarks[site]
 	var a:Vector3=marker[0];var b:Vector3=marker[1];var forward:=b-a;forward.y=0
 	forward=forward.normalized()
@@ -155,10 +159,11 @@ func _physics_process(dt:float)->void:
 		frozen=false
 	_pool_time+=dt;step-=dt;if step>0.:return
 	step=INTERVAL;village.index(self);_anchors()
+	if not village_school.bound and village_school.bind(land,pool):sites_epoch+=1
 	var minute:=floori(float(clock_source.call()));if minute<0:return
 	if minute!=stamp or cached_epoch!=sites_epoch:
 		stamp=minute;cached_epoch=sites_epoch;duties.clear()
-		for p:Dictionary in rows.values():duties[p.id]=village.plan(p,Calendar.at(p,stamp),stamp)
+		for p:Dictionary in rows.values():duties[p.id]=village_school.duty(p,village.plan(p,Calendar.at(p,stamp),stamp),stamp)
 	var available:={};var here:=player.global_position
 	for tag:String in landmarks:
 		var c:Vector3=landmarks[tag][0]
@@ -166,6 +171,9 @@ func _physics_process(dt:float)->void:
 	var class_rows:=[];var candidates:=[]
 	for p:Dictionary in rows.values():
 		var d:Dictionary=duties[p.id];if not available.has(d.site):continue
+		if village_motion.seated.has(p.id) or village_motion.trips.has(p.id):continue
+		if village_school.bound and village_school.presentation.has(p.id) and d.site=="y_school":continue
+		if d.activity in ["village_lesson","village_study_break"]:continue
 		if d.activity in ["class","class_break"]:
 			class_rows.append(p);continue
 		var gap:float
@@ -176,10 +184,28 @@ func _physics_process(dt:float)->void:
 	candidates.sort_custom(func(a:Array,b:Array)->bool:return a[0]<b[0])
 	last_candidates=candidates.size()
 	passage.pre(self,class_rows)
+	var near_village:bool=village_school.bound and here.distance_squared_to(village_school.school.to_global(Vector3(-20.64,.095,-1.15)))<46.*46.
+	village_motion.tick(self,village_school,stamp,near_village,INTERVAL)
+	# The two nearest school walkers may use their real authored close mesh,
+	# as seated pupils do. Reuse the district's single swap per update.
+	var close_ids:={};var close_count:=0
+	if not village_motion.trips.is_empty():
+		var near_ranks:=[]
+		for pid:String in village_motion.trips:
+			if not walkers.has(pid):continue
+			var v:CharacterBody3D=walkers[pid];var cost:=v.global_position.distance_squared_to(here)
+			if v.is_near:close_count+=1
+			if cost<(13.*13. if v.is_near else 9.*9.):near_ranks.append([cost,pid])
+		near_ranks.sort_custom(func(a:Array,b:Array)->bool:return a[0]<b[0])
+		for i in mini(2,near_ranks.size()):close_ids[near_ranks[i][1]]=true
 	for id:String in walkers.keys():
 		var actor:CharacterBody3D=walkers[id];var d:Dictionary=duties[id]
 		if actor.global_position.distance_squared_to(here)>OUT_M*OUT_M:
 			_remove(id);continue
+		if village_motion.trips.has(id):
+			if not actor.seated_transit and _swaps==0 and actor.is_near!=close_ids.has(id) and (actor.is_near or close_count<2):
+				if actor.update_art(close_ids.has(id)):_swaps=1
+			continue
 		if passage.trip.has(id):continue
 		if actor.site!=d.site or d.activity in ["class","class_break"]:
 			# Visible shifts end by returning to the threshold. Once the viewer
@@ -204,7 +230,7 @@ func _physics_process(dt:float)->void:
 			var best:="";var worst:=maxf(float(pick[0])+9.*9.,17.*17.)
 			for id:String in walkers:
 				var old:CharacterBody3D=walkers[id]
-				if passage.trip.has(id):continue
+				if passage.trip.has(id) or village_motion.trips.has(id):continue
 				var cost:=old.global_position.distance_squared_to(here)
 				if cost>worst and (not _watched(old.global_position) or cost>39.*39.):
 					best=id;worst=cost
@@ -222,9 +248,16 @@ func _physics_process(dt:float)->void:
 			if not feet.is_finite():continue
 			var a:=Actor.new();a.setup(p,d.site,d.activity,path,pool)
 			a.position=to_local(feet+Vector3.UP*.035);add_child(a);walkers[id]=a;a.update_art(false)
-			if d.activity=="teach" and is_instance_valid(classroom):a.rest_look=classroom.school.to_global(Vector3(-2.,.8,0))
+			if d.activity=="teach" and d.site=="y_school" and village_school.bound:a.rest_look=village_school.teacher_look(int(p.rank))
+			elif d.activity=="teach" and d.site=="panj_school" and is_instance_valid(classroom):a.rest_look=classroom.school.to_global(Vector3(-2.,.8,0))
 			elif village.targets.has(d.site):a.rest_look=village.targets[d.site]
 			bodies_mounted+=1;break
+	if near_village:
+		village_school.room.set_observer(here)
+		var village_seated:=[]
+		for id:String in village_motion.seated:village_seated.append(village_school.presentation[id])
+		village_school.room.draw_class(village_seated,walkers,stamp)
+	elif village_school.bound and village_school.room.seated_count>0:village_school.room.release()
 	if is_instance_valid(classroom):
 		if player.global_position.distance_to(classroom.global_position)<42.:
 			classroom.set_observer(player.global_position)
@@ -235,10 +268,19 @@ func _physics_process(dt:float)->void:
 		_pool_poll=0.;var used:={}
 		for a:CharacterBody3D in walkers.values():
 			if a.is_near:used[a.person.art]=true
-		if is_instance_valid(classroom):
-			for a:Node3D in classroom.near_seats.values():used[a.p.art]=true
+		for current:Node3D in present_classrooms():
+			for a:Node3D in current.near_seats.values():used[a.p.art]=true
 		pool.discard_stale(used,_pool_time)
 	speech.poll()
+func present_classrooms()->Array:
+	var result:Array=[]
+	if is_instance_valid(classroom) and classroom.seated_count>0:result.append(classroom)
+	if is_instance_valid(village_school) and village_school.bound and village_school.room.seated_count>0:result.append(village_school.room)
+	return result
+func room_for(id:String)->Node3D:
+	for current:Node3D in present_classrooms():
+		if current.seated.has(id):return current
+	return null
 func _watched(at:Vector3)->bool:
 	var cam:=get_viewport().get_camera_3d()
 	return is_instance_valid(cam) and (cam.is_position_in_frustum(at+Vector3.UP*1.) or cam.is_position_in_frustum(at))
