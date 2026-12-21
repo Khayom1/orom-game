@@ -8,6 +8,7 @@ const LAT:=2.10
 const GUARD:=1|2|4|8|16
 var host:Node
 var track:RefCounted
+var circuit:=false
 var skin:=Visual.new()
 var skin_root:Node3D
 var support_mask:=1
@@ -47,7 +48,7 @@ func supported(p:Transform3D)->bool:
 	return true
 
 func mount(manager:Node,row:Dictionary,path:RefCounted,preset:Dictionary)->bool:
-	host=manager;track=path;spec=preset;id=row.id;direction=row.direction;depart=row.depart;s=row.station
+	host=manager;track=path;circuit=host.has_method("logical_station") and bool(path.loop);spec=preset;id=row.id;direction=row.direction;depart=row.depart;s=row.station
 	var corolla:bool=spec.model=="toyota_corolla_s_2012"
 	_shape.size=Vector3(1.77,1.29,4.55) if corolla else Vector3(1.73,1.29,4.14)
 	_probe.shape=_shape;_probe.margin=.075;_probe.collision_mask=GUARD
@@ -120,7 +121,7 @@ func tick(dt:float)->void:
 	if not is_instance_valid(body):return
 	_scan-=dt
 	if _scan<=0.:_inspect()
-	var remaining:=maxf(0.,float(track.limit_m)-s)
+	var remaining:=INF if circuit else maxf(0.,float(track.limit_m)-s)
 	var goal:=minf(_turn,minf(_safe,sqrt(2.*BRAKE*remaining)))
 	skin._braking(goal+.14<speed or speed<.1 and (_blocked or remaining<.1))
 	speed=move_toward(speed,goal,(BRAKE if goal<speed else ACC)*dt)
@@ -129,7 +130,7 @@ func tick(dt:float)->void:
 		var p:=at(s+m)
 		if not clear_at(p):
 			speed=0.;_blocked=true;_safe=0.;mode=&"yielding";return
-		s+=m;wheel_travel+=m;body.global_transform=p;skin._roll(m,_steer)
+		s=fposmod(s+m,track.limit_m) if circuit else s+m;wheel_travel+=m;body.global_transform=p;skin._roll(m,_steer)
 	if remaining<.025:speed=0.;hold_time+=dt;mode=&"terminal"
 	elif _blocked:mode=&"yielding"
 	else:mode=&"driving"

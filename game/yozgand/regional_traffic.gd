@@ -28,6 +28,8 @@ var spawn_positions:Array=[]
 func setup(s:CanvasLayer,c:RefCounted)->void:
 	visit=s;world=s.world;clock=c
 	route.begin(world)
+	var local:=preload("res://game/yozgand/local_road_traffic.gd").new()
+	local.name="LocalRoadTraffic";add_child(local);local.setup(self)
 func road_space()->PhysicsDirectSpaceState3D:return world.get_world_3d().direct_space_state
 
 func _visible(p:Vector3)->bool:
@@ -68,7 +70,7 @@ func _refresh()->void:
 		var observed:bool=_visible(at) if d>OUT_M*OUT_M or car.hold_time>4. else false
 		# By 190 m the road skin is fully beyond its 164–182 m authored visibility
 		# envelope, including the car shell. Never pop a visible car at 149 m.
-		if d>INVISIBLE_M*INVISIBLE_M or (d>OUT_M*OUT_M and not observed) or (car.hold_time>4. and d>20.*20. and not observed):
+		if d>INVISIBLE_M*INVISIBLE_M or (d>OUT_M*OUT_M and not observed):
 			_drop(id,car.hold_time>0.);continue
 		if car.skin.near_model and d<24.*24.:best=-1.;winner=id
 		elif d<best:best=d;winner=id

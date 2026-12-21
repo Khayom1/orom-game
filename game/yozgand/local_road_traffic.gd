@@ -1,0 +1,129 @@
+extends Node
+## Local civilian travel on source-mapped lanes; stock regional timetable,
+## owned cars and city service routes retain their own identities.
+const PATHS=preload("res://game/yozgand/local_traffic_paths.json")
+const Track=preload("res://game/yozgand/local_traffic_track.gd")
+const Car=preload("res://game/yozgand/regional_traffic_car.gd")
+const Times=preload("res://game/yozgand/regional_traffic_day.gd")
+const Sight=preload("res://game/yozgand/regional_traffic_visibility.gd")
+const IN_M:=108.
+const OUT_M:=165.
+const FAR_M:=205.
+const DAY:=1440.
+var visit:CanvasLayer
+var world:Node3D
+var clock:RefCounted
+var parent_road:Node
+var registry:Dictionary={}
+var live:Dictionary={}
+var _timeline:Dictionary={}
+const TERMINAL_KEEP_M:=88.
+const TERMINAL_DWELL_S:=12.
+var _build:=0
+var _scan:=0.
+var peak_live:=0
+var materializations:=0
+var rejected_visibility:=0
+var rejections_near:=0
+func setup(reg:Node)->void:
+ parent_road=reg;visit=reg.visit;world=reg.world;clock=reg.clock
+func road_space()->PhysicsDirectSpaceState3D:return world.get_world_3d().direct_space_state
+func now()->float:return float(clock.START)+clock.elapsed
+func _advance_registry()->void:
+ var data:Array=PATHS.data.tracks
+ if _build>=data.size():return
+ var row:Dictionary=data[_build];var track:=Track.new();track.setup(world,row)
+ if track.limit_m>60.:
+  var id:=1000000+_build
+  registry[id]={"zone":row.zone,"track":track,"loop":row.loop,"roads":row.roads}
+  # Inactive intervals at depots, not randomly regenerated positions.
+  _timeline[id]={"anchor":0.,"s":fposmod(float((_build+3)*173),track.limit_m),"delay":0.}
+ _build+=1
+func _virtual(id:int,at:float)->float:
+ var item:Dictionary=registry[id];var t:RefCounted=item.track;var row:Dictionary=_timeline[id]
+ var age:float=maxf(0.,at-float(row.anchor))
+ var progression:float=row.s/t.cruise+age
+ if t.loop:return fposmod(progression,t.seconds)*t.cruise
+ var phase:=fposmod(progression,t.seconds+30.+float(id%23))
+ return phase*t.cruise if phase<t.seconds else -1.
+func logical_station(id:int)->float:
+ if live.has(id):return live[id].s
+ return _virtual(id,now()) if registry.has(id) else -1.
+func _release(id:int)->void:
+ var car:RefCounted=live[id];var t:RefCounted=registry[id].track
+ # Preserve actual delayed station on leaving the physics bubble; a tracked
+ # driver never jumps ahead to catch up with its nominal timetable.
+ _timeline[id].anchor=now();_timeline[id].s=car.s;t.heights.clear()
+ car.release();live.erase(id)
+func _physics_process(dt:float)->void:
+ if not is_instance_valid(visit) or not visit.active() or visit._app_paused or not visit._app_focused or visit.visit_controls.menu_open:return
+ if not parent_road.route.ready:return
+ _advance_registry()
+ _scan-=dt
+ if _scan<=0.:
+  _scan=.43;_refresh()
+ for id:int in live:live[id].tick(dt)
+func _refresh()->void:
+ if visit.fleet.visual==null:return
+ var focus:Vector3=visit.visitor.global_position
+ var here:=Vector2(focus.x,focus.z)
+ var closest:=-1;var best:=18.*18.
+ for id:int in live.keys():
+  var car:RefCounted=live[id];var at:Vector3=car.body.global_position;var d:=at.distance_squared_to(focus)
+  # Never evict a nearby vehicle because quota changed, camera turned, its
+  # schedule ended, or it rounded a corner. A followed car keeps the same body.
+  var terminal_far:bool=car.hold_time>TERMINAL_DWELL_S and d>TERMINAL_KEEP_M*TERMINAL_KEEP_M
+  if d>FAR_M*FAR_M or (d>OUT_M*OUT_M or terminal_far) and not Sight.observed(visit,world,at):
+   _release(id);continue
+  if d<best:best=d;closest=id
+ for id:int in live:live[id].skin.set_detail(id==closest and not _other_near_detail())
+ if live.size()>=2:return
+ var night:bool=fposmod(now(),DAY)<330. or fposmod(now(),DAY)>1250.
+ var choices:Array=[]
+ for id:int in registry:
+  if live.has(id):continue
+  var item:Dictionary=registry[id];var t:RefCounted=item.track
+  if not t.bounds.grow(IN_M).has_point(here):continue
+  # On a village lane only one local commuter is allowed near the player.
+  var limit:=2 if item.zone=="panj" and not night else 1
+  if live.size()>=limit:continue
+  if night and posmod(id,3)!=0:continue
+  var s:=_virtual(id,now())
+  if s<0. or not t.loop and (s<7. or t.limit_m-s<16.):continue
+  var flat:Vector2=t.flat(s);var g:=here.distance_squared_to(flat)
+  if g>IN_M*IN_M:continue
+  if g<27.*27.:rejections_near+=1;continue
+  var at:Vector3=t.point(s)
+  if Sight.observed(visit,world,at):rejected_visibility+=1;continue
+  if not _space_between(at):continue
+  choices.append([g,id,s])
+ choices.sort_custom(func(a:Array,b:Array)->bool:return a[0]<b[0])
+ for candidate:Array in choices:
+  var id:int=candidate[1];var t:RefCounted=registry[id].track
+  var spec:Dictionary=Times.PRESETS[posmod(id,Times.PRESETS.size())].duplicate()
+  spec.driver_id="local_commuter_"+str(id)
+  var car:=Car.new()
+  var row:={"id":id,"direction":0,"station":candidate[2],"depart":floori(now()-candidate[2]/t.cruise)}
+  if car.mount(self,row,t,spec):
+   live[id]=car;materializations+=1;peak_live=maxi(peak_live,live.size());break
+func _space_between(at:Vector3)->bool:
+ for group:Dictionary in [live,parent_road.live]:
+  for key in group:
+   if group[key].body.global_position.distance_squared_to(at)<32.*32.:return false
+ for car in visit.fleet.cars:
+  if is_instance_valid(car) and car.global_position.distance_squared_to(at)<18.*18.:return false
+ var taxi:Node=world.get_node_or_null("PanjMarketTaxi")
+ if is_instance_valid(taxi):
+  if is_instance_valid(taxi.body) and taxi.body.global_position.distance_squared_to(at)<25.*25.:return false
+  var service:Node=taxi.get_node_or_null("PanjServiceTraffic")
+  if is_instance_valid(service):
+   for key in service.cars:
+    if service.cars[key].body.global_position.distance_squared_to(at)<25.*25.:return false
+ return true
+func _other_near_detail()->bool:
+ for id in parent_road.live:
+  if parent_road.live[id].skin.near_model:return true
+ return false
+func _exit_tree()->void:
+ for id:int in live:live[id].release()
+ live.clear()
