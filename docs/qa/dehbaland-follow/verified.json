@@ -1,0 +1,46 @@
+{
+  "gameplay_baseline": "37d9b1f066dd8bebf18926b8e6695375bd69a38b",
+  "route_code_candidate": "6f39065b539c049f71eb9b38db7ab4573d15f483",
+  "guarded_head": "5dd8521df1eb109e4acdb637c777094865e57543",
+  "staging_zip_sha256": "368254b87cedeffb0d95876feb61a93ed60978c924f7b8e7a4e478a9ef6a09a2",
+  "staging_scope": "Bytes of normal Solo from compiled exact 37d plus five source script overlays for this feature and an observer-only test. One fixed test hull holds the second crossing. Both released and static traffic detection exercised; not a physically driven second car.",
+  "full_in_game": "8/8",
+  "observer_loss": "4/4",
+  "first_crossing_component": "18/18",
+  "canonical_identity_count_during_follow": 1,
+  "peak_local_walkers_during_follow": 4,
+  "maximum_public_followers_configured": 2,
+  "completed_new_section_m": 518.048998377053,
+  "whole_public_approach_m": 596.041259765625,
+  "endpoint_xz": [
+    -203.8517,
+    483.6255
+  ],
+  "public_target_xz": [
+    -203.72,
+    483.57
+  ],
+  "grounded_samples": 25794,
+  "physics_samples": 25794,
+  "animation_walking_samples": 25478,
+  "horizontal_peak_step_m": 0.02054139040411,
+  "vertical_peak_step_m": 0.00181651115417,
+  "occupied_second_cross_hold_samples": 60,
+  "second_cross_traversal_ticks": 270,
+  "staging_combined_engine_or_script_errors": 0,
+  "pre_guard_android": {
+    "source": "6f39065b539c049f71eb9b38db7ab4573d15f483",
+    "export_rows": 595,
+    "native_resource_checks": "197/197",
+    "existing_rows_retained": 594,
+    "compiled_literal_refs": "453/453",
+    "pck_sha256": "69293e8b81cb4ac1a866e126caa87d3b6f6dc900b33b33c1f2f22eacf52714ff",
+    "qa_stock_entries": 1268
+  },
+  "limitations": [
+    "The latter branch guard only returns early when no active visit/controls exist; the source-stamped full replay is separate from this staging evidence.",
+    "No address linkage or real-school population claim.",
+    "Only one selected pupil was continuously followed in this stock test. Unobserved pupils do not simulate the full return.",
+    "No handset FPS, network-replicated pupil walking, or GTA quality rating."
+  ]
+}
