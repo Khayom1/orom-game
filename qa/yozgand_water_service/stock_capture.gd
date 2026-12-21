@@ -7,6 +7,8 @@ func frames(n:int)->void:
 func fail(msg:String)->void:printerr("STOCK_WATER_CAPTURE_FAIL ",msg);quit(2)
 func run()->void:
 	var target:=OS.get_environment("OROM_COMPARE_PROFILE")
+	var patch:=OS.get_environment("OROM_WATER_OVERLAY")
+	if not patch.is_empty() and not ProjectSettings.load_resource_pack(patch,true):fail("Could not mount optional absolute R2 import overlay");return
 	var path:=OS.get_environment("OROM_COMPARE_PNG")
 	if target not in ["low","high","ultra"] or not path.is_absolute_path() or path.get_extension().to_lower()!="png":
 		fail("Set OROM_COMPARE_PROFILE low|high|ultra and OROM_COMPARE_PNG absolute .png");return
@@ -38,9 +40,12 @@ func run()->void:
 	var ref:=Camera3D.new();ref.fov=65.;ref.far=5200.;view.add_child(ref)
 	var site=session.world.get_node("CivicDestinations/water")
 	var contacts=site.find_children("*","CollisionShape3D",true,false)
-	if contacts.size()!=28:fail("Wrong service site collision registry");return
+	var original_hulls=contacts.filter(func(n):return str(n.name).begins_with("Hull"))
+	var step_count:int=1 if site.has_node("Static/DryUtilityReturnFoothold") else 0
+	if original_hulls.size()!=28 or contacts.size()!=28+step_count:fail("Wrong public site collision registry");return
 	var spots=[["entry", Vector3(15.55,1.63,-3.75),Vector3(10.7,1.46,-4.32)],["apron",Vector3(4.65,1.63,-1.64),Vector3(.33,.93,-2.79)],["tank",Vector3(-.20,1.61,5.95),Vector3(-6.05,1.20,-6.32)]]
 	for row in spots:
+		if OS.get_environment("OROM_WATER_SPOT")!="" and OS.get_environment("OROM_WATER_SPOT")!=row[0]:continue
 		var p1:Vector3=site.to_global(row[1]);var p2:Vector3=site.to_global(row[2])
 		var back:=Vector2(p1.x,p1.z)+Vector2(.5,-1.6)
 		session.visitor.global_position=Vector3(back.x,float(session.world.height_local(back.x,back.y))+.12,back.y)
@@ -53,5 +58,5 @@ func run()->void:
 		var frame:=view.get_texture().get_image()
 		var outfile=path.get_basename()+"-"+row[0]+".png"
 		if frame==null or frame.is_empty() or frame.save_png(outfile)!=OK:fail("No rendered picture");return
-		print("STOCK_WATER ",JSON.stringify({"pose":row[0],"profile":target,"world":str(session.world.name),"camera":str(ref.global_transform),"collision_shapes":contacts.size(),"resolution":str(frame.get_size()),"scale":view.scaling_3d_scale,"visible_draws":view.get_render_info(Viewport.RENDER_INFO_TYPE_VISIBLE,Viewport.RENDER_INFO_DRAW_CALLS_IN_FRAME),"visible_primitives":view.get_render_info(Viewport.RENDER_INFO_TYPE_VISIBLE,Viewport.RENDER_INFO_PRIMITIVES_IN_FRAME),"render_device":RenderingServer.get_video_adapter_name()}))
+		print("STOCK_WATER ",JSON.stringify({"pose":row[0],"profile":target,"world":str(session.world.name),"camera":str(ref.global_transform),"original_hulls":original_hulls.size(),"collision_shapes":contacts.size(),"resolution":str(frame.get_size()),"scale":view.scaling_3d_scale,"visible_draws":view.get_render_info(Viewport.RENDER_INFO_TYPE_VISIBLE,Viewport.RENDER_INFO_DRAW_CALLS_IN_FRAME),"visible_primitives":view.get_render_info(Viewport.RENDER_INFO_TYPE_VISIBLE,Viewport.RENDER_INFO_PRIMITIVES_IN_FRAME),"render_device":RenderingServer.get_video_adapter_name()}))
 	g.queue_free();await frames(3);quit()

@@ -1,0 +1,38 @@
+{
+  "base_commit": "3ff069ae9e6492ab056063401476d35b9ffd1d53",
+  "base_pck_sha256": "40ea90b30509f3a0cf50f10006328a6ecd05bc286d864794f34733efecab70ad",
+  "renderer": "real stock Godot 4.6.3 Android profile, desktop llvmpipe, clean view, deterministic game eye height",
+  "source_GLBSHA256_before": "d23663f1c76c9d29de30837df4bd47636f53e6d91dcfe95d00a9c4a3955beed6",
+  "source_GLBSHA256_after": "f714f8a4edd5a3f6e8cd770386e1446cd975b9fe5c8bc82acf8f563bd2c69ce3",
+  "overlay": "Disposable 5-imported-artifact replacement from original revised water GLB. Reimport original source in the actual project to regenerate scene, two imported textures and remaps. Renderer used path fallback, in the disposable imported-scene overlay, for three embedded material UID references.",
+  "not_cleared": "physical phone, FPS, multiplayer, shutdown leak (two 349524-byte textures in both trials)",
+  "before": {
+    "camera": "[X: (-0.26622, 0.0, 0.963912), Y: (0.149116, 0.987962, 0.041184), Z: (-0.952308, 0.154699, -0.263015), O: (182.4449, -0.19524, -207.2233)]",
+    "collision_shapes": 29,
+    "original_hulls": 28,
+    "pose": "apron",
+    "profile": "high",
+    "render_device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "resolution": "(960, 540)",
+    "scale": 1.0,
+    "visible_draws": 201,
+    "visible_primitives": 113133,
+    "world": "Yozgand",
+    "png_sha256": "e864f81272eb0363ead2f0b4d76eef51f06ebd4fed9c0fe347e8fbf9150293ee"
+  },
+  "after": {
+    "camera": "[X: (-0.26622, 0.0, 0.963912), Y: (0.149116, 0.987962, 0.041184), Z: (-0.952308, 0.154699, -0.263015), O: (182.4449, -0.19524, -207.2233)]",
+    "collision_shapes": 29,
+    "original_hulls": 28,
+    "pose": "apron",
+    "profile": "high",
+    "render_device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "resolution": "(960, 540)",
+    "scale": 1.0,
+    "visible_draws": 206,
+    "visible_primitives": 113133,
+    "world": "Yozgand",
+    "png_sha256": "251e070e8921d85c1f301bd345ff815410c4cab28c3a69fbf423367f584ccb09"
+  },
+  "differing_pixels_over_8": 33357
+}
