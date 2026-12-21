@@ -1,0 +1,74 @@
+{
+  "source": "stock recent Android-shaped Solo shop baseline; same scene/cameras/High quality, not sprint integration",
+  "runtime": "Godot 4.6.3 desktop GLES, software llvmpipe",
+  "scale": 1.0,
+  "resolution": [
+    960,
+    540
+  ],
+  "views": {
+    "entry": {
+      "before": {
+        "pixels_sha256": "bce6ab3966dfa7ffca00c47b85b11eaf99fc87544ddce78daaa5b6fd766b71f3",
+        "png_sha256": "4d5434819dbd16cd64f6c21c0ba7d59a35497d972902aeaa6e86cea64dd1867e",
+        "visible_draws": 177,
+        "visible_primitives": 97288,
+        "camera": "[X: (-0.125954, 0.0, 0.992036), Y: (0.034514, 0.999395, 0.004382), Z: (-0.991435, 0.034791, -0.125878), O: (171.5258, -0.19524, -205.2148)]"
+      },
+      "after": {
+        "pixels_sha256": "87c59cebf6d30375745684e80402c608abacbe7e1db55d546197918b25efb063",
+        "png_sha256": "42ae769b6a19afd32134fc2b8de9048649776ba0a4ba158f826250a34cfcb711",
+        "visible_draws": 182,
+        "visible_primitives": 97288,
+        "camera": "[X: (-0.125954, 0.0, 0.992036), Y: (0.034514, 0.999395, 0.004382), Z: (-0.991435, 0.034791, -0.125878), O: (171.5258, -0.19524, -205.2148)]"
+      },
+      "pixels_max_channel_delta_gt8": 11696,
+      "mean_absolute_channel_error": 0.7597
+    },
+    "apron": {
+      "before": {
+        "pixels_sha256": "c88d1b8612bc71180396ed4949b51176ded856d830eea0dc1837efe412b170fe",
+        "png_sha256": "bcae2996f55798da137d286bce41a8ac7e2f83a94cd4fb586bfd21c5b292bbf9",
+        "visible_draws": 198,
+        "visible_primitives": 116955,
+        "camera": "[X: (-0.26622, 0.0, 0.963912), Y: (0.149116, 0.987962, 0.041184), Z: (-0.952308, 0.154699, -0.263015), O: (182.4449, -0.19524, -207.2233)]"
+      },
+      "after": {
+        "pixels_sha256": "beb9b0755eea47ec3165035e63ecbd87dba3aab219387a8190fc25f7d2fa119a",
+        "png_sha256": "6a1e0458af3d982b0bed74adf67177d94b8821206b343a6cb2225294c659a05b",
+        "visible_draws": 203,
+        "visible_primitives": 116955,
+        "camera": "[X: (-0.26622, 0.0, 0.963912), Y: (0.149116, 0.987962, 0.041184), Z: (-0.952308, 0.154699, -0.263015), O: (182.4449, -0.19524, -207.2233)]"
+      },
+      "pixels_max_channel_delta_gt8": 33358,
+      "mean_absolute_channel_error": 1.7075
+    },
+    "tank": {
+      "before": {
+        "pixels_sha256": "0c9e38cfe29c0aeb31cee06bd4b84cbe7cf9e9a8137dfe02ad621f63c21cedec",
+        "png_sha256": "a3d7ca5555cd0e6eb3907d5b9fac950095435f6b6234f5a03d26aa3f530ecbd4",
+        "visible_draws": 267,
+        "visible_primitives": 172108,
+        "camera": "[X: (-0.90662, 0.0, 0.421949), Y: (0.012721, 0.999545, 0.027333), Z: (-0.421757, 0.030148, -0.906207), O: (187.3653, -0.21524, -214.7679)]"
+      },
+      "after": {
+        "pixels_sha256": "d2a007375f15faf91d33688e9c21cb52bdd0539a29b8a4b9fa2a4a97b47dab7d",
+        "png_sha256": "e7b92995cd82bcc74105c9412f6df9fa5ab503b41d5b4c6fdfd73fcc1a11c645",
+        "visible_draws": 271,
+        "visible_primitives": 172108,
+        "camera": "[X: (-0.90662, 0.0, 0.421949), Y: (0.012721, 0.999545, 0.027333), Z: (-0.421757, 0.030148, -0.906207), O: (187.3653, -0.21524, -214.7679)]"
+      },
+      "pixels_max_channel_delta_gt8": 2328,
+      "mean_absolute_channel_error": 0.0779,
+      "protected_tank_crop": {
+        "x": 365,
+        "y": 212,
+        "width": 60,
+        "height": 56,
+        "different_RGB_channels": 0
+      }
+    }
+  },
+  "shape_count_each": 28,
+  "remarks": "The fixed optional clean-view camera, native software desktop and fresh local saves are test-only. Not device FPS, heat, multiplayer, or drinking water certification."
+}
