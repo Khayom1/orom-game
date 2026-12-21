@@ -1,0 +1,85 @@
+{
+  "checks": 4,
+  "failed": 0,
+  "first_hit": [],
+  "ground": 708,
+  "obstacles": [],
+  "path": [
+    [
+      -183.55,
+      347.56
+    ],
+    [
+      -184.89,
+      350.8
+    ],
+    [
+      -201.63,
+      343.86
+    ],
+    [
+      -207.87,
+      341.28
+    ],
+    [
+      -208.51,
+      341.04
+    ],
+    [
+      -216.74,
+      339.96
+    ],
+    [
+      -219.1,
+      340.33
+    ],
+    [
+      -243.92,
+      343.36
+    ],
+    [
+      -253.9,
+      347.86
+    ],
+    [
+      -256.0,
+      348.78
+    ]
+  ],
+  "rays": 708,
+  "walks": [
+    {
+      "end": 77.6498718261719,
+      "grounded": 1015,
+      "lateral": 0.697453558444977,
+      "length": 77.9975357055664,
+      "ticks": 1015,
+      "worst_step": 0.0784916430711746
+    },
+    {
+      "end": 77.646125793457,
+      "grounded": 1028,
+      "lateral": 0.674891531467438,
+      "length": 77.9975357055664,
+      "ticks": 1028,
+      "worst_step": 0.0787337273359299
+    }
+  ],
+  "native_overlay_sha256": "2e04bf02d64a383f74634ceffcaaacabb98140e302fee1ecb83459da0cca47d7",
+  "input_scope": "Original integrated 3ff Android resource pack with 1405cb42 four-file geography patch, desktop native Godot 4.6.3, stock Solo, no Android handset and no public signals implied.",
+  "crossing_indices": [
+    4,
+    5
+  ],
+  "clearance_m": {
+    "capsule_radius": 0.3,
+    "capsule_height": 1.35,
+    "capsule_bottom_above_floor": 0.265,
+    "lateral_offsets": [
+      -0.25,
+      0,
+      0.25
+    ],
+    "max_sampling_interval": 0.35
+  }
+}
