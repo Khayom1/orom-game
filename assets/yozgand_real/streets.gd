@@ -1,6 +1,7 @@
 extends Node3D
 ## Render-only streets and fields. The terrain component owns collision, so road intersections
 ## have no duplicate coplanar bodies, gutters have no invisible walls, and nav is not guessed.
+const SWALE = preload("res://assets/yozgand_real/field_swale.gd")
 const SURFACE = preload("res://assets/yozgand_real/streets_surface.gdshader")
 const AGGREGATE = preload("res://assets/yozgand_real/road_aggregate.webp")
 const FIELD_SEASONS = preload("res://assets/yozgand_real/field_seasons.png")
@@ -218,11 +219,17 @@ func build(roads:Array,fields:Array,elevation_callable:Callable,options:Dictiona
 		if int(roadpoints[key])>=2:junctions.append(Vector2(key))
 	for r in roads:
 		if r is Dictionary:_road(r,junctions)
-	var water:=_points(options.get("north_ditch",[]))
-	if water.size()>=2:
-		_strip(water,0.,1.32,.064,Color("#817d64"),.44)
-		_strip(water,0.,.63,.071,Color("#57766b"),.8)
-		for i in range(1,water.size()):stats.ravine_m+=water[i].distance_to(water[i-1])
+	# The old border overlay traced the polygon used to crop the owner's map.
+	# It was neither a measured stream nor a plausible continuous downhill run.
+	stats.field_swale_m=0.
+	for k in SWALE.LINES.size():
+		var run:=_points(SWALE.LINES[k])
+		var half:=float(SWALE.HALF_M[k])
+		# The bank and bed use the same pre-existing draw. Keep their offsets
+		# above the existing field artwork (.041m) but below adjacent kerbs.
+		_strip(run,0.,half,.061,Color("#897a55"),.44,1.75)
+		_strip(run,0.,half*.66,.068,Color("#74694d"),.78,1.75)
+		for i in range(1,run.size()):stats.field_swale_m+=run[i].distance_to(run[i-1])
 	var arr:=[];arr.resize(Mesh.ARRAY_MAX)
 	var normals:=PackedVector3Array();normals.resize(_v.size());normals.fill(Vector3.UP)
 	arr[Mesh.ARRAY_VERTEX]=_v;arr[Mesh.ARRAY_NORMAL]=normals;arr[Mesh.ARRAY_COLOR]=_color
