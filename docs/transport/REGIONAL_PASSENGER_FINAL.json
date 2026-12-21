@@ -1,0 +1,75 @@
+{
+  "exact_runtime_commit": "0d0cf128cc6e8048f3f6c86a15c49af0e3c25fb3",
+  "district_runtime_parent": "80ef1df2712631eec31e283a66966926c00de37d",
+  "scope": "Native desktop Godot 4.6.3 Android-safe settings at existing 60 Hz simulation, real Solo HUD; no signed APK, physical FPS/heat, or Friends/Internet travel proof. Initial position/camera staged once per fixture; both cars move only by their own native runtime, not test repositioning. The end-to-end run loaded the exact source, and packed short/coexistence used an unchanged core 80ef resource payload plus the candidate scripts.",
+  "pullout_centerline_offset_m": 2.7,
+  "activation_radius_m": 18,
+  "track_contract_checks": "16/16",
+  "full_round_trip": {
+    "checks": "18/18",
+    "errors": 0,
+    "gameplay_warnings": 0,
+    "shutdown_warning": "One generic Godot ObjectDB instances leaked at exit, after the test result. No root cause assigned and not considered cleared.",
+    "legs": [
+      {
+        "d": 0,
+        "physical_m": 7318.71897294596,
+        "station": 7319.17573561304,
+        "peak_step": 0.19458681344986,
+        "top_mps": 11.6499996185303,
+        "supported": 5115,
+        "samples": 5115,
+        "stuck_ticks": 0,
+        "car_at_final_game_xyz": "2855.109, 13.63167, 5538.299",
+        "passenger_at_final_game_xyz": "2854.122, 13.64667, 5540.763"
+      },
+      {
+        "d": 1,
+        "physical_m": 7437.97157754353,
+        "station": 7438.80270764592,
+        "peak_step": 0.19453856348991,
+        "top_mps": 11.6499996185303,
+        "supported": 5393,
+        "samples": 5393,
+        "stuck_ticks": 0,
+        "car_at_final_game_xyz": "-88.41562, -0.138102, -21.30563",
+        "passenger_at_final_game_xyz": "-88.57169, -0.183687, -23.95473"
+      }
+    ],
+    "total_physical_m": 14756.69055048949,
+    "total_surface_checks": 10508,
+    "same_native_body_on_Panj_reboard": true,
+    "right_side_ground_exits": 2,
+    "four_private_owners_unchanged": true
+  },
+  "town_berth_short_native": {
+    "checks": "11/11",
+    "leg": {
+      "d": 1,
+      "physical_m": 189.211282607866,
+      "station": 190.012231407364,
+      "peak_step": 0.08691043406725,
+      "top_mps": 5.22759163029989,
+      "supported": 397,
+      "samples": 397,
+      "stuck_ticks": 0,
+      "car_at_final_game_xyz": "2823.622, 13.74357, 5507.847",
+      "passenger_at_final_game_xyz": "2823.9, 14.18955, 5507.617"
+    },
+    "errors": 0,
+    "warnings": 0
+  },
+  "old_local_route_while_new_cab_present": {
+    "checks": "7/7",
+    "measured": {
+      "town_local_lane_separation": 2.70031809806824,
+      "live_ticks": 4069,
+      "closest_two_cabs": 2.70050978660583,
+      "parked_shift": 0.0,
+      "local_stops": 2,
+      "local_wheel_m": 174.840276506903
+    },
+    "errors": 0,
+    "warnings": 0
+  }
+}

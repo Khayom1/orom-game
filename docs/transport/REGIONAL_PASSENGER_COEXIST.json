@@ -1,0 +1,42 @@
+{
+  "tested_runtime_commit": "0d0cf128cc6e8048f3f6c86a15c49af0e3c25fb3",
+  "base_resource_pack_sha256": "b3510d66b76ff29d8277c52b0b928b47498541958775575ab70952f50f24c4c4",
+  "pullout_only_overlay_sha256": "0d1539b0af584a0e9788c43c00290e6115cacacdc59bd69258a9b4b5823d178f",
+  "scope": "Native Android-profile Solo fixtures on Linux Godot; test-only overlay, not a newly shipped APK or phone frame-rate proof.",
+  "predecessor_circuit_A": {
+    "fixture": "qa/yozgand_panj_live_taxi_test.gd",
+    "stock_80ef": "14/14",
+    "wheel_m": 174.842620119678
+  },
+  "predecessor_circuit_B": {
+    "fixture": "qa/yozgand_panj_live_taxi_test.gd",
+    "on_lane_initial_shuttle": "12/14",
+    "stalled_at_m": 66.5802222222215,
+    "state": "yielding with the new rank in the same running lane"
+  },
+  "new_circuit_two_native_cars": {
+    "fixture": "qa/yozgand_shuttle_rank_coexist.gd",
+    "result": "7/7",
+    "data": {
+      "town_local_lane_separation": 2.70031809806824,
+      "live_ticks": 4069,
+      "closest_two_cabs": 2.70050978660583,
+      "parked_shift": 0.0,
+      "local_stops": 2,
+      "local_wheel_m": 174.840276506903
+    },
+    "errors": 0,
+    "warnings": 0,
+    "old_owned_fleet": 4
+  },
+  "pullout_geometry": {
+    "body_stations": 81,
+    "wheel_support_samples": 162,
+    "static_blockers": 0,
+    "unsupported_rays": 0,
+    "target_offset_m": 2.7,
+    "ramp_each_side_m": 14.0
+  },
+  "old_western_identity": "Unchanged western passenger fixture 22/22, first prototype before the Panj-only offset. Same native car 504.395m, blocked exit refused and original slots unchanged.",
+  "unrelated_native_stability": "Some earlier isolated old-circuit headless runs hit caller-thread SIG11; it did not occur in this packed coexistence test. This is not general stability certification."
+}
