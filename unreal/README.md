@@ -1,13 +1,15 @@
-# OROM Panj visual slice · Unreal Engine 5.9
+# OROM Panj visual slice · Unreal Engine 5.8
 
 The build script targets a native editor map of the original Code33 market block: market with near/far geometry, the Panj enamel sign, school, police reception, hospital, pharmacy, grocer, civic bypass lanes, and the last 80 m of the approach. There are two street-level cameras and warm afternoon lighting. This is not a replacement for the playable Godot game on `main` or a whole-city port.
+
+The separate 5.8 branch targets the 5.8 editor. Its assets were authored outside the editor; a native 5.8 import, save and Android cook are still required before claiming compatibility. The 5.9 branch remains a historical snapshot.
 
 ## Stage exact Code33 assets
 
 From this repository root with Godot 4.6.3 and Python 3 with Pillow installed:
 
 ```bash
-export OROM_PANJ_STAGE="/tmp/orom-panj-ue59"
+export OROM_PANJ_STAGE="/tmp/orom-panj-ue58"
 python3 unreal/stage_slice.py "$OROM_PANJ_STAGE"
 python3 unreal/stage_runtime_panj.py "$OROM_PANJ_STAGE"
 godot --headless --path "$PWD" --script "$PWD/unreal/export_civic.gd" -- "$OROM_PANJ_STAGE"
@@ -22,7 +24,7 @@ Start Godot from a prepared Code33 checkout with imported assets available. On a
 
 ## Open and capture in Unreal
 
-1. Launch Unreal Editor 5.9 with the same `OROM_PANJ_STAGE` environment variable and open `unreal/OROMPanjPreview.uproject`. Save unrelated work first. The script requires an unused preview content directory; for a new attempt set `OROM_PREVIEW_ID=PanjPreviewV2` (or another new ID).
+1. Launch Unreal Editor 5.8 with the same `OROM_PANJ_STAGE` environment variable and open `unreal/OROMPanjPreview.uproject`. Save unrelated work first. The script requires an unused preview content directory; for a new attempt set `OROM_PREVIEW_ID=PanjPreviewV2` (or another new ID).
 2. In the Output Log run `py "<absolute-path>/unreal/build_panj.py"`. It creates `/Game/OROM/PanjPreviewV1/Maps/Panj` by default. Confirm the map has the correct Panj sign, the market gate faces the civic approach, and both cameras are visible in the Outliner.
 3. Select Android Vulkan preview for a mobile-target frame. Wait for shaders and textures, pilot `Panj_Market_Street` and then `Panj_Market_Stalls`, and use High Resolution Screenshot from the viewport. Take separate pictures at native resolution before making visual/performance comparisons.
 4. Mobile Forward is the project baseline. The display and A35 performance must still be validated with a real cooked Android build; preview screenshots cannot establish FPS, heating or battery use.
