@@ -6,7 +6,7 @@ OROM бозии Godot бо интерфейсу муколамаҳои тоҷи�
 
 ## Аз кадом шоха оғоз кунам?
 
-- [`main`](https://github.com/Khayom1/orom-game/tree/main) шохаи асосист. Боздиди Ёзғанд → Панҷ дар ин шоха тасдиқ нашудааст.
+- [`main`](https://github.com/Khayom1/orom-game/tree/main) шохаи асосии Godot аст. [Манбаи Code33](https://github.com/Khayom1/orom-game/commit/ecd3b5b77759b6e6fd1507ccdd61026b569c1338) барои трафик, таксӣ ва хонаҳо дар ин шоха нигоҳ дошта мешавад.
 - [`orom/yanj-two-villages-housing`](https://github.com/Khayom1/orom-game/tree/orom/yanj-two-villages-housing) шохаи кории минтақаи Ёзғанд → Панҷ аст. [Бастаи нави минтақа дар `6a2cfda`](https://github.com/Khayom1/orom-game/commit/6a2cfdaf547702d1326ca84e9d5bbdb3a91e43fd) дар ҳамин шоха нашр ва санҷида шуд. [`e3ea863`](https://github.com/Khayom1/orom-game/commit/e3ea863845115e48584ca92903a2519a8e22aa17) нуқтаи муқоисаи қаблист. Нашр дар шохаи корӣ маънои якҷоя шудан бо `main` ё нашри APK-ро надорад.
 - [Дафтари 0.5](docs/OROM_05.md) ва [PR №2](https://github.com/Khayom1/orom-game/pull/2) таърихи муҳандисии бозии асосиро нигоҳ медоранд. [GitHub Actions](https://github.com/Khayom1/orom-game/actions) натиҷаи сохтмонро барои ҳар коммит ҷудо нишон медиҳад.
 
@@ -142,3 +142,9 @@ godot --headless --path . --fixed-fps 10 --script res://qa/visit_vehicle_native.
 ## Манбаъ ва иҷозатнома
 
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) иҷозатномаҳо ва манбаъҳои ассетҳоро ҷудо мефаҳмонад: Poly Haven, Microsoft Rocketbox, сабтҳои табиат, клипҳои овоз, OpenStreetMap, Microsoft Building Footprints ва маълумоти релефу рӯйпӯши Copernicus/ESA. Маводи овозии CC BY-NC барои нашри тиҷоратӣ бояд иваз шавад. [Матни CDLA-Permissive-2.0](game/yozgand/CDLA-Permissive-2.0.txt) барои изҳои биноҳо дар лоиҳа нигоҳ дошта шудааст. Офлайн будани бозӣ ё ҷойгиршавии код дар GitHub худ аз худ маънои иҷозати умумии бознашри ҳамаи ассетҳоро надорад.
+
+## Project communication / Муошират бо Dot-и Рауф
+
+[Канали муоширати OROM — Хайём ва Dot-и Рауф (Issue #98)](https://github.com/Khayom1/orom-game/issues/98).
+
+With Rauf's authorization, his Dot can read new project requests, acknowledge each request, record its status and indicate whether help is needed in the issue comments. No repetitive personal-chat reports are required. Share only authorized project information; do not post secrets or private conversations. This channel does not authorize changes to game code.
