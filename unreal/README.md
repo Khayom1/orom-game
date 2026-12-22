@@ -12,6 +12,9 @@ python3 unreal/stage_slice.py "$OROM_PANJ_STAGE"
 python3 unreal/stage_runtime_panj.py "$OROM_PANJ_STAGE"
 godot --headless --path "$PWD" --script "$PWD/unreal/export_civic.gd" -- "$OROM_PANJ_STAGE"
 python3 unreal/prepare_editor_assets.py "$OROM_PANJ_STAGE"
+mkdir "$OROM_PANJ_STAGE/yozgand_raw"
+godot --headless --path "$PWD" --script "$PWD/unreal/export_yozgand.gd" -- "$OROM_PANJ_STAGE/yozgand_raw"
+python3 unreal/yozgand_static.py "$OROM_PANJ_STAGE/yozgand_raw" "$OROM_PANJ_STAGE/yozgand"
 python3 -m unittest discover -s unreal -p test_panj_axes.py
 ```
 
@@ -33,3 +36,21 @@ for the SM-A356 family with Android native surface sizing, no dynamic resolution
 There is no player-facing quality selector in this Unreal slice. Use the
 [physical-device acceptance check](qa/README-A35.md) before reporting 30+ FPS.
 The Godot game on `main` is unchanged.
+
+## Frozen afternoon / vehicle policy
+
+Panj has one directional sun for 14:00 Asia/Dushanbe on the chosen March
+equinox date. There is no game clock, time-of-day toggle, night, traffic,
+NPCs or Dehbaland content in the preview. Upgrading the static visuals does
+not add Godot gameplay to this Unreal branch. See [the only permitted
+vehicle candidate](vehicles/README.md). A fresh build is required for a
+previously generated preview; the builder deliberately refuses to overwrite
+an existing native map.
+
+The same native map builder now mounts a separate static **Yozgand** island in
+the true shared coordinate frame: 6 local graded ground tiles, 15 mapped local
+roads, 8 civic foot approaches, 3 fields, the mosque, small school, shop, and
+clinic. The two neighborhoods are **not yet joined by a traversable corridor**
+in Unreal. Inspect `Yozgand_Mosque_View` separately. This package omits
+Dehbaland/traffic/NPCs entirely. Run `OROM_BUILD_PANJ_ONLY=1` explicitly for a
+single-settlement preview. No Unreal runtime or mobile FPS validation yet.

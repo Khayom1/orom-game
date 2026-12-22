@@ -64,8 +64,8 @@ func _civic_surface()->ArrayMesh:
  var mesh:=ArrayMesh.new()
  var depot:Vector3=RURAL.CHASHMASOR_BAZAAR.position
  var ground:=StandardMaterial3D.new()
- ground.albedo_texture=load("res://assets/yozgand_real/materials/packed_ground.webp")
- ground.albedo_color=Color(.89,.86,.78);ground.roughness=.94
+ ground.albedo_texture=_baked_civic_earth()
+ ground.albedo_color=Color.WHITE;ground.roughness=.94
  var st:=SurfaceTool.new();st.begin(Mesh.PRIMITIVE_TRIANGLES);st.set_material(ground)
  var corners=[Vector3(-140,-.22,-130),Vector3(140,-.22,-130),Vector3(-140,-.22,145),Vector3(140,-.22,145)]
  for i in [0,1,2,1,3,2]:_vert(st,corners[i],4.0)
@@ -105,4 +105,18 @@ func _baked_asphalt()->ImageTexture:
    var c:=src.get_pixel(x,y)
    var v:=.30+.30*(c.r-.5)+.08*(c.g-.5)-.04*c.b
    dst.set_pixel(x,y,Color(v,v+.004,v-.006).linear_to_srgb())
+ return ImageTexture.create_from_image(dst)
+
+func _baked_civic_earth()->ImageTexture:
+ # Code33 uses this as packed scalar data, not painted RGB. Keep its fine
+ # grain while avoiding saturated cyan/red earth when exported to Unreal.
+ var packed:Texture2D=load("res://assets/yozgand_real/materials/packed_ground.webp")
+ var src:=packed.get_image()
+ if src.is_compressed():src.decompress()
+ var dst:=Image.create_empty(src.get_width(),src.get_height(),false,Image.FORMAT_RGB8)
+ for y in src.get_height():
+  for x in src.get_width():
+   var grain:=src.get_pixel(x,y).r
+   var earth:=Color(.33,.277,.209).lerp(Color(.475,.414,.327),grain)
+   dst.set_pixel(x,y,earth.linear_to_srgb())
  return ImageTexture.create_from_image(dst)
