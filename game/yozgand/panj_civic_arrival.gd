@@ -40,6 +40,7 @@ var yard_report: Dictionary = {}
 # Primary district detected by its handset owner; standalone tests may opt in.
 # The old private visit/archived host deliberately remains radius-based.
 var camera_aware_civic := false
+var _focus_cameras: Array[Camera3D] = []
 # Physics/footstep mapping is opt-in from the primary Solo visit only.
 var solo_arrival_contact_enabled := false
 # Precise fixed civic props are not a weather, curb or network feature.
@@ -81,8 +82,15 @@ func update_focus(at: Vector3) -> void:
 		_requested = true
 		_build_in_stages.call_deferred()
 	if built and r < 235.0:
+		# One discovery per focus tick. Only rebuild each site's weak-camera
+		# list on a membership change; camera motion is still checked below.
+		var cameras := _current_cameras()
+		var sources_changed := cameras != _focus_cameras
+		if sources_changed:
+			_focus_cameras = cameras
 		for building in art.values():
-			building.set_camera_sources(_current_cameras())
+			if sources_changed:
+				building.set_camera_sources(cameras)
 			building.update_for_observer(at)
 
 func _current_cameras() -> Array[Camera3D]:
