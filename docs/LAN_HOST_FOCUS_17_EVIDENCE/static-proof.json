@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "python_exit": 0,
+  "diff_check_exit": 0,
+  "started_utc": "2026-12-15T17:58:14.333089+00:00",
+  "finished_utc": "2026-12-15T17:58:14.476618+00:00",
+  "wall_seconds": 0.14352831200085348,
+  "log_sha256": "ded9572cfa68313d09318c17a208bcf26ca480dc6e7d28e80680f22f7853da52",
+  "native_executed": false,
+  "new_negative_case": "A zero-gas packet cannot substitute for a real remote propulsion challenge.",
+  "base": "a49c07b5942269c959be94a8288ea4a8a02f62c7",
+  "scope": "Synthetic receipt fixtures only, native and LAN success unverified",
+  "synthetic_tests": 25,
+  "source_hashes": {
+    "game/product_world.gd": "78a6cfe38fb019871358a6e70ef653468fffb3c009587f7e884cd5dfe226962c",
+    "qa/lan_host_focus_peer.gd": "8b0a78e7882805ee1bc44f761f9ed6f31801db1f0cc69db1387c7f7969473621",
+    "tools/test_lan_host_focus.py": "15baa590a991d821ed7685cc01b91daf75cd158c3bb85af4550a791d00aeef04",
+    "tests/test_lan_host_focus.py": "04627c3a8e753aa422df2dcf1c68f97a74438cfcec3fc7fd84b44e7a99d947fc",
+    "docs/LAN_HOST_FOCUS_17.md": "b9b53fd7f96e65d4b9dc2074dff06594803f567f0b5b68873e1e343016787d4b"
+  }
+}

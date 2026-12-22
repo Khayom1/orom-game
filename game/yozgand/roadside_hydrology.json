@@ -1,0 +1,62 @@
+[
+  {
+    "id": "ChorsuDitchReach",
+    "evidence_status": "Two public mapped water-point anchors explicitly named Aryk; short ditch outline, dimensions, bank shape and wetness are illustrative. No route crossing, directional flow, connection or potable source asserted.",
+    "verified_anchors": [
+      "https://www.openstreetmap.org/node/12883834401",
+      "https://www.openstreetmap.org/node/12883313101"
+    ],
+    "approx_chainage_m": [
+      4284.75,
+      4290.61
+    ],
+    "coordinates": [
+      [
+        1225.42,
+        3525.96
+      ],
+      [
+        1226.55,
+        3528.97
+      ],
+      [
+        1228.76,
+        3534.87
+      ],
+      [
+        1229.64,
+        3537.21
+      ]
+    ],
+    "illustrative_wade_interval_m": [7.25, 10.8],
+    "wetness": 1.0
+  },
+  {
+    "id": "WestFieldDryDrainageMotif",
+    "evidence_status": "Persistent linear field divider approximate from 26 November and 13 December 2026 Sentinel-2 and mapped farmland. A shallow dry agricultural drainage detail is a gameplay interpretation only. Not a confirmed ditch, stream, crossing or official classification. Associated nearby OpenStreetMap farmland way 698870801. The dark line is consistent with a field divider on both dates and cannot be identified as water from these pixels.",
+    "verified_anchors": [],
+    "approx_chainage_m": [
+      1999,
+      2018
+    ],
+    "coordinates": [
+      [
+        75,
+        1574
+      ],
+      [
+        94,
+        1574
+      ],
+      [
+        112,
+        1574
+      ],
+      [
+        130,
+        1574
+      ]
+    ],
+    "wetness": 0.0
+  }
+]

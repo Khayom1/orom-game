@@ -1,0 +1,28 @@
+{
+  "status": "Source/Python verified; revised native fixture UNRUN",
+  "parent": "6d6a3fd12bf10c72c76131c6c735618e86a75fb7",
+  "production_unchanged": true,
+  "fixture": {
+    "bytes": 13372,
+    "sha256": "e22ed04df28af68fe549cbf910e0e9ab34abc53a66c5a4b71fd27cd64ac47a12"
+  },
+  "runner": {
+    "bytes": 24624,
+    "sha256": "dcb26a2345a8b1d3c314fae0d992f7bb38e73b982a0cf6cee474f0fd35812d44"
+  },
+  "python_tests": 101,
+  "evidence": {
+    "before-run02.json": {
+      "bytes": 1423,
+      "sha256": "1f463670a84e88ed3be8c7276f7e1dbf33292a7463acf73a7ebcbeea90a3a21e"
+    },
+    "python.log": {
+      "bytes": 13492,
+      "sha256": "170c18628c9de6c6dcc774ebb46aabd606eb317423d90192346c89bccb814ec9"
+    },
+    "result.json": {
+      "bytes": 2061,
+      "sha256": "16db151b8b4e7d64afba47d11cc90b47218e9cc28a780ea03dc81d128f2290fa"
+    }
+  }
+}

@@ -1,0 +1,3476 @@
+{
+  "schema_version": 1,
+  "status": "preconstruction_only_no_models_no_runtime_placement",
+  "coord_system": "independent village-local X/Z meters, no world anchor yet",
+  "district_tg": "ноҳияи Панҷ",
+  "town": {
+    "public_label_tg": "шаҳраки Панҷ",
+    "current_world_feature_site_id": "chashmasor",
+    "preserve": [
+      "school",
+      "hospital",
+      "bazaar",
+      "public_reception"
+    ],
+    "new_houses_in_this_batch": 0
+  },
+  "source_plan_commit": "1d9bdc51bd02b618240094739b0709d1f1294758",
+  "totals": {
+    "houses": 40,
+    "residents": 159,
+    "bedrooms": 133,
+    "partner_bedrooms": 26,
+    "accessible_elder_bedrooms": 14,
+    "one_storey": 27,
+    "two_storey": 13
+  },
+  "villages": {
+    "yozgand": {
+      "label_tg": "Ёзғанд",
+      "arteries": [
+        0,
+        78
+      ],
+      "width_m": 6,
+      "residents": 81,
+      "one_storey": 13,
+      "two_storey": 7,
+      "plots": [
+        {
+          "house_id": "H01",
+          "household_id": "family_01",
+          "resident_count": 4,
+          "storeys": 1,
+          "rural_profile": "rural",
+          "construction_batch": 1,
+          "lot_id": "yozgand-01",
+          "lane_tg": "Роҳи боғ",
+          "road_center_z_m": 0,
+          "lot_local_xz_m": [
+            16.75,
+            -18.5
+          ],
+          "lot_size_m": [
+            21,
+            27
+          ],
+          "gate_local_xz_m": [
+            16.75,
+            -5
+          ],
+          "house_local_xz_m": [
+            18.55,
+            -23.6
+          ],
+          "entrance_faces_local_z": 1,
+          "approx_footprint_m": [
+            10,
+            10.8
+          ],
+          "existing_home_unchanged": {
+            "state": "existing_home",
+            "home_id": "home_01"
+          },
+          "shape_label_tg": "Айвони миёна",
+          "facade_tg": "Айвони ду-сутун, фронтони кӯтоҳ",
+          "features_tg": [
+            "ҳавлии девордор",
+            "айвон",
+            "боғча ё полез",
+            "анбори хурд",
+            "ошхона",
+            "ҳаммом"
+          ],
+          "rooms_on_floor_1": [
+            "entry",
+            "living_guest_room",
+            "kitchen",
+            "pantry",
+            "bathroom"
+          ],
+          "rooms_on_floor_2": [],
+          "bedrooms": [
+            {
+              "room": "bedroom_1",
+              "residents": [
+                "navruz",
+                "mehrona"
+              ],
+              "step_free": false,
+              "floor": 1
+            },
+            {
+              "room": "bedroom_2",
+              "residents": [
+                "family_01_n01"
+              ],
+              "step_free": false,
+              "floor": 1
+            },
+            {
+              "room": "bedroom_3",
+              "residents": [
+                "family_01_n02"
+              ],
+              "step_free": false,
+              "floor": 1
+            }
+          ]
+        },
+        {
+          "house_id": "H02",
+          "household_id": "family_02",
+          "resident_count": 4,
+          "storeys": 1,
+          "rural_profile": "rural",
+          "construction_batch": 1,
+          "lot_id": "yozgand-02",
+          "lane_tg": "Кӯчаи обёрӣ",
+          "road_center_z_m": 0,
+          "lot_local_xz_m": [
+            18,
+            18.5
+          ],
+          "lot_size_m": [
+            21,
+            27
+          ],
+          "gate_local_xz_m": [
+            20,
+            5
+          ],
+          "house_local_xz_m": [
+            16.2,
+            23.8
+          ],
+          "entrance_faces_local_z": -1,
+          "approx_footprint_m": [
+            10.3,
+            10.4
+          ],
+          "existing_home_unchanged": {
+            "state": "existing_home",
+            "home_id": "home_02"
+          },
+          "shape_label_tg": "Хонаи бе зина",
+          "facade_tg": "Даромади ҳамсатҳ, айвони паҳлӯӣ",
+          "features_tg": [
+            "ҳавлии девордор",
+            "айвон",
+            "боғча ё полез",
+            "анбори хурд",
+            "ошхона",
+            "ҳаммом"
+          ],
+          "rooms_on_floor_1": [
+            "entry",
+            "living_guest_room",
+            "kitchen",
+            "pantry",
+            "bathroom"
+          ],
+          "rooms_on_floor_2": [],
+          "bedrooms": [
+            {
+              "room": "bedroom_1",
+              "residents": [
+                "farhod",
+                "shirin"
+              ],
+              "step_free": false,
+              "floor": 1
+            },
+            {
+              "room": "bedroom_2",
+              "residents": [
+                "family_02_n01"
+              ],
+              "step_free": true,
+              "floor": 1
+            },
+            {
+              "room": "bedroom_3",
+              "residents": [
+                "family_02_n02"
+              ],
+              "step_free": false,
+              "floor": 1
+            }
+          ]
+        },
+        {
+          "house_id": "H03",
+          "household_id": "family_03",
+          "resident_count": 4,
+          "storeys": 1,
+          "rural_profile": "rural",
+          "construction_batch": 1,
+          "lot_id": "yozgand-03",
+          "lane_tg": "Роҳи боғ",
+          "road_center_z_m": 0,
+          "lot_local_xz_m": [
+            50.25,
+            -18.5
+          ],
+          "lot_size_m": [
+            21,
+            27
+          ],
+          "gate_local_xz_m": [
+            48.25,
+            -5
+          ],
+          "house_local_xz_m": [
+            52.05,
+            -23.9
+          ],
+          "entrance_faces_local_z": 1,
+          "approx_footprint_m": [
+            10.6,
+            10.2
+          ],
+          "existing_home_unchanged": {
+            "state": "existing_home",
+            "home_id": "home_03"
+          },
+          "shape_label_tg": "Хонаи Т-шакл",
+          "facade_tg": "Боми буришдор, се равзанаи танг",
+          "features_tg": [
+            "ҳавлии девордор",
+            "айвон",
+            "боғча ё полез",
+            "анбори хурд",
+            "ошхона",
+            "ҳаммом"
+          ],
+          "rooms_on_floor_1": [
+            "entry",
+            "living_guest_room",
+            "kitchen",
+            "pantry",
+            "bathroom"
+          ],
+          "rooms_on_floor_2": [],
+          "bedrooms": [
+            {
+              "room": "bedroom_1",
+              "residents": [
+                "bahrom",
+                "gulnora"
+              ],
+              "step_free": false,
+              "floor": 1
+            },
+            {
+              "room": "bedroom_2",
+              "residents": [
+                "family_03_n01"
+              ],
+              "step_free": false,
+              "floor": 1
+            },
+            {
+              "room": "bedroom_3",
+              "residents": [
+                "family_03_n02"
+              ],
+              "step_free": false,
+              "floor": 1
+            }
+          ]
+        },
+        {
+          "house_id": "H05",
+          "household_id": "bog_family_02",
+          "resident_count": 5,
+          "storeys": 2,
+          "rural_profile": "prosperous_rural",
+          "construction_batch": 2,
+          "lot_id": "yozgand-04",
+          "lane_tg": "Кӯчаи обёрӣ",
+          "road_center_z_m": 0,
+          "lot_local_xz_m": [
+            47.75,
+            20.5
+          ],
+          "lot_size_m": [
+            25,
+            31
+          ],
+          "gate_local_xz_m": [
+            49.75,
+            5
+          ],
+          "house_local_xz_m": [
+            49.55,
+            27.7
+          ],
+          "entrance_faces_local_z": -1,
+          "approx_footprint_m": [
+            11.3,
+            10.6
+          ],
+          "existing_home_unchanged": {
+            "state": "existing_home",
+            "home_id": "bog_home_02"
+          },
+          "shape_label_tg": "Хонаи боғдор",
+          "facade_tg": "Айвони дарози рӯ ба боғча",
+          "features_tg": [
+            "ҳавлии калон",
+            "айвони сояафкан",
+            "боғча ё токзор",
+            "анбори асбоб",
+            "ҷойи мошин",
+            "ошхонаи тобистона",
+            "ҳаммоми ошёнаи якум",
+            "ҳоҷатхонаи иловагӣ дар боло"
+          ],
+          "rooms_on_floor_1": [
+            "entry",
+            "living_guest_room",
+            "kitchen",
+            "pantry",
+            "bathroom",
+            "stair",
+            "under_stair_storage"
+          ],
+          "rooms_on_floor_2": [
+            "landing",
+            "wc"
+          ],
+          "bedrooms": [
+            {
+              "room": "bedroom_1",
+              "residents": [
+                "bog_said",
+                "bog_zebo"
+              ],
+              "step_free": false,
+              "floor": 1
+            },
+            {
+              "room": "bedroom_2",
+              "residents": [
+                "bog_family_02_n01"
+              ],
+              "step_free": true,
+              "floor": 1
+            },
+            {
+              "room": "bedroom_3",
+              "residents": [
+                "bog_family_02_n02"
+              ],
+              "step_free": false,
+              "floor": 2
+            },
+            {
+              "room": "bedroom_4",
+              "residents": [
+                "bog_family_02_n03"
+              ],
+              "step_free": false,
+              "floor": 2
+            }
+          ]
+        },
+        {
+          "house_id": "H08",
+          "household_id": "cha_family_02",
+          "resident_count": 4,
+          "storeys": 1,
+          "rural_profile": "rural",
+          "construction_batch": 1,
+          "lot_id": "yozgand-05",
+          "lane_tg": "Роҳи боғ",
+          "road_center_z_m": 0,
+          "lot_local_xz_m": [
+            80,
+            -18.5
+          ],
+          "lot_size_m": [
+            21,
+            27
+          ],
+          "gate_local_xz_m": [
+            82,
+            -5
+          ],
+          "house_local_xz_m": [
+            78.2,
+            -23.6
+          ],
+          "entrance_faces_local_z": 1,
+          "approx_footprint_m": [
+            10.6,
+            10.8
+          ],
+          "existing_home_unchanged": {
+            "state": "existing_home",
+            "home_id": "cha_home_02"
+          },
+          "shape_label_tg": "Хонаи бо курсии даромад",
+          "facade_tg": "Дари паҳн ва нишастгоҳи айвон",
+          "features_tg": [
+            "ҳавлии девордор",
+            "айвон",
+            "боғча ё полез",
+            "анбори хурд",
+            "ошхона",
+            "ҳаммом"
+          ],
+          "rooms_on_floor_1": [
+            "entry",
+            "living_guest_room",
+            "kitchen",
+            "pantry",
+            "bathroom"
+          ],
+          "rooms_on_floor_2": [],
+          "bedrooms": [
+            {
+              "room": "bedroom_1",
+              "residents": [
+                "cha_yusuf",
+                "cha_sitora"
+              ],
+              "step_free": false,
+              "floor": 1
+            },
+            {
+              "room": "bedroom_2",
+              "residents": [
+                "cha_family_02_n01"
+              ],
+              "step_free": true,
+              "floor": 1
+            },
+            {
+              "room": "bedroom_3",
+              "residents": [
+                "cha_family_02_n02"
+              ],
+              "step_free": false,
+              "floor": 1
+            }
+          ]
+        },
+        {
+          "house_id": "H10",
+          "household_id": "household_p010",
+          "resident_count": 5,
+          "storeys": 2,
+          "rural_profile": "prosperous_rural",
+          "construction_batch": 2,
+          "lot_id": "yozgand-06",
+          "lane_tg": "Кӯчаи обёрӣ",
+          "road_center_z_m": 0,
+          "lot_local_xz_m": [
+            81.25,
+            20.5
+          ],
+          "lot_size_m": [
+            25,
+            31
+          ],
+          "gate_local_xz_m": [
+            81.25,
+            5
+          ],
+          "house_local_xz_m": [
+            79.45,
+            27.4
+          ],
+          "entrance_faces_local_z": -1,
+          "approx_footprint_m": [
+            11.3,
+            11.2
+          ],
+          "existing_home_unchanged": {
+            "state": "awaiting_placement",
+            "plot_key": "p010"
+          },
+          "shape_label_tg": "Хонаи се насл бо дайрез",
+          "facade_tg": "Дайрези шишабанд ва боми паст",
+          "features_tg": [
+            "ҳавлии калон",
+            "айвони сояафкан",
+            "боғча ё токзор",
+            "анбори асбоб",
+            "ҷойи мошин",
+            "ошхонаи тобистона",
+            "ҳаммоми ошёнаи якум",
+            "ҳоҷатхонаи иловагӣ дар боло"
+          ],
+          "rooms_on_floor_1": [
+            "entry",
+            "living_guest_room",
+            "kitchen",
+            "pantry",
+            "bathroom",
+            "stair",
+            "under_stair_storage"
+          ],
+          "rooms_on_floor_2": [
+            "landing",
+            "wc"
+          ],
+          "bedrooms": [
+            {
+              "room": "bedroom_1",
+              "residents": [
+                "p010_n01",
+                "p010_n02"
+              ],
+              "step_free": false,
+              "floor": 1
+            },
+            {
+              "room": "bedroom_2",
+              "residents": [
+                "p010_n03"
+              ],
+              "step_free": true,
+              "floor": 1
+            },
+            {
+              "room": "bedroom_3",
+              "residents": [
+                "p010_n04"
+              ],
+              "step_free": false,
+              "floor": 2
+            },
+            {
+              "room": "bedroom_4",
+              "residents": [
+                "p010_n05"
+              ],
+              "step_free": false,
+              "floor": 2
+            }
+          ]
+        },
+        {
+          "house_id": "H11",
+          "household_id": "household_p011",
+          "resident_count": 3,
+          "storeys": 1,
+          "rural_profile": "rural",
+          "construction_batch": 1,
+          "lot_id": "yozgand-07",
+          "lane_tg": "Роҳи боғ",
+          "road_center_z_m": 0,
+          "lot_local_xz_m": [
+            109.75,
+            -18.5
+          ],
+          "lot_size_m": [
+            21,
+            27
+          ],
+          "gate_local_xz_m": [
+            111.75,
+            -5
+          ],
+          "house_local_xz_m": [
+            111.55,
+            -23.5
+          ],
+          "entrance_faces_local_z": 1,
+          "approx_footprint_m": [
+            10,
+            11
+          ],
+          "existing_home_unchanged": {
+            "state": "awaiting_placement",
+            "plot_key": "p011"
+          },
+          "shape_label_tg": "Ҳавличаи нимпӯшида",
+          "facade_tg": "Айвони нимгирифта ва сатҳи бе зина",
+          "features_tg": [
+            "ҳавлии девордор",
+            "айвон",
+            "боғча ё полез",
+            "анбори хурд",
+            "ошхона",
+            "ҳаммом"
+          ],
+          "rooms_on_floor_1": [
+            "entry",
+            "living_guest_room",
+            "kitchen",
+            "pantry",
+            "bathroom"
+          ],
+          "rooms_on_floor_2": [],
+          "bedrooms": [
+            {
+              "room": "bedroom_1",
+              "residents": [
+                "p011_n01"
+              ],
+              "step_free": true,
+              "floor": 1
+            },
+            {
+              "room": "bedroom_2",
+              "residents": [
+                "p011_n02"
+              ],
+              "step_free": false,
+              "floor": 1
+            },
+            {
+              "room": "bedroom_3",
+              "residents": [
+                "p011_n03"
+              ],
+              "step_free": false,
+              "floor": 1
+            }
+          ]
+        },
+        {
+          "house_id": "H12",
+          "household_id": "household_p012",
+          "resident_count": 4,
+          "storeys": 1,
+          "rural_profile": "rural",
+          "construction_batch": 1,
+          "lot_id": "yozgand-08",
+          "lane_tg": "Кӯчаи обёрӣ",
+          "road_center_z_m": 0,
+          "lot_local_xz_m": [
+            111,
+            18.5
+          ],
+          "lot_size_m": [
+            21,
+            27
+          ],
+          "gate_local_xz_m": [
+            109,
+            5
+          ],
+          "house_local_xz_m": [
+            109.2,
+            24.2
+          ],
+          "entrance_faces_local_z": -1,
+          "approx_footprint_m": [
+            10.3,
+            9.6
+          ],
+          "existing_home_unchanged": {
+            "state": "awaiting_placement",
+            "plot_key": "p012"
+          },
+          "shape_label_tg": "Даромади аз паҳлӯ",
+          "facade_tg": "Даромади паҳлуӣ ва боми якнишеб",
+          "features_tg": [
+            "ҳавлии девордор",
+            "айвон",
+            "боғча ё полез",
+            "анбори хурд",
+            "ошхона",
+            "ҳаммом"
+          ],
+          "rooms_on_floor_1": [
+            "entry",
+            "living_guest_room",
+            "kitchen",
+            "pantry",
+            "bathroom"
+          ],
+          "rooms_on_floor_2": [],
+          "bedrooms": [
+            {
+              "room": "bedroom_1",
+              "residents": [
+                "p012_n01",
+                "p012_n02"
+              ],
+              "step_free": false,
+              "floor": 1
+            },
+            {
+              "room": "bedroom_2",
+              "residents": [
+                "p012_n03"
+              ],
+              "step_free": false,
+              "floor": 1
+            },
+            {
+              "room": "bedroom_3",
+              "residents": [
+                "p012_n04"
+              ],
+              "step_free": false,
+              "floor": 1
+            }
+          ]
+        },
+        {
+          "house_id": "H13",
+          "household_id": "household_p013",
+          "resident_count": 3,
+          "storeys": 1,
+          "rural_profile": "rural",
+          "construction_batch": 1,
+          "lot_id": "yozgand-09",
+          "lane_tg": "Роҳи боғ",
+          "road_center_z_m": 0,
+          "lot_local_xz_m": [
+            143.25,
+            -18.5
+          ],
+          "lot_size_m": [
+            21,
+            27
+          ],
+          "gate_local_xz_m": [
+            143.25,
+            -5
+          ],
+          "house_local_xz_m": [
+            145.05,
+            -24.1
+          ],
+          "entrance_faces_local_z": 1,
+          "approx_footprint_m": [
+            10.6,
+            9.8
+          ],
+          "existing_home_unchanged": {
+            "state": "awaiting_placement",
+            "plot_key": "p013"
+          },
+          "shape_label_tg": "Хонаи паймон бо гӯшаи дарс",
+          "facade_tg": "Се равзанаи росткунҷаи нобаробар",
+          "features_tg": [
+            "ҳавлии девордор",
+            "айвон",
+            "боғча ё полез",
+            "анбори хурд",
+            "ошхона",
+            "ҳаммом"
+          ],
+          "rooms_on_floor_1": [
+            "entry",
+            "living_guest_room",
+            "kitchen",
+            "pantry",
+            "bathroom"
+          ],
+          "rooms_on_floor_2": [],
+          "bedrooms": [
+            {
+              "room": "bedroom_1",
+              "residents": [
+                "p013_n01"
+              ],
+              "step_free": false,
+              "floor": 1
+            },
+            {
+              "room": "bedroom_2",
+              "residents": [
+                "p013_n02"
+              ],
+              "step_free": false,
+              "floor": 1
+            },
+            {
+              "room": "bedroom_3",
+              "residents": [
+                "p013_n03"
+              ],
+              "step_free": false,
+              "floor": 1
+            }
+          ]
+        },
+        {
+          "house_id": "H14",
+          "household_id": "household_p014",
+          "resident_count": 3,
+          "storeys": 1,
+          "rural_profile": "rural",
+          "construction_batch": 1,
+          "lot_id": "yozgand-10",
+          "lane_tg": "Кӯчаи обёрӣ",
+          "road_center_z_m": 0,
+          "lot_local_xz_m": [
+            140.75,
+            18.5
+          ],
+          "lot_size_m": [
+            21,
+            27
+          ],
+          "gate_local_xz_m": [
+            142.75,
+            5
+          ],
+          "house_local_xz_m": [
+            138.95,
+            23.7
+          ],
+          "entrance_faces_local_z": -1,
+          "approx_footprint_m": [
+            10.9,
+            10.6
+          ],
+          "existing_home_unchanged": {
+            "state": "awaiting_placement",
+            "plot_key": "p014"
+          },
+          "shape_label_tg": "Ошхонаи нимҷудо",
+          "facade_tg": "Айвони танг бо девори бодпаноҳ",
+          "features_tg": [
+            "ҳавлии девордор",
+            "айвон",
+            "боғча ё полез",
+            "анбори хурд",
+            "ошхона",
+            "ҳаммом"
+          ],
+          "rooms_on_floor_1": [
+            "entry",
+            "living_guest_room",
+            "kitchen",
+            "pantry",
+            "bathroom"
+          ],
+          "rooms_on_floor_2": [],
+          "bedrooms": [
+            {
+              "room": "bedroom_1",
+              "residents": [
+                "p014_n01"
+              ],
+              "step_free": false,
+              "floor": 1
+            },
+            {
+              "room": "bedroom_2",
+              "residents": [
+                "p014_n02"
+              ],
+              "step_free": false,
+              "floor": 1
+            },
+            {
+              "room": "bedroom_3",
+              "residents": [
+                "p014_n03"
+              ],
+              "step_free": false,
+              "floor": 1
+            }
+          ]
+        },
+        {
+          "house_id": "H15",
+          "household_id": "household_p015",
+          "resident_count": 3,
+          "storeys": 1,
+          "rural_profile": "rural",
+          "construction_batch": 1,
+          "lot_id": "yozgand-11",
+          "lane_tg": "Роҳи боғ",
+          "road_center_z_m": 78,
+          "lot_local_xz_m": [
+            23,
+            59.5
+          ],
+          "lot_size_m": [
+            21,
+            27
+          ],
+          "gate_local_xz_m": [
+            21,
+            73
+          ],
+          "house_local_xz_m": [
+            24.8,
+            54.4
+          ],
+          "entrance_faces_local_z": 1,
+          "approx_footprint_m": [
+            9.7,
+            10.8
+          ],
+          "existing_home_unchanged": {
+            "state": "awaiting_placement",
+            "plot_key": "p015"
+          },
+          "shape_label_tg": "Хонаи гирди ядро",
+          "facade_tg": "Фасади ором ва боми чорнишеб",
+          "features_tg": [
+            "ҳавлии девордор",
+            "айвон",
+            "боғча ё полез",
+            "анбори хурд",
+            "ошхона",
+            "ҳаммом"
+          ],
+          "rooms_on_floor_1": [
+            "entry",
+            "living_guest_room",
+            "kitchen",
+            "pantry",
+            "bathroom"
+          ],
+          "rooms_on_floor_2": [],
+          "bedrooms": [
+            {
+              "room": "bedroom_1",
+              "residents": [
+                "p015_n01"
+              ],
+              "step_free": true,
+              "floor": 1
+            },
+            {
+              "room": "bedroom_2",
+              "residents": [
+                "p015_n02"
+              ],
+              "step_free": false,
+              "floor": 1
+            },
+            {
+              "room": "bedroom_3",
+              "residents": [
+                "p015_n03"
+              ],
+              "step_free": false,
+              "floor": 1
+            }
+          ]
+        },
+        {
+          "house_id": "H16",
+          "household_id": "household_p016",
+          "resident_count": 5,
+          "storeys": 2,
+          "rural_profile": "prosperous_rural",
+          "construction_batch": 2,
+          "lot_id": "yozgand-12",
+          "lane_tg": "Кӯчаи обёрӣ",
+          "road_center_z_m": 78,
+          "lot_local_xz_m": [
+            24.25,
+            98.5
+          ],
+          "lot_size_m": [
+            25,
+            31
+          ],
+          "gate_local_xz_m": [
+            24.25,
+            83
+          ],
+          "house_local_xz_m": [
+            22.45,
+            105.3
+          ],
+          "entrance_faces_local_z": -1,
+          "approx_footprint_m": [
+            11.6,
+            11.4
+          ],
+          "existing_home_unchanged": {
+            "state": "awaiting_placement",
+            "plot_key": "p016"
+          },
+          "shape_label_tg": "Хонаи болдор",
+          "facade_tg": "Ду бол бо баландии яксон ва пештоқи марказӣ",
+          "features_tg": [
+            "ҳавлии калон",
+            "айвони сояафкан",
+            "боғча ё токзор",
+            "анбори асбоб",
+            "ҷойи мошин",
+            "ошхонаи тобистона",
+            "ҳаммоми ошёнаи якум",
+            "ҳоҷатхонаи иловагӣ дар боло"
+          ],
+          "rooms_on_floor_1": [
+            "entry",
+            "living_guest_room",
+            "kitchen",
+            "pantry",
+            "bathroom",
+            "stair",
+            "under_stair_storage"
+          ],
+          "rooms_on_floor_2": [
+            "landing",
+            "wc"
+          ],
+          "bedrooms": [
+            {
+              "room": "bedroom_1",
+              "residents": [
+                "p016_n01",
+                "p016_n02"
+              ],
+              "step_free": false,
+              "floor": 1
+            },
+            {
+              "room": "bedroom_2",
+              "residents": [
+                "p016_n03"
+              ],
+              "step_free": false,
+              "floor": 2
+            },
+            {
+              "room": "bedroom_3",
+              "residents": [
+                "p016_n04"
+              ],
+              "step_free": false,
+              "floor": 2
+            },
+            {
+              "room": "bedroom_4",
+              "residents": [
+                "p016_n05"
+              ],
+              "step_free": false,
+              "floor": 2
+            }
+          ]
+        },
+        {
+          "house_id": "H17",
+          "household_id": "household_p017",
+          "resident_count": 4,
+          "storeys": 1,
+          "rural_profile": "rural",
+          "construction_batch": 1,
+          "lot_id": "yozgand-13",
+          "lane_tg": "Роҳи боғ",
+          "road_center_z_m": 78,
+          "lot_local_xz_m": [
+            52.75,
+            59.5
+          ],
+          "lot_size_m": [
+            21,
+            27
+          ],
+          "gate_local_xz_m": [
+            54.75,
+            73
+          ],
+          "house_local_xz_m": [
+            54.55,
+            54.1
+          ],
+          "entrance_faces_local_z": 1,
+          "approx_footprint_m": [
+            10.3,
+            10.2
+          ],
+          "existing_home_unchanged": {
+            "state": "awaiting_placement",
+            "plot_key": "p017"
+          },
+          "shape_label_tg": "Хонаи паҳлуи айвони соя",
+          "facade_tg": "Айвони сояафкани кунҷӣ",
+          "features_tg": [
+            "ҳавлии девордор",
+            "айвон",
+            "боғча ё полез",
+            "анбори хурд",
+            "ошхона",
+            "ҳаммом"
+          ],
+          "rooms_on_floor_1": [
+            "entry",
+            "living_guest_room",
+            "kitchen",
+            "pantry",
+            "bathroom"
+          ],
+          "rooms_on_floor_2": [],
+          "bedrooms": [
+            {
+              "room": "bedroom_1",
+              "residents": [
+                "p017_n01",
+                "p017_n02"
+              ],
+              "step_free": false,
+              "floor": 1
+            },
+            {
+              "room": "bedroom_2",
+              "residents": [
+                "p017_n03"
+              ],
+              "step_free": false,
+              "floor": 1
+            },
+            {
+              "room": "bedroom_3",
+              "residents": [
+                "p017_n04"
+              ],
+              "step_free": false,
+              "floor": 1
+            }
+          ]
+        },
+        {
+          "house_id": "H18",
+          "household_id": "household_p018",
+          "resident_count": 6,
+          "storeys": 2,
+          "rural_profile": "prosperous_rural",
+          "construction_batch": 2,
+          "lot_id": "yozgand-14",
+          "lane_tg": "Кӯчаи обёрӣ",
+          "road_center_z_m": 78,
+          "lot_local_xz_m": [
+            54,
+            98.5
+          ],
+          "lot_size_m": [
+            25,
+            31
+          ],
+          "gate_local_xz_m": [
+            52,
+            83
+          ],
+          "house_local_xz_m": [
+            52.2,
+            104.5
+          ],
+          "entrance_faces_local_z": -1,
+          "approx_footprint_m": [
+            13.7,
+            13
+          ],
+          "existing_home_unchanged": {
+            "state": "awaiting_placement",
+            "plot_key": "p018"
+          },
+          "shape_label_tg": "Хонаи шашнафараи панҷхоб",
+          "facade_tg": "Ду ҳавлӣ: хизматӣ ва ором",
+          "features_tg": [
+            "ҳавлии калон",
+            "айвони сояафкан",
+            "боғча ё токзор",
+            "анбори асбоб",
+            "ҷойи мошин",
+            "ошхонаи тобистона",
+            "ҳаммоми ошёнаи якум",
+            "ҳоҷатхонаи иловагӣ дар боло"
+          ],
+          "rooms_on_floor_1": [
+            "entry",
+            "living_guest_room",
+            "kitchen",
+            "pantry",
+            "bathroom",
+            "stair",
+            "under_stair_storage"
+          ],
+          "rooms_on_floor_2": [
+            "landing",
+            "wc"
+          ],
+          "bedrooms": [
+            {
+              "room": "bedroom_1",
+              "residents": [
+                "p018_n01",
+                "p018_n02"
+              ],
+              "step_free": false,
+              "floor": 1
+            },
+            {
+              "room": "bedroom_2",
+              "residents": [
+                "p018_n03"
+              ],
+              "step_free": true,
+              "floor": 1
+            },
+            {
+              "room": "bedroom_3",
+              "residents": [
+                "p018_n04"
+              ],
+              "step_free": false,
+              "floor": 2
+            },
+            {
+              "room": "bedroom_4",
+              "residents": [
+                "p018_n05"
+              ],
+              "step_free": false,
+              "floor": 2
+            },
+            {
+              "room": "bedroom_5",
+              "residents": [
+                "p018_n06"
+              ],
+              "step_free": false,
+              "floor": 2
+            }
+          ]
+        },
+        {
+          "house_id": "H19",
+          "household_id": "household_p019",
+          "resident_count": 3,
+          "storeys": 1,
+          "rural_profile": "rural",
+          "construction_batch": 1,
+          "lot_id": "yozgand-15",
+          "lane_tg": "Роҳи боғ",
+          "road_center_z_m": 78,
+          "lot_local_xz_m": [
+            86.25,
+            59.5
+          ],
+          "lot_size_m": [
+            21,
+            27
+          ],
+          "gate_local_xz_m": [
+            86.25,
+            73
+          ],
+          "house_local_xz_m": [
+            88.05,
+            53.8
+          ],
+          "entrance_faces_local_z": 1,
+          "approx_footprint_m": [
+            10.9,
+            9.6
+          ],
+          "existing_home_unchanged": {
+            "state": "awaiting_placement",
+            "plot_key": "p019"
+          },
+          "shape_label_tg": "Хонаи меҳмонхонаи кӯтоҳ",
+          "facade_tg": "Айвони марказӣ бо равзанаи калони пеш",
+          "features_tg": [
+            "ҳавлии девордор",
+            "айвон",
+            "боғча ё полез",
+            "анбори хурд",
+            "ошхона",
+            "ҳаммом"
+          ],
+          "rooms_on_floor_1": [
+            "entry",
+            "living_guest_room",
+            "kitchen",
+            "pantry",
+            "bathroom"
+          ],
+          "rooms_on_floor_2": [],
+          "bedrooms": [
+            {
+              "room": "bedroom_1",
+              "residents": [
+                "p019_n01"
+              ],
+              "step_free": false,
+              "floor": 1
+            },
+            {
+              "room": "bedroom_2",
+              "residents": [
+                "p019_n02"
+              ],
+              "step_free": false,
+              "floor": 1
+            },
+            {
+              "room": "bedroom_3",
+              "residents": [
+                "p019_n03"
+              ],
+              "step_free": false,
+              "floor": 1
+            }
+          ]
+        },
+        {
+          "house_id": "H20",
+          "household_id": "household_p020",
+          "resident_count": 3,
+          "storeys": 1,
+          "rural_profile": "rural",
+          "construction_batch": 1,
+          "lot_id": "yozgand-16",
+          "lane_tg": "Кӯчаи обёрӣ",
+          "road_center_z_m": 78,
+          "lot_local_xz_m": [
+            83.75,
+            96.5
+          ],
+          "lot_size_m": [
+            21,
+            27
+          ],
+          "gate_local_xz_m": [
+            85.75,
+            83
+          ],
+          "house_local_xz_m": [
+            81.95,
+            102.1
+          ],
+          "entrance_faces_local_z": -1,
+          "approx_footprint_m": [
+            9.7,
+            9.8
+          ],
+          "existing_home_unchanged": {
+            "state": "awaiting_placement",
+            "plot_key": "p020"
+          },
+          "shape_label_tg": "Хонаи ошхонаи рӯ ба кӯча",
+          "facade_tg": "Равзанаи ошхона дар фасади пеш ва дари ҷудои ҳавлӣ",
+          "features_tg": [
+            "ҳавлии девордор",
+            "айвон",
+            "боғча ё полез",
+            "анбори хурд",
+            "ошхона",
+            "ҳаммом"
+          ],
+          "rooms_on_floor_1": [
+            "entry",
+            "living_guest_room",
+            "kitchen",
+            "pantry",
+            "bathroom"
+          ],
+          "rooms_on_floor_2": [],
+          "bedrooms": [
+            {
+              "room": "bedroom_1",
+              "residents": [
+                "p020_n01"
+              ],
+              "step_free": false,
+              "floor": 1
+            },
+            {
+              "room": "bedroom_2",
+              "residents": [
+                "p020_n02"
+              ],
+              "step_free": false,
+              "floor": 1
+            },
+            {
+              "room": "bedroom_3",
+              "residents": [
+                "p020_n03"
+              ],
+              "step_free": false,
+              "floor": 1
+            }
+          ]
+        },
+        {
+          "house_id": "H25",
+          "household_id": "household_p025",
+          "resident_count": 4,
+          "storeys": 2,
+          "rural_profile": "prosperous_rural",
+          "construction_batch": 2,
+          "lot_id": "yozgand-17",
+          "lane_tg": "Роҳи боғ",
+          "road_center_z_m": 78,
+          "lot_local_xz_m": [
+            116,
+            57.5
+          ],
+          "lot_size_m": [
+            25,
+            31
+          ],
+          "gate_local_xz_m": [
+            116,
+            73
+          ],
+          "house_local_xz_m": [
+            117.8,
+            51
+          ],
+          "entrance_faces_local_z": 1,
+          "approx_footprint_m": [
+            11.3,
+            12
+          ],
+          "existing_home_unchanged": {
+            "state": "awaiting_placement",
+            "plot_key": "p025"
+          },
+          "shape_label_tg": "Хонаи даромади каҷ",
+          "facade_tg": "Даромади диагоналӣ ва боми якпаҳлу",
+          "features_tg": [
+            "ҳавлии калон",
+            "айвони сояафкан",
+            "боғча ё токзор",
+            "анбори асбоб",
+            "ҷойи мошин",
+            "ошхонаи тобистона",
+            "ҳаммоми ошёнаи якум",
+            "ҳоҷатхонаи иловагӣ дар боло"
+          ],
+          "rooms_on_floor_1": [
+            "entry",
+            "living_guest_room",
+            "kitchen",
+            "pantry",
+            "bathroom",
+            "stair",
+            "under_stair_storage"
+          ],
+          "rooms_on_floor_2": [
+            "landing",
+            "wc"
+          ],
+          "bedrooms": [
+            {
+              "room": "bedroom_1",
+              "residents": [
+                "p025_n01"
+              ],
+              "step_free": false,
+              "floor": 1
+            },
+            {
+              "room": "bedroom_2",
+              "residents": [
+                "p025_n02"
+              ],
+              "step_free": false,
+              "floor": 2
+            },
+            {
+              "room": "bedroom_3",
+              "residents": [
+                "p025_n03"
+              ],
+              "step_free": false,
+              "floor": 2
+            },
+            {
+              "room": "bedroom_4",
+              "residents": [
+                "p025_n04"
+              ],
+              "step_free": false,
+              "floor": 2
+            }
+          ]
+        },
+        {
+          "house_id": "H32",
+          "household_id": "household_p032",
+          "resident_count": 5,
+          "storeys": 2,
+          "rural_profile": "prosperous_rural",
+          "construction_batch": 2,
+          "lot_id": "yozgand-18",
+          "lane_tg": "Кӯчаи обёрӣ",
+          "road_center_z_m": 78,
+          "lot_local_xz_m": [
+            117.25,
+            98.5
+          ],
+          "lot_size_m": [
+            25,
+            31
+          ],
+          "gate_local_xz_m": [
+            119.25,
+            83
+          ],
+          "house_local_xz_m": [
+            115.45,
+            105
+          ],
+          "entrance_faces_local_z": -1,
+          "approx_footprint_m": [
+            11.9,
+            12
+          ],
+          "existing_home_unchanged": {
+            "state": "awaiting_placement",
+            "plot_key": "p032"
+          },
+          "shape_label_tg": "Хонаи кӯдакон бо долони кӯтоҳ",
+          "facade_tg": "Хатти бом ду баландӣ, ҳуҷраи хониши равшан",
+          "features_tg": [
+            "ҳавлии калон",
+            "айвони сояафкан",
+            "боғча ё токзор",
+            "анбори асбоб",
+            "ҷойи мошин",
+            "ошхонаи тобистона",
+            "ҳаммоми ошёнаи якум",
+            "ҳоҷатхонаи иловагӣ дар боло"
+          ],
+          "rooms_on_floor_1": [
+            "entry",
+            "living_guest_room",
+            "kitchen",
+            "pantry",
+            "bathroom",
+            "stair",
+            "under_stair_storage"
+          ],
+          "rooms_on_floor_2": [
+            "landing",
+            "wc"
+          ],
+          "bedrooms": [
+            {
+              "room": "bedroom_1",
+              "residents": [
+                "p032_n01",
+                "p032_n02"
+              ],
+              "step_free": false,
+              "floor": 1
+            },
+            {
+              "room": "bedroom_2",
+              "residents": [
+                "p032_n03"
+              ],
+              "step_free": false,
+              "floor": 2
+            },
+            {
+              "room": "bedroom_3",
+              "residents": [
+                "p032_n04"
+              ],
+              "step_free": false,
+              "floor": 2
+            },
+            {
+              "room": "bedroom_4",
+              "residents": [
+                "p032_n05"
+              ],
+              "step_free": false,
+              "floor": 2
+            }
+          ]
+        },
+        {
+          "house_id": "H39",
+          "household_id": "household_p039",
+          "resident_count": 5,
+          "storeys": 2,
+          "rural_profile": "prosperous_rural",
+          "construction_batch": 2,
+          "lot_id": "yozgand-19",
+          "lane_tg": "Роҳи боғ",
+          "road_center_z_m": 78,
+          "lot_local_xz_m": [
+            145.75,
+            57.5
+          ],
+          "lot_size_m": [
+            25,
+            31
+          ],
+          "gate_local_xz_m": [
+            143.75,
+            73
+          ],
+          "house_local_xz_m": [
+            147.55,
+            51
+          ],
+          "entrance_faces_local_z": 1,
+          "approx_footprint_m": [
+            12.5,
+            12
+          ],
+          "existing_home_unchanged": {
+            "state": "awaiting_placement",
+            "plot_key": "p039"
+          },
+          "shape_label_tg": "Хонаи чор хоб бо як дари ҳавлӣ",
+          "facade_tg": "Айвони пӯшида ва коридори кӯтоҳи рӯшан",
+          "features_tg": [
+            "ҳавлии калон",
+            "айвони сояафкан",
+            "боғча ё токзор",
+            "анбори асбоб",
+            "ҷойи мошин",
+            "ошхонаи тобистона",
+            "ҳаммоми ошёнаи якум",
+            "ҳоҷатхонаи иловагӣ дар боло"
+          ],
+          "rooms_on_floor_1": [
+            "entry",
+            "living_guest_room",
+            "kitchen",
+            "pantry",
+            "bathroom",
+            "stair",
+            "under_stair_storage"
+          ],
+          "rooms_on_floor_2": [
+            "landing",
+            "wc"
+          ],
+          "bedrooms": [
+            {
+              "room": "bedroom_1",
+              "residents": [
+                "p039_n01",
+                "p039_n02"
+              ],
+              "step_free": false,
+              "floor": 1
+            },
+            {
+              "room": "bedroom_2",
+              "residents": [
+                "p039_n03"
+              ],
+              "step_free": true,
+              "floor": 1
+            },
+            {
+              "room": "bedroom_3",
+              "residents": [
+                "p039_n04"
+              ],
+              "step_free": false,
+              "floor": 2
+            },
+            {
+              "room": "bedroom_4",
+              "residents": [
+                "p039_n05"
+              ],
+              "step_free": false,
+              "floor": 2
+            }
+          ]
+        },
+        {
+          "house_id": "H40",
+          "household_id": "household_p040",
+          "resident_count": 4,
+          "storeys": 1,
+          "rural_profile": "rural",
+          "construction_batch": 1,
+          "lot_id": "yozgand-20",
+          "lane_tg": "Кӯчаи обёрӣ",
+          "road_center_z_m": 78,
+          "lot_local_xz_m": [
+            147,
+            96.5
+          ],
+          "lot_size_m": [
+            21,
+            27
+          ],
+          "gate_local_xz_m": [
+            147,
+            83
+          ],
+          "house_local_xz_m": [
+            145.2,
+            102.2
+          ],
+          "entrance_faces_local_z": -1,
+          "approx_footprint_m": [
+            9.7,
+            9.6
+          ],
+          "existing_home_unchanged": {
+            "state": "awaiting_placement",
+            "plot_key": "p040"
+          },
+          "shape_label_tg": "Хонаи рӯ ба саҳни оила",
+          "facade_tg": "Айвони охири фасад ва девори сояафкан",
+          "features_tg": [
+            "ҳавлии девордор",
+            "айвон",
+            "боғча ё полез",
+            "анбори хурд",
+            "ошхона",
+            "ҳаммом"
+          ],
+          "rooms_on_floor_1": [
+            "entry",
+            "living_guest_room",
+            "kitchen",
+            "pantry",
+            "bathroom"
+          ],
+          "rooms_on_floor_2": [],
+          "bedrooms": [
+            {
+              "room": "bedroom_1",
+              "residents": [
+                "p040_n01",
+                "p040_n02"
+              ],
+              "step_free": false,
+              "floor": 1
+            },
+            {
+              "room": "bedroom_2",
+              "residents": [
+                "p040_n03"
+              ],
+              "step_free": false,
+              "floor": 1
+            },
+            {
+              "room": "bedroom_3",
+              "residents": [
+                "p040_n04"
+              ],
+              "step_free": false,
+              "floor": 1
+            }
+          ]
+        }
+      ]
+    },
+    "debland": {
+      "label_tg": "Дебланд",
+      "arteries": [
+        0,
+        88
+      ],
+      "width_m": 5.5,
+      "residents": 78,
+      "one_storey": 14,
+      "two_storey": 6,
+      "plots": [
+        {
+          "house_id": "H04",
+          "household_id": "bog_family_01",
+          "resident_count": 4,
+          "storeys": 1,
+          "rural_profile": "rural",
+          "construction_batch": 1,
+          "lot_id": "debland-01",
+          "lane_tg": "Роҳи боғча",
+          "road_center_z_m": 0,
+          "lot_local_xz_m": [
+            16.75,
+            -18.25
+          ],
+          "lot_size_m": [
+            21,
+            27
+          ],
+          "gate_local_xz_m": [
+            16.75,
+            -4.75
+          ],
+          "house_local_xz_m": [
+            14.95,
+            -23.25
+          ],
+          "entrance_faces_local_z": 1,
+          "approx_footprint_m": [
+            10.9,
+            11
+          ],
+          "existing_home_unchanged": {
+            "state": "existing_home",
+            "home_id": "bog_home_01"
+          },
+          "shape_label_tg": "Ошхона бо анборча",
+          "facade_tg": "Пешайвони хиштӣ ва дари хизматии ҷудо",
+          "features_tg": [
+            "ҳавлии девордор",
+            "айвон",
+            "боғча ё полез",
+            "анбори хурд",
+            "ошхона",
+            "ҳаммом"
+          ],
+          "rooms_on_floor_1": [
+            "entry",
+            "living_guest_room",
+            "kitchen",
+            "pantry",
+            "bathroom"
+          ],
+          "rooms_on_floor_2": [],
+          "bedrooms": [
+            {
+              "room": "bedroom_1",
+              "residents": [
+                "bog_rustam",
+                "bog_mavluda"
+              ],
+              "step_free": false,
+              "floor": 1
+            },
+            {
+              "room": "bedroom_2",
+              "residents": [
+                "bog_family_01_n01"
+              ],
+              "step_free": false,
+              "floor": 1
+            },
+            {
+              "room": "bedroom_3",
+              "residents": [
+                "bog_family_01_n02"
+              ],
+              "step_free": false,
+              "floor": 1
+            }
+          ]
+        },
+        {
+          "house_id": "H06",
+          "household_id": "bog_family_03",
+          "resident_count": 3,
+          "storeys": 1,
+          "rural_profile": "rural",
+          "construction_batch": 1,
+          "lot_id": "debland-02",
+          "lane_tg": "Кӯчаи канорӣ",
+          "road_center_z_m": 0,
+          "lot_local_xz_m": [
+            18,
+            18.25
+          ],
+          "lot_size_m": [
+            21,
+            27
+          ],
+          "gate_local_xz_m": [
+            16,
+            4.75
+          ],
+          "house_local_xz_m": [
+            16.2,
+            24.2
+          ],
+          "entrance_faces_local_z": -1,
+          "approx_footprint_m": [
+            8.6,
+            9.1
+          ],
+          "existing_home_unchanged": {
+            "state": "existing_home",
+            "home_id": "bog_home_03"
+          },
+          "shape_label_tg": "Хонаи ду утоқи хоб",
+          "facade_tg": "Пештоқи хурд, ҷуфти равзанаҳо",
+          "features_tg": [
+            "ҳавлии девордор",
+            "айвон",
+            "боғча ё полез",
+            "анбори хурд",
+            "ошхона",
+            "ҳаммом"
+          ],
+          "rooms_on_floor_1": [
+            "entry",
+            "living_guest_room",
+            "kitchen",
+            "pantry",
+            "bathroom"
+          ],
+          "rooms_on_floor_2": [],
+          "bedrooms": [
+            {
+              "room": "bedroom_1",
+              "residents": [
+                "bog_aziz",
+                "bog_madina"
+              ],
+              "step_free": false,
+              "floor": 1
+            },
+            {
+              "room": "bedroom_2",
+              "residents": [
+                "bog_family_03_n01"
+              ],
+              "step_free": false,
+              "floor": 1
+            }
+          ]
+        },
+        {
+          "house_id": "H07",
+          "household_id": "cha_family_01",
+          "resident_count": 5,
+          "storeys": 2,
+          "rural_profile": "prosperous_rural",
+          "construction_batch": 2,
+          "lot_id": "debland-03",
+          "lane_tg": "Роҳи боғча",
+          "road_center_z_m": 0,
+          "lot_local_xz_m": [
+            50.25,
+            -20.25
+          ],
+          "lot_size_m": [
+            25,
+            31
+          ],
+          "gate_local_xz_m": [
+            50.25,
+            -4.75
+          ],
+          "house_local_xz_m": [
+            52.05,
+            -26.95
+          ],
+          "entrance_faces_local_z": 1,
+          "approx_footprint_m": [
+            11.9,
+            11.6
+          ],
+          "existing_home_unchanged": {
+            "state": "existing_home",
+            "home_id": "cha_home_01"
+          },
+          "shape_label_tg": "Хонаи дуканот",
+          "facade_tg": "Айвони L ва панҷараи кӯтоҳи ҳавлӣ",
+          "features_tg": [
+            "ҳавлии калон",
+            "айвони сояафкан",
+            "боғча ё токзор",
+            "анбори асбоб",
+            "ҷойи мошин",
+            "ошхонаи тобистона",
+            "ҳаммоми ошёнаи якум",
+            "ҳоҷатхонаи иловагӣ дар боло"
+          ],
+          "rooms_on_floor_1": [
+            "entry",
+            "living_guest_room",
+            "kitchen",
+            "pantry",
+            "bathroom",
+            "stair",
+            "under_stair_storage"
+          ],
+          "rooms_on_floor_2": [
+            "landing",
+            "wc"
+          ],
+          "bedrooms": [
+            {
+              "room": "bedroom_1",
+              "residents": [
+                "cha_somon",
+                "cha_nigina"
+              ],
+              "step_free": false,
+              "floor": 1
+            },
+            {
+              "room": "bedroom_2",
+              "residents": [
+                "cha_family_01_n01"
+              ],
+              "step_free": false,
+              "floor": 2
+            },
+            {
+              "room": "bedroom_3",
+              "residents": [
+                "cha_family_01_n02"
+              ],
+              "step_free": false,
+              "floor": 2
+            },
+            {
+              "room": "bedroom_4",
+              "residents": [
+                "cha_family_01_n03"
+              ],
+              "step_free": false,
+              "floor": 2
+            }
+          ]
+        },
+        {
+          "house_id": "H09",
+          "household_id": "cha_family_03",
+          "resident_count": 4,
+          "storeys": 1,
+          "rural_profile": "rural",
+          "construction_batch": 1,
+          "lot_id": "debland-04",
+          "lane_tg": "Кӯчаи канорӣ",
+          "road_center_z_m": 0,
+          "lot_local_xz_m": [
+            47.75,
+            18.25
+          ],
+          "lot_size_m": [
+            21,
+            27
+          ],
+          "gate_local_xz_m": [
+            45.75,
+            4.75
+          ],
+          "house_local_xz_m": [
+            49.55,
+            23.55
+          ],
+          "entrance_faces_local_z": -1,
+          "approx_footprint_m": [
+            10.9,
+            10.4
+          ],
+          "existing_home_unchanged": {
+            "state": "existing_home",
+            "home_id": "cha_home_03"
+          },
+          "shape_label_tg": "Равзанаи кунҷӣ",
+          "facade_tg": "Пештоқи чӯбин ва равзанаи кунҷ",
+          "features_tg": [
+            "ҳавлии девордор",
+            "айвон",
+            "боғча ё полез",
+            "анбори хурд",
+            "ошхона",
+            "ҳаммом"
+          ],
+          "rooms_on_floor_1": [
+            "entry",
+            "living_guest_room",
+            "kitchen",
+            "pantry",
+            "bathroom"
+          ],
+          "rooms_on_floor_2": [],
+          "bedrooms": [
+            {
+              "room": "bedroom_1",
+              "residents": [
+                "cha_jamshed",
+                "cha_firuza"
+              ],
+              "step_free": false,
+              "floor": 1
+            },
+            {
+              "room": "bedroom_2",
+              "residents": [
+                "cha_family_03_n01"
+              ],
+              "step_free": false,
+              "floor": 1
+            },
+            {
+              "room": "bedroom_3",
+              "residents": [
+                "cha_family_03_n02"
+              ],
+              "step_free": false,
+              "floor": 1
+            }
+          ]
+        },
+        {
+          "house_id": "H21",
+          "household_id": "household_p021",
+          "resident_count": 4,
+          "storeys": 1,
+          "rural_profile": "rural",
+          "construction_batch": 1,
+          "lot_id": "debland-05",
+          "lane_tg": "Роҳи боғча",
+          "road_center_z_m": 0,
+          "lot_local_xz_m": [
+            80,
+            -18.25
+          ],
+          "lot_size_m": [
+            21,
+            27
+          ],
+          "gate_local_xz_m": [
+            78,
+            -4.75
+          ],
+          "house_local_xz_m": [
+            81.8,
+            -23.45
+          ],
+          "entrance_faces_local_z": 1,
+          "approx_footprint_m": [
+            10,
+            10.6
+          ],
+          "existing_home_unchanged": {
+            "state": "existing_home",
+            "home_id": "bog_infill_01"
+          },
+          "shape_label_tg": "Хонаи айвони қафо",
+          "facade_tg": "Фасади паймон, дари васеи айвони ақиб",
+          "features_tg": [
+            "ҳавлии девордор",
+            "айвон",
+            "боғча ё полез",
+            "анбори хурд",
+            "ошхона",
+            "ҳаммом"
+          ],
+          "rooms_on_floor_1": [
+            "entry",
+            "living_guest_room",
+            "kitchen",
+            "pantry",
+            "bathroom"
+          ],
+          "rooms_on_floor_2": [],
+          "bedrooms": [
+            {
+              "room": "bedroom_1",
+              "residents": [
+                "p021_n01",
+                "p021_n02"
+              ],
+              "step_free": false,
+              "floor": 1
+            },
+            {
+              "room": "bedroom_2",
+              "residents": [
+                "p021_n03"
+              ],
+              "step_free": false,
+              "floor": 1
+            },
+            {
+              "room": "bedroom_3",
+              "residents": [
+                "p021_n04"
+              ],
+              "step_free": false,
+              "floor": 1
+            }
+          ]
+        },
+        {
+          "house_id": "H22",
+          "household_id": "household_p022",
+          "resident_count": 6,
+          "storeys": 2,
+          "rural_profile": "prosperous_rural",
+          "construction_batch": 2,
+          "lot_id": "debland-06",
+          "lane_tg": "Кӯчаи канорӣ",
+          "road_center_z_m": 0,
+          "lot_local_xz_m": [
+            81.25,
+            20.25
+          ],
+          "lot_size_m": [
+            25,
+            31
+          ],
+          "gate_local_xz_m": [
+            81.25,
+            4.75
+          ],
+          "house_local_xz_m": [
+            79.45,
+            26.35
+          ],
+          "entrance_faces_local_z": -1,
+          "approx_footprint_m": [
+            13.4,
+            12.8
+          ],
+          "existing_home_unchanged": {
+            "state": "existing_home",
+            "home_id": "bog_infill_02"
+          },
+          "shape_label_tg": "Хонаи ду ҳавлии кӯтоҳ",
+          "facade_tg": "Пешайвон ва ҳавличаи рӯшноӣ",
+          "features_tg": [
+            "ҳавлии калон",
+            "айвони сояафкан",
+            "боғча ё токзор",
+            "анбори асбоб",
+            "ҷойи мошин",
+            "ошхонаи тобистона",
+            "ҳаммоми ошёнаи якум",
+            "ҳоҷатхонаи иловагӣ дар боло"
+          ],
+          "rooms_on_floor_1": [
+            "entry",
+            "living_guest_room",
+            "kitchen",
+            "pantry",
+            "bathroom",
+            "stair",
+            "under_stair_storage"
+          ],
+          "rooms_on_floor_2": [
+            "landing",
+            "wc"
+          ],
+          "bedrooms": [
+            {
+              "room": "bedroom_1",
+              "residents": [
+                "p022_n01",
+                "p022_n02"
+              ],
+              "step_free": false,
+              "floor": 1
+            },
+            {
+              "room": "bedroom_2",
+              "residents": [
+                "p022_n03"
+              ],
+              "step_free": true,
+              "floor": 1
+            },
+            {
+              "room": "bedroom_3",
+              "residents": [
+                "p022_n04"
+              ],
+              "step_free": false,
+              "floor": 2
+            },
+            {
+              "room": "bedroom_4",
+              "residents": [
+                "p022_n05"
+              ],
+              "step_free": false,
+              "floor": 2
+            },
+            {
+              "room": "bedroom_5",
+              "residents": [
+                "p022_n06"
+              ],
+              "step_free": false,
+              "floor": 2
+            }
+          ]
+        },
+        {
+          "house_id": "H23",
+          "household_id": "household_p023",
+          "resident_count": 3,
+          "storeys": 1,
+          "rural_profile": "rural",
+          "construction_batch": 1,
+          "lot_id": "debland-07",
+          "lane_tg": "Роҳи боғча",
+          "road_center_z_m": 0,
+          "lot_local_xz_m": [
+            109.75,
+            -18.25
+          ],
+          "lot_size_m": [
+            21,
+            27
+          ],
+          "gate_local_xz_m": [
+            111.75,
+            -4.75
+          ],
+          "house_local_xz_m": [
+            111.55,
+            -23.55
+          ],
+          "entrance_faces_local_z": 1,
+          "approx_footprint_m": [
+            10.6,
+            10.4
+          ],
+          "existing_home_unchanged": {
+            "state": "existing_home",
+            "home_id": "bog_infill_03"
+          },
+          "shape_label_tg": "Хонаи бо долони рӯшан",
+          "facade_tg": "Айвони паст ва равзанаи болои долон",
+          "features_tg": [
+            "ҳавлии девордор",
+            "айвон",
+            "боғча ё полез",
+            "анбори хурд",
+            "ошхона",
+            "ҳаммом"
+          ],
+          "rooms_on_floor_1": [
+            "entry",
+            "living_guest_room",
+            "kitchen",
+            "pantry",
+            "bathroom"
+          ],
+          "rooms_on_floor_2": [],
+          "bedrooms": [
+            {
+              "room": "bedroom_1",
+              "residents": [
+                "p023_n01"
+              ],
+              "step_free": true,
+              "floor": 1
+            },
+            {
+              "room": "bedroom_2",
+              "residents": [
+                "p023_n02"
+              ],
+              "step_free": false,
+              "floor": 1
+            },
+            {
+              "room": "bedroom_3",
+              "residents": [
+                "p023_n03"
+              ],
+              "step_free": false,
+              "floor": 1
+            }
+          ]
+        },
+        {
+          "house_id": "H24",
+          "household_id": "household_p024",
+          "resident_count": 4,
+          "storeys": 1,
+          "rural_profile": "rural",
+          "construction_batch": 1,
+          "lot_id": "debland-08",
+          "lane_tg": "Кӯчаи канорӣ",
+          "road_center_z_m": 0,
+          "lot_local_xz_m": [
+            111,
+            18.25
+          ],
+          "lot_size_m": [
+            21,
+            27
+          ],
+          "gate_local_xz_m": [
+            109,
+            4.75
+          ],
+          "house_local_xz_m": [
+            109.2,
+            23.65
+          ],
+          "entrance_faces_local_z": -1,
+          "approx_footprint_m": [
+            10.9,
+            10.2
+          ],
+          "existing_home_unchanged": {
+            "state": "awaiting_placement",
+            "plot_key": "p024"
+          },
+          "shape_label_tg": "Хонаи меҳмонхона аз пеш",
+          "facade_tg": "Пешайвони ду сутун ва боми танаффусдор",
+          "features_tg": [
+            "ҳавлии девордор",
+            "айвон",
+            "боғча ё полез",
+            "анбори хурд",
+            "ошхона",
+            "ҳаммом"
+          ],
+          "rooms_on_floor_1": [
+            "entry",
+            "living_guest_room",
+            "kitchen",
+            "pantry",
+            "bathroom"
+          ],
+          "rooms_on_floor_2": [],
+          "bedrooms": [
+            {
+              "room": "bedroom_1",
+              "residents": [
+                "p024_n01",
+                "p024_n02"
+              ],
+              "step_free": false,
+              "floor": 1
+            },
+            {
+              "room": "bedroom_2",
+              "residents": [
+                "p024_n03"
+              ],
+              "step_free": false,
+              "floor": 1
+            },
+            {
+              "room": "bedroom_3",
+              "residents": [
+                "p024_n04"
+              ],
+              "step_free": false,
+              "floor": 1
+            }
+          ]
+        },
+        {
+          "house_id": "H26",
+          "household_id": "household_p026",
+          "resident_count": 4,
+          "storeys": 1,
+          "rural_profile": "rural",
+          "construction_batch": 1,
+          "lot_id": "debland-09",
+          "lane_tg": "Роҳи боғча",
+          "road_center_z_m": 0,
+          "lot_local_xz_m": [
+            143.25,
+            -18.25
+          ],
+          "lot_size_m": [
+            21,
+            27
+          ],
+          "gate_local_xz_m": [
+            145.25,
+            -4.75
+          ],
+          "house_local_xz_m": [
+            141.45,
+            -23.95
+          ],
+          "entrance_faces_local_z": 1,
+          "approx_footprint_m": [
+            10,
+            9.6
+          ],
+          "existing_home_unchanged": {
+            "state": "awaiting_placement",
+            "plot_key": "p026"
+          },
+          "shape_label_tg": "Хонаи равзанаи баланди ошхона",
+          "facade_tg": "Боми паст ва равзанаи болои пешхона",
+          "features_tg": [
+            "ҳавлии девордор",
+            "айвон",
+            "боғча ё полез",
+            "анбори хурд",
+            "ошхона",
+            "ҳаммом"
+          ],
+          "rooms_on_floor_1": [
+            "entry",
+            "living_guest_room",
+            "kitchen",
+            "pantry",
+            "bathroom"
+          ],
+          "rooms_on_floor_2": [],
+          "bedrooms": [
+            {
+              "room": "bedroom_1",
+              "residents": [
+                "p026_n01",
+                "p026_n02"
+              ],
+              "step_free": false,
+              "floor": 1
+            },
+            {
+              "room": "bedroom_2",
+              "residents": [
+                "p026_n03"
+              ],
+              "step_free": false,
+              "floor": 1
+            },
+            {
+              "room": "bedroom_3",
+              "residents": [
+                "p026_n04"
+              ],
+              "step_free": false,
+              "floor": 1
+            }
+          ]
+        },
+        {
+          "house_id": "H27",
+          "household_id": "household_p027",
+          "resident_count": 4,
+          "storeys": 2,
+          "rural_profile": "prosperous_rural",
+          "construction_batch": 2,
+          "lot_id": "debland-10",
+          "lane_tg": "Кӯчаи канорӣ",
+          "road_center_z_m": 0,
+          "lot_local_xz_m": [
+            140.75,
+            20.25
+          ],
+          "lot_size_m": [
+            25,
+            31
+          ],
+          "gate_local_xz_m": [
+            138.75,
+            4.75
+          ],
+          "house_local_xz_m": [
+            142.55,
+            27.35
+          ],
+          "entrance_faces_local_z": -1,
+          "approx_footprint_m": [
+            11.9,
+            10.8
+          ],
+          "existing_home_unchanged": {
+            "state": "awaiting_placement",
+            "plot_key": "p027"
+          },
+          "shape_label_tg": "Хонаи чор хоби ҷудо",
+          "facade_tg": "Пешайвони нобаробар ва девори нимпӯш",
+          "features_tg": [
+            "ҳавлии калон",
+            "айвони сояафкан",
+            "боғча ё токзор",
+            "анбори асбоб",
+            "ҷойи мошин",
+            "ошхонаи тобистона",
+            "ҳаммоми ошёнаи якум",
+            "ҳоҷатхонаи иловагӣ дар боло"
+          ],
+          "rooms_on_floor_1": [
+            "entry",
+            "living_guest_room",
+            "kitchen",
+            "pantry",
+            "bathroom",
+            "stair",
+            "under_stair_storage"
+          ],
+          "rooms_on_floor_2": [
+            "landing",
+            "wc"
+          ],
+          "bedrooms": [
+            {
+              "room": "bedroom_1",
+              "residents": [
+                "p027_n01"
+              ],
+              "step_free": false,
+              "floor": 1
+            },
+            {
+              "room": "bedroom_2",
+              "residents": [
+                "p027_n02"
+              ],
+              "step_free": false,
+              "floor": 2
+            },
+            {
+              "room": "bedroom_3",
+              "residents": [
+                "p027_n03"
+              ],
+              "step_free": false,
+              "floor": 2
+            },
+            {
+              "room": "bedroom_4",
+              "residents": [
+                "p027_n04"
+              ],
+              "step_free": false,
+              "floor": 2
+            }
+          ]
+        },
+        {
+          "house_id": "H28",
+          "household_id": "household_p028",
+          "resident_count": 3,
+          "storeys": 1,
+          "rural_profile": "rural",
+          "construction_batch": 1,
+          "lot_id": "debland-11",
+          "lane_tg": "Роҳи боғча",
+          "road_center_z_m": 88,
+          "lot_local_xz_m": [
+            23,
+            69.75
+          ],
+          "lot_size_m": [
+            21,
+            27
+          ],
+          "gate_local_xz_m": [
+            23,
+            83.25
+          ],
+          "house_local_xz_m": [
+            21.2,
+            64.15
+          ],
+          "entrance_faces_local_z": 1,
+          "approx_footprint_m": [
+            9.2,
+            9.8
+          ],
+          "existing_home_unchanged": {
+            "state": "awaiting_placement",
+            "plot_key": "p028"
+          },
+          "shape_label_tg": "Хонаи П-шакли хурд",
+          "facade_tg": "Пешайвони дарунрафта",
+          "features_tg": [
+            "ҳавлии девордор",
+            "айвон",
+            "боғча ё полез",
+            "анбори хурд",
+            "ошхона",
+            "ҳаммом"
+          ],
+          "rooms_on_floor_1": [
+            "entry",
+            "living_guest_room",
+            "kitchen",
+            "pantry",
+            "bathroom"
+          ],
+          "rooms_on_floor_2": [],
+          "bedrooms": [
+            {
+              "room": "bedroom_1",
+              "residents": [
+                "p028_n01",
+                "p028_n02"
+              ],
+              "step_free": false,
+              "floor": 1
+            },
+            {
+              "room": "bedroom_2",
+              "residents": [
+                "p028_n03"
+              ],
+              "step_free": false,
+              "floor": 1
+            }
+          ]
+        },
+        {
+          "house_id": "H29",
+          "household_id": "household_p029",
+          "resident_count": 3,
+          "storeys": 1,
+          "rural_profile": "rural",
+          "construction_batch": 1,
+          "lot_id": "debland-12",
+          "lane_tg": "Кӯчаи канорӣ",
+          "road_center_z_m": 88,
+          "lot_local_xz_m": [
+            24.25,
+            106.25
+          ],
+          "lot_size_m": [
+            21,
+            27
+          ],
+          "gate_local_xz_m": [
+            26.25,
+            92.75
+          ],
+          "house_local_xz_m": [
+            26.05,
+            111.35
+          ],
+          "entrance_faces_local_z": -1,
+          "approx_footprint_m": [
+            10.9,
+            10.8
+          ],
+          "existing_home_unchanged": {
+            "state": "awaiting_placement",
+            "plot_key": "p029"
+          },
+          "shape_label_tg": "Ҳавлии дастрас",
+          "facade_tg": "Айвони ҳамсатҳ ва сипари офтоб",
+          "features_tg": [
+            "ҳавлии девордор",
+            "айвон",
+            "боғча ё полез",
+            "анбори хурд",
+            "ошхона",
+            "ҳаммом"
+          ],
+          "rooms_on_floor_1": [
+            "entry",
+            "living_guest_room",
+            "kitchen",
+            "pantry",
+            "bathroom"
+          ],
+          "rooms_on_floor_2": [],
+          "bedrooms": [
+            {
+              "room": "bedroom_1",
+              "residents": [
+                "p029_n01"
+              ],
+              "step_free": true,
+              "floor": 1
+            },
+            {
+              "room": "bedroom_2",
+              "residents": [
+                "p029_n02"
+              ],
+              "step_free": false,
+              "floor": 1
+            },
+            {
+              "room": "bedroom_3",
+              "residents": [
+                "p029_n03"
+              ],
+              "step_free": false,
+              "floor": 1
+            }
+          ]
+        },
+        {
+          "house_id": "H30",
+          "household_id": "household_p030",
+          "resident_count": 4,
+          "storeys": 1,
+          "rural_profile": "rural",
+          "construction_batch": 1,
+          "lot_id": "debland-13",
+          "lane_tg": "Роҳи боғча",
+          "road_center_z_m": 88,
+          "lot_local_xz_m": [
+            52.75,
+            69.75
+          ],
+          "lot_size_m": [
+            21,
+            27
+          ],
+          "gate_local_xz_m": [
+            50.75,
+            83.25
+          ],
+          "house_local_xz_m": [
+            50.95,
+            64.45
+          ],
+          "entrance_faces_local_z": 1,
+          "approx_footprint_m": [
+            9.7,
+            10.4
+          ],
+          "existing_home_unchanged": {
+            "state": "awaiting_placement",
+            "plot_key": "p030"
+          },
+          "shape_label_tg": "Хонаи равзанаҳои дутарафа",
+          "facade_tg": "Ду пештоқи нобаробар ва равзанаи калони меҳмонхона",
+          "features_tg": [
+            "ҳавлии девордор",
+            "айвон",
+            "боғча ё полез",
+            "анбори хурд",
+            "ошхона",
+            "ҳаммом"
+          ],
+          "rooms_on_floor_1": [
+            "entry",
+            "living_guest_room",
+            "kitchen",
+            "pantry",
+            "bathroom"
+          ],
+          "rooms_on_floor_2": [],
+          "bedrooms": [
+            {
+              "room": "bedroom_1",
+              "residents": [
+                "p030_n01",
+                "p030_n02"
+              ],
+              "step_free": false,
+              "floor": 1
+            },
+            {
+              "room": "bedroom_2",
+              "residents": [
+                "p030_n03"
+              ],
+              "step_free": false,
+              "floor": 1
+            },
+            {
+              "room": "bedroom_3",
+              "residents": [
+                "p030_n04"
+              ],
+              "step_free": false,
+              "floor": 1
+            }
+          ]
+        },
+        {
+          "house_id": "H31",
+          "household_id": "household_p031",
+          "resident_count": 5,
+          "storeys": 2,
+          "rural_profile": "prosperous_rural",
+          "construction_batch": 2,
+          "lot_id": "debland-14",
+          "lane_tg": "Кӯчаи канорӣ",
+          "road_center_z_m": 88,
+          "lot_local_xz_m": [
+            54,
+            108.25
+          ],
+          "lot_size_m": [
+            25,
+            31
+          ],
+          "gate_local_xz_m": [
+            54,
+            92.75
+          ],
+          "house_local_xz_m": [
+            55.8,
+            115.15
+          ],
+          "entrance_faces_local_z": -1,
+          "approx_footprint_m": [
+            11.6,
+            11.2
+          ],
+          "existing_home_unchanged": {
+            "state": "awaiting_placement",
+            "plot_key": "p031"
+          },
+          "shape_label_tg": "Хонаи чор хоб бо каноти пирон",
+          "facade_tg": "Боми чорнишеби баромада ва айвони нимпӯш",
+          "features_tg": [
+            "ҳавлии калон",
+            "айвони сояафкан",
+            "боғча ё токзор",
+            "анбори асбоб",
+            "ҷойи мошин",
+            "ошхонаи тобистона",
+            "ҳаммоми ошёнаи якум",
+            "ҳоҷатхонаи иловагӣ дар боло"
+          ],
+          "rooms_on_floor_1": [
+            "entry",
+            "living_guest_room",
+            "kitchen",
+            "pantry",
+            "bathroom",
+            "stair",
+            "under_stair_storage"
+          ],
+          "rooms_on_floor_2": [
+            "landing",
+            "wc"
+          ],
+          "bedrooms": [
+            {
+              "room": "bedroom_1",
+              "residents": [
+                "p031_n01",
+                "p031_n02"
+              ],
+              "step_free": false,
+              "floor": 1
+            },
+            {
+              "room": "bedroom_2",
+              "residents": [
+                "p031_n03"
+              ],
+              "step_free": true,
+              "floor": 1
+            },
+            {
+              "room": "bedroom_3",
+              "residents": [
+                "p031_n04"
+              ],
+              "step_free": false,
+              "floor": 2
+            },
+            {
+              "room": "bedroom_4",
+              "residents": [
+                "p031_n05"
+              ],
+              "step_free": false,
+              "floor": 2
+            }
+          ]
+        },
+        {
+          "house_id": "H33",
+          "household_id": "household_p033",
+          "resident_count": 3,
+          "storeys": 1,
+          "rural_profile": "rural",
+          "construction_batch": 1,
+          "lot_id": "debland-15",
+          "lane_tg": "Роҳи боғча",
+          "road_center_z_m": 88,
+          "lot_local_xz_m": [
+            86.25,
+            69.75
+          ],
+          "lot_size_m": [
+            21,
+            27
+          ],
+          "gate_local_xz_m": [
+            84.25,
+            83.25
+          ],
+          "house_local_xz_m": [
+            88.05,
+            64.05
+          ],
+          "entrance_faces_local_z": 1,
+          "approx_footprint_m": [
+            10.6,
+            9.6
+          ],
+          "existing_home_unchanged": {
+            "state": "awaiting_placement",
+            "plot_key": "p033"
+          },
+          "shape_label_tg": "Хонаи даромади дугона",
+          "facade_tg": "Айвони вурудии пӯшида ва дари ҳавлӣ",
+          "features_tg": [
+            "ҳавлии девордор",
+            "айвон",
+            "боғча ё полез",
+            "анбори хурд",
+            "ошхона",
+            "ҳаммом"
+          ],
+          "rooms_on_floor_1": [
+            "entry",
+            "living_guest_room",
+            "kitchen",
+            "pantry",
+            "bathroom"
+          ],
+          "rooms_on_floor_2": [],
+          "bedrooms": [
+            {
+              "room": "bedroom_1",
+              "residents": [
+                "p033_n01"
+              ],
+              "step_free": true,
+              "floor": 1
+            },
+            {
+              "room": "bedroom_2",
+              "residents": [
+                "p033_n02"
+              ],
+              "step_free": false,
+              "floor": 1
+            },
+            {
+              "room": "bedroom_3",
+              "residents": [
+                "p033_n03"
+              ],
+              "step_free": false,
+              "floor": 1
+            }
+          ]
+        },
+        {
+          "house_id": "H34",
+          "household_id": "household_p034",
+          "resident_count": 3,
+          "storeys": 1,
+          "rural_profile": "rural",
+          "construction_batch": 1,
+          "lot_id": "debland-16",
+          "lane_tg": "Кӯчаи канорӣ",
+          "road_center_z_m": 88,
+          "lot_local_xz_m": [
+            83.75,
+            106.25
+          ],
+          "lot_size_m": [
+            21,
+            27
+          ],
+          "gate_local_xz_m": [
+            83.75,
+            92.75
+          ],
+          "house_local_xz_m": [
+            81.95,
+            111.85
+          ],
+          "entrance_faces_local_z": -1,
+          "approx_footprint_m": [
+            10.9,
+            9.8
+          ],
+          "existing_home_unchanged": {
+            "state": "awaiting_placement",
+            "plot_key": "p034"
+          },
+          "shape_label_tg": "Хонаи хоби ақиб",
+          "facade_tg": "Боми бо баромади қафо ва равзанаи баланди долон",
+          "features_tg": [
+            "ҳавлии девордор",
+            "айвон",
+            "боғча ё полез",
+            "анбори хурд",
+            "ошхона",
+            "ҳаммом"
+          ],
+          "rooms_on_floor_1": [
+            "entry",
+            "living_guest_room",
+            "kitchen",
+            "pantry",
+            "bathroom"
+          ],
+          "rooms_on_floor_2": [],
+          "bedrooms": [
+            {
+              "room": "bedroom_1",
+              "residents": [
+                "p034_n01"
+              ],
+              "step_free": false,
+              "floor": 1
+            },
+            {
+              "room": "bedroom_2",
+              "residents": [
+                "p034_n02"
+              ],
+              "step_free": false,
+              "floor": 1
+            },
+            {
+              "room": "bedroom_3",
+              "residents": [
+                "p034_n03"
+              ],
+              "step_free": false,
+              "floor": 1
+            }
+          ]
+        },
+        {
+          "house_id": "H35",
+          "household_id": "household_p035",
+          "resident_count": 4,
+          "storeys": 2,
+          "rural_profile": "prosperous_rural",
+          "construction_batch": 2,
+          "lot_id": "debland-17",
+          "lane_tg": "Роҳи боғча",
+          "road_center_z_m": 88,
+          "lot_local_xz_m": [
+            116,
+            67.75
+          ],
+          "lot_size_m": [
+            25,
+            31
+          ],
+          "gate_local_xz_m": [
+            118,
+            83.25
+          ],
+          "house_local_xz_m": [
+            117.8,
+            61.05
+          ],
+          "entrance_faces_local_z": 1,
+          "approx_footprint_m": [
+            11.3,
+            11.6
+          ],
+          "existing_home_unchanged": {
+            "state": "awaiting_placement",
+            "plot_key": "p035"
+          },
+          "shape_label_tg": "Хонаи чор хоби мустақил",
+          "facade_tg": "Боми зинадор бо пешхона ва каноти ором",
+          "features_tg": [
+            "ҳавлии калон",
+            "айвони сояафкан",
+            "боғча ё токзор",
+            "анбори асбоб",
+            "ҷойи мошин",
+            "ошхонаи тобистона",
+            "ҳаммоми ошёнаи якум",
+            "ҳоҷатхонаи иловагӣ дар боло"
+          ],
+          "rooms_on_floor_1": [
+            "entry",
+            "living_guest_room",
+            "kitchen",
+            "pantry",
+            "bathroom",
+            "stair",
+            "under_stair_storage"
+          ],
+          "rooms_on_floor_2": [
+            "landing",
+            "wc"
+          ],
+          "bedrooms": [
+            {
+              "room": "bedroom_1",
+              "residents": [
+                "p035_n01"
+              ],
+              "step_free": false,
+              "floor": 1
+            },
+            {
+              "room": "bedroom_2",
+              "residents": [
+                "p035_n02"
+              ],
+              "step_free": false,
+              "floor": 2
+            },
+            {
+              "room": "bedroom_3",
+              "residents": [
+                "p035_n03"
+              ],
+              "step_free": false,
+              "floor": 2
+            },
+            {
+              "room": "bedroom_4",
+              "residents": [
+                "p035_n04"
+              ],
+              "step_free": false,
+              "floor": 2
+            }
+          ]
+        },
+        {
+          "house_id": "H36",
+          "household_id": "household_p036",
+          "resident_count": 4,
+          "storeys": 1,
+          "rural_profile": "rural",
+          "construction_batch": 1,
+          "lot_id": "debland-18",
+          "lane_tg": "Кӯчаи канорӣ",
+          "road_center_z_m": 88,
+          "lot_local_xz_m": [
+            117.25,
+            106.25
+          ],
+          "lot_size_m": [
+            21,
+            27
+          ],
+          "gate_local_xz_m": [
+            115.25,
+            92.75
+          ],
+          "house_local_xz_m": [
+            115.45,
+            111.35
+          ],
+          "entrance_faces_local_z": -1,
+          "approx_footprint_m": [
+            10,
+            10.8
+          ],
+          "existing_home_unchanged": {
+            "state": "awaiting_placement",
+            "plot_key": "p036"
+          },
+          "shape_label_tg": "Хонаи айвони холӣ дар миён",
+          "facade_tg": "Фасади дарунрафта ва тирезаҳои нобаробар",
+          "features_tg": [
+            "ҳавлии девордор",
+            "айвон",
+            "боғча ё полез",
+            "анбори хурд",
+            "ошхона",
+            "ҳаммом"
+          ],
+          "rooms_on_floor_1": [
+            "entry",
+            "living_guest_room",
+            "kitchen",
+            "pantry",
+            "bathroom"
+          ],
+          "rooms_on_floor_2": [],
+          "bedrooms": [
+            {
+              "room": "bedroom_1",
+              "residents": [
+                "p036_n01",
+                "p036_n02"
+              ],
+              "step_free": false,
+              "floor": 1
+            },
+            {
+              "room": "bedroom_2",
+              "residents": [
+                "p036_n03"
+              ],
+              "step_free": false,
+              "floor": 1
+            },
+            {
+              "room": "bedroom_3",
+              "residents": [
+                "p036_n04"
+              ],
+              "step_free": false,
+              "floor": 1
+            }
+          ]
+        },
+        {
+          "house_id": "H37",
+          "household_id": "household_p037",
+          "resident_count": 3,
+          "storeys": 1,
+          "rural_profile": "rural",
+          "construction_batch": 1,
+          "lot_id": "debland-19",
+          "lane_tg": "Роҳи боғча",
+          "road_center_z_m": 88,
+          "lot_local_xz_m": [
+            145.75,
+            69.75
+          ],
+          "lot_size_m": [
+            21,
+            27
+          ],
+          "gate_local_xz_m": [
+            145.75,
+            83.25
+          ],
+          "house_local_xz_m": [
+            147.55,
+            64.45
+          ],
+          "entrance_faces_local_z": 1,
+          "approx_footprint_m": [
+            10.3,
+            10.4
+          ],
+          "existing_home_unchanged": {
+            "state": "awaiting_placement",
+            "plot_key": "p037"
+          },
+          "shape_label_tg": "Хонаи се хоб бо ошхонаи гарм",
+          "facade_tg": "Дари ҳамсатҳ ва пештоқи муҳофиз аз борон",
+          "features_tg": [
+            "ҳавлии девордор",
+            "айвон",
+            "боғча ё полез",
+            "анбори хурд",
+            "ошхона",
+            "ҳаммом"
+          ],
+          "rooms_on_floor_1": [
+            "entry",
+            "living_guest_room",
+            "kitchen",
+            "pantry",
+            "bathroom"
+          ],
+          "rooms_on_floor_2": [],
+          "bedrooms": [
+            {
+              "room": "bedroom_1",
+              "residents": [
+                "p037_n01"
+              ],
+              "step_free": true,
+              "floor": 1
+            },
+            {
+              "room": "bedroom_2",
+              "residents": [
+                "p037_n02"
+              ],
+              "step_free": false,
+              "floor": 1
+            },
+            {
+              "room": "bedroom_3",
+              "residents": [
+                "p037_n03"
+              ],
+              "step_free": false,
+              "floor": 1
+            }
+          ]
+        },
+        {
+          "house_id": "H38",
+          "household_id": "household_p038",
+          "resident_count": 5,
+          "storeys": 2,
+          "rural_profile": "prosperous_rural",
+          "construction_batch": 2,
+          "lot_id": "debland-20",
+          "lane_tg": "Кӯчаи канорӣ",
+          "road_center_z_m": 88,
+          "lot_local_xz_m": [
+            147,
+            108.25
+          ],
+          "lot_size_m": [
+            25,
+            31
+          ],
+          "gate_local_xz_m": [
+            149,
+            92.75
+          ],
+          "house_local_xz_m": [
+            145.2,
+            115.15
+          ],
+          "entrance_faces_local_z": -1,
+          "approx_footprint_m": [
+            12.2,
+            11.2
+          ],
+          "existing_home_unchanged": {
+            "state": "awaiting_placement",
+            "plot_key": "p038"
+          },
+          "shape_label_tg": "Хонаи чор хоби канорӣ",
+          "facade_tg": "Айвони дуқисм ва боми дунишеби паҳн",
+          "features_tg": [
+            "ҳавлии калон",
+            "айвони сояафкан",
+            "боғча ё токзор",
+            "анбори асбоб",
+            "ҷойи мошин",
+            "ошхонаи тобистона",
+            "ҳаммоми ошёнаи якум",
+            "ҳоҷатхонаи иловагӣ дар боло"
+          ],
+          "rooms_on_floor_1": [
+            "entry",
+            "living_guest_room",
+            "kitchen",
+            "pantry",
+            "bathroom",
+            "stair",
+            "under_stair_storage"
+          ],
+          "rooms_on_floor_2": [
+            "landing",
+            "wc"
+          ],
+          "bedrooms": [
+            {
+              "room": "bedroom_1",
+              "residents": [
+                "p038_n01",
+                "p038_n02"
+              ],
+              "step_free": false,
+              "floor": 1
+            },
+            {
+              "room": "bedroom_2",
+              "residents": [
+                "p038_n03"
+              ],
+              "step_free": false,
+              "floor": 2
+            },
+            {
+              "room": "bedroom_3",
+              "residents": [
+                "p038_n04"
+              ],
+              "step_free": false,
+              "floor": 2
+            },
+            {
+              "room": "bedroom_4",
+              "residents": [
+                "p038_n05"
+              ],
+              "step_free": false,
+              "floor": 2
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,181 @@
+--- a/ao.cpp
++++ b/ao.cpp
+@@ -82 +82 @@
+-    const std::array<V,5> med={{{-2.59f,3.078f,-.85f},{0.f,3.078f,-1.36f},{2.55f,3.071f,-.64f},{-1.85f,3.073f,1.38f},{1.89f,3.078f,1.41f}}};
++    const std::array<V,5> med={{{-1.22f,2.867f,-.898f},{.03f,2.867f,-.898f},{2.56f,2.925f,-1.92f},{-1.88f,2.903f,1.149f},{1.88f,2.903f,1.149f}}};
+--- a/build.py
++++ b/build.py
+@@ -262 +262 @@
+-def moulded(x,y,z,w,h,d,r,c,by_y=False):
++def moulded(x,y,z,w,h,d,r,c,by_y=False,tex="solid"):
+@@ -278,2 +278,2 @@
+-        q([b,a,c0,d0],c)
+-        if not by_y:q([d0,c0,convert(0,0,-d*.5)],c)
++        q([b,a,c0,d0],c,tex)
++        if not by_y:q([d0,c0,convert(0,0,-d*.5)],c,tex)
+@@ -348 +348 @@
+-            mats.append(dict(name='Smoky blue window',doubleSided=True,alphaMode='BLEND',pbrMetallicRoughness=dict(baseColorFactor=[.19,.30,.325,.20],baseColorTexture=dict(index=0),metallicFactor=.11,roughnessFactor=.14)))
++            mats.append(dict(name='Smoky blue window',doubleSided=True,alphaMode='BLEND',pbrMetallicRoughness=dict(baseColorFactor=([.43,.53,.51,.15] if kind=='pharmacy' else [.19,.30,.325,.20]),baseColorTexture=dict(index=0),metallicFactor=.11,roughnessFactor=.14)))
+@@ -362 +362 @@
+-                [.57,.507,.436] if kind=='pharmacy' else [.68,.512,.327]) + np.clip(door[:,None],0,.48)*indoors[:,None]*[.26,.31,.35]
++                [.82,.675,.465] if kind=='pharmacy' else [.68,.512,.327]) + np.clip(door[:,None],0,.48)*indoors[:,None]*[.26,.31,.35]
+@@ -418 +418,4 @@
+-    box(0,1.70,-2.75,8,3.4,.2,chalk,'plaster','fb')
++    if med and near:
++        box(0,1.70,-2.75,8,3.4,.2,chalk,'plaster','b')
++        box(0,1.70,-2.75,8,3.4,.2,'f9edcf','plaster','f')
++    else:box(0,1.70,-2.75,8,3.4,.2,chalk,'plaster','fb')
+@@ -424 +427,4 @@
+-        box(s*3.9,1.7,0,.20,3.4,5.3,chalk,'plaster','rl')
++        if med and near:
++            box(s*3.9,1.7,0,.20,3.4,5.3,chalk,'plaster','r' if s>0 else 'l')
++            box(s*3.9,1.7,0,.20,3.4,5.3,'f8eed2','plaster','l' if s>0 else 'r')
++        else:box(s*3.9,1.7,0,.20,3.4,5.3,chalk,'plaster','rl')
+@@ -438 +444 @@
+-            for off in [-.982,.982]:
++            for off in ([] if med else [-.982,.982]):
+@@ -440 +446 @@
+-            box(xx,1.318,2.24,2.049,.051,.33,trim2,faces="frltub")
++            if not med:box(xx,1.318,2.24,2.049,.051,.33,trim2,faces="frltub")
+@@ -667,0 +674,10 @@
++    if med:
++        # A separate laterally mounted nameplate and bronze jamb signal a lived-in shop.
++        if near:
++            panel(2.589,1.295,2.856,1.252,.244,'glassnote','567e6d',.039)
++            for xx in [1.145,3.821]:
++                box(xx,1.901,2.998,.038,.686,.021,'9e9378','steel',faces='f')
++            for x in [-3.32,3.32]:
++                box(x,.800,2.979,.074,.064,.077,'8f947e','steel',faces='ftr')
++        else:
++            front(2.589,1.295,2.903,1.252,.244,'glassnote')
+@@ -713,0 +730 @@
++    parser.add_argument("--kind",choices=["grocery","pharmacy","all"],default="all")
+@@ -726,0 +744 @@
++        if opts.kind not in ('all',kind):continue
+--- a/curated.py
++++ b/curated.py
+@@ -148 +148 @@
+-        (['ДОРУҲО','НИГОҲУБИН','ЁРИИ АВВАЛ','ХАЗИНА','КАБИНЕТ'] if medical else
++        (['ДОРУҲО','НИГОҲУБИН','ЁРИИ АВВАЛ','ХАЗИНА','НИГАҲДОРӢ'] if medical else
+@@ -236,0 +237,27 @@
++    if medical:
++        # Pharmacy does not use the grocery awning; dedicate the unused space
++        # to isolated, generously padded timber and textiles. Never reuse sign UVs.
++        w,h=230,196
++        xx,yy=np.arange(w)[None,:],np.arange(h)[:,None]
++        curl=noise(w,h,9,6)
++        grain_w=.74*np.sin(xx*.49+curl*1.21)+.33*np.cos(xx*1.38+yy*.029+curl*.34)+.32*noise(w,h,41,9)
++        oak=grain_w*6.1+grain(w,h,.52)+noise(w,h,4,5)*1.86
++        put('timber',mix(solid(w,h,'caaa84'),oak),5,714,.026*grain_w,.01,.52,pad=12)
++        w,h=246,196
++        xx,yy=np.arange(w)[None,:],np.arange(h)[:,None]
++        weave=.65*np.sin(xx*pi*.535)+.61*np.cos(yy*pi*.47)+.29*np.sin(xx*pi*.63+yy*pi*.47)
++        put('seatcloth',mix(solid(w,h,'d3d7c9'),4.6*weave+grain(w,h,.47)),251,714,.033*weave,.0,.88,pad=12)
++        for name,X,Y,w,h,lead,sub,col,bg in [
++            ('service',822,241,200,53,'ҚАБУЛИ ДОРУҲО','','f1e7c6','324c42'),
++            ('wait',718,185,304,53,'ҶОЙИ ИНТИЗОРӢ','','324b44','eee3c6'),
++            ('cold',706,914,108,49,'+4 °C','','8fcdb8','243c3a'),
++            ('terminal',818,914,76,49,'ҚАБУЛ','','8cb5b2','3b4848'),
++            ('glassnote',704,966,190,55,'ЁРИИ АВВАЛ','','f9f4dc','45635b')]:
++            im=solid(w,h,bg); d=ImageDraw.Draw(im)
++            d.rounded_rectangle((2,2,w-3,h-3),radius=4,outline=tint(col),width=2)
++            title(d,w/2,h/2,w-19,23,lead,col)
++            put(name,im,X,Y,None,.11,.57,pad=4)
++        w,h=99,107
++        xx,yy=np.arange(w)[None,:],np.arange(h)[:,None]
++        warp=2.8*np.sin(xx*pi*.57)+2.3*np.cos(yy*pi*.47)+grain(w,h,.43)
++        put('linen',mix(solid(w,h,'e3d8c0'),warp),895,914,.025*warp,.0,.94,pad=3)
+--- a/pack.gd
++++ b/pack.gd
+@@ -55,0 +56 @@
++		if argv.size()>1 and not id.begins_with(argv[1]+"_"): continue
+--- a/retail.py
++++ b/retail.py
+@@ -203,83 +203,2 @@
+-        # Rear: tinted inner cabinets with two offset plain storage towers,
+-        # a protective clear cabinet and an illuminated medium bottle range.
+-        for x,w,t in [(-2.69,1.972,1),(-.659,1.991,0),(1.328,1.937,4)]:
+-            pantry_unit(x,w,0.,'acc0ae',t)
+-        # Clear cooler built from the same shallow survey. Doesn't intrude into aisle.
+-        x=3.01;z=-2.413
+-        box(x,1.30,z,1.32,2.119,.425,'96aba1','plate',faces='fbrlt')
+-        box(x,1.207,-2.182,1.205,1.713,.026,'ccded4','plate',faces='f')
+-        for i,hh in enumerate([.579,1.061,1.548]):
+-            box(x,hh,-2.133,1.183,.036,.182,'aac2b6',faces='fbru')
+-            for j in range(5):
+-                if (j+i)%4==3:continue
+-                bottle(0,x+(j-2)*.211,hh+.024,-2.074,.053+R.uniform(-.008,.012),.18+R.uniform(-.037,.052),j+i*4,c='c2b797' if j%2 else 'ab9b72',shape=(j+i)%4)
+-        front(x,1.205,-1.988,1.197,1.679,'solid',glass=True)
+-        for s in (-1,1):
+-            box(x+s*.629,1.221,-1.991,.043,1.814,.055,'55766c')
+-        box(x+.545,1.141,-1.955,.039,.428,.061,'9caea1',faces='frlt')
+-        for i in range(5):front(x,.340+i*.010,-1.995,.674,.003,'solid','7c9689')
+-        band_sign(0,.656,2.620,-2.472,1.46,.286,0)
+-        band_sign(0,-2.414,2.601,-2.561,1.85,.263,2)
+-        # Clinics R: optical glazed partition of cylinders, lotion boxes, sealed baskets,
+-        # stainless hinge catches, utility door. L: first-aid peg displays plus a distinct paper stand.
+-        for side in (-1.,1.):
+-            X=3.503; Z=-.19
+-            if side>0:
+-                box(side*3.714,1.231,Z,.134,2.281,3.608,'c8cec1','plate',faces='l')
+-                for yy in [.278,.680,1.082,1.484,1.887,2.294]:
+-                    axis(side,X,yy,Z,3.607,.041,.584,'c4ccb8','plate',faces='fbrltu')
+-                for j in range(4):
+-                    z0=-1.991+j*1.196
+-                    axis(side,3.213,1.291,z0,.048,2.041,.058,'799789','plate',faces='fbrlt')
+-                    if j==3:continue
+-                    for h0 in [.354,.747,1.15,1.552,1.953]:
+-                        for k in range(3):
+-                            if (k+j+round(h0*3.9))%6==0:continue
+-                            z=z0+.234+k*.275
+-                            if (k+j)%3==1:
+-                                carton(side,3.380,h0,z,.178,.225,.19,(j+k+round(h0*9))%16,'dcd9be')
+-                            else:
+-                                bottle(side,3.427,h0,z,R.uniform(.054,.080),R.uniform(.179,.279),(j+k+int(h0*7))%16,
+-                                       c=R.choice(['7b7f61','a68c66','809a83','a8a894','788a82']),shape=(j+k+1)%4)
+-                    lateral(side,1.286,z0+.592,3.192,1.126,1.860,'solid',glass=True)
+-                    for y in [1.00,1.48]:
+-                        axis(side,3.180,y,z0+.611,.039,.053,.047,metal,faces='fbrlt')
+-                    pole((3.162,1.00,z0+.611),(3.162,1.48,z0+.611),.018,'b5b8a2',6,cover=False)
+-                band_sign(side,3.311,2.632,Z,1.87,.249,1)
+-            else:
+-                axis(side,X,1.350,Z,3.615,2.061,.570,'d5dacc','plate',faces='fbrlt')
+-                for col in range(4):
+-                    z0=-1.558+col*.92
+-                    lateral(side,1.590,z0,3.195,.879,1.530,'peg','e2e8d9')
+-                    for q0 in [.931,1.479,2.090]:
+-                        axis(side,3.183,q0,z0,.879,.043,.086,'789587',faces='fbrlt')
+-                    for rr in range(2):
+-                        for j in range(3):
+-                            if (j+col+rr)%6==0:continue
+-                            Y=1.275+rr*.565+R.uniform(-.085,.063)
+-                            z=z0+(j-1)*.205
+-                            pole((-3.196,Y+.204,z),(-3.128,Y+.203,z),.010,'5c7061',5,cover=False)
+-                            h=.214 if (j+col)%3 else .323
+-                            carton(side,3.154,Y-.033,z,.135+R.uniform(.01,.051),h,.043,(rr*3+j+col*5))
+-                    drawer(side,3.182,.484,z0,.872,.187,'b6c5b7')
+-                axis(side,X,.221,Z,3.615,.367,.563,'5b8171','plate',faces='fbrlt')
+-                band_sign(side,3.328,2.603,Z,1.77,.263,2)
+-        table_base()
+-        terminal(1.269,-1.208)
+-        for i in range(4):
+-            x=-1.57+i*.284
+-            if i%2:
+-                bottle(0,x,1.043,-1.226,.060,.221+i*.013,8+i,c='bac499',shape=3)
+-            else:
+-                carton(0,x,1.043,-1.236,.207,.248,i*.015+.086,3+i,'d0cdb8')
+-        for k in range(2):
+-            box(-.144+k*.128,1.075,-1.003,.089,.013,.188,'eee6d3','paper',faces='ft')
+-        # Thin and real register divider, clear on the route side. Counter collider unchanged.
+-        box(.424,1.188,-1.490,.056,.319,.045,'a2b6a5',faces='fbrlt')
+-        front(.705,1.223,-1.487,.525,.332,'solid',glass=True)
+-        for i in [-1.,1.]:
+-            box(.705+i*.268,1.223,-1.488,.024,.338,.021,'a6b9ac',faces='fbrlt')
+-        for xx,zz in [(-2.59,-.85),(0.,-1.36),(2.55,-.64),(-1.85,1.38),(1.89,1.41)]:
+-            led(0,xx,3.126,zz,1.324)
+-        for s in (-1,1):
+-            led(s,3.228,2.268,-.162,3.291)
++        from pharmacy import furnish
++        furnish(g, locals())
+@@ -401,0 +321 @@
++    if med:return  # the pharmacy now owns physically different asymmetric window bays

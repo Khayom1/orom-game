@@ -1,0 +1,206 @@
+{
+  "version": 1,
+  "license_file": "assets/phone/LICENSE.txt",
+  "owner_reference": "User-supplied screenshots informed layout only; none are bundled",
+  "dimensions_reference": "https://news.samsung.com/sg/samsung-galaxy-a55-5g-and-galaxy-a35-5g-awesome-innovations-and-security-engineered-for-everyone",
+  "physical_dimensions_mm": {
+    "height": 161.7,
+    "width": 78.0,
+    "depth": 8.2
+  },
+  "model_identity": "Unbranded original OROM approximation inspired by the Galaxy A35; not an official Samsung asset",
+  "files": [
+    {
+      "file": "assets/phone/icons/breathing.svg",
+      "bytes": 896,
+      "sha256": "2f6e1688513a4f4cf91d1d8d70fd67f63abebb367b2efcce2a097f7e04024627",
+      "source": "Original OROM vector artwork",
+      "kind": "original icon or wallpaper; no copied vendor artwork",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "assets/phone/icons/calculator.svg",
+      "bytes": 1056,
+      "sha256": "d637c41cde54c9c6a38ef920328f8c1bfbdbcdbad3cfd45e9ad8b645cea88ecf",
+      "source": "Original OROM vector artwork",
+      "kind": "original icon or wallpaper; no copied vendor artwork",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "assets/phone/icons/camera.svg",
+      "bytes": 1121,
+      "sha256": "07c8ac5bbe716191565b8c98e3cc0ad3a38a7c606fef6d8d7ccf6779c2bd247f",
+      "source": "Original OROM vector artwork",
+      "kind": "original icon or wallpaper; no copied vendor artwork",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "assets/phone/icons/clock.svg",
+      "bytes": 961,
+      "sha256": "1fc7f2ea241a12c8349755d06e9bde34d64c561bc4f810cc1aa7c7aa001afef1",
+      "source": "Original OROM vector artwork",
+      "kind": "original icon or wallpaper; no copied vendor artwork",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "assets/phone/icons/companion.svg",
+      "bytes": 867,
+      "sha256": "5a9515e650cc7fd882499f331cb27524b628fe71daaa2d2086c07f916ec68794",
+      "source": "Original OROM vector artwork",
+      "kind": "original icon or wallpaper; no copied vendor artwork",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "assets/phone/icons/contacts.svg",
+      "bytes": 841,
+      "sha256": "d57a519183ce756644507d1a4c710c36e3deda40a2929591e67bca8fced3e989",
+      "source": "Original OROM vector artwork",
+      "kind": "original icon or wallpaper; no copied vendor artwork",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "assets/phone/icons/flashlight.svg",
+      "bytes": 894,
+      "sha256": "8860c938d8db58d684d197e8ccfe546fed15ecdbd6bf3a2007e8c0a46356253d",
+      "source": "Original OROM vector artwork",
+      "kind": "original icon or wallpaper; no copied vendor artwork",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "assets/phone/icons/folder.svg",
+      "bytes": 1040,
+      "sha256": "ede1c70bc478240de1f1bdd49cf93a62d19c4b86d89c83f377003b5965e1c95d",
+      "source": "Original OROM vector artwork",
+      "kind": "original icon or wallpaper; no copied vendor artwork",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "assets/phone/icons/gallery.svg",
+      "bytes": 938,
+      "sha256": "d856c5fb739216e0cb6c6d505598e319b3aecc507d12bfa27e47119095ab2be9",
+      "source": "Original OROM vector artwork",
+      "kind": "original icon or wallpaper; no copied vendor artwork",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "assets/phone/icons/maps.svg",
+      "bytes": 901,
+      "sha256": "b8479887aaab0fca486de52e0efa796916923f2fe894604a8b4e0c32ea790da0",
+      "source": "Original OROM vector artwork",
+      "kind": "original icon or wallpaper; no copied vendor artwork",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "assets/phone/icons/memory.svg",
+      "bytes": 888,
+      "sha256": "2cc534eafca4decff0c1cd5b07a65fe518a3b02a3a8b14fcbdb19adb3cdda08d",
+      "source": "Original OROM vector artwork",
+      "kind": "original icon or wallpaper; no copied vendor artwork",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "assets/phone/icons/messages.svg",
+      "bytes": 986,
+      "sha256": "55966c92e3d779a3025c86186219d52651ae17b09be457f3252770a2b3a025f7",
+      "source": "Original OROM vector artwork",
+      "kind": "original icon or wallpaper; no copied vendor artwork",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "assets/phone/icons/music.svg",
+      "bytes": 898,
+      "sha256": "25fb7c34e61ce371fa9a2a2fafcd7ee2eb86019715cb50b5459981df467dc10a",
+      "source": "Original OROM vector artwork",
+      "kind": "original icon or wallpaper; no copied vendor artwork",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "assets/phone/icons/notes.svg",
+      "bytes": 979,
+      "sha256": "d2c08ad1041cbc2e612bbdb7523f9b4d84c0009db406caa37cd87495384b12b1",
+      "source": "Original OROM vector artwork",
+      "kind": "original icon or wallpaper; no copied vendor artwork",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "assets/phone/icons/phone.svg",
+      "bytes": 874,
+      "sha256": "92d0c0aebee23249d3fa45488fb28f68a5b8a0ffe842e1bcc03834eea7a25ba0",
+      "source": "Original OROM vector artwork",
+      "kind": "original icon or wallpaper; no copied vendor artwork",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "assets/phone/icons/settings.svg",
+      "bytes": 989,
+      "sha256": "9b28880e11cf1818ba3000bbabc1ee021cc26921632fe107a0efc1c0205573af",
+      "source": "Original OROM vector artwork",
+      "kind": "original icon or wallpaper; no copied vendor artwork",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "assets/phone/icons/store.svg",
+      "bytes": 839,
+      "sha256": "ebb1bc993b4a20e1c9cf20fc8b52dae95acc2a4a98bf577d51bca3a32a3b3a9c",
+      "source": "Original OROM vector artwork",
+      "kind": "original icon or wallpaper; no copied vendor artwork",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "assets/phone/icons/weather.svg",
+      "bytes": 842,
+      "sha256": "5b3f8c8640a1396448abc845bacd6874f2f0c7ea0a6108c17ec1c582515a918d",
+      "source": "Original OROM vector artwork",
+      "kind": "original icon or wallpaper; no copied vendor artwork",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "assets/phone/wallpaper.svg",
+      "bytes": 1049,
+      "sha256": "20c6910dd80a71c552570e695f30f058fa4081b7edf1328babee8e3e64eb70d5",
+      "source": "Original OROM vector artwork",
+      "kind": "original icon or wallpaper; no copied vendor artwork",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "assets/phone/music/evening.ogg",
+      "bytes": 225576,
+      "sha256": "945655865b057cb2c0efb83a21d6d201f505293fecb60cc1ef24482d1b833193",
+      "source": "Original composition and synthesis in tools/phone_music.py",
+      "kind": "original synthesized music; no sampled recording or melody",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "assets/phone/music/joy.ogg",
+      "bytes": 200764,
+      "sha256": "40a6da33d60f92ce0fac4aadaffb9b23e3d3d5d187dac72ea87ef22a4b03637a",
+      "source": "Original composition and synthesis in tools/phone_music.py",
+      "kind": "original synthesized music; no sampled recording or melody",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "assets/phone/music/sarband.ogg",
+      "bytes": 214618,
+      "sha256": "c24b439593b68504e4f3c65067563457604bebc30e29050c82754f7bed2290f3",
+      "source": "Original composition and synthesis in tools/phone_music.py",
+      "kind": "original synthesized music; no sampled recording or melody",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "game/phone_model.gd",
+      "bytes": 4595,
+      "sha256": "4f183c5fdaff20d1ed468462407914ad12feba4e71d7576e5f6813c3ecb06268",
+      "source": "Original OROM procedural handset mesh",
+      "kind": "original unbranded 3D geometry",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "tools/phone_music.py",
+      "bytes": 5484,
+      "sha256": "fc6a0a7c23cdf3107407be919ae9c459f4787bca6c8202372c15b1faea85d9e9",
+      "source": "Original OROM composition and synthesis source",
+      "kind": "original music generator",
+      "license": "CC0-1.0"
+    }
+  ]
+}

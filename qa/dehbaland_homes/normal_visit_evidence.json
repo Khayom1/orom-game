@@ -1,0 +1,98 @@
+{
+  "scope": "Gameplay Godot 4.6.3/Jolt, native Linux using Android-exported resource contents; 100% retained underlying stock entries. Not Android hardware, a signed APK, observed residents, or a visual-quality score.",
+  "base_source": "80ef1df2712631eec31e283a66966926c00de37d",
+  "code_tree": "9a31a2d52229d83483a9cc9e147ab60425cf4c98",
+  "export_manifest": {
+    "frozen": 591,
+    "with_six": 610,
+    "removed": 0
+  },
+  "verified_pck": {
+    "base_sha256": "b3510d66b76ff29d8277c52b0b928b47498541958775575ab70952f50f24c4c4",
+    "base_bytes": 106913776,
+    "stage_sha256": "cd0c77fefe10c84824883851da9bfc43a6e4e557d31b5c93c34ab7fd3b21de59",
+    "stage_bytes": 111168044,
+    "base_entries": 1260,
+    "stage_entries": 1324,
+    "added_entries": 64,
+    "unchanged_existing_entries": 1258,
+    "existing_paths_with_changed_payload": [
+      ".godot/uid_cache.bin",
+      "game/yozgand/yozgand_real.gdc"
+    ],
+    "missing": []
+  },
+  "whole_game_roster": {
+    "existing_people": 159,
+    "existing_families": 40,
+    "unchanged_initial_native_yozgand_home_records": 20,
+    "restored_dehbaland_native_homes": 6,
+    "unrestored_dehbaland_native_homes": 14
+  },
+  "final_walk": {
+    "checks": 33,
+    "drops": 7,
+    "errors": {},
+    "failed": 0,
+    "loads": 7,
+    "peak_near": 6,
+    "properties": [
+      141,
+      142,
+      143,
+      144,
+      145,
+      146
+    ],
+    "waypoints": 60,
+    "grounded_physics_ticks": 3159,
+    "physics_ticks": 3159,
+    "worst_step_m": 0.0859969258308411,
+    "largest_native_gate_displacement_from_register_m": 8.63167442730628e-05,
+    "individual_existing_members_linked": 26,
+    "actors_spawned_by_household_layer": 0
+  },
+  "final_walk_shutdown": {
+    "objectdb_shutdown_warning": false,
+    "leaked_objects": [],
+    "dummy_renderer_errors": 0,
+    "runtime_error_lines": []
+  },
+  "frozen_identical_three_trip_control": {
+    "result": {
+      "checks": 9,
+      "expect": false,
+      "failed": 0,
+      "individual_collision_checks": 0,
+      "probes": 0,
+      "remote_samples": 0,
+      "retired": 0
+    },
+    "shutdown": {
+      "objectdb_shutdown_warning": true,
+      "leaked_objects": [
+        " RefCounted / refs 0"
+      ],
+      "dummy_renderer_errors": 0,
+      "runtime_error_lines": []
+    }
+  },
+  "candidate_three_trips": {
+    "result": {
+      "checks": 28,
+      "expect": true,
+      "failed": 0,
+      "individual_collision_checks": 114,
+      "probes": 12,
+      "remote_samples": 30,
+      "retired": 21
+    },
+    "shutdown": {
+      "objectdb_shutdown_warning": false,
+      "leaked_objects": [],
+      "dummy_renderer_errors": 0,
+      "runtime_error_lines": []
+    }
+  },
+  "fixture_note": "The added resident-ID assertion originally used inferred typing at an untyped native metadata boundary; correcting the fixture-only bool annotation changed no compiled gameplay payload. Runtime baseline reported a single anonymous RefCounted(refcount 0) at quit; if the candidate matched it that alone does not diagnose it. No assumptions about general FPS, residency, remote multiplayer or leak freedom."
+}

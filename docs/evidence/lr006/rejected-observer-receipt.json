@@ -1,0 +1,54 @@
+{
+  "accepted": false,
+  "cause": "Observer fixture required completed goal to persist beyond actual arrival; frame333 completed original route, frame337 selected ordinary next activity. Native capture exit1, no runtime error, engine hash unchanged.",
+  "files": [
+    {
+      "file": "build/npc-obstacles-capture.json",
+      "preserved": "build/npc-obstacles/rejected-post-arrival-capture/npc-obstacles-capture.json",
+      "bytes": 89493,
+      "sha256": "45f9d561b58d06220b5f9faf095441b497a791550c4bd400677aaa00760551e1"
+    },
+    {
+      "file": "build/npc-obstacles-capture.log",
+      "preserved": "build/npc-obstacles/rejected-post-arrival-capture/npc-obstacles-capture.log",
+      "bytes": 2928,
+      "sha256": "4b7f48040982703ed6907bd9fe17af91982b587067f948a64730798675f07ef3"
+    },
+    {
+      "file": "build/npc-obstacles.avi",
+      "preserved": "build/npc-obstacles/rejected-post-arrival-capture/npc-obstacles.avi",
+      "bytes": 84800720,
+      "sha256": "92f3ea0aa3474b3f459c3d1600053a8ef2aa1f791fabe0aa5d126068ef4c5c1e"
+    },
+    {
+      "file": "build/npc-obstacles-start.png",
+      "preserved": "build/npc-obstacles/rejected-post-arrival-capture/npc-obstacles-start.png",
+      "bytes": 1430738,
+      "sha256": "e2e8e42c47cee5e2daf37a58a5fd427553c7d0ba1671b5fc0333cc19ec2159d3"
+    },
+    {
+      "file": "build/npc-obstacles-waiting.png",
+      "preserved": "build/npc-obstacles/rejected-post-arrival-capture/npc-obstacles-waiting.png",
+      "bytes": 1429916,
+      "sha256": "70595f545f59423bdcd69158bf28c47711dc3ea3733cd1ab639b0211ef2f6fd8"
+    },
+    {
+      "file": "build/npc-obstacles-detour.png",
+      "preserved": "build/npc-obstacles/rejected-post-arrival-capture/npc-obstacles-detour.png",
+      "bytes": 1429279,
+      "sha256": "f9e98fa2622bab81ec8c2b16e3af695c28d33e428c4dee356b9787bb641a2710"
+    },
+    {
+      "file": "build/npc-obstacles-arrived.png",
+      "preserved": "build/npc-obstacles/rejected-post-arrival-capture/npc-obstacles-arrived.png",
+      "bytes": 1429730,
+      "sha256": "0f64ee222e339e695d4983c2f101d5b0604f34da3670840934ee48410a56fdea"
+    },
+    {
+      "file": "qa/npc_obstacles_capture.gd",
+      "preserved": "build/npc-obstacles/rejected-post-arrival-capture/npc_obstacles_capture.gd",
+      "bytes": 7910,
+      "sha256": "49ea192de91c85b8c7d7b01dc1ce745c69bf8b71a1e6da37ecf88b68e59df52c"
+    }
+  ]
+}

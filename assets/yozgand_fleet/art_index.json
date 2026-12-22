@@ -1,0 +1,67 @@
+{
+  "models": {
+    "opel_astra_g": {
+      "files": {
+        "premium_far": {
+          "codec": "zstd",
+          "file": "astra_lod2.orom",
+          "offset": 0,
+          "packed": 341682,
+          "sha256": "ff1259382111d113de0eef531fb97ff651ab5e9711c59bb0c80833fe0457e962",
+          "size": 760944
+        },
+        "premium_near": {
+          "codec": "zstd",
+          "file": "astra_lod1.orom",
+          "offset": 0,
+          "packed": 1101051,
+          "sha256": "61bdfcd068a23824c0d694180d12f1e1e19893bc26faa5737dc299c94efef1f3",
+          "size": 3157276
+        }
+      },
+      "radius": 0.301,
+      "seat": [
+        -0.406742,
+        0.458,
+        -0.181514
+      ]
+    },
+    "toyota_corolla_s_2012": {
+      "files": {
+        "premium_far": {
+          "codec": "zstd",
+          "file": "corolla_lod2.orom",
+          "offset": 0,
+          "packed": 248716,
+          "sha256": "a4104d70947ee4b5cc2b2e4a2e1640d666b279553c29c7a31487da8133d9ae9d",
+          "size": 436596
+        },
+        "premium_near": {
+          "codec": "zstd",
+          "file": "corolla_lod1.orom",
+          "offset": 0,
+          "packed": 1245108,
+          "sha256": "418cb7a74ab32ed9b4dd2ca69ba8fc757a5b7ac9bdf11e6aaab48d1514ebcb47",
+          "size": 2535808
+        }
+      },
+      "radius": 0.31595,
+      "seat": [
+        -0.341,
+        0.505,
+        0.082
+      ]
+    }
+  },
+  "palette_hex": {
+    "beige": "#b7a37e",
+    "black": "#272a2a",
+    "dark_blue": "#344763",
+    "dark_red": "#78453b",
+    "gray": "#747c7e",
+    "muted_green": "#536850",
+    "silver": "#adb2b7",
+    "white": "#dedbd0"
+  },
+  "schema": "orom.district.art/1"
+}

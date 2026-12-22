@@ -1,0 +1,12 @@
+; Isolated native fixture, never opened as the stock OROM project.
+config_version=5
+[application]
+config/name="LR127 stand-alone fleet verifier"
+[rendering]
+renderer/rendering_method="gl_compatibility"
+[physics]
+common/physics_ticks_per_second=60
+3d/physics_engine="GodotPhysics3D"
+3d/run_on_separate_thread=false
+[threading]
+worker_pool/max_threads=2

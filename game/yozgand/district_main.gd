@@ -1,0 +1,332 @@
+extends Node3D
+## One persistent title/network shell; the district only mounts after the
+## real menu selection. The archive and its saves remain untouched.
+const DISTRICT_PATH := "res://game/yozgand/yozgand_real.tscn"
+const Session = preload("res://game/yozgand/visit.gd")
+const StartMenu = preload("res://game/yozgand/district_start_menu.gd")
+const ANDROID_MIC := "android.permission.RECORD_AUDIO"
+const LAN_PATH := "res://game/yozgand/district_lan.gd"
+var session: CanvasLayer
+var menu:Control
+var lan:Node
+var proximity:Node
+var three_proximity:Node
+var quality:=2
+var mobile_startup_profile:=false
+var mount_stage:=""
+var _mount_sequence:=0
+const STARTUP_JOURNAL := "user://orom-startup-stage.txt"
+const STAGE_LABELS := {
+	"title":"Омодасозии бозӣ", "resources":"Кушодани файлҳои харита", "world":"Сохтани ноҳия",
+	"terrain":"Омодасозии замин", "route":"Омодасозии роҳ то Панҷ", "homes":"Омодасозии хонаҳо",
+	"public_sites":"Омодасозии биноҳои ҷамъиятӣ", "exteriors":"Омодасозии кӯчаҳо ва биноҳо",
+	"foliage":"Омодасозии дарахтон", "courtyards":"Омодасозии ҳавлӣ",
+	"view":"Омодасозии тасвир", "ready":"Бозӣ омода аст",
+}
+var handset_directory:="user://yozgand-panj/phone"
+var _lobby_can_start:=false
+var _closing:=false
+var _loading:=false
+var _mic_requested:=false
+var _voice_allowed:=false
+var _last_code_room:=false
+
+func _ready()->void:
+	mobile_startup_profile=OS.get_name()=="Android" or ((OS.has_feature("editor") or OS.has_feature("debug") or DisplayServer.get_name()=="headless") and "--android-safe-profile" in OS.get_cmdline_user_args())
+	if mobile_startup_profile:get_tree().quit_on_go_back=false
+	if OS.get_name()=="Android":Engine.max_fps=60
+	var recovered_from:=_previous_startup_stage() if mobile_startup_profile else ""
+	# One stable absolute RPC node path on both peers. LAN is never created or
+	# bound on its own: buttons explicitly allocate it or leave it offline.
+	lan=_make_network_node()
+	if lan!=null:
+		lan.name="DistrictLAN"
+		add_child(lan)
+		proximity=preload("res://game/yozgand/district_proximity_voice.gd").new()
+		proximity.name="NearbyVoice"
+		lan.add_child(proximity)
+		three_proximity=preload("res://game/yozgand/district_three_voice.gd").new()
+		three_proximity.name="ThreeNearbyVoice"
+		lan.add_child(three_proximity)
+		lan.lobby_ready.connect(_lobby_ready)
+		lan.status_changed.connect(_network_status)
+		lan.session_ended.connect(_network_ended)
+		lan.game_requested.connect(_network_game)
+		lan.guest_departure_ready.connect(_exit_to_title)
+		lan.code_room_created.connect(menu_code_ready)
+	var overlay:=CanvasLayer.new()
+	overlay.name="DistrictTitleLayer"
+	overlay.layer=125
+	add_child(overlay)
+	menu=StartMenu.new()
+	menu.name="DistrictStartMenu"
+	menu.mobile_startup_profile=mobile_startup_profile
+	menu.recovering_startup=not recovered_from.is_empty()
+	menu.solo_requested.connect(_solo)
+	menu.friends_requested.connect(_friends_selected)
+	get_tree().on_request_permissions_result.connect(_mic_result)
+	menu.host_requested.connect(_host)
+	menu.join_requested.connect(_join)
+	menu.code_host_requested.connect(_host_code_room)
+	menu.code_join_requested.connect(_join_code_room)
+	menu.back_requested.connect(_cancel_lobby)
+	menu.lobby_start_requested.connect(_host_start_game)
+	menu.settings_changed.connect(_settings_changed)
+	overlay.add_child(menu)
+	_settings_changed(menu.get_settings())
+	menu.show_home()
+	if not recovered_from.is_empty():menu.show_status("Оғози пешина қатъ шуд (%s). Ҳоло графика дар ҳолати сабук аст."%recovered_from)
+
+func _notification(what:int)->void:
+	if what!=NOTIFICATION_WM_GO_BACK_REQUEST or not mobile_startup_profile or not is_instance_valid(menu):return
+	# WM_GO_BACK_REQUEST is not a key event on Android. Back through the
+	# current layer, never terminate a live world/lobby from an incidental tap.
+	if _loading:
+		_exit_to_title()
+	elif is_instance_valid(session):
+		session.handle_system_back()
+	elif menu.page!="home":
+		menu._back()
+	else:
+		get_tree().quit()
+
+func _make_network_node()->Node:
+	var script:=load(LAN_PATH) as Script if ResourceLoader.exists(LAN_PATH,"Script") else null
+	return script.new() if script!=null else null
+
+func _settings_changed(values:Dictionary)->void:
+	quality=clampi(int(values.get("quality",2)),0,3 if mobile_startup_profile else 2)
+	get_viewport().scaling_3d_scale = 1.0
+
+func _has_mic_permission()->bool:
+	return OS.get_name()!="Android" or ANDROID_MIC in OS.get_granted_permissions()
+
+func _friends_selected()->void:
+	# One system prompt, only after the real Friends button was tapped.
+	# No input stream exists in this menu or while a lobby is waiting.
+	_voice_allowed=_has_mic_permission()
+	if not _voice_allowed:
+		if not _mic_requested:
+			_mic_requested=true
+			OS.request_permission(ANDROID_MIC)
+		else:
+			menu.show_status("Бе иҷозати микрофон ҳам бозӣ кардан мумкин аст.")
+
+func _mic_result(permission:String,granted:bool)->void:
+	if permission!=ANDROID_MIC or not _mic_requested:return
+	_voice_allowed=granted and _has_mic_permission()
+	if is_instance_valid(proximity):proximity.set_mic_permission(_voice_allowed)
+	if is_instance_valid(three_proximity):three_proximity.set_mic_permission(_voice_allowed)
+	if not _voice_allowed and is_instance_valid(menu) and menu.visible:
+		menu.show_status("Микрофон иҷозат надорад. Метавонӣ бе фиристодани овоз бозӣ кунӣ.")
+
+func _solo()->void:
+	if _loading or is_instance_valid(session):return
+	_cancel_lobby()
+	_mount(false)
+
+func _host()->void:
+	if _loading or is_instance_valid(session):return
+	_last_code_room=false
+	if not is_instance_valid(lan):
+		menu.show_status("Пайвасти маҳаллӣ дастрас нест.",true)
+		return
+	_lobby_can_start=false
+	var result:Error=lan.host()
+	if result!=OK:
+		menu.set_connecting(false)
+		menu.show_status("Wi-Fi ё нуқтаи дастрасиро фаъол кунед, баъд боз кӯшиш кунед." if result==ERR_UNAVAILABLE else "Сохтани бозии маҳаллӣ муяссар нашуд (%s)."%error_string(result),true)
+		return
+	menu.show_lobby(lan.local_address_text())
+	menu.set_lobby_start_available(true)
+	if menu.has_method("set_lobby_peer_present"):menu.set_lobby_peer_present(false)
+
+func _join(address:String)->void:
+	if _loading or is_instance_valid(session):return
+	_last_code_room=false
+	if not is_instance_valid(lan):
+		menu.show_status("Пайвасти маҳаллӣ дастрас нест.",true)
+		return
+	menu.set_connecting(true)
+	var result:Error=lan.join(address)
+	if result!=OK:
+		menu.set_connecting(false)
+		menu.show_status("Пайваст шудан муяссар нашуд (%s)."%error_string(result),true)
+
+func _host_code_room()->void:
+	if _loading or is_instance_valid(session) or not is_instance_valid(lan):return
+	_last_code_room=true
+	if lan.host_room()!=OK:
+		menu.set_connecting(false)
+		menu.show_status("Пайвасти интернетии бозӣ дар ин версия дастрас нест.",true)
+
+func _join_code_room(code:String)->void:
+	if _loading or is_instance_valid(session) or not is_instance_valid(lan):return
+	_last_code_room=true
+	if lan.join_room(code)!=OK:
+		menu.set_connecting(false)
+		menu.show_status("Рамз ё дастрасии сервери бозиро санҷ.",true)
+
+func menu_code_ready(code:String,capacity:int)->void:
+	if is_instance_valid(menu) and not is_instance_valid(session):
+		menu.show_code_lobby(code,capacity)
+		menu.set_lobby_start_available(true)
+
+func _lobby_ready(can_start:bool)->void:
+	_lobby_can_start=can_start
+	if not is_instance_valid(menu) or is_instance_valid(session):return
+	if lan.role=="host":
+		menu.set_lobby_start_available(true)
+		if menu.has_method("set_lobby_peer_present"):menu.set_lobby_peer_present(can_start)
+		if can_start:menu.show_status("Меҳмонон: %d аз %d. «Якҷоя оғоз кардан»-ро зер кунед."%[lan.guest_count(),lan.room_capacity()])
+	else:
+		menu.set_connecting(true)
+		menu.show_status("Пайваст шудед. Оғози бозиро интизор шавед.")
+
+func _network_status(message:String)->void:
+	if is_instance_valid(menu) and not is_instance_valid(session) and not _loading:
+		menu.show_status(message)
+
+func _host_start_game()->void:
+	if not is_instance_valid(lan) or not lan.start_game():
+		menu.show_status("Ҳуҷраи маҳаллӣ ҳоло омода нест.",true)
+
+func _network_game()->void:
+	if _loading or is_instance_valid(session) or not is_instance_valid(lan):return
+	_mount(true)
+
+func _mount(networked:bool)->void:
+	_loading=true
+	_mount_sequence+=1
+	var ticket:=_mount_sequence
+	menu.show_loading()
+	record_mount_stage("title")
+	# Yield long enough for the real title to present before any world work.
+	await get_tree().process_frame
+	await get_tree().process_frame
+	if ticket!=_mount_sequence or not _loading:return
+	record_mount_stage("resources")
+	var source:PackedScene
+	if DisplayServer.get_name()=="headless":
+		# Dummy backend avoids concurrent renderer resource creation in QA.
+		source=load(DISTRICT_PATH) as PackedScene
+	else:
+		var result:=ResourceLoader.load_threaded_request(DISTRICT_PATH,"PackedScene")
+		if result==OK or result==ERR_BUSY:
+			while ResourceLoader.load_threaded_get_status(DISTRICT_PATH)==ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+				await get_tree().process_frame
+				if ticket!=_mount_sequence or not _loading:return
+			if ResourceLoader.load_threaded_get_status(DISTRICT_PATH)==ResourceLoader.THREAD_LOAD_LOADED:
+				source=ResourceLoader.load_threaded_get(DISTRICT_PATH) as PackedScene
+	if source==null:
+		return_to_menu("Файлҳои ноҳияи Ёзғанд–Панҷ кушода нашуданд.")
+		return
+	record_mount_stage("world")
+	var scene:CanvasLayer=Session.new()
+	scene.name="DistrictSession"
+	session=scene
+	if networked:
+		scene.lan_role=lan.role
+		scene.lan_car_slot=lan.local_slot
+	add_child(scene)
+	await scene.open_primary(self,source)
+	if ticket!=_mount_sequence or not is_instance_valid(scene) or scene!=session or scene.is_queued_for_deletion():return
+	if not scene.active():
+		return_to_menu("Кушодани ноҳияи Ёзғанд–Панҷ муяссар нашуд.")
+		return
+	if networked:
+		var resume:Array=lan.take_resume_checkpoint()
+		var condition:PackedByteArray=lan.take_resume_condition()
+		if not resume.is_empty():await scene.restore_guest_checkpoint(resume,condition)
+		if ticket!=_mount_sequence or not is_instance_valid(scene) or scene!=session or scene.is_queued_for_deletion():return
+		lan.mount_world(scene.world,scene.visitor)
+		if lan.has_method("mount_fleet"):lan.mount_fleet(scene.fleet)
+		# The Android permission dialog can complete while the guest loads.
+		# Re-read at the actual LAN mount instead of trusting a stale result.
+		_voice_allowed=_has_mic_permission()
+		proximity.mount_session(scene,_voice_allowed)
+		three_proximity.mount_session(scene,_voice_allowed)
+	record_mount_stage("view")
+	scene.viewport.render_target_update_mode=SubViewport.UPDATE_WHEN_VISIBLE
+	await get_tree().process_frame
+	if ticket!=_mount_sequence or not is_instance_valid(scene) or scene!=session or scene.is_queued_for_deletion():return
+	menu.hide()
+	_loading=false
+	mount_stage="ready"
+	print("OROM_STARTUP ready")
+	if mobile_startup_profile:_clear_after_presented(ticket)
+
+func record_mount_stage(stage:String)->void:
+	mount_stage=stage
+	print("OROM_STARTUP ",stage)
+	if is_instance_valid(menu) and menu.page=="loading":
+		menu.show_status(str(STAGE_LABELS.get(stage,"Омодасозии манзара"))+"…")
+	if mobile_startup_profile:
+		var mark:=FileAccess.open(STARTUP_JOURNAL,FileAccess.WRITE)
+		if mark!=null:mark.store_line(stage)
+
+func _previous_startup_stage()->String:
+	if not FileAccess.file_exists(STARTUP_JOURNAL):return ""
+	var value:=FileAccess.get_file_as_string(STARTUP_JOURNAL).strip_edges()
+	return value.left(32) if value.is_valid_identifier() else "startup"
+
+func _clear_after_presented(ticket:int)->void:
+	# Keep a small local breadcrumb if the process dies during the first
+	# seconds of presentation. No personal data, network, or claim of FPS.
+	var started:=Time.get_ticks_msec()
+	var frames:=0
+	while frames<30 or Time.get_ticks_msec()-started<3000:
+		await get_tree().process_frame
+		if ticket!=_mount_sequence or not is_instance_valid(session):return
+		frames+=1
+	_clear_startup_journal()
+
+func _clear_startup_journal()->void:
+	if mobile_startup_profile and FileAccess.file_exists(STARTUP_JOURNAL):DirAccess.remove_absolute(STARTUP_JOURNAL)
+
+func _cancel_lobby()->void:
+	if is_instance_valid(proximity):proximity.reset_session()
+	if is_instance_valid(three_proximity):three_proximity.reset_session()
+	if not is_instance_valid(lan) or lan.role.is_empty():return
+	_closing=true
+	lan.leave()
+	_closing=false
+	_lobby_can_start=false
+
+func _network_ended(reason:String)->void:
+	if _closing:return
+	_lobby_can_start=false
+	return_to_menu(reason)
+
+func return_to_menu(reason:String="")->void:
+	if reason.is_empty() and is_instance_valid(lan) and lan.finish_guest_departure():
+		# The final position receipt may take a fraction of a second. The
+		# user's microphone and call end at the exit tap, not at the ACK.
+		lan.call_hangup()
+		if is_instance_valid(proximity):proximity.reset_session()
+		if is_instance_valid(three_proximity):three_proximity.reset_session()
+		return
+	_exit_to_title(reason)
+
+func _exit_to_title(reason:String="")->void:
+	_mount_sequence+=1
+	_clear_startup_journal()
+	mount_stage=""
+	_cancel_lobby()
+	if is_instance_valid(session):
+		session.hide()
+		session.process_mode=Node.PROCESS_MODE_DISABLED
+		session.queue_free()
+		session=null
+	_loading=false
+	menu.show()
+	if reason.is_empty():
+		menu.show_home()
+	else:
+		if _last_code_room:menu.show_code_room()
+		else:menu.show_friends()
+		menu.set_connecting(false)
+		menu.show_status(reason,true)
+
+func reset_district()->void:
+	return_to_menu()

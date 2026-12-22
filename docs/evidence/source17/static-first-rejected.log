@@ -1,0 +1,88 @@
+test_command_line_counts_utf8_bytes_not_characters (tests.test_android_evidence.AndroidArchiveTests.test_command_line_counts_utf8_bytes_not_characters) ... ok
+test_delivered_arm64_must_never_embed_qa_argument (tests.test_android_evidence.AndroidArchiveTests.test_delivered_arm64_must_never_embed_qa_argument) ... ok
+test_delivery_notice_gate_reads_actual_license_text (tests.test_android_evidence.AndroidArchiveTests.test_delivery_notice_gate_reads_actual_license_text) ... ok
+test_delivery_notice_gate_rejects_missing_shipped_notices (tests.test_android_evidence.AndroidArchiveTests.test_delivery_notice_gate_rejects_missing_shipped_notices) ... ok
+test_delivery_requires_actual_arm64_elf (tests.test_android_evidence.AndroidArchiveTests.test_delivery_requires_actual_arm64_elf) ... ok
+test_emulator_variant_requires_explicit_opt_in (tests.test_android_evidence.AndroidArchiveTests.test_emulator_variant_requires_explicit_opt_in) ... ok
+test_missing_or_truncated_command_line_is_rejected (tests.test_android_evidence.AndroidArchiveTests.test_missing_or_truncated_command_line_is_rejected) ... ok
+test_mit_name_without_required_permission_notice_is_rejected (tests.test_android_evidence.AndroidArchiveTests.test_mit_name_without_required_permission_notice_is_rejected) ... ok
+test_mixed_architecture_is_rejected (tests.test_android_evidence.AndroidArchiveTests.test_mixed_architecture_is_rejected) ... ok
+test_packaged_texture_rejects_observed_zero_header_with_plausible_length (tests.test_android_evidence.AndroidArchiveTests.test_packaged_texture_rejects_observed_zero_header_with_plausible_length) ... ok
+test_provenance_checks_the_actual_packaged_commit (tests.test_android_evidence.AndroidArchiveTests.test_provenance_checks_the_actual_packaged_commit) ... ok
+test_provenance_does_not_accept_an_abbreviated_commit (tests.test_android_evidence.AndroidArchiveTests.test_provenance_does_not_accept_an_abbreviated_commit) ... ok
+test_qa_argument_before_separator_or_duplicate_cannot_enable_test_mode (tests.test_android_evidence.AndroidArchiveTests.test_qa_argument_before_separator_or_duplicate_cannot_enable_test_mode) ... ok
+test_qa_launcher_requires_trusted_packaged_user_argument (tests.test_android_evidence.AndroidArchiveTests.test_qa_launcher_requires_trusted_packaged_user_argument) ... ok
+test_speech_license_without_noncommercial_notice_is_rejected (tests.test_android_evidence.AndroidArchiveTests.test_speech_license_without_noncommercial_notice_is_rejected) ... ok
+test_wind_license_without_author_is_rejected (tests.test_android_evidence.AndroidArchiveTests.test_wind_license_without_author_is_rejected) ... ok
+test_airborne_or_held_pointer_lifecycle_baseline_is_rejected (tests.test_android_evidence.AndroidInputEvidenceTests.test_airborne_or_held_pointer_lifecycle_baseline_is_rejected) ... ok
+test_camera_rotation_alone_does_not_prove_movement (tests.test_android_evidence.AndroidInputEvidenceTests.test_camera_rotation_alone_does_not_prove_movement) ... ok
+test_emulator_frame_pacing_override_must_be_observed (tests.test_android_evidence.AndroidInputEvidenceTests.test_emulator_frame_pacing_override_must_be_observed) ... ok
+test_independent_live_pointer_owners_required (tests.test_android_evidence.AndroidInputEvidenceTests.test_independent_live_pointer_owners_required) ... ok
+test_injected_jump_without_physics_jump_is_rejected (tests.test_android_evidence.AndroidInputEvidenceTests.test_injected_jump_without_physics_jump_is_rejected) ... ok
+test_jump_without_three_simultaneous_owners_is_rejected (tests.test_android_evidence.AndroidInputEvidenceTests.test_jump_without_three_simultaneous_owners_is_rejected) ... ok
+test_observed_input_evidence_is_accepted_with_limits (tests.test_android_evidence.AndroidInputEvidenceTests.test_observed_input_evidence_is_accepted_with_limits) ... ok
+test_real_airborne_landing_before_home_passes_but_post_baseline_drift_fails (tests.test_android_evidence.AndroidInputEvidenceTests.test_real_airborne_landing_before_home_passes_but_post_baseline_drift_fails) ... ok
+test_stale_resume_diagnostic_is_rejected (tests.test_android_evidence.AndroidInputEvidenceTests.test_stale_resume_diagnostic_is_rejected) ... ok
+test_adb_zero_exit_with_cat_error_then_stale_sample_cannot_finish_startup (tests.test_android_evidence.AndroidStartupTests.test_adb_zero_exit_with_cat_error_then_stale_sample_cannot_finish_startup) ... ok
+test_multitouch_ack_waits_for_observed_horizontal_progress (tests.test_android_evidence.AndroidStartupTests.test_multitouch_ack_waits_for_observed_horizontal_progress) ... ok
+test_pointer_wait_requires_live_distinct_owners_in_new_frame (tests.test_android_evidence.AndroidStartupTests.test_pointer_wait_requires_live_distinct_owners_in_new_frame) ... ok
+test_pre_home_wait_requires_landing_release_and_fresh_physics (tests.test_android_evidence.AndroidStartupTests.test_pre_home_wait_requires_landing_release_and_fresh_physics) ... ok
+test_stale_physics_sample_times_out_instead_of_becoming_gameplay_evidence (tests.test_android_evidence.AndroidStartupTests.test_stale_physics_sample_times_out_instead_of_becoming_gameplay_evidence) ... ok
+test_valid_position_without_real_physics_counter_is_rejected (tests.test_android_evidence.AndroidStartupTests.test_valid_position_without_real_physics_counter_is_rejected) ... ok
+test_corrupt_member_fails_whole_existing_cache (tests.test_texture_cache.ImportedTextureHeaderTests.test_corrupt_member_fails_whole_existing_cache) ... ok
+test_missing_or_empty_import_is_not_a_pass (tests.test_texture_cache.ImportedTextureHeaderTests.test_missing_or_empty_import_is_not_a_pass) ... ok
+test_rejects_observed_zero_cache_and_truncated_stream (tests.test_texture_cache.ImportedTextureHeaderTests.test_rejects_observed_zero_cache_and_truncated_stream) ... ok
+test_antiparallel_direction_keeps_orthonormal_handedness (tests.test_hand_quality_analysis.HandMathFixtures.test_antiparallel_direction_keeps_orthonormal_handedness) ... ok
+test_parallel_direction_does_not_introduce_twist (tests.test_hand_quality_analysis.HandMathFixtures.test_parallel_direction_does_not_introduce_twist) ... ok
+test_wrong_original_asset_is_refused_before_glb_parsing (tests.test_hand_quality_analysis.HandMathFixtures.test_wrong_original_asset_is_refused_before_glb_parsing) ... ok
+test_zero_direction_is_rejected (tests.test_hand_quality_analysis.HandMathFixtures.test_zero_direction_is_rejected) ... ok
+setUpClass (tests.test_hand_quality_analysis.OriginalHandSkinRegression) ... ERROR
+test_centres_stay_inside_their_own_face_and_away_from_hard_cell_edges (tests.test_night_sky_quality_static.NightSkyQualityTests.test_centres_stay_inside_their_own_face_and_away_from_hard_cell_edges) ... ok
+test_directions_are_finite_unit_vectors_without_pole_division (tests.test_night_sky_quality_static.NightSkyQualityTests.test_directions_are_finite_unit_vectors_without_pole_division) ... ok
+test_invalid_angular_values_are_not_accepted_as_quality_evidence (tests.test_night_sky_quality_static.NightSkyQualityTests.test_invalid_angular_values_are_not_accepted_as_quality_evidence) ... ok
+test_one_existing_texture_fetch_and_bounded_subdegree_point_radii (tests.test_night_sky_quality_static.NightSkyQualityTests.test_one_existing_texture_fetch_and_bounded_subdegree_point_radii) ... ok
+test_original_field_and_protected_lighting_functions_unchanged (tests.test_night_sky_quality_static.NightSkyQualityTests.test_original_field_and_protected_lighting_functions_unchanged) ... ok
+test_original_texture_has_actual_uniform_grain_not_authored_star_shapes (tests.test_night_sky_quality_static.NightSkyQualityTests.test_original_texture_has_actual_uniform_grain_not_authored_star_shapes) ... ok
+test_pixel_footprint_softens_peaks_without_changing_integrated_light (tests.test_night_sky_quality_static.NightSkyQualityTests.test_pixel_footprint_softens_peaks_without_changing_integrated_light) ... ok
+test_prepared_reflection_call_graph_has_no_derivatives_or_implicit_texture (tests.test_night_sky_quality_static.NightSkyQualityTests.test_prepared_reflection_call_graph_has_no_derivatives_or_implicit_texture) ... ok
+test_profile_is_round_nonnegative_and_decreases_with_angular_distance (tests.test_night_sky_quality_static.NightSkyQualityTests.test_profile_is_round_nonnegative_and_decreases_with_angular_distance) ... ok
+test_seed_is_independent_of_time_camera_and_resolution (tests.test_night_sky_quality_static.NightSkyQualityTests.test_seed_is_independent_of_time_camera_and_resolution) ... ok
+test_sparse_nonempty_upper_hemisphere_with_visible_magnitude_range (tests.test_night_sky_quality_static.NightSkyQualityTests.test_sparse_nonempty_upper_hemisphere_with_visible_magnitude_range) ... ok
+test_static_fixture_is_exact_source16 (tests.test_night_sky_quality_static.NightSkyQualityTests.test_static_fixture_is_exact_source16) ... ok
+test_all_prior_water_operations_are_identical (tests.test_render_work.RenderWorkTests.test_all_prior_water_operations_are_identical) ... ok
+test_branched_lighting_and_sampling_contain_no_derivatives (tests.test_render_work.RenderWorkTests.test_branched_lighting_and_sampling_contain_no_derivatives) ... ok
+test_entire_weather_lighting_math_is_retained (tests.test_render_work.RenderWorkTests.test_entire_weather_lighting_math_is_retained) ... FAIL
+test_exact_published_reference_bytes (tests.test_render_work.RenderWorkTests.test_exact_published_reference_bytes) ... ok
+test_zero_weight_branch_precedes_only_derivative_free_work (tests.test_render_work.RenderWorkTests.test_zero_weight_branch_precedes_only_derivative_free_work) ... ok
+
+======================================================================
+ERROR: setUpClass (tests.test_hand_quality_analysis.OriginalHandSkinRegression)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e1c0a20134c1/orom-integration17/tests/test_hand_quality_analysis.py", line 42, in setUpClass
+    cls.player = hq.HandAsset(ROOT/"assets/characters/player.glb")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e1c0a20134c1/orom-integration17/tools/hand_quality_analyze.py", line 74, in __init__
+    self.sha256 = hashlib.sha256(self.path.read_bytes()).hexdigest()
+                                 ^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/e1c0a20134c1/orom-integration17/assets/characters/player.glb'
+
+======================================================================
+FAIL: test_entire_weather_lighting_math_is_retained (tests.test_render_work.RenderWorkTests.test_entire_weather_lighting_math_is_retained)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e1c0a20134c1/orom-integration17/tests/test_render_work.py", line 44, in test_entire_weather_lighting_math_is_retained
+    self.assertEqual(old_body, body(current, "lit_sky_prepared"))
+AssertionError: '\n    bool below_horizon = ray.y < 0.0;\n    //[2590 chars]);\n' != '\n    return lit_sky_filtered(ray, reflection, land, 0.0);\n'
+Diff is 2747 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 55 tests in 0.159s
+
+FAILED (failures=1, errors=1)

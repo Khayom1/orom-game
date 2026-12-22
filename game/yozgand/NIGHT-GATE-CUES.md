@@ -1,0 +1,10 @@
+# Ёзғанд village night orientation
+The native stock night sample shows a credible dark lane, but a visitor cannot pick out a gate by address even when following the road guidance. This pass does not brighten the night preset. At two existing in-game gates, the west-lane east approach (house 138/H32) and the return approach (house 131/H15), small enamel addresses face both across and along the lane. A warm pin-sized hooded threshold lens makes the pier easier to recognize. The address paint uses the existing personal torch response when enabled.
+
+The position is taken from precise modeled pillar faces (H32 Hull192, H15 Hull107), independent of new scene props elsewhere. These are fictional OROM house addresses and authored gate hardware, not mapped homes, people or survey evidence of public lamps. No real-world sign or light inventory is claimed.
+
+Only the opt-in gates in the isolated Ёзғанд visit are affected. All marker faces are opaque, geometry batched as one mesh, no textures and no shadows. The illuminated lens affects its own pixels and does not create a spatial light or brighten terrain, windows or sky. Walkable thresholds are untouched. No map, min-distance sensor, animation, cache service, per-frame updater or export dependency.
+
+Integration files: game/yozgand/gate_night_cues.gd, game/yozgand/gate_night_cues.gdshader and the one authored child node in game/yozgand/yozgand_real.tscn. Nothing in lighting, visit controls, daylight, west frontage, route geometry, or any GLB changes. Native test uses the real Yozgand scene and its private visit-light controller. Fixed close-camera shots omit game HUD, cannot establish a handset benchmark, and do not establish a GTA-V quality grade.
+
+Native support test (Godot 4.6.3) passed 14/14 assertions: all four perimeter plates are 7 mm proud of their masonry pier collision faces, and all ten approach samples have ground underfoot and an unobstructed player capsule. Asset budget: one opaque visual batch, 256 triangles total, zero lights, colliders, textures or callbacks per frame.

@@ -1,0 +1,466 @@
+{
+  "engine": "4.6.3.stable.official.7d41c59c4",
+  "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "native": {
+    "bench": {
+      "daewoo_nexia": {
+        "flat": {
+          "best_speed_kmh_milli": 165211,
+          "end_speed_kmh_milli": 165211,
+          "gear_at_end": 4,
+          "grade_resistance_n": 0,
+          "meters_milli": 3213708,
+          "peak_drawbar_n": 5498,
+          "speed_at_5s_kmh_milli": 51100,
+          "zero_to100_s_milli": 14083
+        },
+        "grade_10pct": {
+          "best_speed_kmh_milli": 43704,
+          "end_speed_kmh_milli": 43704,
+          "gear_at_end": 2,
+          "grade_resistance_n": 986,
+          "meters_milli": 33594,
+          "peak_drawbar_n": 5471,
+          "speed_at_5s_kmh_milli": 39093,
+          "zero_to100_s_milli": -1000
+        }
+      },
+      "lada_niva_4x4": {
+        "flat": {
+          "best_speed_kmh_milli": 143248,
+          "end_speed_kmh_milli": 143248,
+          "gear_at_end": 5,
+          "grade_resistance_n": 0,
+          "meters_milli": 2854103,
+          "peak_drawbar_n": 9737,
+          "speed_at_5s_kmh_milli": 46937,
+          "zero_to100_s_milli": 17033
+        },
+        "grade_10pct": {
+          "best_speed_kmh_milli": 41019,
+          "end_speed_kmh_milli": 41019,
+          "gear_at_end": 2,
+          "grade_resistance_n": 1181,
+          "meters_milli": 29454,
+          "peak_drawbar_n": 9737,
+          "speed_at_5s_kmh_milli": 35639,
+          "zero_to100_s_milli": -1000
+        }
+      },
+      "mercedes_s_class_1999": {
+        "flat": {
+          "best_speed_kmh_milli": 226318,
+          "end_speed_kmh_milli": 226318,
+          "gear_at_end": 5,
+          "grade_resistance_n": 0,
+          "meters_milli": 4337224,
+          "peak_drawbar_n": 7109,
+          "speed_at_5s_kmh_milli": 66679,
+          "zero_to100_s_milli": 8650
+        },
+        "grade_10pct": {
+          "best_speed_kmh_milli": 60815,
+          "end_speed_kmh_milli": 60815,
+          "gear_at_end": 2,
+          "grade_resistance_n": 1654,
+          "meters_milli": 50669,
+          "peak_drawbar_n": 7074,
+          "speed_at_5s_kmh_milli": 51669,
+          "zero_to100_s_milli": -1000
+        }
+      },
+      "opel_astra_g": {
+        "flat": {
+          "best_speed_kmh_milli": 184095,
+          "end_speed_kmh_milli": 184095,
+          "gear_at_end": 5,
+          "grade_resistance_n": 0,
+          "meters_milli": 3630858,
+          "peak_drawbar_n": 5825,
+          "speed_at_5s_kmh_milli": 57799,
+          "zero_to100_s_milli": 11083
+        },
+        "grade_10pct": {
+          "best_speed_kmh_milli": 53528,
+          "end_speed_kmh_milli": 53528,
+          "gear_at_end": 2,
+          "grade_resistance_n": 1044,
+          "meters_milli": 40799,
+          "peak_drawbar_n": 5796,
+          "speed_at_5s_kmh_milli": 46477,
+          "zero_to100_s_milli": -1000
+        }
+      },
+      "toyota_prado_120": {
+        "flat": {
+          "best_speed_kmh_milli": 193223,
+          "end_speed_kmh_milli": 193115,
+          "gear_at_end": 5,
+          "grade_resistance_n": 0,
+          "meters_milli": 3904697,
+          "peak_drawbar_n": 11208,
+          "speed_at_5s_kmh_milli": 70399,
+          "zero_to100_s_milli": 8817
+        },
+        "grade_10pct": {
+          "best_speed_kmh_milli": 67667,
+          "end_speed_kmh_milli": 67667,
+          "gear_at_end": 2,
+          "grade_resistance_n": 2000,
+          "meters_milli": 62549,
+          "peak_drawbar_n": 11520,
+          "speed_at_5s_kmh_milli": 61025,
+          "zero_to100_s_milli": -1000
+        }
+      },
+      "vaz_2106": {
+        "flat": {
+          "best_speed_kmh_milli": 150000,
+          "end_speed_kmh_milli": 150000,
+          "gear_at_end": 4,
+          "grade_resistance_n": 0,
+          "meters_milli": 2966446,
+          "peak_drawbar_n": 4197,
+          "speed_at_5s_kmh_milli": 44465,
+          "zero_to100_s_milli": 16333
+        },
+        "grade_10pct": {
+          "best_speed_kmh_milli": 34867,
+          "end_speed_kmh_milli": 34867,
+          "gear_at_end": 1,
+          "grade_resistance_n": 1020,
+          "meters_milli": 21990,
+          "peak_drawbar_n": 4176,
+          "speed_at_5s_kmh_milli": 27291,
+          "zero_to100_s_milli": -1000
+        }
+      },
+      "vaz_2107": {
+        "flat": {
+          "best_speed_kmh_milli": 150018,
+          "end_speed_kmh_milli": 150018,
+          "gear_at_end": 5,
+          "grade_resistance_n": 0,
+          "meters_milli": 2956183,
+          "peak_drawbar_n": 4351,
+          "speed_at_5s_kmh_milli": 45374,
+          "zero_to100_s_milli": 16133
+        },
+        "grade_10pct": {
+          "best_speed_kmh_milli": 38578,
+          "end_speed_kmh_milli": 37672,
+          "gear_at_end": 2,
+          "grade_resistance_n": 1034,
+          "meters_milli": 28003,
+          "peak_drawbar_n": 4330,
+          "speed_at_5s_kmh_milli": 32978,
+          "zero_to100_s_milli": -1000
+        }
+      },
+      "vaz_2110": {
+        "flat": {
+          "best_speed_kmh_milli": 178109,
+          "end_speed_kmh_milli": 176953,
+          "gear_at_end": 5,
+          "grade_resistance_n": 0,
+          "meters_milli": 3465081,
+          "peak_drawbar_n": 5542,
+          "speed_at_5s_kmh_milli": 53504,
+          "zero_to100_s_milli": 12467
+        },
+        "grade_10pct": {
+          "best_speed_kmh_milli": 46306,
+          "end_speed_kmh_milli": 46111,
+          "gear_at_end": 2,
+          "grade_resistance_n": 1010,
+          "meters_milli": 34299,
+          "peak_drawbar_n": 5514,
+          "speed_at_5s_kmh_milli": 40455,
+          "zero_to100_s_milli": -1000
+        }
+      }
+    },
+    "checks": 13522,
+    "errors": [],
+    "models": {
+      "daewoo_nexia": {
+        "derated_rpm": 1143989,
+        "forward_overrun_min_mnm": -3267582,
+        "fuel_denied_crank_rpm_milli": 616308,
+        "idle_rpm": 790.0,
+        "knots_nm_milli": [
+          0,
+          67294,
+          102154,
+          120667,
+          117857,
+          103571,
+          80140,
+          0,
+          0
+        ],
+        "limiter_cut_frames": 591,
+        "limiter_peak_rpm_milli": 6081907,
+        "loaded_rpm": 857098,
+        "neutral_rpm": 1913015,
+        "partial_launch_mnm": 547674,
+        "peak_nm_milli": 123000,
+        "power_kw_milli": 55000,
+        "restart_ms": 425,
+        "reverse_drive_mnm": -429264,
+        "reverse_final_overrun_mnm": 305490,
+        "stall_ms": 100,
+        "trim_id": "nexia_n100_1996_eu_g15mf_mt5"
+      },
+      "lada_niva_4x4": {
+        "derated_rpm": 1091665,
+        "forward_overrun_min_mnm": -4734936,
+        "fuel_denied_crank_rpm_milli": 625027,
+        "idle_rpm": 840.0,
+        "knots_nm_milli": [
+          0,
+          66286,
+          101250,
+          117556,
+          129000,
+          116501,
+          70000,
+          0,
+          0
+        ],
+        "limiter_cut_frames": 544,
+        "limiter_peak_rpm_milli": 6006156,
+        "loaded_rpm": 907214,
+        "neutral_rpm": 1701213,
+        "partial_launch_mnm": 690218,
+        "peak_nm_milli": 129000,
+        "power_kw_milli": 61000,
+        "restart_ms": 617,
+        "reverse_drive_mnm": -553274,
+        "reverse_final_overrun_mnm": 472770,
+        "stall_ms": 108,
+        "trim_id": "niva_21214_2019_ru_mt5_h4"
+      },
+      "mercedes_s_class_1999": {
+        "converter_loaded_rpm_milli": 1459200,
+        "converter_ratio_milli": 1930,
+        "creep_mnm": 604472,
+        "cruise_lock_milli": 1000,
+        "derated_rpm": 1224256,
+        "forward_overrun_mnm": -111039,
+        "fuel_denied_crank_rpm_milli": 627451,
+        "idle_rpm": 690.0,
+        "kickdown_min_gear": 4,
+        "knots_nm_milli": [
+          0,
+          165537,
+          261167,
+          315000,
+          315000,
+          302200,
+          254678,
+          0,
+          0
+        ],
+        "limiter_cut_frames": 731,
+        "limiter_peak_rpm_milli": 6262581,
+        "loaded_rpm": 1627550,
+        "neutral_rpm": 2267940,
+        "peak_nm_milli": 315000,
+        "power_kw_milli": 165000,
+        "reverse_drive_mnm": -790602,
+        "sequential_gears": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "trim_id": "s320_w220_065_1999_de_m112_at5"
+      },
+      "opel_astra_g": {
+        "derated_rpm": 1343543,
+        "forward_overrun_min_mnm": -3995841,
+        "fuel_denied_crank_rpm_milli": 630395,
+        "idle_rpm": 775.0,
+        "knots_nm_milli": [
+          0,
+          83200,
+          124750,
+          141000,
+          145400,
+          135714,
+          120958,
+          0,
+          0
+        ],
+        "limiter_cut_frames": 661,
+        "limiter_peak_rpm_milli": 6508950,
+        "loaded_rpm": 1135024,
+        "neutral_rpm": 2457412,
+        "partial_launch_mnm": 684871,
+        "peak_nm_milli": 147000,
+        "power_kw_milli": 76000,
+        "restart_ms": 292,
+        "reverse_drive_mnm": -506755,
+        "reverse_final_overrun_mnm": 274766,
+        "stall_ms": 92,
+        "trim_id": "astra_g_classic2_2007_pl_z16xep_mt5"
+      },
+      "toyota_prado_120": {
+        "converter_loaded_rpm_milli": 1536416,
+        "converter_ratio_milli": 2050,
+        "creep_mnm": 743279,
+        "cruise_lock_milli": 1000,
+        "derated_rpm": 1220697,
+        "forward_overrun_mnm": -137356,
+        "fuel_denied_crank_rpm_milli": 632042,
+        "idle_rpm": 680.0,
+        "kickdown_min_gear": 4,
+        "knots_nm_milli": [
+          0,
+          192189,
+          285333,
+          351714,
+          374400,
+          342531,
+          254600,
+          0,
+          0
+        ],
+        "limiter_cut_frames": 710,
+        "limiter_peak_rpm_milli": 6206896,
+        "loaded_rpm": 1680138,
+        "neutral_rpm": 2193892,
+        "peak_nm_milli": 380000,
+        "power_kw_milli": 183000,
+        "reverse_drive_mnm": -1231923,
+        "sequential_gears": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "trim_id": "prado120_lc5_2006_uk_1grfe_at5_h4"
+      },
+      "vaz_2106": {
+        "derated_rpm": 971690,
+        "forward_overrun_min_mnm": -2999227,
+        "fuel_denied_crank_rpm_milli": 592029,
+        "idle_rpm": 785.0,
+        "knots_nm_milli": [
+          0,
+          56602,
+          96143,
+          114000,
+          113714,
+          104429,
+          0,
+          0,
+          0
+        ],
+        "limiter_cut_frames": 584,
+        "limiter_peak_rpm_milli": 5754271,
+        "loaded_rpm": 736136,
+        "neutral_rpm": 1510872,
+        "partial_launch_mnm": 469377,
+        "peak_nm_milli": 118000,
+        "power_kw_milli": 55500,
+        "restart_ms": 608,
+        "reverse_drive_mnm": -403124,
+        "reverse_final_overrun_mnm": 346534,
+        "stall_ms": 108,
+        "trim_id": "vaz2106_1985_su_2106_mt4"
+      },
+      "vaz_2107": {
+        "derated_rpm": 1109560,
+        "forward_overrun_min_mnm": -3369847,
+        "fuel_denied_crank_rpm_milli": 631510,
+        "idle_rpm": 835.0,
+        "knots_nm_milli": [
+          0,
+          62161,
+          98333,
+          111000,
+          114636,
+          104660,
+          0,
+          0,
+          0
+        ],
+        "limiter_cut_frames": 571,
+        "limiter_peak_rpm_milli": 5856570,
+        "loaded_rpm": 863882,
+        "neutral_rpm": 1752394,
+        "partial_launch_mnm": 539715,
+        "peak_nm_milli": 116000,
+        "power_kw_milli": 54800,
+        "restart_ms": 542,
+        "reverse_drive_mnm": -432632,
+        "reverse_final_overrun_mnm": 334808,
+        "stall_ms": 108,
+        "trim_id": "vaz21074_30_2010_ru_21067_20_mt5"
+      },
+      "vaz_2110": {
+        "derated_rpm": 1217093,
+        "forward_overrun_min_mnm": -3234004,
+        "fuel_denied_crank_rpm_milli": 637919,
+        "idle_rpm": 825.0,
+        "knots_nm_milli": [
+          0,
+          63842,
+          100000,
+          118600,
+          128150,
+          119739,
+          96750,
+          0,
+          0
+        ],
+        "limiter_cut_frames": 620,
+        "limiter_peak_rpm_milli": 6306094,
+        "loaded_rpm": 873516,
+        "neutral_rpm": 2121910,
+        "partial_launch_mnm": 554295,
+        "peak_nm_milli": 128300,
+        "power_kw_milli": 68000,
+        "restart_ms": 342,
+        "reverse_drive_mnm": -444804,
+        "reverse_final_overrun_mnm": 293806,
+        "stall_ms": 100,
+        "trim_id": "vaz21103_2004_ru_2112_mt5"
+      }
+    },
+    "ticks": 62638
+  },
+  "negative_controls": [
+    "manual lever interlock",
+    "reverse drives opposite sign",
+    "converter creep and multiplication",
+    "automatic sequential upshifts",
+    "forward coupled engine braking",
+    "partial clutch drives against standstill",
+    "fuel denied crank is not combustion",
+    "mechanical stall"
+  ],
+  "owner_requests": [
+    "LR-127",
+    "LR-128"
+  ],
+  "reference_stamp": "26-12-16 / researched production families and labeled calibrations",
+  "same_result_native_runs": 2,
+  "scope": "detached native crank/gearbox and virtual drum only; no gameplay, sound recording or device",
+  "source_sha256": {
+    "SOURCES.md": "715adcac5c309f55781667ab0e629e687bb88dbd11e5d46a1174d52c1e4eda5f",
+    "powertrain.gd": "73ba7e849c821fefc4f89669d4c87a5065564df5fc4de2c570cb00311274f066",
+    "powertrain_input.gd": "37a6238f811e8a010523858e6a432b10af18affd06eea61a549ec92c460d9092",
+    "powertrain_manifest.json": "8c2a25071f0c2cee3866e87ba7ccadbc1a8c1ec4efb0c64cc137f9ca496bfc39",
+    "powertrain_output.gd": "6bfd2725ff5647b5acceadf0f69ccd6e8340df13bb3e6f9da4a3b905782a49ea",
+    "powertrain_specs.json": "9369998b28a6bca2a8fb8d2a2fbb7035af93878aa5019e24db34ff866bfcb64f",
+    "probe.gd": "1a0a1c7327223225099bd2535fb2b40347419a12333dfb2aa756d508e6262ea8",
+    "project.godot": "b9002e63d397c58af20c2f3392b2cb6680c39d4b6763d7d3a734e7dff5654b7b",
+    "replay.py": "e7dde24041bdca833c394ded126f76b19d2ee44c094c31b748462743a039392b",
+    "test_receipt.py": "06d237112fa89bf428aaf7e4f5f293d51d5b4129aa85cd56675aa5654066e85a"
+  }
+}

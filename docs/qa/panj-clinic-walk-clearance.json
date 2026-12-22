@@ -1,0 +1,245 @@
+{
+  "baseline_apk": "2d550f2a2d0d4e85a516254f5be9ff684a98be766711ca1dd0b0af32ada3ce4c",
+  "candidate_player_commit": "629c1089dfeabc2ba5e8a6904cbd60e8c83cb5f8",
+  "candidate_player_source_sha256": "42cd501d33a922809b80f56720b3684b0b0aa055e801a3e2578cf5385991ed93",
+  "stock_walk": [
+    {
+      "actor_radius": 0.28999999165535,
+      "after_push": "(2.866699, -0.004863, 8.029297)",
+      "after_release": "(2.866699, -0.004863, 8.029297)",
+      "after_reverse": "(3.882568, -0.004155, 7.907227)",
+      "blocking_contacts": [
+        "yozgand_parked_01/LowerCollision"
+      ],
+      "car_local": "(0.786865, 0.546, 8.935547)",
+      "checks": 8,
+      "contacts": [
+        "@CollisionShape3D@585",
+        "LowerCollision"
+      ],
+      "escaped_at": -1,
+      "furthest_x": 2.86669921875,
+      "gap": 0.35,
+      "held_escape_m": 0.0,
+      "longest_idle_press_ticks": 180,
+      "natural_escape_samples": 0,
+      "overlap_ticks": 0,
+      "passed": 8,
+      "peak_step_m": 0.0480926036834717,
+      "protected_motion_seconds": 0.0,
+      "rail": "/root/OROMDistrict/DistrictSession/VillageVisit/VillageSurface/@SubViewport@21/Yozgand/PanjCivicArrival/Hospital/HospitalCollision/RailR",
+      "rail_x": 1.1599999666214,
+      "site": "hospital",
+      "start": "(3.459717, -0.004863, 7.94043)",
+      "toe": 7.72999994049885,
+      "wedge_tick": 29
+    },
+    {
+      "actor_radius": 0.28999999165535,
+      "after_push": "(1.459961, -0.00411, 7.926758)",
+      "after_release": "(1.464844, -0.00411, 7.92627)",
+      "after_reverse": "(3.865234, -0.004058, 7.639648)",
+      "blocking_contacts": [
+        "yozgand_parked_01/LowerCollision",
+        "HospitalCollision/RailR"
+      ],
+      "car_local": "(0.786865, 0.546, 9.044922)",
+      "checks": 9,
+      "contacts": [
+        "@CollisionShape3D@585",
+        "LowerCollision",
+        "RailR"
+      ],
+      "escaped_at": -1,
+      "furthest_x": 1.4599609375,
+      "gap": 0.46,
+      "held_escape_m": 0.0,
+      "longest_idle_press_ticks": 141,
+      "natural_escape_samples": 0,
+      "overlap_ticks": 0,
+      "passed": 9,
+      "peak_step_m": 0.0480926036834717,
+      "protected_motion_seconds": 0.0,
+      "rail": "/root/OROMDistrict/DistrictSession/VillageVisit/VillageSurface/@SubViewport@21/Yozgand/PanjCivicArrival/Hospital/HospitalCollision/RailR",
+      "rail_x": 1.1599999666214,
+      "site": "hospital",
+      "start": "(3.459717, -0.004863, 7.94043)",
+      "toe": 7.72999994049885,
+      "wedge_tick": 68
+    },
+    {
+      "actor_radius": 0.28999999165535,
+      "after_push": "(-0.192139, -0.004058, 8.064941)",
+      "after_release": "(-0.417969, -0.004058, 8.064453)",
+      "after_reverse": "(-0.495117, 0.14044, 6.252441)",
+      "blocking_contacts": [
+        "yozgand_parked_01/LowerCollision"
+      ],
+      "car_local": "(0.786865, 0.546, 9.185547)",
+      "checks": 8,
+      "contacts": [
+        "@CollisionShape3D@585",
+        "LowerCollision",
+        "Ramp"
+      ],
+      "escaped_at": -1,
+      "furthest_x": -0.192138671875,
+      "gap": 0.6,
+      "held_escape_m": 0.0,
+      "longest_idle_press_ticks": 1,
+      "natural_escape_samples": 0,
+      "overlap_ticks": 0,
+      "passed": 8,
+      "peak_step_m": 0.0480231493711472,
+      "protected_motion_seconds": 0.0,
+      "rail": "/root/OROMDistrict/DistrictSession/VillageVisit/VillageSurface/@SubViewport@21/Yozgand/PanjCivicArrival/Hospital/HospitalCollision/RailR",
+      "rail_x": 1.1599999666214,
+      "site": "hospital",
+      "start": "(3.459717, -0.004863, 7.94043)",
+      "toe": 7.72999994049885,
+      "wedge_tick": -1
+    }
+  ],
+  "candidate_walk": [
+    {
+      "actor_radius": 0.28999999165535,
+      "after_push": "(2.866699, -0.004863, 8.029297)",
+      "after_release": "(2.866699, -0.004863, 8.029297)",
+      "after_reverse": "(3.882568, -0.004155, 7.907227)",
+      "blocking_contacts": [
+        "yozgand_parked_01/LowerCollision"
+      ],
+      "car_local": "(0.786865, 0.546, 8.935547)",
+      "checks": 8,
+      "contacts": [
+        "@CollisionShape3D@585",
+        "LowerCollision"
+      ],
+      "escaped_at": -1,
+      "furthest_x": 2.86669921875,
+      "gap": 0.35,
+      "held_escape_m": 0.0,
+      "longest_idle_press_ticks": 180,
+      "natural_escape_samples": 0,
+      "overlap_ticks": 0,
+      "passed": 8,
+      "peak_step_m": 0.0480926036834717,
+      "protected_motion_seconds": 0.0,
+      "rail": "/root/OROMDistrict/DistrictSession/VillageVisit/VillageSurface/@SubViewport@21/Yozgand/PanjCivicArrival/Hospital/HospitalCollision/RailR",
+      "rail_x": 1.1599999666214,
+      "site": "hospital",
+      "start": "(3.459717, -0.004863, 7.94043)",
+      "toe": 7.72999994049885,
+      "wedge_tick": 29
+    },
+    {
+      "actor_radius": 0.28999999165535,
+      "after_push": "(1.635742, -0.00411, 7.697266)",
+      "after_release": "(1.661133, -0.00411, 7.663086)",
+      "after_reverse": "(3.870605, -0.00411, 7.399414)",
+      "blocking_contacts": [
+        "yozgand_parked_01/LowerCollision",
+        "HospitalCollision/RailR"
+      ],
+      "car_local": "(0.786865, 0.546, 9.044922)",
+      "checks": 9,
+      "contacts": [
+        "@CollisionShape3D@585",
+        "LowerCollision",
+        "RailR"
+      ],
+      "escaped_at": 89,
+      "furthest_x": 1.4599609375,
+      "gap": 0.46,
+      "held_escape_m": 0.289077341556549,
+      "longest_idle_press_ticks": 16,
+      "natural_escape_samples": 1,
+      "overlap_ticks": 0,
+      "passed": 9,
+      "peak_step_m": 0.0480926036834717,
+      "protected_motion_seconds": 0.25,
+      "rail": "/root/OROMDistrict/DistrictSession/VillageVisit/VillageSurface/@SubViewport@21/Yozgand/PanjCivicArrival/Hospital/HospitalCollision/RailR",
+      "rail_x": 1.1599999666214,
+      "site": "hospital",
+      "start": "(3.459717, -0.004863, 7.94043)",
+      "toe": 7.72999994049885,
+      "wedge_tick": 68
+    },
+    {
+      "actor_radius": 0.28999999165535,
+      "after_push": "(-0.192139, -0.004058, 8.064941)",
+      "after_release": "(-0.417969, -0.004058, 8.064453)",
+      "after_reverse": "(-0.495117, 0.14044, 6.252441)",
+      "blocking_contacts": [
+        "yozgand_parked_01/LowerCollision"
+      ],
+      "car_local": "(0.786865, 0.546, 9.185547)",
+      "checks": 8,
+      "contacts": [
+        "@CollisionShape3D@585",
+        "LowerCollision",
+        "Ramp"
+      ],
+      "escaped_at": -1,
+      "furthest_x": -0.192138671875,
+      "gap": 0.6,
+      "held_escape_m": 0.0,
+      "longest_idle_press_ticks": 1,
+      "natural_escape_samples": 0,
+      "overlap_ticks": 0,
+      "passed": 8,
+      "peak_step_m": 0.0480231493711472,
+      "protected_motion_seconds": 0.0,
+      "rail": "/root/OROMDistrict/DistrictSession/VillageVisit/VillageSurface/@SubViewport@21/Yozgand/PanjCivicArrival/Hospital/HospitalCollision/RailR",
+      "rail_x": 1.1599999666214,
+      "site": "hospital",
+      "start": "(3.459717, -0.004863, 7.94043)",
+      "toe": 7.72999994049885,
+      "wedge_tick": -1
+    }
+  ],
+  "unchanged_stock_door_controls": [
+    {
+      "checks": 7,
+      "chosen_door": 0,
+      "deep_overlap": 0,
+      "frames": 27,
+      "gap": 0.46,
+      "grounded": 27,
+      "max_step_m": 0.0467817485332489,
+      "passed": 7,
+      "progress_m": 1.21785581111908,
+      "standing_after_exit": "(0.438965, 0.022755, 7.562012)",
+      "walk_direction": "(0.0, 0.0, -1.0)",
+      "x": 0.5
+    },
+    {
+      "checks": 7,
+      "chosen_door": 0,
+      "deep_overlap": 0,
+      "frames": 29,
+      "gap": 0.46,
+      "grounded": 29,
+      "max_step_m": 0.0467734150588512,
+      "passed": 7,
+      "progress_m": 1.27027642726898,
+      "standing_after_exit": "(0.828857, 0.0363, 7.410645)",
+      "walk_direction": "(0.0, 0.0, -1.0)",
+      "x": 1.16
+    },
+    {
+      "checks": 7,
+      "chosen_door": 0,
+      "deep_overlap": 0,
+      "frames": 28,
+      "gap": 0.46,
+      "grounded": 28,
+      "max_step_m": 0.0482837073504925,
+      "passed": 7,
+      "progress_m": 1.27230072021484,
+      "standing_after_exit": "(1.486572, -0.004847, 7.561035)",
+      "walk_direction": "(1.0, 0.0, 0.0)",
+      "x": 1.54
+    }
+  ]
+}

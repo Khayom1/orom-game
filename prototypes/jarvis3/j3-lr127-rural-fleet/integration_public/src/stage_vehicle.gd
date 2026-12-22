@@ -1,0 +1,249 @@
+extends "../../runtime/chassis/road_chassis_3d.gd"
+## Scope: temporary host prototype. No stock player, ownership or drivetrain override.
+const Powertrain := preload("../../runtime/powertrain/powertrain.gd")
+const InputFrame := preload("../../runtime/powertrain/powertrain_input.gd")
+const PERIOD := 1.0/60.0
+var instance_id := ""
+var trim_id := ""
+var model_key := ""
+var _condition_store: RefCounted
+var _power := Powertrain.new()
+var _power_input := InputFrame.new()
+var _view: Dictionary = {}
+var _drivetrain: Dictionary = {}
+var _readback: RefCounted
+var _driver := Vector4.ZERO # throttle signed, service brake, steer, wetness
+var _parking := true
+var _stage_frame := 0
+var _previous: Vector3
+var _position_initialized := false
+var _distance_remainder := 0.0
+var _clutch := 0.0
+var _shift_dwell := 0.0
+var _rolling_radius := 0.0
+var _hold := ""
+var _last_output_torque := 0.0
+var _proposed_torque := 0.0
+var _art: Dictionary = {}
+var _wheel_roll := PackedFloat64Array([0,0,0,0])
+var _visual_cache: RefCounted
+var _far_visual := false
+
+func init_stage(row: Dictionary, catalog: RefCounted, condition: RefCounted, initial_fuel_ml: int = -1) -> bool:
+ var model: String = row.model_key
+ var id: String = row.instance_id
+ if not _power.configure(StringName(model)):
+  return false
+ _drivetrain = _power.metadata()
+ var trim: String = _drivetrain.get("trim_id","")
+ if trim.is_empty() or not configure(model,"model",trim):
+  return false
+ # A failed visual attachment must not reserve a condition-store identity.
+ var parts: Dictionary = catalog.attach(self,row)
+ if parts.is_empty():
+  return false
+ var result: Dictionary = condition.create_vehicle_for_trim(id,model,trim,initial_fuel_ml)
+ if result.get("ok") != true or result.view.trim_ref != model + "/" + trim:
+  return false
+ _rolling_radius = get_vehicle_spec().radius
+ _power.reset(false)
+ _art = parts
+ _visual_cache = catalog
+ instance_id = id
+ model_key = model
+ trim_id = trim
+ _condition_store = condition
+ _view = result.view
+ name = id
+ return true
+
+func request_control(throttle: float, brake: float, steer: float, park: bool, rain: float) -> bool:
+ if not is_finite(throttle) or not is_finite(brake) or not is_finite(steer) or not is_finite(rain) or absf(throttle)>1.0 or brake<0.0 or brake>1.0 or absf(steer)>1.0 or rain<0.0 or rain>1.0:
+  _driver = Vector4.ZERO
+  _parking = true
+  return false
+ _driver = Vector4(throttle,brake,steer,rain)
+ _parking = park
+ return true
+
+func far_visual(far: bool) -> void:
+ if not _art.is_empty() and far!=_far_visual:
+  _visual_cache.set_far(_art,far)
+  _far_visual=far
+
+func seat_marker_local() -> Vector3:
+ if _art.is_empty():
+  return Vector3.ZERO
+ return get_visual_datum_local_m() + (_art.seat as Marker3D).position
+
+func _safe(reason: String) -> void:
+ _hold = reason
+ _last_output_torque = 0.0
+ set_total_wheel_drive_torque_nm(0.0)
+ set_driver_inputs(0.0,1.0,1.0)
+
+func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
+ _bridge(state)
+ # Chassis distributes input once here; rigid body remains entirely native solver-owned.
+ super(state)
+
+# Crank speed can rise with an open clutch and the driven wheels can spin.
+# Require the current ratio to support an upshift at actual road speed too.
+func _can_upshift(current: int, rpm: float, shaft: float, speed: float) -> bool:
+ if _shift_dwell > 0.0 or _clutch < 1.0 or current >= _drivetrain.gear_ratios.size() or speed <= 2.0:
+  return false
+ var coupled := minf(shaft,speed/_rolling_radius) * _power.ratio_for(current) * Powertrain.TO_RPM
+ return minf(rpm,coupled) > float(_drivetrain.limiter_rpm)*.76
+
+func _bridge(state: PhysicsDirectBodyState3D) -> void:
+ if not _hold.is_empty():
+  return
+ if _condition_store == null or absf(state.step-PERIOD)>0.00005:
+  _safe("sampling_frequency")
+  return
+ var origin := state.transform.origin
+ var travel_mm := _distance_remainder
+ if _position_initialized:
+  travel_mm += (origin-_previous).slide(Vector3.UP).length()*1000.0
+ _position_initialized = true
+ _previous = origin
+ if not is_finite(travel_mm) or travel_mm>1250.0:
+  _safe("distance_discontinuity")
+  return
+ var distance := floori(travel_mm)
+ _distance_remainder = travel_mm-distance
+ if _view.get("vehicle_id") != instance_id or int(_view.get("frame",-1)) != _stage_frame:
+  _safe("identity_or_sequence")
+  return
+ var eligible: bool = _view.get("can_start",false) and _view.drive_permission in ["drive","limp"]
+ var active: bool = _view.get("combustion",false) and eligible
+ var speed := state.linear_velocity.dot(-state.transform.basis.z)
+ var shaft := get_driven_wheel_angular_speed_rad_s()
+ var desired := -1 if _driver.x<-.001 else (1 if _driver.x>.001 else 0)
+ var current: int = _readback.gear if _readback != null else 0
+ var current_range: int = _readback.range_selected if _readback != null else 0
+ var running: bool = _readback.engine_running if _readback != null else false
+ var rpm: float = _readback.engine_rpm if _readback != null else 0.0
+ var manual: bool = _drivetrain.gearbox=="manual"
+ var brake := float(_driver.y)
+ var wanted := current if manual else current_range
+ var asking_wrong_way := desired != 0 and desired * speed < -0.28
+ var selector_threshold := absf(speed)<=0.55 and absf(shaft)<=2.8
+ var override_starter := active and not running and absf(speed)<0.3
+ if not active or not running or _parking or asking_wrong_way:
+  wanted = 0
+ elif desired != 0 and sign(wanted) != desired:
+  if selector_threshold or (desired > 0 and speed >= -0.15 and shaft >= -0.8):
+   wanted = desired
+  else:
+   wanted = 0
+ elif manual and wanted>0 and desired>0:
+  if _can_upshift(current,rpm,shaft,speed):
+   wanted = current+1
+  elif current > 1 and rpm < float(_drivetrain.idle_rpm)*1.1:
+   wanted = current-1
+ if asking_wrong_way or (_parking and absf(speed)>.3):
+  brake = maxf(brake,.55)
+ if not manual and wanted == -1 and current_range != -1:
+  brake = maxf(brake,.22) # Explicit interlock sample; no direct velocity override.
+ if manual:
+  var pedal_open: bool = wanted != current or wanted == 0 or brake>.5 and absf(speed)<2.0 or override_starter
+  if pedal_open:
+   _clutch = 0.0
+  else:
+   # Calibrated toy assisted clutch, open at rest and catch near sensible crank RPM.
+   var grip := clampf((rpm-float(_drivetrain.stall_rpm)*1.12)/950.0,.04,1.0)
+   if absf(speed)>2.4:
+    grip=maxf(grip,.70)
+   _clutch=move_toward(_clutch,grip,state.step*4.2)
+ else:
+  _clutch=0.0
+ _power_input.delta_s = state.step
+ _power_input.ignition_on = eligible
+ _power_input.starter = override_starter
+ _power_input.automatic_range = wanted if not manual else 0
+ _power_input.manual_gear = wanted if manual else 0
+ _power_input.clutch_engagement = _clutch
+ _power_input.vehicle_speed_mps = speed
+ _power_input.wheel_rad_s = shaft
+ _power_input.service_brake = brake
+ _power_input.throttle = absf(_driver.x) if active and running and not _parking and brake<.5 and not asking_wrong_way else 0.0
+ _power_input.combustion_derate = clampf(float(_view.get("torque_bp",0))/10000.0,0.0,1.0)
+ _readback = _power.tick(_power_input)
+ if not _readback.ok:
+  _safe("powertrain_"+str(_readback.error))
+  return
+ if manual:
+  _shift_dwell = maxf(0.0,_shift_dwell-state.step)
+  if _readback.gear != current:
+   _shift_dwell = float(_drivetrain.shift_dwell_s)
+ _proposed_torque = _readback.drive_torque_nm if active else 0.0
+ # Combustion idles even when this duty flag is false; "powered" is positive
+ # tractive shaft work, or positive commanded launch effort near zero angular speed.
+ # A forward/reverse overrun is negative signed power and is never fuel duty here.
+ var tractive := _proposed_torque*shaft>.10 if absf(shaft)>.22 else _proposed_torque*signf(float(_readback.gear))>.01
+ var powered: bool = active and _readback.engine_running and _power_input.throttle>.05 and _readback.engine_load>.01 and tractive and not _readback.engine_braking
+ var next: Dictionary = _condition_store.tick_vehicle(instance_id,{
+  "frame":_stage_frame+1,"distance_mm":distance,"ignition":eligible,"powered":powered,
+  "hard_brake":brake>.7 and absf(speed)>.35,"load_bp":roundi(clampf(_readback.engine_load,0.0,1.0)*10000.0),
+  "roughness_bp":0,"coolant_deci_c":900 if active else 180,"overrev":powered and _readback.limiter,
+  "towed":false,"impact_id":0,"impact_delta_v_mm_s":0,"impact_zone":"none"})
+ # Environment is known smooth synthetic pavement. Coolant is an explicit fixture assumption,
+ # not a sensed heat solver. Hull hits are NOT misattributed to the condition impact endpoint.
+ if next.get("ok") != true:
+  _safe("condition_"+str(next.get("code","unknown")))
+  return
+ var projected: Dictionary = next.view
+ if projected.get("vehicle_id")!=instance_id or int(projected.get("frame",-1))!=_stage_frame+1 or not projected.get("condition") is Dictionary:
+  _safe("condition_result_identity_or_sequence")
+  return
+ var grant: bool = projected.get("combustion",false) and projected.get("torque_bp",0)>0 and projected.drive_permission in ["drive","limp"] and projected.condition.fuel_ml>0
+ # Revoke ALL coupling on observed depletion/denial, including engine braking;
+ # service braking and mechanical losses remain separately controlled by chassis.
+ _last_output_torque = _proposed_torque if grant else 0.0
+ if not set_total_wheel_drive_torque_nm(_last_output_torque) or not set_driver_inputs(_driver.z,brake,1.0 if _parking else 0.0,"dry_asphalt",_driver.w):
+  _safe("chassis_input_rejected")
+  return
+ _view = projected
+ _stage_frame += 1
+
+func _process(delta: float) -> void:
+ if DisplayServer.get_name()!="headless":
+  sync_visual_wheels(delta)
+
+func sync_visual_wheels(delta: float) -> void:
+ if _art.is_empty() or not is_finite(delta) or delta<0.0 or delta>.10:
+  return
+ var native: Array = get_telemetry().get("wheels",[])
+ if native.size()!=4:
+  return
+ for i in 4:
+  var hub: Node3D = _art.hubs[i]
+  var roll: Node3D = _art.rolls[i]
+  var wheel: Dictionary = native[i]
+  hub.position=wheel.center_local_m
+  hub.rotation.y=-float(wheel.steer_rad)
+  _wheel_roll[i]=fposmod(_wheel_roll[i]-float(wheel.omega_rad_s)*delta,TAU)
+  roll.rotation.x=_wheel_roll[i]
+
+func observed() -> Dictionary:
+ var native := get_telemetry()
+ var grounded := 0
+ for wheel: Dictionary in native.get("wheels",[]):
+  if wheel.grounded:
+   grounded+=1
+ var out := {"sample":_stage_frame,"instance_id":instance_id,"trim_id":trim_id,"hold":_hold,
+  "forward_speed_m_s":float(native.get("speed_forward_mps",0.0)),
+  "engine_rpm":float(_readback.engine_rpm) if _readback != null else 0.0,
+  "engine_load":float(_readback.engine_load) if _readback != null else 0.0,
+  "engine_running":_readback != null and _readback.engine_running,
+  "audio_rpm_norm":float(_readback.audio_rpm_norm) if _readback != null else 0.0,
+  "audio_load":float(_readback.audio_load) if _readback != null else 0.0,
+  "audio_overrun":float(_readback.audio_overrun) if _readback != null else 0.0,
+  "gear":int(_readback.gear) if _readback != null else 0,
+  "wheel_spin_rad_s":Array(get_wheel_angular_speed_rad_s()),"contact_count":grounded,
+  "condition_factors":_view.get("physics_factors",{}).duplicate(true),"fuel_ml":_view.get("condition",{}).get("fuel_ml",-1),
+  "condition_revision":int(_view.get("revision",0)), "drive_permission":_view.get("drive_permission",""),
+  "fuel_type":_view.get("fuel_type",""), "odometer_mm":int(_view.get("odometer_mm",0)), 
+  "hull_contacts":int(native.get("hull_contacts",0)), "proposed_total_wheel_nm":_proposed_torque,"applied_total_wheel_nm":_last_output_torque}
+ return out

@@ -1,0 +1,349 @@
+{
+  "reviewed_utc": "2026-12-15T16:44:01.494816+00:00",
+  "source_commit": "c670d0ac1ce588bbc58f3b82781f8aa2d5dd8158",
+  "report_sha256": "834dcf97bfa2a97e9f6930efb2170e0d274d7260049c306e67b8732cc8e3d4c9",
+  "native_log_sha256": "66988edb10417ab207232b7e54fe7fd50e3e6eb5e9d0e5d21c0ec32b389da6ab",
+  "run_proof_sha256": "d91ccb158ff24d8fccd0ccb7b80a279b6c353e862617887c8ebaf750c19a7a0e",
+  "original_native_checks": 58,
+  "original_outer_bound_seconds": 600,
+  "actual_wall_seconds": 200.36313326699928,
+  "actual_finished_utc": "2026-12-15T16:26:34.602358+00:00",
+  "native_inputs_unchanged": true,
+  "independent_verifier_sha256": "2ca3297eab26f5f91c12d44ed5e878e30f2268729c43417f8903d3161b308a5b",
+  "source": {
+    "verified_git_files": {
+      "assets/surfaces/cloud_field.png": "511e6d5e5e104d9ca6cf0fb712795b336d3cbee31c4b5359b23af4d04399bd89",
+      "assets/surfaces/distant_ridges.png": "80bb9f2a8b29bd9c09f16e90ea1aa05ee78715541e873b5c06b8b868f4b8cedf",
+      "game/atmosphere.gd": "5d332a4e50e63fc53422f202e315941b37c64802fa89d2673e4c5c1d7a6b4089",
+      "game/audio_manager.gd": "e6ff1bbd0b1142dd657789610bb106412f525724806481234f39f322ec67ebf2",
+      "game/climate.gd": "6c177549d3e2004066764ea86ede50e613f72d62ec7f8024168d9dd80e46adb0",
+      "game/main.gd": "e05d64d9900bbfa122bc468039fa1d791da004b2feb307cf575e1183ae4a9cac",
+      "game/rural_layout.gd": "c88c6230f3f814ed9686c1d4e5a3cb6fcafafca7fd3cdd48da7a79b79c93f513",
+      "game/rural_world.gd": "82613af2fbd18687313b71af1a12c6ea119920a9b089c45d500ea5ce721e7b86",
+      "game/shore.gd": "56ba88eaa2a106af18b1810e0207807dc58512fa4ebf579ca6c022f8f117b1bb",
+      "game/village_layout.gd": "6ab63f5cab3e97c5d0ad65170df61a9e381199af2a40173bec331cde3f1085ce",
+      "game/world_stream.gd": "d882bd3c2e158d16748e3170f02b32b1e341f319f011716b19cb225319ffdbc6",
+      "qa/night_sky_quality_deband_capture.gd": "049150ef68b2f46c23e8eb2492a2fbcd44260dea1749928b0c8228f325026271",
+      "qa/night_sky_quality_stars_only.gdshaderinc": "1756a035b5ec122578e7ca1a5506cd6f3f2358252c90761f36ee3219ac138ddc",
+      "shaders/lake_motion.gdshaderinc": "33283e92d1e1fda73ba7c94fae90e8635abaf097fc681a9ce0dfa6becbe354f6",
+      "shaders/lake_sky.gdshaderinc": "28c6ce09eef6c934b888df9a6ad7e5668dcc112f295873d889e0b0960901055c",
+      "shaders/panorama.gdshader": "340a569627bf5bfb63c9be8d2d06a0a5700c6253a43375187952b38a50f4e09c",
+      "shaders/rural_terrain.gdshader": "3c1045e7c4c5150b5b2a3be9579d478408760569dabcf0b0b5e247f8f76588ed",
+      "shaders/terrain.gdshader": "b2ecad36deaa24c1925037f71e65d0fccf43f367b0b98e5472d34827b84598d3",
+      "shaders/water.gdshader": "920863e89024aca4b34e1d30e51307053036f5c3849d84540a71889d06149c3b",
+      "tests/test_night_sky_quality_deband.py": "ef887c435f79a531c13765ceb799a183c97d1870383da6586394f16e49e16946",
+      "tools/cloud_field.py": "0cab9a9fb094a4411ee9cadceb57d623ee87624a7eaec2084e5a2b16e6b835c5",
+      "tools/night_sky_quality_deband_probe.py": "d5741a35b721648d0157dbeed20886eac4c3eb93a21645feb5fd545780ce2be0",
+      "tools/night_sky_quality_probe.py": "27553ed73a6614811240f5a75f6840afde693b422e1541881ef1f82a9e4b034e"
+    },
+    "prepared_asset_hashes_recorded_by_CI": {},
+    "prepared_asset_scope": "Untracked prepared assets are recorded by this exact artifact/run; they are not described as Git blobs."
+  },
+  "media_integrity": {
+    "media": {
+      "night-sky-deband-coast-night-before.png": {
+        "sha256": "0b706a80fdcfa54b6e142ba5e413cbf3dd920c431c8fc0754179a6ae2bd66768",
+        "bytes": 684966,
+        "dimensions": [
+          1280,
+          720
+        ]
+      },
+      "night-sky-deband-coast-night-after.png": {
+        "sha256": "24b4980ced1103791fe9c9d6e069672ffbfe49f17ea3830717d96da7ab054c9f",
+        "bytes": 923078,
+        "dimensions": [
+          1280,
+          720
+        ]
+      },
+      "night-sky-deband-moon-night-before.png": {
+        "sha256": "a933b8bfc9c97fb097453fadd233de27a2f3de72ca43a81815e50153e43736d6",
+        "bytes": 256449,
+        "dimensions": [
+          1280,
+          720
+        ]
+      },
+      "night-sky-deband-moon-night-after.png": {
+        "sha256": "3a1bf7e5022bf19bcf6c5468b304958115034a9e635082888f6015ba90f8366e",
+        "bytes": 969931,
+        "dimensions": [
+          1280,
+          720
+        ]
+      },
+      "night-sky-deband-cloud-night-before.png": {
+        "sha256": "e55838e0eb8ef1270e93e3f33abaeb0fd6f1efdd29b68b93be2c5483921604be",
+        "bytes": 414318,
+        "dimensions": [
+          1280,
+          720
+        ]
+      },
+      "night-sky-deband-cloud-night-after.png": {
+        "sha256": "ebc49100e2b4eb30e7b77ce0c8817a1aacc125e2d333791473ddd56861778d57",
+        "bytes": 690939,
+        "dimensions": [
+          1280,
+          720
+        ]
+      },
+      "night-sky-deband-day-before.png": {
+        "sha256": "6fa059beb121c967edc98d4c4364ff4671febea691b95b7753d410ab3ba30cda",
+        "bytes": 840254,
+        "dimensions": [
+          1280,
+          720
+        ]
+      },
+      "night-sky-deband-day-after.png": {
+        "sha256": "6fa059beb121c967edc98d4c4364ff4671febea691b95b7753d410ab3ba30cda",
+        "bytes": 840254,
+        "dimensions": [
+          1280,
+          720
+        ]
+      },
+      "night-sky-deband-water-night-before.png": {
+        "sha256": "c9e84470f56bb8d56c55641e3f8b206afb0b2e67a4aea54670ca9c3b5ee26f58",
+        "bytes": 652870,
+        "dimensions": [
+          1280,
+          720
+        ]
+      },
+      "night-sky-deband-water-night-after.png": {
+        "sha256": "68e919c5e523165d9d73746b4c51a5ef59f6609904c9d39be5e32a3a46efb4c4",
+        "bytes": 792973,
+        "dimensions": [
+          1280,
+          720
+        ]
+      },
+      "night-sky-deband-motion-start.png": {
+        "sha256": "3a1bf7e5022bf19bcf6c5468b304958115034a9e635082888f6015ba90f8366e",
+        "bytes": 969931,
+        "dimensions": [
+          1280,
+          720
+        ]
+      },
+      "frame-00.png": {
+        "sha256": "ea2577f3c3d0866ad8ac4194001c8eb2324031747298f62ad198535744e195de",
+        "bytes": 970672,
+        "dimensions": [
+          1280,
+          720
+        ]
+      },
+      "frame-01.png": {
+        "sha256": "2982791aec34f505426bdf13bf5746b87aeb2a1a021a76de90ec9b5dcf87d0bc",
+        "bytes": 970690,
+        "dimensions": [
+          1280,
+          720
+        ]
+      },
+      "frame-02.png": {
+        "sha256": "f08bfbb1837b1f6f11ae073893e87b05359987ca048d3bf6a9396ff925388991",
+        "bytes": 970475,
+        "dimensions": [
+          1280,
+          720
+        ]
+      },
+      "frame-03.png": {
+        "sha256": "fba964facb49f6e539117de3dd28ff371b918c1b6b1f685ecf1e96222ae56d19",
+        "bytes": 970160,
+        "dimensions": [
+          1280,
+          720
+        ]
+      },
+      "frame-04.png": {
+        "sha256": "b6cd94f3f55d1747e55c41a023791cce8695e912f04d1f2142028b5f1d26a89b",
+        "bytes": 970054,
+        "dimensions": [
+          1280,
+          720
+        ]
+      },
+      "frame-05.png": {
+        "sha256": "a5b187d9009a4dac824eac7c8e677405eb64df0a084aaf0e4f6342f8182848cd",
+        "bytes": 970290,
+        "dimensions": [
+          1280,
+          720
+        ]
+      },
+      "frame-06.png": {
+        "sha256": "b6cd94f3f55d1747e55c41a023791cce8695e912f04d1f2142028b5f1d26a89b",
+        "bytes": 970054,
+        "dimensions": [
+          1280,
+          720
+        ]
+      },
+      "frame-07.png": {
+        "sha256": "fba964facb49f6e539117de3dd28ff371b918c1b6b1f685ecf1e96222ae56d19",
+        "bytes": 970160,
+        "dimensions": [
+          1280,
+          720
+        ]
+      },
+      "frame-08.png": {
+        "sha256": "f08bfbb1837b1f6f11ae073893e87b05359987ca048d3bf6a9396ff925388991",
+        "bytes": 970475,
+        "dimensions": [
+          1280,
+          720
+        ]
+      },
+      "frame-09.png": {
+        "sha256": "2982791aec34f505426bdf13bf5746b87aeb2a1a021a76de90ec9b5dcf87d0bc",
+        "bytes": 970690,
+        "dimensions": [
+          1280,
+          720
+        ]
+      },
+      "frame-10.png": {
+        "sha256": "ea2577f3c3d0866ad8ac4194001c8eb2324031747298f62ad198535744e195de",
+        "bytes": 970672,
+        "dimensions": [
+          1280,
+          720
+        ]
+      },
+      "frame-11.png": {
+        "sha256": "3a1bf7e5022bf19bcf6c5468b304958115034a9e635082888f6015ba90f8366e",
+        "bytes": 969931,
+        "dimensions": [
+          1280,
+          720
+        ]
+      },
+      "frame-12.png": {
+        "sha256": "c94621128ad8e39238fce49dc2ab06edd51ebb625609c77784c22432b6c8dd42",
+        "bytes": 969965,
+        "dimensions": [
+          1280,
+          720
+        ]
+      },
+      "frame-13.png": {
+        "sha256": "9d057ac9911dedf479bfaf748c90590072c854e7b2d1ee9f1b262d240c5d1909",
+        "bytes": 970505,
+        "dimensions": [
+          1280,
+          720
+        ]
+      },
+      "frame-14.png": {
+        "sha256": "eb78bb162dd7889112399c37525a2d2a561263fa2b05f4a3d0d2a4e405557471",
+        "bytes": 969881,
+        "dimensions": [
+          1280,
+          720
+        ]
+      },
+      "frame-15.png": {
+        "sha256": "086af28b00bf79264ba83932d0b8fcc1a4bf15709e5e7675ed5aba9d08a4c676",
+        "bytes": 969883,
+        "dimensions": [
+          1280,
+          720
+        ]
+      },
+      "frame-16.png": {
+        "sha256": "74daba280bdfe07650da49993e7a6eaaabe336242154989557f26c4544298737",
+        "bytes": 969372,
+        "dimensions": [
+          1280,
+          720
+        ]
+      },
+      "frame-17.png": {
+        "sha256": "82f1da7466d7a3d979768632ee7fc71a8917f3b5419165f8550a7c20d35e7279",
+        "bytes": 969147,
+        "dimensions": [
+          1280,
+          720
+        ]
+      },
+      "frame-18.png": {
+        "sha256": "74daba280bdfe07650da49993e7a6eaaabe336242154989557f26c4544298737",
+        "bytes": 969372,
+        "dimensions": [
+          1280,
+          720
+        ]
+      },
+      "frame-19.png": {
+        "sha256": "086af28b00bf79264ba83932d0b8fcc1a4bf15709e5e7675ed5aba9d08a4c676",
+        "bytes": 969883,
+        "dimensions": [
+          1280,
+          720
+        ]
+      },
+      "frame-20.png": {
+        "sha256": "eb78bb162dd7889112399c37525a2d2a561263fa2b05f4a3d0d2a4e405557471",
+        "bytes": 969881,
+        "dimensions": [
+          1280,
+          720
+        ]
+      },
+      "frame-21.png": {
+        "sha256": "9d057ac9911dedf479bfaf748c90590072c854e7b2d1ee9f1b262d240c5d1909",
+        "bytes": 970505,
+        "dimensions": [
+          1280,
+          720
+        ]
+      },
+      "frame-22.png": {
+        "sha256": "c94621128ad8e39238fce49dc2ab06edd51ebb625609c77784c22432b6c8dd42",
+        "bytes": 969965,
+        "dimensions": [
+          1280,
+          720
+        ]
+      },
+      "frame-23.png": {
+        "sha256": "3a1bf7e5022bf19bcf6c5468b304958115034a9e635082888f6015ba90f8366e",
+        "bytes": 969931,
+        "dimensions": [
+          1280,
+          720
+        ]
+      },
+      "night-sky-deband-motion-return.png": {
+        "sha256": "3a1bf7e5022bf19bcf6c5468b304958115034a9e635082888f6015ba90f8366e",
+        "bytes": 969931,
+        "dimensions": [
+          1280,
+          720
+        ]
+      }
+    },
+    "observed_convergence_draws": 241,
+    "scope": "Original image/hash/convergence/measurement integrity; frozen render observations are not artistic, auditory, shipping CPU or physical-device acceptance."
+  },
+  "root_opened_originals": [
+    "night-sky-deband-coast-night-before.png",
+    "night-sky-deband-coast-night-after.png",
+    "night-sky-deband-moon-night-before.png",
+    "night-sky-deband-moon-night-after.png"
+  ],
+  "visual_findings": "Broad dark bands around the moon and coast sky are visibly reduced. Fine fixed grain remains visible. Moon disc and cloud art remain simplified. This scoped correction does not constitute full artistic acceptance.",
+  "scope": "Original isolated c670 native evidence independently rechecked; not combined source17 runtime, Android, ordinary-gameplay performance, listening or A35 acceptance.",
+  "durable_evidence": {
+    "library_file_id": "libfile_643fa1706b6c819198c09e27b2e1ff93",
+    "bytes": 33499014,
+    "sha256": "43f1767fde57768109aa8432ba440bd692205c76d408ceb8db8252ffafcb88d5"
+  }
+}

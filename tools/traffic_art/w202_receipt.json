@@ -1,0 +1,108 @@
+{
+  "id": "mercedes_c_class_w202",
+  "dimensions_m": [
+    1.72,
+    1.427,
+    4.49
+  ],
+  "track_front_rear_m": [
+    1.499,
+    1.464
+  ],
+  "wheel_radius_m": 0.307,
+  "axles_z_m": [
+    -1.438,
+    1.252
+  ],
+  "brake_lens_right_xyz_m": [
+    0.62,
+    0.736,
+    2.17
+  ],
+  "driver_seat_xyz_m": [
+    -0.375,
+    0.514,
+    0.025
+  ],
+  "driver_base_xyz_m": [
+    -0.375,
+    0.004,
+    -0.435
+  ],
+  "lods": [
+    {
+      "lod": "near",
+      "triangles": 13650,
+      "surface_triangles": {
+        "Enamel": 4112,
+        "Trim": 4006,
+        "Glazing": 44,
+        "Wheel_x4": 5488
+      },
+      "unique_materials": 4,
+      "draw_surfaces": 7,
+      "glb_bytes": 738908,
+      "sha256": "057aaa4459c55cea98157ab92df596bbb15d1a77c5d6af60baffebb2ff431e0a",
+      "wheels": {
+        "WheelFL": [
+          -0.7495,
+          0.307,
+          -1.438
+        ],
+        "WheelFR": [
+          0.7495,
+          0.307,
+          -1.438
+        ],
+        "WheelRL": [
+          -0.732,
+          0.307,
+          1.252
+        ],
+        "WheelRR": [
+          0.732,
+          0.307,
+          1.252
+        ]
+      }
+    },
+    {
+      "lod": "far",
+      "triangles": 3198,
+      "surface_triangles": {
+        "Enamel": 1016,
+        "Trim": 1370,
+        "Glazing": 44,
+        "Wheel_x4": 768
+      },
+      "unique_materials": 4,
+      "draw_surfaces": 7,
+      "glb_bytes": 208108,
+      "sha256": "282e2cd3f711ac89b100fae69a18d79fa89ea54532988cb29df9238c48788938",
+      "wheels": {
+        "WheelFL": [
+          -0.7495,
+          0.307,
+          -1.438
+        ],
+        "WheelFR": [
+          0.7495,
+          0.307,
+          -1.438
+        ],
+        "WheelRL": [
+          -0.732,
+          0.307,
+          1.252
+        ],
+        "WheelRR": [
+          0.732,
+          0.307,
+          1.252
+        ]
+      }
+    }
+  ],
+  "reference": "https://media.mercedes-benz.com/en/article/e8cd17bc-742d-4ef5-a784-7057c08b5975",
+  "provenance": "New original vertex geometry, using only the OROM mesh utility and measured dimensions; photo is a visual reference only. No downloaded art, logos or textures."
+}

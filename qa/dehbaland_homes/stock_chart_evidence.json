@@ -1,0 +1,22 @@
+{
+  "control_pck_sha256": "cd0c77fefe10c84824883851da9bfc43a6e4e557d31b5c93c34ab7fd3b21de59",
+  "chart_pck_sha256": "2f4dfe0ea33c433dc98ba03f5b10ed08b599881e8c419fe956e20d353b4f099d",
+  "existing_entries": 1324,
+  "chart_entries": 1324,
+  "added": [],
+  "missing": [],
+  "changed": [
+    ".godot/uid_cache.bin",
+    "game/yozgand/district_minimap.gdc"
+  ],
+  "bytes_delta": 2528,
+  "stock_title_solo_open_close": {
+    "chart_lines": 1496,
+    "checks": 6,
+    "extra_nodes": 0,
+    "failed": 0,
+    "live_building_scenes_at_start": 0,
+    "open_view_number_count": 6
+  },
+  "error_lines": []
+}

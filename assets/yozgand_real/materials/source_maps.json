@@ -1,0 +1,66 @@
+[
+  {
+    "asset": "dry_ground_rocks",
+    "map": "Diffuse",
+    "public_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/dry_ground_rocks/dry_ground_rocks_diff_1k.jpg",
+    "bytes": 826834,
+    "sha256": "491ac5be54859171730c620ad768a615f600b81ce00d83bbeab8a7aed7b199d8",
+    "file": "dry_ground_rocks_Diffuse.jpg"
+  },
+  {
+    "asset": "dry_ground_rocks",
+    "map": "nor_gl",
+    "public_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/dry_ground_rocks/dry_ground_rocks_nor_gl_1k.jpg",
+    "bytes": 1263934,
+    "sha256": "0bba49a710d0d1f7497ac7c72db2f0ed622ed07397539ce2d5ba756bf5fb3051",
+    "file": "dry_ground_rocks_nor_gl.jpg"
+  },
+  {
+    "asset": "dry_ground_rocks",
+    "map": "Rough",
+    "public_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/dry_ground_rocks/dry_ground_rocks_rough_1k.jpg",
+    "bytes": 454494,
+    "sha256": "7138e6101ccc994eab22d9b02289e72668d2b2c0863e22141cb42b1043e9f122",
+    "file": "dry_ground_rocks_Rough.jpg"
+  },
+  {
+    "asset": "dry_ground_rocks",
+    "map": "AO",
+    "public_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/dry_ground_rocks/dry_ground_rocks_ao_1k.jpg",
+    "bytes": 610553,
+    "sha256": "e425feccc700d33aec02daacb898b427ab5284b24ad695894a0981e251978831",
+    "file": "dry_ground_rocks_AO.jpg"
+  },
+  {
+    "asset": "white_plaster_rough_02",
+    "map": "Diffuse",
+    "public_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_plaster_rough_02/white_plaster_rough_02_diff_1k.jpg",
+    "bytes": 734866,
+    "sha256": "1449dbca00e0c5c9588306313d910bbc8bfe201b4d8798dd4856fba822e47e09",
+    "file": "white_plaster_rough_02_Diffuse.jpg"
+  },
+  {
+    "asset": "white_plaster_rough_02",
+    "map": "nor_gl",
+    "public_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_plaster_rough_02/white_plaster_rough_02_nor_gl_1k.jpg",
+    "bytes": 489123,
+    "sha256": "95cb88137a13bc33a52c5215862ab2903a686dec7579d86a42aa1d765287349a",
+    "file": "white_plaster_rough_02_nor_gl.jpg"
+  },
+  {
+    "asset": "white_plaster_rough_02",
+    "map": "Rough",
+    "public_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_plaster_rough_02/white_plaster_rough_02_rough_1k.jpg",
+    "bytes": 587568,
+    "sha256": "2868a7b0b19bac754d32c40f29e8bc5c4e048fab0ef94af4dda3f81d5bb923c7",
+    "file": "white_plaster_rough_02_Rough.jpg"
+  },
+  {
+    "asset": "white_plaster_rough_02",
+    "map": "AO",
+    "public_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_plaster_rough_02/white_plaster_rough_02_ao_1k.jpg",
+    "bytes": 174704,
+    "sha256": "d73bdfc73882a7e9d52eac337247c216b2d915b59119cc0f26da805a4ca2b014",
+    "file": "white_plaster_rough_02_AO.jpg"
+  }
+]

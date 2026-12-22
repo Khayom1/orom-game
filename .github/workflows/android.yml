@@ -1,27 +1,36 @@
 name: Android APK and visual evidence
 on:
   push:
-    branches: [main]
+    branches: [main, feature/orom-sarband]
   pull_request:
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
   group: android-${{ github.ref }}
-  cancel-in-progress: true
+  # A verified recovery APK is retained in its completed run. Prefer the newest
+  # feature source over obsolete in-flight feature builds; never cancel main.
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 jobs:
   build:
+    # The first-party feature branch builds on push; avoid an identical PR run.
+    # Forks and other pull requests retain the normal pull_request gate.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository || github.event.pull_request.head.ref != 'feature/orom-sarband'
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    # Source16 adds bounded render ABBA, ordinary benchmark and Android FPS
+    # coverage. Individual readiness, playback and gameplay deadlines stay.
+    timeout-minutes: 95
     env:
-      GODOT_VERSION: '4.5.1'
-      GODOT_RELEASE: '4.5.1-stable'
+      GODOT_VERSION: '4.6.3'
+      GODOT_RELEASE: '4.6.3-stable'
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
@@ -32,15 +41,16 @@ jobs:
           sudo apt-get update -q
           sudo apt-get install -y --no-install-recommends blender xvfb xauth mesa-vulkan-drivers libvulkan1 libgl1-mesa-dri ffmpeg
           python -m pip install 'numpy==2.2.6' 'scipy==1.15.3' 'Pillow==11.3.0'
-          sdkmanager --install 'platform-tools' 'build-tools;35.0.0' 'platforms;android-35'
+          tools/android_sdk.sh
           mkdir -p "$RUNNER_TEMP/godot" "$HOME/.local/share/godot/export_templates/$GODOT_VERSION.stable" "$HOME/.config/godot" build
+          touch build/.gdignore
           cd "$RUNNER_TEMP/godot"
           base="https://github.com/godotengine/godot-builds/releases/download/$GODOT_RELEASE"
           engine="Godot_v$GODOT_RELEASE"_linux.x86_64.zip
           templates="Godot_v$GODOT_RELEASE"_export_templates.tpz
-          curl --fail --location --retry 3 -o "$engine" "$base/$engine"
-          curl --fail --location --retry 3 -o "$templates" "$base/$templates"
-          curl --fail --location --retry 3 -o SHA512-SUMS.txt "$base/SHA512-SUMS.txt"
+          curl --fail --location --retry 3 --retry-all-errors --retry-max-time 180 --connect-timeout 20 -o "$engine" "$base/$engine"
+          curl --fail --location --retry 3 --retry-all-errors --retry-max-time 180 --connect-timeout 20 -o "$templates" "$base/$templates"
+          curl --fail --location --retry 3 --retry-all-errors --retry-max-time 180 --connect-timeout 20 -o SHA512-SUMS.txt "$base/SHA512-SUMS.txt"
           grep -F -e "$engine" -e "$templates" SHA512-SUMS.txt > selected-checksums.txt
           test "$(wc -l < selected-checksums.txt)" -eq 2
           sha512sum -c selected-checksums.txt
@@ -49,28 +59,241 @@ jobs:
           unzip -q "$templates" 'templates/android_debug.apk' 'templates/android_release.apk' 'templates/version.txt'
           cp templates/* "$HOME/.local/share/godot/export_templates/$GODOT_VERSION.stable/"
           echo "$RUNNER_TEMP/godot" >> "$GITHUB_PATH"
-          printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\nexport/android/java_sdk_path = "%s"\nexport/android/android_sdk_path = "%s"\n' "$JAVA_HOME" "$ANDROID_HOME" > "$HOME/.config/godot/editor_settings-4.5.tres"
+          printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\nexport/android/java_sdk_path = "%s"\nexport/android/android_sdk_path = "%s"\n' "$JAVA_HOME" "$ANDROID_HOME" > "$HOME/.config/godot/editor_settings-4.6.tres"
           "$RUNNER_TEMP/godot/godot" --version
-      - name: Asset pipeline and deterministic audio
+          "$RUNNER_TEMP/godot/godot" --version | grep -E '^4\.6\.3\.stable\.'
+      - name: Reuse prepared offline assets
+        id: assets
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            .asset-cache
+            assets/visual
+            assets/audio/lake.ogg
+            assets/audio/ripple.ogg
+            assets/audio/step_*.ogg
+            assets/audio/stone.ogg
+            assets/audio/bird.ogg
+            assets/audio/reflections.ogg
+            assets/audio/foley
+            assets/characters/*.glb
+            assets/characters/textures
+            assets/characters/manifest.json
+            assets/wildlife/sparrow.glb
+            assets/wildlife/source_manifest.json
+          # Authoritative input JSON and license files remain from this checkout.
+          # A cache restore cannot replace those tracked sources with older text.
+          key: orom-assets-v5-${{ runner.os }}-${{ hashFiles('tools/fetch_*.py', 'tools/convert_*.py', 'tools/decode_*.mjs', 'tools/optimize_rock.py', 'tools/tonemap.py', 'tools/generate_audio.py', 'tools/field_audio.py', 'assets/characters/sources.json', 'assets/characters/textures/player_m017_body_color.png.import', 'assets/characters/textures/player_m017_head_color.png.import', 'assets/characters/textures/kamol_m002_body_color.png.import', 'assets/characters/LICENSE-*.md', 'assets/wildlife/LICENSE-*.txt', 'assets/audio/sources.json', 'assets/audio/NATURE-RECORDING-LICENSES.txt') }}
+      - name: Prepare licensed offline assets
+        if: steps.assets.outputs.cache-hit != 'true'
         run: |
           python tools/fetch_assets.py
+          python tools/fetch_character.py
+          python tools/fetch_wildlife.py
           python tools/generate_audio.py
+          python tools/fetch_nature_audio.py
+      - name: Asset pipeline regression tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          for source in assets/visual/asset_manifest.json assets/characters/sources.json assets/characters/manifest.json assets/wildlife/source_manifest.json assets/audio/sources.json; do
+            test -s "$source"
+            python -m json.tool "$source" >/dev/null
+          done
+          for recording in water_recorded wind_recorded bird_recorded bird_recorded_1 bird_recorded_2; do
+            test -s "assets/audio/$recording.ogg"
+          done
           python -m unittest discover -s tests -v
+          python tools/phone_assets.py --check
+          python tools/settlement_assets.py --check
+          python tools/rural_assets.py --check
+          python tools/rural_vehicle_assets.py --check
+          python tools/rural_fauna_assets.py --check
+          python tools/fauna_quality_audio.py --check
+          python tools/cabin_quality_assets.py --check
+      - name: Preserve validated assets before platform tests
+        if: steps.assets.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          # A later emulator-install failure must not discard the verified,
+          # expensive source preparation or force more upstream downloads.
+          key: ${{ steps.assets.outputs.cache-primary-key }}
+          path: |
+            .asset-cache
+            assets/visual
+            assets/audio/lake.ogg
+            assets/audio/ripple.ogg
+            assets/audio/step_*.ogg
+            assets/audio/stone.ogg
+            assets/audio/bird.ogg
+            assets/audio/reflections.ogg
+            assets/audio/foley
+            assets/characters/*.glb
+            assets/characters/textures
+            assets/characters/manifest.json
+            assets/wildlife/sparrow.glb
+            assets/wildlife/source_manifest.json
       - name: Import project and compress textures
         shell: bash
         run: |
           set -euo pipefail
           godot --headless --path . --editor --import 2>&1 | tee build/import.log
           python tools/configure_imports.py
+          python tools/cabin_quality_assets.py --configure-import
           godot --headless --path . --editor --import 2>&1 | tee build/reimport.log
-          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|Failed to load|ERROR: Condition' build/import.log build/reimport.log; then exit 1; fi
-      - name: Gameplay smoke test
+          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|Failed to load|ERROR:' build/import.log build/reimport.log; then exit 1; fi
+          python tools/check_texture_cache.py --report build/texture-cache.json
+      - name: Bake deterministic settlement meshes before travel
         shell: bash
         run: |
           set -euo pipefail
-          timeout 60 godot --headless --path . -- --smoke-test 2>&1 | tee build/smoke.log
+          godot --headless --path . --script res://tools/bake_settlements.gd 2>&1 | tee build/settlement-bake.log
+          grep -F OROM_SETTLEMENT_BAKE_OK build/settlement-bake.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|ERROR:' build/settlement-bake.log; then exit 1; fi
+      - name: Embed exact build source identity
+        shell: bash
+        run: |
+          python - <<'PYBUILD'
+          import json, re, subprocess
+          from pathlib import Path
+          commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+          version = re.search(r'config/version="([^"]+)"', Path('project.godot').read_text()).group(1)
+          Path('assets/build_info.json').write_text(json.dumps({
+              'source_commit': commit, 'version': version, 'build_kind': 'development',
+              'engine': '4.6.3', 'target': 'native Android ARM64; x86_64 export is QA only'}, indent=2) + '\n')
+          Path('build/SOURCE_COMMIT').write_text(commit + '\n')
+          PYBUILD
+      - name: Required Godot gameplay and imported-character gates
+        shell: bash
+        run: |
+          set -euo pipefail
+          run_gate() {
+            local script=$1 marker=$2 log=$3 limit=${4:-90}
+            timeout "$limit" godot --headless --path . --script "$script" 2>&1 | tee "$log"
+            grep -F "$marker" "$log"
+            if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' "$log"; then exit 1; fi
+          }
+          run_fixed_gate() {
+            local script=$1 marker=$2 log=$3 limit=${4:-120}
+            timeout "$limit" godot --headless --fixed-fps 60 --path . --script "$script" 2>&1 | tee "$log"
+            grep -F "$marker" "$log"
+            if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' "$log"; then exit 1; fi
+          }
+          run_fixed_gate res://qa/jump_motion_test.gd OROM_JUMP_MOTION_OK build/jump-motion.log 120
+          run_gate res://qa/player_startup_test.gd OROM_PLAYER_STARTUP_OK build/player-startup-native.log 90
+          run_gate res://qa/performance_meter_test.gd OROM_PERFORMANCE_METER_OK build/performance-meter.log 30
+          timeout 150 python tools/test_performance_settings.py --godot godot 2>&1 | tee build/performance-settings.log
+          grep -F OROM_PERFORMANCE_SETTINGS_OK build/performance-settings.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|ERROR:' build/performance-settings.log; then exit 1; fi
+          run_fixed_gate res://qa/held_pose_test.gd OROM_HELD_POSE_OK build/held-pose.log 150
+          run_fixed_gate res://qa/swimming_test.gd OROM_SWIMMING_OK build/swimming-native.log 120
+          run_fixed_gate res://qa/swim_objects_test.gd OROM_SWIM_OBJECTS_OK build/swim-objects.log 150
+          run_fixed_gate res://qa/npc_swimming_test.gd OROM_NPC_SWIMMING_OK build/npc-swimming.log 90
+          run_fixed_gate res://qa/npc_obstacles_test.gd OROM_NPC_OBSTACLES_OK build/npc-obstacles.log 180
+          run_gate res://qa/coast_haze_test.gd OROM_COAST_HAZE_OK build/coast-haze-native.log 60
+          run_gate res://qa/coast_boundary_test.gd OROM_COAST_BOUNDARY_OK build/coast-boundary-native.log 120
+          run_gate res://qa/coast_boundary_equivalence_test.gd OROM_COAST_BOUNDARY_EQUIVALENCE_OK build/coast-boundary-equivalence.log 120
+          run_gate res://qa/coast_boundary_profile.gd OROM_COAST_BOUNDARY_PROFILE_OK build/coast-boundary-worker-profile.log 120
+          run_fixed_gate res://qa/footprints_test.gd OROM_FOOTPRINTS_OK build/footprints-native.log 120
+          run_fixed_gate res://qa/vehicle_dynamics_test.gd OROM_VEHICLE_DYNAMICS_OK build/vehicle-dynamics.log 120
+          run_fixed_gate res://qa/vehicle_parking_world_test.gd OROM_VEHICLE_PARKING_WORLD_OK build/vehicle-parking-world.log 150
+          run_gate res://qa/movement_test.gd OROM_MOVEMENT_OK build/movement.log
+          run_gate res://qa/interaction_test.gd OROM_INTERACTION_OK build/interaction.log
+          run_gate res://qa/living_world_test.gd OROM_LIVING_WORLD_OK build/living-world.log
+          run_gate res://tests/character_runtime.gd OROM_CHARACTER_OK build/character-runtime.log
+          run_gate res://qa/frame_timing_test.gd OROM_FRAME_TIMING_OK build/frame-timing.log
+          run_gate res://qa/mobile_quality_profile_capsule_test.gd OROM_MOBILE_QUALITY_CAPSULE_OK build/mobile-quality-capsule.log
+          run_gate res://qa/steering_quality_contacts.gd OROM_STEERING_QUALITY_CONTACTS_OK build/steering-quality-contacts.log
+          timeout 120 godot --headless --verbose --audio-driver Dummy --fixed-fps 60 --path . --script res://qa/steering_grip_quality_test.gd 2>&1 | tee build/steering-grip-quality.log
+          grep -F OROM_STEERING_GRIP_QUALITY_OK build/steering-grip-quality.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:|ObjectDB instances leaked|resources still in use' build/steering-grip-quality.log; then exit 1; fi
+          run_gate res://qa/climate_test.gd OROM_CLIMATE_OK build/climate.log
+          run_gate res://qa/clock_authority_test.gd OROM_CLOCK_AUTHORITY_OK build/clock-authority.log 60
+          run_gate res://qa/lodge_test.gd OROM_LODGES_OK build/lodges.log
+          run_gate res://qa/residents_test.gd OROM_RESIDENTS_OK build/residents.log 150
+          run_gate res://qa/guest_crowd_test.gd OROM_GUEST_CROWD_OK build/guest-crowd.log 90
+          run_gate res://qa/resident_activity_test.gd OROM_RESIDENT_ACTIVITY_OK build/resident-activity.log
+          run_gate res://qa/voice_test.gd OROM_VOICES_OK build/voices.log
+          run_gate res://qa/audio_context_test.gd OROM_AUDIO_CONTEXT_OK build/audio-context.log 120
+          run_gate res://qa/audio_focus_test.gd OROM_AUDIO_FOCUS_OK build/audio-focus.log 60
+          run_gate res://qa/phone_audio_test.gd OROM_PHONE_AUDIO_OK build/phone-audio.log 120
+          run_gate res://qa/vehicle_test.gd OROM_VEHICLE_OK build/vehicle.log
+          run_gate res://qa/phone_test.gd OROM_PHONE_OK build/phone.log
+          run_fixed_gate res://qa/phone_lifecycle_test.gd OROM_PHONE_LIFECYCLE_OK build/phone-lifecycle-native.log 120
+          run_gate res://qa/phone_memory_lifecycle_test.gd OROM_PHONE_MEMORY_LIFECYCLE_OK build/phone-memory-lifecycle.log 60
+          if grep -Ei 'ObjectDB instances leaked|resources still in use|RID allocations of type' build/phone-memory-lifecycle.log; then exit 1; fi
+          run_gate res://qa/phone_hand_test.gd OROM_PHONE_HAND_OK build/phone-hand.log
+          run_fixed_gate res://qa/phone_idle_test.gd OROM_PHONE_IDLE_OK build/phone-idle.log 150
+          run_gate res://qa/companion_test.gd OROM_COMPANION_OK build/companion.log
+          run_gate res://qa/vehicle_audio_test.gd OROM_VEHICLE_AUDIO_OK build/vehicle-audio.log
+          run_gate res://qa/vehicle_audio_focus_test.gd OROM_VEHICLE_AUDIO_FOCUS_OK build/vehicle-audio-focus.log 120
+          run_gate res://qa/cabin_quality_test.gd OROM_CABIN_QUALITY_OK build/cabin-quality.log 120
+          run_gate res://qa/control_context_test.gd OROM_CONTROL_CONTEXT_OK build/control-context.log
+          run_gate res://qa/product_test.gd OROM_PRODUCT_OK build/product.log
+          run_gate res://qa/settlement_test.gd OROM_SETTLEMENT_OK build/settlement.log
+          run_gate res://qa/village_vehicle_test.gd OROM_VILLAGE_VEHICLE_OK build/village-vehicle.log
+          run_gate res://qa/village_life_test.gd OROM_VILLAGE_LIFE_OK build/village-life.log 150
+          run_gate res://qa/village_world_test.gd OROM_VILLAGE_WORLD_OK build/village-world.log
+          run_gate res://qa/rural_layout_test.gd OROM_RURAL_LAYOUT_OK build/rural-layout.log
+          run_gate res://qa/rural_water_test.gd OROM_RURAL_WATER_OK build/rural-water.log 120
+          run_gate res://qa/rural_stone_test.gd OROM_RURAL_STONE_OK build/rural-stone.log 120
+          run_gate res://qa/world_stream_test.gd OROM_WORLD_STREAM_OK build/world-stream.log 120
+          timeout 100 godot --headless --fixed-fps 60 --path . --script res://qa/rural_walk_test.gd 2>&1 | tee build/rural-walk.log
+          grep -F OROM_RURAL_WALK_OK build/rural-walk.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|ERROR:' build/rural-walk.log; then exit 1; fi
+          run_fixed_gate res://qa/terrain_quality_walk_test.gd OROM_TERRAIN_QUALITY_WALK_OK build/terrain-quality-walk.log 180
+          run_gate res://qa/world_stream_seam_test.gd OROM_WORLD_STREAM_SEAM_OK build/world-stream-seam.log 120
+          run_gate res://qa/rural_decor_test.gd OROM_RURAL_DECOR_OK build/rural-decor.log 180
+          run_gate res://qa/rural_content_test.gd OROM_RURAL_CONTENT_OK build/rural-content.log 120
+          run_gate res://qa/rural_banks_test.gd OROM_RURAL_BANKS_OK build/rural-banks.log 120
+          run_gate res://qa/rural_fauna_test.gd OROM_RURAL_FAUNA_OK build/rural-fauna.log 120
+          run_gate res://qa/rural_fauna_world_test.gd OROM_RURAL_FAUNA_WORLD_OK build/rural-fauna-world.log 120
+          run_fixed_gate res://qa/fauna_quality_motion_test.gd OROM_FAUNA_QUALITY_MOTION_OK build/fauna-quality-motion.log 90
+          run_fixed_gate res://qa/fauna_quality_recovery_test.gd OROM_FAUNA_QUALITY_RECOVERY_OK build/fauna-quality-recovery.log 90
+          run_fixed_gate res://qa/fauna_quality_behavior_test.gd OROM_FAUNA_QUALITY_BEHAVIOR_OK build/fauna-quality-behavior.log 90
+          run_fixed_gate res://qa/fauna_quality_lifecycle_test.gd OROM_FAUNA_QUALITY_LIFECYCLE_OK build/fauna-quality-lifecycle.log 90
+          timeout 90 godot --headless --fixed-fps 24 --path . --script res://qa/fauna_quality_flee_test.gd 2>&1 | tee build/fauna-quality-flee.log
+          grep -F OROM_FAUNA_QUALITY_FLEE_OK build/fauna-quality-flee.log
+          timeout 90 godot --headless --fixed-fps 15 --path . --script res://qa/fauna_quality_turn_test.gd 2>&1 | tee build/fauna-quality-turn.log
+          grep -F OROM_FAUNA_QUALITY_TURN_OK build/fauna-quality-turn.log
+          run_gate res://qa/fauna_quality_audio_test.gd OROM_FAUNA_QUALITY_AUDIO_OK build/fauna-quality-audio.log 120
+          if grep -Ei 'SCRIPT ERROR|Parse Error|ERROR:|ObjectDB instances leaked|resources still in use' build/fauna-quality-flee.log build/fauna-quality-turn.log; then exit 1; fi
+          run_gate res://qa/rural_life_test.gd OROM_RURAL_LIFE_OK build/rural-life.log 180
+          timeout 120 godot --headless --fixed-fps 60 --path . --script res://qa/rural_pickup_test.gd 2>&1 | tee build/rural-pickup.log
+          grep -F OROM_RURAL_PICKUP_OK build/rural-pickup.log
+          run_gate res://qa/rural_pickup_audio_test.gd OROM_RURAL_PICKUP_AUDIO_OK build/rural-pickup-audio.log
+          timeout 120 godot --headless --fixed-fps 60 --path . --script res://qa/rural_driver_test.gd 2>&1 | tee build/rural-driver.log
+          grep -F OROM_RURAL_DRIVER_OK build/rural-driver.log
+          timeout 120 godot --headless --fixed-fps 60 --path . --script res://qa/rural_driver_route_test.gd 2>&1 | tee build/rural-driver-route.log
+          grep -F OROM_RURAL_DRIVER_ROUTE_OK build/rural-driver-route.log
+          timeout 150 godot --headless --fixed-fps 60 --path . --script res://qa/rural_driver_loop_test.gd 2>&1 | tee build/rural-driver-loop.log
+          grep -F OROM_RURAL_DRIVER_LOOP_OK build/rural-driver-loop.log
+          timeout 240 godot --headless --fixed-fps 60 --path . --script res://qa/rural_delivery_test.gd 2>&1 | tee build/rural-delivery.log
+          grep -F OROM_RURAL_DELIVERY_OK build/rural-delivery.log
+          run_gate res://qa/rural_carry_test.gd OROM_RURAL_CARRY_OK build/rural-carry.log
+          timeout 240 godot --headless --fixed-fps 60 --path . --script res://qa/rural_travel_test.gd 2>&1 | tee build/rural-travel.log
+          grep -F OROM_RURAL_TRAVEL_OK build/rural-travel.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|ERROR:' build/rural-pickup.log build/rural-driver.log build/rural-driver-route.log build/rural-driver-loop.log build/rural-delivery.log build/rural-travel.log; then exit 1; fi
+          timeout 300 python tools/test_world_save.py --godot godot 2>&1 | tee build/world-save-cold.log
+          grep -F OROM_WORLD_COLD_SAVE_OK build/world-save-cold.log
+          run_gate res://qa/world_save_session_test.gd OROM_WORLD_SAVE_SESSION_OK build/world-save-session.log 120
+          run_gate res://qa/lan_unit_test.gd OROM_LAN_UNIT_OK build/lan-unit.log
+          run_gate res://qa/lan_fleet_test.gd OROM_LAN_FLEET_OK build/lan-fleet.log
+          run_gate res://qa/lan_microphone_lifecycle_test.gd OROM_LAN_MICROPHONE_LIFECYCLE_OK build/lan-microphone-lifecycle.log
+          run_gate res://qa/lan_capture_test.gd OROM_LAN_CAPTURE_OK build/lan-capture.log
+          timeout 70 python tools/test_lan.py --godot godot 2>&1 | tee build/lan-multiprocess.log
+          grep -F OROM_LAN_MULTIPROCESS_OK build/lan-multiprocess.log
+          timeout 120 python tools/test_product_lan.py --godot godot 2>&1 | tee build/product-lan.log
+          grep -F OROM_PRODUCT_LAN_OK build/product-lan.log
+          timeout 160 python tools/test_fleet_lan.py --godot godot 2>&1 | tee build/fleet-lan.log
+          grep -F OROM_FLEET_LAN_OK build/fleet-lan.log
+          timeout 280 python tools/test_rural_lan.py --godot godot 2>&1 | tee build/rural-lan.log
+          grep -F OROM_RURAL_LAN_OK build/rural-lan.log
+          timeout 120 python tools/test_shared_objects.py --godot godot 2>&1 | tee build/shared-objects.log
+          grep -F OROM_SHARED_OBJECTS_OK build/shared-objects.log
+          timeout 75 godot --headless --path . -- --smoke-test 2>&1 | tee build/smoke.log
           grep -F 'OROM_SMOKE_OK' build/smoke.log
-          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed' build/smoke.log; then exit 1; fi
+          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/smoke.log; then exit 1; fi
       - name: Render actual scene on Mesa Vulkan
         shell: bash
         run: |
@@ -79,29 +302,214 @@ jobs:
           test -n "$icd"
           export VK_ICD_FILENAMES="$icd"
           export LIBGL_ALWAYS_SOFTWARE=1
-          timeout 150 xvfb-run -a -s '-screen 0 1280x720x24' godot --path . --rendering-method mobile --rendering-driver vulkan --audio-driver Dummy --resolution 1280x720 -- --visual-test 2>&1 | tee build/visual.log
+          render() {
+            timeout 300 xvfb-run -a -s '-screen 0 1280x720x24' godot --path . --rendering-method mobile --rendering-driver vulkan --audio-driver Dummy --resolution 1280x720 "$@"
+          }
+          render -- --visual-test 2>&1 | tee build/visual.log
           grep -F 'OROM_SMOKE_OK' build/visual.log
-          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed' build/visual.log; then exit 1; fi
-          python tools/check_capture.py build/scene.png
+          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/visual.log; then exit 1; fi
+          for view in scene first-person lakeshore resting settings; do
+            python tools/check_capture.py "build/$view.png"
+          done
+          render --script res://qa/player_startup_test.gd 2>&1 | tee build/player-startup-render.log
+          grep -F OROM_PLAYER_STARTUP_OK build/player-startup-render.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/player-startup-render.log; then exit 1; fi
+          for view in first-frame settled first-person returned; do
+            python tools/check_capture.py "build/player-startup-after-$view.png"
+          done
+          render --script res://qa/cabin_quality_capture.gd 2>&1 | tee build/cabin-quality-render.log
+          grep -F OROM_CABIN_RENDER_OK build/cabin-quality-render.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/cabin-quality-render.log; then exit 1; fi
+          for view in day-idle day-driving day-steering-turned night-lamps-off night-lamps-on pickup-day; do
+            python tools/check_capture.py "build/cabin-quality-$view.png"
+          done
+          render --fixed-fps 60 --script res://qa/jump_capture.gd -- --label=verified 2>&1 | tee build/jump-render.log
+          grep -F OROM_JUMP_RENDER_OK build/jump-render.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/jump-render.log; then exit 1; fi
+          python tools/check_capture.py build/jump-verified-standing-018.png
+          python tools/check_capture.py build/jump-verified-running-030.png
+          render --fixed-fps 60 --script res://qa/footprints_capture.gd 2>&1 | tee build/footprints-render.log
+          grep -F OROM_FOOTPRINTS_RENDER_OK build/footprints-render.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/footprints-render.log; then exit 1; fi
+          render --fixed-fps 60 --script res://qa/swimming_capture.gd -- --label=verified --expect-corrected 2>&1 | tee build/swimming-render.log
+          grep -F OROM_SWIMMING_RENDER_OK build/swimming-render.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/swimming-render.log; then exit 1; fi
+          render --script res://qa/coast_surface_capture.gd 2>&1 | tee build/coast-surface-render.log
+          grep -F OROM_COAST_SURFACE_RENDER_OK build/coast-surface-render.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/coast-surface-render.log; then exit 1; fi
+          for view in rim-before rim-after coast-before coast-after night-before night-after; do
+            python tools/check_capture.py "build/coast-surface-$view.png"
+          done
+          render --script res://qa/coast_haze_capture.gd 2>&1 | tee build/coast-haze-render.log
+          grep -F OROM_COAST_HAZE_RENDER_OK build/coast-haze-render.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/coast-haze-render.log; then exit 1; fi
+          for view in far-day-before far-day-after coast-day-before coast-day-after rain-before rain-after fog-before fog-after night-before night-after; do
+            python tools/check_capture.py "build/coast-haze-$view.png"
+          done
+          # Preserve the two original 600-second night comparison bounds.
+          # These are actual Mobile frames, without fixed-FPS or MovieMaker.
+          timeout 600 xvfb-run -a -s '-screen 0 1280x720x24' godot --path . --rendering-method mobile --rendering-driver vulkan --audio-driver Dummy --resolution 1280x720 --script res://qa/night_sky_quality_capture.gd 2>&1 | tee build/night-sky-quality-render.log
+          grep -F OROM_NIGHT_SKY_QUALITY_RENDER_OK build/night-sky-quality-render.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:|ObjectDB instances leaked|resources still in use' build/night-sky-quality-render.log; then exit 1; fi
+          timeout 600 xvfb-run -a -s '-screen 0 1280x720x24' godot --path . --rendering-method mobile --rendering-driver vulkan --audio-driver Dummy --resolution 1280x720 --script res://qa/night_sky_quality_deband_capture.gd 2>&1 | tee build/night-sky-deband-render.log
+          grep -F OROM_NIGHT_SKY_DEBAND_RENDER_OK build/night-sky-deband-render.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:|ObjectDB instances leaked|resources still in use' build/night-sky-deband-render.log; then exit 1; fi
+          render --script res://qa/weather_capture.gd 2>&1 | tee build/sky.log
+          grep -F 'OROM_WEATHER_RENDER_OK' build/sky.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/sky.log; then exit 1; fi
+          for view in sunny front rain after-rain night fog; do
+            python tools/check_capture.py "build/$view.png"
+          done
+          render --script res://qa/phone_capture.gd 2>&1 | tee build/phone-render.log
+          grep -F 'OROM_PHONE_RENDER_OK' build/phone-render.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/phone-render.log; then exit 1; fi
+          for view in home camera selfie gallery; do
+            python tools/check_capture.py "build/phone-$view.png"
+          done
+          render --fixed-fps 60 --script res://qa/grip_capture.gd -- --after 2>&1 | tee build/grip-render.log
+          grep -F OROM_GRIP_CAPTURE_OK build/grip-render.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/grip-render.log; then exit 1; fi
+          python tools/check_capture.py build/grip-after-stone-held.png
+          python tools/check_capture.py build/grip-after-phone-moving-right.png
+          render --script res://qa/phone_close_capture.gd 2>&1 | tee build/phone-close-render.log
+          grep -F OROM_PHONE_CLOSE_CAPTURE_OK build/phone-close-render.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/phone-close-render.log; then exit 1; fi
+          for view in home camera back-contact first-person; do
+            python tools/check_capture.py "build/phone-close-after-$view.png"
+          done
+          timeout 320 xvfb-run -a -s '-screen 0 1280x720x24' python tools/test_performance_capture.py --godot godot 2>&1 | tee build/performance-capture.log
+          grep -F OROM_PERFORMANCE_CAPTURE_OK build/performance-capture.log
+          grep -F OROM_PERFORMANCE_RENDER_OK build/performance-render.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/performance-capture.log build/performance-render.log; then exit 1; fi
+          for view in fps-on fps-stall fps-off benchmark-summary; do
+            python tools/check_capture.py "build/performance-$view.png"
+          done
+          # MultiMesh readback is a real RenderingServer contract. Dummy's
+          # empty/identity buffers cannot validate these unchanged assertions.
+          render --script res://qa/orchard_lod_test.gd 2>&1 | tee build/orchard-lod.log
+          grep -F OROM_ORCHARD_LOD_OK build/orchard-lod.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/orchard-lod.log; then exit 1; fi
+          timeout 600 xvfb-run -a -s '-screen 0 1280x720x24' godot --path . --rendering-method mobile --rendering-driver vulkan --audio-driver Dummy --resolution 1280x720 --script res://qa/render_work_capture.gd 2>&1 | tee build/render-work.log
+          grep -F OROM_RENDER_WORK_OK build/render-work.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/render-work.log; then exit 1; fi
+          render --script res://qa/village_capture.gd 2>&1 | tee build/village-render.log
+          grep -F OROM_VILLAGE_RENDER_OK build/village-render.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/village-render.log; then exit 1; fi
+          for view in street home teahouse night approach; do
+            python tools/check_capture.py "build/village-$view.png"
+          done
+          render --script res://qa/village_life_capture.gd 2>&1 | tee build/village-life-render.log
+          grep -F OROM_VILLAGE_LIFE_RENDER_OK build/village-life-render.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/village-life-render.log; then exit 1; fi
+          for view in family-sofa sofa-contact bed-rest; do
+            python tools/check_capture.py "build/village-$view.png"
+          done
+          render --script res://qa/rural_capture.gd 2>&1 | tee build/rural-render.log
+          grep -F OROM_RURAL_RENDER_OK build/rural-render.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/rural-render.log; then exit 1; fi
+          for view in bogiston bakery rural-home orchard bridge chashmasor spring rural-night phone-map; do
+            python tools/check_capture.py "build/rural-$view.png"
+          done
+          render --script res://qa/rural_life_capture.gd 2>&1 | tee build/rural-life-render.log
+          grep -F OROM_RURAL_LIFE_RENDER_OK build/rural-life-render.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/rural-life-render.log; then exit 1; fi
+          for view in staffed-bakery carried-flour carry-contact; do
+            python tools/check_capture.py "build/rural-life-$view.png"
+          done
+          render --script res://qa/rural_water_capture.gd 2>&1 | tee build/rural-water-render.log
+          grep -F OROM_RURAL_WATER_RENDER_OK build/rural-water-render.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/rural-water-render.log; then exit 1; fi
+          for view in creek lower-bridge mouth; do
+            python tools/check_capture.py "build/rural-water-$view.png"
+          done
+          render --script res://qa/rural_terrain_capture.gd -- --transition 2>&1 | tee build/rural-terrain-render.log
+          grep -F OROM_RURAL_TERRAIN_RENDER_OK build/rural-terrain-render.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/rural-terrain-render.log; then exit 1; fi
+          for view in bogiston orchard; do
+            python tools/check_capture.py "build/terrain-$view-after.png"
+          done
+          render --script res://qa/rural_banks_capture.gd 2>&1 | tee build/rural-banks-render.log
+          grep -F OROM_RURAL_BANKS_RENDER_OK build/rural-banks-render.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/rural-banks-render.log; then exit 1; fi
+          render --script res://qa/rural_fauna_capture.gd 2>&1 | tee build/rural-fauna-render.log
+          grep -F OROM_RURAL_FAUNA_RENDER_OK build/rural-fauna-render.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/rural-fauna-render.log; then exit 1; fi
+          for view in herd portrait graze; do
+            python tools/check_capture.py "build/rural-fauna-$view.png"
+          done
+          render --verbose --fixed-fps 20 --script res://qa/product_capture.gd -- --herd-only 2>&1 | tee build/product-herd-render.log
+          grep -F OROM_PRODUCT_HERD_CAPTURE_OK build/product-herd-render.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/product-herd-render.log; then exit 1; fi
+          python tools/check_capture.py build/gameplay-herd.png
+      - name: Actual phone capture cancellation and complete pasture movie
+        shell: bash
+        run: |
+          set -euo pipefail
+          icd=$(find /usr/share/vulkan/icd.d -name '*lvp*json' | head -n1)
+          test -n "$icd"
+          export VK_ICD_FILENAMES="$icd"
+          export LIBGL_ALWAYS_SOFTWARE=1
+          timeout 300 xvfb-run -a -s '-screen 0 1280x720x24' godot --path . --audio-driver Dummy --rendering-method mobile --rendering-driver vulkan --resolution 1280x720 --script res://qa/phone_lifecycle_capture.gd 2>&1 | tee build/phone-lifecycle-render.log
+          grep -F OROM_PHONE_LIFECYCLE_RENDER_OK build/phone-lifecycle-render.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:|ObjectDB instances leaked|resources still in use' build/phone-lifecycle-render.log; then exit 1; fi
+          # All six original animal segments; 15 FPS is MovieMaker encoding,
+          # never a measured device or software-render throughput claim.
+          timeout 360 xvfb-run -a -s '-screen 0 1280x720x24' python tools/fauna_quality_render.py capture --existing-display --run combined 2>&1 | tee build/fauna-quality-capture.log
+          grep -F OROM_FAUNA_QUALITY_CAPTURE_OK build/fauna-quality-capture.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:|ObjectDB instances leaked|resources still in use' build/fauna-quality-capture.log; then exit 1; fi
+          timeout 300 xvfb-run -a -s '-screen 0 1280x720x24' python tools/fauna_quality_render.py profile --existing-display --run combined 2>&1 | tee build/fauna-quality-profile.log
+          grep -F OROM_FAUNA_QUALITY_PROFILE_OK build/fauna-quality-profile.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:|ObjectDB instances leaked|resources still in use' build/fauna-quality-profile.log; then exit 1; fi
+      - name: Restore development signing identity
+        id: debug-key
+        uses: actions/cache/restore@v4
+        with:
+          path: .ci-test-signing
+          key: orom-debug-signing-v1-${{ github.repository_id }}
+      - name: Prepare development signing identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p .ci-test-signing
+          chmod 700 .ci-test-signing
+          key="$PWD/.ci-test-signing/orom-debug.keystore"
+          if [ ! -f "$key" ]; then
+            echo "Existing OROM development signing key is missing. Restore its secure backup/cache; refusing to generate an incompatible replacement." >&2
+            exit 1
+          fi
+          chmod 600 "$key"
+          keytool -list -keystore "$key" -storepass android -alias androiddebugkey >/dev/null
+          keytool -exportcert -keystore "$key" -storepass android -alias androiddebugkey -file "$RUNNER_TEMP/orom-development-certificate.der"
+          python tools/check_development_signing.py --certificate "$RUNNER_TEMP/orom-development-certificate.der" --report build/development-signing-before.json
+          # Development only: never upload this key with artifacts or commit it.
+          echo "OROM_DEBUG_KEYSTORE=$key" >> "$GITHUB_ENV"
+      - name: Persist development signing identity
+        if: steps.debug-key.outputs.cache-hit != 'true' && github.event_name != 'pull_request'
+        uses: actions/cache/save@v4
+        with:
+          path: .ci-test-signing
+          key: ${{ steps.debug-key.outputs.cache-primary-key }}
       - name: Export signed debug APK
         shell: bash
         run: |
           set -euo pipefail
-          key="$RUNNER_TEMP/orom-debug.keystore"
-          keytool -genkeypair -keystore "$key" -alias androiddebugkey -storepass android -keypass android -dname 'CN=OROM Debug,O=Development,C=US' -keyalg RSA -keysize 2048 -validity 3650
+          key="$OROM_DEBUG_KEYSTORE"
           export GODOT_ANDROID_KEYSTORE_DEBUG_PATH="$key"
           export GODOT_ANDROID_KEYSTORE_DEBUG_USER=androiddebugkey
           export GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD=android
           godot --headless --path . --export-debug Android "$PWD/build/orom-debug.apk" 2>&1 | tee build/export.log
           test -s build/orom-debug.apk
-          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs build/orom-debug.apk | tee build/signature.txt
-          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging build/orom-debug.apk | tee build/badging.txt
-          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump permissions build/orom-debug.apk | tee build/permissions.txt
-          if grep -F 'android.permission.INTERNET' build/permissions.txt; then exit 1; fi
-          python tools/check_apk.py build/orom-debug.apk
+          "$ANDROID_HOME/build-tools/35.0.1/apksigner" verify --print-certs build/orom-debug.apk | tee build/signature.txt
+          python tools/check_development_signing.py --signature-report build/signature.txt --report build/development-signing.json
+          "$ANDROID_HOME/build-tools/35.0.1/aapt2" dump badging build/orom-debug.apk | tee build/badging.txt
+          "$ANDROID_HOME/build-tools/35.0.1/aapt2" dump permissions build/orom-debug.apk | tee build/permissions.txt
+          python tools/check_android_permissions.py build/permissions.txt --lan --microphone --report build/permission-check.json
+          python tools/check_apk.py build/orom-debug.apk --require-notices --source-commit "$(git rev-parse HEAD)" --report build/apk.json
+          python tools/asset_bundle_checks.py build/orom-debug.apk --fauna --report build/quality-assets-apk.json
           sha256sum build/orom-debug.apk > build/SHA256SUMS
+          git rev-parse HEAD > build/SOURCE_COMMIT
       - name: APK and provenance
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: orom-android-arm64
           path: |
@@ -110,16 +518,341 @@ jobs:
             build/signature.txt
             build/badging.txt
             build/permissions.txt
+            build/permission-check.json
+            assets/build_info.json
+            build/apk.json
+            build/quality-assets-apk.json
+            build/development-signing-before.json
+            build/development-signing.json
+            build/SOURCE_COMMIT
             assets/visual/asset_manifest.json
+            assets/characters/manifest.json
+            assets/characters/sources.json
+            assets/characters/LICENSE-*.md
+            assets/wildlife/source_manifest.json
+            assets/wildlife/LICENSE-*.txt
+            assets/audio/sources.json
+            assets/audio/NATURE-RECORDING-LICENSES.txt
+            assets/surfaces/distant_ridges.json
+            assets/phone/manifest.json
+            assets/phone/music/manifest.json
+            assets/phone/LICENSE.txt
+            assets/vehicles/manifest.json
+            assets/vehicles/audio/manifest.json
+            assets/vehicles/LICENSE.txt
+            assets/settlement/manifest.json
+            assets/rural/manifest.json
+            assets/rural/LICENSE.txt
+            assets/rural/baked/manifest.json
+            assets/rural_fauna/manifest.json
+            assets/rural_fauna/provenance.json
+            assets/rural_fauna/LICENSE.txt
+            assets/rural_vehicle/manifest.json
+            assets/rural_vehicle/LICENSE.txt
+            assets/rural_vehicle/audio/manifest.json
+            assets/vehicles/instruments/manifest.json
+            assets/vehicles/instruments/LICENSE.txt
+            assets/audio/fauna/manifest.json
+            assets/audio/fauna/LICENSE.txt
           if-no-files-found: error
           retention-days: 7
       - name: Visual and test evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: orom-build-evidence
           path: |
             build/*.log
-            build/scene.png
+            build/*.json
+            build/*.png
+            build/*.mp4
+            build/phone-camera-*.jpg
+            build/phone-camera-video.avi
+            build/lan
+            build/product-lan
+            build/fleet-lan
+            build/rural-lan
+            build/shared-objects
+            build/footprints
+            build/vehicle-audio-*.wav
+            build/phone-audio-*.wav
+            build/audio-context-*.wav
+            build/audio-focus-*.wav
+            build/vehicle-audio-focus-*.wav
+            build/phone-lifecycle-*.jpg
+            build/phone-lifecycle-*.avi
+            build/fauna-quality-audio
+            build/fauna-quality-after-all-combined.avi
+            build/night-sky-deband-motion
           if-no-files-found: warn
+          retention-days: 7
+      - name: Prepared source assets for visual review
+        uses: actions/upload-artifact@v6
+        with:
+          name: orom-prepared-assets
+          path: |
+            assets/visual
+            assets/audio
+            assets/characters
+            assets/wildlife
+          if-no-files-found: error
+          retention-days: 1
+      - name: Export emulator validation APK and native touch driver
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Only this temporary x86_64 export disables Swappy. Mobile/Vulkan and
+          # the delivered ARM64 APK's production settings remain unchanged.
+          cp export_presets.cfg "$RUNNER_TEMP/orom-arm64-presets.cfg"
+          cp project.godot "$RUNNER_TEMP/orom-production-project.godot"
+          restore_production_settings() {
+            cp "$RUNNER_TEMP/orom-arm64-presets.cfg" export_presets.cfg
+            cp "$RUNNER_TEMP/orom-production-project.godot" project.godot
+          }
+          trap restore_production_settings EXIT
+          python - <<'PY'
+          import subprocess
+          from pathlib import Path
+          p = Path('export_presets.cfg')
+          text = p.read_text()
+          assert text.count('architectures/arm64-v8a=true') == 1
+          assert text.count('architectures/x86_64=false') == 1
+          assert text.count('[preset.0.options]\n') == 1
+          assert 'command_line/extra_args' not in text
+          # Godot 4.6.3 intentionally rejects intent extras on exported aliases.
+          # Embed QA diagnostics only in this temporary x86_64 APK's trusted _cl_.
+          text = text.replace('[preset.0.options]\n', '[preset.0.options]\ncommand_line/extra_args="-- --android-test"\n', 1)
+          p.write_text(text.replace('architectures/arm64-v8a=true', 'architectures/arm64-v8a=false').replace('architectures/x86_64=false', 'architectures/x86_64=true'))
+          project = Path('project.godot')
+          settings = project.read_text()
+          assert settings.count('[display]\n') == 1
+          assert 'window/frame_pacing/android/enable_frame_pacing' not in settings
+          assert 'renderer/rendering_method.mobile="mobile"' in settings
+          project.write_text(settings.replace('[display]\n', '[display]\nwindow/frame_pacing/android/enable_frame_pacing=false\n', 1))
+          evidence = Path('build/guest')
+          evidence.mkdir(parents=True, exist_ok=True)
+          (evidence / 'emulator-renderer.txt').write_text(
+              'Purpose: native Android x86_64 emulator input/lifecycle validation only.\n'
+              'Requested backend: Godot Mobile / Vulkan, unchanged.\n'
+              'Validation override: Android Swappy frame pacing disabled only for this x86_64 export.\n'
+              'QA launch: trusted assets/_cl_ contains -- --android-test only in this disposable x86_64 APK; exported intent extras remain disabled.\n'
+              'Reason: gfxstream VkQueue-handle mismatch can return VK_INCOMPLETE (error 5).\n'
+              'Upstream: https://github.com/godotengine/godot/issues/121035\n'
+              'Upstream fix: https://github.com/godotengine/godot/pull/121701\n'
+              'ARM64 delivery: exported earlier with original production frame-pacing defaults.\n'
+              'Physical Galaxy A35 performance: not verified.\n'
+              'Source commit: ' + subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip() + '\n')
+          PY
+          export GODOT_ANDROID_KEYSTORE_DEBUG_PATH="$OROM_DEBUG_KEYSTORE"
+          export GODOT_ANDROID_KEYSTORE_DEBUG_USER=androiddebugkey
+          export GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD=android
+          godot --headless --path . --export-debug Android "$PWD/build/orom-emulator-x86_64.apk" 2>&1 | tee build/export-emulator.log
+          "$ANDROID_HOME/build-tools/35.0.1/apksigner" verify build/orom-emulator-x86_64.apk
+          python tools/check_apk.py build/orom-emulator-x86_64.apk --abi x86_64 --require-android-test --require-notices --source-commit "$(git rev-parse HEAD)" --report build/emulator-apk.json
+          python tools/asset_bundle_checks.py build/orom-emulator-x86_64.apk --fauna --report build/emulator-quality-assets-apk.json
+          mkdir -p build/touch-classes build/touch-dex
+          javac -source 8 -target 8 -classpath "$ANDROID_HOME/platforms/android-35/android.jar" -d build/touch-classes tools/android/TouchReplay.java
+          "$ANDROID_HOME/build-tools/35.0.1/d8" --lib "$ANDROID_HOME/platforms/android-35/android.jar" --output build/touch-dex build/touch-classes/com/orom/qa/TouchReplay.class
+          jar cf build/orom-input.jar -C build/touch-dex classes.dex
+      - name: Android offline controls, phone and explicit LAN call
+        timeout-minutes: 18
+        run: |
+          sudo chown "$USER" /dev/kvm
+          tools/emulator.sh build/orom-emulator-x86_64.apk
+      - name: Android emulator evidence
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: orom-android-evidence
+          path: |
+            build/guest
+            build/export-emulator.log
+            build/emulator-apk.json
+            build/emulator-quality-assets-apk.json
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Native product movie and final render profile
+        shell: bash
+        run: |
+          set -euo pipefail
+          # The signed APK and native Android evidence are already preserved.
+          # Additional software-rendered movie work must not delay that checkpoint.
+          git diff --quiet -- project.godot export_presets.cfg
+          icd=$(find /usr/share/vulkan/icd.d -name '*lvp*json' | head -n1)
+          test -n "$icd"
+          export VK_ICD_FILENAMES="$icd"
+          export LIBGL_ALWAYS_SOFTWARE=1
+          orom_source_commit=$(git rev-parse HEAD)
+          timeout 900 xvfb-run -a -s '-screen 0 1280x720x24' godot --path . --rendering-method mobile --rendering-driver vulkan --audio-driver Dummy --resolution 1280x720 --fixed-fps 20 --write-movie "$PWD/build/gameplay.avi" --script res://qa/product_capture.gd 2>&1 | tee build/product-movie.log
+          grep -F OROM_PRODUCT_CAPTURE_OK build/product-movie.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/product-movie.log; then exit 1; fi
+          python tools/encode_product_video.py --source-commit "$orom_source_commit" 2>&1 | tee build/product-video.log
+          grep -F OROM_PRODUCT_VIDEO_OK build/product-video.log
+          for view in shore phone-home camera gallery maps door seated driving-cabin exit village village-maps bogiston rural-maps herd; do
+            python tools/check_capture.py "build/gameplay-$view.png"
+          done
+          timeout 600 xvfb-run -a -s '-screen 0 1280x720x24' godot --path . --rendering-method mobile --rendering-driver vulkan --audio-driver Dummy --resolution 1280x720 --fixed-fps 20 --write-movie "$PWD/build/npc-obstacles.avi" --script res://qa/npc_obstacles_capture.gd 2>&1 | tee build/npc-obstacles-capture.log
+          grep -F OROM_NPC_OBSTACLES_CAPTURE_OK build/npc-obstacles-capture.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/npc-obstacles-capture.log; then exit 1; fi
+          python tools/encode_product_video.py --input build/npc-obstacles.avi --output build/OROM-NPC-obstacles.mp4 --report build/npc-obstacles-media.json --source-commit "$orom_source_commit" 2>&1 | tee build/npc-obstacles-video.log
+          grep -F OROM_PRODUCT_VIDEO_OK build/npc-obstacles-video.log
+          for view in start waiting detour arrived; do
+            python tools/check_capture.py "build/npc-obstacles-$view.png"
+          done
+          # A fresh process, without MovieMaker or fixed FPS, measures actual
+          # software-render wall intervals. It is not Galaxy A35 performance.
+          timeout 600 xvfb-run -a -s '-screen 0 1280x720x24' godot --path . --rendering-method mobile --rendering-driver vulkan --audio-driver Dummy --resolution 1280x720 --script res://qa/profile_route.gd -- "$orom_source_commit" 2>&1 | tee build/profile.log
+          grep -F OROM_PROFILE_OK build/profile.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/profile.log; then exit 1; fi
+          python - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+          source = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+          identity = json.loads(Path('assets/build_info.json').read_text())
+          movie = json.loads(Path('build/gameplay.json').read_text())
+          encoded = json.loads(Path('build/gameplay-media.json').read_text())
+          assert identity['source_commit'] == source
+          assert movie['passed'] and movie['build_info']['source_commit'] == source
+          assert encoded['passed'] and encoded['source_commit'] == source
+          path = Path('build/profile.json')
+          profile = json.loads(path.read_text())
+          assert profile['label'] == source and [row['scenario'] for row in profile['samples']] == ['coast', 'phone-home', 'phone-camera', 'village-street', 'village-home', 'bogiston', 'chashmasor', 'orchard']
+          assert not profile['physical_A35']
+          profile['source_commit'] = source
+          profile['build_info'] = identity
+          profile['evidence_environment'] = 'GitHub Actions Ubuntu, Mesa software Vulkan; separate from local OpenGL comparison'
+          path.write_text(json.dumps(profile, indent=2) + '\n')
+          PY
+      - name: Native product movie and profiling evidence
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: orom-native-product-evidence
+          path: |
+            build/SOURCE_COMMIT
+            assets/build_info.json
+            build/OROM-0.5-gameplay.mp4
+            build/gameplay.json
+            build/gameplay-media.json
+            build/gameplay-*.png
+            build/product-movie.log
+            build/product-video.log
+            build/OROM-NPC-obstacles.mp4
+            build/npc-obstacles-capture.json
+            build/npc-obstacles-media.json
+            build/npc-obstacles-capture.log
+            build/npc-obstacles-video.log
+            build/npc-obstacles-start.png
+            build/npc-obstacles-waiting.png
+            build/npc-obstacles-detour.png
+            build/npc-obstacles-arrived.png
+            build/profile.json
+            build/profile.log
+            build/profile-*.png
+          if-no-files-found: warn
+          retention-days: 7
+
+  offline-session-soak:
+    # Independent lifetime proof survives a platform-build failure and does
+    # not replace any native/render/APK/Android gate in the main job.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository || github.event.pull_request.head.ref != 'feature/orom-sarband'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      GODOT_VERSION: '4.6.3'
+      GODOT_RELEASE: '4.6.3-stable'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Pinned native engine and offline asset tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -q
+          sudo apt-get install -y --no-install-recommends blender ffmpeg libvulkan1 libgl1-mesa-dri
+          python -m pip install 'numpy==2.2.6' 'scipy==1.15.3' 'Pillow==11.3.0'
+          mkdir -p "$RUNNER_TEMP/godot-soak" build
+          touch build/.gdignore
+          git rev-parse HEAD > build/SOURCE_COMMIT
+          cd "$RUNNER_TEMP/godot-soak"
+          base="https://github.com/godotengine/godot-builds/releases/download/$GODOT_RELEASE"
+          engine="Godot_v$GODOT_RELEASE"_linux.x86_64.zip
+          curl --fail --location --retry 3 --retry-all-errors --retry-max-time 180 --connect-timeout 20 -o "$engine" "$base/$engine"
+          curl --fail --location --retry 3 --retry-all-errors --retry-max-time 180 --connect-timeout 20 -o SHA512-SUMS.txt "$base/SHA512-SUMS.txt"
+          grep -F "$engine" SHA512-SUMS.txt > selected-checksums.txt
+          test "$(wc -l < selected-checksums.txt)" -eq 1
+          sha512sum -c selected-checksums.txt
+          unzip -q "$engine"
+          install -m 755 "Godot_v$GODOT_RELEASE"_linux.x86_64 "$RUNNER_TEMP/godot-soak/godot"
+          echo "$RUNNER_TEMP/godot-soak" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/godot-soak/godot" --version
+          "$RUNNER_TEMP/godot-soak/godot" --version | grep -E '^4\.6\.3\.stable\.'
+      - name: Restore exactly the same prepared offline assets
+        id: soak-assets
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            .asset-cache
+            assets/visual
+            assets/audio/lake.ogg
+            assets/audio/ripple.ogg
+            assets/audio/step_*.ogg
+            assets/audio/stone.ogg
+            assets/audio/bird.ogg
+            assets/audio/reflections.ogg
+            assets/audio/foley
+            assets/characters/*.glb
+            assets/characters/textures
+            assets/characters/manifest.json
+            assets/wildlife/sparrow.glb
+            assets/wildlife/source_manifest.json
+          key: orom-assets-v5-${{ runner.os }}-${{ hashFiles('tools/fetch_*.py', 'tools/convert_*.py', 'tools/decode_*.mjs', 'tools/optimize_rock.py', 'tools/tonemap.py', 'tools/generate_audio.py', 'tools/field_audio.py', 'assets/characters/sources.json', 'assets/characters/textures/player_m017_body_color.png.import', 'assets/characters/textures/player_m017_head_color.png.import', 'assets/characters/textures/kamol_m002_body_color.png.import', 'assets/characters/LICENSE-*.md', 'assets/wildlife/LICENSE-*.txt', 'assets/audio/sources.json', 'assets/audio/NATURE-RECORDING-LICENSES.txt') }}
+      - name: Prepare assets on a cold runner without touching cache ownership
+        if: steps.soak-assets.outputs.cache-hit != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python tools/fetch_assets.py
+          python tools/fetch_character.py
+          python tools/fetch_wildlife.py
+          python tools/generate_audio.py
+          python tools/fetch_nature_audio.py
+      - name: Import and bake the normal production world
+        shell: bash
+        run: |
+          set -euo pipefail
+          godot --headless --path . --editor --import 2>&1 | tee build/soak-import.log
+          python tools/configure_imports.py
+          python tools/cabin_quality_assets.py --configure-import
+          godot --headless --path . --editor --import 2>&1 | tee build/soak-reimport.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|Failed to load|ERROR:' build/soak-import.log build/soak-reimport.log; then exit 1; fi
+          python tools/check_texture_cache.py --report build/soak-texture-cache.json
+          godot --headless --path . --script res://tools/bake_settlements.gd 2>&1 | tee build/soak-settlement-bake.log
+          grep -F OROM_SETTLEMENT_BAKE_OK build/soak-settlement-bake.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|ERROR:' build/soak-settlement-bake.log; then exit 1; fi
+      - name: Observe a complete 1440-second normal offline day
+        timeout-minutes: 28
+        shell: bash
+        run: |
+          set -euo pipefail
+          python tools/run_session_soak.py --godot godot --source-commit "$(git rev-parse HEAD)" 2>&1 | tee build/session-soak.log
+          grep -F OROM_OFFLINE_SOAK_OK build/session-soak.log
+      - name: Preserve complete or partial exact-source lifetime evidence
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: orom-offline-soak
+          path: |
+            build/SOURCE_COMMIT
+            build/soak
+            build/session-soak.log
+            build/soak-import.log
+            build/soak-reimport.log
+            build/soak-texture-cache.json
+            build/soak-settlement-bake.log
+          if-no-files-found: error
           retention-days: 7

@@ -1,0 +1,42 @@
+{
+  "base": "d5629e836913caed12db935b06205746406b8134",
+  "before": {
+    "game/rural_layout.gd": "0299e00b853588e680de0c5ca5705ea92a975640364a1ae9c9e290f745433fb5",
+    "game/rural_world.gd": "2f7e80706394b42d4d32c658024eebcc682a6888c65148b46c30a1c36b3a08cb",
+    "game/world_stream.gd": "1e494fc4f4c94f7c012308ad70665f85c3c13d9c2cdea9819dc5f60c3c9a550b",
+    "game/phone_map.gd": "57788845fd310eb699cfc077409b251dfafda97bbd811129bbd6a28889077e5a",
+    "game/main.gd": "0d83f3eb3ddaa2878ac1b92aaf397ac685c2e826dfb1fcc9078c22ed892941d8",
+    "game/settlement.gd": "dbd8a08d47e4e65a70887cf8527ac26c4804fb696d23a078b6ef5e9e5a82b79d",
+    "game/player.gd": "096dfe55d867cbbefb54879f371ed8e13a445897679c29d84d5009f0262a80ed",
+    "game/interaction.gd": "08095e711dbfd91b72ee0fc7dc169bdac996870b03744685824bac001fbb0cea",
+    "game/phone.gd": "6d4aeaf59037da189dcd799d6e72357ef535b6eff023668e8014e00fa5a22488",
+    "qa/rural_layout_test.gd": "50baa768443d7f470bca2a986a22077a655ce0fad4d821dc4fe3b9b8963a2173",
+    "qa/rural_sampling_test.gd": "5aadb722430c9a2e463e25499112b19b52c13b9263e6977acaae6c9da64ec85e",
+    "qa/rural_decor_test.gd": "6b42b670506553cb16a9a215a1f91f573268ccfda13688d94fa7b76374f4aa64",
+    "assets/rural/manifest.json": "a36d66288b9dd6e7cd6c07ee73070fe806451c9e3e239372a6754b8230d0242c"
+  },
+  "after": {
+    "game/rural_layout.gd": "479cb4694f8699d0ae85896652f030bb8368dcac9d5a048d6be33ede08e32e7d",
+    "game/rural_world.gd": "920692ed57c70b440e9c62295f183df58aefc76ecd90a9375af890b87446386f",
+    "game/world_stream.gd": "1e494fc4f4c94f7c012308ad70665f85c3c13d9c2cdea9819dc5f60c3c9a550b",
+    "game/phone_map.gd": "57788845fd310eb699cfc077409b251dfafda97bbd811129bbd6a28889077e5a",
+    "game/main.gd": "0d83f3eb3ddaa2878ac1b92aaf397ac685c2e826dfb1fcc9078c22ed892941d8",
+    "game/settlement.gd": "dbd8a08d47e4e65a70887cf8527ac26c4804fb696d23a078b6ef5e9e5a82b79d",
+    "game/player.gd": "096dfe55d867cbbefb54879f371ed8e13a445897679c29d84d5009f0262a80ed",
+    "game/interaction.gd": "08095e711dbfd91b72ee0fc7dc169bdac996870b03744685824bac001fbb0cea",
+    "game/phone.gd": "6d4aeaf59037da189dcd799d6e72357ef535b6eff023668e8014e00fa5a22488",
+    "qa/rural_layout_test.gd": "22059ce0dc9e8d454263b777bca98cd27f51563bbf7c5b92b87493948037bf8d",
+    "qa/rural_sampling_test.gd": "29d3507dac84849239c83dfe2fd90312207c0853807cd66c38b72c97c09c412c",
+    "qa/rural_decor_test.gd": "6b42b670506553cb16a9a215a1f91f573268ccfda13688d94fa7b76374f4aa64",
+    "qa/upper_watershed_layout_test.gd": "840362ded765b191fd4b9cc9ce55ceba73715a8ce71b508cb965bd36d1dc1158",
+    "qa/upper_watershed_walk_test.gd": "a0f1e741ddedd952957a00c82657f14395dd3222c01e3a6bb6b8e6eb29ed804c",
+    "assets/rural/manifest.json": "c4d37fe9991962498723e3e4fbb9c437889ef0da1ac593d0d1fd5440ee4dea8a"
+  },
+  "engine_binary_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "report_sha256": {
+    "layout": "4525c84ddbd06f28c314649b7e3096facfaa82915e6884a9f3c11d26872dd7a6",
+    "walk": "5fc12f863e7f5b89b803083083f775ad062594664d89acab5e086cc3da2624fc",
+    "regressions": "59ddeb4916478d0092be8300dea9ea3ee46db539917f96c4c18fd539a46796a4",
+    "trials": "a06f9993d0bdf305d24e686479744d91c123bbdf81daf36348e25bac9bd8c0f1"
+  }
+}

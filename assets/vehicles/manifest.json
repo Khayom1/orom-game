@@ -1,0 +1,130 @@
+{
+  "asset": "Sarband 4x4",
+  "version": "0.5.0",
+  "type": "original authored unbranded full-size SUV",
+  "designer": "OROM project",
+  "license": "CC0-1.0",
+  "source": "tools/build_vehicle.py",
+  "notices": "No Toyota badge or proprietary geometry. Inspired by the proportions of a large 200-series-style SUV; not a licensed or exact Toyota model. Rear-view mirrors use static reflective materials, not render-to-texture.",
+  "metres": {
+    "length": 5.03,
+    "width_body": 2.15,
+    "height_from_ground": 1.99
+  },
+  "triangles": 57324,
+  "material_surfaces": 72,
+  "mesh_groups": [
+    "Chassis",
+    "Cabin",
+    "DoorFL",
+    "DoorRL",
+    "DoorFR",
+    "DoorRR",
+    "Hood",
+    "FrontLights",
+    "Tailgate",
+    "RearLights",
+    "Steering",
+    "WiperL",
+    "WiperR",
+    "WheelFL",
+    "WheelFR",
+    "WheelRL",
+    "WheelRR"
+  ],
+  "file": "sarband_4x4.glb",
+  "sha256": "f7d525306d492b1c8fb1d92a19ef58d99ef105fb51a5bc1930a5b7ffb6966773",
+  "bytes": 2206064,
+  "coordinate_system": "Godot +X right, +Y up, -Z forward; body origin about 0.65 m above level road",
+  "wheel_radius_m": 0.44,
+  "wheelbase_m": 2.9,
+  "authored_pivots": {
+    "Chassis": [
+      0,
+      0,
+      0
+    ],
+    "Cabin": [
+      0,
+      0,
+      0
+    ],
+    "FrontLights": [
+      0,
+      0,
+      0
+    ],
+    "RearLights": [
+      0,
+      0,
+      0
+    ],
+    "DoorFL": [
+      -0.988,
+      0.47,
+      -0.88
+    ],
+    "DoorFR": [
+      0.988,
+      0.47,
+      -0.88
+    ],
+    "DoorRL": [
+      -0.988,
+      0.47,
+      0.31
+    ],
+    "DoorRR": [
+      0.988,
+      0.47,
+      0.31
+    ],
+    "Hood": [
+      0,
+      0.65,
+      -0.92
+    ],
+    "Tailgate": [
+      0,
+      1.23,
+      2.18
+    ],
+    "WheelFL": [
+      -1.0,
+      -0.21,
+      -1.45
+    ],
+    "WheelFR": [
+      1.0,
+      -0.21,
+      -1.45
+    ],
+    "WheelRL": [
+      -1.0,
+      -0.21,
+      1.45
+    ],
+    "WheelRR": [
+      1.0,
+      -0.21,
+      1.45
+    ],
+    "Steering": [
+      -0.49,
+      0.63,
+      -0.48
+    ],
+    "WiperL": [
+      -0.5,
+      0.67,
+      -0.9
+    ],
+    "WiperR": [
+      0.24,
+      0.67,
+      -0.9
+    ]
+  },
+  "instrument_refinement": "Obsolete dial-disc/tick indices removed; runtime calibrated instruments behind steering hardware. Original vertex/material/hinge data unchanged; exactproof assets/vehicles/instruments/model_patch.json.",
+  "steering_rim_refinement": "Only fixed-frame rim indices/normals appended. Exact positions, pivots, materials and non-rim geometry retained; reversible proof assets/vehicles/instruments/rim_patch.json. No Blender re-export."
+}

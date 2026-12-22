@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "engine_version": "4.6.3.stable.official.7d41c59c4",
+  "engine_binary_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "primary_sources": [
+    {
+      "path": "core/object/object_id.h",
+      "ref": "4.6.3-stable",
+      "git_blob_sha1": "97d75d8aeebff2b3306483419ac2f8913c581fcc",
+      "sha256": "ef39c28e4f36d3f9f0362e7751eb1a34321f52946eb3faf8290dd16c426a6167",
+      "bytes": 3624,
+      "source_url": "https://github.com/godotengine/godot/blob/4.6.3-stable/core/object/object_id.h",
+      "blob_url": "https://api.github.com/repos/godotengine/godot/git/blobs/97d75d8aeebff2b3306483419ac2f8913c581fcc"
+    },
+    {
+      "path": "core/io/json.cpp",
+      "ref": "4.6.3-stable",
+      "git_blob_sha1": "857695e2b95441bf2196e38a40629aeaad554cce",
+      "sha256": "f289c8f930db2a7f5cbde413a151497ba4540b0d6214bc91ff42873066e08b36",
+      "bytes": 43785,
+      "source_url": "https://github.com/godotengine/godot/blob/4.6.3-stable/core/io/json.cpp",
+      "blob_url": "https://api.github.com/repos/godotengine/godot/git/blobs/857695e2b95441bf2196e38a40629aeaad554cce"
+    }
+  ],
+  "source_facts": {
+    "object_id": "The uint64 ObjectID stores the RefCounted flag in bit63 and explicitly casts to int64 for Variant. Only zero is the null identity.",
+    "json_stringify": "Variant::INT is written with itos(p_var), separately from the FLOAT branch; the recorded decimal IDs remain exact integers."
+  },
+  "verifier_contract": {
+    "type": "JSON integer parsed as exact Python int; bool and every float are rejected",
+    "minimum": -9223372036854775808,
+    "maximum": 9223372036854775807,
+    "zero_allowed": false,
+    "distinct_objects": 2,
+    "before_after_equality": "exact ordered pair, no conversion"
+  },
+  "observed_mobile03": {
+    "native_source_commit": "9ffeb95602aae2f1c7955e7d3988921a103b992d",
+    "original_outer_proof_sha256": "3d39f02b101fa966521440db21fe07dba04de615462992210a547070eef6eff8",
+    "original_outer_passed": false,
+    "native_render_report_sha256": "85e2ada9dbda9d5d359df703fcdde75c5242d80bbecbb712c1297ac39d207232",
+    "before_and_after_ids": [
+      -9223371965283170773,
+      -9223371964779854295
+    ],
+    "pair_count": 10
+  },
+  "scope": "Primary-source identity evidence and verifier semantics; not a new native run or artistic acceptance."
+}

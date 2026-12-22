@@ -1,0 +1,145 @@
+{
+  "asset": "Dehqon utility pickup",
+  "creator": "OROM project",
+  "license": "CC0-1.0",
+  "source": "tools/build_rural_pickup.py",
+  "helpers": "tools/rural_meshlib.py",
+  "file": "rural_pickup.glb",
+  "sha256": "22b1ca22498f8b70ef4d785b5a011b7399f3d28399d65165ecf4ed64988cb88f",
+  "bytes": 947300,
+  "originality": "New original crew-cab pickup geometry with open ribbed cargo bed, short cab roof and downward tailgate; not an SUV recolor or exact manufacturer model.",
+  "metres": {
+    "length": 5.8,
+    "body_width": 2.05,
+    "wheelbase": 3.35,
+    "wheel_radius": 0.405,
+    "cargo_inner_width": 1.68,
+    "cargo_inner_length": 1.44
+  },
+  "mass_empty_kg": 2250,
+  "maximum_secured_cargo_kg": 750,
+  "seats": 4,
+  "authored_pivots": {
+    "Chassis": [
+      0,
+      0,
+      0
+    ],
+    "Cabin": [
+      0,
+      0,
+      0
+    ],
+    "CargoBed": [
+      0,
+      0,
+      0
+    ],
+    "FrontLights": [
+      0,
+      0,
+      0
+    ],
+    "RearLights": [
+      0,
+      0,
+      0
+    ],
+    "DoorFL": [
+      -0.943,
+      0.47,
+      -0.88
+    ],
+    "DoorFR": [
+      0.943,
+      0.47,
+      -0.88
+    ],
+    "DoorRL": [
+      -0.943,
+      0.47,
+      0.31
+    ],
+    "DoorRR": [
+      0.943,
+      0.47,
+      0.31
+    ],
+    "Hood": [
+      0,
+      0.65,
+      -0.92
+    ],
+    "Tailgate": [
+      0,
+      0.1,
+      3.12
+    ],
+    "WheelFL": [
+      -0.96,
+      -0.27,
+      -1.55
+    ],
+    "WheelFR": [
+      0.96,
+      -0.27,
+      -1.55
+    ],
+    "WheelRL": [
+      -0.96,
+      -0.27,
+      1.8
+    ],
+    "WheelRR": [
+      0.96,
+      -0.27,
+      1.8
+    ],
+    "Steering": [
+      -0.49,
+      0.63,
+      -0.48
+    ],
+    "WiperL": [
+      -0.5,
+      0.67,
+      -0.9
+    ],
+    "WiperR": [
+      0.24,
+      0.67,
+      -0.9
+    ],
+    "CargoCrate": [
+      0,
+      0,
+      0
+    ]
+  },
+  "limits": "Procedural authored art. Mirrors are reflective surfaces, not live camera feeds. Cargo is visibly secured load with mass/centre-of-mass effect, not individual loose-body crates.",
+  "triangles": 42168,
+  "material_surfaces": 63,
+  "mesh_groups": [
+    "Chassis",
+    "Cabin",
+    "DoorFL",
+    "DoorRL",
+    "DoorFR",
+    "DoorRR",
+    "Hood",
+    "FrontLights",
+    "CargoBed",
+    "Tailgate",
+    "RearLights",
+    "Steering",
+    "WiperL",
+    "WiperR",
+    "WheelFL",
+    "WheelFR",
+    "WheelRL",
+    "WheelRR",
+    "CargoCrate"
+  ],
+  "instrument_refinement": "Obsolete dial-disc/tick indices removed; runtime calibrated instruments behind steering hardware. Original vertex/material/hinge data unchanged; exactproof assets/vehicles/instruments/model_patch.json.",
+  "steering_rim_refinement": "Only fixed-frame rim indices/normals appended. Exact positions, pivots, materials and non-rim geometry retained; reversible proof assets/vehicles/instruments/rim_patch.json. No Blender re-export."
+}

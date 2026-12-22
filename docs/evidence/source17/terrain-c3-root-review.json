@@ -1,0 +1,194 @@
+{
+  "reviewer": "OROM lead",
+  "review_utc": "2026-12-15 15:11 UTC",
+  "evidence_library_id": "libfile_23adf6e9c7f88191ac8ffae7de6db9ee",
+  "evidence_zip_sha256": "1e521ef6f3a19a420c88d62fb2f28424cc8685e45aa4f943e7ec57d95622baf8",
+  "evidence_zip_bytes": 16923764,
+  "crc_verified": true,
+  "library_materialization_attempt": "Returned UNKNOWN; used the independently hash-verified existing exact archive from the shared authorized workspace, read-only.",
+  "views": [
+    {
+      "view": "shore",
+      "originals_directly_opened": true,
+      "files": [
+        {
+          "label": "before",
+          "file": "terrain-quality-pairs-c3-shore-before.png",
+          "sha256": "1ee821db87cbf9aadab9d8447444ae9314b94b82f2c6cbb56f0a9be406cf1f5e",
+          "bytes": 835697
+        },
+        {
+          "label": "after",
+          "file": "terrain-quality-pairs-c3-shore-after.png",
+          "sha256": "1ee821db87cbf9aadab9d8447444ae9314b94b82f2c6cbb56f0a9be406cf1f5e",
+          "bytes": 835697
+        }
+      ],
+      "whole_png_identical": true,
+      "observation": "Both original views inspected: shore, people, water and waves remain visually unchanged; whole PNG identity verified separately below."
+    },
+    {
+      "view": "slope",
+      "originals_directly_opened": true,
+      "files": [
+        {
+          "label": "before",
+          "file": "terrain-quality-pairs-c3-slope-before.png",
+          "sha256": "c955f0d1a674932b1cf9557a053f0efe8ccf7757ca93fe250e0a9653cad1f6f4",
+          "bytes": 844243
+        },
+        {
+          "label": "after",
+          "file": "terrain-quality-pairs-c3-slope-after.png",
+          "sha256": "126b81e3bed1152af4b612dfa353156f9fffcda7eb672708de8891d93e0f0111",
+          "bytes": 827869
+        }
+      ],
+      "whole_png_identical": false,
+      "observation": "Slope texture repetition is less prominent. Rounded hills, coarse facets and sparse content remain visible; not cinematic terrain acceptance."
+    },
+    {
+      "view": "north-road",
+      "originals_directly_opened": true,
+      "files": [
+        {
+          "label": "before",
+          "file": "terrain-quality-pairs-c3-north-road-before.png",
+          "sha256": "583705fd87693addc1a7a3429c89a04d3a465c075db8a1c831dd1ccc7be01f57",
+          "bytes": 1363678
+        },
+        {
+          "label": "after",
+          "file": "terrain-quality-pairs-c3-north-road-after.png",
+          "sha256": "7721e0ded6e9de1af817a6f83d9294c36d05ee5e26392902b60b485e5a7244e8",
+          "bytes": 1177597
+        }
+      ],
+      "whole_png_identical": false,
+      "observation": "The abrupt yellow/brown cross-road join is removed. Bank material is quieter and continuous; coarse triangular cuts remain."
+    },
+    {
+      "view": "seam",
+      "originals_directly_opened": true,
+      "files": [
+        {
+          "label": "before",
+          "file": "terrain-quality-pairs-c3-seam-before.png",
+          "sha256": "a30ef3ba561f053849e8963d2854d40a489a7a812de77ca03cbe041d5bdf5b25",
+          "bytes": 1197436
+        },
+        {
+          "label": "after",
+          "file": "terrain-quality-pairs-c3-seam-after.png",
+          "sha256": "195bf6fe842fcebb4120af3df8ba04c219c7354d696cc6ea86d45ebc4523aa28",
+          "bytes": 1153499
+        }
+      ],
+      "whole_png_identical": false,
+      "observation": "Adjacent slope material tone is more coherent. Coarse silhouette remains unchanged."
+    },
+    {
+      "view": "seam-wet",
+      "originals_directly_opened": true,
+      "files": [
+        {
+          "label": "before",
+          "file": "terrain-quality-pairs-c3-seam-wet-before.png",
+          "sha256": "bf16cd7ad475d26eb4ec3f9f62bc7ad5a30c46d666f31a0faa6b203f0e928fda",
+          "bytes": 985161
+        },
+        {
+          "label": "after",
+          "file": "terrain-quality-pairs-c3-seam-wet-after.png",
+          "sha256": "699e7a92e933b8574b8e93c6a3b1998aba6db739a14d8db45c3fdec47a8874b8",
+          "bytes": 961501
+        }
+      ],
+      "whole_png_identical": false,
+      "observation": "Wet/darker foreground and rain persist. Pale distant terrain against the detailed atlas remains visually inconsistent in adverse weather."
+    },
+    {
+      "view": "seam-night",
+      "originals_directly_opened": true,
+      "files": [
+        {
+          "label": "before",
+          "file": "terrain-quality-pairs-c3-seam-night-before.png",
+          "sha256": "2afea3b5f52ef0700c834a404143f788cff9f233706527f75728be6fc295cf5d",
+          "bytes": 949746
+        },
+        {
+          "label": "after",
+          "file": "terrain-quality-pairs-c3-seam-night-after.png",
+          "sha256": "2cc6b6a691f6c552aa3454081b46f365e275284e4fae4ac2a5bb6a28200a8249",
+          "bytes": 916432
+        }
+      ],
+      "whole_png_identical": false,
+      "observation": "Material boundary is less prominent in real darkness. Source16 bright dashed stars remain in both, outside this terrain candidate."
+    },
+    {
+      "view": "bridge",
+      "originals_directly_opened": true,
+      "files": [
+        {
+          "label": "before",
+          "file": "terrain-quality-pairs-c3-bridge-before.png",
+          "sha256": "fe8c47aea48f1b86a5bb6839066b9f07ee7e96178ecf1adf12f34669054c38b0",
+          "bytes": 1019044
+        },
+        {
+          "label": "after",
+          "file": "terrain-quality-pairs-c3-bridge-after.png",
+          "sha256": "e36562ee4908ccfb10a5bc6ddd7dab541e9ca90c27b6a77e38ba1d31132f2a84",
+          "bytes": 898701
+        }
+      ],
+      "whole_png_identical": false,
+      "observation": "Bridge/water geometry retained; bank tone is more coherent. Bright far-bank fog sheets remain an unresolved foundation defect."
+    },
+    {
+      "view": "village",
+      "originals_directly_opened": true,
+      "files": [
+        {
+          "label": "before",
+          "file": "terrain-quality-pairs-c3-village-before.png",
+          "sha256": "5e7311650fce7c05d05af6a92b3d92194f472119efee052906990ae403c9b000",
+          "bytes": 936210
+        },
+        {
+          "label": "after",
+          "file": "terrain-quality-pairs-c3-village-after.png",
+          "sha256": "4ff475b563852182f9bb8c853b04428575f3080b260480da9079276a83d4196c",
+          "bytes": 784509
+        }
+      ],
+      "whole_png_identical": false,
+      "observation": "Material coverage improves on slopes. Wide sparse ground, simple buildings/vegetation and coarse hill shape remain; no overall art-quality approval."
+    },
+    {
+      "view": "exterior-diagnostic",
+      "originals_directly_opened": true,
+      "files": [
+        {
+          "label": "before",
+          "file": "terrain-quality-pairs-c3-exterior-diagnostic-before.png",
+          "sha256": "90b40f866bc376334536cb5fc737e1dc7d3c44259612edcb8f42fd1ee6a46807",
+          "bytes": 575315
+        },
+        {
+          "label": "after",
+          "file": "terrain-quality-pairs-c3-exterior-diagnostic-after.png",
+          "sha256": "d3126ee38a0de9571258fd93c1641ab2bb579dd33da5bdc45e1e430826fb1d4a",
+          "bytes": 577017
+        }
+      ],
+      "whole_png_identical": false,
+      "observation": "Vertical stretch is reduced by actual side projection. The abrupt outer geometry and visible repetitive side texture remain; no boundary-art acceptance."
+    }
+  ],
+  "reported_native_checks": 58,
+  "native_check_rows_independently_read": 58,
+  "scope": "Lead directly viewed all18 original engine images. This is scoped material/render review. Current C3 matched timing, final native/motion handoff and combined Android/device acceptance remain pending; no global cinematic or performance approval."
+}

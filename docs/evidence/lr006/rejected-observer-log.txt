@@ -1,0 +1,23 @@
+OROM_LOCAL_ENGINE_BEFORE sha256=f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+Vulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+Movie Maker mode enabled, recording movie in 1280×720 @ 20 FPS...
+WARNING: Current available space on disk is low (2.03 GiB). MovieWriter will fail during movie recording if the disk runs out of available space.
+     at: begin (servers/movie_writer/movie_writer.cpp:113)
+PASS the visible SUV remains the unchanged physically settled main-scene car { "at": (12.00155, 1.640811, 12.47372), "speed_mps": 0.00153864198364 }
+PASS the real imported guest has an original managed route across the parked SUV { "goal": (12.0, 1.514508, 17.0), "bones": 80 }
+FAIL visible resident physically completes the original goal through a real detour { "position": (14.8928, 0.96742, 10.77905), "goal": (12.0, 1.514508, 17.0), "detours": 2 }
+PASS the complete route remains in the observer's actual camera frame 
+PASS visible walking clears the car side using ordinary continuous movement { "maximum_side_offset_m": 3.32044315338135, "maximum_step_per_render_frame_m": 0.06533231586218 }
+PASS car and real actor collision remain active throughout the observation { "car_displacement_m": 0.00033960616565, "collision": (4, 23) }
+PASS all observed NPC runtime dependencies stayed unchanged during capture { "game/npc.gd": "90a4cc59fe8c538b48403eb547840f4cde955790a8e6dbeb9700df61f6d07975", "game/npc_obstacle_steering.gd": "c9001e5a556664b44f81bf35e33c29850afcd350aa771f0bd479fa82b4575d63", "game/living_world.gd": "b87034384ffcc3ee8047a8a82bd87cbbdf52fcc32e27c62367ba772ccdeeb89b", "game/village_resident.gd": "7f590b8543f5aba6aa58806689126044f4314bc4193b9790aab827937e65d55b", "game/village_residents.gd": "101834a48c531c18b87f187f695059cbb1d9a1e758e7a0acb7298fed1f84a9f8", "game/rural_resident.gd": "cc4d46a3d7479506f5a2b0bd3d607b522429af4ba89b8b05d92a99b123e3db13", "game/rural_residents.gd": "4760bed04cb7bfe7011d234ec24eb2ba0040ee641784252d6f36463713532ccb", "game/rural_life.gd": "db4b21f3fa30a595bd844ccef97797b79bf56ee74dbabb67159888ce0c681fea", "game/vehicle.gd": "e9eb30dce1c256e71dedc75c0d74aaab3f4da9e27c9f9c8433a785871b73f0d2" }
+OROM_NPC_OBSTACLES_CAPTURE_FAILED
+--------------------------------------------------------------------------------
+Done recording movie at path: /tmp/orom-recovery/orom-rural/build/npc-obstacles.avi
+548 frames at 20 FPS (movie length: 00:00:27:08), recorded in 00:04:48 (9% of real-time speed).
+CPU render time: 1.08 seconds (average: 1.97 ms/frame)
+GPU render time: 234.83 seconds (average: 428.52 ms/frame)
+Encoding time: 12.47 seconds (average: 22.75 ms/frame)
+--------------------------------------------------------------------------------
+OROM_LOCAL_ENGINE_AFTER sha256=f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3

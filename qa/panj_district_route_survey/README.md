@@ -1,0 +1,7 @@
+# Panj opposing village road survey
+
+Read-only from the unchanged OROM Godot 4.6.3 road layout. Reproduce with `python qa/panj_district_route_survey/survey.py --game . --godot /path/to/godot-4.6.3 --out /tmp/panj-survey.json`. The result was independently re-run and reproduced byte-for-byte. These are three-dimensional centerline lengths in the authored network, not driving or pedestrian tests, and not a promise to run a route through the lake.
+
+From the existing west bypass by the Panj school, the two opposing rural arms reach the existing lakeshore junction after 1,625.17 m, and the upper-ridge motor end after 1,131.08 m. To use those two existing arms for the requested approximately 3 km each, their alignments need at least roughly 1.37 km and 1.87 km of additional approach past the measured ends; reconnecting at alternate junctions can change these figures. Neither endpoint is approved as a village anchor. The current district spans about 1.54 by 2.18 km; existing approach length is not enough to place both villages 3 km away on opposite sides.
+
+The two existing parcel registers require approximately 152 × 146 m and 153 × 160 m for the twenty lots alone, before entry road or growth. Choose dry land, preserve the civic hub and existing residents, measure distances on proposed real routes, and test terrain and whole-village fit before selecting permanent coordinates. These changes do not move or install any object.

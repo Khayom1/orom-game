@@ -1,0 +1,447 @@
+{
+  "all_40_rebuild_byte_identical": true,
+  "budgets": {
+    "far": {
+      "surfaces": 6,
+      "triangles": 1762
+    },
+    "near": {
+      "surfaces": 8,
+      "triangles": 4046
+    }
+  },
+  "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "geometries": [
+    "near exterior incl. paint, trim and glass",
+    "near interior incl. wheel tubs",
+    "far exterior"
+  ],
+  "native_arch": {
+    "checks": 90,
+    "display": "headless",
+    "engine": "4.6.3-stable (official)",
+    "failures": [],
+    "models": {
+      "daewoo_nexia": {
+        "bump_travel_mm": [
+          94,
+          105
+        ],
+        "droop_travel_mm": [
+          90,
+          100
+        ],
+        "front_inside_max_yaw_deg": 39.9544969908824,
+        "lods": {
+          "far": {
+            "crossings": {},
+            "facet_flat_phase_minmax_um": [
+              0,
+              9848
+            ],
+            "max_planar_socket_error_um": 0,
+            "surfaces": 6,
+            "tested_wheel_poses": 180,
+            "triangles": 1690
+          },
+          "near": {
+            "crossings": {},
+            "facet_flat_phase_minmax_um": [
+              -4,
+              2469
+            ],
+            "max_planar_socket_error_um": 0,
+            "surfaces": 8,
+            "tested_wheel_poses": 180,
+            "triangles": 3788
+          }
+        },
+        "physical_track_m": [
+          1.39999997615814,
+          1.40600001811981
+        ],
+        "physical_wheelbase_m": 2.52
+      },
+      "lada_niva_4x4": {
+        "bump_travel_mm": [
+          123,
+          135
+        ],
+        "droop_travel_mm": [
+          122,
+          132
+        ],
+        "front_inside_max_yaw_deg": 45.0065301326995,
+        "lods": {
+          "far": {
+            "crossings": {},
+            "facet_flat_phase_minmax_um": [
+              0,
+              11415
+            ],
+            "max_planar_socket_error_um": 0,
+            "surfaces": 6,
+            "tested_wheel_poses": 180,
+            "triangles": 1686
+          },
+          "near": {
+            "crossings": {},
+            "facet_flat_phase_minmax_um": [
+              -4,
+              2862
+            ],
+            "max_planar_socket_error_um": 0,
+            "surfaces": 8,
+            "tested_wheel_poses": 180,
+            "triangles": 3802
+          }
+        },
+        "physical_track_m": [
+          1.44000005722046,
+          1.41999995708466
+        ],
+        "physical_wheelbase_m": 2.2
+      },
+      "mercedes_s_class_1999": {
+        "bump_travel_mm": [
+          105,
+          110
+        ],
+        "droop_travel_mm": [
+          100,
+          100
+        ],
+        "front_inside_max_yaw_deg": 40.6973022398259,
+        "lods": {
+          "far": {
+            "crossings": {},
+            "facet_flat_phase_minmax_um": [
+              0,
+              11143
+            ],
+            "max_planar_socket_error_um": 0,
+            "surfaces": 6,
+            "tested_wheel_poses": 180,
+            "triangles": 1722
+          },
+          "near": {
+            "crossings": {},
+            "facet_flat_phase_minmax_um": [
+              -4,
+              2794
+            ],
+            "max_planar_socket_error_um": 0,
+            "surfaces": 8,
+            "tested_wheel_poses": 180,
+            "triangles": 3912
+          }
+        },
+        "physical_track_m": [
+          1.57400000095367,
+          1.57400000095367
+        ],
+        "physical_wheelbase_m": 2.965
+      },
+      "opel_astra_g": {
+        "bump_travel_mm": [
+          88,
+          98
+        ],
+        "droop_travel_mm": [
+          82,
+          90
+        ],
+        "front_inside_max_yaw_deg": 40.5137323581756,
+        "lods": {
+          "far": {
+            "crossings": {},
+            "facet_flat_phase_minmax_um": [
+              0,
+              10223
+            ],
+            "max_planar_socket_error_um": 0,
+            "surfaces": 6,
+            "tested_wheel_poses": 180,
+            "triangles": 1690
+          },
+          "near": {
+            "crossings": {},
+            "facet_flat_phase_minmax_um": [
+              -4,
+              2563
+            ],
+            "max_planar_socket_error_um": 0,
+            "surfaces": 8,
+            "tested_wheel_poses": 180,
+            "triangles": 3840
+          }
+        },
+        "physical_track_m": [
+          1.48399996757507,
+          1.46000003814697
+        ],
+        "physical_wheelbase_m": 2.606
+      },
+      "toyota_prado_120": {
+        "bump_travel_mm": [
+          143,
+          156
+        ],
+        "droop_travel_mm": [
+          135,
+          150
+        ],
+        "front_inside_max_yaw_deg": 39.7984595979833,
+        "lods": {
+          "far": {
+            "crossings": {},
+            "facet_flat_phase_minmax_um": [
+              0,
+              12847
+            ],
+            "max_planar_socket_error_um": 0,
+            "surfaces": 6,
+            "tested_wheel_poses": 180,
+            "triangles": 1750
+          },
+          "near": {
+            "crossings": {},
+            "facet_flat_phase_minmax_um": [
+              -5,
+              3221
+            ],
+            "max_planar_socket_error_um": 0,
+            "surfaces": 8,
+            "tested_wheel_poses": 180,
+            "triangles": 4046
+          }
+        },
+        "physical_track_m": [
+          1.57500004768372,
+          1.57500004768372
+        ],
+        "physical_wheelbase_m": 2.79
+      },
+      "vaz_2106": {
+        "bump_travel_mm": [
+          105,
+          118
+        ],
+        "droop_travel_mm": [
+          102,
+          113
+        ],
+        "front_inside_max_yaw_deg": 41.7504180259017,
+        "lods": {
+          "far": {
+            "crossings": {},
+            "facet_flat_phase_minmax_um": [
+              0,
+              9609
+            ],
+            "max_planar_socket_error_um": 0,
+            "surfaces": 6,
+            "tested_wheel_poses": 180,
+            "triangles": 1762
+          },
+          "near": {
+            "crossings": {},
+            "facet_flat_phase_minmax_um": [
+              -4,
+              2410
+            ],
+            "max_planar_socket_error_um": 0,
+            "surfaces": 8,
+            "tested_wheel_poses": 180,
+            "triangles": 3890
+          }
+        },
+        "physical_track_m": [
+          1.36500000953674,
+          1.32099997997284
+        ],
+        "physical_wheelbase_m": 2.424
+      },
+      "vaz_2107": {
+        "bump_travel_mm": [
+          103,
+          112
+        ],
+        "droop_travel_mm": [
+          100,
+          112
+        ],
+        "front_inside_max_yaw_deg": 42.6716173466972,
+        "lods": {
+          "far": {
+            "crossings": {},
+            "facet_flat_phase_minmax_um": [
+              0,
+              9575
+            ],
+            "max_planar_socket_error_um": 0,
+            "surfaces": 6,
+            "tested_wheel_poses": 180,
+            "triangles": 1718
+          },
+          "near": {
+            "crossings": {},
+            "facet_flat_phase_minmax_um": [
+              -4,
+              2401
+            ],
+            "max_planar_socket_error_um": 0,
+            "surfaces": 8,
+            "tested_wheel_poses": 180,
+            "triangles": 3844
+          }
+        },
+        "physical_track_m": [
+          1.36500000953674,
+          1.32099997997284
+        ],
+        "physical_wheelbase_m": 2.424
+      },
+      "vaz_2110": {
+        "bump_travel_mm": [
+          92,
+          105
+        ],
+        "droop_travel_mm": [
+          87,
+          98
+        ],
+        "front_inside_max_yaw_deg": 41.3897855055063,
+        "lods": {
+          "far": {
+            "crossings": {},
+            "facet_flat_phase_minmax_um": [
+              0,
+              9712
+            ],
+            "max_planar_socket_error_um": 0,
+            "surfaces": 6,
+            "tested_wheel_poses": 180,
+            "triangles": 1674
+          },
+          "near": {
+            "crossings": {},
+            "facet_flat_phase_minmax_um": [
+              -4,
+              2435
+            ],
+            "max_planar_socket_error_um": 0,
+            "surfaces": 8,
+            "tested_wheel_poses": 180,
+            "triangles": 3796
+          }
+        },
+        "physical_track_m": [
+          1.4099999666214,
+          1.37999999523163
+        ],
+        "physical_wheelbase_m": 2.492
+      }
+    },
+    "schema": "orom.lr127.swept-opening-native/1"
+  },
+  "native_showroom": {
+    "controls": 142,
+    "failures": [],
+    "models": {
+      "daewoo_nexia": {
+        "far_surfaces": 6,
+        "far_triangles": 1690,
+        "native_height_m": 1.3787,
+        "native_len_m": 4.542,
+        "near_cabin_triangles": 388.0,
+        "near_surfaces": 8,
+        "near_triangles": 3788,
+        "visual_wheelbase_m": 2.52
+      },
+      "lada_niva_4x4": {
+        "far_surfaces": 6,
+        "far_triangles": 1686,
+        "native_height_m": 1.6257,
+        "native_len_m": 3.804,
+        "near_cabin_triangles": 428.0,
+        "near_surfaces": 8,
+        "near_triangles": 3802,
+        "visual_wheelbase_m": 2.2
+      },
+      "mercedes_s_class_1999": {
+        "far_surfaces": 6,
+        "far_triangles": 1722,
+        "native_height_m": 1.4297,
+        "native_len_m": 5.098,
+        "near_cabin_triangles": 388.0,
+        "near_surfaces": 8,
+        "near_triangles": 3912,
+        "visual_wheelbase_m": 2.965
+      },
+      "opel_astra_g": {
+        "far_surfaces": 6,
+        "far_triangles": 1690,
+        "native_height_m": 1.4107,
+        "native_len_m": 4.171,
+        "near_cabin_triangles": 414.0,
+        "near_surfaces": 8,
+        "near_triangles": 3840,
+        "visual_wheelbase_m": 2.606
+      },
+      "toyota_prado_120": {
+        "far_surfaces": 6,
+        "far_triangles": 1750,
+        "native_height_m": 1.895,
+        "native_len_m": 4.881,
+        "near_cabin_triangles": 448.0,
+        "near_surfaces": 8,
+        "near_triangles": 4046,
+        "visual_wheelbase_m": 2.79
+      },
+      "vaz_2106": {
+        "far_surfaces": 6,
+        "far_triangles": 1762,
+        "native_height_m": 1.4257,
+        "native_len_m": 4.228,
+        "near_cabin_triangles": 346.0,
+        "near_surfaces": 8,
+        "near_triangles": 3890,
+        "visual_wheelbase_m": 2.424
+      },
+      "vaz_2107": {
+        "far_surfaces": 6,
+        "far_triangles": 1718,
+        "native_height_m": 1.4317,
+        "native_len_m": 4.205,
+        "near_cabin_triangles": 346.0,
+        "near_surfaces": 8,
+        "near_triangles": 3844,
+        "visual_wheelbase_m": 2.424
+      },
+      "vaz_2110": {
+        "far_surfaces": 6,
+        "far_triangles": 1674,
+        "native_height_m": 1.4057,
+        "native_len_m": 4.326,
+        "near_cabin_triangles": 408.0,
+        "near_surfaces": 8,
+        "near_triangles": 3796,
+        "visual_wheelbase_m": 2.492
+      }
+    },
+    "physical_device": false
+  },
+  "revision_manifest_sha256": "221e79bcb614a50713a6397302c5c8c8dece62bdecea93dc0b7ff1a3696634e1",
+  "schema": "orom.lr127.swept-wheel-well-receipt/1",
+  "scope": "Native desktop headless mesh/transform validation only; not FPS, device testing, world terrain, body collisions, occupancy, contact solver or stock mount.",
+  "source_sha256": {
+    "arch_probe": "872e75b9e78b829b9b0c77fbf7ce811f702ce7b79d22813e0bf218683cd82484",
+    "chassis_catalog": "fad2e30c558a4c5ba9c8f93bba2b97f21b463feeb156c097504b8db7db79644b",
+    "native_chassis_runtime": "f20fa35b986d1af21b9a2465f464e3fda7986d35f90895985d7f319746075bcf",
+    "preexisting_showroom_geometry_test": "954acad56e5b373e515d4a01dc83a4cd69688b121e9c757c74dbdb547840c784",
+    "revision_builder": "a01ea7719a7b53483755b259c7bbcea3653466fdaa1769d6c0fcf0cb401cc7fc",
+    "stage_visual": "3b22874b24712a6cd5fd0d199665896d672de9242db12ceec1b899a22384320d"
+  },
+  "tested_wheel_poses": 2880
+}

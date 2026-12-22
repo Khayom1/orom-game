@@ -1,0 +1,318 @@
+{
+  "adapter_path": "runtime/stage/stage_adapter.gd",
+  "art_manifest_path": "generated/manifest.json",
+  "device_authority": false,
+  "edition": "public_synthetic_yard_v2_wheel_openings",
+  "files": [
+    {
+      "path": "data/detached_registry.json",
+      "role": "registry",
+      "sha256": "b701e2f2a49eb12e5bb0023a671a288176a81964971a181376c015595d2ee0f7"
+    },
+    {
+      "path": "generated/daewoo_nexia/body_far.gltf",
+      "role": "art_mesh",
+      "sha256": "e4199d3cb0e94cb95c5b0a9274d6f15fcecc26d89ffc8065010406273e01c14d"
+    },
+    {
+      "path": "generated/daewoo_nexia/body_near.gltf",
+      "role": "art_mesh",
+      "sha256": "20c3d5c56fd00f9677c265ff96604c6cc8202f9f9043c2c36baaef5352e1fc9c"
+    },
+    {
+      "path": "generated/daewoo_nexia/interior_near.gltf",
+      "role": "art_mesh",
+      "sha256": "04d6fc3872d70c8f9250e7d14e096abb63137919ebc27f7e5d4471164a2e1b27"
+    },
+    {
+      "path": "generated/daewoo_nexia/wheel_far.gltf",
+      "role": "art_mesh",
+      "sha256": "6148c2a7389e85cbf39daa2fbd81c2996685a2e83a6c651219ce7fe739517f9f"
+    },
+    {
+      "path": "generated/daewoo_nexia/wheel_near.gltf",
+      "role": "art_mesh",
+      "sha256": "b9bd54606dda6e7f5107ebd1d6e3e0c1c4abe5e794379baac40486d95bf1909b"
+    },
+    {
+      "path": "generated/lada_niva_4x4/body_far.gltf",
+      "role": "art_mesh",
+      "sha256": "4569b1f461bba85de2ddc81cf77430a96b4e9b8396c870247ab84b50a1c9f671"
+    },
+    {
+      "path": "generated/lada_niva_4x4/body_near.gltf",
+      "role": "art_mesh",
+      "sha256": "7426d55547e6243c26c91719c603e0f04d00fc216f9ac1b5755c9d38022e555d"
+    },
+    {
+      "path": "generated/lada_niva_4x4/interior_near.gltf",
+      "role": "art_mesh",
+      "sha256": "2fbc0e03837cba8d14b63305dc98e56d0557eba3cd379d8bd5ae6246ada27689"
+    },
+    {
+      "path": "generated/lada_niva_4x4/wheel_far.gltf",
+      "role": "art_mesh",
+      "sha256": "f12e6d811be08e415142b6467482a96cbbc3993ed893301b91ef3b9cfa3202e3"
+    },
+    {
+      "path": "generated/lada_niva_4x4/wheel_near.gltf",
+      "role": "art_mesh",
+      "sha256": "f97c496d4158b5647e1c8a5d47f4744a0db0b4afa7b162b38441369063c01dbc"
+    },
+    {
+      "path": "generated/manifest.json",
+      "role": "art_manifest",
+      "sha256": "221e79bcb614a50713a6397302c5c8c8dece62bdecea93dc0b7ff1a3696634e1"
+    },
+    {
+      "path": "generated/mercedes_s_class_1999/body_far.gltf",
+      "role": "art_mesh",
+      "sha256": "1c07dede5c66082cd8a5ac0e548be2e13eda506f7c7d6cdab1d29a86ccd2c762"
+    },
+    {
+      "path": "generated/mercedes_s_class_1999/body_near.gltf",
+      "role": "art_mesh",
+      "sha256": "202b88971ed699901ce1a6f6bc4f96e8727d979a68afaef2dd593c3e1c5cbe3f"
+    },
+    {
+      "path": "generated/mercedes_s_class_1999/interior_near.gltf",
+      "role": "art_mesh",
+      "sha256": "8ea8730a948f945311ad9f274c38c04b0c3063973b0a0d7a1ccdd97d24fa551e"
+    },
+    {
+      "path": "generated/mercedes_s_class_1999/wheel_far.gltf",
+      "role": "art_mesh",
+      "sha256": "6905110a13dae86eb88e5a9b1716eadd952147777b75062f881b721f23d8c544"
+    },
+    {
+      "path": "generated/mercedes_s_class_1999/wheel_near.gltf",
+      "role": "art_mesh",
+      "sha256": "f615ab396e66ac87e49b1efd5ecb9d9e3e35dfe9424abb25b32e9a18073f4115"
+    },
+    {
+      "path": "generated/opel_astra_g/body_far.gltf",
+      "role": "art_mesh",
+      "sha256": "00b1a82dacf5a4c7b3eb5b8b599e0f08a8407e18f526a5c9b7dd1cfdee854b48"
+    },
+    {
+      "path": "generated/opel_astra_g/body_near.gltf",
+      "role": "art_mesh",
+      "sha256": "131076c8a61bdc0c055a617fe109f94b79113f762113b242e9d167d7792ec410"
+    },
+    {
+      "path": "generated/opel_astra_g/interior_near.gltf",
+      "role": "art_mesh",
+      "sha256": "3d553a9192d2144187b2575d12f124866f06ab1eee1c40367083bd8a06f83c93"
+    },
+    {
+      "path": "generated/opel_astra_g/wheel_far.gltf",
+      "role": "art_mesh",
+      "sha256": "c0f6d7e52cf5be37c1297928fa2e277bf1d164df15b997de8838aeb22fd2c83f"
+    },
+    {
+      "path": "generated/opel_astra_g/wheel_near.gltf",
+      "role": "art_mesh",
+      "sha256": "8b349b2a6672bfb43aa3bac5e485aaa82d9660faef192f849338fff18c27ffb5"
+    },
+    {
+      "path": "generated/toyota_prado_120/body_far.gltf",
+      "role": "art_mesh",
+      "sha256": "8036e9b1669c3ca7b33d91ceedafc424e8ade6b6de2a9233b5f57f537a7c803d"
+    },
+    {
+      "path": "generated/toyota_prado_120/body_near.gltf",
+      "role": "art_mesh",
+      "sha256": "98831920cf1015e81c6e9163a3c217ac58a6e3dd3b082758d61c8677e104a80f"
+    },
+    {
+      "path": "generated/toyota_prado_120/interior_near.gltf",
+      "role": "art_mesh",
+      "sha256": "4cfe49446dac37d9c55bb114ef1b7f180ecd098abef6fdc472075453cafcc30d"
+    },
+    {
+      "path": "generated/toyota_prado_120/wheel_far.gltf",
+      "role": "art_mesh",
+      "sha256": "8ba9365f9fbf857b00996b8824dcbcba187b62dd52326ec390421422c7c2af22"
+    },
+    {
+      "path": "generated/toyota_prado_120/wheel_near.gltf",
+      "role": "art_mesh",
+      "sha256": "7c1991f306cf224ee3a9937a0cc6d8e8bdaab742bc9b8adb515119ef5951e758"
+    },
+    {
+      "path": "generated/vaz_2106/body_far.gltf",
+      "role": "art_mesh",
+      "sha256": "6acc019998b92b1d33369430a0ebce51dbe5b0f3e55d47addc471e936002c3be"
+    },
+    {
+      "path": "generated/vaz_2106/body_near.gltf",
+      "role": "art_mesh",
+      "sha256": "f9a81820f1ce6d72cc1ba1d2430b8d72d93b5f89902d63219864d91121816b27"
+    },
+    {
+      "path": "generated/vaz_2106/interior_near.gltf",
+      "role": "art_mesh",
+      "sha256": "a0d281834efac1511eae8f366de762d0d59c6e0acdf6abb9b67cf784b2f77f7b"
+    },
+    {
+      "path": "generated/vaz_2106/wheel_far.gltf",
+      "role": "art_mesh",
+      "sha256": "27df2078fcc066ffd156b27547fc95a11ce593e912a416a97d03efcb34fedf0a"
+    },
+    {
+      "path": "generated/vaz_2106/wheel_near.gltf",
+      "role": "art_mesh",
+      "sha256": "9fabfed09f3958526595f21eb461b60e1f867f3869f42b231fab46a989b9446d"
+    },
+    {
+      "path": "generated/vaz_2107/body_far.gltf",
+      "role": "art_mesh",
+      "sha256": "e307ff463771d6e0f437197050e544cf374b32176675b869eaef83f705a63b4d"
+    },
+    {
+      "path": "generated/vaz_2107/body_near.gltf",
+      "role": "art_mesh",
+      "sha256": "bcc29a199f2969f7be9a4fde8790a1c8222bdccd3d9f346a3c23c25f124e5da6"
+    },
+    {
+      "path": "generated/vaz_2107/interior_near.gltf",
+      "role": "art_mesh",
+      "sha256": "119ddc20c72273952c9cc4bbe6fa8fd5ae16ea9ce05783dbd0719e2c9c7da4a5"
+    },
+    {
+      "path": "generated/vaz_2107/wheel_far.gltf",
+      "role": "art_mesh",
+      "sha256": "a79099d25e0b229aae73649845ac70d8b33b49890b34d1a15cf51fe367adac9f"
+    },
+    {
+      "path": "generated/vaz_2107/wheel_near.gltf",
+      "role": "art_mesh",
+      "sha256": "1006ad305b112a9559d8cb1d215f8507af1d99d8f9f2e2b88a73bd1725d92f72"
+    },
+    {
+      "path": "generated/vaz_2110/body_far.gltf",
+      "role": "art_mesh",
+      "sha256": "b22e4493bfa360d2bfe6f7c81edc4c36b3aca0fd6f8296c8d766b76ce7389ad1"
+    },
+    {
+      "path": "generated/vaz_2110/body_near.gltf",
+      "role": "art_mesh",
+      "sha256": "80a112e2b7036f752b82534c70c3c40fa2eb9a8ee6b429fa3345d2031ed430ad"
+    },
+    {
+      "path": "generated/vaz_2110/interior_near.gltf",
+      "role": "art_mesh",
+      "sha256": "1f1bb9b67e47b0cd7c44bed737173036cda5ae796a6d0e7bd09c2be1390ab23a"
+    },
+    {
+      "path": "generated/vaz_2110/wheel_far.gltf",
+      "role": "art_mesh",
+      "sha256": "9e03d071cdb5e0e88a0d64afa2aeca2beeb5d452ba827b186fb19cd620b50566"
+    },
+    {
+      "path": "generated/vaz_2110/wheel_near.gltf",
+      "role": "art_mesh",
+      "sha256": "920802f69659b0527c23e24237e9e11a716e2b326840a8fa76c0ebf340861a8b"
+    },
+    {
+      "path": "runtime/chassis/chassis_catalog.gd",
+      "role": "chassis",
+      "sha256": "fad2e30c558a4c5ba9c8f93bba2b97f21b463feeb156c097504b8db7db79644b"
+    },
+    {
+      "path": "runtime/chassis/road_chassis_3d.gd",
+      "role": "chassis",
+      "sha256": "f20fa35b986d1af21b9a2465f464e3fda7986d35f90895985d7f319746075bcf"
+    },
+    {
+      "path": "runtime/condition/condition_math.gd",
+      "role": "condition",
+      "sha256": "1ced4934220f567978fb8852525ae4bcc2b2175df946228ef1d1fd5e38bf2380"
+    },
+    {
+      "path": "runtime/condition/exterior_cue.gd",
+      "role": "condition",
+      "sha256": "c6782e4a712a6ae4963d95afefaa221e629a899b30043c9e86d026d195c00d51"
+    },
+    {
+      "path": "runtime/condition/trim_profiles.gd",
+      "role": "condition",
+      "sha256": "97e19d72b4ccc33bf50477ebb92962bb3819c041a0e75a3a89127d7d17e81032"
+    },
+    {
+      "path": "runtime/condition/vehicle_condition.gd",
+      "role": "condition",
+      "sha256": "2c5d8a0ad24b3fffb72bdb1f9f1b01ea7b85823f1c42347f43a65bc73ad616e0"
+    },
+    {
+      "path": "runtime/powertrain/powertrain.gd",
+      "role": "powertrain",
+      "sha256": "73ba7e849c821fefc4f89669d4c87a5065564df5fc4de2c570cb00311274f066"
+    },
+    {
+      "path": "runtime/powertrain/powertrain_input.gd",
+      "role": "powertrain",
+      "sha256": "37a6238f811e8a010523858e6a432b10af18affd06eea61a549ec92c460d9092"
+    },
+    {
+      "path": "runtime/powertrain/powertrain_output.gd",
+      "role": "powertrain",
+      "sha256": "6bfd2725ff5647b5acceadf0f69ccd6e8340df13bb3e6f9da4a3b905782a49ea"
+    },
+    {
+      "path": "runtime/powertrain/powertrain_specs.json",
+      "role": "powertrain",
+      "sha256": "9369998b28a6bca2a8fb8d2a2fbb7035af93878aa5019e24db34ff866bfcb64f"
+    },
+    {
+      "path": "runtime/stage/driver_demo.gd",
+      "role": "stage_runtime",
+      "sha256": "ee3401b49a40af5ee13cf285091f4ef5b5c0127998003c02d12d2c952f65f6db"
+    },
+    {
+      "path": "runtime/stage/driver_demo.tscn",
+      "role": "stage_runtime",
+      "sha256": "f063c7cae9c882aa518e541097193ed361bcaf9b3080af8846642fb8c3fa9267"
+    },
+    {
+      "path": "runtime/stage/interaction_probe.gd",
+      "role": "stage_runtime",
+      "sha256": "5a3b707a08e21dc066021d294c4b92a28d37f07f536ca6b0a853d1ca613d13af"
+    },
+    {
+      "path": "runtime/stage/seat_gate.gd",
+      "role": "stage_runtime",
+      "sha256": "10988053ecf8402883098fbdc9260ae9d39f15c1e47242817789a7c6af85121a"
+    },
+    {
+      "path": "runtime/stage/stage_adapter.gd",
+      "role": "adapter",
+      "sha256": "79a2e18a85463c3a4a59b74ca01f09f738cb9405f1d95952ef801546fba7abdf"
+    },
+    {
+      "path": "runtime/stage/stage_vehicle.gd",
+      "role": "stage_runtime",
+      "sha256": "270891c4cfca1b7d05c15af4bc95ee062b672e38e8e16c10352e03efb505c4fb"
+    },
+    {
+      "path": "runtime/stage/stage_visual.gd",
+      "role": "stage_runtime",
+      "sha256": "3b22874b24712a6cd5fd0d199665896d672de9242db12ceec1b899a22384320d"
+    }
+  ],
+  "physics_backend": "Jolt Physics",
+  "physics_hz": 60,
+  "references": {
+    "any_old_row_used_as_runtime_input": false,
+    "lr127_release_sha": "757eb5434166654449dc61034b00a911a39a969e",
+    "lr128_release_sha": "74423f35fd3206495471b92bef25c56729616ec0",
+    "named_condition_profile_source_sha256": "5df59f1771075dac51a6de373ea169184a40e057ccc5f74b75752130c107269f",
+    "previous_source_reference_tree": "3526d7b054fc7a373b76285d54b793f4a68f9497",
+    "prior_unshipped_source_artifact_sha256": "7c60ebfbebbcbd53bb7f5b4486405d935f7abe1754bb019766bb2aa9bf342c37",
+    "prior_unshipped_source_rows": 21
+  },
+  "registry_path": "data/detached_registry.json",
+  "schema": "orom.lr127.integration-verification/1",
+  "scope": "detached_isolated_candidate",
+  "stock_authority": false
+}

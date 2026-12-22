@@ -1,0 +1,10 @@
+{
+  "scope": "Header validation only; notdecodedpixels",
+  "actual_cache_count": 162,
+  "cache_report_sha256": "0249c47bbe175ffa8e7ee9dd80fd795bea6dbfdb8e127007da16f0e0809447d6",
+  "source16_apk_ctex_count": 88,
+  "source16_apk_sha256": "6500525412914af9fd29e523c77872142275a533bb189ab1bf9e364b8596239f",
+  "root_tests": 34,
+  "all_combined_scoped_tests": 66,
+  "source16_notices_preserved": 13
+}

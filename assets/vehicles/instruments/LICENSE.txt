@@ -1,0 +1,13 @@
+OROM original calibrated vehicle instrument artwork
+
+Copyright and related rights to the original generated dial atlas are waived
+under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/
+
+The lettering and numerals are original vector paths, not an embedded third-party
+font. No manufacturer logo, proprietary dial face or downloaded photograph is
+used. This is an original OROM instrument design for Sarband4x4 and Dehqon, not
+a licensed or exact Toyota instrument cluster. It displays the game's existing
+speed and engine-RPM signals only. Mirrors remain decorative reflective materials.
+
+Generator/runtime code retains the repository code licence. See manifest.json
+for exact artwork and source hashes and tools/cabin_quality_assets.py for source.
