@@ -1,7 +1,0 @@
-# Chashmasor bazaar — exact asset acceptance
-
-The second iteration scored exactly 80/100 and was withheld. The revised pair in this branch scored **81/100** on independent inspection: form and scale 17, materials 16, close detail 15, local identity 18, consistency 15 (each out of 20). The result is a narrow editorial pass for the **bazaar only**, not an objective realism score or acceptance of the district, other civic buildings or characters. Timber stock/bread bays and textile bays now read differently at walking height; cut fruit and rounded displayed surfaces remain distinct at closer range. Some produce geometry and lighting are still stylized.
-
-The pair falls from 2,874,876 to 2,224,160 bytes (−22.63%). The near asset falls from 40,662 to 34,985 triangles (−13.96%); the distant asset has 1,278 triangles. Each visual model uses one draw surface. Isolated Forward Mobile software Vulkan allocated 19.4% fewer texture bytes and 16.9% fewer mesh/buffer bytes after subtracting the empty stage; those are not phone memory or frame-rate results.
-
-Independent 720p Forward Mobile integration proof against exact playable base `18be1d6d94d3acd9e60cd90cd4e31ce1369f38b0`, changing only these two GLBs: **33/33** focused checks, a stock-player 30.783 m walk (895 sampled ticks with no floor loss, wall contact or jumps), and 84 mapped route pairs with 321 clear swept legs. The 99/99 separate site checks cover both visible geometry and fixed physics. No APK or physical-phone test.

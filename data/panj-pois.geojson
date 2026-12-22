@@ -1,0 +1,81 @@
+{
+  "type": "FeatureCollection",
+  "bbox": [
+    69.078,
+    37.224,
+    69.122,
+    37.254
+  ],
+  "search_bbox_only": true,
+  "osm_snapshot_utc": "2026-07-24T11:04:51Z",
+  "snapshot_endpoint": "https://overpass.kumi.systems/api/interpreter",
+  "attribution": "© OpenStreetMap contributors (ODbL 1.0), https://www.openstreetmap.org/copyright",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "node/271755152",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          69.0947128,
+          37.2422965
+        ]
+      },
+      "properties": {
+        "name": "Панҷ",
+        "label_tg": "Панҷ",
+        "kind": "town_reference",
+        "osm_url": "https://www.openstreetmap.org/node/271755152",
+        "osm_version": 11,
+        "osm_last_edit_utc": "2026-02-03T10:44:47Z",
+        "position_role": "population place label (not center of surveyed boundary)",
+        "lod": "point_only",
+        "present_day_existence": "not field-verified"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5522172621",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          69.0978871,
+          37.2324685
+        ]
+      },
+      "properties": {
+        "name": "нохияи Панч марказ",
+        "label_tg": "Дорухона",
+        "kind": "pharmacy",
+        "osm_url": "https://www.openstreetmap.org/node/5522172621",
+        "osm_version": 1,
+        "osm_last_edit_utc": "2018-04-02T10:08:43Z",
+        "position_role": "mapped POI marker (not frontage or survey)",
+        "lod": "point_only",
+        "present_day_existence": "not field-verified"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/7071571089",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          69.0914793,
+          37.2363204
+        ]
+      },
+      "properties": {
+        "name": "Панч",
+        "label_tg": "Меҳмонхонаи «Панҷ»",
+        "kind": "hotel",
+        "osm_url": "https://www.openstreetmap.org/node/7071571089",
+        "osm_version": 1,
+        "osm_last_edit_utc": "2019-12-20T07:33:21Z",
+        "position_role": "mapped POI marker (not frontage or survey)",
+        "lod": "point_only",
+        "present_day_existence": "not field-verified"
+      }
+    }
+  ]
+}

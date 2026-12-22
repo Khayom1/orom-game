@@ -1,3 +1,0 @@
-# Reflector pixel coverage follow-up
-
-The existing 4.4 cm reflector band now integrates over the pixel footprint instead of disappearing at lower resolution. The final shader passed the fixed-camera GL and Forward Mobile Vulkan/llvmpipe fixture (768×480): both reflector bands responded to a forward spot, while darkness/side-angle controls were pixel-identical with the effect on/off. All controls retained 15 draws and 7,104 primitives; collision and road triangles did not change. This fixture is neither a stock full-visit screenshot nor a physical Android measurement. No overall 90+ art acceptance is asserted.

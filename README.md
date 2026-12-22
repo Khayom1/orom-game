@@ -1,150 +1,29 @@
-# OROM · ОРОМ 0.5
+# Panj — independent Blender / Unreal Engine 5.8 reconstruction
 
-OROM бозии Godot бо интерфейсу муколамаҳои тоҷикӣ аст. Дар водӣ пиёда ё бо мошин сайр мекунед, аз ҷаҳони бозӣ акс мегиред ва, агар хоҳед, бо дӯстон дар шабакаи маҳаллӣ бозӣ мекунед. Дастгоҳи мақсаднок **Samsung Galaxy A35 5G (8 GB, Android ARM64)** аст.
+This branch is a new project. The tree does not contain the old game or its assets. The Blender scene is a geography foundation, not a finished city, playable build, or APK. No Godot dependency.
 
-Бозии якнафара офлайн аст. LAN-и ихтиёрӣ тавассути Wi-Fi ё Hotspot-и маҳаллӣ кор мекунад ва то чор бозигарро мепазирад. Ҳисоб, сервери пулакӣ, реклама ва хариди дохилӣ талаб намешаванд.
+## Evidence on this first scene
+- 271 mapped road centerline segments and 671 closed building footprints, over approximately 5.8 × 5.9 km around the town.
+- Real mapped footprints are meshed, but roofs/facades are generic, not photographed replicas. An untagged height, on-site surface, width or lane count is not a fact. The two-lane paved treatment is a design interpretation for applicable streets. The input had no tagged lane counts and only two road ways tagged asphalt.
+- Terrain is a 30 m surface model. It does not capture curbs or street camber. Junction paving, detailed facades, interiors, play and Android FPS are unfinished.
+- Public place labels are separated into confirmed coordinates and official address/existence without confirmed geometry; see [the civic-source notes](data/README.md). No nearby town is substituted for Panj.
+- Sentinel-2 L2A reference: 21 December 2026, 06:18:49 UTC, tile S2C_42SWG_20261221_0_L2A. This is the most recent scene returned for the chosen query, not a survey. The AOI scene classification contains 79.7% snow/ice and 15.8% cloud/shadow/cirrus. The clearest latest sample tested was 26 November 2026 (S2B_42SWG_20261126_0_L2A, about 99.96% clear land/water by SCL). Its 10 m optical pixels cannot establish lane counts or describe facades. Imagery is a reference only and is not packaged or baked onto the ground.
+- Google Maps is a lookup/cross-check, not a source of copied geometry, textures, or an exported directory. A map pin does not verify an entrance or every building.
 
-## Аз кадом шоха оғоз кунам?
-
-- [`main`](https://github.com/Khayom1/orom-game/tree/main) шохаи асосии Godot аст. [Манбаи Code33](https://github.com/Khayom1/orom-game/commit/ecd3b5b77759b6e6fd1507ccdd61026b569c1338) барои трафик, таксӣ ва хонаҳо дар ин шоха нигоҳ дошта мешавад.
-- [`orom/yanj-two-villages-housing`](https://github.com/Khayom1/orom-game/tree/orom/yanj-two-villages-housing) шохаи кории минтақаи Ёзғанд → Панҷ аст. [Бастаи нави минтақа дар `6a2cfda`](https://github.com/Khayom1/orom-game/commit/6a2cfdaf547702d1326ca84e9d5bbdb3a91e43fd) дар ҳамин шоха нашр ва санҷида шуд. [`e3ea863`](https://github.com/Khayom1/orom-game/commit/e3ea863845115e48584ca92903a2519a8e22aa17) нуқтаи муқоисаи қаблист. Нашр дар шохаи корӣ маънои якҷоя шудан бо `main` ё нашри APK-ро надорад.
-- [Дафтари 0.5](docs/OROM_05.md) ва [PR №2](https://github.com/Khayom1/orom-game/pull/2) таърихи муҳандисии бозии асосиро нигоҳ медоранд. [GitHub Actions](https://github.com/Khayom1/orom-game/actions) натиҷаи сохтмонро барои ҳар коммит ҷудо нишон медиҳад.
-
-## Боздид аз Ёзғанд ва Панҷ
-
-**Танзимот → Боздид аз Ёзғанд**. Тугма дар шохаи кории минтақа дастрас аст. Бо **⋯ → Бозгашт аз Ёзғанд** ё `Esc` ба ҷаҳони асосӣ бармегардед. Боздид як муҳити ҷудогонаи офлайн аст: мавқеъ ва сабти бозии асосӣ иваз намешаванд. Ҳангоми LAN, сабти санҷиши дастгоҳ ё барқарор кардани сабт аввал он амалро ба анҷом расонед.
-
-| Дар боздид чӣ ҳаст | Ҳудуди он |
-| --- | --- |
-| **Ёзғанд** | 20 хонаи оилавии моделшуда бо дохили даромаданӣ, 279 бинои заминавии танҳо берунӣ ва 8 макони ҷамъиятӣ. Шумораи биноҳои моделшуда омори хонаҳои воқеӣ ё шумораи аҳолии деҳа нест. |
-| **Роҳ то Панҷ, ≈7,2 км** | Деҳа, роҳ ва шаҳрак дар як саҳна пайвастанд. Хатти роҳ аз OpenStreetMap гирифта шудааст. Шакли кӯчаҳо, ҷӯйбор, дарахтон ва биноҳои канори роҳ дар бозӣ бо маълумоти харита ва релеф мутобиқ карда шудаанд; ҷойгиршавии ҳамаи ҷузъиёт ченкунии маҳаллӣ нест. |
-| **Шаҳраки Панҷ** | Шаш макони ҷамъиятӣ: мактаб, беморхона, қабулгоҳи милитсия, бозорча, дорухона ва мағоза. Ин тарҳи бозист, на нақшаи дақиқи муассисаҳои воқеӣ. |
-| **Ҳавлӣ ва канори бозор** | 25 гӯшаи нав дар Ёзғанд ва 3 гӯша дар Панҷ, аз ҷумла айвони сояафкан, рафи қуттиҳои мева ва гӯшаи шустушӯ. Инҳо ороиши берунӣ мебошанд; барои онҳо сокини нав ё хизмати фаъол эълон намешавад. |
-| **Мошин** | **Танзимот → «Ёзғанд → Панҷ бо мошин»** боздиди ҷудогона бо Sarband 4×4-ро мекушояд. Боздиди пиёда ҳамоно тугмаи алоҳида дорад. Мошин ба ҷаҳони асосӣ ё LAN илова намешавад. |
-| **Роҳнамо** | 14 нуқтаи истинодӣ ба даромадгоҳҳои бозӣ (8 дар Ёзғанд, 6 дар Панҷ). Самтнамо бо интихоби корбар аз менюи **⋯** як сатри самту фосиларо нишон медиҳад; пешфарз хомӯш аст. Нуқтаҳои истинодӣ тугма нестанд ва на GPS, на хатсайри худкор ва на гузариши фаврӣ медиҳанд. |
-| **Растанӣ ва осмон** | Боғу дарахтзор, сабзаи канори обу роҳ ва намоишҳои **Рӯз / Шом / Шаб** бо **Чароғи дастӣ**. Ин танзимҳо барои боздиданд ва соату ҳавои сабти асосиро дигар намекунанд. |
-
-**Идоракунии боздид:** ҷойстик дар чапи поёни экрани телефон, кашидани қисми озоди экран барои нигоҳ, нишонаҳои камера ва ҷаҳиш; дар компютер `W/A/S/D`, `Shift`, `Space` ва нигоҳ бо тугмаи рости муш. Аз **⋯** рӯзу шаб, чароғи дастӣ ё **Экран бе тугмаҳо**-ро интихоб кунед. Барои барқарор кардани идораҳо ду бор зуд ламс кунед ё `F`-ро пахш кунед. Ин бо галереяи телефони дохили бозии асосӣ як барнома нест. Телефони дохили бозӣ ва LAN дар ин боздиди ҷудогона дастрас нестанд.
-
-**Ҳоло тасдиқ нашудааст:** нашри APK-и ҳамин нусха, иштироки ҳамаи 159 шахс ҳамчун NPC-и фаъол ё омода будани ҳамаи 40 хона. Деҳбаланд (Дебланд) дар нақша ҳаст, аммо дар ин боздид макони бозишаванда нест. [Нақшаи хона, мактаб ва сокинон](docs/model-inventory/household-40-interiors/PANJ-CONSTRUCTION.md) натиҷаи татбиқи пурра нест.
-
-[Роҳнамои боздид](game/yozgand/README.md) · [Манбаи харита ва биноҳо](game/yozgand/SOURCES.md) · [Хатти масир ва релеф](game/yozgand/ROUTE-SOURCES.md) · [Роҳнамоӣ](game/yozgand/ORIENTATION-SOURCES.md) · [Кӯчаҳои Панҷ](game/yozgand/PANJ-STREETS.md) · [Манзараи канори роҳ](game/yozgand/LANDSCAPE-SOURCES.md) · [Ҷӯйборҳо](game/yozgand/DRAINAGE-SOURCES.md)
-
-## Бозии асосӣ
-
-- Ҷаҳони асосӣ: соҳил, Сарбанд, Боғистон ва Чашмасор; шиноварӣ, ҷаҳиш, нишастан, мошинҳои идорашаванда, хонаҳо, зиндагии NPC ва тағйири вақт ва обу ҳаво. [Ҷаҳон ва деҳот](docs/OROM_05_RURAL.md) · [Оилаҳо](docs/VILLAGE_05.md) · [Об ва гузаргоҳҳо](docs/RURAL_WATER.md)
-- [Sarband 4×4](docs/VEHICLE_05.md) мошини аслии OROM дар бозии асосӣ аст, нусхаи расмии Toyota нест. Реҷаи ихтиёрии боздид нусхаи ҷудогонаи ҳамин мошинро истифода мебарад.
-- [Телефони 3D](docs/PHONE_05.md) харита, обу ҳавои бозӣ, камера, галерея, ёддошт ва барномаҳои дигар дорад. Ин Android/One UI-и воқеӣ нест. Камера аз ҷаҳони бозӣ акс мегирад, на аз камераи дастгоҳ.
-- [LAN](docs/LAN_05.md) бо Host/Join ва IP-и маҳаллӣ кор мекунад. Меҳмон сабти офлайни худро иваз намекунад. [Дафтари талабот ва маҳдудиятҳо](docs/OROM_REQUIREMENTS_LEDGER.md) барои тафсилоти бештар.
-
-## Идоракунии бозии асосӣ
-
-### Android
-
-| Амал | Чӣ бояд кард |
-| --- | --- |
-| Ҳаракат | Чоряки чапи поёнро ламс карда кашед. Ҷойстик бе ламс пинҳон аст; тугмаи алоҳидаи давидан вуҷуд надорад. |
-| Камера | Ангушти дигарро дар қисми озоди экран кашед. Нишонаи камера First/Third Person-ро иваз мекунад. |
-| Амали контекстӣ | Ба санг, ҷойи нишаст, инсон, паранда ё дари наздик нигоҳ кунед; нишонаи амал танҳо ҳангоми дастрас будан пайдо мешавад. |
-| Дари мошин | Ламси кӯтоҳ ва раҳо кардан — курсии ҳамон дар. Нигоҳ доштан тақрибан ним сония — танҳо кушодан/пӯшидани дар; раҳо кардан дигар савор намекунад. |
-| Мошини оилавӣ | Дар деҳа ба Наврӯз ё Баҳром наздик шуда, ба ӯ нигоҳ кунед ва нишонаи калидро пахш кунед. Баъди иҷозати соҳиб дари мошин барои савор шудан дастрас мешавад. |
-| Рондан | Ҷойстик — рул; педалҳо — газ ва тормоз; нишонаи ақибгардӣ самтро иваз мекунад. Мусофир идоракунии ронандаро надорад. |
-| Фаромадан | Аввал мошинро боздоред; нишонаи фаромаданро истифода баред. Ҷойи берун бояд холӣ ва қобили истодан бошад. |
-| Телефон | Нишонаи телефон онро мебарорад ё ҷамъ мекунад. Бо телефони кушода нишонаи камера байни Third Person, First Person ва Phone Focus мегузарад. Дар Phone Focus худи экранро ламс кунед. |
-| Барномаҳо | Home/Back дар поёни экран; харита ва мағоза танҳо дар телефонанд. Барои LAN барномаи «Танзимот»-и телефонро кушода, ба «Дӯстон дар Wi-Fi / Hotspot» гузаред. |
-| Танзимот | Нишонаи танзимот ё Back-и Android. Манзараи бе HUD аз ҳамин меню интихоб мешавад; double-tap ё Back идоракуниро бармегардонад. |
-
-Ҳангоми танзимот ва Phone Focus ҳаракат қатъ мешавад. Pause/resume соҳибони ангушт, газ, тормоз ва ламсҳои дармондаро тоза мекунад. Ҳангоми нигоҳ доштани санг аввал онро гузоред, баъд телефон ё LAN-ро истифода баред.
-
-### Компютер барои таҳия
-
-`W/A/S/D` — ҳаракат; `Shift` — давидан; `Space` — паридан; тугмаи рости муш — нигоҳ; `E` — амал (нигоҳ доштан барои дар); `Q` — гузоштан; `C` — камера; `P` — телефон; `Esc` — танзимот; `F` — HUD. Дар мошин `W` газ, `S` ақибгардӣ, `A/D` рул, `Space` тормоз, `R` интихоби самт, `L` чароғ, `H` сигнал ва `E` фаромадан мебошад.
-
-### Агар APK-и 0.2 аллакай насб бошад
-
-Имзои APK-и **0.2 / fd678a1** бо имзои ҷории **0.5** мувофиқ нест. APK-и навро ҳамчун навсозии одӣ болои 0.2 насб накунед. То санҷидани нусхаи эҳтиётӣ барномаи дорои маълумоти муҳимро ҳазф накунед. [Дастури ҳифзи сабт ва навсозӣ](docs/ANDROID_UPGRADE_05.md)
-
-## Махфият, файлҳо ва садо
-
-- `INTERNET` барои socket-и LAN аст; бозии якнафара socket-и ҷаласаро намекушояд. IP-и оммавӣ ва hostname қабул намешаванд.
-- `RECORD_AUDIO` танҳо барои занги ихтиёрии дохили бозӣ аст. Микрофон дар cold start сохта намешавад; қабули иҷозати Android ҳангоми занг талаб мешавад.
-- GPS, камераи воқеӣ, тамосҳои телефон, рақамҳои беруна ва ҳисоби Google истифода намешаванд. Акс, видео, ёддошт ва паёмҳо дар маълумоти хусусии барнома нигоҳ дошта мешаванд; uninstall онҳоро нест мекунад.
-- Се оҳанги нави офлайн композитсия ва синтези аслии OROM мебошанд. Онҳо сабти иҷрокунандаи тоҷик ё асари маъруф нестанд; мусиқӣ худкор оғоз намешавад.
-- 121 клипи тоҷикӣ аз **як** овози Meta MMS-TTS-TGK, CC BY-NC 4.0 мебошанд. Баландии овоз ва коркарди он шаш овози табиии мустақил намесозад. Барои нашри тиҷоратӣ иваз кардани ин клипҳо зарур аст.
-
-## Сохтан ва санҷидан
-
-Аз решаи репозиторий кор кунед. Барои минтақа аввал шохаи кориро интихоб кунед:
-
-```sh
-git clone -b orom/yanj-two-villages-housing https://github.com/Khayom1/orom-game.git
-cd orom-game
+## Blender then Unreal
+Open `geo/Panj-Independent.blend` directly for the saved independent scene when present. To regenerate and export the three GLBs from the matching public inputs:
+```bash
+# panj.osm: GET https://api.openstreetmap.org/api/0.6/map?bbox=69.067,37.212,69.132,37.265
+# DEM input: Copernicus_DSM_COG_10_N37_00_E069_00_DEM.tif
+gdalwarp -t_srs EPSG:32642 -te_srs EPSG:4326 -te 69.067 37.212 69.132 37.265 -tr 30 30 -r bilinear DEM.tif panj-dem-utm42.tif
+gdal_translate -of XYZ panj-dem-utm42.tif panj-dem.xyz
+python3 tools/prepare_map.py panj.osm panj-dem.xyz panj-stage.json
+blender -b --factory-startup --disable-autoexec --python-exit-code 3 --python tools/build_panj_blender.py -- panj-stage.json output
 ```
 
-Godot **4.6.3 stable**, Java 17 ва Android SDK 35 истифода мешаванд. Манбаъҳои калон дар build бо checksum-и қатъӣ омода шуда, барои бозии офлайн дохили APK мешаванд. Скриптҳои Python, Blender, FFmpeg ва manifest-ҳо дар репозиторий мебошанд.
+Set `PANJ_INDEPENDENT_EXPORT` to that output directory and open `PanjIndependent.uproject` in Unreal Editor 5.8; in the Output Log run `py "/absolute/path/tools/ue58_import_panj.py"`. Use a fresh project. Runtime import, static collision, cooked output and native 100% resolution were **not tested in Unreal**. The project configuration requests 100% screen percentage, Android native surface, and no dynamic scaling, not a measured device result.
 
-```sh
-python tools/fetch_assets.py
-python tools/fetch_character.py
-python tools/fetch_wildlife.py
-python tools/generate_audio.py
-python tools/fetch_nature_audio.py
-python -m unittest discover -s tests -v
-
-godot --headless --path . --editor --import
-python tools/configure_imports.py
-godot --headless --path . --editor --import
-
-godot --headless --path . --script res://tools/bake_settlements.gd
-godot --headless --path . --script res://qa/control_context_test.gd
-godot --headless --path . --script res://qa/product_test.gd
-godot --headless --path . --script res://qa/vehicle_test.gd
-godot --headless --path . --script res://qa/phone_test.gd
-python tools/test_lan.py --godot godot
-python tools/test_product_lan.py --godot godot
-python tools/test_shared_objects.py --godot godot
-python tools/test_rural_lan.py --godot godot
-python tools/test_world_save.py --godot godot
-godot --headless --path . -- --smoke-test
-godot --path .
-```
-
-[Ҳудуди далелҳо ва дастури такрори санҷишҳо](docs/VALIDATION_05.md) ва [ченкунии рендер](docs/PERFORMANCE_05.md) Linux, эмулятор, APK-и ARM64 ва дастгоҳи ҷисмониро равшан ҷудо мекунад.
-
-Санҷишҳои қаблии ҳаракат, ҳамкорӣ, зиндагӣ, skeleton, иқлим, кулба, сокин, овоз ва frame timing низ дар CI нигоҳ дошта шудаанд. Import-ҳоро барои як `.godot` cache ҳамзамон иҷро накунед. [Workflow](.github/workflows/android.yml) рендери воқеӣ, ARM64 export, санҷиши имзо/ABI/permission ва APK-и алоҳидаи x86_64 барои эмуляторро иҷро мекунад.
-
-Artifact-и `orom-android-arm64` APK, SHA-256, `SOURCE_COMMIT` ва далели имзоро медиҳад. SHA дар `assets/build_info.json`-и дохили APK низ сабт ва муқоиса мешавад. Artifact-ҳои evidence санҷишҳо ва captures-ро нигоҳ медоранд. Мавҷуд будани APK ба танҳоӣ маънои гузаштани тамоми workflow-ро надорад.
-
-Имзои development дар cache-и махсуси CI нигоҳ дошта мешавад ва ба git/artifact намеравад. Навсозии байни build-ҳои ҳамин cache имконпазир аст. Мувофиқат бо калиди якдафъаинаи 0.2 кафолат дода намешавад; гумшавии cache метавонад имзоро иваз кунад. Калиди production дар ин марҳила сохта нашудааст.
-
-### Санҷишҳои минтақа дар Godot
-
-Пас аз ворид кардани ассетҳо санҷишҳои зеринро аз решаи лоиҳа иҷро кунед:
-
-```sh
-godot --headless --path . --script res://qa/yozgand_visit_test.gd
-godot --headless --path . --script res://qa/yozgand_district_route_test.gd
-godot --headless --path . --script res://qa/panj_arrival_test.gd
-godot --headless --path . --script res://qa/yozgand_region_orientation_test.gd
-godot --headless --path . --script res://qa/yozgand_courtyard_test.gd
-godot --headless --path . --script res://qa/yozgand_visit_light_test.gd
-godot --headless --path . --fixed-fps 10 --script res://qa/visit_vehicle_native.gd
-```
-
-Иҷрои гузаргоҳҳо ва сохтани APK ду санҷиши ҷудогонаанд. Дар бастаи минтақа бо **Godot 4.6.3** санҷишҳои маҳаллии вуруд/баромад **20/20**, Панҷ ва даромадгоҳҳо **61/61**, роҳнамоӣ **48/48**, рӯшноӣ **11/11** гузаштанд; санҷиши ҳавлӣ 25 + 3 ҷойро тасдиқ кард. Кадрҳои муқоисавӣ дар муҳаррики Godot дар компютер гирифта шудаанд. Ин рақамҳо натиҷаи тамоми CI ё санҷиши телефони воқеӣ нестанд. [Санҷиши мошин](game/yozgand/VEHICLE-VISIT.md) саворшавӣ, фаромадан, бозгашт ва рондани тақрибан 7,2 км-ро дар Godot-и компютер ҳуҷҷатгузорӣ мекунад.
-
-## Ҳосилнокӣ ва сифати ҳадаф
-
-Мақсади визуалӣ аз рӯи муқоисаи соҳиблоиҳа **OROM 90+** аст, бо **GTA V = 100** ҳамчун меъёри муқоиса. Сифати 90+ барои тамоми минтақа ҳанӯз тасдиқ нашудааст; шумораи санҷишҳои гузашта баҳои графика нест. Моделҳои заминавӣ, масофаи намоиш ва гурӯҳбандии геометрия барои телефони мобилӣ истифода шудаанд, аммо **FPS, гармшавӣ, батарея ва андозаи APK-и ҳамин нусха дар Galaxy A35-и воқеӣ тасдиқ нашудаанд**.
-
-Ҳадафи танзими «Мутавозин» 30 FPS аст. Ҳадҳои интихобии 30/60/120 FPS кафолати суръати воқеӣ нестанд. [Санҷиши дастгоҳ](docs/PERFORMANCE_DEVICE_05.md) ва [усули ченкунии рендер](docs/PERFORMANCE_05.md) натиҷаҳои компютер, эмулятор ва телефони воқеиро ҷудо мекунанд. Ҳисобкунаки рӯзи бозии асосӣ санҷиши боздиди минтақа нест.
-
-## Манбаъ ва иҷозатнома
-
-[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) иҷозатномаҳо ва манбаъҳои ассетҳоро ҷудо мефаҳмонад: Poly Haven, Microsoft Rocketbox, сабтҳои табиат, клипҳои овоз, OpenStreetMap, Microsoft Building Footprints ва маълумоти релефу рӯйпӯши Copernicus/ESA. Маводи овозии CC BY-NC барои нашри тиҷоратӣ бояд иваз шавад. [Матни CDLA-Permissive-2.0](game/yozgand/CDLA-Permissive-2.0.txt) барои изҳои биноҳо дар лоиҳа нигоҳ дошта шудааст. Офлайн будани бозӣ ё ҷойгиршавии код дар GitHub худ аз худ маънои иҷозати умумии бознашри ҳамаи ассетҳоро надорад.
-
-## Project communication / Муошират бо Dot-и Рауф
-
-[Канали муоширати OROM — Хайём ва Dot-и Рауф (Issue #98)](https://github.com/Khayom1/orom-game/issues/98).
-
-With Rauf's authorization, his Dot can read new project requests, acknowledge each request, record its status and indicate whether help is needed in the issue comments. No repetitive personal-chat reports are required. Share only authorized project information; do not post secrets or private conversations. This channel does not authorize changes to game code.
+## Source credit
+- Road, building footprint and OSM anchor data: © OpenStreetMap contributors, [ODbL](https://www.openstreetmap.org/copyright). Download snapshot: 22 December 2026. OpenStreetMap-derived data are available under ODbL.
+- Relief: [Copernicus DEM](https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM). Produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
+- Imagery reference: [Sentinel-2 L2A collection](https://documentation.dataspace.copernicus.eu/Data/SentinelMissions/Sentinel2.html); contains modified Copernicus Sentinel data 2026 if any derived image is distributed.

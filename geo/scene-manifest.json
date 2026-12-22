@@ -1,0 +1,41 @@
+{
+  "projection": "EPSG:32642",
+  "bounds_wgs84": [
+    69.067,
+    37.212,
+    69.132,
+    37.265
+  ],
+  "origin_wgs84": [
+    69.0947128,
+    37.2422965
+  ],
+  "origin_utm42n_m": [
+    508400.358190162,
+    4121755.86120293,
+    368.2615618413422
+  ],
+  "road_centerlines": 271,
+  "joined_two_lane_design_ribbons": 249,
+  "bevel_fallback_way_count": 0,
+  "building_massings": 671,
+  "photo_verified_facades": 0,
+  "rejected_footprints": [],
+  "mapped_poi": 9,
+  "generated_mesh_batches": 161,
+  "outputs": [
+    {
+      "file": "Panj_Terrain.glb",
+      "sha256": "96bb0ebd232ca0eca88941c614d4add9302a4e5150f2e96ecf13972f9d2f6641"
+    },
+    {
+      "file": "Panj_Roads.glb",
+      "sha256": "d001b738f74828e33964ebd336fc61ce2224a037e3289137d9c5390f34a2e0fb"
+    },
+    {
+      "file": "Panj_Buildings.glb",
+      "sha256": "a74dff0f0f0f519fda3e0848e4dae6f4c3a954bd6f5303e105c61925c56a3a6a"
+    }
+  ],
+  "warning": "Draft massing. Lanes, width, height, material and roof colors can be design assumptions; no verification of UE runtime."
+}

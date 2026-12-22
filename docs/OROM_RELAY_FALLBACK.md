@@ -1,9 +1,0 @@
-# Reliable room-code fallback (OROM 0.5.7)
-
-Internet rooms still attempt the encrypted direct WebRTC path first. If WebRTC cannot find a direct route for a friend (for example, through a restrictive carrier or a network blocking UDP), the host may activate a bounded HTTPS/WebSocket fallback for that friend. Existing players are not transferred or reloaded. The Android APK contains no VPN, extra app, TURN configuration, or billing credentials. Local Wi-Fi multiplayer bypasses Internet entirely.
-
-The user-facing invite contains a separate, random 256-bit end-to-end key. Only the admission prefix goes to the Worker. Each fallback packet is separately encrypted and authenticated before decryption; the clear routing header is authenticated too, and a stale sequence or reservation never admits gameplay or voice. The broker validates slot and routing and never sees plaintext gameplay or voice. It cannot join on the strength of its admission prefix. Verify the entire invite is pasted and all devices use the new build.
-
-The isolated free pilot reserves up to four 15-minute fallback windows per UTC day, shared by both guests in a room, and rate-limits binary envelopes. Direct connections do not consume a fallback window. A full window or exhausted budget refuses only the affected guest instead of buying paid TURN or stopping the host. This is a small beta within the project's Cloudflare Workers Free scope, not a promise of unlimited relay usage or perfect performance on a congested connection.
-
-Broker smoke: genuine loopback Workerd with `ENABLE_SIGNALING=1`, `ENABLE_RELAY=1`, `MAX_GUESTS=2`, and `python3 online_signal/smoke-relay.py` pointing at the controlled loopback port. Deployment config in source is opt-in only. Do not deploy outside the authorized isolated Free Worker or package developer TLS fixtures, key material, or test tooling.

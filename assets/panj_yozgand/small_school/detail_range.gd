@@ -1,7 +1,0 @@
-extends Node3D
-## Classroom detail only culls at distance. Parcel collision remains available.
-func _ready() -> void:
-	var furnishings := get_node_or_null("Visuals/inside") as GeometryInstance3D
-	if furnishings:
-		furnishings.visibility_range_end = 32.0
-		furnishings.visibility_range_end_margin = 4.0

@@ -1,9 +1,0 @@
-# Ёзғанд–Панҷ road art checkpoint
-
-The main route now reuses the existing mipmapped road aggregate texture, softens road-edge transitions, and varies soil and field cover without square procedural asphalt artifacts. Same stock-camera sample near 3.60 km used 50 visible draws and 27,047 primitives before and after. This is visual evidence in Godot GL using software rendering, not a handset or a 90+/100 score.
-
-Nine plausible gameplay wayfinding panels are placed against audited OSM turning/approach evidence, never represented as surveyed sign hardware. Markings are suppressed at 24 selected OSM junctions. [Placement and attribution](ROADSIDE-SOURCES.md); modeled sign clearance is 2.10–3.00 m outside the pavement, no additional lane colliders.
-
-[Drainage evidence](DRAINAGE-SOURCES.md): two named Chorsu water-point anchors, plus a low-confidence dry field-edge motif near km 2.00–2.02. 21/21 native road support probes passed after integrating both, two render surfaces, zero new colliders. No culvert or real water crossing is inferred. The reused Panj civic foliage also now explicitly initializes neutral MultiMesh instance color, fixing black Compatibility crowns without extra geometry/draws.
-
-Further verification of the previous road geometry: uninterrupted stock pedestrian fixture 7,195.54 m walked from marked origin to within 0.695 m of route endpoint, 45,955 Jolt physics ticks and no airborne or wall frames after settle, no position resets. In a separate native stock Sarband 4×4 fixture, the car travelled 7,189.83 m across 29,887 ticks with all four wheels supported; this car is **not offered** in the public visit. Integrated stock menu return/seams and route checkpoint sweep were tested separately. None is a handset benchmark or assurance of the final regional art target.
