@@ -4,23 +4,16 @@ The build script targets a native editor map of the original Code33 market block
 
 The separate 5.8 branch targets the 5.8 editor. Its assets were authored outside the editor; a native 5.8 import, save and Android cook are still required before claiming compatibility. The 5.9 branch remains a historical snapshot.
 
-## Stage exact Code33 assets
+## Use the existing prepared assets
+Active development on this branch uses Blender for asset work and Unreal
+Engine 5.8 for import, gameplay and cooking. No Godot editor or export is
+part of the active workflow. Point `OROM_PANJ_STAGE` at the already prepared
+Panj/Yozgand stage containing its GLBs and placement manifests. Earlier
+conversion scripts remain only as provenance for the existing assets.
 
-From this repository root with Godot 4.6.3 and Python 3 with Pillow installed:
-
-```bash
-export OROM_PANJ_STAGE="/tmp/orom-panj-ue58"
-python3 unreal/stage_slice.py "$OROM_PANJ_STAGE"
-python3 unreal/stage_runtime_panj.py "$OROM_PANJ_STAGE"
-godot --headless --path "$PWD" --script "$PWD/unreal/export_civic.gd" -- "$OROM_PANJ_STAGE"
-python3 unreal/prepare_editor_assets.py "$OROM_PANJ_STAGE"
-mkdir "$OROM_PANJ_STAGE/yozgand_raw"
-godot --headless --path "$PWD" --script "$PWD/unreal/export_yozgand.gd" -- "$OROM_PANJ_STAGE/yozgand_raw"
-python3 unreal/yozgand_static.py "$OROM_PANJ_STAGE/yozgand_raw" "$OROM_PANJ_STAGE/yozgand"
-python3 -m unittest discover -s unreal -p test_panj_axes.py
-```
-
-Start Godot from a prepared Code33 checkout with imported assets available. On a fresh checkout import the Godot project and resolve missing imported assets first. `probe_panj.gd` captures the source layout from the mounted Godot district. The included `panj_code33_layout.json` records that snapshot, including the short terminal apron. The staging script checks the source hashes before applying it. Core PNG textures retain the decoded WebP texels and mesh buffers; the original project assets and attribution are unchanged. Do not publish any staged run directory as a world map or release.
+For a private avatar preview, see [the optional local display workflow](AVATAR_DISPLAY.md).
+It defaults to disabled. Keep a personal model, material and portrait outside this
+Git checkout; this repository contains only identity-independent code.
 
 ## Open and capture in Unreal
 

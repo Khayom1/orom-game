@@ -7,12 +7,14 @@ sys.path.insert(0,str(PROJECT))
 from panj_axes import probe_axes,columns,landmark
 from panj_sun import FROZEN_LOCAL, snapshot
 from yozgand_static import assemble as assemble_yozgand
+from avatar_display import prepare as prepare_avatar, place as place_avatar
 
 def xyz(v):return [v.x,v.y,v.z]
 def V(p):return u.Vector(*p)
 def R(p=0,y=0,r=0):return u.Rotator(roll=r,pitch=p,yaw=y)
 
 def main():
+    avatar=prepare_avatar(PROJECT)
     stage=Path(os.environ['OROM_PANJ_STAGE']).resolve()
     yz_stage=stage/'yozgand'
     include_yozgand=os.getenv('OROM_BUILD_PANJ_ONLY')!='1'
@@ -160,6 +162,8 @@ def main():
         aim=[village[0]-693.,village[1]+285.,village[2]+410.69]
         cam=spawn(u.CameraActor,'Yozgand_Mosque_View',eye,u.MathLibrary.find_look_at_rotation(V(eye),V(aim)))
         cam.camera_component.set_field_of_view(66.)
+    if avatar is not None:
+        place_avatar(avatar,import_mesh,mesh,landmark(center,(7.0,-.22,17.0),yaw),yaw,axes)
     spawn(u.PlayerStart,'Panj_Visitor_Start',landmark(center,(.2,1.2,10.9),yaw),R(0,yaw))
     ved.set_level_viewport_camera_info(overview.get_actor_location(),overview.get_actor_rotation())
     lev.editor_set_game_view(True)
