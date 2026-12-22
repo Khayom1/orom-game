@@ -1,0 +1,13 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "0.1",
+  "FriendlyName": "OROM BMW M5 CS preview driving",
+  "Description": "Lightweight Panj prototype driving pawn and SI driving model.",
+  "Category": "Gameplay",
+  "EnabledByDefault": true,
+  "CanContainContent": false,
+  "Modules": [
+    { "Name": "OROMBmwDrive", "Type": "Runtime", "LoadingPhase": "Default" }
+  ]
+}

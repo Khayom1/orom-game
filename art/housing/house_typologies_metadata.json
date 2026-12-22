@@ -1,0 +1,46 @@
+[
+  {
+    "asset": "panj_courtyard_home",
+    "wall_footprint_width_depth_m": [
+      9.3,
+      6.65
+    ],
+    "aabb_min_m": [
+      -5.103000164031982,
+      -3.8445000648498535,
+      0.0
+    ],
+    "aabb_max_m": [
+      5.103000164031982,
+      5.209000110626221,
+      4.4070000648498535
+    ],
+    "triangles": 4936,
+    "facade_axis": "+Y",
+    "origin": "wall footprint center at grade",
+    "sealed_windows_doors": true,
+    "source_claim": "original typology/modeling sample, no actual address surveyed"
+  },
+  {
+    "asset": "panj_street_residence",
+    "wall_footprint_width_depth_m": [
+      9.16,
+      7.28
+    ],
+    "aabb_min_m": [
+      -4.986999988555908,
+      -4.113500118255615,
+      0.0
+    ],
+    "aabb_max_m": [
+      4.986999988555908,
+      4.548999786376953,
+      7.26200008392334
+    ],
+    "triangles": 9844,
+    "facade_axis": "+Y",
+    "origin": "wall footprint center at grade",
+    "sealed_windows_doors": true,
+    "source_claim": "original typology/modeling sample, no actual address surveyed"
+  }
+]

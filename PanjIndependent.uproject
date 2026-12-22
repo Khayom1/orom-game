@@ -1,11 +1,40 @@
 {
- "FileVersion": 3,
- "EngineAssociation": "5.8",
- "Category": "Games",
- "Description": "Independent Panj geography prototype.",
- "Plugins": [
-  {"Name":"PythonScriptPlugin","Enabled":true,"TargetAllowList":["Editor"]},
-  {"Name":"EditorScriptingUtilities","Enabled":true,"TargetAllowList":["Editor"]},
-  {"Name":"InterchangeEditor","Enabled":true,"TargetAllowList":["Editor"]}
- ]
+  "FileVersion": 3,
+  "EngineAssociation": "5.8",
+  "Category": "Games",
+  "Description": "Independent Panj geography prototype.",
+  "Plugins": [
+    {
+      "Name": "PythonScriptPlugin",
+      "Enabled": true,
+      "TargetAllowList": [
+        "Editor"
+      ]
+    },
+    {
+      "Name": "EditorScriptingUtilities",
+      "Enabled": true,
+      "TargetAllowList": [
+        "Editor"
+      ]
+    },
+    {
+      "Name": "InterchangeEditor",
+      "Enabled": true,
+      "TargetAllowList": [
+        "Editor"
+      ]
+    },
+    {
+      "Name": "OROMBmwDrive",
+      "Enabled": true
+    }
+  ],
+  "Modules": [
+    {
+      "Name": "PanjIndependent",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    }
+  ]
 }

@@ -1,0 +1,129 @@
+{
+  "axes": "Blender +Y front, +X right, +Z up. Wheel origin is actual axle center, roll axis local X. UE +X front/+Y right mapping shown for metres to cm expected by pawn; importer must preserve transforms or apply axis conversion per project.",
+  "body": {
+    "file": "BMW-Chassis.glb",
+    "size": 9289016,
+    "sha256": "b79cbd9f175fed143c7282e29e99f20c7665f32dec9c617bb025fca1ad9c571d",
+    "triangles": 217933
+  },
+  "wheels": [
+    {
+      "corner": "FL",
+      "blender_center_m": [
+        -0.8236620426177979,
+        1.598474383354187,
+        0.3515070974826813
+      ],
+      "ue_center_cm": [
+        159.8474383354187,
+        -82.36620426177979,
+        35.15070974826813
+      ],
+      "radius_m": 0.3515070941627414,
+      "names": [
+        "Meshestires0031",
+        "Meshesaurum0041",
+        "Meshesblack0021",
+        "Meshesblack0121",
+        "Meshesblue0051",
+        "Mesheschrome0011",
+        "Meshescrimson0021",
+        "Mesheswhite0051",
+        "Meshesrotor0021"
+      ],
+      "file": "BMW-Wheel-FL.glb",
+      "size": 1008472,
+      "sha256": "2f0505603ec679fc660f540bdee4ed026d49d5a3eac86979feb87cb29a4370b8",
+      "triangles": 9821
+    },
+    {
+      "corner": "FR",
+      "blender_center_m": [
+        0.8181836605072021,
+        1.5985522270202637,
+        0.35150718688964844
+      ],
+      "ue_center_cm": [
+        159.85522270202637,
+        81.81836605072021,
+        35.150718688964844
+      ],
+      "radius_m": 0.3515071382554886,
+      "names": [
+        "Meshestires0011",
+        "Meshesaurum0011",
+        "Meshesblack0101",
+        "Meshesblack0131",
+        "Meshesblue0021",
+        "Mesheschrome0071",
+        "Meshescrimson1",
+        "Mesheswhite0031",
+        "Meshesrotor0031"
+      ],
+      "file": "BMW-Wheel-FR.glb",
+      "size": 1008432,
+      "sha256": "e18947097b63a0ada715e8064dc077c118101fa075fe7fce01df3ab667da9e40",
+      "triangles": 9821
+    },
+    {
+      "corner": "RL",
+      "blender_center_m": [
+        -0.8040323257446289,
+        -1.3848779201507568,
+        0.3672448992729187
+      ],
+      "ue_center_cm": [
+        -138.48779201507568,
+        -80.40323257446289,
+        36.72448992729187
+      ],
+      "radius_m": 0.3515069931745529,
+      "names": [
+        "Meshestires1",
+        "Meshesaurum1",
+        "Meshesblack0041",
+        "Meshesblack0241",
+        "Meshesblue1",
+        "Mesheschrome0041",
+        "Meshescrimson0061",
+        "Mesheswhite0021",
+        "Meshesrotor1"
+      ],
+      "file": "BMW-Wheel-RL.glb",
+      "size": 1008428,
+      "sha256": "7d62b6a81e3b0ba4533bc0614eb187dafef9256327aff48340513aaf20d3645f",
+      "triangles": 9821
+    },
+    {
+      "corner": "RR",
+      "blender_center_m": [
+        0.8040065765380859,
+        -1.3848589658737183,
+        0.3672531843185425
+      ],
+      "ue_center_cm": [
+        -138.48589658737183,
+        80.4006576538086,
+        36.72531843185425
+      ],
+      "radius_m": 0.35150658152997494,
+      "names": [
+        "Meshestires0021",
+        "Meshesaurum0031",
+        "Meshesblack0061",
+        "Meshesblack0141",
+        "Meshesblue0041",
+        "Mesheschrome0091",
+        "Meshescrimson0071",
+        "Mesheswhite0011",
+        "Meshesrotor0011"
+      ],
+      "file": "BMW-Wheel-RR.glb",
+      "size": 1008496,
+      "sha256": "ca111745d739c6d8a3b228ba1932440aad953a14a8341a821c863d299285ac49",
+      "triangles": 9821
+    }
+  ],
+  "note": "Brake calipers/hubs remain on chassis; brake rotors roll with wheels. Original approved chassis datum is lowest front-tire plane; rear tire lowest offset 1.57 cm.",
+  "credit": "BMW M5 CS (F90) by fvrenbld, via Sketchfab (CC Attribution; archive supplied by project owner)"
+}

@@ -21,8 +21,22 @@
   "building_massings": 671,
   "photo_verified_facades": 0,
   "rejected_footprints": [],
+  "exterior_details": {
+    "decorated_mapped_buildings": 671,
+    "exterior_window_artwork": 11819,
+    "exterior_door_artwork": 671,
+    "roof_edge_treatments": 2735
+  },
+  "authored_road_markings": {
+    "designed_center_dashes": 4230,
+    "major_way_segments_annotated": 23,
+    "surveyed": false,
+    "authored_sidewalk_panels": 1492,
+    "arterial_ways_with_sidewalk_sections": 4,
+    "unverified_design": true
+  },
   "mapped_poi": 9,
-  "generated_mesh_batches": 161,
+  "generated_mesh_batches": 269,
   "outputs": [
     {
       "file": "Panj_Terrain.glb",
@@ -30,12 +44,70 @@
     },
     {
       "file": "Panj_Roads.glb",
-      "sha256": "d001b738f74828e33964ebd336fc61ce2224a037e3289137d9c5390f34a2e0fb"
+      "sha256": "6befcb2d987afff13016e209180fa71bf4aa815816baa8f44a7c8959c6645474"
     },
     {
       "file": "Panj_Buildings.glb",
       "sha256": "a74dff0f0f0f519fda3e0848e4dae6f4c3a954bd6f5303e105c61925c56a3a6a"
+    },
+    {
+      "file": "Panj_Exteriors.glb",
+      "sha256": "ccdb1d8f2c9ada93e8ec4fc916f20e9dde0adb50f1f39ef31f91ba9db5e329b2"
+    },
+    {
+      "file": "Panj_Markings.glb",
+      "sha256": "96f7acd8663d3459ab60de273616dc50a286673c3af3d0cf4abac10130b0877d"
+    },
+    {
+      "file": "Panj_Curbs.glb",
+      "sha256": "db8f5def4fc320f14e82713fda4bfddc202ce86543c992c236a0d6416d37a626"
+    },
+    {
+      "file": "Panj_Civic.glb",
+      "sha256": "2965cbdbce62c4d54bd0ce3b6c88e64b2de58a4c76c395cf11ea017ecf910fb3"
     }
   ],
-  "warning": "Draft massing. Lanes, width, height, material and roof colors can be design assumptions; no verification of UE runtime."
+  "warning": "Draft massing. Lanes, width, height, material and roof colors can be design assumptions; no verification of UE runtime.",
+  "art_directed_civic_sites": [
+    {
+      "id": "market",
+      "x_m": -28.185,
+      "y_m": -428.364,
+      "z_m": 0.1,
+      "clear_radius_m": 22.82,
+      "nearby_grade_delta_m": 0.238,
+      "yaw_deg": 122.88,
+      "status": "art-directed fictional placement; not a confirmed site"
+    },
+    {
+      "id": "school",
+      "x_m": -231.568,
+      "y_m": -258.524,
+      "z_m": -3.794,
+      "clear_radius_m": 20.196,
+      "nearby_grade_delta_m": 0.486,
+      "yaw_deg": 115.13,
+      "status": "art-directed fictional placement; not a confirmed site"
+    },
+    {
+      "id": "clinic",
+      "x_m": 451.23,
+      "y_m": -797.88,
+      "z_m": 3.922,
+      "clear_radius_m": 18.365,
+      "nearby_grade_delta_m": 0.318,
+      "yaw_deg": 51.72,
+      "status": "art-directed fictional placement; not a confirmed site"
+    },
+    {
+      "id": "central_hospital",
+      "x_m": 617.22,
+      "y_m": -1210.023,
+      "z_m": 3.579,
+      "clear_radius_m": 18.149,
+      "nearby_grade_delta_m": 0.43,
+      "yaw_deg": 13.29,
+      "status": "art-directed fictional placement; not a confirmed site"
+    }
+  ]
 }

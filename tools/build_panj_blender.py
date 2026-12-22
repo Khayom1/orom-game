@@ -6,6 +6,9 @@ from mathutils import Vector
 from mathutils.geometry import tessellate_polygon
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from road_mesh import RoadSpec,build
+from fresh_exteriors import describe_scene
+from panj_road_detail import decorate,sidewalks
+from panj_asphalt import apply as asphalt_material
 A=argparse.ArgumentParser(description=__doc__)
 A.add_argument('stage',type=Path);A.add_argument('output',type=Path);A.add_argument('--quicklook',action='store_true')
 a=A.parse_args(sys.argv[sys.argv.index('--')+1:])
@@ -20,6 +23,7 @@ mats=[mat('Dry plain / foundation',(.245,.222,.149)),mat('Asphalt / tagged or ga
       mat('Concrete / tagged',(.17,.18,.18)),mat('Natural surface or unknown minor track',(.215,.178,.119)),
       mat('Estimated clay plaster',(.48,.39,.28)),mat('Estimated zinc-gray roof',(.23,.235,.22)),
       mat('Estimated muted terracotta roof',(.29,.155,.109)),mat('Estimated light plaster',(.63,.57,.45))]
+asphalt_material(mats[1])
 batches={}
 def add(key,v,f,m):
     vertices,faces,mi=batches.setdefault(key,([],[],[]))
@@ -87,20 +91,29 @@ for b in data['buildings']:
     facade=7 if int(b['id'])%6==0 else 4; color=6 if int(b['id'])%5==0 else 5
     add(f'Buildings_{math.floor(ring[0][0]/384)}_{math.floor(ring[0][1]/384)}',v,f,[facade]*n+[color]*len(tri))
     building_count+=1
+road_art=decorate(data,add,elev,mat,mats)
+road_art.update(sidewalks(data,add,elev,mat,mats))
+exterior_counts=describe_scene(data,add,mat,mats)
 for key,(v,f,mi) in sorted(batches.items()):
     m=bpy.data.meshes.new(key);m.from_pydata(v,[],f);m.update()
     used=sorted(set(mi)); slots={i:j for j,i in enumerate(used)}
     for k in used:m.materials.append(mats[k])
     for p,i in zip(m.polygons,mi):p.material_index=slots[i]
+    if key.startswith('Roads_') and 1 in used:
+        uv=m.uv_layers.new(name='World aggregate scale')
+        for loop in m.loops:
+            coords=m.vertices[loop.vertex_index].co
+            uv.data[loop.index].uv=(coords.x/2.4,coords.y/2.4)
     o=bpy.data.objects.new(key,m);bpy.context.collection.objects.link(o)
     o['source_class']=key.split('_')[0]
 for row in data['poi']:
     t=row['tags']
     e=bpy.data.objects.new(t.get('name') or t.get('amenity') or t.get('tourism') or 'POI',None)
     e.location=row['enu_m'];e['osm_url']=row['source'];bpy.context.collection.objects.link(e)
+bpy.context.scene['Attribution']='© OpenStreetMap contributors (ODbL); Copernicus DEM GLO-30 (EU/ESA, DLR and Airbus); see README.'
 bpy.ops.wm.save_as_mainfile(filepath=str((a.output/'Panj-Independent.blend').resolve()),compress=True)
 files=[]
-for key in ('Terrain','Roads','Buildings'):
+for key in ('Terrain','Roads','Buildings','Exteriors','Markings','Curbs'):
     bpy.ops.object.select_all(action='DESELECT')
     for o in bpy.context.scene.objects:
         if o.type=='MESH' and o.name.startswith(key+'_'):o.select_set(True)
@@ -109,6 +122,6 @@ for key in ('Terrain','Roads','Buildings'):
     files.append({'file':f.name,'sha256':hashlib.sha256(f.read_bytes()).hexdigest()})
 m={'projection':data['projection'],'bounds_wgs84':data['bounds_wgs84'],'origin_wgs84':data['origin_wgs84'],'origin_utm42n_m':data['origin_utm42n_m'],'road_centerlines':road_count,'joined_two_lane_design_ribbons':two,'bevel_fallback_way_count':len(fallback),
    'building_massings':building_count,'photo_verified_facades':0,'rejected_footprints':rejected,
-   'mapped_poi':len(data['poi']),'generated_mesh_batches':len(batches),'outputs':files,'warning':'Draft massing. Lanes, width, height, material and roof colors can be design assumptions; no verification of UE runtime.'}
+   'exterior_details':exterior_counts,'authored_road_markings':road_art,'mapped_poi':len(data['poi']),'generated_mesh_batches':len(batches),'outputs':files,'warning':'Draft massing. Lanes, width, height, material and roof colors can be design assumptions; no verification of UE runtime.'}
 (a.output/'panj_scene.json').write_text(json.dumps(m,indent=2)+'\n')
 print('OROM_PANJ_INDEPENDENT',json.dumps(m))

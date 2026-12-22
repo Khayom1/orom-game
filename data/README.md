@@ -34,6 +34,3 @@ Do not import the misleading search results for [the bazaar in Balkh](https://ww
 ## Reuse
 
 Compile with python make_pois.py inside this directory. This reads the recorded raw Overpass fetch, not a downloaded screenshot. © OpenStreetMap contributors, [ODbL 1.0](https://www.openstreetmap.org/copyright): retain attribution next to a published OSM-derived map, and keep the source extract separately attributable. Government and merchant links are independent factual references, not sources of included geometry.
-
-### Unresolved map listing
-[Google Maps town view](https://www.google.com/maps/search/Panj%2C%20Panj%20District%2C%20Khatlon%20Region%2C%20Tajikistan) was available in limited view. A map-linked listing calls a hospital Karabolo (`64G3+R7P`, A-385); independent records confirm the Central Hospital at 71 Rudaki Street, but no source checked so far establishes that those are the same feature or pins the entrance. Keep the hospital, market and School No. 1 unplaced until corroborated. Candidates and source links are evidence, not feature geometry.

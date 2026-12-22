@@ -6,15 +6,17 @@ import unreal as u
 def main():
     export=Path(os.environ['PANJ_INDEPENDENT_EXPORT']).resolve(strict=True)
     manifest=json.loads((export/'panj_scene.json').read_text(encoding='utf-8'))
+    required={'Panj_Terrain.glb','Panj_Roads.glb','Panj_Buildings.glb','Panj_Exteriors.glb','Panj_Markings.glb','Panj_Curbs.glb'}
+    allowed=required|{'Panj_Civic.glb'}
     paths=[]
     for row in manifest['outputs']:
-        if row['file'] not in ('Panj_Terrain.glb','Panj_Roads.glb','Panj_Buildings.glb'):
+        if row['file'] not in allowed:
             raise RuntimeError('Unexpected asset group')
         f=export/row['file']
         if hashlib.sha256(f.read_bytes()).hexdigest()!=row['sha256']:
             raise RuntimeError(f'Staged data do not match manifest: {f.name}')
         paths.append(f)
-    if len(set(paths))!=3:raise RuntimeError('All three independent Panj layers are required')
+    if not required<={f.name for f in paths} or len(set(paths))!=len(paths):raise RuntimeError('Missing or duplicated Panj layers')
     base='/Game/PanjIndependent'
     assets=u.get_editor_subsystem(u.EditorAssetSubsystem)
     if assets.list_assets(base,True,True):
@@ -26,6 +28,8 @@ def main():
     if not lev.new_level(base+'/Maps/Panj',False):raise RuntimeError('Native map cannot be created')
     def vec(*p):return u.Vector(*p)
     n=0
+    collider_layers={'Panj_Terrain','Panj_Roads','Panj_Buildings','Panj_Civic','Panj_Curbs'}
+    stat=u.get_editor_subsystem(u.StaticMeshEditorSubsystem)
     for f in paths:
         t=u.AssetImportTask()
         for k,v in {'filename':str(f),'destination_path':base+'/Meshes/'+f.stem,'automated':True,'save':True,'replace_existing':False}.items():
@@ -34,9 +38,20 @@ def main():
         meshes=[v for v in t.get_objects() if isinstance(v,u.StaticMesh)]
         if not meshes:raise RuntimeError(f'No static meshes imported for {f.name}')
         for mesh in meshes:
+            solid=f.stem in collider_layers
+            if solid:
+                body=mesh.get_editor_property('body_setup')
+                if not body:
+                    stat.add_simple_collisions(mesh,u.ScriptingCollisionShapeType.BOX)
+                    body=mesh.get_editor_property('body_setup')
+                if not body:raise RuntimeError('A drivable or blocking object has no body setup')
+                body.set_editor_property('collision_trace_flag',u.CollisionTraceFlag.CTF_USE_COMPLEX_AS_SIMPLE)
+                if not assets.save_loaded_asset(mesh,False):raise RuntimeError('Could not save collision mesh')
             actor=act.spawn_actor_from_class(u.StaticMeshActor,vec(0,0,0))
             if not actor or not actor.static_mesh_component.set_static_mesh(mesh):
                 raise RuntimeError('Native placement failed')
+            if solid:actor.static_mesh_component.set_collision_profile_name('BlockAll')
+            else:actor.static_mesh_component.set_collision_enabled(u.CollisionEnabled.NO_COLLISION)
             actor.set_actor_label(mesh.get_name());n+=1
     sun=act.spawn_actor_from_class(u.DirectionalLight,vec(0,0,0),u.Rotator(roll=0,pitch=-47,yaw=34))
     if not sun:raise RuntimeError('Could not create fixed daylight')
@@ -44,6 +59,13 @@ def main():
     sun.get_component_by_class(u.DirectionalLightComponent).set_editor_property('intensity',65000.)
     act.spawn_actor_from_class(u.SkyAtmosphere,vec(0,0,0))
     act.spawn_actor_from_class(u.SkyLight,vec(0,0,0))
+    # Static environment captures, not ray-traced reflections; native pixel scale is unchanged.
+    for i, (x,y,z) in enumerate(((0,0,240),(15000,-10000,240),(-16000,6000,240))):
+        capture=act.spawn_actor_from_class(u.SphereReflectionCapture,vec(x,y,z))
+        if not capture:raise RuntimeError('Could not place the street reflection capture')
+        capture.set_actor_label(f'Panj street reflection probe {i+1}')
+        comp=capture.get_component_by_class(u.SphereReflectionCaptureComponent)
+        if comp:comp.set_editor_property('influence_radius',12500.0)
     if not lev.save_current_level():raise RuntimeError('Native Panj level was not saved')
     u.log(f'PANJ_INDEPENDENT_MAP_SAVED meshes={n}')
 

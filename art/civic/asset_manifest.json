@@ -1,0 +1,38 @@
+[
+  {
+    "model": "panj_market",
+    "triangles": 11168,
+    "dimensions_m": [
+      36.0,
+      10.989500045776367,
+      5.71999979019165
+    ],
+    "axis": "glTF +Y up; front faces +Z; ground pivot at 0",
+    "proof": "Blender localhost source render",
+    "classification": "original exterior-only typology, not surveyed reconstruction"
+  },
+  {
+    "model": "panj_school",
+    "triangles": 6700,
+    "dimensions_m": [
+      28.899999618530273,
+      14.632499694824219,
+      8.770000457763672
+    ],
+    "axis": "glTF +Y up; front faces +Z; ground pivot at 0",
+    "proof": "Blender localhost source render",
+    "classification": "original exterior-only typology, not surveyed reconstruction"
+  },
+  {
+    "model": "panj_clinic",
+    "triangles": 4756,
+    "dimensions_m": [
+      22.790000915527344,
+      17.494998931884766,
+      5.460000038146973
+    ],
+    "axis": "glTF +Y up; front faces +Z; ground pivot at 0",
+    "proof": "Blender localhost source render",
+    "classification": "original exterior-only typology, not surveyed reconstruction"
+  }
+]
