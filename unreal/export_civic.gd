@@ -70,8 +70,8 @@ func _civic_surface()->ArrayMesh:
  var corners=[Vector3(-140,-.22,-130),Vector3(140,-.22,-130),Vector3(-140,-.22,145),Vector3(140,-.22,145)]
  for i in [0,1,2,1,3,2]:_vert(st,corners[i],4.0)
  st.commit(mesh)
- var road:=StandardMaterial3D.new();road.albedo_color=Color(.73,.72,.69);road.roughness=.83
- road.albedo_texture=load("res://assets/yozgand_real/road_aggregate.webp")
+ var road:=StandardMaterial3D.new();road.albedo_color=Color.WHITE;road.roughness=.86
+ road.albedo_texture=_baked_asphalt()
  var lane:=SurfaceTool.new();lane.begin(Mesh.PRIMITIVE_TRIANGLES);lane.set_material(road)
  for street:Dictionary in RURAL.CHASHMASOR_STREETS:
   var pts:Array=street.points;var left:Array=[];var right:Array=[]
@@ -92,3 +92,17 @@ func _civic_surface()->ArrayMesh:
 
 func _vert(st:SurfaceTool, p:Vector3, period:float):
  st.set_normal(Vector3.UP);st.set_uv(Vector2(p.x,p.z)/period);st.add_vertex(p)
+
+
+func _baked_asphalt()->ImageTexture:
+ # This file is source shader data (R chips, G grit, B seams), never RGB paint.
+ var packed:Texture2D=load("res://assets/yozgand_real/road_aggregate.webp")
+ var src:=packed.get_image()
+ if src.is_compressed():src.decompress()
+ var dst:=Image.create_empty(src.get_width(),src.get_height(),false,Image.FORMAT_RGB8)
+ for y in src.get_height():
+  for x in src.get_width():
+   var c:=src.get_pixel(x,y)
+   var v:=.30+.30*(c.r-.5)+.08*(c.g-.5)-.04*c.b
+   dst.set_pixel(x,y,Color(v,v+.004,v-.006).linear_to_srgb())
+ return ImageTexture.create_from_image(dst)

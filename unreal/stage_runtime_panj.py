@@ -69,7 +69,7 @@ def road_mesh(rows, png):
     g={"asset":{"version":"2.0","generator":"OROM Panj Code33 visual approach export"},"scene":0,
        "scenes":[{"nodes":[0]}],"nodes":[{"mesh":0,"name":"Panj_Approach_Road"}],
        "meshes":[{"name":"Panj_Approach_Road","primitives":[{"attributes":{"POSITION":0,"NORMAL":1,"TEXCOORD_0":2},"indices":3,"material":0}]}],
-       "materials":[{"name":"Panj_Road_Aggregate","pbrMetallicRoughness":{"baseColorTexture":{"index":0},"baseColorFactor":[.78,.77,.74,1],"metallicFactor":0,"roughnessFactor":.86}}],
+       "materials":[{"name":"Panj_Road_Aggregate","pbrMetallicRoughness":{"baseColorTexture":{"index":0},"baseColorFactor":[1,1,1,1],"metallicFactor":0,"roughnessFactor":.86}}],
        "textures":[{"source":0,"sampler":0}],"samplers":[{"wrapS":10497,"wrapT":10497,"minFilter":9987,"magFilter":9729}],
        "images":[{"name":"Panj_Road_Aggregate","mimeType":"image/png","bufferView":image}],
        "buffers":[{"byteLength":len(blob)}],"bufferViews":views,"accessors":acc}
@@ -88,7 +88,16 @@ def augment(godot_root, target):
     meta=json.loads(meta_path.read_text())
     png=io.BytesIO()
     with Image.open(godot_root/AGGREGATE) as im:
-        im.convert("RGB").save(png,"PNG")
+        raw=im.convert("RGB")
+        baked=Image.new("RGB",raw.size)
+        def srgb(v):
+            return round(255 * (12.92*v if v<.0031308 else 1.055*v**(1/2.4)-.055))
+        pixels=[]
+        for r,g,b in raw.getdata():
+            v=.30+.30*(r/255-.5)+.08*(g/255-.5)-.04*b/255
+            pixels.append(tuple(srgb(v+d) for d in (0,.004,-.006)))
+        baked.putdata(pixels)
+        baked.save(png,"PNG")
     rows=source["approach_smoothed_delta_m"]
     if len(rows)!=161 or rows[-1][:3]!=[0,0,0]:
         raise ValueError("Unexpected Godot route sampling")
