@@ -1,7 +1,7 @@
 """Authored Panj road markings for major mapped corridors; never survey claims."""
 import math
 
-def decorate(data,add,elev,mat,mats):
+def decorate(data,add_paved,mat,mats):
     slot=len(mats)
     mats.append(mat('Faded warm-white road paint',(.59,.555,.47),.67))
     dashed=0;count=0
@@ -24,8 +24,8 @@ def decorate(data,add,elev,mat,mats):
                     pts=[]
                     for m,o in ((lo,.065),(lo,-.065),(hi,-.065),(hi,.065)):
                         px=p[0]+dx*(m-s)-dy*o;py=p[1]+dy*(m-s)+dx*o
-                        pts.append((px,py,elev(px,py)+.079))
-                    x,y=pts[0][:2];add(f'Markings_{math.floor(x/512)}_{math.floor(y/512)}',pts,[(0,1,2,3)],[slot])
+                        pts.append((px,py))
+                    x,y=pts[0][:2];add_paved(f'Markings_{math.floor(x/512)}_{math.floor(y/512)}',pts,[(0,1,2,3)],slot,.057)
                     dashed+=1
                 n+=1
             s+=L
@@ -90,3 +90,4 @@ def sidewalks(data,add,elev,mat,mats):
             add(f'Curbs_{math.floor(mx/512)}_{math.floor(my/512)}',vv,f,[k,k+1,k+1,k+2,k+2])
             nslabs+=1;nroads.add(r['id'])
     return {'authored_sidewalk_panels':nslabs,'arterial_ways_with_sidewalk_sections':len(nroads),'unverified_design':True}
+

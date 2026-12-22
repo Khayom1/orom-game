@@ -58,3 +58,11 @@ costly full-frame ray tracing in the configured mobile path.
 
 ## Exterior acceptance and BMW terrain checks
 See [the asset acceptance standard](ART-QUALITY.md) for each authored texture and model, and [BMW physics validation](BMW-PHYSICS-VALIDATION.md) for published specifications, assumptions and road loads. Both ship as source, not proof of an Unreal or Android playtest.
+
+## Authored Rudaki street section
+
+The 111 m Rudaki section now has terrain-matched asphalt and paint, a separate
+street-furniture layer, authored frontage details, and varied roof forms on
+eligible nearby buildings. See [the implementation and mesh checks](Rudaki-111m.md)
+to regenerate the exact layer order. The committed Blender scene is a work in
+progress, not a playable Unreal build or a device FPS result.

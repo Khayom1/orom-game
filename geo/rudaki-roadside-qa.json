@@ -1,0 +1,27 @@
+{
+  "source_osm_way": 398042157,
+  "source_osm_way_version": 4,
+  "source_osm_segment_nodes": [
+    3807077361,
+    3808787967
+  ],
+  "source_update_note": "Only map location comes from OSM; authored design, not surveyed furniture or services.",
+  "designed_corridor_length_m": 111.0,
+  "source_segment_length_m": 157.80588069635243,
+  "poles": 5,
+  "spans": 4,
+  "trees": 2,
+  "dry_channels": 2,
+  "road_halfwidth_m": 3.4,
+  "reserved_walk_outer_from_center_m": 5.18,
+  "min_mesh_gap_from_designed_road_edge_m": 2.2099260674543744,
+  "min_mesh_gap_from_reserved_walk_m": 0.42992606745437456,
+  "approx_centerline_road_raycast_checks": 28,
+  "footprint_checks": 31,
+  "wire_min_modeled_terrain_clearance_m": 7.049687500000001,
+  "scene_meshes": 6,
+  "overlay_triangles": 15120,
+  "overlay_sha256": "b71013dec6cc3103812aed0b79cff14264a2553452cd7997d3581135d647b27e",
+  "camera_height_over_actual_walk_m": 1.62,
+  "model_evidence": "Blender only, not Unreal or Android"
+}

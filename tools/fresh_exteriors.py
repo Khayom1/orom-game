@@ -5,6 +5,7 @@ Geometry never extends the source structural footprint; only trims project.
 """
 import math,collections
 from fresh_windows import add_materials, add_window, stable_index, MAX_DETAIL
+from fresh_frontage import Frontage
 
 def length(a,b):
     return math.hypot(b[0]-a[0],b[1]-a[1])
@@ -27,6 +28,7 @@ def describe_scene(data,add,mat,mats):
         mat('Metal roof flashing / weathered gray',(.14,.159,.158),.53),
     ])
     glass=add_materials(mats,mat)
+    street=Frontage(data,add,mat,mats)
     # OSM roads only inform which side is plausibly street-facing. Exterior
     # doors remain art direction rather than claiming that the real door is here.
     grid=collections.defaultdict(list)
@@ -84,6 +86,7 @@ def describe_scene(data,add,mat,mats):
             isfront=front is not None and i==front[0]
             n=max(1,min(6,int((l-.7)/2.02)))
             width=min(1.22,l/(n+1)*.71)
+            entry=None
             if isfront:
                 ax=l/(n+1);w=min(1.05,l*.32)
                 lo=z_base+.08;hi=min(roof-.25,lo+2.06)
@@ -94,6 +97,8 @@ def describe_scene(data,add,mat,mats):
                     sill(ax-w*.60,ax+w*.60,lo+.015,.26,k+5)
                     sill(ax-w*.65,ax+w*.65,hi+.17,.24,k)
                 counts['exterior_door_artwork']+=1
+                entry=(ax,w,lo,hi)
+            street.facade(name,id,i,p,q,l,pos,z_base,roof,isfront,entry)
             for j in range(n):
                 ax=l*(j+1)/(n+1)
                 if isfront and j==0 and n==1:continue
@@ -110,4 +115,6 @@ def describe_scene(data,add,mat,mats):
                     counts['exterior_window_artwork']+=1
                     if detailed:counts['exterior_window_recesses']+=1
         counts['roof_edge_treatments']+=len(robust)
+    for key,val in street.stats.items():counts["frontage_"+key]=val
     return dict(counts)
+

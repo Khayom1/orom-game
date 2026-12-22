@@ -7,7 +7,7 @@ def main():
     export=Path(os.environ['PANJ_INDEPENDENT_EXPORT']).resolve(strict=True)
     manifest=json.loads((export/'panj_scene.json').read_text(encoding='utf-8'))
     required={'Panj_Terrain.glb','Panj_Roads.glb','Panj_Buildings.glb','Panj_Exteriors.glb','Panj_Markings.glb','Panj_Curbs.glb'}
-    allowed=required|{'Panj_Civic.glb'}
+    allowed=required|{'Panj_Civic.glb','Panj_Rudaki_PublicRealm.glb'}
     paths=[]
     for row in manifest['outputs']:
         if row['file'] not in allowed:
@@ -38,7 +38,8 @@ def main():
         meshes=[v for v in t.get_objects() if isinstance(v,u.StaticMesh)]
         if not meshes:raise RuntimeError(f'No static meshes imported for {f.name}')
         for mesh in meshes:
-            solid=f.stem in collider_layers
+            solid=(f.stem in collider_layers or (f.stem=='Panj_Rudaki_PublicRealm'
+                   and any(tag in mesh.get_name().lower() for tag in ('_poles','_tree_bark','_dry_drainage'))))
             if solid:
                 body=mesh.get_editor_property('body_setup')
                 if not body:
@@ -52,6 +53,7 @@ def main():
                 raise RuntimeError('Native placement failed')
             if solid:actor.static_mesh_component.set_collision_profile_name('BlockAll')
             else:actor.static_mesh_component.set_collision_enabled(u.CollisionEnabled.NO_COLLISION)
+            if f.stem=='Panj_Markings':actor.static_mesh_component.set_editor_property('cast_shadow',False)
             actor.set_actor_label(mesh.get_name());n+=1
     sun=act.spawn_actor_from_class(u.DirectionalLight,vec(0,0,0),u.Rotator(roll=0,pitch=-47,yaw=34))
     if not sun:raise RuntimeError('Could not create fixed daylight')

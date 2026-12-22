@@ -26,7 +26,24 @@
     "exterior_window_artwork": 11819,
     "exterior_door_artwork": 671,
     "roof_edge_treatments": 2735,
-    "exterior_window_recesses": 1342
+    "exterior_window_recesses": 1342,
+    "frontage_focus_ways_named_osm": 3,
+    "frontage_plinth": 198,
+    "frontage_road_visible": 57,
+    "frontage_downpipe": 40,
+    "frontage_awning": 43,
+    "frontage_access_apron": 35,
+    "frontage_secondary_shade": 7,
+    "frontage_grille": 19,
+    "frontage_shop_style_inferred": 9
+  },
+  "rudaki_roof_typologies": {
+    "roof_vertices": 16380,
+    "roof_triangles": 12024,
+    "standing_seams": 2394,
+    "pitched_roofs": 72,
+    "roof_profile_gable": 45,
+    "roof_profile_hip": 27
   },
   "authored_road_markings": {
     "designed_center_dashes": 4230,
@@ -45,31 +62,35 @@
   "outputs": [
     {
       "file": "Panj_Terrain.glb",
-      "sha256": "96bb0ebd232ca0eca88941c614d4add9302a4e5150f2e96ecf13972f9d2f6641"
+      "sha256": "a27a098e8652e3fb15dfc4eac99dcd8e6836dd5bb68266c031516a98a9aab95a"
     },
     {
       "file": "Panj_Roads.glb",
-      "sha256": "6befcb2d987afff13016e209180fa71bf4aa815816baa8f44a7c8959c6645474"
+      "sha256": "a66fb72ce9fcb4af869a0544f7caf3c26f78124426cd646205f2f0035084d90e"
     },
     {
       "file": "Panj_Buildings.glb",
-      "sha256": "98e7f8c590aed3c2cbf584d483c03a50a67262747d3c8d95a312bbbfe59b2e63"
+      "sha256": "11cf1e980c3a3ff358cb6811b932b9bc463d1f10dd49ef9ab8055f0fffb5d01d"
     },
     {
       "file": "Panj_Exteriors.glb",
-      "sha256": "ad510974127d8722c2a58c6f080e74ca8d4163e9092cec554f5d009e4d9f8950"
+      "sha256": "4f23e76385faf1754afd59c727d79184d55788a34916a4c2fb02ca017e5d4682"
     },
     {
       "file": "Panj_Markings.glb",
-      "sha256": "96f7acd8663d3459ab60de273616dc50a286673c3af3d0cf4abac10130b0877d"
+      "sha256": "8132b24703e6bb2970127c9b608b7c956d12ab282517c87bdf2d843d7a64f401"
     },
     {
       "file": "Panj_Curbs.glb",
-      "sha256": "34e949c9ede2fcd2eb1f8dc80ce16620d73a758b423a501171ad94c95388438c"
+      "sha256": "9600795a39348b6bc9db0818f8d28dd20b9d0df80dfdba10a42e260697113062"
     },
     {
       "file": "Panj_Civic.glb",
       "sha256": "2965cbdbce62c4d54bd0ce3b6c88e64b2de58a4c76c395cf11ea017ecf910fb3"
+    },
+    {
+      "file": "Panj_Rudaki_PublicRealm.glb",
+      "sha256": "b71013dec6cc3103812aed0b79cff14264a2553452cd7997d3581135d647b27e"
     }
   ],
   "warning": "Draft massing. Lanes, width, height, material and roof colors can be design assumptions; no verification of UE runtime.",
@@ -114,5 +135,32 @@
       "yaw_deg": 13.29,
       "status": "art-directed fictional placement; not a confirmed site"
     }
-  ]
+  ],
+  "rudaki_public_realm": {
+    "source_osm_way": 398042157,
+    "source_osm_way_version": 4,
+    "source_osm_segment_nodes": [
+      3807077361,
+      3808787967
+    ],
+    "source_update_note": "Only map location comes from OSM; authored design, not surveyed furniture or services.",
+    "designed_corridor_length_m": 111.0,
+    "source_segment_length_m": 157.80588069635243,
+    "poles": 5,
+    "spans": 4,
+    "trees": 2,
+    "dry_channels": 2,
+    "road_halfwidth_m": 3.4,
+    "reserved_walk_outer_from_center_m": 5.18,
+    "min_mesh_gap_from_designed_road_edge_m": 2.2099260674543744,
+    "min_mesh_gap_from_reserved_walk_m": 0.42992606745437456,
+    "approx_centerline_road_raycast_checks": 28,
+    "footprint_checks": 31,
+    "wire_min_modeled_terrain_clearance_m": 7.049687500000001,
+    "scene_meshes": 6,
+    "overlay_triangles": 15120,
+    "overlay_sha256": "b71013dec6cc3103812aed0b79cff14264a2553452cd7997d3581135d647b27e",
+    "camera_height_over_actual_walk_m": 1.62,
+    "model_evidence": "Blender only, not Unreal or Android"
+  }
 }
