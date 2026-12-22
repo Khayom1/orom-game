@@ -6,8 +6,8 @@ extends Node3D
 const SchoolRoom:=preload("res://game/people/school_room.gd")
 const Calendar:=preload("res://game/people/district_schedule.gd")
 const TARGET:="debland_new_proposed"
-const START:=480
-const END:=720
+const START:=Calendar.VILLAGE_LESSON_START
+const END:=Calendar.VILLAGE_LESSON_END
 var section:={}
 var presentation:={}
 var school:Node3D
@@ -51,8 +51,7 @@ func duty(p:Dictionary,base:Dictionary,stamp:int)->Dictionary:
 	if not bound or not presentation.has(p.id):return base
 	var m:=posmod(stamp,1440);var lane:int=presentation[p.id].seat
 	if lesson(stamp):
-		var part:=posmod(stamp-START,50)
-		return {"site":"y_school","activity":"village_lesson" if part<41 else "village_study_break","lane":int(presentation[p.id].seat)}
+		return {"site":"y_school","activity":"village_lesson" if Calendar.village_period_teaching(m) else "village_study_break","lane":lane}
 	var gate_lag:=lane%6
 	if (m>=START-18+gate_lag and m<START) or (m>=END and m<END+17+gate_lag):
 		return {"site":"y_school","activity":"village_gate" if m<START else "village_dismissal","lane":lane}

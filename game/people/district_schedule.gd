@@ -3,6 +3,12 @@ extends RefCounted
 ## day-periodic schedule shared by residents travelling into the district.
 const PEOPLE:=preload("res://game/people/roster.json")
 const PANJ_SCHOOL:="panj_town_existing"
+const VILLAGE_LESSON_START:=480
+const VILLAGE_LESSON_END:=720
+
+static func village_period_teaching(minute:int)->bool:
+	return posmod(minute-VILLAGE_LESSON_START,50)<41
+
 const RECEPTION := {"id":"panj_public_desk","name":"Навбатдори қабулгоҳи милитсия","address":0,"village":"","age":36,"role":"public_reception","rank":0,"category":"adult","art":"F01M01","own_art":false,"school":"","shift":"","seat":-1}
 # Stable assignments to authored facilities; one row = one actual adult, not
 # a new NPC. Site/lane denotes a physical station, with successive shifts using
@@ -44,8 +50,13 @@ static func assigned(p:Dictionary, m:int)->Dictionary:
 	var restock:=posmod(m-begin+station*9,31)<8
 	match String(post[1]):
 		"teacher":
-			var start:=480 if post[0]=="y_school" else (465 if begin<700 else 750)
-			task="teach" if posmod(m-start,48)<39 else "school_break"
+			var at_village:bool=post[0]=="y_school"
+			if at_village and m>=VILLAGE_LESSON_START and m<VILLAGE_LESSON_END:
+				# Teachers and students share the same village bell.
+				task="teach" if village_period_teaching(m) else "school_break"
+			else:
+				var start:=VILLAGE_LESSON_START if at_village else (465 if begin<700 else 750)
+				task="teach" if posmod(m-start,48)<39 else "school_break"
 		"doctor":task="night_round" if begin>end else "health_service"
 		"shopkeeper":task="stock_shelf" if restock else "shop_counter"
 		"pharmacist":task="pharmacy_stock" if restock else "pharmacy_counter"
