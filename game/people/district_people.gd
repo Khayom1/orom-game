@@ -90,7 +90,8 @@ func free_at(v:Vector3)->bool:
 	return get_world_3d().direct_space_state.intersect_shape(q,1).is_empty()
 func _route(p:Dictionary,d:Dictionary)->PackedVector3Array:
 	var site:String=d.site
-	if site=="y_school" and village_school.bound and d.activity=="teach":return village_school.teacher_path(self,int(p.rank))
+	if site=="y_school" and village_school.bound and d.get("profession")=="teacher" and d.activity in ["teach","school_break"]:
+		return village_school.teacher_path(self,int(p.rank),d.activity=="school_break")
 	var marker:Array=landmarks[site]
 	var a:Vector3=marker[0];var b:Vector3=marker[1];var forward:=b-a;forward.y=0
 	forward=forward.normalized()

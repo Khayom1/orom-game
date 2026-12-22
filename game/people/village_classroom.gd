@@ -71,12 +71,16 @@ func clear()->void:
 func occupied_seats()->Dictionary:return room.seated.duplicate() if is_instance_valid(room) else {}
 func teacher_lane(rank:int)->int:
 	return posmod(floori(float(rank)/2.),2)
-func teacher_path(d:Node3D,rank:int)->PackedVector3Array:
+func teacher_path(d:Node3D,rank:int,study_break:=false)->PackedVector3Array:
 	var group:=teacher_lane(rank)
 	var z:float=-7.18 if group==0 else 4.06
 	var center:float=-20.50 if group==0 else -20.10
 	var path:=PackedVector3Array()
-	for offset:float in [-.20,.16,0.]:
+	# Students remain at their desks during this short study break. Keep the
+	# teacher at the already supported classroom front instead of routing a
+	# direct line through the exterior wall toward the school gate.
+	var offsets:=PackedFloat64Array([0.] if study_break else [-.20,.16,0.])
+	for offset:float in offsets:
 		var f:Vector3=d.foot(school.to_global(Vector3(center+offset,0,z)))
 		if f.is_finite():path.append(f)
 	return path
