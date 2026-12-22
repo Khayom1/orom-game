@@ -18,6 +18,7 @@ var probe:AudioEffectCapture
 var master_probe:AudioEffectCapture
 var errors:=0
 var checks:=0
+var call_notice:=""
 
 func _initialize()->void:run.call_deferred()
 
@@ -92,6 +93,7 @@ func run()->void:
 	DirAccess.make_dir_recursive_absolute(proof)
 	network=Lan.new();network.name="DistrictLAN"
 	root.add_child(network)
+	network.call_status_changed.connect(func(message:String):call_notice=message)
 	# This wire/mixer fixture mounts no player phone. The real district peer
 	# test verifies the local screen permission through projected touches.
 	network.set_handset_answer_gate(func()->bool:return true)
@@ -119,6 +121,8 @@ func run()->void:
 	check(await barrier("ring-audible"),"both verified ring before rejection")
 	if not host:check(network.call_answer(false),"guest rejected")
 	check(await wait_for(func()->bool:return network.call_state=="idle",3500),"both returned to idle after reject")
+	check(call_notice==("Дӯст зангро рад кард." if host else "Шумо зангро рад кардед."),"explicit rejection status emitted on this peer")
+	check(not network.voice._ring.playing and not network.voice._capturing,"decline stops ringing without opening the microphone")
 	check(await barrier("rejected"),"both peers completed rejection before retry")
 	await create_timer(1.25,true,false,true).timeout
 	if host:check(network.dial(),"host invited again")

@@ -894,8 +894,12 @@ func call_answer(accept:bool) -> bool:
 	# focused handset screen, never the HUD or a network message alone.
 	if accept and (not _call_foreground() or not _handset_answer_gate.is_valid() or not bool(_handset_answer_gate.call())):return false
 	_call_wire.rpc_id(_friend,_call_id,CALL_ACCEPT if accept else CALL_DECLINE)
-	if accept:_begin_call()
-	else:_reset_call()
+	if accept:
+		_begin_call()
+	else:
+		_reset_call()
+		# Keep a local confirmation on the handset after the ring clears.
+		call_status_changed.emit("Шумо зангро рад кардед.")
 	return true
 
 func call_hangup() -> void:
