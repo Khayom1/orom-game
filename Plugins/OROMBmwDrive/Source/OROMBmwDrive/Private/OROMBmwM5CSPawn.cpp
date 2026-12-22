@@ -1,4 +1,5 @@
 #include "OROMBmwM5CSPawn.h"
+#include "BmwTerrainFlight.h"
 
 #include "Camera/CameraComponent.h"
 #include "CollisionShape.h"
@@ -97,8 +98,9 @@ void AOROMBmwM5CSPawn::ConfigureMeshes(UStaticMesh* Chassis,UStaticMesh* FrontWh
 void AOROMBmwM5CSPawn::ResetVehiclePose(FVector CenterAboveGroundCm,float HeadingDegrees)
 {
     Drive=OromBmw::Model{};
-    SecondsPending=0.; VerticalMps=0.; bGrounded=false; FloorUp=FVector::UpVector;
-    for(double& Angle: WheelDegrees) Angle=0.;
+    SecondsPending=0.; VerticalMps=0.; bGrounded=false; bFloorInitialized=false; FloorUp=FVector::UpVector;
+    LastLandingMps=0.; AirVelocityMps=FVector::ZeroVector;
+    for(int32 i=0;i<4;++i) { WheelDegrees[i]=0.; WheelDegreesPerSecond[i]=0.; }
     FrontSteerDegrees[0]=FrontSteerDegrees[1]=0.;
     SetActorLocationAndRotation(CenterAboveGroundCm,FRotator(0.,HeadingDegrees,0.),false,nullptr,ETeleportType::TeleportPhysics);
 }
@@ -106,6 +108,9 @@ float AOROMBmwM5CSPawn::GetSpeedKmh() const {return static_cast<float>(FMath::Sq
 float AOROMBmwM5CSPawn::GetEngineRPM() const {return static_cast<float>(Drive.rpm);}
 int32 AOROMBmwM5CSPawn::GetDriveGear() const {return Drive.gear;}
 bool AOROMBmwM5CSPawn::IsRoadSupported() const {return bGrounded;}
+float AOROMBmwM5CSPawn::GetVerticalSpeedMps() const {return static_cast<float>(VerticalMps);}
+float AOROMBmwM5CSPawn::GetSkidIntensity() const {return bGrounded?static_cast<float>(Drive.skidIntensity):0.f;}
+float AOROMBmwM5CSPawn::GetLastLandingClosingSpeedMps() const {return static_cast<float>(LastLandingMps);}
 
 AOROMBmwM5CSPawn::FSupport AOROMBmwM5CSPawn::ReadFloor(const FVector& Location,float Heading) const
 {
@@ -165,47 +170,110 @@ void AOROMBmwM5CSPawn::Tick(float DeltaSeconds)
 
 void AOROMBmwM5CSPawn::AdvanceChassis(float DeltaSeconds)
 {
-    const auto Position=GetActorLocation();
-    double Heading=GetActorRotation().Yaw;
-    const FSupport Support=ReadFloor(Position,Heading);
-    const double DesiredZ=Support.CenterFloorZ+CenterHeightCm;
-    // While truly airborne, avoid magnet snapping and do not apply engine/brake/steering tyre forces.
-    bGrounded=Support.bFound && DesiredZ>=Position.Z-32. && VerticalMps<2.;
-    if(bGrounded) {
-        FloorUp=FMath::VInterpTo(FloorUp,Support.Normal,DeltaSeconds,12.f).GetSafeNormal();
-        VerticalMps=0.;
+    const FVector Position=GetActorLocation();
+    const double StartHeading=GetActorRotation().Yaw;
+    double Heading=StartHeading;
+    const FSupport AtStart=ReadFloor(Position,StartHeading);
+    if(!bFloorInitialized) {
+        bFloorInitialized=true;
+        bGrounded=AtStart.bFound && std::abs(AtStart.CenterFloorZ+CenterHeightCm-Position.Z)<1.;
+        if (bGrounded) FloorUp=AtStart.Normal;
     }
-    else {
-        FloorUp=FMath::VInterpTo(FloorUp,FVector::UpVector,DeltaSeconds,3.5f).GetSafeNormal();
-        VerticalMps-=static_cast<double>(DeltaSeconds)*OromBmw::Specs::gravity;
-    }
-    const auto InitialForward=OrientationForward(Heading,FloorUp);
-    const auto InitialRight=FVector::CrossProduct(FloorUp,InitialForward);
+    const bool bStartedGrounded=bGrounded;
+    const FVector ContactUp=bStartedGrounded && AtStart.bFound?AtStart.Normal:FloorUp;
+    const auto InitialForward=OrientationForward(Heading,ContactUp);
+    const auto InitialRight=FVector::CrossProduct(ContactUp,InitialForward);
     Controls.grade=FMath::Asin(InitialForward.Z);
     Controls.bank=FMath::Asin(InitialRight.Z);
     Controls.surfaceGrip=RoadGripScale;
+
+    // Predict driven travel with a copy; if the next footprint cannot support this
+    // path, discard tyre impulses for this interval and take off at the previous
+    // road velocity instead. Do not apply throttle, braking or steering in flight.
+    const OromBmw::Model Prior=Drive;
+    OromBmw::Model Trial=Drive;
     SecondsPending+=DeltaSeconds;
     FVector Delta=FVector::ZeroVector;
-    double FrameWheelDegrees[4]{};
+    double FrameWheelDegrees[4]{}, TrialSteer[2]{};
+    double DynamicDt=0.;
     constexpr auto Step=OromBmw::Model::stepSeconds;
     while(SecondsPending+1.e-8>=Step) {
         SecondsPending-=Step;
-        if (!bGrounded) {
-            Delta+=(InitialForward*Drive.u+InitialRight*Drive.v)*(Step*CmPerM);
-            continue;
-        }
-        const auto Motion=Drive.Step(Controls);
+        if (!bStartedGrounded) continue;
+        const auto Motion=Trial.Step(Controls);
         const double HeadingChange=FMath::RadiansToDegrees(Motion.yawRadians);
-        const auto Forward=OrientationForward(Heading+HeadingChange*.5,FloorUp);
-        const auto Right=FVector::CrossProduct(FloorUp,Forward);
+        const auto Forward=OrientationForward(Heading+HeadingChange*.5,ContactUp);
+        const auto Right=FVector::CrossProduct(ContactUp,Forward);
         Delta+=(Forward*Motion.forwardM+Right*Motion.rightM)*CmPerM;
         Heading+=HeadingChange;
-        FrontSteerDegrees[0]=FMath::RadiansToDegrees(Motion.steerRadians[0]);
-        FrontSteerDegrees[1]=FMath::RadiansToDegrees(Motion.steerRadians[1]);
+        DynamicDt+=Step;
+        TrialSteer[0]=FMath::RadiansToDegrees(Motion.steerRadians[0]);
+        TrialSteer[1]=FMath::RadiansToDegrees(Motion.steerRadians[1]);
         for (int32 i=0;i<4;++i) FrameWheelDegrees[i]+=FMath::RadiansToDegrees(Motion.wheelRadians[i]);
     }
-    if(bGrounded) Delta.Z+=FMath::Clamp((DesiredZ-Position.Z)*DeltaSeconds*13.,-20.,20.);
-    else Delta.Z+=VerticalMps*DeltaSeconds*CmPerM;
+
+    // Grounded distance and road forecast must span the same fixed-step time.
+    // Render frames faster than the physics tick must not create false takeoffs uphill.
+    if(bStartedGrounded && DynamicDt<=0.) return;
+    const double SimDt=bStartedGrounded?DynamicDt:DeltaSeconds;
+    const auto SurfaceVelocityAtStart=InitialForward*Prior.u+InitialRight*Prior.v;
+    // Use the vertical velocity already established by last confirmed contact,
+    // not a newly sampled downhill normal or a speed-based scripted kick.
+    const OromBmw::FlightState InitialFlight{Position.Z/CmPerM,VerticalMps,bStartedGrounded};
+    const auto SampleTarget = [&](const FVector& Displacement,double NewHeading,
+                                  const FVector& PrevVelocity,FSupport& Found) {
+        Found=ReadFloor(Position+FVector(Displacement.X,Displacement.Y,0.),NewHeading);
+        if(!Found.bFound) return OromBmw::RoadSample{};
+        // ddz/dt from the local plane gradient at the arriving footprint.
+        const double TangentZ=-(PrevVelocity.X*Found.Normal.X+PrevVelocity.Y*Found.Normal.Y)/Found.Normal.Z;
+        return OromBmw::RoadSample{true,(Found.CenterFloorZ+CenterHeightCm)/CmPerM,TangentZ};
+    };
+    FSupport Target;
+    if(!bStartedGrounded) Delta=AirVelocityMps*(SimDt*CmPerM);
+    const auto TrialVelocity=bStartedGrounded?
+        OrientationForward(Heading,ContactUp)*Trial.u+FVector::CrossProduct(ContactUp,OrientationForward(Heading,ContactUp))*Trial.v:AirVelocityMps;
+    auto Flight=OromBmw::StepRoadFlight(InitialFlight,SampleTarget(Delta,Heading,TrialVelocity,Target),SimDt);
+    if(Flight.launched) {
+        AirVelocityMps=FVector(SurfaceVelocityAtStart.X,SurfaceVelocityAtStart.Y,0.);
+        Delta=AirVelocityMps*(SimDt*CmPerM);
+        Heading=StartHeading;
+        // The driven candidate already proved it cannot stay supported; check the
+        // actual ballistic destination for a landing rather than restoring tyre force.
+        auto FreeStart=InitialFlight;
+        FreeStart.grounded=false;
+        Flight=OromBmw::StepRoadFlight(FreeStart,SampleTarget(Delta,Heading,AirVelocityMps,Target),SimDt);
+    }
+    else if(bStartedGrounded && DynamicDt>0.) {
+        Drive=Trial;
+        FrontSteerDegrees[0]=TrialSteer[0]; FrontSteerDegrees[1]=TrialSteer[1];
+        for(int32 i=0;i<4;++i) WheelDegreesPerSecond[i]=FrameWheelDegrees[i]/DynamicDt;
+    }
+    bGrounded=Flight.body.grounded;
+    VerticalMps=Flight.body.vz;
+    if(Flight.landed) LastLandingMps=Flight.landingImpact;
+    if(!bStartedGrounded || !bGrounded) {
+        const double Damping=FMath::Exp(-static_cast<double>(DeltaSeconds)*.18);
+        for(int32 i=0;i<4;++i) {
+            FrameWheelDegrees[i]=WheelDegreesPerSecond[i]*DeltaSeconds;
+            WheelDegreesPerSecond[i]*=Damping;
+        }
+        Drive.skidIntensity=0.;
+        Drive.yawRate*=FMath::Exp(-static_cast<double>(DeltaSeconds)*1.1);
+    }
+    if(bGrounded && Target.bFound) {
+        FloorUp=FMath::VInterpTo(FloorUp,Target.Normal,DeltaSeconds,16.f).GetSafeNormal();
+        if(!bStartedGrounded) {
+            const auto F=OrientationForward(Heading,Target.Normal);
+            const auto R=FVector::CrossProduct(Target.Normal,F);
+            const auto In=FVector(AirVelocityMps.X,AirVelocityMps.Y,InitialFlight.vz);
+            Drive.u=FVector::DotProduct(In,F);
+            Drive.v=FVector::DotProduct(In,R);
+        }
+    } else {
+        // Hold actual takeoff orientation initially; don't turn flight into a scripted trick.
+        FloorUp=FMath::VInterpTo(FloorUp,FVector::UpVector,DeltaSeconds,.8f).GetSafeNormal();
+    }
+    Delta.Z=Flight.body.z*CmPerM-Position.Z;
     const auto Forward=OrientationForward(Heading,FloorUp);
     const auto Right=FVector::CrossProduct(FloorUp,Forward);
     FHitResult Hit;
@@ -214,12 +282,19 @@ void AOROMBmwM5CSPawn::AdvanceChassis(float DeltaSeconds)
         if(Hit.ImpactNormal.Z>.67 && VerticalMps<0.) VerticalMps=0.;
         if(Hit.ImpactNormal.Z<.57) {
             const FVector Normal=Hit.ImpactNormal;
-            const auto Vel=Forward*Drive.u+Right*Drive.v;
+            const auto Vel=bGrounded? Forward*Drive.u+Right*Drive.v : AirVelocityMps;
             const auto Tangent=Vel-Normal*FMath::Min(0.,FVector::DotProduct(Vel,Normal));
             Drive.u=FVector::DotProduct(Tangent,Forward)*.52;
             Drive.v=FVector::DotProduct(Tangent,Right)*.52;
+            if(!bGrounded) AirVelocityMps=FVector(Tangent.X,Tangent.Y,0.)*.52;
             Drive.yawRate*=.42;
             for(double& Angle: FrameWheelDegrees) Angle*=Hit.Time;
+        }
+        if(Hit.Time<.98 && Hit.ImpactNormal.Z<.66) {
+            // Predicted support behind an obstacle doesn't apply at the swept endpoint.
+            const auto Actual=ReadFloor(GetActorLocation(),Heading);
+            bGrounded=Actual.bFound && FMath::Abs(Actual.CenterFloorZ+CenterHeightCm-GetActorLocation().Z)<8.;
+            if (bGrounded) VerticalMps=0.;
         }
     }
     for (int32 i=0;i<4;++i) WheelDegrees[i]=FMath::Fmod(WheelDegrees[i]+FrameWheelDegrees[i],360.);

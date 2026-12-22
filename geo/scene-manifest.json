@@ -25,7 +25,8 @@
     "decorated_mapped_buildings": 671,
     "exterior_window_artwork": 11819,
     "exterior_door_artwork": 671,
-    "roof_edge_treatments": 2735
+    "roof_edge_treatments": 2735,
+    "exterior_window_recesses": 1342
   },
   "authored_road_markings": {
     "designed_center_dashes": 4230,
@@ -33,7 +34,11 @@
     "surveyed": false,
     "authored_sidewalk_panels": 1492,
     "arterial_ways_with_sidewalk_sections": 4,
-    "unverified_design": true
+    "unverified_design": true,
+    "panj_walk_textured_slots": 3,
+    "panj_walk_meters_per_tile": 0.512,
+    "panj_walk_texture_px": 512,
+    "panj_walk_pbr_design_only": true
   },
   "mapped_poi": 9,
   "generated_mesh_batches": 269,
@@ -48,11 +53,11 @@
     },
     {
       "file": "Panj_Buildings.glb",
-      "sha256": "a74dff0f0f0f519fda3e0848e4dae6f4c3a954bd6f5303e105c61925c56a3a6a"
+      "sha256": "98e7f8c590aed3c2cbf584d483c03a50a67262747d3c8d95a312bbbfe59b2e63"
     },
     {
       "file": "Panj_Exteriors.glb",
-      "sha256": "ccdb1d8f2c9ada93e8ec4fc916f20e9dde0adb50f1f39ef31f91ba9db5e329b2"
+      "sha256": "ad510974127d8722c2a58c6f080e74ca8d4163e9092cec554f5d009e4d9f8950"
     },
     {
       "file": "Panj_Markings.glb",
@@ -60,7 +65,7 @@
     },
     {
       "file": "Panj_Curbs.glb",
-      "sha256": "db8f5def4fc320f14e82713fda4bfddc202ce86543c992c236a0d6416d37a626"
+      "sha256": "34e949c9ede2fcd2eb1f8dc80ce16620d73a758b423a501171ad94c95388438c"
     },
     {
       "file": "Panj_Civic.glb",

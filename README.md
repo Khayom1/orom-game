@@ -55,3 +55,6 @@ tile at world metre scale. Optical maps are local-width texture detail, not an
 upscaled aerial image. Curbs, paint and geometry are art direction, not surveyed.
 Street reflection probes target static daylight; glossy materials do not enable
 costly full-frame ray tracing in the configured mobile path.
+
+## Exterior acceptance and BMW terrain checks
+See [the asset acceptance standard](ART-QUALITY.md) for each authored texture and model, and [BMW physics validation](BMW-PHYSICS-VALIDATION.md) for published specifications, assumptions and road loads. Both ship as source, not proof of an Unreal or Android playtest.

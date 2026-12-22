@@ -9,6 +9,8 @@ from road_mesh import RoadSpec,build
 from fresh_exteriors import describe_scene
 from panj_road_detail import decorate,sidewalks
 from panj_asphalt import apply as asphalt_material
+from panj_facade_material import build_wall_finish
+from panj_sidewalk_material import apply as walk_material, add_uv as walk_uv
 A=argparse.ArgumentParser(description=__doc__)
 A.add_argument('stage',type=Path);A.add_argument('output',type=Path);A.add_argument('--quicklook',action='store_true')
 a=A.parse_args(sys.argv[sys.argv.index('--')+1:])
@@ -24,6 +26,7 @@ mats=[mat('Dry plain / foundation',(.245,.222,.149)),mat('Asphalt / tagged or ga
       mat('Estimated clay plaster',(.48,.39,.28)),mat('Estimated zinc-gray roof',(.23,.235,.22)),
       mat('Estimated muted terracotta roof',(.29,.155,.109)),mat('Estimated light plaster',(.63,.57,.45))]
 asphalt_material(mats[1])
+build_wall_finish([(mats[4],(.48,.39,.28)),(mats[7],(.63,.57,.45))])
 batches={}
 def add(key,v,f,m):
     vertices,faces,mi=batches.setdefault(key,([],[],[]))
@@ -93,6 +96,7 @@ for b in data['buildings']:
     building_count+=1
 road_art=decorate(data,add,elev,mat,mats)
 road_art.update(sidewalks(data,add,elev,mat,mats))
+road_art.update(walk_material(mats))
 exterior_counts=describe_scene(data,add,mat,mats)
 for key,(v,f,mi) in sorted(batches.items()):
     m=bpy.data.meshes.new(key);m.from_pydata(v,[],f);m.update()
@@ -104,6 +108,17 @@ for key,(v,f,mi) in sorted(batches.items()):
         for loop in m.loops:
             coords=m.vertices[loop.vertex_index].co
             uv.data[loop.index].uv=(coords.x/2.4,coords.y/2.4)
+    if key.startswith('Curbs_'):walk_uv(m)
+    if key.startswith('Buildings_'):
+        uv=m.uv_layers.new(name='Facade projected in metres')
+        for face in m.polygons:
+            n=face.normal
+            # World-coordinate planar material basis without UV degeneration on diagonal walls.
+            hw=math.hypot(n.x,n.y)
+            for li in face.loop_indices:
+                po=m.vertices[m.loops[li].vertex_index].co
+                uv.data[li].uv=(((-n.y*po.x+n.x*po.y)/hw if hw>.001 else po.x)/1.3,
+                                (po.z if hw>.001 else po.y)/1.3)
     o=bpy.data.objects.new(key,m);bpy.context.collection.objects.link(o)
     o['source_class']=key.split('_')[0]
 for row in data['poi']:

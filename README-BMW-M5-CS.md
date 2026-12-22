@@ -43,3 +43,24 @@ import instead of moving the physics pivots to hide misalignment.
 The Android input path now maps the left virtual stick to steering and the
 right stick vertically to accelerator/brake. This default touch interface and
 the C++ Unreal adapter are not yet cooked or tested on Android.
+
+## Terrain contact, skids, and jumps
+The Panj drive pawn now forecasts support at the moving vehicle's tyre footprint. Heading and gradient use the road under it; the car follows the surface while it can support the chassis. At a convex crest or physical ledge the road can fall away faster than gravity, so the car leaves the ground with its prior contact's vertical velocity and conserves horizontal motion (absent collisions). Brakes, propulsion and tyre steering do not move the chassis once the car is airborne. Road contact resumes on a converging return, with landing closing speed available through Blueprint. There is no speed-triggered jump or extra jump button. Very short gaps at the footprint scale are contact tolerance, not measured BMW suspension travel.
+
+Skidding comes from the existing combined longitudinal/lateral grip cap and slip angle on both axles. `GetSkidIntensity` exposes 0–1 relative sustained tyre saturation and lateral sliding for optional sound/visual feedback, reports zero in air, and is not a mark or sound implementation by itself. `RoadGripScale` still needs a surface mapping/profile if driving on more than one material; it is not automatically measured from the road artwork. The model lacks four independent suspension forces, deformable tyres, damaged-wheel behaviour, proprietary ABS/DSC, rollover and vehicle-crash calibration.
+
+Standalone checks (run in project root after copying tests from the staging folder):
+
+```sh
+INCLUDE=Plugins/OROMBmwDrive/Source/OROMBmwDrive/Public
+for TEST in drive_test terrain_flight_test; do
+  c++ -std=c++17 -O2 -Wall -Wextra -Werror -pedantic -fsanitize=undefined \
+    -fno-sanitize-recover=all "tests/$TEST.cpp" -I"$INCLUDE" -o "/tmp/orom-bmw-$TEST"
+  "/tmp/orom-bmw-$TEST"
+done
+```
+
+These are analytics/engine-independent tests: official BMW torque/power anchors, gearing, climb and ground grip, skid from tyre saturation, same road kinematics at different frame intervals, rising launch, ballistic descent under gravity, no magnetic snap, and landing. Unreal compilation, map-specific collider verification, device measurements, and any automatic road-material mapping remain to be tested on an equipped UE 5.8 host.
+
+For the now explicit factory-vs-estimate inventory and road-load examples, read
+[BMW physics validation](BMW-PHYSICS-VALIDATION.md).

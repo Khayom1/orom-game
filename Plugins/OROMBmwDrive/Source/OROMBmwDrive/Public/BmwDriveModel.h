@@ -66,6 +66,7 @@ public:
     Tuning cfg{};
     double u = 0., v = 0., yawRate = 0., rpm = cfg.idle, ax = 0., steerAngle = 0.;
     double shiftRemaining = 0.;
+    double skidIntensity = 0.;  // demand beyond the grip circle while the tires actually move laterally
     int gear = 1; // -1 never selected until nearly stopped
 
     Motion Step(const Inputs& in, double dt = stepSeconds) {
@@ -134,8 +135,15 @@ public:
         const double slipR = -std::atan2(v - yawRate*rearDistance,den);
         const double fyFlim = remainingGrip(maxXF, fxF);
         const double fyRlim = remainingGrip(maxXR, fxR) * (in.parking ? .53 : 1.);
-        const double fyF = clamp(cfg.cornerF*slipF, -fyFlim,fyFlim);
-        const double fyR = clamp(cfg.cornerR*slipR, -fyRlim,fyRlim);
+        const double demandF=cfg.cornerF*slipF, demandR=cfg.cornerR*slipR;
+        const double fyF = clamp(demandF, -fyFlim,fyFlim);
+        const double fyR = clamp(demandR, -fyRlim,fyRlim);
+        const auto skid = [s](double demand,double available,double slip) {
+            const double unmet=std::max(0.,std::abs(demand)-available);
+            return clamp(unmet/4500.,0.,1.) *
+                   clamp(s*std::abs(std::sin(slip))/2.0,0.,1.);
+        };
+        skidIntensity=mix(skidIntensity,std::max(skid(demandF,fyFlim,slipF),skid(demandR,fyRlim,slipR)),1.-std::exp(-dt/.055));
         const double fLong = fxF*std::cos(d) - fyF*std::sin(d) + fxR;
         const double fLat = fxF*std::sin(d) + fyF*std::cos(d) + fyR;
         const double aero = .5 * cfg.density * Specs::dragArea * s*s;

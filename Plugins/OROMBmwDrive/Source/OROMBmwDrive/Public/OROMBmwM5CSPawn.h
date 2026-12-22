@@ -58,6 +58,12 @@ public:
     int32 GetDriveGear() const;
     UFUNCTION(BlueprintPure, Category="BMW|Telemetry")
     bool IsRoadSupported() const;
+    UFUNCTION(BlueprintPure, Category="BMW|Telemetry")
+    float GetVerticalSpeedMps() const;
+    UFUNCTION(BlueprintPure, Category="BMW|Telemetry")
+    float GetSkidIntensity() const;
+    UFUNCTION(BlueprintPure, Category="BMW|Telemetry")
+    float GetLastLandingClosingSpeedMps() const;
 
 private:
     static constexpr float CenterHeightCm = 74.f;
@@ -70,9 +76,11 @@ private:
     OromBmw::Model Drive;
     OromBmw::Inputs Controls;
     double SecondsPending=0., VerticalMps=0.;
-    double WheelDegrees[4]{};
+    double WheelDegrees[4]{}, WheelDegreesPerSecond[4]{};
+    double LastLandingMps=0.;
+    FVector AirVelocityMps=FVector::ZeroVector;
     double FrontSteerDegrees[2]{};
-    bool bPreviousReverseKey=false, bGrounded=false;
+    bool bPreviousReverseKey=false, bGrounded=false, bFloorInitialized=false;
     FVector FloorUp=FVector::UpVector;
 
     struct FSupport { bool bFound=false; FVector Normal=FVector::UpVector; double CenterFloorZ=0.; };
