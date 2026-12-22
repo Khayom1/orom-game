@@ -1,0 +1,194 @@
+{
+  "projection": "EPSG:32642",
+  "bounds_wgs84": [
+    69.067,
+    37.212,
+    69.132,
+    37.265
+  ],
+  "origin_wgs84": [
+    69.0947128,
+    37.2422965
+  ],
+  "origin_utm42n_m": [
+    508400.358190162,
+    4121755.86120293,
+    368.2615618413422
+  ],
+  "road_centerlines": 271,
+  "joined_two_lane_design_ribbons": 249,
+  "bevel_fallback_way_count": 0,
+  "building_massings": 671,
+  "photo_verified_facades": 0,
+  "rejected_footprints": [],
+  "exterior_details": {
+    "decorated_mapped_buildings": 671,
+    "exterior_window_artwork": 11819,
+    "exterior_door_artwork": 671,
+    "roof_edge_treatments": 2735,
+    "exterior_window_recesses": 1342,
+    "frontage_focus_ways_named_osm": 3,
+    "frontage_plinth": 198,
+    "frontage_road_visible": 57,
+    "frontage_downpipe": 40,
+    "frontage_awning": 43,
+    "frontage_access_apron": 35,
+    "frontage_secondary_shade": 7,
+    "frontage_grille": 19,
+    "frontage_shop_style_inferred": 9
+  },
+  "rudaki_roof_typologies": {
+    "roof_vertices": 16380,
+    "roof_triangles": 12024,
+    "standing_seams": 2394,
+    "pitched_roofs": 72,
+    "roof_profile_gable": 45,
+    "roof_profile_hip": 27
+  },
+  "authored_road_markings": {
+    "designed_center_dashes": 4230,
+    "major_way_segments_annotated": 23,
+    "surveyed": false,
+    "authored_sidewalk_panels": 1492,
+    "arterial_ways_with_sidewalk_sections": 4,
+    "unverified_design": true,
+    "panj_walk_textured_slots": 3,
+    "panj_walk_meters_per_tile": 0.512,
+    "panj_walk_texture_px": 512,
+    "panj_walk_pbr_design_only": true
+  },
+  "mapped_poi": 9,
+  "generated_mesh_batches": 269,
+  "outputs": [
+    {
+      "file": "Panj_Terrain.glb",
+      "sha256": "a27a098e8652e3fb15dfc4eac99dcd8e6836dd5bb68266c031516a98a9aab95a"
+    },
+    {
+      "file": "Panj_Roads.glb",
+      "sha256": "a66fb72ce9fcb4af869a0544f7caf3c26f78124426cd646205f2f0035084d90e"
+    },
+    {
+      "file": "Panj_Buildings.glb",
+      "sha256": "93f0eebf981e76cedf07f6c0bc333d314c18d84f8cf40532683d595570de2505"
+    },
+    {
+      "file": "Panj_Exteriors.glb",
+      "sha256": "5385d0b0e441e9a14d26e77d0a68be91842bcaf24bf2f0954965ad1a535947d2"
+    },
+    {
+      "file": "Panj_Markings.glb",
+      "sha256": "8132b24703e6bb2970127c9b608b7c956d12ab282517c87bdf2d843d7a64f401"
+    },
+    {
+      "file": "Panj_Curbs.glb",
+      "sha256": "9600795a39348b6bc9db0818f8d28dd20b9d0df80dfdba10a42e260697113062"
+    },
+    {
+      "file": "Panj_Civic.glb",
+      "sha256": "2965cbdbce62c4d54bd0ce3b6c88e64b2de58a4c76c395cf11ea017ecf910fb3"
+    },
+    {
+      "file": "Panj_Rudaki_PublicRealm.glb",
+      "sha256": "b71013dec6cc3103812aed0b79cff14264a2553452cd7997d3581135d647b27e"
+    },
+    {
+      "file": "Panj_Rudaki_Courtyards.glb",
+      "sha256": "de469566c66483f803fd06f814029670c624469db4c18c67de2d870496105b7f"
+    },
+    {
+      "file": "Panj_Vegetation.glb",
+      "sha256": "65b26df9c5d87cbe4c09b84764b13b248373e9cbcf64ea7d47391fbd1c12b081"
+    }
+  ],
+  "warning": "Draft massing. Lanes, width, height, material and roof colors can be design assumptions; no verification of UE runtime.",
+  "art_directed_civic_sites": [
+    {
+      "id": "market",
+      "x_m": -28.185,
+      "y_m": -428.364,
+      "z_m": 0.1,
+      "clear_radius_m": 22.82,
+      "nearby_grade_delta_m": 0.238,
+      "yaw_deg": 122.88,
+      "status": "art-directed fictional placement; not a confirmed site"
+    },
+    {
+      "id": "school",
+      "x_m": -231.568,
+      "y_m": -258.524,
+      "z_m": -3.794,
+      "clear_radius_m": 20.196,
+      "nearby_grade_delta_m": 0.486,
+      "yaw_deg": 115.13,
+      "status": "art-directed fictional placement; not a confirmed site"
+    },
+    {
+      "id": "clinic",
+      "x_m": 451.23,
+      "y_m": -797.88,
+      "z_m": 3.922,
+      "clear_radius_m": 18.365,
+      "nearby_grade_delta_m": 0.318,
+      "yaw_deg": 51.72,
+      "status": "art-directed fictional placement; not a confirmed site"
+    },
+    {
+      "id": "central_hospital",
+      "x_m": 617.22,
+      "y_m": -1210.023,
+      "z_m": 3.579,
+      "clear_radius_m": 18.149,
+      "nearby_grade_delta_m": 0.43,
+      "yaw_deg": 13.29,
+      "status": "art-directed fictional placement; not a confirmed site"
+    }
+  ],
+  "rudaki_public_realm": {
+    "source_osm_way": 398042157,
+    "source_osm_way_version": 4,
+    "source_osm_segment_nodes": [
+      3807077361,
+      3808787967
+    ],
+    "source_update_note": "Only map location comes from OSM; authored design, not surveyed furniture or services.",
+    "designed_corridor_length_m": 111.0,
+    "source_segment_length_m": 157.80588069635243,
+    "poles": 5,
+    "spans": 4,
+    "trees": 2,
+    "dry_channels": 2,
+    "road_halfwidth_m": 3.4,
+    "reserved_walk_outer_from_center_m": 5.18,
+    "min_mesh_gap_from_designed_road_edge_m": 2.2099260674543744,
+    "min_mesh_gap_from_reserved_walk_m": 0.42992606745437456,
+    "approx_centerline_road_raycast_checks": 28,
+    "footprint_checks": 31,
+    "wire_min_modeled_terrain_clearance_m": 7.049687500000001,
+    "scene_meshes": 6,
+    "overlay_triangles": 15120,
+    "overlay_sha256": "b71013dec6cc3103812aed0b79cff14264a2553452cd7997d3581135d647b27e",
+    "camera_height_over_actual_walk_m": 1.62,
+    "model_evidence": "Blender only, not Unreal or Android"
+  },
+  "map_reference_in_art": "Mapped street axes and building footprints only; no mapped POI markers in saved art.",
+  "original_material_pass": {
+    "glass_roughness": {
+      "Bottle-grey shaded glazing": 0.135,
+      "Neutral warm shaded glazing": 0.175,
+      "Muted sky shaded glazing": 0.113,
+      "Curtain-backed shaded glazing": 0.235
+    },
+    "plaster_maps_px": 512
+  },
+  "original_street_detail": {
+    "Panj_Rudaki_Courtyards": {
+      "collection": "Rudaki original private frontage design",
+      "objects": 4
+    },
+    "Panj_Vegetation": {
+      "collection": "Panj_Vegetation_Design",
+      "objects": 24
+    }
+  }
+}

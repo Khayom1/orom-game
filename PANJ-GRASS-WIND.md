@@ -1,0 +1,21 @@
+# Панҷ · grass movement in Unreal 5.8
+
+This is native runtime/editor source for the independent Panj branch only. Six opaque, two-sided existing grass palette colors keep their original color and roughness. Ground, pavement, gravel, bark, trees, physics collision and resolution are unchanged. Animation is a bounded material vertex offset, not geometry respawn, a per-blade process, or a weather-toggle button. Atmospheric wind continuously varies by world location. During play only one walker and one vehicle can contribute actor effects. Actual position deltas drive their strength. The BMW's fast slipstream trails the travel direction, reaches the verge, and fades when the vehicle slows or leaves. A parked car, respawn or rendering hitch creates no artificial wake. Roots remain at exactly zero offset through TEXCOORD_1.U, and the absolute horizontal offset is capped at 12 cm. Fade is continuous at 50–72 m camera distance.
+
+## Integration (native editor still required)
+1. Copy the three `Source/PanjIndependent/PanjWind*` files in the existing native project module. Copy all three files in `tools/` next to the existing importer. Build the existing PanjIndependentEditor target for Unreal Engine 5.8.
+2. Replace only the independent project's `Panj_Vegetation.glb` stage with the author-approved masked export. Verify it with the included script. Commit its correct manifest checksum if this is published. The current verified geometry has 7 separate grass meshes, 42 grass primitives, 13,720 authored zero-root samples, and 6,860 full tips. Other vegetation keeps its original appearance and material.
+3. Import the independent Panj map and all vegetation as separate mesh nodes under `/Game/PanjIndependent/Meshes/Panj_Vegetation/`. Preserve both texture coordinate channels; disable Generate Lightmap UVs for vegetation when possible. Keep grass non-colliding. If native import mistakenly strips UV1 or combines the grass with trees, stop rather than applying the shader. Importer's exact foliage GLB and `PANJ_WIND_GLB` must refer to the same staged asset. If exported mesh assets use a different content directory, change only the script's base/destination contract.
+4. In the current Panj level, run `py "/absolute/project/tools/setup_panj_wind.py"` with `PANJ_WIND_GLB` set to the verified GLB. The script checks source UV, count, loaded mesh slots and path, disables generated LOD0 lightmap UVs to protect channel 1, writes the new grass materials to the map's Wind folder, places a single director, and saves the map. Console success is `PANJ_GRASS_WIND_SAVED`. If that folder already exists, use a clean test map/namespace instead of overwriting earlier work. After script, check native material shader compilation, LOD0 UV channel 1 (root-to-tip U), Mobile Vulkan Preview, and Play in Editor. Asset checkpointing and a clean project are recommended; unverified native Python API differences must be resolved on its installed build.
+5. The active local ACharacter and BMW pawn are recognized automatically. A custom non-Character walker can opt in via its 'PanjWindWalker' actor tag. A different vehicle can opt in with 'PanjWindVehicle' and the appropriate rig origin or assigned explicit source. An explicit director VehicleSource or WalkerSource supports observing an unpossessed moving actor as well. Existing Panj preview may contain only the BMW; spawn or add a real walking pawn before claiming walker integration. Current system is single-player/local, not continuously simulated for every AI.
+
+## Off-engine verification
+```sh
+c++ -std=c++17 -O2 -Wall -Wextra -Werror -pedantic -fsanitize=undefined \
+  tests/wind_test.cpp -ISource/PanjIndependent -Itools -o /tmp/panj-wind-test
+/tmp/panj-wind-test
+python3 tools/verify_panj_wind_glb.py /absolute/stage/Panj_Vegetation.glb
+python3 -m py_compile tools/setup_panj_wind.py
+```
+
+The standalone fixture compiles the exact scalar field shared with the Custom material node and the C++ motion-state logic. It is not an HLSL/Unreal shader compile, native gameplay, rendered mobile screenshot or FPS. UE-dependent interactions, skeletal walking controls, actual wind visibility, shader cost and Samsung Galaxy A35 performance remain unverified.

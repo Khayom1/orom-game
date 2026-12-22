@@ -66,3 +66,11 @@ street-furniture layer, authored frontage details, and varied roof forms on
 eligible nearby buildings. See [the implementation and mesh checks](Rudaki-111m.md)
 to regenerate the exact layer order. The committed Blender scene is a work in
 progress, not a playable Unreal build or a device FPS result.
+
+## Original Panj artwork and grass motion
+
+The latest reviewed Blender street scene adds original plants, masonry courtyards
+and material work over the mapped town layout. See [artwork, scene and layer setup](Panj-original-streetscape.md).
+The optional [grass breeze and close-motion runtime source](PANJ-GRASS-WIND.md)
+has standalone checks, not an Unreal or Android test. Native render-resolution
+configuration remains at 100%.

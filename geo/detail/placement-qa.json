@@ -1,0 +1,216 @@
+{
+  "Panj_Rudaki_Courtyards": {
+    "collection": "Rudaki original private frontage design",
+    "objects": 4,
+    "mesh_report": {
+      "source_blend_sha256": "b749cd645d1b6022fd51ab6a43f9490b45ec3f5b995a79bb6d3eec77ddd63232",
+      "building_map_anchors": [
+        377505605,
+        377507105,
+        377507113,
+        377507159,
+        377507149,
+        377507202
+      ],
+      "surveyed_yards": false,
+      "source_osm_way": 398042157,
+      "station_coverage_m": [
+        20,
+        132
+      ],
+      "output_free_walk_width_to_nearest_authored_yard_m": 0.3000000000000007,
+      "rays_actual_road_walk_and_buildings": 2479,
+      "accepted_footprints": 65,
+      "preflight_rejections": [],
+      "planned_exterior_yards": [
+        {
+          "name": "North limewashed forecourt",
+          "anchor_osm": 377505605,
+          "station": 54.7,
+          "gate_clear_m": 3.56,
+          "paved_entry": true,
+          "both_boundary_wings": true,
+          "door_leaves_both": true
+        },
+        {
+          "name": "Near stepped fired-brick yard",
+          "anchor_osm": 377507105,
+          "station": 27.3,
+          "gate_clear_m": 3.45,
+          "paved_entry": true,
+          "both_boundary_wings": true,
+          "door_leaves_both": true
+        },
+        {
+          "name": "South split-stone foot gate",
+          "anchor_osm": 377507113,
+          "station": 43.4,
+          "gate_clear_m": 1.54,
+          "paved_entry": true,
+          "both_boundary_wings": true,
+          "door_leaves_both": true
+        },
+        {
+          "name": "South chevron steel entrance",
+          "anchor_osm": 377507159,
+          "station": 68.2,
+          "gate_clear_m": 3.42,
+          "paved_entry": true,
+          "both_boundary_wings": true,
+          "door_leaves_both": true
+        },
+        {
+          "name": "Far ochre court and step path",
+          "anchor_osm": 377507149,
+          "station": 92.3,
+          "gate_clear_m": 3.62,
+          "paved_entry": true,
+          "both_boundary_wings": true,
+          "door_leaves_both": true
+        },
+        {
+          "name": "Setback low stone pedestrian court",
+          "anchor_osm": 377507202,
+          "station": 106.5,
+          "gate_clear_m": 1.63,
+          "paved_entry": true,
+          "both_boundary_wings": true,
+          "door_leaves_both": true
+        }
+      ],
+      "counts": {
+        "walls": 12,
+        "end_returns": 8,
+        "posts": 24,
+        "open_gate_pairs": 6,
+        "vehicle_track_approaches": 4,
+        "pedestrian_paver_approaches": 2,
+        "small_fittings": 39
+      },
+      "triangles": 37806,
+      "objects": 4,
+      "quality_status": "Blender artwork only. UE collision, FPS, APK not verified. No door interiors; gateways static open.",
+      "mesh_batches": [
+        {
+          "name": "RudakiCourts_MortaredYardScreen",
+          "vertices": 13728,
+          "faces": 8050
+        },
+        {
+          "name": "RudakiCourts_SteppedStonework",
+          "vertices": 5848,
+          "faces": 4750
+        },
+        {
+          "name": "RudakiCourts_CraftedOpenGate",
+          "vertices": 3840,
+          "faces": 2544
+        },
+        {
+          "name": "RudakiCourts_WheelTracks_and_Pavers",
+          "vertices": 2012,
+          "faces": 503
+        }
+      ],
+      "overlay_sha256": "de469566c66483f803fd06f814029670c624469db4c18c67de2d870496105b7f",
+      "output_blend_sha256": "b40e1b31de0908f93030623140897712ca5266949b3893b9b41200b45a3f4e30"
+    }
+  },
+  "Panj_Vegetation": {
+    "collection": "Panj_Vegetation_Design",
+    "objects": 24,
+    "mesh_report": {
+      "original_asset": "Original modeled variation; no surveyed plan or plant species claim",
+      "source_sha256": "e9f0843e9f33a60f5a4a2d613bff46e7889f5325509bf24788f638eaf34b873e",
+      "counts": {
+        "tall": 134,
+        "blades": 6860,
+        "short": 418,
+        "stones_and_litter": 202,
+        "trees": 10,
+        "low_scrub": 69
+      },
+      "mapped_road_reports": [
+        {
+          "osm_way": 398042157,
+          "part_index": 2,
+          "authored_span_m": 111.0,
+          "pieces": {
+            "tall": 101,
+            "blades": 5227,
+            "short": 319,
+            "stones_and_litter": 127,
+            "trees": 3,
+            "low_scrub": 69
+          }
+        },
+        {
+          "osm_way": 666740679,
+          "part_index": 4,
+          "authored_span_m": 64.41,
+          "pieces": {
+            "tall": 21,
+            "blades": 954,
+            "short": 55,
+            "stones_and_litter": 44,
+            "trees": 4
+          }
+        },
+        {
+          "osm_way": 377422971,
+          "part_index": 47,
+          "authored_span_m": 48.56,
+          "pieces": {
+            "tall": 12,
+            "blades": 679,
+            "short": 44,
+            "stones_and_litter": 31,
+            "trees": 3
+          }
+        }
+      ],
+      "foreground_patches": [
+        {
+          "index": 0,
+          "station_center_m": 32.4,
+          "offset_center_m": 6.92,
+          "length_cap_m": 6.2,
+          "species_note": "mixed original stylized low verge herb forms, not a botanical survey",
+          "pieces": {
+            "tall": 3,
+            "blades": 143,
+            "short": 9,
+            "low_scrub": 36
+          }
+        },
+        {
+          "index": 1,
+          "station_center_m": 54.6,
+          "offset_center_m": -7.58,
+          "length_cap_m": 7.8,
+          "species_note": "mixed original stylized low verge herb forms, not a botanical survey",
+          "pieces": {
+            "tall": 2,
+            "blades": 110,
+            "short": 7,
+            "low_scrub": 33
+          }
+        }
+      ],
+      "base_render_configuration_unchanged": true,
+      "accepted_clearance_envelopes": 833,
+      "min_envelope_gap_from_design_road_m": 2.090092729209174,
+      "min_envelope_gap_from_mapped_buildings_m": 0.983476120177802,
+      "min_envelope_gap_from_estimated_facade_access_m": 1.177640054521713,
+      "actual_road_curb_and_civic_rays_per_accepted_envelope": 9,
+      "protected_collections": [
+        "Rudaki original private frontage design"
+      ],
+      "forecourt_rejections": 76,
+      "mesh_batches": 24,
+      "triangles": 93710,
+      "overlay_sha256": "65b26df9c5d87cbe4c09b84764b13b248373e9cbcf64ea7d47391fbd1c12b081",
+      "glb_bytes": 4385556
+    }
+  }
+}
