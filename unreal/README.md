@@ -1,17 +1,27 @@
-# OROM Panj preview · Unreal Engine 5.9
+# OROM Panj visual slice · Unreal Engine 5.9
 
-This is the separate Unreal Android evaluation project. The playable Godot Code33 stays on `main`. This scaffold has no Unreal level or playable APK yet.
+The build script targets a native editor map of the original Code33 market block: market with near/far geometry, the Panj enamel sign, school, police reception, hospital, pharmacy, grocer, civic bypass lanes, and the last 80 m of the approach. There are two street-level cameras and warm afternoon lighting. This is not a replacement for the playable Godot game on `main` or a whole-city port.
 
-## Use the exact source assets
+## Stage exact Code33 assets
 
-From the repository root:
+From this repository root with Godot 4.6.3 and Python 3 with Pillow installed:
 
 ```bash
-python3 unreal/stage_slice.py /tmp/orom-panj-unreal-assets
+export OROM_PANJ_STAGE="/tmp/orom-panj-ue59"
+python3 unreal/stage_slice.py "$OROM_PANJ_STAGE"
+python3 unreal/stage_runtime_panj.py "$OROM_PANJ_STAGE"
+godot --headless --path "$PWD" --script "$PWD/unreal/export_civic.gd" -- "$OROM_PANJ_STAGE"
+python3 unreal/prepare_editor_assets.py "$OROM_PANJ_STAGE"
+python3 -m unittest discover -s unreal -p test_panj_axes.py
 ```
 
-Open `OROMPanjPreview.uproject` in Unreal 5.9, create a level, import the near bazaar GLB with Interchange, and retain the far GLB as the LOD candidate. `panj_approach.json` contains the last 80 m of the existing route in centimeters, rebased to the end of the route. It is placement data, not a collision mesh. Keep the attribution manifest with the imported assets.
+Start Godot from a prepared Code33 checkout with imported assets available. On a fresh checkout import the Godot project and resolve missing imported assets first. `probe_panj.gd` captures the source layout from the mounted Godot district. The included `panj_code33_layout.json` records that snapshot, including the short terminal apron. The staging script checks the source hashes before applying it. Core PNG textures retain the decoded WebP texels and mesh buffers; the original project assets and attribution are unchanged. Do not publish any staged run directory as a world map or release.
 
-Start with Mobile Forward without desktop Lumen. Build the original road crossing, collisions, one drivable vehicle and pedestrian movement first. Per-engine systems still need to be implemented, not imported: traffic, taxis, residents, physics, touch HUD, saves, phone and multiplayer. No licenses are changed by this branch.
+## Open and capture in Unreal
 
-Run the same scene on the Galaxy A35 5G, at full native resolution, for at least 10 minutes. Compare image quality, stable frame time/FPS, heat and memory with Godot; the port is not a replacement until it passes. The staging script is checked independently; Unreal Editor import, Android build and device performance are not yet verified.
+1. Launch Unreal Editor 5.9 with the same `OROM_PANJ_STAGE` environment variable and open `unreal/OROMPanjPreview.uproject`. Save unrelated work first. The script requires an unused preview content directory; for a new attempt set `OROM_PREVIEW_ID=PanjPreviewV2` (or another new ID).
+2. In the Output Log run `py "<absolute-path>/unreal/build_panj.py"`. It creates `/Game/OROM/PanjPreviewV1/Maps/Panj` by default. Confirm the map has the correct Panj sign, the market gate faces the civic approach, and both cameras are visible in the Outliner.
+3. Select Android Vulkan preview for a mobile-target frame. Wait for shaders and textures, pilot `Panj_Market_Street` and then `Panj_Market_Stalls`, and use High Resolution Screenshot from the viewport. Take separate pictures at native resolution before making visual/performance comparisons.
+4. Mobile Forward is the project baseline. The display and A35 performance must still be validated with a real cooked Android build; preview screenshots cannot establish FPS, heating or battery use.
+
+Verified outside Unreal: mounted source placement in Godot, GLB geometry and embedded textures, and coordinate-conversion tests. Unreal import, saved level, screenshots, Android packaging, and gameplay parity have not been verified. This visual slice does not implement taxi, NPC, multiplayer, traversal or vehicle simulation.

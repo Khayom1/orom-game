@@ -2,3 +2,5 @@ Binaries/
 DerivedDataCache/
 Intermediate/
 Saved/
+__pycache__/
+Content/OROM/PanjPreview*/
