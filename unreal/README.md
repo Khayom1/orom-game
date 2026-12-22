@@ -56,3 +56,37 @@ clinic. The two neighborhoods are **not yet joined by a traversable corridor**
 in Unreal. Inspect `Yozgand_Mosque_View` separately. This package omits
 Dehbaland/traffic/NPCs entirely. Run `OROM_BUILD_PANJ_ONLY=1` explicitly for a
 single-settlement preview. No Unreal runtime or mobile FPS validation yet.
+
+## First playable path (5.8)
+This branch now includes a native Unreal C++ module for a first-person visitor
+walking through Panj. The default Panj level is generated, not checked in; begin
+with the exact two-settlement stage above. The sole BMW is a parked prop; no
+NPC, other car, Dehbaland, journey to Yozgand or Android performance result.
+
+1. Compile the OROMPanjPreviewEditor target in an Unreal Engine 5.8 installation.
+   The editor must be able to load the new project module.
+2. Use the reviewed source archive preparation below and verify all staged inputs:
+   `python3 unreal/verify_ue58_stage.py "$OROM_PANJ_STAGE"`.
+3. With `OROM_INCLUDE_BMW=1`, leave `OROM_PREVIEW_ID` unset for the first build.
+   The default map and cook settings use `PanjPreviewV1`. Open the editor and
+   execute the Python builder. Verify `OROM_PANJ_NATIVE_MAP_SAVED` and the saved
+   native map before attempting Play or cooking.
+4. Play Standalone: WASD + mouse, Space to jump; on Android use the two
+   built-in touch sticks for movement/look. Verify the log line
+   `OROM_UE58_WALKER_READY ... spawn_ground=1`, walking through a market aisle,
+   ground contact, and menu-free fixed daylight before an APK.
+5. This environment did not contain Unreal Editor or a compatible Vulkan
+   driver. These steps are a runtime acceptance gate that has not run here.
+
+### Reviewed BMW source archive
+The owner-supplied archive is not mirrored in this public repository. To
+reproduce the verified conversion from its unchanged local copy:
+```bash
+blender -b --factory-startup --disable-autoexec --python-exit-code 3 \
+  --python unreal/vehicles/prepare_bmw_obj.py -- \
+  /path/to/bmw-m5-cs-f90.zip "$OROM_PANJ_STAGE/interchange"
+```
+The output is a single GLB and attribution sidecar. The public source listing
+and model credit are retained in the sidecar. The rebuilt model sticks to the
+surface measured at local `(12.0, 0.015, 17.0)` in Panj; this was checked in
+the source geometry, not Unreal.

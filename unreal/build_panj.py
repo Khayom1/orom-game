@@ -71,24 +71,38 @@ def main():
         actor=act.spawn_actor_from_class(cls,V(location),rotation_ if rotation_ is not None else R())
         if not actor:raise RuntimeError('Failed to spawn '+label)
         actor.set_actor_label(label);actors.append(actor);return actor
-    def mesh(label,m,loc,ang,*,shadow=True):
+    def mesh(label,m,loc,ang,*,shadow=True,collides=True):
+        # Walkable objects need triangle collision, not an import-generated
+        # convex box: the road and market lanes/aisles remain open to the pawn.
+        if collides:
+            body=m.get_editor_property('body_setup')
+            if not body:
+                stat.add_simple_collisions(m,u.ScriptingCollisionShapeType.BOX)
+                body=m.get_editor_property('body_setup')
+            if not body:raise RuntimeError('Missing collision mesh data for '+label)
+            body.set_editor_property('collision_trace_flag',u.CollisionTraceFlag.CTF_USE_COMPLEX_AS_SIMPLE)
+            if not assets.save_loaded_asset(m,False):raise RuntimeError('Could not save collision for '+label)
         actor=spawn(u.StaticMeshActor,label,loc,rotation(ang))
-        if not actor.static_mesh_component.set_static_mesh(m):raise RuntimeError('Could not set '+label)
-        if not shadow:
-            actor.static_mesh_component.set_cast_shadow(False)
+        c=actor.static_mesh_component
+        if not c.set_static_mesh(m):raise RuntimeError('Could not set '+label)
+        if collides:
+            c.set_collision_profile_name('BlockAll')
+        else:
+            c.set_collision_enabled(u.CollisionEnabled.NO_COLLISION)
+        if not shadow:c.set_cast_shadow(False)
         return actor
     mesh('Panj_Bazaar',near,center,yaw)
     mesh('Panj_Route_Approach',road,(0,0,0),0,shadow=False)
     if bmw is not None:
         # One parked presentation actor at the edge of the market approach, off the central pedestrian axis.
-        mesh('Panj_Only_BMW_M5_CS',bmw,landmark(center,(10.5,0.14,16.8),yaw),yaw-86.)
+        mesh('Panj_Only_BMW_M5_CS',bmw,landmark(center,(12.0,0.015,17.0),yaw),yaw)
     for row,src in refs:
         loc=landmark(center,row['offset_east_up_south_m'],yaw)
         # Positive Godot yaw rotates -Z toward -X; UE positive yaw rotates forward toward +Y.
         # Keep shadows on buildings, stalls and awnings. Road and flat ground only
         # receive shadows; the decorative enamel was explicitly non-casting in Code33.
         mesh('Panj_'+row['id'],src,loc,yaw-row['yaw_godot_deg'],
-             shadow=row['id'] not in {'enamel','surface'})
+             shadow=row['id'] not in {'enamel','surface'}, collides=row['id']!='enamel')
     if include_yozgand:
         actors_yz=assemble_yozgand(yz_stage,import_mesh,mesh)
         if not actors_yz:raise RuntimeError('Empty Yozgand scene')
