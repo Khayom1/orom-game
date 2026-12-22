@@ -55,16 +55,21 @@ def main():
         actor=act.spawn_actor_from_class(cls,V(location),rotation_ if rotation_ is not None else R())
         if not actor:raise RuntimeError('Failed to spawn '+label)
         actor.set_actor_label(label);actors.append(actor);return actor
-    def mesh(label,m,loc,ang):
+    def mesh(label,m,loc,ang,*,shadow=True):
         actor=spawn(u.StaticMeshActor,label,loc,rotation(ang))
         if not actor.static_mesh_component.set_static_mesh(m):raise RuntimeError('Could not set '+label)
+        if not shadow:
+            actor.static_mesh_component.set_cast_shadow(False)
         return actor
     mesh('Panj_Bazaar',near,center,yaw)
-    mesh('Panj_Route_Approach',road,(0,0,0),0)
+    mesh('Panj_Route_Approach',road,(0,0,0),0,shadow=False)
     for row,src in refs:
         loc=landmark(center,row['offset_east_up_south_m'],yaw)
         # Positive Godot yaw rotates -Z toward -X; UE positive yaw rotates forward toward +Y.
-        mesh('Panj_'+row['id'],src,loc,yaw-row['yaw_godot_deg'])
+        # Keep shadows on buildings, stalls and awnings. Road and flat ground only
+        # receive shadows; the decorative enamel was explicitly non-casting in Code33.
+        mesh('Panj_'+row['id'],src,loc,yaw-row['yaw_godot_deg'],
+             shadow=row['id'] not in {'enamel','surface'})
     sun=spawn(u.DirectionalLight,'Panj_Afternoon_Sun',(0,0,3000),R(-39,yaw+41))
     comp=sun.get_component_by_class(u.DirectionalLightComponent);comp.set_mobility(u.ComponentMobility.MOVABLE)
     comp.set_editor_property('atmosphere_sun_light',True)

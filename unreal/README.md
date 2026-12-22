@@ -25,3 +25,11 @@ Start Godot from a prepared Code33 checkout with imported assets available. On a
 4. Mobile Forward is the project baseline. The display and A35 performance must still be validated with a real cooked Android build; preview screenshots cannot establish FPS, heating or battery use.
 
 Verified outside Unreal: mounted source placement in Godot, GLB geometry and embedded textures, and coordinate-conversion tests. Unreal import, saved level, screenshots, Android packaging, and gameplay parity have not been verified. This visual slice does not implement taxi, NPC, multiplayer, traversal or vehicle simulation.
+
+## Galaxy A35 build profile
+
+The Android preview branch now includes a single high-quality Vulkan Mobile Forward profile
+for the SM-A356 family with Android native surface sizing, no dynamic resolution, and 2× MSAA.
+There is no player-facing quality selector in this Unreal slice. Use the
+[physical-device acceptance check](qa/README-A35.md) before reporting 30+ FPS.
+The Godot game on `main` is unchanged.
