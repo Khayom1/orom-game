@@ -22,6 +22,18 @@ var clock:RefCounted
 var parent_road:Node
 var registry:Dictionary={}
 var live:Dictionary={}
+# Index the new household tracks once, not all 196 legs per admission scan.
+const CELL_M:=192.
+var _house_cells:Dictionary={}
+var _commuter_ids:Array[int]=[]
+func _cell(p:Vector2)->Vector2i:return Vector2i(floori(p.x/CELL_M),floori(p.y/CELL_M))
+func _index_leg(id:int,bounds:Rect2)->void:
+ var region:=bounds.grow(Sight.FORWARD_IN);var a:=_cell(region.position);var b:=_cell(region.end)
+ for x in range(a.x,b.x+1):
+  for y in range(a.y,b.y+1):
+   var k:=Vector2i(x,y)
+   if not _house_cells.has(k):_house_cells[k]=[]
+   _house_cells[k].append(id)
 var _timeline:Dictionary={}
 var _owner_delays:Dictionary={}
 var _owner_finished:Dictionary={}
@@ -47,7 +59,7 @@ func _advance_registry()->void:
  if track.limit_m>60.:
   var id:=1000000+_build
   var item:={"zone":row.zone,"track":track,"loop":row.loop,"roads":row.roads,"primary":id}
-  registry[id]=item
+  registry[id]=item;_commuter_ids.append(id)
   # Inactive intervals at depots, not randomly regenerated positions.
   var phase:=fposmod(float((_build+3)*173),track.limit_m)
   _timeline[id]={"anchor":0.,"s":phase}
@@ -56,14 +68,14 @@ func _advance_registry()->void:
   if track.limit_m>=SECOND_MIN_M:
    var extra:=id+SECOND_ID_DELTA
    var period:float=track.seconds+(0. if track.loop else 30.+float(id%23))
-   registry[extra]=item
+   registry[extra]=item;_commuter_ids.append(extra)
    _timeline[extra]={"anchor":0.,"s":phase+.5*period*track.cruise}
- # Reuse the exact supported one-way lane in each direction. Only two short
- # routed household errands, under the ordinary 2-car village/1-near budgets.
+ # Both directions use their actual mapped street. No new active-car budget.
  for leg:Dictionary in Owners.entries(_build,row):
   var journey:=Track.new();journey.setup(world,leg)
   var oid:int=leg.id
-  registry[oid]={"zone":row.zone,"track":journey,"loop":false,"roads":row.roads,"primary":oid,"owner":leg.owner,"departure":leg.departure,"returning":leg.returning}
+  _index_leg(oid,journey.bounds)
+  registry[oid]={"zone":leg.zone,"track":journey,"loop":false,"roads":leg.roads,"primary":oid,"owner":leg.owner,"departure":leg.departure,"returning":leg.returning}
  _build+=1
 func _virtual(id:int,at:float)->float:
  var item:Dictionary=registry[id];var t:RefCounted=item.track;var row:Dictionary
@@ -128,7 +140,8 @@ func _refresh()->void:
  if live.size()>=PANJ_DAY_CAP:return
  var night:bool=fposmod(now(),DAY)<330. or fposmod(now(),DAY)>1250.
  var choices:Array=[]
- for id:int in registry:
+ var region_ids:Array=_commuter_ids.duplicate();region_ids.append_array(_house_cells.get(_cell(here),[]))
+ for id:int in region_ids:
   if live.has(id):continue
   var item:Dictionary=registry[id];var t:RefCounted=item.track
   if not t.bounds.grow(Sight.FORWARD_IN).has_point(here):continue
@@ -158,6 +171,8 @@ func _refresh()->void:
   var civil:=parent_road.get_node_or_null("SchoolMarketTaxis")
   if own.is_empty():spec.driver_id="local_commuter_"+str(id)
   elif not is_instance_valid(civil) or not is_instance_valid(civil.d) or not civil._ensure_lease(own):continue
+  if not own.is_empty() and civil.d.home_life.by_resident.has(own):
+   spec.household_driver=civil.d.home_life.person(civil.d.home_life.by_resident[own])
   var car:=Car.new()
   var row:={"id":id,"direction":0,"station":candidate[2],"depart":floori(now()-candidate[2]/t.cruise)}
   if car.mount(self,row,t,spec):

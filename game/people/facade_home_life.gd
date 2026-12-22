@@ -1,6 +1,7 @@
 extends RefCounted
 ## Gameplay households, NOT survey addresses. Small records are always present;
 ## a street body is paid for only where a current, purposeful trip is visible.
+const Cars:=preload("res://game/people/private_car_owners.gd")
 const Homes:=preload("res://game/people/facade_homes.json")
 const Actor:=preload("res://game/people/district_actor.gd")
 const MAX_ACTIVE:=3
@@ -107,6 +108,13 @@ func timing(h:Dictionary,stamp:int)->Vector3i:
 	var duration:=maxi(8,ceili(float(legs[h.id])/(.81 if s%14==0 else 1.11))+2)
 	var pause:=30+posmod(s,49)
 	var depart:=430+posmod(s*3+day*11,maxi(1,1130-430-2*duration-pause))
+	# Do not send an owner on a separate walk while their car is out.
+	if Cars.FACADE.data.has(h.resident_id):
+		var car:Dictionary=Cars.FACADE.data[h.resident_id]
+		var earliest:=360;var latest:=floori(car.start)-2*duration-pause-7
+		if car.start<700:
+			earliest=ceili(car.finish)+8;latest=1325-2*duration-pause
+		depart=earliest+posmod(s+day*11,maxi(1,latest-earliest+1))
 	return Vector3i(depart,duration,depart+duration+pause)
 func _update_zone(pos:Vector3)->void:
 	var cell:=_cell(pos)
@@ -295,7 +303,7 @@ func tick(d:Node3D,stamp:int,dt:float)->void:
 	var ids:=nearby.keys()
 	for step in ids.size():
 		var i:=posmod(step+branches,ids.size());var h:Dictionary=homes[ids[i]];var id:String=h.resident_id
-		if live.has(id) or int(h.visit_day)!=posmod(floori(float(stamp)/1440.),2):continue
+		if live.has(id) or d.taxi_claims.has(id) or not Cars.scheduled_duty(id,stamp).is_empty() or int(h.visit_day)!=posmod(floori(float(stamp)/1440.),2):continue
 		var t:=timing(h,stamp);var m:=posmod(stamp,1440);var ret:=m>=t.z
 		var age:=m-(t.z if ret else t.x)
 		if age<0 or age>=t.y-1:continue

@@ -3,6 +3,7 @@ extends RefCounted
 ## multiplayer Node3D, and never creates an AI, RPC, seat or collision object.
 const RoadVehicles:=preload("road_vehicle_catalog.gd")
 const Retire:=preload("transit_visual_retire.gd")
+const Seat:=preload("res://game/people/seated_near.gd")
 const Driver := preload("res://game/character_visual.gd")
 const GROUND_MESH := preload("res://game/yozgand/panj_service_contact.tres")
 const ROLL_RADIUS := .301
@@ -70,7 +71,15 @@ func set_detail(want_near:bool)->bool:
 			var part:=shell.find_child(label,true,false) as Node3D
 			if is_instance_valid(part):_wheels.append(part);_wheel_bases.append(part.basis)
 		_roll(0.,_steer)
-		if not is_instance_valid(driver):
+		if not is_instance_valid(driver) and spec.has("household_driver"):
+			var resident:Dictionary=spec.household_driver
+			var rig:=load("res://game/people/rigs/"+String(resident.art)+"_LOD1.scn") as PackedScene
+			if rig:
+				driver=Seat.new();body.add_child(driver);driver.setup(resident,rig,false)
+				driver.position=Vector3(-.341,.45,-.38) if model=="toyota_corolla_s_2012" else Vector3(-.36,.422,-.43)
+				if spec.has("traffic_profile"):driver.position=RoadVehicles.vector(spec.traffic_profile.driver_base)+Vector3.UP*.46
+				driver.rotation.y=PI;driver.set_meta(&"actor_id",resident.id);driver.set_process(false)
+		elif not is_instance_valid(driver):
 			driver=Driver.new();driver.name="ServiceDriver";driver.model_index=int(spec.driver_model)
 			driver.position=(Vector3(-.341,.505,.082) if model=="toyota_corolla_s_2012" else Vector3(-.36,.446,.005))+Vector3(0,-.51,-.46)
 			if dedicated:driver.position=Vector3(-.36,.203,-.34)
