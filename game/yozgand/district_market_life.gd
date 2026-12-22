@@ -265,9 +265,14 @@ func _physics_process(delta: float) -> void:
 				body.set_physics_process(true)
 				continue
 		if is_instance_valid(body) and dist > OUT_RANGE * OUT_RANGE:
-			workers.erase(role)
-			body.queue_free()
-			continue
+			# Healthcare and other workers can be away from their post.
+			# Keep the actual body near the player or in the same bounded
+			# visible band used by shoppers; don't cull by the post alone.
+			var actor_dist := player.global_position.distance_squared_to(body.global_position)
+			if actor_dist > OUT_RANGE * OUT_RANGE and (actor_dist > 80.0*80.0 or not _watched(body.global_position)):
+				workers.erase(role)
+				body.queue_free()
+				continue
 		var duty: StringName = state[role]
 		var target: Vector3 = pts[Day.post(state, role)]
 		if role == Day.BUS_DISPATCHER and duty == &"taxi_shift":
