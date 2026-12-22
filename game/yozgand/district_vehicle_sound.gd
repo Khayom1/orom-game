@@ -109,7 +109,8 @@ func _notification(what:int)->void:
 func _stop_all()->void:
 	for p:AudioStreamPlayer3D in _players.values():p.stop()
 	for p:AudioStreamPlayer3D in _fx:p.stop()
-	_engine_live=false
+	# Muting playback (including focus loss) is not an ignition event.
+	# Keep the last running state so resume restores only the loops.
 
 func _exit_tree()->void:
 	_stop_all()
