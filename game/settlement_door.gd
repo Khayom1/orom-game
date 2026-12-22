@@ -1,8 +1,5 @@
 extends "res://game/sliding_door.gd"
-## The same working sliding leaf, with correctly rotated reach and safety volume.
-
-func interaction_point() -> Vector3:
-	return to_global(Vector3(side * width * (fraction - 0.35), 1.13, 0))
+## The shared sliding leaf with a rotated passage safety volume.
 
 func _passage_busy() -> bool:
 	var query := PhysicsShapeQueryParameters3D.new()

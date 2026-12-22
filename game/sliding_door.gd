@@ -37,8 +37,12 @@ func setup(span: float, slide_side: float, trim: Color) -> void:
 	art.finish(leaf,"Лавҳаи дар",48.0)
 	set_physics_process(false)
 
+func _leaf_travel() -> float:
+	return side * width * smoothstep(0.0,1.0,fraction)
+
 func interaction_point() -> Vector3:
-	return global_position + Vector3(side * width * (fraction - 0.35), 1.13, 0)
+	# Keep the hand target on the leaf through its eased travel and rotation.
+	return to_global(Vector3(_leaf_travel() - side * width * 0.35, 1.13, 0))
 
 func action_for(_player: CharacterBody3D) -> StringName:
 	return &"door_close" if is_open else &"door_open"
@@ -81,5 +85,5 @@ func _physics_process(delta: float) -> void:
 	elif fraction > 0.0 and _passage_busy():
 		_set_open(true,1.2)
 	fraction = move_toward(fraction, 1.0 if is_open else 0.0, delta * 1.65)
-	leaf.position.x = side * width * smoothstep(0.0,1.0,fraction)
+	leaf.position.x = _leaf_travel()
 	if not is_open and fraction == 0.0: set_physics_process(false)
