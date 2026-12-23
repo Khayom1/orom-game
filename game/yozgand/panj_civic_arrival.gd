@@ -319,11 +319,30 @@ func _filter_near_model(model: Node) -> void:
 		if mesh.mesh == null: continue
 		for k in mesh.mesh.get_surface_count():
 			var authored := mesh.get_active_material(k) as StandardMaterial3D
-			if authored == null or authored.albedo_texture == null: continue
-			if authored.texture_filter != BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS: continue
+			if authored == null: continue
+			var label:=authored.resource_name
+			# Only explicit native exterior groups qualify, never mixed atlas
+			# surfaces, classroom furniture or an arbitrary similarly named material.
+			var outside:=label.begins_with("OROM.") and ".EXT." in label
+			var glass:=((outside and label.ends_with(".Glazing")) or label=="Smoky blue window") and authored.transparency!=BaseMaterial3D.TRANSPARENCY_DISABLED
+			var atlas:=authored.albedo_texture!=null and authored.texture_filter==BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+			if not (atlas or glass or outside): continue
 			if not civic_filtered.has(authored):
 				var finish := authored.duplicate() as StandardMaterial3D
-				finish.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+				if atlas:finish.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+				# Preserve authored normals/roughness/metal maps, emission, opacity
+				# and all lights. Strengthen only actual exterior millwork/mineral relief.
+				if outside and finish.normal_enabled and finish.normal_texture!=null:
+					if label.ends_with(".Weathered_render") or label.ends_with(".Mineral"):
+						finish.normal_scale=clampf(finish.normal_scale*1.14,0.0,1.30)
+					elif label.ends_with(".Joinery") or label.ends_with(".Folded_metal"):
+						finish.normal_scale=clampf(finish.normal_scale*1.09,0.0,1.25)
+				if glass:
+					# Dielectric glazing reflects real lighting without adding a
+					# reflection probe, alpha layer, or another draw call.
+					finish.metallic=0.
+					finish.metallic_specular=.5
+					finish.roughness=clampf(authored.roughness*.78,.095,.205)
 				civic_filtered[authored] = finish
 			mesh.set_surface_override_material(k, civic_filtered[authored])
 

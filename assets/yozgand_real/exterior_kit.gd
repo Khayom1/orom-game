@@ -53,6 +53,8 @@ var _surfs: Array
 var _slot := 0
 var _art_profile := 0.
 var _ultra_frontages := false
+# Per-building, only the authored Panj mapped quarter and lower lane.
+var _panj_architecture := false
 var _solid := false
 var _phys := PackedVector3Array()
 var _yard_options := {}
@@ -144,6 +146,23 @@ func _top(planes:Array,p:Vector2,slope:float)->float:
 	for f in planes: h=minf(h,_value(f,p))
 	return maxf(0,h)*slope
 
+# Narrow sash strips end in the adjoining head/jamb/mullion. Keep the
+# three actually visible faces; their two buried end caps and back cannot be
+# seen from any exterior angle. This is not distance based quality scaling.
+func _panj_sash_rail(center:Vector3,t:Vector3,n:Vector3,w:float,h:float,col:Color)->void:
+	var a=center-t*w*.5-Vector3.UP*h*.5+n*.012
+	var b=center+t*w*.5-Vector3.UP*h*.5+n*.012
+	var c=center+t*w*.5+Vector3.UP*h*.5+n*.012
+	var d=center-t*w*.5+Vector3.UP*h*.5+n*.012
+	var back=n*.024
+	_quad(a,b,c,d,n,col,4.)
+	if h>w:
+		_quad(a-back,a,d,d-back,-t,col.darkened(.10),4.)
+		_quad(b,b-back,c-back,c,t,col.darkened(.07),4.)
+	else:
+		_quad(d,c,c-back,d-back,Vector3.UP,col.lightened(.05),4.)
+		_quad(b,a,a-back,b-back,Vector3.DOWN,col.darkened(.13),4.)
+
 # Applied lime render, chamfered returns and single opaque sash backing keep envelopes sealed.
 # Four strips have actual depth; no overlapping full-size plates or transparent materials.
 func _window(base:Vector3,t:Vector3,n:Vector3,w:float,h:float,paint:Color,shutters:bool,subtle:bool=false):
@@ -172,18 +191,32 @@ func _window(base:Vector3,t:Vector3,n:Vector3,w:float,h:float,paint:Color,shutte
 	# shallow view-ray offset behind each sash without a transparent second pane.
 	# Wide living-room sashes / covered bays and small yard-facing privacy lights
 	# are not dressed alike. These are art classes, not observations of residents.
-	if _ultra_frontages:
+	if _ultra_frontages or _panj_architecture:
 		var motif:=2 if subtle and w<.86 else (1 if shutters else (int(floor(sty))%3))
 		var reversed:=t.cross(u).dot(n)<0.
 		glass_type=16.+float(motif)+(.25 if reversed else 0.)
-		_stats.ultra_window_panes+=1
+		if _ultra_frontages:_stats.ultra_window_panes+=1
+		if _panj_architecture:_stats.panj_fitted_windows+=1
 	_quad(A,B,C,D,n,glass,glass_type,Vector2.ZERO,Vector2.ONE)
-	# Front rails and central glazing bars, including the narrow top ventilator.
+	# Panj sashes are physical extrusions with shadowed returns, not flat tape.
+	# The maximum depth remains below the original .112 m plaster reveal.
+	var rails:=[]
 	for side in [-1.,1.]:
-		_face(p+t*side*(half_w-.031)+n*.014,t,n,.062,h,paint)
-		_face(p+u*side*(half_h-.037)+n*.016,t,n,w-.124,.074,paint)
-	_face(p+n*.020,t,n,.047,h-.11,paint)
-	_face(p+u*h*.23+n*.024,t,n,w-.11,.057,paint)
+		rails.append([p+t*side*(half_w-.031)+n*.014,.062,h])
+		rails.append([p+u*side*(half_h-.037)+n*.016,w-.124,.074])
+	rails.append([p+n*.020,.047,h-.11])
+	rails.append([p+u*h*.23+n*.024,w-.11,.057])
+	for rail:Array in rails:
+		if _panj_architecture:
+			_panj_sash_rail(rail[0]+n*.006,t,n,float(rail[1]),float(rail[2]),paint)
+		else:
+			_face(rail[0],t,n,float(rail[1]),float(rail[2]),paint)
+	if _panj_architecture:
+		# Existing shut glazed recess only. Two small hinge plates and a latch.
+		var hardware:=Color("60635d")
+		for ht:float in [-.30,.28]:
+			_face(p-t*(half_w-.039)+u*h*ht+n*.038,t,n,.032,.059,hardware,10.22)
+		_face(p+t*.073-u*h*.09+n*.034,t,n,.029,.077,Color("b6ab93"),10.22)
 	# Wide sloping projecting sill: one top, one front and two folded returns.
 	var low_a=a-u*.065+n*.091-t*.055;var low_b=b-u*.065+n*.091+t*.055
 	_quad(a-t*.055,b+t*.055,low_b,low_a,Vector3.UP,Color("c2b69d"))
@@ -222,11 +255,12 @@ func _ultra_door_lining(mid:Vector3,t:Vector3,n:Vector3,w:float,h:float,paint:Co
 	var lo:=a-t*strip;var hi:=b+t*strip
 	_quad(lo+fore,hi+fore,hi+fore+up*strip,lo+fore+up*strip,n,face,10.)
 	_quad(lo+fore+up*strip,hi+fore+up*strip,hi+n*.003+up*strip,lo+n*.003+up*strip,up,face,10.)
-	_stats.ultra_seated_thresholds+=1
+	if _ultra_frontages:_stats.ultra_seated_thresholds+=1
+	if _panj_architecture:_stats.panj_fitted_doors+=1
 
 func _door(base:Vector3,t:Vector3,n:Vector3,w:float,h:float,paint:Color,service:bool):
 	var mid=base+Vector3.UP*h*.5
-	if _ultra_frontages:
+	if _ultra_frontages or _panj_architecture:
 		_ultra_door_lining(mid,t,n,w,h,paint,service)
 	else:
 		_face(mid+n*.013,t,n,w+.19,h+.12,Color("82705a"))
@@ -261,7 +295,18 @@ func _door(base:Vector3,t:Vector3,n:Vector3,w:float,h:float,paint:Color,service:
 	if not service:
 		_applied(base+Vector3.UP*(h+.14)+n*.15,t,n,w+.36,.09,.36,Color("8a8674"))
 		_shell_rect(base+n*.16+Vector3.UP*.065,t,n,w+.19,.13,.32,Color("948c7a"),3)
-	_applied(base+t*w*.31+Vector3.UP*1.03+n*.07,t,n,.045,.13,.065,Color("c8b694"))
+	if _panj_architecture:
+		# Powder-coated steel/bronze latch assembly fitted to the existing leaf;
+		# no entry interaction or collision changes. Hinge straps on the opposite jamb.
+		var metal:=Color("ac9673") if not service else Color("73786f")
+		var lock:=base+t*w*.31+Vector3.UP*1.03+n*.055
+		_applied(lock,t,n,.054,.151,.018,metal.darkened(.14),10.22)
+		_applied(lock+n*.027+Vector3.UP*.011-t*.055,t,n,.139,.034,.029,metal,10.22)
+		_face(lock+n*.016-Vector3.UP*.042,t,n,.015,.024,metal.darkened(.67))
+		for level:float in [.18,.78]:
+			_face(base-t*w*.45+Vector3.UP*h*level+n*.082,t,n,.065,.108,metal.darkened(.32),10.22)
+	else:
+		_applied(base+t*w*.31+Vector3.UP*1.03+n*.07,t,n,.045,.13,.065,Color("c8b694"))
 
 func _roof_uv(p:Vector2,axis:Vector2,perp:Vector2)->Vector2: return Vector2(p.dot(axis),p.dot(perp))
 # Folded ridge/hip caps are clipped to the same existing roof facet polygons.
@@ -376,6 +421,8 @@ func _rainpipe(top:Vector3,foot:Vector3,t:Vector3,n:Vector3,trim:Color,seed:int)
 	_face(toe+n*.018-Vector3.UP*.012,t,n,.067,.033,pipe.darkened(.38))
 
 func _one(row:Dictionary,elevation:Callable,zkey:Vector2i)->bool:
+	var id:=str(row.get("id",""))
+	_panj_architecture=id.begins_with("pr:") or id.begins_with("panj_lane_")
 	var pp:=PackedVector2Array()
 	for item in row.get("footprint",[]):
 		var v:Vector2
@@ -1009,6 +1056,7 @@ func _xz_for(a:Array)->Vector2: return Vector2(float(a[0]),float(a[1]))
 func _yard_height(e:Callable,q:Vector2)->float:
 	return float(e.call(q.x,q.y)) if e.is_valid() else 0.
 func _yard_add(item:Dictionary,k:Vector2i,elevation:Callable,apron:bool):
+	_panj_architecture=false
 	_art_profile=0.
 	var a=_xz_for(item.points[0]);var b=_xz_for(item.points[1])
 	if a.distance_to(b)<1.: return
@@ -1167,6 +1215,8 @@ func build(records:Array,elevation:Callable=Callable(),excluded_ids:Array=[],yar
 		if apron.has("seed") and apron.points.size()>=2:
 			_apron_by_seed[int(apron.seed)]=_xz_for(apron.points[0])
 	_stats={"render_vertices":0,"index_bytes":0,"buildings":0,"storeys_1":0,"storeys_2":0,"outbuildings":0,"dwellings":0,"skipped_excluded":0,"skipped_invalid":0,"duplicates":0,"cells":0,"base_triangles":0,"detail_triangles":0,"collision_triangles":0,"surfaces":0,"detail_distance_m":NEAR_DISTANCE,"yard_borders":0,"yard_aprons":0,"yard_border_m":0.}
+	_stats.panj_fitted_windows=0
+	_stats.panj_fitted_doors=0
 	if _ultra_frontages:
 		_stats.ultra_window_panes=0
 		_stats.ultra_seated_thresholds=0
@@ -1175,6 +1225,16 @@ func build(records:Array,elevation:Callable=Callable(),excluded_ids:Array=[],yar
 	_mat.shader=SHADER
 	_mat.set_shader_parameter("surface_relief",SURFACE_TILE)
 	_mat.set_shader_parameter("plaster_study",preload("res://assets/yozgand_real/materials/lime_plaster.webp"))
+	var all_panj:=not records.is_empty()
+	for rec in records:
+		if typeof(rec)!=TYPE_DICTIONARY:
+			all_panj=false
+			break
+		var rid:=str(rec.get("id",""))
+		if not (rid.begins_with("pr:") or rid.begins_with("panj_lane_")):
+			all_panj=false
+			break
+	_mat.set_shader_parameter("panj_architecture_pbr",all_panj)
 	var bins={}
 	for row in records:
 		if typeof(row)!=TYPE_DICTIONARY or not row.has("id"): _stats.skipped_invalid+=1;continue
