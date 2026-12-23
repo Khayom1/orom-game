@@ -137,6 +137,9 @@ func _paving() -> void:
 	if use_panj_stone_detail:
 		_finish.set_shader_parameter("panj_stone_detail",true)
 		_finish.set_shader_parameter("actual_aggregate",preload("res://assets/yozgand_real/materials/packed_ground.webp"))
+		_finish.set_shader_parameter("road_asphalt_detail",preload("res://assets/yozgand_real/materials/road_asphalt_2k.webp"))
+		_finish.set_shader_parameter("road_gravel_detail",preload("res://assets/yozgand_real/materials/road_gravel_2k.webp"))
+		_finish.set_shader_parameter("road_photo_ready",true)
 	var plane:=PlaneMesh.new()
 	plane.size=Vector2(80,96)
 	plane.material=_finish

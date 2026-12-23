@@ -27,7 +27,14 @@ var unloads:=0
 func setup(shell_material:Material,street_material:Material,district:Node3D,road:Node3D)->void:
  serial_reads=DisplayServer.get_name()=="headless"
  town=district;corridor=road
- shell=shell_material;street=street_material
+ # A dedicated instance retains the existing shared shader/textures and cost
+ # outside Panj. Only this quarter receives the architectural PBR treatment.
+ shell=shell_material
+ if shell_material is ShaderMaterial:
+  var panj_skin:=shell_material.duplicate(false) as ShaderMaterial
+  panj_skin.set_shader_parameter("panj_architecture_pbr",true)
+  shell=panj_skin
+ street=street_material
  var a:Array=DATA.data.center;center=Vector2(a[0],a[1]);radius=float(DATA.data.radius_m)
  set_process(false)
 func contains(at:Vector3)->bool:

@@ -1,10 +1,8 @@
-extends Node3D
+extends "res://game/yozgand/ground_trace_render.gd"
 ## Visual evidence, not a second simulation: cadence from the local walker and
 ## read-only wheel contact points from the real chassis. Two small instanced
 ## batches; no collider, particle scene, noise texture, trail mesh or save data.
 const Contact=preload("res://game/yozgand/world_contact.gd")
-const SOLE=preload("res://game/yozgand/sole_print.gdshader")
-const DUST=preload("res://game/yozgand/tire_dust.gdshader")
 const MAX_PRINTS:=48
 const MAX_PUFFS:=24
 const TICK:=1./24.
@@ -16,10 +14,6 @@ var actor:CharacterBody3D
 var fleet:Node3D
 var land:Node3D
 var ground:Contact.Context
-var sole_batch:MultiMeshInstance3D
-var dust_batch:MultiMeshInstance3D
-var prints:Array[Dictionary]=[]
-var puffs:Array[Dictionary]=[]
 var total_prints:=0
 var total_puffs:=0
 var _side:=-1.
@@ -29,8 +23,6 @@ var _wheel_phase:=PackedFloat32Array([0.,0.,0.,0.])
 var _tracked_car:RigidBody3D
 var _last_car:=Vector3.INF
 var _last_actor:=Vector3.INF
-var _anchor:=Vector3.INF
-var _print_transform_writes:=0 # diagnostic only, tied to the actual MultiMesh setter
 
 func setup(session:CanvasLayer)->void:
 	visit=session;actor=session.visitor;land=session.world;fleet=session.fleet
@@ -40,22 +32,6 @@ func setup(session:CanvasLayer)->void:
 	actor.stepped.connect(_step)
 	fleet.occupant_changed.connect(_occupancy_changed)
 	process_physics_priority=20
-
-func _batch(label:String,capacity:int,effect:Shader,flat:bool)->MultiMeshInstance3D:
-	var inst:=MultiMeshInstance3D.new()
-	inst.name=label
-	inst.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	var material:=ShaderMaterial.new();material.shader=effect
-	var mesh:=QuadMesh.new()
-	if flat:mesh.orientation=PlaneMesh.FACE_Y
-	mesh.size=Vector2.ONE;mesh.material=material
-	var mm:=MultiMesh.new();mm.transform_format=MultiMesh.TRANSFORM_3D;mm.use_custom_data=true
-	mm.mesh=mesh;mm.instance_count=capacity;mm.visible_instance_count=0
-	# Batches are always rebased/cleared after leaving this finite local region.
-	mm.custom_aabb=AABB(Vector3.ONE*-66.,Vector3.ONE*132.)
-	inst.multimesh=mm
-	add_child(inst)
-	return inst
 
 func _blocked()->bool:
 	return not is_instance_valid(visit) or not visit.visible or visit._app_paused or not visit._app_focused or visit.visit_controls.menu_open
@@ -70,7 +46,7 @@ func _occupancy_changed(aboard:bool)->void:
 	_last_actor=Vector3.INF;_last_car=Vector3.INF;_wheel_phase.fill(0.)
 
 func _clear(at:Vector3)->void:
-	prints.clear();puffs.clear();_wheel_phase.fill(0.)
+	prints.clear();puffs.clear();_dust_bounds_dirty=false;_wheel_phase.fill(0.)
 	sole_batch.multimesh.visible_instance_count=0;dust_batch.multimesh.visible_instance_count=0
 	_anchor=at;global_position=at
 
@@ -115,20 +91,10 @@ func _step(at:Vector3,kind:StringName,_intensity:float)->void:
 	var tr:=Transform3D(basis,visual-_anchor)
 	var item:Dictionary={"tr":tr,"point":support,"side":_side,"damp":damp,"exposed":exposed,"age":0.,"life":lerpf(21.,37.,damp),"opacity":lerpf(.40,.70,damp)}
 	_side=-_side;total_prints+=1
-	if prints.size()>=MAX_PRINTS:prints.pop_front()
+	var first_changed:=prints.size()
+	if first_changed>=MAX_PRINTS:prints.pop_front();first_changed=0
 	prints.append(item)
-	_draw_prints()
-
-func _draw_prints(positions_changed:=true)->void:
-	var mm:=sole_batch.multimesh
-	for i in prints.size():
-		var m:=prints[i]
-		var fade:=1.-smoothstep(float(m.life)*.66,float(m.life),float(m.age))
-		if positions_changed:
-			mm.set_instance_transform(i,m.tr)
-			_print_transform_writes+=1
-		mm.set_instance_custom_data(i,Color(float(m.opacity)*fade,m.damp,1. if m.side>0. else 0.,1.))
-	if mm.visible_instance_count!=prints.size():mm.visible_instance_count=prints.size()
+	_draw_prints(first_changed, false)
 
 func _physics_process(dt:float)->void:
 	if not is_instance_valid(actor) or _blocked():return
@@ -142,32 +108,23 @@ func _physics_process(dt:float)->void:
 	_mark_time+=d
 	var rain:=clampf(float(land.district_rain_amount),0.,1.)
 	if _mark_time>=.20 and not prints.is_empty():
-		var old_size:=prints.size()
+		var first_changed:=prints.size()
 		var fade_started:=false
 		for i in range(prints.size()-1,-1,-1):
 			var stamp:=prints[i]
 			var exposed:bool=rain>RAIN_DUST_LIMIT and stamp.exposed
 			stamp.age+=_mark_time*(1.+rain*2.5 if exposed else 1.)
-			if stamp.age>=stamp.life:prints.remove_at(i)
+			if stamp.age>=stamp.life:prints.remove_at(i);first_changed=i
 			elif stamp.age>=stamp.life*.66:fade_started=true
 		# On a steady layer neither geometry nor material data should be uploaded
 		# every 0.2 s. Age-only fade updates custom data without moving old marks.
-		if old_size!=prints.size() or fade_started:_draw_prints(old_size!=prints.size())
+		if first_changed<sole_batch.multimesh.visible_instance_count or fade_started:_draw_prints(first_changed, fade_started)
 	if _mark_time>=.20:_mark_time=0.
 	for i in range(puffs.size()-1,-1,-1):
 		puffs[i].age+=d*(1.+rain*2.)
-		if puffs[i].age>=puffs[i].life:puffs.remove_at(i)
+		if puffs[i].age>=puffs[i].life:puffs.remove_at(i);_dust_bounds_dirty=true
 	if fleet.is_driver() and is_instance_valid(fleet.current):_drive(fleet.current,minf(d,.10))
-	if puffs.is_empty() and dust_batch.multimesh.visible_instance_count==0:return
-	var mm:=dust_batch.multimesh
-	for i in puffs.size():
-		var v:=puffs[i]
-		var t:float=clampf(float(v.age)/float(v.life),0.,1.)
-		var r:float=lerpf(.19,.75,t)*float(v.size)
-		var p:Vector3=v.point-_anchor+v.drift*t+Vector3.UP*(r*.45+.22*t)
-		mm.set_instance_transform(i,Transform3D(Basis.from_scale(Vector3(r*1.5,r,1.)),p))
-		mm.set_instance_custom_data(i,Color(float(v.opacity)*(1.-smoothstep(.08,1.,t)),v.seed,0.,1.))
-	mm.visible_instance_count=puffs.size()
+	_draw_puffs()
 
 func _drive(car:RigidBody3D,dt:float)->void:
 	var at:=car.global_position
@@ -201,8 +158,11 @@ func _drive(car:RigidBody3D,dt:float)->void:
 		if str(ground.tire_surface_at(pt))!=material:continue
 		var seed:=fmod((total_puffs+1)*.618033989,1.)
 		if puffs.size()>=MAX_PUFFS:puffs.pop_front()
+		var size:=lerpf(.84,1.1,seed)
+		var drift:Vector3=-v.normalized()*.20+Vector3((seed-.5)*.12,0.,(.5-seed)*.09)
+		_dust_bounds_dirty=true
 		puffs.append({"point":pt,"normal":normal,"wheel":i,"material":material,"age":0.,
-			"life":lerpf(.52,.82,seed),"size":lerpf(.84,1.1,seed),
-			"drift":-v.normalized()*.20+Vector3((seed-.5)*.12,0.,(.5-seed)*.09),
+			"life":lerpf(.52,.82,seed),"size":size,
+			"drift":drift, "bounds":Bounds.dust_lifetime(pt-_anchor,drift,size),
 			"opacity":lerpf(.23,.33,slip)*(.79 if material=="gravel" else 1.),"seed":seed})
 		total_puffs+=1

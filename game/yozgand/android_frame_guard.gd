@@ -10,7 +10,7 @@ var level := 0
 var _view: SubViewport
 var _sun: DirectionalLight3D
 var _base_lod := 1.0
-var _ultra_msaa := false
+var _locked_ultra := false
 var _base_distance := 64.0
 var _base_mode := DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
 var _prev := -1
@@ -25,7 +25,7 @@ func setup(view: SubViewport, sun: DirectionalLight3D) -> void:
 	_view = view
 	_sun = sun
 	_base_lod = view.mesh_lod_threshold
-	_ultra_msaa = view.get_meta(&"orom_ultra",false)
+	_locked_ultra = view.get_meta(&"orom_ultra",false)
 	if is_instance_valid(sun):
 		_base_distance = sun.directional_shadow_max_distance
 		_base_mode = sun.directional_shadow_mode
@@ -39,6 +39,8 @@ func interrupt() -> void:
 	_bad = 0
 
 func observe(now: int) -> void:
+	# Explicit Ultra is a fidelity contract. No hidden LOD, AA or shadow reductions.
+	if _locked_ultra: return
 	if _prev == -1 or now <= _prev:
 		interrupt()
 		_prev = now
@@ -68,15 +70,13 @@ func observe(now: int) -> void:
 		_set_level(level - 1)
 
 func _set_level(next: int) -> void:
+	if _locked_ultra: return
 	level = next
 	_good = 0
 	_bad = 0
 	# Larger pixel error picks the already-authored distant mesh LOD earlier;
 	# no new draws, no scale/HUD changes, no material replacement.
 	_view.mesh_lod_threshold = _base_lod * [1.0, 1.5, 2.25][level]
-	# A rare, session-only buffer switch (after sustained load, never each frame).
-	# Release multisample bandwidth before touching the native image/HUD.
-	apply_sample_budget()
 	if is_instance_valid(_sun):
 		_sun.directional_shadow_max_distance = _base_distance * [1.0, 0.80, 0.60][level]
 		# Only simplify four cascades; don't enable shadows or turn them off,
@@ -85,6 +85,6 @@ func _set_level(next: int) -> void:
 
 
 func apply_sample_budget() -> void:
-	if not _ultra_msaa: return
-	var aa:Viewport.MSAA = _view.get_meta(&"orom_ultra_target_aa",Viewport.MSAA_DISABLED) if level==0 else Viewport.MSAA_DISABLED
+	if not _locked_ultra: return
+	var aa:Viewport.MSAA = _view.get_meta(&"orom_ultra_target_aa",Viewport.MSAA_DISABLED)
 	if _view.msaa_3d!=aa:_view.msaa_3d=aa

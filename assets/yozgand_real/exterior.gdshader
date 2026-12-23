@@ -5,6 +5,9 @@ uniform sampler2D plaster_study : hint_default_white,filter_linear_mipmap_anisot
 // Shared exterior material. Tags: corrugate 1, limewash 2, plinth 3, timber 4, pane 5, tin 7, apron 8.
 uniform sampler2D surface_relief : filter_linear_mipmap, repeat_enable;
 uniform bool sky_shelter_day = false;
+// Explicit opt-in per Panj material; original Yozgand/Dehbaland shading unaffected.
+// Reuse established relief samples, metric UVs and derivative anti-aliasing.
+uniform bool panj_architecture_pbr = false;
 // Fractional obstruction falls with separation instead of painting a
 // metal roof-shadow stripe onto every wall. Unitless, no lookup or ray.
 float near_shelf(float separation,float reach) {
@@ -56,6 +59,21 @@ void fragment(){
 		c=mix(c,vec3(.50,.44,.35),(tin?.13:.18)*dust);
 		ROUGHNESS=tin?mix(.45,.76,dust):.94;
 		METALLIC=tin?mix(.26,.10,dust):0.;SPECULAR=tin?.35:.22;
+		if(panj_architecture_pbr){
+			// Fastener heads on the original corrugated sheet laps, in real metres.
+			// The filter interval removes only subpixel aliasing, not distant roofs.
+			vec2 fast=vec2((fract(a+.5)-.5)/4.12,
+				(fract(UV.y/(tin?1.20:.94)+.5)-.5)*(tin?1.20:.94));
+			float px=max(fwidth(UV.x),fwidth(UV.y));
+			float resolved=(1.-smoothstep(.009,.034,px))*nearf;
+			float head=1.-smoothstep(.009,.016+px,length(fast));
+			float ring=sig(abs(length(fast)-.017),.004,px);
+			v+=resolved*(head*(tin?.13:.08)-ring*.035);
+			float exposed=smoothstep(.68,.84,patina.r)*(1.-dust)*resolved;
+			ROUGHNESS=tin?mix(.35,.79,dust):mix(.82,.96,dust);
+			METALLIC=tin?mix(.08,.42,exposed):0.;
+			SPECULAR=tin?.39:.27;
+		}
 	}else if(tag>1.5 && tag<2.5){
 		// Washed lime plaster: broad mineral mottling, a soft capillary tide mark
 		// tied to the plinth, weak rain drag under eaves. No colony of dark dots.
@@ -114,6 +132,19 @@ void fragment(){
 		AO=mix(1.,max(plaster.a,.64),readable*.60);
 		AO_LIGHT_AFFECT=.21;
 		NORMAL=layered_normal(VERTEX,NORMAL,uv_photo,plaster.gb*2.-1.,readable*.58);
+		if(panj_architecture_pbr){
+			// Fine-scale worn lime and exposed aggregates. Existing packed texture,
+			// one additional sample reused across pigment, roughness and local normal.
+			vec2 fine_uv=uv_photo*4.6;
+			vec4 fine=texture(plaster_study,fine_uv);
+			float micro=1.-smoothstep(.055,.27,length(fwidth(fine_uv)));
+			float chips=smoothstep(.60,.79,skim.g)*(1.-plaster.a)*damp;
+			v+=micro*(fine.r-.50)*.105-chips*.067*readable;
+			AO*=mix(1.,max(fine.a,.73),micro*.22);
+			NORMAL=layered_normal(VERTEX,NORMAL,fine_uv,fine.gb*2.-1.,micro*.26);
+			ROUGHNESS=clamp(ROUGHNESS+(plaster.r-.5)*.08*readable-damp*.055,.72,.99);
+			SPECULAR=.28;
+		}
 	}else if(tag>2.5 && tag<3.5){
 		// Dusty plinth and courtyard masonry: irregular offsets and recessed mortar,
 		// with derivative coverage to prevent fizzy distant courses.
@@ -141,6 +172,18 @@ void fragment(){
 		c*=.963+.068*(stone-.47)+.094*(mat.g-.47)+.073*(mat.r-.5);
 		c=mix(c,c*.79+vec3(.021,.021,.020),mortar*nearf);
 		v=1.+.045*sig(abs(edge.y-.039),.008,f)*nearf;
+		if(panj_architecture_pbr){
+			// The physical shallow bevel darkens the mortar bed and catches sun
+			// on irregular stone edges; shared UV metres stay stable at corners.
+			vec2 turn=step(edge.xy,edge.yx)*sign(fract(cell)-.5);
+			float readable=1.-smoothstep(.06,.30,fp);
+			vec2 slope=turn*(1.-smoothstep(.015,.071,d))*readable;
+			NORMAL=layered_normal(VERTEX,NORMAL,UV,slope,.34);
+			AO=mix(1.,.70,mortar*readable);
+			c*=1.-.092*mortar*readable;
+			ROUGHNESS=mix(.83,.99,mortar);
+			SPECULAR=.24;
+		}
 	}else if(tag>3.5 && tag<4.5){
 		float streak=grain(vec2(UV.x*16.,UV.y*.58));
 		float joints=sig(abs(fract(UV.x*4.75)-.5),.02,fwidth(UV.x)*4.75);
@@ -149,6 +192,14 @@ void fragment(){
 		float bare_edge=smoothstep(.33,.72,joints+streak*.18);
 		c=mix(c,vec3(.405,.300,.208),(marks*.13+bare_edge*.36)*nearf);
 		v=.89+.16*streak-.19*joints*nearf+.12*(fibers-.5)*nearf;
+		if(panj_architecture_pbr){
+			// Weathered joinery: smooth varnished ridges, matte exposed fibres.
+			ROUGHNESS=mix(.48,.91,clamp(marks+bare_edge*.42,0.,1.));
+			SPECULAR=.35;
+			float fdom=(fract(UV.x*16.+.5)-.5)*2.;
+			vec2 slopes=vec2(fdom*(.24+.36*fibers),0.)*nearf;
+			NORMAL=layered_normal(VERTEX,NORMAL,UV,slopes,.28);
+		}
 	}else if(tag>4.5 && tag<5.5){
 		// The light and dark parts belong to the opaque pane: upper sky, a muted
 		// horizon, and occasional fabric visible through the glass, no interior mesh.
@@ -182,6 +233,13 @@ void fragment(){
 		float grime=(1.-smoothstep(.0,.16,UV.y))*(.31+.69*wave);
 		c=mix(glass,vec3(.405,.408,.34),.14*grime)*mix(1.,.914,shelter);
 		ROUGHNESS=.32+.11*cloth+.09*grime+.035*shelter;METALLIC=.04;SPECULAR=.35;
+		if(panj_architecture_pbr){
+			float fresnel=.04+.96*pow(clamp(angle,0.,1.),5.);
+			vec3 outdoor=mix(vec3(.19,.22,.20),vec3(.52,.64,.70),sky_reflect);
+			c=mix(glass*.86,outdoor,.08+.53*fresnel);
+			c=mix(c,vec3(.41,.39,.32),grime*.23);
+			ROUGHNESS=.20+.15*grime;METALLIC=0.;SPECULAR=.51;
+		}
 	}else if(tag>5.995 && tag<6.30){
 		// Authored courtyard fabric, fired clay and timber; these IDs are not
 		// used by the plaster houses. Reuse one stored filtered detail sample.
@@ -300,6 +358,16 @@ void fragment(){
 		float dust=(1.-smoothstep(.035,.19+wear.g*.10,UV.y))*(.26+.74*wear.b);
 		c=mix(c,vec3(.491,.462,.382),dust*.27);
 		ROUGHNESS=.205+.19*dust+.035*wear.g;SPECULAR=.59;METALLIC=.025;
+		if(panj_architecture_pbr){
+			// Dielectric facade glass: more reflection toward grazing angles,
+			// transmitted colour below the glass, no alpha sorting or fake emission.
+			float fresnel=.04+.96*pow(clamp(1.-cosv,0.,1.),5.);
+			vec3 skyline=mix(vec3(.19,.225,.22),vec3(.59,.70,.76),sky);
+			c=mix(field*.90,skyline,.13+.68*fresnel);
+			c*=.68+.32*smoothstep(.026,.085+aa,lip);
+			c=mix(c,vec3(.491,.462,.382),dust*.25);
+			ROUGHNESS=.14+.20*dust+.055*wear.g;METALLIC=0.;SPECULAR=.51;
+		}
 	}else if(tag>8.5 && tag<9.5){
 		float aa=max(.005,fwidth(UV.y));
 		float slat=.031-abs(fract(UV.y/.071)-.5)*.071;
@@ -309,6 +377,11 @@ void fragment(){
 	}else if(tag>9.5 && tag<10.5){
 		float drift=texture(surface_relief,UV*vec2(.86,.36)).g;
 		v=.91+.13*drift;
+		if(panj_architecture_pbr && tag>10.18 && tag<10.27){
+			// Only the actual door/window fittings use the new metallic ID.
+			METALLIC=.72;ROUGHNESS=mix(.29,.52,drift);SPECULAR=.46;
+			v=1.;
+		}
 	}else if(tag>13.5 && tag<14.5){
 		// Cast coping slabs on two authored frontage panels; same batch and collision.
 		float local_u=UV.x-UV2.y;

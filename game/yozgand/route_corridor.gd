@@ -71,6 +71,9 @@ func setup(route: Dictionary, terrain_sampler: Callable, existing_roads: Array =
 	ground_mat.set_shader_parameter("settlement_cover",preload("res://game/yozgand/settlement_cover.res"))
 	var stone=preload("res://assets/yozgand_real/materials/packed_ground.webp")
 	road_mat.set_shader_parameter("actual_aggregate",stone)
+	road_mat.set_shader_parameter("road_asphalt_detail",preload("res://assets/yozgand_real/materials/road_asphalt_2k.webp"))
+	road_mat.set_shader_parameter("road_gravel_detail",preload("res://assets/yozgand_real/materials/road_gravel_2k.webp"))
+	road_mat.set_shader_parameter("road_photo_ready",true)
 	ground_mat.set_shader_parameter("actual_aggregate",stone)
 	# Shared with the existing outer VisualValley; already exported.
 	ground_mat.set_shader_parameter("regional_palette",preload("res://assets/panj_yozgand_real/terrain/valley_color.webp"))
