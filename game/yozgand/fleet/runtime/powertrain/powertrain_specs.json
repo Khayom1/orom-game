@@ -1028,6 +1028,118 @@
         "reverse_ratio",
         "final_drive"
       ]
+    },
+    "bmw_m5_cs": {
+      "trim": "2021 BMW M5 CS F90 M xDrive",
+      "engine": [
+        "S63 V8",
+        4395,
+        8,
+        "twin turbo direct injection"
+      ],
+      "gearbox": "automatic",
+      "drive_layout": "AWD",
+      "transmission_code": "8-speed M Steptronic",
+      "gear_ratios": [
+        5.0,
+        3.2,
+        2.143,
+        1.72,
+        1.313,
+        1.0,
+        0.823,
+        0.64
+      ],
+      "reverse_ratio": 3.478,
+      "final_drive": 3.154,
+      "transfer_high": 1.0,
+      "power_kw": 467,
+      "power_rpm": 6000,
+      "peak_torque_nm": 750,
+      "peak_torque_rpm": 1800,
+      "idle_rpm": 800,
+      "stall_rpm": 480,
+      "limiter_rpm": 7200,
+      "inertia_kgm2": 0.48,
+      "drag_idle_nm": 35,
+      "drag_slope": 0.007,
+      "clutch_capacity_nm": 1150,
+      "clutch_damping": 80,
+      "efficiency": 0.9,
+      "converter_stall_rpm": 2500,
+      "converter_ratio": 1.8,
+      "shift_duration_s": 0.2,
+      "shift_dwell_s": 0.37,
+      "lockup_min_gear": 2,
+      "lockup_min_kmh": 28,
+      "net_torque_curve_nm": [
+        [
+          0,
+          0
+        ],
+        [
+          800,
+          225
+        ],
+        [
+          1050,
+          375
+        ],
+        [
+          1500,
+          615
+        ],
+        [
+          1800,
+          750
+        ],
+        [
+          3000,
+          750
+        ],
+        [
+          5950,
+          750
+        ],
+        [
+          6000,
+          743.3
+        ],
+        [
+          6800,
+          610
+        ],
+        [
+          7200,
+          520
+        ]
+      ],
+      "source_keys": [
+        "BMW_PRESS_M5_CS_2021"
+      ],
+      "ratio_evidence": "BMW published technical specification 8AT ratios; map away from published anchor points estimated.",
+      "model_id": "bmw_m5_cs",
+      "trim_id": "bmw_m5_cs_f90_2021_8at",
+      "fuel_type": "petrol",
+      "cylinder_count": 8,
+      "estimate_fields": [
+        "limiter_rpm",
+        "idle_rpm",
+        "stall_rpm",
+        "inertia_kgm2",
+        "drag_idle_nm",
+        "drag_slope",
+        "clutch_capacity_nm",
+        "clutch_damping",
+        "efficiency",
+        "converter_stall_rpm",
+        "converter_ratio",
+        "shift_duration_s",
+        "shift_dwell_s",
+        "lockup_min_gear",
+        "lockup_min_kmh",
+        "net_torque_curve_nm"
+      ]
     }
   }
 }

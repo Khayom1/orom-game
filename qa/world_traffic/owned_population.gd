@@ -79,7 +79,7 @@ func inspect_routes(mgr:Node,civil:Node)->Dictionary:
 		if civil._eligible(id):can_board+=1
 	check(taxi_safe and can_board>0,"no private owner offered a taxi seat, nonowners still eligible")
 	check(civil.units.size()==10 and OP_TAXI.SEATS.size()==4,"ten shared taxis, four passenger seats remain")
-	check(mgr.visit.fleet.cars.size()==4,"exactly four existing playable cars remain")
+	check(mgr.visit.fleet.original_roster_intact(),"four original playable identities remain; optional Panj BMW distinct")
 	check(mgr.live.size()<=3 and mgr.parent_road.live.size()<=2 and mgr.parent_road.peak_detail<=1,"local/corridor traffic and premium rig remain capped")
 	return legs
 

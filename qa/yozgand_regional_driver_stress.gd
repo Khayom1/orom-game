@@ -92,4 +92,4 @@ func report(goal:float,stopped:float)->void:
 	var reg:Node=world.get_node("PanjMarketTaxi/RegionalRoadTraffic")
 	print("REGIONAL_PLAYER_TRAFFIC ",{"fleet_count":fleet.cars.size(),"trip_ids":met.size(),"directions":directions.keys(),"near_ticks":span_steps,"min_distance":nearest,"retirements":drops,"headway_brakes":blocks,"detail_peak":reg.peak_detail,"hull_peak":reg.peak_live,"matched_station":furthest,"unseen_spawn":not reg.last_spawn_watched})
 	check(met.size()>=2 and directions.size()==2 and span_steps>500,"moving player shares streamed road with distinct active traffic in both directions")
-	check(reg.peak_live<=2 and reg.peak_detail<=1 and fleet.cars.size()==4 and not reg.last_spawn_watched,"interest cap, off-camera activation and four private vehicles retained")
+	check(reg.peak_live<=2 and reg.peak_detail<=1 and fleet.original_roster_intact() and not reg.last_spawn_watched,"interest cap, off-camera activation and four private vehicles retained")

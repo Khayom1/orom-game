@@ -1,0 +1,99 @@
+{
+  "file": "BMW-M5-CS.gltf",
+  "triangles": 260781,
+  "root_node": "CAR_ROOT",
+  "orientation": "glTF/Godot: +Y up, -Z forward, +X right; metres; ground at y=0. Apply 180 degree Y yaw only if gameplay vehicle uses +Z forward.",
+  "body_dims_m": [
+    2.135,
+    1.3641,
+    5.001
+  ],
+  "wheels": {
+    "FL": {
+      "node": "BMW_Wheel_FL",
+      "center_gltf_m": [
+        -0.8236620426177979,
+        0.3515070974826813,
+        -1.598474383354187
+      ],
+      "radius_m": 0.351507,
+      "spin_axis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "FR": {
+      "node": "BMW_Wheel_FR",
+      "center_gltf_m": [
+        0.8181836605072021,
+        0.35150718688964844,
+        -1.5985522270202637
+      ],
+      "radius_m": 0.351507,
+      "spin_axis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "RL": {
+      "node": "BMW_Wheel_RL",
+      "center_gltf_m": [
+        -0.8040323257446289,
+        0.3515070080757141,
+        1.3848779201507568
+      ],
+      "radius_m": 0.351507,
+      "spin_axis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "RR": {
+      "node": "BMW_Wheel_RR",
+      "center_gltf_m": [
+        0.8040065765380859,
+        0.3515070080757141,
+        1.3848589658737183
+      ],
+      "radius_m": 0.351507,
+      "spin_axis": [
+        1,
+        0,
+        0
+      ]
+    }
+  },
+  "doors": "Source body closed meshes with cabin; door hinges are not separate articulated nodes. Use existing player seat / entrance logic.",
+  "textures": 14,
+  "source": "BMW M5 CS (F90), fvrenbld, owner supplied archive, CC Attribution; https://sketchfab.com/3d-models/bmw-m5-cs-f90-8f74fb3420e24213aaeea33dc99450a3",
+  "badge": "https://commons.wikimedia.org/wiki/File:BMW.svg",
+  "adaptations": "PBR deep-green clearcoat paint, tiled microflake/carbon/rubber/tread normals, transparent restored original laserlight optics, gold bronze, preserved roundels and TAJIKISTAN plates. No flag or cinematic lights in normal gameplay model. Geometry not decimated.",
+  "source_glb_sha256": "6d673122a8d3c9a1e1c5c4f801023e8d9981daa4cc39c025d8dc943644e799fb",
+  "source_glb_size_bytes": 19363324,
+  "byte_identical_buffer_views": 314,
+  "files": [
+    {
+      "name": "BMW-M5-CS-00.bin",
+      "bytes": 8343892,
+      "sha256": "d6e6c11f6d076b7a74905fb8c4c0435eadb12661e19264f3380cfbbf27ba1262"
+    },
+    {
+      "name": "BMW-M5-CS-01.bin",
+      "bytes": 8204152,
+      "sha256": "8659513dfed8e87e49096dda973a7b54b24219e050f5a3eb2ffbb7f1253884cb"
+    },
+    {
+      "name": "BMW-M5-CS-02.bin",
+      "bytes": 2742348,
+      "sha256": "d0d9a0407f3c0d880aa37760e0fb1b7f1fcc19d4c0522fea7f8bf1ecbcd469b0"
+    },
+    {
+      "name": "BMW-M5-CS.gltf",
+      "bytes": 72750,
+      "sha256": "2dc2741d1b82d902d6c35470ce9d00e56cd93722bf69587b00f63b44cb9cb1e3"
+    }
+  ]
+}

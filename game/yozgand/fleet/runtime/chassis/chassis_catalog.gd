@@ -3,7 +3,7 @@ extends RefCounted
 
 const IDS := [
 	"opel_astra_g", "toyota_corolla_s_2012", "mercedes_s_class_1999", "lada_niva_4x4", "toyota_prado_120",
-	"vaz_2107", "vaz_2110", "vaz_2106", "daewoo_nexia",
+	"vaz_2107", "vaz_2110", "vaz_2106", "daewoo_nexia", "bmw_m5_cs",
 ]
 
 # dry grip / wet grip / dry rolling resistance / wet rolling resistance.
@@ -22,6 +22,20 @@ const SURFACES := {
 # axle front static mass split, CG height, spring, corner & tire values are calibrated
 # estimates unless explicitly enumerated in SOURCES.md.
 const ROWS := {
+	# BMW Group M5 CS factory anchors; suspension/damping/contact estimates.
+	"bmw_m5_cs": {
+		"trim_id":"bmw_m5_cs_f90_2021_8at","trim":"2021 F90 BMW M5 CS M xDrive 8AT","drive":"awd",
+		"mass":1825.0,"dims":Vector3(1.903,1.469,5.001),"wb":2.982,
+		"track":Vector2(1.625,1.594),"radius":0.351507,"clearance":0.120,
+		"front_overhang":0.985,"front_share":0.53,"cg":0.535,
+		"freq":Vector2(1.79,1.86),"damp":Vector2(.49,.48),
+		"droop":Vector2(.085,.090),"bump":Vector2(.080,.085),
+		"antiroll":Vector2(15500.,12000.),"steer_deg":33.,"steer_rate":2.35,
+		"max_service_brake":9100.,"front_brake_share":.65,"max_handbrake":2850.,
+		"mu_factor":1.15,"loose_bonus":0.,"corner_front":76500.,"corner_rear":81200.,
+		"slip_stiffness":57500.,"wheel_inertia":2.20,"cda":.80,"rolling_factor":1.05,"yaw_factor":.84,
+	},
+
 	# Corolla S factory-review asset e617446: axles are authored at z=±1.3005.
 	# Hull and wheel geometry measured in the GLB; dynamics are game calibration.
 	"toyota_corolla_s_2012": {

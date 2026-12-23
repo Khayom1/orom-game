@@ -47,7 +47,7 @@ func run()->void:
 			if row.depart<1440 and row.depart>=0:counts[row.direction][row.id]=true
 	print("REGIONAL_SCHEDULE unique_out_in=",[counts[0].size(),counts[1].size()]," max_simultaneous_logical=",active)
 	check(counts[0].size()>=15 and counts[1].size()>=15 and active>10,"regular two-way finite journeys, not a pair of parked examples")
-	check(mgr.live.size()<=2 and mgr.peak_detail<=1 and game.session.fleet.cars.size()==4,"private 2+2 remains distinct, detail and live caps bounded")
+	check(mgr.live.size()<=2 and mgr.peak_detail<=1 and game.session.fleet.original_roster_intact(),"private 2+2 remains distinct, detail and live caps bounded")
 	game.return_to_menu();await ticks(8)
 	print("REGIONAL_ROUTE_AUDIT ",checks-failures,"/",checks)
 	quit(0 if failures==0 else 1)

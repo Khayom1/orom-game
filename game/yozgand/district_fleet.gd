@@ -5,6 +5,7 @@ signal occupant_changed(aboard:bool)
 const Vehicle=preload("res://game/yozgand/fleet/runtime/stage/stage_vehicle.gd")
 const Condition=preload("res://game/yozgand/fleet/runtime/condition/vehicle_condition.gd")
 const Catalog=preload("res://game/yozgand/fleet/runtime/chassis/chassis_catalog.gd")
+const BMW=preload("res://game/yozgand/bmw_m5_cs.gd")
 const Roster=preload("res://game/yozgand/district_fleet_roster.json")
 const CarSound=preload("res://game/yozgand/district_vehicle_sound.gd")
 const WorldContact=preload("res://game/yozgand/world_contact.gd")
@@ -33,7 +34,7 @@ var _passenger_owner_slot:=-1
 var _boarding_foot:=Vector3.INF
 var _last_passenger_foot:=Vector3.INF
 var _next_passenger_foot:=0
-const MODELS:={"opel_astra_g":"Opel Astra G Classic II","toyota_corolla_s_2012":"Toyota Corolla S 2012"}
+const MODELS:={"opel_astra_g":"Opel Astra G Classic II","toyota_corolla_s_2012":"Toyota Corolla S 2012","bmw_m5_cs":"BMW M5 CS"}
 const WORLD_MASK:=1|2|4|8|16
 const LAND_MASK:=1
 # Premium Astra authoring in prototypes/astra_studio/body.py: Lever centres
@@ -60,6 +61,10 @@ const MAX_DOOR_REACH:=1.55
 var cars:Array[RigidBody3D]=[]
 var failures:Array[String]=[]
 var parking_ready:=false
+var panj_bmw:RigidBody3D
+var _bmw_scan:=0.0
+var _bmw_requested:=false
+var _bmw_failed:=false
 var aboard:=false
 var selected:RigidBody3D
 var selected_seat:=-1
@@ -137,6 +142,13 @@ func tick(delta:float,legacy:Node)->void:
 			_place(_index)
 			_index+=1
 		else:parking_ready=true
+	# BMW lives in the marked Panj visitor parking, outside the lane. Keep
+	# original four private parking identities and network wire untouched.
+	if parking_ready and lan_role.is_empty() and not is_instance_valid(panj_bmw):
+		_bmw_scan-=delta
+		if _bmw_scan<=0.:
+			_bmw_scan=.8
+			_try_panj_bmw()
 	_visual_clock+=minf(delta,.15)
 	_lod_elapsed+=delta
 	if _lod_elapsed>=.075:
@@ -165,6 +177,14 @@ func tick(delta:float,legacy:Node)->void:
 
 func bind_lan(link:Node)->void:
 	_lan=link
+
+# Distinguish the four fixed legacy ownership slots from the one Solo bonus.
+# Regression callers can check the original identities after visiting Panj.
+func original_roster_intact()->bool:
+	if cars.size()<FLEET_SLOTS or cars.size()>FLEET_SLOTS+1:return false
+	for i in FLEET_SLOTS:
+		if cars[i].instance_id!=Roster.data.vehicles[i].instance_id or cars[i].model_key!=Roster.data.vehicles[i].model_key:return false
+	return cars.size()==FLEET_SLOTS or (lan_role.is_empty() and cars[4]==panj_bmw and panj_bmw.model_key==BMW.MODEL)
 
 func _proxy_slot(car: RigidBody3D) -> int:
 	if not is_instance_valid(car) or _own_lan_car()<0:return -1
@@ -319,24 +339,25 @@ func _ground(xz:Vector2,excluded:Array[RID]=[])->Dictionary:
 	return hit
 
 func _place(i:int)->void:
-	var slot:Dictionary=_slots[i]
-	var row:Dictionary=Roster.data.vehicles[i]
+	_place_row(i,_slots[i],Roster.data.vehicles[i],true)
+
+func _place_row(i:int,slot:Dictionary,row:Dictionary,report_failure:bool)->bool:
 	var p:=Vector2(float(slot.x),float(slot.z))
 	var yaw:=deg_to_rad(float(slot.yaw_deg))
 	var upright:=Basis(Vector3.UP,yaw)
 	var spec:=Catalog.get_spec(row.model_key)
 	var dims:Vector3=spec.dims
 	if not p.is_finite() or not land.valid_visit_position(Vector3(p.x,0,p.y)) or p.distance_to(Vector2(actor.global_position.x,actor.global_position.z))<4.:
-		failures.append(row.instance_id+": position")
-		return
+		if report_failure:failures.append(row.instance_id+": position")
+		return false
 	var centre:=_ground(p)
 	if centre.is_empty():
-		failures.append(row.instance_id+": ground")
-		return
+		if report_failure:failures.append(row.instance_id+": ground")
+		return false
 	for car in cars:
 		if car.global_position.distance_to(Vector3(p.x,centre.position.y,p.y))<3.0:
-			failures.append(row.instance_id+": spacing")
-			return
+			if report_failure:failures.append(row.instance_id+": spacing")
+			return false
 	var basis:=Basis.looking_at((-upright.z).slide(centre.normal).normalized(),centre.normal)
 	# Verify the actual full hull corners sit on the same local surface.
 	for a in [-1.,1.]:
@@ -344,8 +365,8 @@ func _place(i:int)->void:
 			var offset:=basis*Vector3(a*dims.x*.52,0,b*dims.z*.52)
 			var under:=_ground(p+Vector2(offset.x,offset.z))
 			if under.is_empty() or absf(under.position.y-(centre.position.y+offset.y))>.30:
-				failures.append(row.instance_id+": wheel support")
-				return
+				if report_failure:failures.append(row.instance_id+": wheel support")
+				return false
 	var box:=BoxShape3D.new()
 	box.size=Vector3(dims.x+.24,dims.y-.14,dims.z+.32)
 	var q:=PhysicsShapeQueryParameters3D.new();q.shape=box
@@ -354,13 +375,13 @@ func _place(i:int)->void:
 	q.collision_mask=WORLD_MASK
 	q.exclude=[actor.get_rid()]
 	if not get_world_3d().direct_space_state.intersect_shape(q,1).is_empty():
-		failures.append(row.instance_id+": blocked parking stall")
-		return
+		if report_failure:failures.append(row.instance_id+": blocked parking stall")
+		return false
 	var car:=Vehicle.new()
 	if not car.init_stage(row,visual,condition):
 		car.free()
-		failures.append(row.instance_id+": model/trim")
-		return
+		if report_failure:failures.append(row.instance_id+": model/trim")
+		return false
 	# Slot is at the authored visual midpoint; the mass datum is not always centred.
 	car.position=seat_origin-basis*car.get_visual_datum_local_m()+basis.y*.016
 	car.basis=basis
@@ -388,7 +409,7 @@ func _place(i:int)->void:
 	# All cars share models/recordings but keep independent spatial emitters.
 	# Their sources and mixing tick are stopped until they are actually used.
 	var sound := CarSound.new()
-	sound.name="AstraVehicleSound" if car.model_key=="opel_astra_g" else "CorollaVehicleSound"
+	sound.name="BMWVehicleSound" if car.model_key=="bmw_m5_cs" else ("AstraVehicleSound" if car.model_key=="opel_astra_g" else "CorollaVehicleSound")
 	car.add_child(sound)
 	sound.setup(car,_road_under_car)
 	if is_instance_valid(session.district_sound):sound.set_exterior_bus(session.district_sound.exterior_bus)
@@ -396,6 +417,33 @@ func _place(i:int)->void:
 	sound.start_parked()
 	_sound_by_car[car]=sound
 	if car_sound==null:car_sound=sound
+	return true
+
+func _try_panj_bmw()->void:
+	var site:Node3D=land.get("panj")
+	if _bmw_failed or not is_instance_valid(site) or not bool(site.get("prepared")) or not visual.models.has(BMW.MODEL):return
+	var aim:=site.to_global(BMW.PARK_LOCAL)
+	if actor.global_position.distance_squared_to(aim)>390.*390.:return
+	# Warm the real model before the existing civic builder finishes; avoid
+	# first-opening the GLB when the user gets to the parking bay.
+	if not _bmw_requested:
+		_bmw_requested=ResourceLoader.load_threaded_request(BMW.ASSET_PATH,"PackedScene")==OK
+		if not _bmw_requested:_bmw_failed=true
+		return
+	if visual.bmw_scene==null:
+		match ResourceLoader.load_threaded_get_status(BMW.ASSET_PATH):
+			ResourceLoader.THREAD_LOAD_LOADED:visual.bmw_scene=ResourceLoader.load_threaded_get(BMW.ASSET_PATH) as PackedScene
+			ResourceLoader.THREAD_LOAD_FAILED,ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:_bmw_failed=true
+		if visual.bmw_scene==null:return
+	if not bool(site.get("built")):return
+	# Only one real car: the successful slot stays occupied and is never
+	# re-created or relocated if the player later leaves Panj.
+	for local:Vector3 in BMW.PARK_SLOTS:
+		var at:=site.to_global(local)
+		var slot:Dictionary={"x":at.x,"z":at.z,"yaw_deg":rad_to_deg(site.global_rotation.y)}
+		if _place_row(FLEET_SLOTS,slot,BMW.ROW,false):
+			panj_bmw=cars.back()
+			return
 
 func _road_under_car(at:Vector3)->StringName:
 	var district:=session.get("district_sound") as Node
@@ -615,6 +663,7 @@ func _register_cabin(car:RigidBody3D)->void:
 	var visual_root:Node3D=car.get_node("FleetVisual")
 	var points:Array[Marker3D]=[]
 	var sockets:Array=COROLLA_SEATS if car.model_key=="toyota_corolla_s_2012" else ASTRA_SEATS
+	if car.model_key==BMW.MODEL:sockets=BMW.SEATS
 	for i:int in sockets.size():
 		var marker:=visual_root.get_node("DriverSeat") as Marker3D if i==0 else Marker3D.new()
 		if i>0:
@@ -634,6 +683,8 @@ func _side(seat:int)->float:
 
 func _handle_local(seat:int,car:RigidBody3D=null)->Vector3:
 	var row:=0 if seat<2 else 1
+	if is_instance_valid(car) and car.model_key==BMW.MODEL:
+		return Vector3(_side(seat)*BMW.HANDLE_X[row],BMW.HANDLE_Y[row],BMW.HANDLE_Z[row])
 	if is_instance_valid(car) and car.model_key=="toyota_corolla_s_2012":
 		return Vector3(_side(seat)*float(COROLLA_HANDLE_X[row]),float(COROLLA_HANDLE_Y[row]),float(COROLLA_HANDLE_Z[row]))
 	return Vector3(_side(seat)*float(ASTRA_HANDLE_X[row]),float(ASTRA_HANDLE_Y[row]),float(ASTRA_HANDLE_Z[row]))
@@ -727,6 +778,7 @@ func _set_beam_mode(car:RigidBody3D,mode:int)->void:
 			# Measured front optic centres; start forward of the optical cover.
 			var half_width:=((.62 if high else .73) if toyota else (.55 if high else .63))
 			spot.position=datum+Vector3(side*half_width,.68 if toyota else .65,-2.12 if toyota else -2.05)
+			if car.model_key==BMW.MODEL:spot.position=datum+Vector3(side*(.61 if high else .756),.635,-2.24)
 			spot.rotation=Vector3(deg_to_rad(-1.9 if high else -5.0),deg_to_rad(-float(side)*(2.0 if high else 7.0)),0.)
 			spot.spot_angle=15.0 if high else 25.0
 			spot.spot_angle_attenuation=1.0
@@ -966,6 +1018,9 @@ func _update_camera(delta:float)->void:
 			# Authored eye (-.36,1.155,.05), accounting for the -.037 registration.
 			eye=Vector3(0.,.709,.008)
 			pitch-=.34
+		elif current.model_key==BMW.MODEL:
+			eye=BMW.CABIN_EYE
+			pitch-=.12
 		elif is_driver() and current.model_key=="toyota_corolla_s_2012":
 			eye=Vector3(0.,.664,-.075)
 			pitch-=.16

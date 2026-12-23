@@ -2,6 +2,7 @@ extends RefCounted
 ## Every engine-family and vehicle selection is explicit. These are OROM toy
 ## tuning estimates: [tank mL, moving mL/km, idle mL/h, rolling wear permyriad].
 const TRIMS := {
+ "bmw_m5_cs/bmw_m5_cs_f90_2021_8at":["gasoline","game_calibration",[68000,112,1350,11200]],
  "toyota_corolla_s_2012/corolla_s_2012_us_18_mt5":["gasoline","game_calibration",[50000,74,720,10100]],
  "opel_astra_g/astra_g_classic2_2007_pl_z16xep_mt5":["gasoline","named_fixture",[52000,75,710,10100]],
  "mercedes_s_class_1999/s320_w220_065_1999_de_m112_at5":["gasoline","named_fixture",[88000,115,980,11200]],

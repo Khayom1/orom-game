@@ -6,8 +6,10 @@ const HUB_NAMES := ["front_left", "front_right", "rear_left", "rear_right"]
 const ASTRA_WHEELS := ["WheelFL", "WheelFR", "WheelRL", "WheelRR"]
 const ASTRA := "opel_astra_g"
 const COROLLA := "toyota_corolla_s_2012"
+const BMW := preload("../../../bmw_m5_cs.gd")
 const INSTRUMENTS := ["Steering", "NeedleSpeed", "NeedleRPM", "NeedleFuel", "GearLever"]
 var models: Dictionary = {}
+var bmw_scene:PackedScene
 var palette: Dictionary = {}
 var _cache: Dictionary = {}
 var _paint_cache: Dictionary = {}
@@ -80,6 +82,8 @@ func _init() -> void:
 	if parsed is Dictionary and parsed.get("schema") == "orom.district.art/1":
 		models = parsed.models
 		palette = parsed.palette_hex
+	if ResourceLoader.exists(BMW.ASSET_PATH,"PackedScene"):
+		models[BMW.MODEL]={"radius":.351507,"seat":Array([BMW.SEATS[0].x,BMW.SEATS[0].y,BMW.SEATS[0].z])}
 
 func _source(model: String, role: String) -> Node3D:
 	var rec: Dictionary = models.get(model, {}).get("files", {}).get(role, {})
@@ -290,8 +294,32 @@ func _apply_drive_lamps(parts:Dictionary,rows:Array)->void:
 				_optics[key]=red
 		mesh.set_surface_override_material(row[1],_optics[key])
 
+func _update_bmw_lamps(parts:Dictionary,mode:int,brake:bool)->void:
+	if not parts.has("bmw_body"):return
+	var cache:Dictionary=parts.get("bmw_lamp_materials",{})
+	if cache.is_empty():
+		for mesh:MeshInstance3D in _meshes(parts.bmw_body):
+			for i in mesh.mesh.get_surface_count():
+				var m:=mesh.mesh.surface_get_material(i) as BaseMaterial3D
+				if m==null:continue
+				var label:=m.resource_name
+				var front:=label.contains("L-shaped guides") or label.contains("projector convex optics")
+				var rear:=label.contains("running red LED guides")
+				if not (front or rear):continue
+				var local:=m.duplicate() as BaseMaterial3D
+				mesh.set_surface_override_material(i,local)
+				cache[local]=front
+		parts["bmw_lamp_materials"]=cache
+	for material:BaseMaterial3D in cache:
+		var front:bool=cache[material]
+		var light_on:=mode>0 if front else brake or mode>0
+		material.emission_enabled=light_on
+		material.emission=Color("#ffdd7e") if front else Color("#ff1911")
+		material.emission_energy_multiplier=(3.4 if mode==2 else 1.8) if front else (3.1 if brake else 1.0)
+
 func set_drive_lamps(parts:Dictionary,mode:int,brake:bool)->void:
 	parts["beam_level"]=clampi(mode,0,2);parts["service_braking"]=brake
+	if parts.model==BMW.MODEL:_update_bmw_lamps(parts,mode,brake)
 	for key in ["far_lamps","near_lamps"]:
 		if parts.has(key):_apply_drive_lamps(parts,parts[key])
 	if parts.model==COROLLA:set_corolla_low_beam(parts,mode!=0)
@@ -381,10 +409,42 @@ func _apply_finish_impacts(parts: Dictionary, shell: Node3D) -> void:
 			for j in DAMAGE_UNIFORMS.size():
 				finish.set_shader_parameter(DAMAGE_UNIFORMS[j],marks[j])
 
+func _populate_bmw(parts:Dictionary, target:Array)->bool:
+	var source:=bmw_scene if bmw_scene!=null else load(BMW.ASSET_PATH) as PackedScene
+	if source==null:return false
+	var shape:=source.instantiate() as Node3D
+	if shape==null:return false
+	var pivots:Array[Node3D]=[]
+	for label:String in BMW.WHEEL_NAMES:
+		var pivot:=shape.find_child(label,true,false) as Node3D
+		if pivot==null:shape.free();return false
+		pivots.append(pivot)
+	shape.position.z+=BMW.MODEL_Z
+	var parent:Node3D=parts.root
+	parent.add_child(shape);target.append(shape)
+	for i in 4:
+		var pivot:=pivots[i]
+		var rest:=_relative_to(pivot,parent.get_parent_node_3d())
+		pivot.owner=null # Runtime reparent leaves the imported packed scene.
+		pivot.get_parent().remove_child(pivot)
+		var roll:Node3D=parts.rolls[i]
+		roll.add_child(pivot)
+		pivot.transform=Transform3D(Basis.IDENTITY,parts.hub_rest[i]).affine_inverse()*rest
+		# The imported centres differ by a few mm from the official track;
+		# keep the original high detail wheel, align centres with solver hubs.
+		pivot.position=Vector3.ZERO
+		target.append(pivot)
+	# Only the original high-detail mesh is present; the engine chooses
+	# visibility and built-in imported LOD. No duplicate model.
+	parts["bmw_body"]=shape
+	_update_bmw_lamps(parts,0,false)
+	return true
+
 func _populate(parts: Dictionary, is_far: bool) -> bool:
 	var target: Array = parts.far if is_far else parts.near
 	var parent: Node3D = parts.root
 	var model: String = parts.model
+	if model==BMW.MODEL:return _populate_bmw(parts,target)
 	if model in [ASTRA, COROLLA]:
 		var shape := _premium(model, "premium_far" if is_far else "premium_near")
 		if shape == null:
@@ -498,6 +558,12 @@ func set_far(parts: Dictionary, far: bool) -> bool:
 	var requested: Array = parts.far if far else parts.near
 	if not requested.is_empty():
 		return true
+	if parts.model==BMW.MODEL:
+		# Same native model and animated wheels; do not destroy/re-import when
+		# changing interest tier. Array ownership moves without duplication.
+		var previous:Array=parts.near if far else parts.far
+		requested.append_array(previous);previous.clear()
+		return not requested.is_empty()
 	if not _populate(parts, far):
 		_release(requested)
 		push_error("District vehicle LOD unavailable: " + str(parts.model))

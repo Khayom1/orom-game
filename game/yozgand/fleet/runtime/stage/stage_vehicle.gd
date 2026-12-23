@@ -201,6 +201,9 @@ func _bridge(state: PhysicsDirectBodyState3D) -> void:
  _power_input.wheel_rad_s = shaft
  _power_input.service_brake = brake
  _power_input.throttle = absf(_driver.x) if active and running and not _parking and brake<.5 and not asking_wrong_way else 0.0
+ # BMW factory electronic forward governor; no forced velocity or teleport.
+ if model_key=="bmw_m5_cs" and speed>0.:
+  _power_input.throttle *= 1.0-smoothstep(300./3.6,305./3.6,speed)
  _power_input.combustion_derate = clampf(float(_view.get("torque_bp",0))/10000.0,0.0,1.0)
  _readback = _power.tick(_power_input)
  if not _readback.ok:

@@ -7,7 +7,7 @@ const SUBSTEP_MAX := 1.0 / 480.0
 const STOP_RPM := 24.0
 const RPM_HARD := 14000.0
 const MODELS := [&"opel_astra_g",&"toyota_corolla_s_2012",&"mercedes_s_class_1999",&"lada_niva_4x4",&"toyota_prado_120",
-    &"vaz_2107",&"vaz_2110",&"vaz_2106",&"daewoo_nexia"]
+    &"vaz_2107",&"vaz_2110",&"vaz_2106",&"daewoo_nexia",&"bmw_m5_cs"]
 
 var _model_id: StringName = &""
 var _spec: Dictionary = {}
@@ -70,7 +70,7 @@ func reset(start_running := true) -> void:
     _audio_overrun = 0.0
 
 func valid_spec(s: Dictionary) -> bool:
-    if s.get("gearbox") not in ["manual","automatic"] or s.get("drive_layout") not in ["FWD","RWD","AWD"]         or not s.get("gear_ratios") is Array or s.gear_ratios.size() < 4 or s.gear_ratios.size() > 6         or not s.get("net_torque_curve_nm") is Array or s.net_torque_curve_nm.size() < 5:
+    if s.get("gearbox") not in ["manual","automatic"] or s.get("drive_layout") not in ["FWD","RWD","AWD"]         or not s.get("gear_ratios") is Array or s.gear_ratios.size() < 4 or s.gear_ratios.size() > 8         or not s.get("net_torque_curve_nm") is Array or s.net_torque_curve_nm.size() < 5:
         return false
     for key in ["idle_rpm","stall_rpm","limiter_rpm","peak_torque_nm","peak_torque_rpm","power_kw",
             "power_rpm","inertia_kgm2","reverse_ratio","final_drive","transfer_high","efficiency","drag_idle_nm",

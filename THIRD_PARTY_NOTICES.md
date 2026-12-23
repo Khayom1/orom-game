@@ -180,3 +180,14 @@ recorded Opel Astra 1.6 16V is not asserted to be the exact trim/year.
 Panj quarter: [road/building dataset licenses, extent, attribution and game-only road adapters](game/yozgand/PANJ-QUARTER.md).
 
 [Settlement shade and land cover](game/yozgand/SETTLEMENT-LANDSCAPE.md): derived ESA WorldCover 2021 v200 classes, CC BY 4.0; source, attribution and modifications in the linked file.
+
+### Panj Solo BMW M5 CS
+
+The original BMW M5 CS (F90) vehicle mesh by **fvrenbld**, supplied as an
+archive by the project owner, is attributed to the author under CC BY 4.0:
+https://sketchfab.com/3d-models/bmw-m5-cs-f90-8f74fb3420e24213aaeea33dc99450a3.
+License: https://creativecommons.org/licenses/by/4.0/. The project adapts
+paint, materials, cabin texture finish, optics, wheel registration and plates.
+BMW roundel reference: https://commons.wikimedia.org/wiki/File:BMW.svg. BMW
+marks identify the depicted product; no manufacturer endorsement is implied.
+Exact export attribution and integrity hashes are in assets/panj_bmw/BMW-M5-CS.manifest.json.

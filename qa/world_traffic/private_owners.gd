@@ -40,7 +40,7 @@ func run()->void:
    check(not civil.d.walkers.has(id) and not mgr.live.has(oid-1 if r.returning else oid+1),"no duplicate walker or car "+str(oid))
    tested=true;break
   check(tested,"native scheduled driver travelled "+str(distance)+"m on leg "+str(oid))
- check(mgr.visit.fleet.cars.size()==4,"all four playable cars intact")
+ check(mgr.visit.fleet.original_roster_intact(),"all four playable cars intact")
  game.return_to_menu();await ticks(6)
  print("PRIVATE_CARS ",checks-failures,"/",checks)
  quit(int(failures>0))
