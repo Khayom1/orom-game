@@ -168,6 +168,7 @@ func _build_district() -> void:
 		instance.rotation.y = site["yaw"]
 		instance.name = site["id"]
 		civic_layer.add_child(instance)
+		preload("res://assets/yozgand_real/materials/regional_exterior_finish.gd").apply(instance)
 		if site["id"] == "school":
 			var threshold := SCHOOL_THRESHOLD.new() as Node3D
 			threshold.name = "SchoolGroundThreshold"
@@ -195,6 +196,7 @@ func _build_district() -> void:
 		if not is_inside_tree() or is_queued_for_deletion(): return
 	var background: Node3D = SHELLS.new()
 	background.name = "ExteriorOnlyBuildings"
+	background.regional_architecture = true
 	add_child(background)
 	var shell_report: Dictionary = await background.build(shelter_records, elevation, excluded, (preload(BASE + "frontages.json") as JSON).data, stagger_initial_build)
 	if not is_inside_tree() or is_queued_for_deletion(): return

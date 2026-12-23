@@ -2,6 +2,7 @@ shader_type spatial;
 // The only sample is an already-loaded mipmapped district aggregate. All grout
 // is measured in metres; fade subpixel joints instead of sharpening against motion.
 #include "res://assets/yozgand_real/materials/normal_frame.gdshaderinc"
+#include "res://game/yozgand/walkway_relief.gdshaderinc"
 uniform sampler2D stone_tile : hint_default_white,repeat_enable,filter_linear_mipmap_anisotropic;
 float stone_id(vec2 cell){
 	vec3 v=fract(vec3(cell.xyx)*vec3(.1031,.11369,.13787));
@@ -45,7 +46,10 @@ void fragment(){
 	diffuse=mix(diffuse,vec3(.324,.302,.256)+grain*.17,joint*.81);
 	diffuse+=vec3(.018,.016,.012)*worn;
 	ALBEDO=OUTPUT_IS_SRGB ? diffuse : pow(max(diffuse,vec3(.01)),vec3(2.2));
+	// Extrude only the apparent mortar lip: same native walkway triangles.
+	float height=.006*smoothstep(.004,.021,groove+grain*.003)+.0015*grain;
+	NORMAL=walkway_relief_normal(NORMAL,dFdx(VERTEX),dFdy(VERTEX),dFdx(height),dFdy(height),detail);
 	NORMAL=layered_normal(VERTEX,NORMAL,m,stone.gb*2.-1.,(.26+(.18*float(brick)))*detail);
-	ROUGHNESS=brick ? .87 : .91;
+	ROUGHNESS=clamp((brick ? .87 : .91)+grain*.052+joint*.035-worn*.022*detail,.80,.98);
 	SPECULAR=.18;
 }

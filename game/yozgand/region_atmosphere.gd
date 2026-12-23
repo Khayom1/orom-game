@@ -20,8 +20,11 @@ func apply(env: Environment, colors: ProceduralSkyMaterial, sun: DirectionalLigh
 					_material.set_shader_parameter("ridge_relief",atlas)
 					_material.set_shader_parameter("ultra_ridge_relief",true)
 		var s := Sky.new()
-		s.radiance_size = Sky.RADIANCE_SIZE_128 if ultra_daylight else Sky.RADIANCE_SIZE_64
-		s.process_mode = Sky.PROCESS_MODE_QUALITY
+		s.radiance_size = Sky.RADIANCE_SIZE_256 if ultra_daylight else Sky.RADIANCE_SIZE_64
+		# Identical high-quality importance sampling distributed over the seven
+		# roughness layers, rather than recalculating all layers on one frame at
+		# each minute of the slowly interpolated authored sky.
+		s.process_mode = Sky.PROCESS_MODE_INCREMENTAL if ultra_daylight else Sky.PROCESS_MODE_QUALITY
 		s.sky_material = _material
 		env.sky = s
 	var day := mode == 0

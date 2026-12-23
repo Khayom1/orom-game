@@ -1,4 +1,5 @@
 extends RefCounted
+const Frusta:=preload("res://game/yozgand/view_frustum_snapshot.gd")
 ## One reversible residency decision per civic building, shared algorithm.
 ## Bounds come from the actual lightweight facade, padded for near protrusions.
 ## The collision tree and facade never belong to this policy.
@@ -78,7 +79,7 @@ func wants(site: Node3D, far: Node3D, observer: Vector3, resident: bool, pending
 	return resident and (now<_keep_until_ms or Engine.get_process_frames()<_keep_until_frame)
 
 func _intersects(camera: Camera3D, center: Vector3, half: Vector3, margin: float) -> bool:
-	for plane: Plane in camera.get_frustum():
+	for plane: Plane in Frusta.planes(camera):
 		var support := plane.normal.abs().dot(half)
 		if plane.distance_to(center) > support + margin:
 			return false

@@ -46,6 +46,9 @@ var _previous_mode := Node.PROCESS_MODE_INHERIT
 var _previous_visible := true
 var _last_focus := Vector3.INF
 var _frame_guard: RefCounted
+var _ultra_visual_policy: RefCounted
+var _reflection_bank:Node3D
+var _reflection_clock:Node
 var _map_suspended_world_draw := false
 var _local_weather: Node3D
 
@@ -215,6 +218,7 @@ func _fit_native_surface(container: SubViewportContainer) -> void:
 	container.size = Vector2(target)
 	if ultra and _frame_guard != null: _frame_guard.apply_sample_budget()
 	elif viewport.msaa_3d != aa: viewport.msaa_3d = aa
+	if _ultra_visual_policy!=null:_ultra_visual_policy.apply_antialias(viewport)
 	container.scale = logical / Vector2(target)
 	viewport.size_2d_override = Vector2i(logical.round())
 	viewport.size_2d_override_stretch = true
@@ -282,6 +286,9 @@ func _open(source: PackedScene) -> void:
 	# light/environment when the built village already provides its own.
 	if not _has_type(world, &"WorldEnvironment"): _add_environment()
 	if not _has_type(world, &"DirectionalLight3D"): _add_light()
+	if primary and _quality()==3:
+		_ultra_visual_policy=preload("res://game/yozgand/ultra_visual_policy.gd").new()
+		_ultra_visual_policy.setup(viewport,_frame_guard_sun())
 
 	var spawn := world.get_node("VisitSpawn") as Marker3D
 	var hud := CanvasLayer.new()
@@ -431,6 +438,12 @@ func _open(source: PackedScene) -> void:
 			world.add_child(_local_weather)
 			_local_weather.setup(world, viewport, light_preview, _quality())
 		_setup_district_sound(light_preview)
+		if _quality()==3 and is_instance_valid(light_preview) and world.has_method("arrival_marker"):
+			_reflection_bank=preload("res://game/yozgand/district_reflection_bank.gd").new()
+			_reflection_bank.name="DistrictReflectionBank"
+			world.add_child(_reflection_bank)
+			_reflection_bank.setup(world)
+			_reflection_clock=light_preview
 		if game.mobile_startup_profile and _quality() > 0:
 			_frame_guard = preload("res://game/yozgand/android_frame_guard.gd").new()
 			_frame_guard.setup(viewport, _frame_guard_sun())
@@ -712,6 +725,8 @@ func _physics_process(_delta: float) -> void:
 	if at.is_finite() and at.distance_squared_to(_last_focus) >= 64.0:
 		_last_focus = at
 		world.call("set_visit_focus", _last_focus)
+	if is_instance_valid(_reflection_bank) and is_instance_valid(_reflection_clock) and not _app_paused and _app_focused and visible and not visit_controls.menu_open:
+		_reflection_bank.tick(at,_reflection_clock.reflection_period(),float(world.get("district_pavement_wetness")) if world.has_method("set_district_weather") else 0.)
 
 func _suspend_main_world() -> void:
 	_previous_mode = game.process_mode
@@ -749,6 +764,9 @@ func _action(action: StringName) -> void:
 		&"swim_depth": visitor.request_swim_depth()
 		&"settings": close_visit.call_deferred()
 		&"photo": _set_clean_view(visit_controls.hud_visible)
+
+func _exit_tree()->void:
+	if _ultra_visual_policy!=null:_ultra_visual_policy.release()
 
 func close_visit() -> void:
 	if not active() or primary: return

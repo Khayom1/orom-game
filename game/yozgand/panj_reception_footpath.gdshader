@@ -3,6 +3,7 @@ shader_type spatial;
 // The original walk mesh and all of its support remain untouched. Only a
 // diffuse limestone finish replaces the bright gravel veil in this one court.
 #include "res://assets/yozgand_real/materials/normal_frame.gdshaderinc"
+#include "res://game/yozgand/walkway_relief.gdshaderinc"
 uniform sampler2D local_mineral : hint_default_white, repeat_enable, filter_linear_mipmap_anisotropic;
 
 float slab_noise(vec2 p) {
@@ -38,7 +39,9 @@ void fragment() {
 	face*=1.-chamfer*.090;
 	face=mix(face,vec3(.402,.368,.313)+grain*.10,grout*.64);
 	ALBEDO=OUTPUT_IS_SRGB ? face : pow(max(face,vec3(.01)),vec3(2.2));
-	NORMAL=layered_normal(VERTEX,NORMAL,m,mineral.gb*2.-1.,detail*.20);
-	ROUGHNESS=.92;
+	float height=.006*smoothstep(.004,.024,rim+grain*.003)+.0016*grain;
+	NORMAL=walkway_relief_normal(NORMAL,dFdx(VERTEX),dFdy(VERTEX),dFdx(height),dFdy(height),detail);
+	NORMAL=layered_normal(VERTEX,NORMAL,m,mineral.gb*2.-1.,detail*.34);
+	ROUGHNESS=clamp(.91+grout*.047+grain*.050-.02*shade*detail,.83,.98);
 	SPECULAR=.13;
 }

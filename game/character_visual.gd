@@ -4,6 +4,7 @@ extends Node3D
 
 signal action_event(action: String, phase: String)
 
+const PlayerSampling:=preload("res://game/people/player_texture_sampling.gd")
 const JumpPose = preload("res://game/jump_pose.gd")
 const SwimPose = preload("res://game/swim_pose.gd")
 const CrouchMotion=preload("res://game/yozgand/crouch_motion.gd")
@@ -161,13 +162,16 @@ func _ready() -> void:
 	animator.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
 	_configure_clips(animator)
 	_cache_bones(skeleton, _bones)
+	var player_view:=model_index==0 and not get_parent().has_meta(&"district_job")
+	var player_materials:Dictionary={}
 	for node in body.find_children("*", "MeshInstance3D", true, false):
 		var mesh := node as MeshInstance3D
+		if player_view:PlayerSampling.apply(mesh,player_materials)
 		mesh.extra_cull_margin = 1.8
 		_meshes.append(mesh)
 		_cache_blinks(mesh)
 		_cache_mouth(mesh)
-	if model_index == 0 and not get_parent().has_meta(&"district_job"):
+	if player_view:
 		var arm_scene := load("res://assets/characters/player_arms.glb") as PackedScene
 		if arm_scene != null:
 			arms = arm_scene.instantiate() as Node3D
@@ -186,6 +190,7 @@ func _ready() -> void:
 			for node in arms.find_children("*", "MeshInstance3D", true, false):
 				var mesh := node as MeshInstance3D
 				mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+				PlayerSampling.apply(mesh,player_materials)
 				mesh.extra_cull_margin = 1.8
 			arms.visible = false
 	for side:String in ["L","R"]:_sole_sets[side]=ShoeHull.markers(MODELS[model_index].get_file().get_basename(),side)

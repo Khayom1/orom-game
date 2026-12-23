@@ -96,6 +96,8 @@ func _install(row:Dictionary,scene:PackedScene)->void:
  if not house.has_node(row.anchors.gate) or not house.has_node(row.anchors.front):
   lot.free();errors[id]="missing native gate or front";return
  add_child(lot);active[id]=lot;loads+=1;peak=maxi(peak,active.size())
+ preload("res://assets/yozgand_real/materials/native_house_plaster.gd").apply(house)
+ preload("res://assets/yozgand_real/materials/regional_exterior_finish.gd").apply(house)
  _apron(lot,house.get_node(row.anchors.gate).global_position,pair(row.road_edge_xz))
  var original:Dictionary={}
  for obj:CollisionObject3D in lot.find_children("*","CollisionObject3D",true,false):original[obj]=obj.process_mode

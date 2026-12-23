@@ -52,10 +52,18 @@ vec3 daylight_atmosphere(vec3 ray, bool background_pass) {
 	// pointed at the ground. Paint, glass and polished metal need a readable
 	// land/sky boundary. Use the regional horizon, not an invented streetscape.
 	if (!background_pass) {
-		float u=atan(ray.x,-ray.z)/6.2831853+.5;
-		vec3 peaks=texture(valley_horizon,vec2(u,.5)).rgb*.18;
-		float ridge=max(peaks.r,max(peaks.g,peaks.b));
-		float ground=1.-smoothstep(ridge-.045,ridge+.035,ray.y);
+		// The LDR source and scaling bound every ridge to [0,.18].
+		// Outside the possible smoothstep interval, the original ground
+		// weight is exactly one/zero: skip atan and the texture lookup.
+		float ground=0.;
+		if (ray.y<=-.045) {
+			ground=1.;
+		} else if (ray.y<.215) {
+			float u=atan(ray.x,-ray.z)/6.2831853+.5;
+			vec3 peaks=texture(valley_horizon,vec2(u,.5)).rgb*.18;
+			float ridge=max(peaks.r,max(peaks.g,peaks.b));
+			ground=1.-smoothstep(ridge-.045,ridge+.035,ray.y);
+		}
 		// Muted summer fields/road aggregate, bounded so shaded glass is not black.
 		vec3 land=mix(sky_in_mist.rgb*vec3(.29,.26,.20),sky_in_mist.rgb*vec3(.50,.52,.44),smoothstep(-.45,.06,ray.y));
 		c=mix(c,land,ground);

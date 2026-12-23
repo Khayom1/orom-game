@@ -165,6 +165,8 @@ func _rebuild() -> void:
 	mat.set_shader_parameter("macro_image", MACRO)
 	mat.set_shader_parameter("detail_image", MICRO)
 	mat.set_shader_parameter("dirt_study",preload("res://assets/yozgand_real/materials/packed_ground.webp"))
+	mat.set_shader_parameter("soil_gravel_scan",preload("res://assets/yozgand_real/materials/road_gravel_2k.webp"))
+	mat.set_shader_parameter("soil_gravel_ready",true)
 	mat.set_shader_parameter("ground_contacts",preload("res://assets/yozgand_real/materials/ground_contacts.webp"))
 	mat.set_shader_parameter("garden_cover", COVER)
 	mat.set_shader_parameter("lane_contact", LANE_CONTACT)

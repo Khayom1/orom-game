@@ -42,8 +42,10 @@ void fragment(){
 	float rough=.94, spec=.16;
 	float wheelbed=0.;
 	float rut_slope=0.;
-	// Only paved roads, the existing drainage-safe gravel shoulder strip and
-	// existing painted road marks. Earth/fields/rills retain their own surface.
+	// Paved lanes/paint and drainage-safe shoulders keep their existing
+	// measured finish. Unsealed residential lanes and tracks now use a
+	// separate, exposure-weighted gravel layer, not the asphalt/paint mask.
+	// Fields, both rill beds, water, and actual plant strips stay untouched.
 	bool is_photo_paved=style<.18;
 	bool is_photo_shoulder=style>.435 && style<.45 && (hw>1.4 || hw<=.18);
 	bool is_photo_paint=style>.85 && style<1.1;
@@ -56,6 +58,7 @@ void fragment(){
 	vec4 road_study=vec4(.5,.5,.5,.9);
 	if(photo_active)road_study=road_photo_sample(puv,pdx,pdy,photo_gravel);
 	float photo_wet_relief=1.;
+	float loose_road_relief=0.;
 	if(style>1.1){
 		if(!north_verge_finish){discard;}
 		soil=tint.rgb;
@@ -112,6 +115,18 @@ void fragment(){
 		soil+=vec3(1.,.94,.82)*(g*(.11+.30*exposed)+body*.11+cloud*.13+.07*stone*exposed);
 		soil=mix(soil,vec3(.490,.430,.335)+vec3(g*.37+body*.13),bank*.47);
 		rough=mix(.98,.92,wheelbed);
+		// Real measured gravel only where loose stone is plausible. Rural
+		// wheel lanes (.27) retain the soft, compact rut; foot/track (.36)
+		// has no fabricated wheel gauge. Existing alluvium/soil stays below it.
+		if(road_photo_ready && style>=.18 && photo_cover>.001){
+			float patches=smoothstep(.33,.76,.58*coarse.g+.42*broad.g);
+			loose_road_relief=photo_cover*exposed*(.22+.68*patches);
+			if(loose_road_relief>.003){
+				road_study=road_photo_sample(puv,pdx,pdy,1.);
+				soil=road_photo_colour(soil,road_study,1.,loose_road_relief);
+				rough=road_photo_roughness(rough,road_study,1.,loose_road_relief);
+			}
+		}
 	}else if(style<.55){
 		// Coarser angular aggregate and silt on the shoulder/rill bed, no decals.
 		soil=vec3(.462,.404,.309)+vec3(1.,.94,.82)*(g*.74+stone*.16+body*.16+cloud*.16);
@@ -254,6 +269,8 @@ void fragment(){
 	if(photo_active){
 		float relief=(is_photo_paint?.16:mix(.42,.75,photo_gravel))*photo_cover*photo_wet_relief;
 		NORMAL=road_photo_normal(NORMAL,geom_dx,geom_dy,pdx,pdy,road_study,relief);
+	}else if(loose_road_relief>.003){
+		NORMAL=road_photo_normal(NORMAL,geom_dx,geom_dy,pdx,pdy,road_study,.63*loose_road_relief);
 	}
 	ALBEDO=to_working(clamp(soil,vec3(.025),vec3(.92)));
 	ROUGHNESS=rough;SPECULAR=spec;

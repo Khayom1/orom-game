@@ -1,4 +1,5 @@
 extends Node3D
+const Frusta:=preload("res://game/yozgand/view_frustum_snapshot.gd")
 ## Parked district vehicles, with one owner driver and separate rider seats. Does not use the
 ## old coast, change its save, or run the prototype's LAN/yard scene.
 signal occupant_changed(aboard:bool)
@@ -296,7 +297,7 @@ static func sphere_may_be_seen(view:Camera3D,planes:Array[Plane],center:Vector3,
 func _update_visible_detail()->void:
 	var views:=_view_cameras()
 	var frusta:Array=[]
-	for view in views:frusta.append(view.get_frustum())
+	for view in views:frusta.append(Frusta.planes(view))
 	var best:RigidBody3D
 	var best_distance:=INF
 	for car:RigidBody3D in cars:

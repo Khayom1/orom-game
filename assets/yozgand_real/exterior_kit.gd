@@ -55,6 +55,9 @@ var _art_profile := 0.
 var _ultra_frontages := false
 # Per-building, only the authored Panj mapped quarter and lower lane.
 var _panj_architecture := false
+# Shared fitted architectural detail, opted in by the live regional scene and offline West baker.
+var regional_architecture := false
+var _fitted_architecture := false
 var _solid := false
 var _phys := PackedVector3Array()
 var _yard_options := {}
@@ -191,12 +194,13 @@ func _window(base:Vector3,t:Vector3,n:Vector3,w:float,h:float,paint:Color,shutte
 	# shallow view-ray offset behind each sash without a transparent second pane.
 	# Wide living-room sashes / covered bays and small yard-facing privacy lights
 	# are not dressed alike. These are art classes, not observations of residents.
-	if _ultra_frontages or _panj_architecture:
+	if _ultra_frontages or _fitted_architecture:
 		var motif:=2 if subtle and w<.86 else (1 if shutters else (int(floor(sty))%3))
 		var reversed:=t.cross(u).dot(n)<0.
 		glass_type=16.+float(motif)+(.25 if reversed else 0.)
 		if _ultra_frontages:_stats.ultra_window_panes+=1
 		if _panj_architecture:_stats.panj_fitted_windows+=1
+		if _fitted_architecture:_stats.fitted_windows+=1
 	_quad(A,B,C,D,n,glass,glass_type,Vector2.ZERO,Vector2.ONE)
 	# Panj sashes are physical extrusions with shadowed returns, not flat tape.
 	# The maximum depth remains below the original .112 m plaster reveal.
@@ -207,11 +211,11 @@ func _window(base:Vector3,t:Vector3,n:Vector3,w:float,h:float,paint:Color,shutte
 	rails.append([p+n*.020,.047,h-.11])
 	rails.append([p+u*h*.23+n*.024,w-.11,.057])
 	for rail:Array in rails:
-		if _panj_architecture:
+		if _fitted_architecture:
 			_panj_sash_rail(rail[0]+n*.006,t,n,float(rail[1]),float(rail[2]),paint)
 		else:
 			_face(rail[0],t,n,float(rail[1]),float(rail[2]),paint)
-	if _panj_architecture:
+	if _fitted_architecture:
 		# Existing shut glazed recess only. Two small hinge plates and a latch.
 		var hardware:=Color("60635d")
 		for ht:float in [-.30,.28]:
@@ -257,10 +261,11 @@ func _ultra_door_lining(mid:Vector3,t:Vector3,n:Vector3,w:float,h:float,paint:Co
 	_quad(lo+fore+up*strip,hi+fore+up*strip,hi+n*.003+up*strip,lo+n*.003+up*strip,up,face,10.)
 	if _ultra_frontages:_stats.ultra_seated_thresholds+=1
 	if _panj_architecture:_stats.panj_fitted_doors+=1
+	if _fitted_architecture:_stats.fitted_doors+=1
 
 func _door(base:Vector3,t:Vector3,n:Vector3,w:float,h:float,paint:Color,service:bool):
 	var mid=base+Vector3.UP*h*.5
-	if _ultra_frontages or _panj_architecture:
+	if _ultra_frontages or _fitted_architecture:
 		_ultra_door_lining(mid,t,n,w,h,paint,service)
 	else:
 		_face(mid+n*.013,t,n,w+.19,h+.12,Color("82705a"))
@@ -295,7 +300,7 @@ func _door(base:Vector3,t:Vector3,n:Vector3,w:float,h:float,paint:Color,service:
 	if not service:
 		_applied(base+Vector3.UP*(h+.14)+n*.15,t,n,w+.36,.09,.36,Color("8a8674"))
 		_shell_rect(base+n*.16+Vector3.UP*.065,t,n,w+.19,.13,.32,Color("948c7a"),3)
-	if _panj_architecture:
+	if _fitted_architecture:
 		# Powder-coated steel/bronze latch assembly fitted to the existing leaf;
 		# no entry interaction or collision changes. Hinge straps on the opposite jamb.
 		var metal:=Color("ac9673") if not service else Color("73786f")
@@ -423,6 +428,7 @@ func _rainpipe(top:Vector3,foot:Vector3,t:Vector3,n:Vector3,trim:Color,seed:int)
 func _one(row:Dictionary,elevation:Callable,zkey:Vector2i)->bool:
 	var id:=str(row.get("id",""))
 	_panj_architecture=id.begins_with("pr:") or id.begins_with("panj_lane_")
+	_fitted_architecture=_panj_architecture or regional_architecture
 	var pp:=PackedVector2Array()
 	for item in row.get("footprint",[]):
 		var v:Vector2
@@ -1057,6 +1063,7 @@ func _yard_height(e:Callable,q:Vector2)->float:
 	return float(e.call(q.x,q.y)) if e.is_valid() else 0.
 func _yard_add(item:Dictionary,k:Vector2i,elevation:Callable,apron:bool):
 	_panj_architecture=false
+	_fitted_architecture=false
 	_art_profile=0.
 	var a=_xz_for(item.points[0]);var b=_xz_for(item.points[1])
 	if a.distance_to(b)<1.: return
@@ -1108,7 +1115,7 @@ func _yard_add(item:Dictionary,k:Vector2i,elevation:Callable,apron:bool):
 	# Allocate the material by its authored kind, not by cardinal direction or RNG.
 	var finish=12. if design=="brick" else (13. if design=="masonry" else tag)
 	var masonry_face=finish>11.
-	var coping=_ultra_frontages and design=="masonry" and key==WEST_GATE_MARK
+	var coping=design=="masonry" and (regional_architecture or (_ultra_frontages and key==WEST_GATE_MARK))
 	if masonry_face:
 		# Different kiln lots stay consistent across the two sides of the same gate.
 		wall=wall.darkened(float((key >> 3) % 7) * .014)
@@ -1132,7 +1139,7 @@ func _yard_add(item:Dictionary,k:Vector2i,elevation:Callable,apron:bool):
 			# Measured from the authored wall foot (5 cm buried). The shader
 			# reads cap height from the existing, otherwise unused alpha byte.
 			var facing_color:Color=wall
-			if _ultra_frontages:facing_color.a=clampf((h-lip)/2.,.01,.94)
+			if _ultra_frontages or coping:facing_color.a=clampf((h-lip)/2.,.01,.94)
 			_art_profile=4. if coping else 0.
 			_quad(foot0+n*thick,foot1+n*thick,top1+n*thick,top0+n*thick,n,facing_color,finish,Vector2(u,0.),Vector2(span,h-lip))
 			_quad(foot1-n*thick,foot0-n*thick,top0-n*thick,top1-n*thick,-n,facing_color.darkened(.03),finish,Vector2(u+span,0.),Vector2(-span,h-lip))
@@ -1217,6 +1224,8 @@ func build(records:Array,elevation:Callable=Callable(),excluded_ids:Array=[],yar
 	_stats={"render_vertices":0,"index_bytes":0,"buildings":0,"storeys_1":0,"storeys_2":0,"outbuildings":0,"dwellings":0,"skipped_excluded":0,"skipped_invalid":0,"duplicates":0,"cells":0,"base_triangles":0,"detail_triangles":0,"collision_triangles":0,"surfaces":0,"detail_distance_m":NEAR_DISTANCE,"yard_borders":0,"yard_aprons":0,"yard_border_m":0.}
 	_stats.panj_fitted_windows=0
 	_stats.panj_fitted_doors=0
+	_stats.fitted_windows=0
+	_stats.fitted_doors=0
 	if _ultra_frontages:
 		_stats.ultra_window_panes=0
 		_stats.ultra_seated_thresholds=0
@@ -1234,7 +1243,7 @@ func build(records:Array,elevation:Callable=Callable(),excluded_ids:Array=[],yar
 		if not (rid.begins_with("pr:") or rid.begins_with("panj_lane_")):
 			all_panj=false
 			break
-	_mat.set_shader_parameter("panj_architecture_pbr",all_panj)
+	_mat.set_shader_parameter("panj_architecture_pbr",all_panj or regional_architecture)
 	var bins={}
 	for row in records:
 		if typeof(row)!=TYPE_DICTIONARY or not row.has("id"): _stats.skipped_invalid+=1;continue

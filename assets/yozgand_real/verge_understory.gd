@@ -57,6 +57,9 @@ func _grass_mesh(seed:int)->ArrayMesh:
 		var husk:=Color(.54,.47,.28).lerp(Color(.64,.54,.32),rr.randf())
 		_seed(st,head,rr.randf_range(.07,.135),a,.024 if brush else .017,husk)
 	var mesh:=st.commit()
+	# Include the tiny (<= 2.8 cm world) gust envelope even at a frustum edge;
+	# original vertices and actual instance placements remain bit-identical.
+	mesh.custom_aabb=mesh.get_aabb().grow(.045)
 	var mat:=ShaderMaterial.new();mat.shader=MAT;mesh.surface_set_material(0,mat)
 	return mesh
 

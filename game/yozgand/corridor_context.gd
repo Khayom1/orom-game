@@ -202,6 +202,7 @@ func _mount(k: int) -> void:
 	var b: Dictionary=bins[k]
 	if not b.buildings.is_empty():
 		var ext: Node3D=EXTERIORS.new()
+		ext.regional_architecture=true
 		parent.add_child(ext)
 		ext.build(b.buildings,_ground_y)
 	var tree_spots:Array=[]

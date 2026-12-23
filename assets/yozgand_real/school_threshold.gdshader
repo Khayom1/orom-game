@@ -1,4 +1,5 @@
 shader_type spatial;
+#include "res://game/yozgand/walkway_relief.gdshaderinc"
 uniform sampler2D aggregate_tile : hint_default_white, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform vec2 local_origin;
 uniform float length_m;
@@ -55,5 +56,11 @@ void fragment() {
 	finish = mix(finish,baked,bricks*ends*(1.-loss)*.88);
 	vec3 rgb = clamp(finish,vec3(.025),vec3(.92));
 	ALBEDO = OUTPUT_IS_SRGB ? rgb : pow(rgb,vec3(2.2));
-	ROUGHNESS = mix(.98,.89,cov); SPECULAR = .16;
+	// Fine casting irregularities and old chipped slab/brick joints use the
+	// same geometric path and existing three grain samples.
+	float height=.0045*cov*(1.-joints)+.0018*fine-.002*course*bricks;
+	float detail=1.-smoothstep(.035,.19,max(fwidth(p.x),fwidth(p.y)));
+	NORMAL=walkway_relief_normal(NORMAL,dFdx(VERTEX),dFdy(VERTEX),dFdx(height),dFdy(height),detail);
+	ROUGHNESS = clamp(mix(.98,.89,cov)+fine*.038+joints*.032*cov,.83,.995);
+	SPECULAR = .16;
 }

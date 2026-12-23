@@ -1,7 +1,8 @@
 shader_type spatial;
-render_mode cull_disabled, diffuse_burley, specular_disabled;
+render_mode cull_disabled, diffuse_burley, specular_schlick_ggx;
 #include "res://game/yozgand/panj_surface_detail.gdshaderinc"
 #include "res://game/yozgand/settlement_cover.gdshaderinc"
+#include "res://game/yozgand/soil_gravel_finish.gdshaderinc"
 uniform sampler2D aggregate_tile : hint_default_white, repeat_enable, filter_linear_mipmap_anisotropic;
 // Same already shipped regional matte color map and projection as VisualValley.
 uniform sampler2D regional_palette : source_color, filter_linear_mipmap, repeat_disable;
@@ -51,6 +52,16 @@ void fragment(){
  float handoff=valid_palette*smoothstep(390.,558.,distance(CAMERA_POSITION_WORLD.xz,p))*
    smoothstep(.47,.61,footprint);
  float relief=(1.-smoothstep(.075,.47,footprint))*.57;
+ vec2 rock_uv=mineral_layer_uv(p,mid.g,broad.g);
+ vec2 rock_dx=dFdx(rock_uv),rock_dy=dFdy(rock_uv);
+ vec3 geom_dx=dFdx(VERTEX),geom_dy=dFdy(VERTEX);
+ float rock_coverage=mineral_layer_coverage(dFdx(p),dFdy(p));
+ // Ploughed dirt and earthen bunds may expose pebbles. Green cultivated
+ // plots retain their existing continuous vegetation and row markings.
+ float soil_exposure=(1.-smoothstep(.35,.65,rowid))*
+      smoothstep(.38,.78,.62*mid.g+.38*broad.g);
+ float rock_weight=rock_coverage*max(soil_exposure,bund*.34);
+ float soil_rough=.99;
  vec2 region_uv=p/9660.+.5;
  vec2 d_uv_x=dFdx(region_uv),d_uv_y=dFdy(region_uv);
  if(handoff>.0001){
@@ -64,7 +75,13 @@ void fragment(){
   vec4 photo=panj_detail_sample(p);
   field+=vec3(1.,.94,.81)*(photo.r-.5)*relief*.37;
   NORMAL=layered_normal(VERTEX,NORMAL,p,photo.gb*2.-1.,relief);
+  if(soil_gravel_ready && rock_weight>.003){
+   vec4 rock=textureGrad(soil_gravel_scan,rock_uv,rock_dx,rock_dy);
+   field=mineral_layer_colour(field,rock,rock_weight);
+   NORMAL=mineral_layer_normal(NORMAL,geom_dx,geom_dy,rock_dx,rock_dy,rock.gb,rock_weight);
+   soil_rough=mineral_layer_roughness(soil_rough,rock,rock_weight);
+  }
  }
  field=settlement_soil(p,field,detail.r,broad.g,px);
- ALBEDO=work_color(clamp(field,vec3(.1),vec3(.8)));ROUGHNESS=.99;
+ ALBEDO=work_color(clamp(field,vec3(.1),vec3(.8)));ROUGHNESS=soil_rough;SPECULAR=.12*rock_coverage;
 }

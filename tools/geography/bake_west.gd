@@ -62,6 +62,7 @@ func bake()->void:
   panj.prepare(corridor.point_at(corridor.length_m),corridor.point_at(corridor.length_m-24.));root.add_child(panj)
   corridor.terrain_modifier=Callable(panj,"shape_underlay");y=Callable(self,"town_ground")
  var kit:Node3D=KIT.new();root.add_child(kit)
+ kit.regional_architecture=source.ends_with("west-neighborhood.json")
  var st:Dictionary=await kit.build(data.buildings,y,[],{},false)
  var roads:Node3D=STREETS.new();root.add_child(roads)
  var visual_roads:Array=data.roads.duplicate(true)

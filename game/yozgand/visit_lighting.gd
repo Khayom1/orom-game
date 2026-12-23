@@ -259,6 +259,12 @@ func _physics_process(_dt:float)->void:
 	for key in SKY_RANGES: mat.set_shader_parameter(key,lerpf(a.params[key],b.params[key],w))
 	mat.set_shader_parameter(&"sun_position",_sun.global_basis.z.normalized())
 
+## Reflections captured against a stationary authored lighting state.
+## During interpolation the environment radiance is the live reference.
+func reflection_period()->int:
+	if _clock!=null and (_last_pose.x<0 or _last_pose.x!=_last_pose.y):return -1
+	return mode
+
 func _set_torch(enabled: bool) -> void:
 	if not is_instance_valid(torch): return
 	torch.visible=enabled and not _vehicle_aboard

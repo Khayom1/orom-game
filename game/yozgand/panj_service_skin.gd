@@ -2,6 +2,7 @@ extends RefCounted
 ## Shared visible skin only. Works on an authoritative chassis or inert
 ## multiplayer Node3D, and never creates an AI, RPC, seat or collision object.
 const RoadVehicles:=preload("road_vehicle_catalog.gd")
+const Finish:=preload("traffic_surface_finish.gd")
 const Retire:=preload("transit_visual_retire.gd")
 const Seat:=preload("res://game/people/seated_near.gd")
 const Driver := preload("res://game/character_visual.gd")
@@ -62,6 +63,7 @@ func set_detail(want_near:bool)->bool:
 	for mesh:MeshInstance3D in shell.find_children("*","MeshInstance3D",true,false):
 		mesh.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		if not dedicated and not spec.has("traffic_profile"):visual._paint(mesh,"Enamel",str(spec.tint),false)
+		if not dedicated:Finish.apply(mesh,model)
 		if str(role).begins_with("regional_"):
 			mesh.visibility_range_end=173.
 			mesh.visibility_range_end_margin=9.

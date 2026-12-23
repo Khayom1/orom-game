@@ -1,7 +1,8 @@
 shader_type spatial;
-render_mode diffuse_burley, specular_disabled;
+render_mode diffuse_burley, specular_schlick_ggx;
 #include "res://assets/yozgand_real/materials/normal_frame.gdshaderinc"
 #include "res://game/yozgand/settlement_cover.gdshaderinc"
+#include "res://game/yozgand/soil_gravel_finish.gdshaderinc"
 uniform sampler2D ground_contacts : hint_default_black,filter_linear_mipmap,repeat_disable;
 uniform sampler2D dirt_study : hint_default_white,filter_linear_mipmap_anisotropic,repeat_enable;
 uniform sampler2D macro_image : source_color, filter_linear_mipmap, repeat_disable;
@@ -97,6 +98,21 @@ void fragment() {
 	AO=mix(1.,max(.53,dirt.a),dirt_read*.60);
 	AO_LIGHT_AFFECT=.16;
 	NORMAL=layered_normal(VERTEX,NORMAL,dirt_uv,dirt.gb*2.-1.,dirt_read*.67);
+	// Real, occasional exposed gravel on unplanted, dry soil. Never tile
+	// through a garden; subsequent authored lane-contact/bed masks still win.
+	vec2 gx_m=dFdx(ground_m),gy_m=dFdy(ground_m);
+	vec2 gravel_uv=mineral_layer_uv(ground_m,body,lens);
+	vec2 gravel_dx=dFdx(gravel_uv),gravel_dy=dFdy(gravel_uv);
+	float gravel_resolved=mineral_layer_coverage(gx_m,gy_m);
+	float mineral_exposure=(1.-smoothstep(.12,.54,grass))*
+		smoothstep(.43,.77,.67*body+.33*lens)*guard*gravel_resolved;
+	float soil_roughness=.95;
+	if(soil_gravel_ready && mineral_exposure>.003){
+		vec4 gravel_sample=textureGrad(soil_gravel_scan,gravel_uv,gravel_dx,gravel_dy);
+		soil=mineral_layer_colour(soil,gravel_sample,mineral_exposure);
+		NORMAL=mineral_layer_normal(NORMAL,dx,dy,gravel_dx,gravel_dy,gravel_sample.gb,mineral_exposure);
+		soil_roughness=mineral_layer_roughness(soil_roughness,gravel_sample,mineral_exposure);
+	}
 	vec2 contact_uv=(ground_m-vec2(-412.,-462.))/1024.;
 	if(min(contact_uv.x,contact_uv.y)>0.0 && max(contact_uv.x,contact_uv.y)<1.0){
 		vec3 scene_edges=texture(ground_contacts,contact_uv).rgb;
@@ -148,5 +164,6 @@ void fragment() {
 	soil=settlement_soil(ground_m,soil,spread,body,foot);
 	if (!OUTPUT_IS_SRGB) { soil = pow(soil, vec3(2.2)); }
 	ALBEDO = soil * mix(0.94, 1.06, grain);
-	ROUGHNESS = 0.95;
+	ROUGHNESS = soil_roughness;
+	SPECULAR = .13; // subdued dielectric mineral reflection, never emission
 }

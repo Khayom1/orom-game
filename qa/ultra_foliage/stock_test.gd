@@ -66,7 +66,7 @@ func run()->void:
 	var light=s.layer_ui.get_node("DistrictLightingPreview")
 	var solar:DirectionalLight3D=light._sun
 	var env:Environment=light._env
-	check(env.sky.radiance_size==(Sky.RADIANCE_SIZE_128 if ultra else Sky.RADIANCE_SIZE_64),"radiance map bounded")
+	check(env.sky.radiance_size==(Sky.RADIANCE_SIZE_256 if ultra else Sky.RADIANCE_SIZE_64),"radiance map bounded")
 	check(env.ambient_light_source==(Environment.AMBIENT_SOURCE_SKY if ultra else Environment.AMBIENT_SOURCE_COLOR),"day separation")
 	check(absf(solar.rotation_degrees.x-(-38. if ultra else -54.))<.05,"daytime elevation")
 	check(env.fog_depth_begin==76.,"near lane not filled with fog")

@@ -48,6 +48,12 @@ void fragment(){
 		ALBEDO *= 1.-foot*(.096+.074*micro.b);
 		AO *= 1.-.121*foot;
 	}
-	ROUGHNESS=authored_roughness;
+	vec2 fine_uv=uv_detail*4.3;
+	float fine_gate=1.-smoothstep(.035,.23,length(fwidth(fine_uv)));
+	vec4 fine=texture(relief,fine_uv);
+	ALBEDO*=1.+(fine.r-.50)*fine_gate*.092;
+	NORMAL=layered_normal(VERTEX,NORMAL,fine_uv,fine.gb*2.-1.,fine_gate*.23);
+	AO*=mix(1.,max(fine.a,.72),fine_gate*.16);
+	ROUGHNESS=clamp(authored_roughness+(micro.r-.50)*detail*.07,0.,1.);
 	SPECULAR=authored_specular;
 }

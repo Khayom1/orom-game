@@ -24,13 +24,15 @@ nor the vehicle manufacturers are represented as sponsoring OROM.
   Creator: https://sketchfab.com/Oliv1e
   Work: https://sketchfab.com/3d-models/small-price-car-67c84e4d30ae42fda22c0a0c7526df26
   Changes: aligned to road scale; split wheel pivots; materials/textures packed
-  into a compact atlas; near/far geometry and native game scenes.
+  into a compact atlas; near/far geometry and native game scenes. OROM dry
+  surface roughness derived from the original albedo for wear and exposed rust.
 
 • Mercedes-Benz Sprinter passenger van: “Mercedes Sprinter Passenger”, kuwalol93.
   Creator: https://sketchfab.com/kuwalol93
   Work: https://sketchfab.com/3d-models/mercedes-sprinter-passenger-d3029b62317c4956bd0a28140ffef83d
   Changes: aligned to road scale; split wheel pivots; atlas/material and
-  distance-mesh adaptation; native Godot scenes.
+  distance-mesh adaptation; native Godot scenes. OROM dry surface roughness
+  authored for atlas tread, hubs, grille and trim. Glazing tuned separately.
 
 The source GLBs for those four works were obtained from the public Objaverse
 1.0 collection (https://huggingface.co/datasets/allenai/objaverse). Asset-level

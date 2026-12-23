@@ -25,7 +25,7 @@ var active:Dictionary={}
 var _route:Node3D
 var _bounds:Rect2
 var _last:=Vector3.INF
-var _ground_material:StandardMaterial3D
+var _ground_material:ShaderMaterial
 var _surface:SurfaceTool
 var _coverage:Array=[]
 var _cells:Array=[]
@@ -68,9 +68,9 @@ func setup(corridor:Node3D)->void:
 	near_mesh.append(modeler._near[2]);near_mesh.append(modeler._near[0])
 	far_mesh.append(modeler._far[2]);far_mesh.append(modeler._far[0])
 	modeler.free()
-	_ground_material=StandardMaterial3D.new();_ground_material.vertex_color_use_as_albedo=true
-	_ground_material.vertex_color_is_srgb=true;_ground_material.roughness=.96
-	_ground_material.cull_mode=BaseMaterial3D.CULL_DISABLED
+	_ground_material=ShaderMaterial.new()
+	_ground_material.shader=preload("res://assets/yozgand_real/verge_understory.gdshader")
+	_ground_material.set_shader_parameter("preserve_verge_distance_fade",false)
 	for k in range(2,5):
 		near_mesh.append(_ground_clump(k));far_mesh.append(null)
 	for row in recipe.records:

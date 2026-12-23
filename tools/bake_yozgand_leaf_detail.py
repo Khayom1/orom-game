@@ -5,8 +5,10 @@ from random import Random
 from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[1]
-N = 1024
-CARD = 512
+# True 2x raster density of the original deterministic shape drawing.
+# Do not upscale the old PNG: re-render the same leaves at the source geometry.
+N = 2048
+CARD = 1024
 
 def xy(q):
     return tuple(round(v*N) for v in q)
@@ -37,6 +39,16 @@ def leaf(draw, base, a, length, width, style, rr, sun, variant):
             col=(min(255,value+9),min(255,value+7),max(0,value-2),210)
             line(draw,[p(t0,0),p(t0+.15,width*.62)],.0007,col)
             line(draw,[p(t0,0),p(t0+.13,-width*.62)],.0007,col)
+    # Fine secondary veins/crease highlights live inside the original
+    # polygon outline; no extra RNG calls, branches or silhouettes.
+    if length>.045:
+        vein=(min(255,value+4),min(255,value+2),max(0,value-5),248)
+        hair=.00046 if style!=1 else .00039
+        for j in range(2,7):
+            t0=.11+j*.104
+            splay=width*.28*sin(pi*t0)
+            line(draw,[p(t0,0),p(t0+.105,splay)],hair,vein)
+            line(draw,[p(t0+.02,0),p(t0+.115,-splay)],hair,vein)
 
 def card(kind):
     rr=Random(78891+kind*304)

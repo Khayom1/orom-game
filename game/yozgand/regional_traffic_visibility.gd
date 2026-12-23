@@ -1,4 +1,5 @@
 extends RefCounted
+const Frusta:=preload("res://game/yozgand/view_frustum_snapshot.gd")
 ## A four-metre car can already occupy the screen when its centre is just
 ## outside a frustum. Be conservative, including a live independent phone lens.
 static func _in_view(c:Camera3D,feet:Vector3,profile:Dictionary={})->bool:
@@ -11,7 +12,7 @@ static func _in_view(c:Camera3D,feet:Vector3,profile:Dictionary={})->bool:
 		var r:=.22+Vector2(float(hull[0])*.5,float(hull[2])*.5).length()+Vector2(float(center[0]),float(center[2])).length()
 		var h:=float(hull[1])*.5+.28
 		var middle:=feet+Vector3.UP*float(center[1])
-		for plane:Plane in c.get_frustum():
+		for plane:Plane in Frusta.planes(c):
 			var n:=plane.normal
 			if plane.distance_to(middle)>r*(absf(n.x)+absf(n.z))+h*absf(n.y):return false
 		return true

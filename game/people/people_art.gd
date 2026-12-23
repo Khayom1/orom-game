@@ -8,6 +8,7 @@ var source:={}
 var near_clock:={}
 const Fabric:=preload("res://game/people/school_fabric.gdshader")
 const Hair:=preload("res://game/people/school_hair.gdshader")
+const CHANNELS:=[Vector4(1,0,0,0),Vector4(0,1,0,0),Vector4(0,0,1,0),Vector4(0,0,0,1),Vector4(1./3.,1./3.,1./3.,0)]
 static func style(p:Dictionary)->Color:
 	if p.own_art:return Color(0,0,0,0)
 	var h:=String(p.id).hash()
@@ -25,16 +26,19 @@ static func authored_variant(mat:BaseMaterial3D,near_instance:bool,traits:Color,
 	v.set_shader_parameter(&"fibres" if hair else &"cloth",mat.albedo_texture)
 	v.set_shader_parameter(&"surface_color",mat.albedo_color)
 	v.set_shader_parameter(&"roughness_value",mat.roughness)
+	# Packed hair roughness on the real F01M04 close rig was silently
+	# discarded by the tint shader; retain the source channel just as for cloth.
+	if mat.roughness_texture:
+		v.set_shader_parameter(&"has_rough",true)
+		v.set_shader_parameter(&"roughmap",mat.roughness_texture)
+		v.set_shader_parameter(&"rough_channel",CHANNELS[mat.roughness_texture_channel])
 	if hair:v.set_shader_parameter(&"alpha_cut",mat.alpha_scissor_threshold);v.set_shader_parameter(&"crown_y",head_top)
 	else:
 		v.set_shader_parameter(&"waist",waist);v.set_shader_parameter(&"shirt_band",.14)
-		var channel:=[Vector4(1,0,0,0),Vector4(0,1,0,0),Vector4(0,0,1,0),Vector4(0,0,0,1),Vector4(.333,.333,.333,0)]
 		if mat.normal_enabled and mat.normal_texture:
 			v.set_shader_parameter(&"has_normal",true);v.set_shader_parameter(&"normals",mat.normal_texture);v.set_shader_parameter(&"normal_strength",mat.normal_scale)
 		if mat.ao_enabled and mat.ao_texture:
-			v.set_shader_parameter(&"has_ao",true);v.set_shader_parameter(&"occlusion",mat.ao_texture);v.set_shader_parameter(&"occlusion_channel",channel[mat.ao_texture_channel])
-		if mat.roughness_texture:
-			v.set_shader_parameter(&"has_rough",true);v.set_shader_parameter(&"roughmap",mat.roughness_texture);v.set_shader_parameter(&"rough_channel",channel[mat.roughness_texture_channel])
+			v.set_shader_parameter(&"has_ao",true);v.set_shader_parameter(&"occlusion",mat.ao_texture);v.set_shader_parameter(&"occlusion_channel",CHANNELS[mat.ao_texture_channel])
 	return v
 static func detach_rig_mesh(old:Node3D)->void:
 	# Drop the renderer instance's base while the source mesh and its override

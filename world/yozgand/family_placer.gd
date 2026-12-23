@@ -65,6 +65,7 @@ func build(placements: Array, terrain_height: Callable, stagger_initial_mount :=
 		house.set_meta("orom_replaced_footprint",row[1]);house.set_meta("orom_floors",int(r.storeys))
 		house.rotation.y=row[4]; house.position=row[3]; add_child(house)
 		HOUSE_PLASTER.apply(house)
+		preload("res://assets/yozgand_real/materials/regional_exterior_finish.gd").apply(house)
 		var g: Array=r.gate_local_xyz
 		gates[row[0]]=house.transform*Vector3(g[0],g[1],g[2])
 		houses[row[0]]=house

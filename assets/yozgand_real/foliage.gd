@@ -1,6 +1,6 @@
 extends Node3D
 ## OROM: landscape dressing inspired by the approved Yozgand area, not a tree census.
-## x=east, z=south (m). No textures, transparency, physics bodies, per-tree nodes, or process().
+## x=east, z=south (m). Shared leaf atlas and shader, no per-tree nodes, physics changes or process().
 ## build(data, height_local_callable, excluded_polygons) returns integer diagnostics.
 const CELL := 96.0
 const SWITCH := 146.0
@@ -20,7 +20,10 @@ var _seen:Dictionary={}
 var _edge:=PackedVector2Array()
 var _height:Callable
 var _mat:StandardMaterial3D
-var _leaf_material:StandardMaterial3D
+var _leaf_material:StandardMaterial3D # unchanged distant/impostor source
+var _near_tree_material:ShaderMaterial
+var _near_herb_material:ShaderMaterial
+var _detail_uv:=PackedVector2Array()
 var _uv:=PackedVector2Array()
 var _near:Array=[]
 var _far:Array=[]
@@ -294,26 +297,37 @@ static func _keep_range_center(stock:AABB,occupied:AABB,to_world:Transform3D)->A
 	if candidate.get_center()!=center or (to_world*candidate).get_center()!=(to_world*stock).get_center():return stock
 	return candidate
 
-# Entire palette shares one opaque, rough vertex-colour material.
-func _tri(a:Vector3,b:Vector3,c:Vector3,refn:Vector3,color:Color)->void:
+# Original geometry and UVs remain exact. Additional UV2 carries finish semantics.
+func _tri(a:Vector3,b:Vector3,c:Vector3,refn:Vector3,color:Color,detail:PackedVector2Array=PackedVector2Array())->void:
 	var norm:=(b-a).cross(c-a)
 	if norm.length_squared()<.0000001:return
 	var n:=norm.normalized()
-	if n.dot(refn)<0:
+	var reversed:=n.dot(refn)<0
+	if reversed:
 		var t:=a;a=b;b=t;n=-n
-	for p in [a,c,b]:
-		_v.append(p);_n.append(n);_c.append(color);_uv.append(Vector2(.875,.5))
+	var points:=[a,b,c]
+	for idx:int in [0,2,1]:
+		var semantic_index:=1-idx if reversed and idx<2 else idx
+		var semantic:=detail[semantic_index] if detail.size()==3 else Vector2(2.,0.)
+		_v.append(points[idx]);_n.append(n);_c.append(color);_uv.append(Vector2(.875,.5));_detail_uv.append(semantic)
 func _pole(a:Vector3,b:Vector3,r0:float,r1:float,col:Color,sides:int)->void:
 	var up:=a.direction_to(b)
 	var e:=up.cross(Vector3.FORWARD if absf(up.z)<.89 else Vector3.RIGHT).normalized()
 	var f:=up.cross(e)
+	var length_m:=a.distance_to(b);var offset:=a.length()
 	for j in sides:
 		var t:=TAU*j/sides;var w:=TAU*(j+1)/sides
 		var d:=e*cos(t)+f*sin(t);var h:=e*cos(w)+f*sin(w)
 		var v0:=a+d*r0;var v1:=a+h*r0;var v2:=b+h*r1;var v3:=b+d*r1
 		var color:=col.darkened(.03+.09*absf(sin(j)))
-		_tri(v0,v1,v2,d+h,color);_tri(v0,v2,v3,d+h,color)
-func _crown(c:Vector3,r:Vector3,col:Color,segments:int,rings:int,rng:RandomNumberGenerator)->void:
+		# Actual arc-length and branch axis in metres, independent of the
+		# old constant solid-atlas UV. This creates no new triangles.
+		var uv0:=Vector2(-.01-r0*t,offset);var uv1:=Vector2(-.01-r0*w,offset)
+		var uv2:=Vector2(-.01-r1*w,offset+length_m);var uv3:=Vector2(-.01-r1*t,offset+length_m)
+		_tri(v0,v1,v2,d+h,color,PackedVector2Array([uv0,uv1,uv2]))
+		_tri(v0,v2,v3,d+h,color,PackedVector2Array([uv0,uv2,uv3]))
+func _crown(c:Vector3,r:Vector3,col:Color,segments:int,rings:int,rng:RandomNumberGenerator,kind:float=2.)->void:
+	var tag:=PackedVector2Array([Vector2(kind,0.),Vector2(kind,0.),Vector2(kind,0.)])
 	var rows:Array=[];var rot:=rng.randf()*TAU
 	for i in range(1,rings):
 		var arr:Array=[];var lat:=-PI*.5+PI*i/rings
@@ -325,12 +339,12 @@ func _crown(c:Vector3,r:Vector3,col:Color,segments:int,rings:int,rng:RandomNumbe
 	var bot:=c-Vector3.UP*r.y;var top:=c+Vector3.UP*r.y
 	for j in segments:
 		var l:=(j+1)%segments
-		_tri(bot,rows[0][j],rows[0][l],(bot+rows[0][j]+rows[0][l])/3-c,col.darkened(.17))
+		_tri(bot,rows[0][j],rows[0][l],(bot+rows[0][j]+rows[0][l])/3-c,col.darkened(.17),tag)
 		for i in range(rows.size()-1):
 			var a:Vector3=rows[i][j];var b:Vector3=rows[i][l];var d:Vector3=rows[i+1][j];var e:Vector3=rows[i+1][l]
 			var v:=col.lerp(Color("#b1b76d"),.04*float(i)+rng.randf_range(0,.08))
-			_tri(a,b,e,(a+b+e)/3-c,v);_tri(a,d,e,(a+d+e)/3-c,v)
-		_tri(top,rows[-1][j],rows[-1][l],(top+rows[-1][j]+rows[-1][l])/3-c,col.lerp(Color("#b8c482"),.17))
+			_tri(a,b,e,(a+b+e)/3-c,v,tag);_tri(a,d,e,(a+d+e)/3-c,v,tag)
+		_tri(top,rows[-1][j],rows[-1][l],(top+rows[-1][j]+rows[-1][l])/3-c,col.lerp(Color("#b8c482"),.17),tag)
 func _sprig(center:Vector3,width:float,height:float,rad:float,tilt:float,k:int,col:Color)->void:
 	var e:=Vector3(cos(rad),0,sin(rad));var side:=Vector3(-e.z,0,e.x)
 	var h:=(Vector3.UP*cos(tilt)+side*sin(tilt)).normalized()
@@ -340,9 +354,9 @@ func _sprig(center:Vector3,width:float,height:float,rad:float,tilt:float,k:int,c
 	var uv:=[Vector2(u0,.99),Vector2(u1,.99),Vector2(u1,.01),Vector2(u0,.01)]
 	var n:=(Vector3.UP*.82+side*.35).normalized()
 	for j in [0,2,1,0,3,2]:
-		_v.append(p[j]);_n.append(n);_c.append(col);_uv.append(uv[j])
+		_v.append(p[j]);_n.append(n);_c.append(col);_uv.append(uv[j]);_detail_uv.append(Vector2(1.,0.))
 func _tree(k:int,far:bool)->ArrayMesh:
-	_v.clear();_n.clear();_c.clear();_uv.clear()
+	_v.clear();_n.clear();_c.clear();_uv.clear();_detail_uv.clear()
 	var rng:=RandomNumberGenerator.new();rng.seed=88156+712*k
 	var bark:=MAT[k] as Color
 	if k==3:
@@ -400,10 +414,12 @@ func _tree(k:int,far:bool)->ArrayMesh:
 				if k==2 and j%2==1:
 					for _f in 2:
 						var p:=tip+dir*.55-Vector3.UP*rng.randf_range(.34,.88)
-						_crown(p,Vector3(.09,.10,.09),Color("#ad7950"),4,2,rng)
+						_crown(p,Vector3(.09,.10,.09),Color("#ad7950"),4,2,rng,4.)
 	var mesh:=ArrayMesh.new();var arrays:=[];arrays.resize(Mesh.ARRAY_MAX)
 	arrays[Mesh.ARRAY_VERTEX]=_v;arrays[Mesh.ARRAY_NORMAL]=_n;arrays[Mesh.ARRAY_COLOR]=_c;arrays[Mesh.ARRAY_TEX_UV]=_uv
-	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays);mesh.surface_set_material(0,_mat if far or k==3 else _leaf_material)
+	if not far:arrays[Mesh.ARRAY_TEX_UV2]=_detail_uv
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
+	mesh.surface_set_material(0,_mat if far else (_near_herb_material if k==3 else _near_tree_material))
 	return mesh
 # Crossed orthographic portraits keep openings, branches and a legible
 # species outline; no view-facing script, extra draw, node, collider or shadow
@@ -442,6 +458,12 @@ func _make_meshes()->void:
 	_leaf_material.alpha_antialiasing_mode=BaseMaterial3D.ALPHA_ANTIALIASING_ALPHA_TO_COVERAGE
 	_leaf_material.alpha_antialiasing_edge=.17
 	_leaf_material.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	_near_tree_material=ShaderMaterial.new()
+	_near_tree_material.shader=preload("res://assets/yozgand_real/near_tree_finish.gdshader")
+	_near_tree_material.set_shader_parameter("leaf_atlas",_leaf_material.albedo_texture)
+	_near_herb_material=ShaderMaterial.new()
+	_near_herb_material.shader=preload("res://assets/yozgand_real/verge_understory.gdshader")
+	_near_herb_material.set_shader_parameter("preserve_verge_distance_fade",false)
 	# Only load this extra atlas for an explicit Ultra district. Normal play on
 	# Low/Balanced/High keeps its exact existing far meshes/materials.
 	if is_inside_tree() and bool(get_viewport().get_meta(&"orom_ultra",false)):
