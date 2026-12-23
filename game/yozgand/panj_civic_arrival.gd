@@ -412,6 +412,9 @@ func _arrival_material(ground_only: bool) -> ShaderMaterial:
 	m.shader=ARRIVAL_SURFACE
 	m.set_shader_parameter("aggregate_tile",STREET_AGGREGATE)
 	m.set_shader_parameter("actual_aggregate",preload("res://assets/yozgand_real/materials/packed_ground.webp"))
+	m.set_shader_parameter("road_asphalt_detail",preload("res://assets/yozgand_real/materials/road_asphalt_2k.webp"))
+	m.set_shader_parameter("road_gravel_detail",preload("res://assets/yozgand_real/materials/road_gravel_2k.webp"))
+	m.set_shader_parameter("road_photo_ready",true)
 	m.set_shader_parameter("ground_only",ground_only)
 	m.set_shader_parameter("approach_stations",APPROACH_STATIONS)
 	m.set_shader_parameter("approach_east",APPROACH_EAST)

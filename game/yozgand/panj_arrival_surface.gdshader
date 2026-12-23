@@ -2,6 +2,7 @@ shader_type spatial;
 render_mode cull_disabled;
 #include "res://game/yozgand/panj_surface_detail.gdshaderinc"
 #include "res://game/yozgand/paved_after_rain.gdshaderinc"
+#include "res://game/yozgand/pavement_photo.gdshaderinc"
 // Reuse the district's single packed surface texture; never bake an extra atlas.
 uniform sampler2D aggregate_tile : hint_default_white, repeat_enable, filter_linear_mipmap_anisotropic;
 uniform bool ground_only = false;
@@ -60,7 +61,7 @@ void fragment(){
 	float chip=fine.r-.5, grit=fine.g-.5, bed=mid.g-.5, weather=macro_tex.g-.5;
 	float repair=smoothstep(.563,.626,.60*mid.g+.40*macro_tex.g+.08*grit);
 	float seam=mid.b*smoothstep(.49,.65,macro_tex.g)*(1.-.83*repair);
-	vec3 asphalt=mix(vec3(.325,.326,.313),vec3(.271,.279,.278),repair);
+	vec3 asphalt=mix(vec3(.342,.340,.326),vec3(.283,.284,.275),repair);
 	asphalt+=vec3(.36*chip+.10*bed+.12*weather-.075*seam);
 	vec3 gravel=vec3(.51,.454,.365)+vec3(1.,.95,.83)*(.57*chip+.27*bed+.17*weather+.13*grit);
 	vec3 earth=mix(vec3(.506,.467,.331),vec3(.443,.437,.304),smoothstep(.41,.59,mid.g+weather*.29));
@@ -75,6 +76,19 @@ void fragment(){
 	float op_spec=.19;
 	float wet_relief=1.0;
 	float near_coverage=panj_detail_coverage(world_m);
+	vec2 photo_uv=road_photo_uv(world_m,bed,weather);
+	vec2 photo_dx=dFdx(photo_uv),photo_dy=dFdy(photo_uv);
+	vec3 geom_dx=dFdx(VERTEX),geom_dy=dFdy(VERTEX);
+	vec2 world_dx=dFdx(world_m),world_dy=dFdy(world_m);
+	float photo_strength=road_photo_coverage(world_dx,world_dy)*(1.-soft_shoulder);
+	vec4 study=vec4(.5,.5,.5,.9);
+	bool photo_active=road_photo_ready && !ground_only && photo_strength>.001;
+	if(photo_active){
+		study=road_photo_sample(photo_uv,photo_dx,photo_dy,edge);
+		result=road_photo_colour(result,study,edge,photo_strength);
+	}
+	float pavement_detail_mask=1.;
+	float paint_coverage=0.;
 	if(ground_only){
 		// Tended lawn flanks the public promenade. The outer banks stay
 		// drier and bridge into the district's silt; no duplicated turf mesh.
@@ -118,6 +132,8 @@ void fragment(){
 		float u=absx/.66;
 		float strip=(bars_integral(u+lam)-bars_integral(u-lam))/(2.*lam);
 		float paint=strip*crossing*(1.-smoothstep(hw-.40,hw-.16,d))*mix(.56,.93,smoothstep(.25,.65,fine.g+.13*bed));
+		if(photo_active)paint*=road_photo_paint_wear(study,photo_strength);
+		paint_coverage=paint;
 		// Level, tactile stone landing on each side of each branch. The shared
 		// stock floor remains the walk collider and carries wheels back out.
 		float curb_gate=smoothstep(5.2,7.2,ahead)*(1.-smoothstep(16.0,20.,ahead));
@@ -150,12 +166,16 @@ void fragment(){
 		result=mix(result,paving,max(verge_strip,path_area));
 		result=mix(result,gutter,swale*.59);
 		result=mix(result,coping,curb);
+		// Existing pedestrian paving/curbs/tactile tiles keep their stone relief.
+		pavement_detail_mask=(1.-max(max(verge_strip,path_area),max(curb,swale*.59)));
 		float tile=area(p,vec2(-16.,s-.85),vec2(16.,s+.85),aa)*smoothstep(hw+.08,hw+.15,d)*(1.-smoothstep(hw+.59,hw+.70,d));
 		float pip_fade=1.-smoothstep(.019,.088,length(fwidth(p)));
 		float pips=mix(.48,smoothstep(.26,.61,length(fract(p*9.)-.5)),pip_fade);
 		result=mix(result,vec3(.621,.482,.257)+vec3(-.038*pips+chip*.17),tile*.86);
+		pavement_detail_mask*=1.-tile*.86;
 		result=mix(result,vec3(.751,.720,.626)+vec3(chip*.13),paint);
 		op_rough=mix(.94-.10*repair,.98,edge);
+		if(photo_active)op_rough=road_photo_roughness(op_rough,study,edge,photo_strength*pavement_detail_mask*(1.-paint));
 		if(district_pavement_wetness>0.0){
 			float allowed=smoothstep(3.9,6.5,ahead)*(1.-smoothstep(18.,19.,ahead))
 				*(1.-smoothstep(hw-.48,hw-.18,d))*(1.-clamp(crossing,0.,1.));
@@ -168,10 +188,17 @@ void fragment(){
 		}
 	}
 	// Weathered stone and dust show at foot level, not an enlarged atlas.
-	vec4 photo=panj_detail_sample(world_m);
-	float relief=(ground_only ? .69 : mix(.23,.60,edge))*near_coverage;
-	result+=vec3(1.,.96,.84)*((photo.r-.5)*.37*relief);
-	NORMAL=layered_normal(VERTEX,NORMAL,world_m,photo.gb*2.-1.,relief*wet_relief);
+	float legacy_share=(!road_photo_ready || ground_only)?1.:max(soft_shoulder,1.-pavement_detail_mask);
+	if(legacy_share>.001 && near_coverage>.001){
+		vec4 photo=panj_detail_sample(world_m);
+		float relief=(ground_only ? .69 : mix(.23,.60,edge))*near_coverage*legacy_share;
+		result+=vec3(1.,.96,.84)*((photo.r-.5)*.37*relief);
+		NORMAL=road_photo_normal(NORMAL,geom_dx,geom_dy,world_dx,world_dy,photo,relief*wet_relief);
+	}
+	if(photo_active){
+		float relief=mix(.42,.74,edge)*photo_strength*pavement_detail_mask*(1.-paint_coverage*.76);
+		NORMAL=road_photo_normal(NORMAL,geom_dx,geom_dy,photo_dx,photo_dy,study,relief*wet_relief);
+	}
 	ALBEDO=display_color(clamp(result,vec3(.033),vec3(.92)));
 	ROUGHNESS=op_rough;SPECULAR=op_spec;
 }

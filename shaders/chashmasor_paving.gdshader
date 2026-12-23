@@ -7,6 +7,7 @@ uniform sampler2D plan : source_color, filter_linear_mipmap_anisotropic, repeat_
 uniform sampler2D aggregate : source_color, filter_linear_mipmap, repeat_enable;
 uniform float wet;
 #include "res://game/yozgand/panj_surface_detail.gdshaderinc"
+#include "res://game/yozgand/pavement_photo.gdshaderinc"
 uniform bool panj_stone_detail=false;
 varying vec2 metres_world;
 void vertex(){metres_world=(MODEL_MATRIX*vec4(VERTEX,1.)).xz;}
@@ -89,19 +90,33 @@ void fragment() {
 	vec3 bump=normalize(dx)*clamp(dFdx(relief)/max(length(dx),.008),-.26,.26);
 	bump+=normalize(dy)*clamp(dFdy(relief)/max(length(dy),.008),-.26,.26);
 	NORMAL=normalize(NORMAL-bump*close_detail*.56);
-	if(panj_stone_detail){
+	float road_mask=tarmac*(1.-paint)*(1.-slabs);
+	vec2 pv=road_photo_uv(metres_world,stone-.5,grain-.5);
+	vec2 pdx=dFdx(pv),pdy=dFdy(pv);
+	vec3 geom_dx=dFdx(VERTEX),geom_dy=dFdy(VERTEX);
+	vec2 world_dx=dFdx(metres_world),world_dy=dFdy(metres_world);
+	float road_resolved=road_photo_coverage(world_dx,world_dy)*road_mask;
+	bool photo_active=panj_stone_detail && road_photo_ready && road_resolved>.001;
+	float dry_rough=.947-grain*.13+joints*.10;
+	if(photo_active){
+		vec4 measured=road_photo_sample(pv,pdx,pdy,0.);
+		tone=road_photo_colour(tone,measured,0.,road_resolved);
+		NORMAL=road_photo_normal(NORMAL,geom_dx,geom_dy,pdx,pdy,measured,.44*road_resolved*(1.-wet*.71));
+		dry_rough=road_photo_roughness(dry_rough,measured,0.,road_resolved);
+	}
+	if(panj_stone_detail && (!road_photo_ready || road_mask<.999)){
 		vec4 photo=panj_detail_sample(metres_world);
 		float mineral_coverage=panj_detail_coverage(metres_world);
-		float relief_mix=mix(.25,.68,slabs)*mineral_coverage*(1.-.70*paint);
+		float relief_mix=mix(.25,.68,slabs)*mineral_coverage*(1.-.70*paint)*(road_photo_ready?1.-road_mask:1.);
 		// Keep lettering/paint legible but stop pale limestone flooding the
 		// whole court with white; no additional light or emission.
 		float stone_mask=slabs*(1.-.62*tarmac);
 		tone*=mix(1.,.81,stone_mask);
 		tone+=vec3(1.,.96,.86)*((photo.r-.50)*.31*relief_mix);
-		NORMAL=layered_normal(VERTEX,NORMAL,metres_world,photo.gb*2.-1.,relief_mix);
+		NORMAL=road_photo_normal(NORMAL,geom_dx,geom_dy,world_dx,world_dy,photo,relief_mix);
 	}
 	ALBEDO=tone*(1.-wet*.27);
-	ROUGHNESS=mix(.947-grain*.13+joints*.10,.492+.12*(1.-mortar),wet);
+	ROUGHNESS=mix(dry_rough,.492+.12*(1.-mortar),wet);
 	SPECULAR=.152+wet*.13;
 }
 

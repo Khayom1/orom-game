@@ -1,0 +1,64 @@
+{
+  "license": "CC0-1.0",
+  "license_url": "https://polyhaven.com/license",
+  "physical_repeat_m": {
+    "asphalt_06": 3.0,
+    "gravel_ground_01": 3.0
+  },
+  "inputs": [
+    {
+      "asset": "asphalt_06",
+      "map": "Diffuse",
+      "file": "asphalt_06_Diffuse.jpg",
+      "public_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/asphalt_06/asphalt_06_diff_2k.jpg",
+      "bytes": 3588718,
+      "sha256": "96df21c8b48bcfebe3a553914dd772f13c331c066dfd13315aed2fae18dbe067",
+      "polyhaven_md5": "0a3cafc1d71b794577bb837006a1b460"
+    },
+    {
+      "asset": "asphalt_06",
+      "map": "nor_gl",
+      "file": "asphalt_06_nor_gl.jpg",
+      "public_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/asphalt_06/asphalt_06_nor_gl_2k.jpg",
+      "bytes": 3952618,
+      "sha256": "85ca4b5ddc4ea9f6a72370b0d9850f858caa083a1298b7fe395f97dc25a5b82a",
+      "polyhaven_md5": "35a0a4079ea9128e3722d40bf94616d0"
+    },
+    {
+      "asset": "asphalt_06",
+      "map": "Rough",
+      "file": "asphalt_06_Rough.jpg",
+      "public_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/asphalt_06/asphalt_06_rough_2k.jpg",
+      "bytes": 1449979,
+      "sha256": "54ff20fb07166f2aee9e9b9c557bee445e4e94d610aa81150ef81ec580eef98a",
+      "polyhaven_md5": "6a058cdea3ad00dd81d3e2292d6194dd"
+    },
+    {
+      "asset": "gravel_ground_01",
+      "map": "Diffuse",
+      "file": "gravel_ground_01_Diffuse.jpg",
+      "public_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/gravel_ground_01/gravel_ground_01_diff_2k.jpg",
+      "bytes": 3823037,
+      "sha256": "b626c16301208b67eba976ad71860d98fd6fe82ae1c87d9d27692e70c1089cd2",
+      "polyhaven_md5": "3157af7d0cb76c72efaab07061a46876"
+    },
+    {
+      "asset": "gravel_ground_01",
+      "map": "nor_gl",
+      "file": "gravel_ground_01_nor_gl.jpg",
+      "public_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/gravel_ground_01/gravel_ground_01_nor_gl_2k.jpg",
+      "bytes": 5481185,
+      "sha256": "571eb16b158eb8581ab5348579a26f42c3c711536941f347074795e79afe6329",
+      "polyhaven_md5": "9267ce17723cb3a7cac84dbef986dcbf"
+    },
+    {
+      "asset": "gravel_ground_01",
+      "map": "Rough",
+      "file": "gravel_ground_01_Rough.jpg",
+      "public_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/gravel_ground_01/gravel_ground_01_rough_2k.jpg",
+      "bytes": 1582667,
+      "sha256": "18d0214f0b5b916d2439a24eef32ac82574f3fc34d1bef02fc92abfbf3d69fce",
+      "polyhaven_md5": "0dec2b0888927ea575a5cb41fcc58a46"
+    }
+  ]
+}

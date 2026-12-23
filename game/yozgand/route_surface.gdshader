@@ -3,6 +3,7 @@ render_mode cull_disabled, diffuse_burley, specular_schlick_ggx;
 #include "res://game/yozgand/route_retro.gdshaderinc"
 #include "res://game/yozgand/panj_surface_detail.gdshaderinc"
 #include "res://game/yozgand/paved_after_rain.gdshaderinc"
+#include "res://game/yozgand/pavement_photo.gdshaderinc"
 uniform float paint_return_energy : hint_range(0.0, 1.0) = 0.38;
 varying float bead_cover;
 varying float dielectric_f0;
@@ -33,7 +34,12 @@ void fragment(){
  float repair_field=.60*mid.g+.40*land.g+.08*grit;
  float repair=smoothstep(.563,.626,repair_field);
  float seam=mid.b*smoothstep(.49,.65,land.g)*(1.-.83*repair);
- vec3 asphalt=mix(vec3(.325,.326,.313),vec3(.271,.279,.278),repair);
+ vec3 asphalt=mix(vec3(.342,.340,.326),vec3(.283,.284,.275),repair);
+ // A subtly uneven seal at the measured repaired patch boundary: painted,
+ // flush binder only, not a physical trench across this moving vehicle path.
+ float patch_aa=clamp(fwidth(repair_field)*.55,.001,.032);
+ float tar_lip=1.-smoothstep(.004+patch_aa,.013+patch_aa,abs(repair_field-.599));
+ asphalt-=vec3(.026*tar_lip);
  asphalt+=vec3(.36*chip+.10*bed+.12*weather-.027*core-.075*seam);
  // Worn shoulder begins irregularly along the edge. Millimetre-to-centimetre
  // aggregate and silt are represented by texture detail, not geometry or decals.
@@ -48,6 +54,18 @@ void fragment(){
  bank+=vec3(1.,.94,.82)*(.27*chip+.12*weather+.105*bed);
  float verge=smoothstep(w+.78,w+2.75,ax+bed*1.4+weather*1.1);
  result=mix(result,bank,verge);
+ vec2 photo_uv=road_photo_uv(p,bed,weather);
+ vec2 photo_dx=dFdx(photo_uv),photo_dy=dFdy(photo_uv);
+ vec3 geom_dx=dFdx(VERTEX),geom_dy=dFdy(VERTEX);
+ vec2 world_dx=dFdx(p),world_dy=dFdy(p);
+ float photo_coverage=road_photo_coverage(world_dx,world_dy);
+ float photo_strength=photo_coverage*(1.-verge);
+ vec4 study=vec4(.5,.5,.5,.9);
+ bool photo_active=road_photo_ready && photo_strength>.001;
+ if(photo_active){
+  study=road_photo_sample(photo_uv,photo_dx,photo_dy,edge);
+  result=road_photo_colour(result,study,edge,photo_strength);
+ }
  // Existing alignment/station controls paint. Set COLOR.b=1 only where
  // another approved junction/crossing treatment intentionally suppresses it.
  // Footprint coverage keeps a 10.7cm painted dash visible at a grazing
@@ -60,15 +78,24 @@ void fragment(){
  float dash = (dash_integral(phase + py) - dash_integral(phase - py)) / (2.0 * py);
  float wear = mix(0.74, 0.95, smoothstep(0.36, 0.65, grain.g + bed * 0.24));
  float coverage = line * dash * COLOR.g * (1.0 - COLOR.b);
+ if(photo_active)wear*=road_photo_paint_wear(study,photo_strength);
  result = mix(result, vec3(0.747, 0.718, 0.615) + vec3(0.13 * chip), coverage * wear);
  bead_cover = coverage * wear * mix(0.58, 1.0, grain.r);
- vec4 photo=panj_detail_sample(p);
  float near_coverage=panj_detail_coverage(p);
- float relief=mix(.18,.68,edge)*near_coverage*(1.-coverage*.83);
- result+=vec3(1.,.94,.82)*((photo.r-.5)*relief*.33);
+ float relief=mix(.42,.74,edge)*photo_strength*(1.-coverage*.78);
+ vec4 legacy_photo=vec4(.5,.5,.5,.9);
+ // Retain the original ground normal on the outer bank and a fallback
+ // for material overrides that have not bound the new pack.
+ bool legacy_needed=near_coverage>.001 && (!road_photo_ready || verge>.03);
+ if(legacy_needed){
+  legacy_photo=panj_detail_sample(p);
+  float base_relief=mix(.18,.68,edge)*near_coverage*(1.-coverage*.83)*(road_photo_ready?verge:1.);
+  result+=vec3(1.,.94,.82)*((legacy_photo.r-.5)*base_relief*.33);
+ }
  float wet_relief=1.0;
  float rough=mix(.94-.1*repair-.058*core,.99,edge);
  float spec=mix(.23,.10,edge);
+ if(photo_active)rough=road_photo_roughness(rough,study,edge,photo_strength);
  if(district_pavement_wetness>0.0){
   float allowed=(1.-smoothstep(w-.55,w-.18,ax))*(1.-clamp(coverage,0.,1.));
   float film=rain_paving_film(allowed,mid.g,land.g,mid.r);
@@ -78,7 +105,11 @@ void fragment(){
   spec=mix(spec,optics.y,film);
   wet_relief=optics.z;
  }
- NORMAL=layered_normal(VERTEX,NORMAL,p,photo.gb*2.-1.,relief*wet_relief);
+ if(legacy_needed){
+  float base_relief=mix(.18,.68,edge)*near_coverage*(1.-coverage*.83)*(road_photo_ready?verge:1.);
+  NORMAL=road_photo_normal(NORMAL,geom_dx,geom_dy,world_dx,world_dy,legacy_photo,base_relief*wet_relief);
+ }
+ if(photo_active)NORMAL=road_photo_normal(NORMAL,geom_dx,geom_dy,photo_dx,photo_dy,study,relief*wet_relief);
  ALBEDO=work_color(clamp(result,vec3(.05),vec3(.9)));
  ROUGHNESS=rough;
  SPECULAR=spec;

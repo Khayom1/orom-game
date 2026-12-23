@@ -2,6 +2,7 @@ shader_type spatial;
 render_mode cull_disabled;
 #include "res://assets/yozgand_real/materials/normal_frame.gdshaderinc"
 #include "res://game/yozgand/paved_after_rain.gdshaderinc"
+#include "res://game/yozgand/pavement_photo.gdshaderinc"
 uniform sampler2D dirt_study : hint_default_white,filter_linear_mipmap_anisotropic,repeat_enable;
 uniform bool dirt_study_ready=false;
 // Mipmapped linear data, only bound on explicit Ultra. The G/B channels are
@@ -14,11 +15,12 @@ uniform sampler2D field_seasons : hint_default_black, filter_linear_mipmap, repe
 uniform sampler2D valley_macro : source_color, filter_linear_mipmap, repeat_disable;
 uniform bool north_verge_finish = true;
 varying vec2 ground_uv;
+varying vec2 road_world_m;
 varying vec2 physical_uv;
 varying vec4 tint;
 varying vec2 kind_width;
 void vertex(){
-	ground_uv=VERTEX.xz; physical_uv=UV; kind_width=UV2; tint=COLOR;
+	ground_uv=VERTEX.xz; road_world_m=(MODEL_MATRIX*vec4(VERTEX,1.)).xz; physical_uv=UV; kind_width=UV2; tint=COLOR;
 }
 vec3 to_working(vec3 rgb) {return OUTPUT_IS_SRGB?rgb:pow(max(rgb,vec3(0.0001)),vec3(2.2));}
 void fragment(){
@@ -40,6 +42,20 @@ void fragment(){
 	float rough=.94, spec=.16;
 	float wheelbed=0.;
 	float rut_slope=0.;
+	// Only paved roads, the existing drainage-safe gravel shoulder strip and
+	// existing painted road marks. Earth/fields/rills retain their own surface.
+	bool is_photo_paved=style<.18;
+	bool is_photo_shoulder=style>.435 && style<.45 && (hw>1.4 || hw<=.18);
+	bool is_photo_paint=style>.85 && style<1.1;
+	vec2 puv=road_photo_uv(road_world_m,body,cloud);
+	vec2 pdx=dFdx(puv),pdy=dFdy(puv);
+	vec3 geom_dx=dFdx(VERTEX),geom_dy=dFdy(VERTEX);
+	float photo_cover=road_photo_coverage(dFdx(road_world_m),dFdy(road_world_m));
+	bool photo_active=road_photo_ready && (is_photo_paved || is_photo_shoulder || is_photo_paint) && photo_cover>.001;
+	float photo_gravel=is_photo_shoulder?1.:(is_photo_paved?smoothstep(.71,1.01,edge+body*.31):0.);
+	vec4 road_study=vec4(.5,.5,.5,.9);
+	if(photo_active)road_study=road_photo_sample(puv,pdx,pdy,photo_gravel);
+	float photo_wet_relief=1.;
 	if(style>1.1){
 		if(!north_verge_finish){discard;}
 		soil=tint.rgb;
@@ -51,19 +67,27 @@ void fragment(){
 		float patch=smoothstep(.608,.632,rem);
 		float lip=1.-smoothstep(.0,.014,abs(rem-.618));
 		float crack=coarse.b*smoothstep(.46,.69,broad.g)*(1.-patch*.85);
-		vec3 worn=vec3(.339,.334,.308);
-		soil=mix(worn,vec3(.237,.241,.231),patch);
+		vec3 worn=vec3(.348,.344,.327);
+		soil=mix(worn,vec3(.273,.275,.266),patch);
 		soil-=vec3(.030)*lip+vec3(.12)*crack;
 		soil+=vec3(.33*g+.105*body+.07*cloud);
 		float grit_bank=smoothstep(.70,1.01,edge+body*.52);
 		soil=mix(soil,vec3(.487,.431,.338)+vec3(g*.36),grit_bank*.65);
 		rough=mix(.90,.81,patch);
+		if(photo_active){
+			soil=road_photo_colour(soil,road_study,photo_gravel,photo_cover);
+			rough=road_photo_roughness(rough,road_study,photo_gravel,photo_cover);
+		}
+		// Fine binder seals trace only irregular repair boundaries. Stable AA.
+		float patch_aa=clamp(fwidth(rem)*.55,.001,.030);
+		soil-=vec3(.021)*(1.-smoothstep(.003+patch_aa,.010+patch_aa,abs(rem-.620)));
 		if(district_pavement_wetness>0.0){
 			float film=rain_paving_film(1.-smoothstep(.73,.94,edge),coarse.g,broad.g,coarse.r);
 			soil*=mix(1.,.54,film);
 			vec3 optics=rain_paving_optics(film,oblique);
 			rough=mix(rough,optics.x,film);
 			spec=mix(spec,optics.y,film);
+			photo_wet_relief=optics.z;
 		}
 	}else if(style<.39){
 		// Metric tyre gauge; tracks fade at junctions.
@@ -91,6 +115,10 @@ void fragment(){
 	}else if(style<.55){
 		// Coarser angular aggregate and silt on the shoulder/rill bed, no decals.
 		soil=vec3(.462,.404,.309)+vec3(1.,.94,.82)*(g*.74+stone*.16+body*.16+cloud*.16);
+		if(photo_active && is_photo_shoulder){
+			soil=road_photo_colour(soil,road_study,1.,photo_cover);
+			rough=road_photo_roughness(rough,road_study,1.,photo_cover);
+		}
 	}else if(style<.75){
 		// Warped cultivation rows on existing parcels.
 		vec3 season=texture(field_seasons,(p-vec2(-384.,-576.))/1024.).rgb;
@@ -145,6 +173,7 @@ void fragment(){
 	}else{
 		// Old shoulder paint: dirt and feathered chips expose the substrate.
 		float paint=smoothstep(.305+.065*edge,.34+.065*edge,grit.g+coarse.g*.32);
+		if(photo_active && is_photo_paint)paint*=road_photo_paint_wear(road_study,photo_cover);
 		soil=mix(vec3(.355,.339,.292),vec3(.699,.674,.55),paint)+vec3(.24*g+.19*body+.14*cloud);
 	}
 	// Only the existing cyan verge strip of the first north-road leg; this
@@ -166,7 +195,7 @@ void fragment(){
 			spec=mix(spec,.12+.06*damp,fade);
 		}
 	}
-	if(dirt_study_ready && style>=.18 && style<.55){
+	if(dirt_study_ready && style>=.18 && style<.55 && !(photo_active && is_photo_shoulder)){
 		vec2 road_tex=warp/2.8+vec2(body,stone)*.040;
 		vec4 photo=texture(dirt_study,road_tex);
 		// Orient the metric cross-track slope in view space without another texture
@@ -221,6 +250,10 @@ void fragment(){
 				rough=mix(rough,.83,.59*impression);
 			}
 		}
+	}
+	if(photo_active){
+		float relief=(is_photo_paint?.16:mix(.42,.75,photo_gravel))*photo_cover*photo_wet_relief;
+		NORMAL=road_photo_normal(NORMAL,geom_dx,geom_dy,pdx,pdy,road_study,relief);
 	}
 	ALBEDO=to_working(clamp(soil,vec3(.025),vec3(.92)));
 	ROUGHNESS=rough;SPECULAR=spec;
