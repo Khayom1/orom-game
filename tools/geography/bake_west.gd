@@ -119,6 +119,12 @@ func bake()->void:
   var body:=StaticBody3D.new();body.position=origin(k);rooted(envelope,body,"Solid_"+label(k))
   var ss:=ConcavePolygonShape3D.new();ss.backface_collision=true;ss.set_faces(physics_bags[k])
   var coll:=CollisionShape3D.new();coll.name="Surface";coll.shape=ss;body.add_child(coll);coll.owner=envelope
+ # Keep the exact main asphalt polygons above unsealed side-lane art at
+ # mapped junctions without moving the original road or support geometry.
+ if data.has("native_forward"):
+  var precedence:Dictionary=preload("res://assets/yozgand_real/paved_intersections.gd").new().resolve(envelope)
+  if precedence.failed:printerr("Paved junction resolver failed");quit(1);return
+  print("PAVED_JUNCTION_BAKE ",JSON.stringify(precedence))
  save_group(envelope,"base.scn")
  var idx:=[]
  for k:Vector2i in near_tiles:
