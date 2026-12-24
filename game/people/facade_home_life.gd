@@ -5,10 +5,15 @@ const Cars:=preload("res://game/people/private_car_owners.gd")
 const Homes:=preload("res://game/people/facade_homes.json")
 const Actor:=preload("res://game/people/district_actor.gd")
 const MAX_ACTIVE:=3
+const STREAM_IN:=70.
+const STREAM_OUT:=91.
 const CELL:=48.
 const MEN:=["Рустам","Сино","Камол","Ҷамшед","Фарид","Суҳроб","Фирӯз","Азиз","Саид","Беҳрӯз","Карим","Бахтиёр"]
 const WOMEN:=["Меҳрона","Зебо","Мадина","Нилуфар","Ситора","Дилором","Шаҳло","Фарзона","Сарвиноз","Гулчеҳра","Зарина","Манижа"]
 var homes:={}
+var calendar_cache:={}
+var calendar_day:=-2147483647
+const LINKS_PATH:="res://game/people/facade_street_links.json"
 const SURNAMES:=["Раҳимзода","Каримзода","Саидзода","Олимзода","Ҳикматзода","Шарифзода","Файззода","Салимзода","Сафарзода","Аминзода","Шокирзода","Зафарзода"]
 var address_no:={}
 var by_resident:={}
@@ -24,6 +29,7 @@ var live:={}
 var screens:={}
 var recent:={}
 var ground_probes:={}
+var retry_after:={}
 var blocked:={}
 var loaded_at:=Vector2i(2147483647,2147483647)
 var nearby:={}
@@ -79,7 +85,29 @@ func setup()->void:
 						road_hash[k].append([u,v,radius])
 	for h:Dictionary in Homes.data:
 		address_no[h.id]=1001+homes.size();homes[h.id]=h;by_resident[h.resident_id]=h;_insert(close_homes,_cell(_v(h.screen)),h.id)
-	for h:Dictionary in Homes.data:
+	# Re-use the mapped entrance paths and the separately vetted road-verge
+	# connections; don't turn a missing override into a shortcut through lots.
+	if ResourceLoader.exists(LINKS_PATH):
+		var links:=load(LINKS_PATH) as JSON
+		if links and links.data is Dictionary:
+			for key:String in links.data:
+				var alt:Dictionary=links.data[key]
+				if not homes.has(key) or not homes.has(alt.get("neighbor","")) or not (alt.get("street") is Array):continue
+				var old:Dictionary=homes[key];var target:Dictionary=homes[alt.neighbor]
+				if old.zone!=target.zone or int(old.visit_day)==int(target.visit_day) or old.id==target.id:continue
+				var record:=old.duplicate();record.neighbor=target.id;record.street=alt.street
+				# A longer street may not fit an owner's or a host's fixed
+				# car trip. Keep the original short visit if even a brief
+				# social call cannot fit an uninterrupted common window.
+				var probe:=PackedVector3Array()
+				for a:Array in record.path+record.street:probe.append(_v(a))
+				var b:Array=target.path.duplicate();b.reverse()
+				for a:Array in b:probe.append(_v(a))
+				var length:=0.
+				for i in range(1,probe.size()):length+=probe[i-1].distance_to(probe[i])
+				if _windows(record,target,_duration(record,length),15).is_empty():continue
+				homes[key]=record;by_resident[record.resident_id]=record
+	for h:Dictionary in homes.values():
 		var nbr:Dictionary=homes[h.neighbor]
 		var pts:=PackedVector3Array()
 		for a:Array in h.path:pts.append(_v(a))
@@ -95,7 +123,7 @@ func setup()->void:
 			var count:=maxi(1,ceili(l/20.))
 			for j in range(count+1):_insert(areas,_cell(pts[i-1].lerp(pts[i],float(j)/count)),h.id)
 		legs[h.id]=total
-func all_sites()->Array:return Homes.data
+func all_sites()->Array:return homes.values()
 func person(h:Dictionary)->Dictionary:
 	var s:=posmod(String(h.id).hash(),100000);var f:=s%2==0;var names:Array=WOMEN if f else MEN
 	var elder:=f and s%7==0
@@ -104,18 +132,47 @@ func person(h:Dictionary)->Dictionary:
 # a staggered morning or afternoon window and a distinct, same-day return.
 func timing(h:Dictionary,stamp:int)->Vector3i:
 	var day:=floori(float(stamp)/1440.)
+	if calendar_day!=day:calendar_cache.clear();calendar_day=day
+	if calendar_cache.has(h.id):return calendar_cache[h.id]
 	var s:=posmod(String(h.id).hash(),99991)
-	var duration:=maxi(8,ceili(float(legs[h.id])/(.81 if s%14==0 else 1.11))+2)
+	var duration:=_duration(h,float(legs[h.id]))
 	var pause:=30+posmod(s,49)
-	var depart:=430+posmod(s*3+day*11,maxi(1,1130-430-2*duration-pause))
-	# Do not send an owner on a separate walk while their car is out.
-	if Cars.FACADE.data.has(h.resident_id):
-		var car:Dictionary=Cars.FACADE.data[h.resident_id]
-		var earliest:=360;var latest:=floori(car.start)-2*duration-pause-7
-		if car.start<700:
-			earliest=ceili(car.finish)+8;latest=1325-2*duration-pause
-		depart=earliest+posmod(s+day*11,maxi(1,latest-earliest+1))
-	return Vector3i(depart,duration,depart+duration+pause)
+	var host:Dictionary=homes[h.neighbor]
+	var windows:=_windows(h,host,duration,pause)
+	if windows.is_empty() and pause>15:
+		pause=15;windows=_windows(h,host,duration,pause)
+	var count:=0
+	for w:Vector2i in windows:count+=maxi(0,w.y-w.x+1)
+	var chosen:=Vector3i(-1,0,-1)
+	if count>0:
+		var offset:=posmod(s*3+day*11,count)
+		for w:Vector2i in windows:
+			var n:=maxi(0,w.y-w.x+1)
+			if offset<n:
+				var depart:=w.x+offset;chosen=Vector3i(depart,duration,depart+duration+pause);break
+			offset-=n
+	calendar_cache[h.id]=chosen;return chosen
+func _duration(h:Dictionary,length:float)->int:
+	return maxi(8,ceili(length/(.81 if person(h).category=="elder" else 1.11))+2)
+func _windows(h:Dictionary,host:Dictionary,travel:int,stay:int)->Array:
+	var last:=1145-2*travel-stay
+	if last<420:return []
+	var windows:Array=[Vector2i(420,last)]
+	var v:Dictionary=Cars.FACADE.data.get(h.resident_id,{})
+	var w:Dictionary=Cars.FACADE.data.get(host.resident_id,{})
+	# A visitor needs the whole round trip free; the host need only be home
+	# during the visit. Keep a margin around fractional traffic clock times.
+	if not v.is_empty():windows=_cut_window(windows,floori(v.start)-2*travel-stay-2,ceili(v.finish)+2)
+	if not w.is_empty():windows=_cut_window(windows,floori(w.start)-travel-stay-2,ceili(w.finish)-travel+2)
+	return windows
+func _cut_window(windows:Array,low:int,high:int)->Array:
+	var out:Array=[]
+	for w:Vector2i in windows:
+		if w.y<w.x:continue
+		if high<w.x or low>w.y:out.append(w);continue
+		if low>w.x:out.append(Vector2i(w.x,low-1))
+		if high<w.y:out.append(Vector2i(high+1,w.y))
+	return out
 func _update_zone(pos:Vector3)->void:
 	var cell:=_cell(pos)
 	if cell==loaded_at:return
@@ -224,7 +281,7 @@ func _stage(d:Node3D,h:Dictionary,ret:bool,age:float,stamp:int,here:Vector3)->bo
 	var dur:=timing(h,stamp).y
 	var at:=_sample(path,clampf(age/float(dur),0.,1.)*float(legs[h.id]))
 	var raw:Vector3=at[0]
-	if Vector2(here.x-raw.x,here.z-raw.z).length_squared()>37.*37.:return false
+	if Vector2(here.x-raw.x,here.z-raw.z).length_squared()>STREAM_IN*STREAM_IN:return false
 	# Do not invent pedestrians on a missing or unstreamed terrain or force
 	# someone through occupied door steps.
 	if spawn_probes>=3:return false
@@ -259,7 +316,7 @@ func _advance(d:Node3D,id:String,dt:float,here:Vector3)->void:
 	if not d.walkers.has(id):forget(d,id);return
 	var a:CharacterBody3D=d.walkers[id];var s:Dictionary=live[id]
 	var f:=a.global_position
-	if f.distance_squared_to(here)>58.*58. and not _seen(d,f):
+	if f.distance_squared_to(here)>STREAM_OUT*STREAM_OUT and not _seen(d,f):
 		d._remove(id);return
 	var trail:PackedVector3Array=s.trail
 	if not bool(s.aborted) and trail[-1].distance_squared_to(f)>1.35*1.35:
@@ -298,16 +355,26 @@ func tick(d:Node3D,stamp:int,dt:float)->void:
 	_update_zone(pos);_screens(d,pos)
 	for id:String in live.keys():_advance(d,id,dt,pos)
 	if live.size()>=MAX_ACTIVE or d.walkers.size()>=d.WALKERS:return
-	# A stable moving start index prevents the first street in a tile from
-	# monopolising the budget. No global per-body tick or per-frame search.
-	var ids:=nearby.keys()
+	# Prewarm before a resident rounds into sight, while prioritising people
+	# actually nearest to this street. Same three physics bodies and three
+	# spawn probes maximum. A watched prospect cannot starve hidden arrivals.
+	var ids:=nearby.keys();var choices:Array=[]
 	for step in ids.size():
 		var i:=posmod(step+branches,ids.size());var h:Dictionary=homes[ids[i]];var id:String=h.resident_id
-		if live.has(id) or d.taxi_claims.has(id) or not Cars.scheduled_duty(id,stamp).is_empty() or int(h.visit_day)!=posmod(floori(float(stamp)/1440.),2):continue
-		var t:=timing(h,stamp);var m:=posmod(stamp,1440);var ret:=m>=t.z
-		var age:=m-(t.z if ret else t.x)
+		if d.walkers.has(id) or live.has(id) or d.taxi_claims.has(id) or elapsed<float(retry_after.get(id,0.)) or not Cars.scheduled_duty(id,stamp).is_empty() or int(h.visit_day)!=posmod(floori(float(stamp)/1440.),2):continue
+		var t:=timing(h,stamp);if t.y<=0:continue
+		var m:=posmod(stamp,1440);var ret:=m>=t.z;var age:=m-(t.z if ret else t.x)
 		if age<0 or age>=t.y-1:continue
 		var key:=floori(float(stamp)/1440.)*2+int(ret)
 		if int(recent.get(id,-2))>=key:continue
-		if _stage(d,h,ret,age,stamp,pos) or spawn_probes>=3:break
+		var fraction:=float(age)/t.y
+		var probe:Vector3=_sample(paths[h.id],float(legs[h.id])*(1.-fraction if ret else fraction))[0]
+		var dist:=Vector2(pos.x-probe.x,pos.z-probe.z).length_squared()
+		if dist<=STREAM_IN*STREAM_IN:choices.append([dist,h,ret,age])
+	choices.sort_custom(func(a:Array,b:Array)->bool:return float(a[0])<float(b[0]))
+	for c:Array in choices:
+		var h:Dictionary=c[1]
+		if _stage(d,h,c[2],c[3],stamp,pos):break
+		retry_after[h.resident_id]=elapsed+1.15
+		if spawn_probes>=3:break
 	branches+=1

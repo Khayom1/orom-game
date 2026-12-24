@@ -6,8 +6,8 @@ signal market_docket_changed
 const Customers := preload("res://game/yozgand/panj_market_customers.gd")
 const Day := preload("res://game/yozgand/market_day.gd")
 const Civic := preload("res://game/yozgand/civic.json")
-const IN_RANGE := 40.0
-const OUT_RANGE := 58.0
+const IN_RANGE := 58.0
+const OUT_RANGE := 79.0
 const LOOKUP_INTERVAL := 0.25
 const DESKS := [&"loader", &"seller", &"dropbox"]
 const DROP_BOX_LOCAL := Vector3(-3.45,0.0,7.35)
@@ -25,6 +25,7 @@ var rain := 0.0
 var wind := 0.28
 var nav := AStarGrid2D.new()
 var workers := {}
+var resident_director:Node3D
 var market_customers := Customers.new()
 var anchors := {}
 var _village_posts := {}
@@ -110,7 +111,7 @@ func setup(visit: CanvasLayer) -> void:
 	var people := preload("res://game/people/district_people.gd").new()
 	people.name = "DistrictResidents"
 	add_child(people)
-	people.setup(session,clock.now)
+	people.setup(session,clock.now);resident_director=people
 
 # Shared authored civic posts. Preparing them alone creates no Solo UI, save,
 # receipt, worker body, or market simulation.
@@ -247,6 +248,7 @@ func _physics_process(delta: float) -> void:
 	var best_new := &""
 	var best_gap := IN_RANGE*IN_RANGE
 	var best_target := Vector3.ZERO
+	var best_birth := Vector3.ZERO
 	# Reuse bodies inside the outer radius; materialize at most one nearest
 	# eligible worker per lookup, instead of a simultaneous rig-load burst.
 	for role: StringName in _all_roles:
@@ -259,12 +261,12 @@ func _physics_process(delta: float) -> void:
 			# Track the actor rather than the desk she left; a player can walk
 			# beside the same person from work to the market and back.
 			var actor_dist := player.global_position.distance_squared_to(body.global_position)
-			if dist > OUT_RANGE * OUT_RANGE and actor_dist > OUT_RANGE * OUT_RANGE and (actor_dist > 80.0*80.0 or not _watched(body.global_position)):
+			if dist > OUT_RANGE * OUT_RANGE and actor_dist > OUT_RANGE * OUT_RANGE and not _presently_visible(body.global_position):
 				market_customers.release(role)
 			else:
 				body.set_physics_process(true)
 				continue
-		if is_instance_valid(body) and dist > OUT_RANGE * OUT_RANGE:
+		if is_instance_valid(body) and dist > OUT_RANGE * OUT_RANGE and not _presently_visible(body.global_position):
 			workers.erase(role)
 			body.queue_free()
 			continue
@@ -285,7 +287,12 @@ func _physics_process(delta: float) -> void:
 			# A market visitor can see the pharmacy/shop/hospital approach.
 			# Keep the old radius everywhere else, and the same four-body cap.
 			var eligible_dist := market_customers.staff_distance(role,dist,self)
-			if duty != &"off_shift" and eligible_dist < best_gap and _would_fit(target):
+			if duty != &"off_shift" and eligible_dist < best_gap:
+				var birth:=Vector3.INF
+				for option:Vector3 in [target,pts[0],pts[1],pts[2]]:
+					if not _presently_visible(option) and _would_fit(option):birth=option;break
+				if not birth.is_finite():continue
+				best_birth=birth
 				best_gap = eligible_dist
 				best_new = role
 				best_target = target
@@ -299,7 +306,7 @@ func _physics_process(delta: float) -> void:
 				workers.erase(role)
 				body.queue_free()
 	if not best_new.is_empty() and workers.size() < MAX_LOCAL_WORKERS:
-		var created := _near_worker(best_new, best_target)
+		var created := _near_worker(best_new, best_birth)
 		if is_instance_valid(created):
 			workers[best_new] = created
 			if best_new == Day.BUS_DISPATCHER: clock.set_dispatcher_body(created)
@@ -401,6 +408,9 @@ func _docket_action(action: StringName) -> void:
 
 func _time_text(minute: int) -> String:
 	return "%02d:%02d" % [floori(minute/60.0),posmod(minute,60)]
+
+func _presently_visible(feet:Vector3)->bool:
+	return resident_director.stream_visible(feet) if is_instance_valid(resident_director) else _watched(feet)
 
 func _watched(feet: Vector3) -> bool:
 	var cams: Array[Camera3D] = []

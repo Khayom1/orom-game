@@ -3,7 +3,10 @@ extends Node
 const WorldContact := preload("res://game/yozgand/world_contact.gd")
 const WIND := preload("res://assets/yozgand_sound/inland_wind.ogg")
 const BIRDS := [preload("res://assets/audio/bird_recorded.ogg"), preload("res://assets/audio/bird_recorded_1.ogg")]
-const WET := preload("res://assets/audio/step_water.ogg")
+const WET_PATH := "res://assets/audio/step_water.ogg"
+# Optional recorded take: a missing asset must never disable the entire
+# district mixer, footing query and other ambient/contact streams.
+var _wet:AudioStream
 const BANK := {
 	&"paving": [preload("res://assets/yozgand_sound/hard0.wav"), preload("res://assets/yozgand_sound/hard1.wav"), preload("res://assets/yozgand_sound/hard2.wav"), preload("res://assets/yozgand_sound/hard3.wav"), preload("res://assets/yozgand_sound/hard4.wav"), preload("res://assets/yozgand_sound/hard5.wav")],
 	&"boards": [preload("res://assets/yozgand_sound/wood0.wav"), preload("res://assets/yozgand_sound/wood1.wav"), preload("res://assets/yozgand_sound/wood2.wav"), preload("res://assets/yozgand_sound/wood3.wav"), preload("res://assets/yozgand_sound/wood4.wav"), preload("res://assets/yozgand_sound/wood5.wav")],
@@ -81,6 +84,7 @@ func setup(land:Node3D, actor:CharacterBody3D)->void:
 	if is_instance_valid(_actor) or land==null or actor==null or not actor.has_signal("stepped"):return
 	_land=land; _actor=actor
 	_world_contact=WorldContact.for_world(land)
+	if ResourceLoader.exists(WET_PATH):_wet=load(WET_PATH) as AudioStream
 	_rng.randomize()
 	_foot.name="ShoeContact"; _wind.name="InlandWind"; _bird.name="Sparrow"
 	add_child(_foot); add_child(_wind); add_child(_bird)
@@ -180,7 +184,11 @@ func _on_contact(at:Vector3,hint:StringName,intensity:float)->void:
 	var kind:=&"water" if wet else material_at(at)
 	var heavy:=strength>=.66
 	if wet:
-		_foot.stream=WET
+		# Do not substitute a dry sound for a water contact or synthesize
+		# a missing recording. Stop any previous shoe tail and stay silent.
+		if _wet==null:
+			_foot.stop();_foot.stream=null;_last_kind=&"water";return
+		_foot.stream=_wet
 	else:
 		var options:Array=BANK.get(kind,BANK[&"earth"])
 		var start:=3 if heavy and options.size()>3 else 0

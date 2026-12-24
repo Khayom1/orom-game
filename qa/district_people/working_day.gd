@@ -56,7 +56,7 @@ func run()->void:
 	check(preload("res://game/yozgand/market_day.gd").at(575).water_keeper==&"off_shift","no phantom water guard")
 	print("DUTY_CENSUS named=",seen.size()," tangible_sites=",places.size()," duplicate_minutes=",collisions)
 	look_at_feet(session.world.panj.approach_origin);await frames(200)
-	for sample:Array in [["y_shop",577],["y_school",510],["panj_school",501],["panj_pharmacy",550],["panj_shop",549],["panj_hospital",565],["panj_bazaar",521],["panj_reception",566],["y_clinic",575]]:
+	for sample:Array in [["y_shop",577],["y_school",510],["panj_school",501],["panj_pharmacy",560],["panj_pharmacy",889],["panj_shop",549],["panj_hospital",565],["panj_bazaar",521],["panj_reception",566],["y_clinic",575]]:
 		var key:String=sample[0]
 		if "--shops-first" in OS.get_cmdline_user_args() and key not in ["y_shop","y_school"]:break
 		if not director.landmarks.has(key):check(false,"missing landmark "+key);continue
@@ -81,11 +81,24 @@ func run()->void:
 		print("DUTY_SITE ",key," ",active)
 		if instances==0:
 			for id:String in director.rows:
-				var row:Dictionary=director.rows[id];var duty:Dictionary=director.duties[id]
+				var row:Dictionary=director.rows[id];var duty:Dictionary=director.duties.get(id,{"site":""})
 				if duty.site==key and duty.has("profession"):
 					var rail:PackedVector3Array=director._route(row,duty)
 					var free_sample:=[]
 					for pos:Vector3 in rail:free_sample.append(director.free_at(pos))
 					print("DUTY_MISSING ",id," art=",row.art," route=",rail," free=",free_sample," walker=",director.walkers.has(id)," nearby=",director.walkers.keys())
-		check(instances>0,"grounded on-shift physical actor at "+key)
+		var leased_commuter:bool=key=="panj_pharmacy" and int(sample[1])==560 and director.taxi_claims.has("p016_n02")
+		# The morning pharmacist can legitimately still be riding a real taxi
+		# while this clock-seek harness repeatedly freezes 09:20. Duplicating
+		# the same person at both locations would violate the identity lease.
+		if leased_commuter:
+			check(not director.walkers.has("p016_n02"),"rider not duplicated as a pharmacist")
+			var helper:CharacterBody3D=market.workers.get(&"panj_pharmacy_assistant")
+			var covering:bool=market.market_customers.pharmacy_needs_cover(market) and not market.market_customers.owns(&"panj_pharmacy_assistant")
+			var inside_break_window:bool=market.market_customers._slot(1,market.state)>=0
+			var correct_site:bool=is_instance_valid(helper) and helper.global_position.distance_squared_to(director.landmarks[key][0])<6.*6.
+			check(inside_break_window and covering and correct_site and helper.is_on_floor(),"real pharmacy assistant remains at pharmacy through market break while pharmacist commutes")
+			print("DUTY_MORNING_COVER assistant_grounded=",is_instance_valid(helper) and helper.is_on_floor()," post=",helper.global_position if is_instance_valid(helper) else Vector3.INF," covered=",covering)
+			print("DUTY_IN_TRANSIT p016_n02 actual_taxi_lease=",leased_commuter)
+		else:check(instances>0,"grounded on-shift physical actor at "+key)
 	await finish()

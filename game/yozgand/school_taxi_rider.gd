@@ -16,12 +16,11 @@ var phase:="walking"
 var slot:=0
 var at_door:=false
 var coarse_elapsed:=0.
-var nav_retry:=0
 var dodge:=false
 func prepare(owner:Node3D,row:Dictionary,path:PackedVector3Array,index:int)->void:
 	d=owner;p=row;id=row.id;slot=index;start(path)
 func start(path:PackedVector3Array)->void:
-	paths=path;leg=1;arrived=false;position=path[0];phase="walking";at_door=false;dodge=false;nav_retry=0;coarse_elapsed=0.
+	paths=path;leg=1;arrived=false;position=path[0];phase="walking";at_door=false;dodge=false;coarse_elapsed=0.
 func _remove()->void:
 	if is_instance_valid(body):
 		body.hide();body.collision_layer=0;body.queue_free();body=null
@@ -69,16 +68,10 @@ func step(dt:float,eye:Vector3)->void:
 		body=Actor.new();body.setup(p,"market_taxi","waiting_taxi" if arrived else "taxi_walk",PackedVector3Array([feet]),d.pool)
 		body.position=d.to_local(feet+Vector3.UP*.025);d.add_child(body);body.update_art(false);body.standing=0.
 		body.follow_once(PackedVector3Array([paths[leg]]))
-	# A stalled guided civilian tries a short supported, capsule-clear
-	# detour, never an unchecked warp through a tree, car or another person.
-	if not arrived and body.blocked_ticks>nav_retry:
-		nav_retry=body.blocked_ticks
-		var goal:Vector3=paths[leg];var ahead:=Vector3(goal.x-position.x,0.,goal.z-position.z).normalized()
-		var side:=Vector3(-ahead.z,0,ahead.x)
-		for signum:float in [1.,-1.]:
-			var slide:Vector3=d.foot(body.global_position+side*signum*(1.+.3*(nav_retry%3))+ahead*.55)
-			if slide.is_finite() and d.free_at(slide):
-				body.follow_once(PackedVector3Array([slide,goal]));break
+	if not body.has_meta(&"planar_trip"):
+		body.set_meta(&"street_trip",true);body.set_meta(&"planar_trip",true)
+	# One checked pedestrian corridor owns this leg. Side-stepping toward an
+	# untested endpoint used to send people into lanes or across a fence.
 	if not arrived and body.guided_arrived:
 		if leg+1>=paths.size():arrived=true
 		else:

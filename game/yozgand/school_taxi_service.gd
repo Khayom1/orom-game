@@ -108,6 +108,10 @@ func _handoff(r:RefCounted,home:bool=false)->void:
 		var actor:CharacterBody3D=r.body
 		var duty:Dictionary=d.duties.get(r.id,{})
 		var site: String=("home_%d"%int(r.p.address)) if home else {"pharmacy":"panj_pharmacy","school":"panj_school","seller":"panj_bazaar"}.get(Book.purpose(r.id),"panj_bazaar")
+		# A handoff ends the flat, authored street trip. New indoor/class
+		# posts use their measured floor and their own occupation cadence.
+		if actor.has_meta(&"planar_trip"):actor.remove_meta(&"planar_trip")
+		if actor.has_meta(&"street_trip"):actor.remove_meta(&"street_trip")
 		actor.site=site;actor.set_meta("site",site)
 		actor.reassign("arrival",PackedVector3Array([actor.global_position]))
 		if duty.get("site","")==site and d.landmarks.has(site) and duty.get("activity","") not in ["class","class_break"]:

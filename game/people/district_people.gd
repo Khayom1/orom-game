@@ -18,6 +18,7 @@ var land:Node3D
 var player:CharacterBody3D
 var clock_source:Callable
 var home_life:=preload("res://game/people/facade_home_life.gd").new()
+var street:=preload("res://game/people/street_journeys.gd").new()
 var rows:={}
 var duties:={}
 var landmarks:={}
@@ -39,6 +40,7 @@ var classroom:Node3D
 var speech:Node
 var last_candidates:=0
 var bodies_mounted:=0
+var _next_birth:Dictionary={}
 var _shape:=CapsuleShape3D.new()
 var _panj_seen:=false
 var frozen:=false
@@ -47,7 +49,7 @@ var _pool_time:=0.
 var _pool_poll:=0.
 func setup(s:CanvasLayer,clock:Callable)->void:
 	session=s;land=s.world;player=s.visitor;clock_source=clock
-	home_life.setup()
+	home_life.setup();street.setup(home_life)
 	_shape.height=1.73;_shape.radius=.28
 	for entry:Dictionary in Calendar.PEOPLE.data:rows[entry.id]=entry
 	rows[Calendar.RECEPTION.id]=Calendar.RECEPTION
@@ -57,6 +59,9 @@ func setup(s:CanvasLayer,clock:Callable)->void:
 	for h:Dictionary in Houses.data.placements:
 		var p:=Vector2(h.gate_xz[0],h.gate_xz[1]);var q:=Vector2(h.road_join_xz[0],h.road_join_xz[1])
 		landmarks["home_%d"%int(h.address)]=[Vector3(p.x,0,p.y),Vector3(q.x,0,q.y)]
+	for h:Dictionary in street.WEST.data.sites:
+		var g:Array=h.gate_xz;var j:Array=h.road_edge_xz
+		landmarks["home_%d"%int(h.address)]=[Vector3(g[0],0,g[1]),Vector3(j[0],0,j[1])]
 	village_school=preload("res://game/people/village_classroom.gd").new();village_school.name="SharedVillageCatchment";add_child(village_school)
 	speech=Speech.new();speech.name="LocalConversation";add_child(speech);speech.setup(self)
 func _anchors()->void:
@@ -210,7 +215,7 @@ func _physics_process(dt:float)->void:
 	if minute!=stamp or cached_epoch!=sites_epoch:
 		stamp=minute;cached_epoch=sites_epoch;duties.clear()
 		for p:Dictionary in rows.values():
-			if not home_life.live.has(p.id):duties[p.id]=village_school.duty(p,village.plan(p,Calendar.at(p,stamp),stamp),stamp)
+			if not home_life.live.has(p.id) and not street.is_house.has(p.id):duties[p.id]=village_school.duty(p,village.plan(p,Calendar.at(p,stamp),stamp),stamp)
 	var available:={};var here:=player.global_position
 	for tag:String in landmarks:
 		var c:Vector3=landmarks[tag][0]
@@ -221,10 +226,14 @@ func _physics_process(dt:float)->void:
 	for pid:String in taxi_visits:
 		if duties.has(pid) and duties[pid].site!=taxi_visits[pid]:
 			duties[pid]={"site":taxi_visits[pid],"activity":"return_wait","lane":int(rows[pid].rank)}
-	var class_rows:=[];var candidates:=[]
+	var class_rows:=[];var candidates:=[];var commutes:=[];street.day(stamp)
 	for p:Dictionary in rows.values():
-		if home_life.live.has(p.id):continue
-		var d:Dictionary=duties[p.id];if taxi_claims.has(p.id) or not available.has(d.site):continue
+		if home_life.live.has(p.id) or street.is_house.has(p.id):continue
+		var d:Dictionary=duties[p.id];if taxi_claims.has(p.id):continue
+		if d.activity=="journey" and not taxi_visits.has(p.id) and not walkers.has(p.id) and not passage.queued.has(p.id) and not passage.trip.has(p.id) and not village_motion.trips.has(p.id) and not village_motion.seated.has(p.id):
+			var c:=street.offer(self,p,d,stamp,here)
+			if not c.is_empty():commutes.append(c)
+		if not available.has(d.site):continue
 		if village_motion.seated.has(p.id) or village_motion.trips.has(p.id):continue
 		if village_school.bound and village_school.presentation.has(p.id) and d.site=="y_school":continue
 		if d.activity in ["village_lesson","village_study_break"]:continue
@@ -254,8 +263,10 @@ func _physics_process(dt:float)->void:
 		for i in mini(2,near_ranks.size()):close_ids[near_ranks[i][1]]=true
 	for id:String in walkers.keys():
 		if home_life.live.has(id):continue
-		var actor:CharacterBody3D=walkers[id];var d:Dictionary=duties[id]
-		if actor.global_position.distance_squared_to(here)>OUT_M*OUT_M:
+		var actor:CharacterBody3D=walkers[id];var d:Dictionary=duties.get(id,{"site":"","activity":"indoors"})
+		if street.live.has(id):
+			street.update(self,id,d,here);continue
+		if actor.global_position.distance_squared_to(here)>OUT_M*OUT_M and not stream_visible(actor.global_position):
 			_remove(id);continue
 		if village_motion.trips.has(id):
 			if not actor.seated_transit and _swaps==0 and actor.is_near!=close_ids.has(id) and (actor.is_near or close_count<2):
@@ -285,21 +296,47 @@ func _physics_process(dt:float)->void:
 			var best:="";var worst:=maxf(float(pick[0])+9.*9.,17.*17.)
 			for id:String in walkers:
 				var old:CharacterBody3D=walkers[id]
-				if home_life.live.has(id) or passage.trip.has(id) or village_motion.trips.has(id):continue
+				if street.live.has(id) or home_life.live.has(id) or passage.trip.has(id) or village_motion.trips.has(id):continue
 				var cost:=old.global_position.distance_squared_to(here)
-				if cost>worst and (not _watched(old.global_position) or cost>39.*39.):
+				if cost>worst and not stream_visible(old.global_position):
 					best=id;worst=cost
 			if not best.is_empty():_remove(best)
 			break
-	if walkers.size()<WALKERS:
+	street.walks.collect(self,street,here,stamp,commutes)
+	var mounted_trip:=false
+	if walkers.size()<WALKERS and street.live.size()<street.CAP:
+		# Reserve the finite active skins first for a real route that will
+		# naturally come into view, not a nearer walker moving behind a wall.
+		# This never changes a person's time, destination, or actual birth.
+		var eye:=get_viewport().get_camera_3d()
+		if is_instance_valid(eye):
+			for c:Dictionary in commutes:
+				var path:PackedVector3Array=c.path
+				for i in [mini(5,path.size()-1),mini(10,path.size()-1),mini(17,path.size()-1)]:
+					var pt:=path[i];pt.y=here.y+1.
+					if eye.is_position_in_frustum(pt):
+						c.cost=float(c.cost)*.55;break
+		commutes.sort_custom(func(a:Dictionary,b:Dictionary)->bool:return float(a.cost)<float(b.cost))
+		var route_probes:=0
+		for c:Dictionary in commutes:
+			if _pool_time<float(_next_birth.get(c.id,-1.)):continue
+			if route_probes>=4:break
+			route_probes+=1;_next_birth[c.id]=_pool_time+.9+float(posmod(String(c.id).hash(),9))*.08
+			var row:Dictionary=home_life.person(c.h) if c.has("h") else rows[c.id]
+			if street.mount(self,row,c):mounted_trip=true;break
+	if walkers.size()<WALKERS and not mounted_trip:
+		var probes:=0
 		for pick:Array in candidates:
 			var id:String=pick[1];if walkers.has(id) or passage.queued.has(id):continue
+			if _pool_time<float(_next_birth.get(id,-1.)):continue
 			var p:Dictionary=rows[id];var d:Dictionary=duties[id]
+			if probes>=4:break
+			probes+=1;_next_birth[id]=_pool_time+.84+float(posmod(id.hash(),7))*.09
 			if not pool.get_scene(p.art,false):continue
 			var path:=_route(p,d);if path.is_empty():continue
 			var feet:=Vector3.INF
 			for at:Vector3 in path:
-				if free_at(at):feet=at;break
+				if not stream_visible(at) and free_at(at):feet=at;break
 			if not feet.is_finite():continue
 			var a:=Actor.new();a.setup(p,d.site,d.activity,path,pool)
 			a.position=to_local(feet+Vector3.UP*.035);add_child(a);walkers[id]=a;a.update_art(false)
@@ -335,11 +372,30 @@ func room_for(id:String)->Node3D:
 	for current:Node3D in present_classrooms():
 		if current.seated.has(id):return current
 	return null
+# Broad shoulder/head/feet witnesses in the game camera AND active phone lens.
+# A wall legitimately hides a whole actor; never mistake frustum alone for LOS.
+func stream_visible(at:Vector3)->bool:
+	var cams:Array[Camera3D]=[]
+	var main:=get_viewport().get_camera_3d()
+	if is_instance_valid(main):cams.append(main)
+	var handset:Node=session.get("handset") if is_instance_valid(session) else null
+	var phone:Node=handset.get("phone") if is_instance_valid(handset) else null
+	if is_instance_valid(phone):
+		var lens:Camera3D=phone.get("lens");var viewport:SubViewport=phone.get("camera_viewport")
+		if is_instance_valid(lens) and is_instance_valid(viewport) and viewport.render_target_update_mode!=SubViewport.UPDATE_DISABLED:cams.append(lens)
+	for cam:Camera3D in cams:
+		var right:=cam.global_basis.x*.32
+		for offset:Vector3 in [Vector3.UP*1.72,Vector3.UP*.16,Vector3.UP*.96+right,Vector3.UP*.96-right,Vector3.UP*1.45+right,Vector3.UP*1.45-right]:
+			var dest:=at+offset
+			if not cam.is_position_in_frustum(dest):continue
+			var q:=PhysicsRayQueryParameters3D.create(cam.global_position,dest,1)
+			if get_world_3d().direct_space_state.intersect_ray(q).is_empty():return true
+	return false
 func _watched(at:Vector3)->bool:
 	var cam:=get_viewport().get_camera_3d()
 	return is_instance_valid(cam) and (cam.is_position_in_frustum(at+Vector3.UP*1.) or cam.is_position_in_frustum(at))
 func _remove(id:String)->void:
-	var a:CharacterBody3D=walkers[id];walkers.erase(id);a.queue_free()
+	var a:CharacterBody3D=walkers[id];walkers.erase(id);street.forget(self,id);a.queue_free()
 	if home_life.live.has(id):home_life.forget(self,id)
 func sample_state()->Dictionary:
 	var live:={}

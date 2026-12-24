@@ -7,6 +7,13 @@ const XZ:=[Vector2(0.,0.),Vector2(3.469,-.510),Vector2(6.088,17.422),Vector2(7.0
 const NEAR_CURB:=4
 const FAR_CURB:=5
 const LAST:=9
+# 8.5 seconds covers the marked crossing at the students' normal pace.
+# Don't ignore a fast player car merely because it is beyond 115 metres.
+# A single narrow native query sees only loaded vehicle bodies; elapsed
+# arrival is still per observed vehicle, not a radius-wide unconditional stop.
+const WINDOW_S:=8.5
+const SIGHT_M:=WINDOW_S*85.+12.
+const HIT_CAP:=48
 var _ground:={}
 var _query:=PhysicsShapeQueryParameters3D.new()
 var _last_poll:=-100.
@@ -43,11 +50,11 @@ func clear_to_cross(d:Node3D,c:Node3D,now:float)->bool:
 	var center:Vector3=(a+b)*.5
 	var height:float=d.land.visit_floor_at(center.x,center.z)
 	if not _query.shape:
-		var box:=BoxShape3D.new();box.size=Vector3(12.6,4.,230.)
+		var box:=BoxShape3D.new();box.size=Vector3(12.6,5.0,2.*SIGHT_M)
 		_query.shape=box;_query.collision_mask=16
 	_query.transform=Transform3D(Basis(across,Vector3.UP,-road),Vector3(center.x,height+1.5,center.z))
-	var hits:=d.get_world_3d().direct_space_state.intersect_shape(_query,32)
-	var fresh:={};var blocked:=false
+	var hits:=d.get_world_3d().direct_space_state.intersect_shape(_query,HIT_CAP)
+	var fresh:={};var blocked:bool=hits.size()>=HIT_CAP
 	for hit:Dictionary in hits:
 		var body:=hit.collider as Node3D
 		if not is_instance_valid(body):continue
@@ -61,7 +68,7 @@ func clear_to_cross(d:Node3D,c:Node3D,now:float)->bool:
 		else:
 			# First sight of an animated traffic body has no reliable speed.
 			blocked=true;continue
-		if absf(z)-maxf(0.,-signf(z)*velocity.dot(road))*8.5<5.8:blocked=true
+		if absf(z)-maxf(0.,-signf(z)*velocity.dot(road))*WINDOW_S<5.8:blocked=true
 	_previous=fresh;_last_poll=now;samples+=1
 	if blocked:_last_clear=-100.;held+=1
 	elif _last_clear<0.:_last_clear=now

@@ -138,7 +138,7 @@ func _other_route(other:CollisionObject3D)->Dictionary:
   for peer:RefCounted in service.cars.values():
    if peer.body==other:return {"actor":peer,"station":peer.station,"pose":peer.pose,"size":peer.collider_size}
  var fleet=manager.visit.fleet
- if other in fleet.cars and fleet.is_driver() and fleet.current==other:
+ if other is RigidBody3D and other in fleet.cars and fleet.is_driver() and fleet.current==other:
   # Player is never moved. Test directional clearance along their present
   # heading; the live hull keeps checking real player motion afterward.
   return {"actor":other,"station":0.,"size":Vector3(1.88,1.45,4.65),"pose":func(d:float)->Transform3D:

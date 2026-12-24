@@ -38,12 +38,52 @@ var blocked_ticks:=0
 var rest_look:=Vector3.INF
 var guided:=false
 var guided_arrived:=false
+var clearance:=preload("res://game/people/street_clearance.gd").new()
+var _stall_goal:=Vector3.INF
+var _stall_before:=INF
+var _stall_peak:=INF
+var _stall_window:=0.
+var _goal_foot:=Vector3.INF
+var _goal_raw:=Vector3.INF
+var _goal_retry:=0.
 var transit_seconds:=0.
 var departure_vector:=Vector3.ZERO
 var chair_yaw:=0.
 var fold:=0.
 var seated_transit:=false
 var sitting_down:=false
+func _fresh_leg()->void:
+	_stall_goal=Vector3.INF;_goal_raw=Vector3.INF;_goal_retry=0.;_stall_window=0.;wait_time=0.
+	clearance.reset()
+
+func _floor_matches(dest:Vector3,dt:float)->bool:
+	if not is_on_floor():return false
+	# Taxi tables store 2D x/z with y=0; a resident cannot arrive on an
+	# unrelated upper floor just because their map icon overlaps the post.
+	if bool(get_meta(&"planar_trip",false)):
+		_goal_retry-=dt
+		if dest!=_goal_raw or (not _goal_foot.is_finite() and _goal_retry<=0.):
+			_goal_raw=dest;_goal_retry=.45
+			var district:=get_parent()
+			_goal_foot=district.foot(dest,false) if district and district.has_method("foot") else Vector3.INF
+		return _goal_foot.is_finite() and absf(global_position.y-_goal_foot.y)<=.44
+	return dest.is_finite() and absf(global_position.y-dest.y)<=.48
+
+func _no_progress(target:Vector3,dt:float,requested:bool)->bool:
+	if target!=_stall_goal or not requested or not is_on_floor():
+		_stall_goal=target;_stall_window=0.;wait_time=0.
+		_stall_before=global_position.slide(Vector3.UP).distance_to(target.slide(Vector3.UP))
+		_stall_peak=_stall_before
+		return false
+	var gap:=global_position.slide(Vector3.UP).distance_to(target.slide(Vector3.UP))
+	_stall_peak=minf(_stall_peak,gap);_stall_window+=dt
+	if _stall_window<.33:return false
+	# Measure forward progress over time, not raw movement per frame: sliding
+	# sideways against a wall is not success, and 120 Hz isn't a false jam.
+	wait_time=wait_time+_stall_window if _stall_before-_stall_peak<.16*_stall_window else 0.
+	_stall_window=0.;_stall_before=gap;_stall_peak=gap
+	return wait_time>1.0
+
 func setup(row:Dictionary,which:String,action:String,route:PackedVector3Array,owner_art:RefCounted)->void:
 	person=row;site=which;activity=action;art_pool=owner_art;road=route
 	name=String(row.id).validate_node_name()
@@ -99,15 +139,15 @@ func _play(speed_now:float,dt:float)->void:
 		current_clip=clip
 	anim.speed_scale=Gait.cadence(person.art,body_art.scale.y,gait_speed) if walking else 1.
 func reassign(next_activity:String,new_path:PackedVector3Array)->void:
-	if road==new_path and activity==next_activity:return
-	guided=false;guided_arrived=false
+	if not guided and road==new_path and activity==next_activity:return
+	guided=false;guided_arrived=false;_fresh_leg()
 	activity=next_activity;set_meta(&"activity",activity)
 	road=new_path;var best:=INF;foot_index=0
 	for n in road.size():
 		var d:=global_position.distance_squared_to(road[n]);if d<best:best=d;foot_index=n
 	direction=1;standing=0.;wait_time=0.
 func follow_once(path:PackedVector3Array)->void:
-	guided=true;guided_arrived=false;road=path;foot_index=0;direction=1;standing=0.;wait_time=0.
+	guided=true;guided_arrived=false;_fresh_leg();road=path;foot_index=0;direction=1;standing=0.;wait_time=0.
 func release_chair(chair:Vector3,yaw:float)->void:
 	sitting_down=false;seated_transit=true;transit_seconds=.7;fold=1.;chair_yaw=yaw
 	departure_vector=chair-global_position
@@ -133,10 +173,12 @@ func _physics_process(dt:float)->void:
 		return
 	standing=maxf(standing-dt,0.);speaking=maxf(speaking-dt,0.);lod_time+=dt
 	var hv:=Vector2.ZERO
+	var move_target:=old
+	var seeking:=false
 	if not road.is_empty() and not guided_arrived and standing<=0. and speaking<=0.:
 		var dest:=road[foot_index];var d:=Vector2(dest.x-old.x,dest.z-old.z)
-		if d.length()<=.20:
-			reached+=1
+		if d.length()<=.20 and _floor_matches(dest,dt):
+			reached+=1;_fresh_leg()
 			if guided:
 				if foot_index<road.size()-1:foot_index+=1
 				else:guided_arrived=true
@@ -144,23 +186,33 @@ func _physics_process(dt:float)->void:
 				if foot_index<=0:direction=1
 				elif foot_index>=road.size()-1:direction=-1
 				foot_index=clampi(foot_index+direction,0,road.size()-1)
-			standing=0. if guided else (1.6+phase*1.8) if foot_index>0 and foot_index<road.size()-1 else (2.8+phase*2.9)
+			# Pause at a real local work station, never at every point making
+			# up a walk along a street.
+			standing=0. if guided or bool(get_meta(&"street_trip",false)) else (1.6+phase*1.8) if foot_index>0 and foot_index<road.size()-1 else (2.8+phase*2.9)
 		else:
-			hv=d.normalized()*minf(speed,d.length()/maxf(dt,.001))
-			y_face=lerp_angle(y_face,atan2(hv.x,hv.y),1.-exp(-5.8*dt))
+			if not clearance.pending.is_empty():clearance.poll(self)
+			move_target=clearance.point(old,dest)
+			d=Vector2(move_target.x-old.x,move_target.z-old.z)
+			seeking=clearance.pending.is_empty()
+			if seeking and d.length_squared()>.00001:
+				hv=d.normalized()*minf(speed,d.length()/maxf(dt,.001))
+				y_face=lerp_angle(y_face,atan2(hv.x,hv.y),1.-exp(-5.8*dt))
 	velocity.x=move_toward(velocity.x,hv.x,3.7*dt);velocity.z=move_toward(velocity.z,hv.y,3.7*dt)
+	if guided and bool(get_meta(&"street_trip",false)) and not clearance.can_step(self,velocity,dt,bool(get_meta(&"planar_trip",false))):
+		velocity.x=0.;velocity.z=0.
 	velocity.y=-.08 if is_on_floor() else maxf(-12.,velocity.y-12.*dt)
 	move_and_slide()
 	body_art.position.y=_shoe_support.root_lift(self,dt,is_on_floor())
 	var traveled:=Vector2(global_position.x-old.x,global_position.z-old.z).length()
 	distance_walked+=traveled
-	if hv.length_squared()>.25 and traveled<.006 and is_on_floor():wait_time+=dt
-	else:wait_time=0.
-	if wait_time>1.6:
-		# People do not push through a jam or slide forever toward a wall.
-		if not guided:
-			direction=-direction;foot_index=clampi(foot_index+direction,0,road.size()-1)
-		standing=.7+phase*.7;wait_time=0.;blocked_ticks+=1
+	if _no_progress(move_target,dt,seeking):
+		# Don't swap endpoints or abandon the actual shift when a neighbour,
+		# passing car or closed doorway blocks one step. If no safe bypass
+		# exists, hold here and retry the same destination.
+		blocked_ticks+=1;wait_time=0.
+		if guided and bool(get_meta(&"street_trip",false)) and not site.begins_with("facade_") and not road.is_empty():
+			clearance.begin(self,road[foot_index])
+		standing=.24+phase*.28 if not clearance.pending.is_empty() else .58+phase*.52
 	if speaking>0. and listener_point.is_finite():
 		# A conversation starts by looking toward the partner, not by
 		# teleporting the whole body's heading between rendered frames.

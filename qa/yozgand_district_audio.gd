@@ -102,7 +102,10 @@ func run()->void:
 	actor.sitting=true;actor.stepped.emit(test_points.boards,&"ground",.8);actor.sitting=false
 	check("seat and disabled car occupant reject dry contacts",snd._events==last)
 	actor.stepped.emit(test_points.boards,&"water",.34)
-	check("wet signal never plays dry take",snd._last_kind==&"water" and snd._foot.stream==Sound.WET)
+	if is_instance_valid(snd._wet):
+		check("wet signal plays the actual authorized recording, never a dry take",snd._last_kind==&"water" and snd._foot.stream==snd._wet and snd._events==last+1)
+	else:
+		check("missing optional wet recording is silent, never a dry take",snd._last_kind==&"water" and snd._foot.stream==null and not snd._foot.playing and snd._events==last)
 	actor.position=test_points.boards;await wait_for(.35)
 	check("indoor wind attenuates and sparrow stays off",snd._room and snd._wind_target<=-40.0 and not snd._bird.playing)
 	actor.position=land.arrival_marker();snd.set_period_source(func()->int:return 2)

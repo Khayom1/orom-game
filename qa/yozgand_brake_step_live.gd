@@ -7,7 +7,7 @@ func walk(pressed:bool)->void:
 func run()->void:
 	if not check(await mount_solo(),"stock title touched, Solo and fleet ready"):quit(1);return
 	var host:Node3D=world.get_node_or_null("SoloVergeWalk")
-	if not check(is_instance_valid(host) and host.route_points.size()==5,"normal resident route loaded"):quit(1);return
+	if not check(is_instance_valid(host) and host.route_points.size()>=10,"normal resident route loaded"):quit(1);return
 	place(Vector3(-520.,world.visit_floor_at(-520.,-534.)+.08,-534.))
 	await ticks(25)
 	var got_player:=false
@@ -53,12 +53,13 @@ func run()->void:
 			previous[side]=pos
 	walk(false)
 	check(captured and resume_frames in range(4,10) and actor.global_position.distance_to(before)>.20 and live._brake_from.is_empty() and restart_max<.13,"rapid re-press blends from last planted pose without holding input or foot past restart")
+	var market:Node=world.get_node("DistrictMarketLife");market.clock.elapsed=0.
 	var q:Vector2=host.route_points[-1]+Vector2(2.8,2.)
 	place(Vector3(q.x,world.visit_floor_at(q.x,q.y)+.09,q.y))
 	var npc_peak:=0.
 	var natural_steps:=0
 	var frames_seen:=0
-	for i in 1400:
+	for i in 5500:
 		await physics_frame
 		if not is_instance_valid(host.resident):continue
 		var resident:CharacterBody3D=host.resident

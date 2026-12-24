@@ -84,6 +84,9 @@ func _launch(d:Node3D,c:Node3D,p:Dictionary,out:bool)->bool:
 	return true
 func tick(d:Node3D,c:Node3D,stamp:int,nearby:bool,dt:float)->void:
 	if not c.bound:return
+	if not preload("res://game/people/district_schedule.gd").school_open(stamp):
+		if populated:clear(d)
+		return
 	if not nearby:
 		# An observer who follows a child outside the campus can still see
 		# that same body on the public approach. Never stream new students
@@ -134,6 +137,7 @@ func tick(d:Node3D,c:Node3D,stamp:int,nearby:bool,dt:float)->void:
 			"crossing":
 				var road:PackedVector3Array=verge.path(d,c,verge.FAR_CURB,verge.LAST)
 				if road.is_empty():continue
+				a.set_meta(&"street_trip",true) # now off the crossing, on the far verge
 				a.follow_once(road);trips[id]="leaving";crossed+=1
 			"leaving":
 				# At the end of a real route withdraw only when beyond stream

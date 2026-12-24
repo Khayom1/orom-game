@@ -131,6 +131,22 @@ func _shopper_at_work(b:CharacterBody3D,posts:PackedVector3Array) -> bool:
 		if _at(b,p): return true
 	return false
 
+# A real morning commuter can still be in a taxi at the printed shift time.
+# Do not send the only available pharmacy worker to market until relieved.
+# A nearby observer gets an actual present colleague, not just a timetable.
+func pharmacy_needs_cover(d:Node3D)->bool:
+	var staff:=d.get_node_or_null("DistrictResidents")
+	if not is_instance_valid(staff):return true
+	var counter:Node3D=d.land.panj.art.get("pharmacy") if is_instance_valid(d.land.panj) else null
+	var watched_area:bool=is_instance_valid(counter) and d.player.global_position.distance_squared_to(counter.global_position)<34.*34.
+	for id:String in ["p016_n02","p037_n03"]:
+		var duty:Dictionary=staff.duties.get(id,{})
+		if duty.get("site","")!="panj_pharmacy" or duty.get("profession","")!="pharmacist" or staff.taxi_claims.has(id):continue
+		if not watched_area:return false
+		var body:CharacterBody3D=staff.walkers.get(id)
+		if is_instance_valid(body) and not body.retiring and body.site=="panj_pharmacy" and body.is_on_floor():return false
+	return true
+
 func step(d: Node3D, dt: float) -> void:
 	var panj: Node3D=d.land.panj
 	if not is_instance_valid(panj) or not panj.built or not panj.art.has("bazaar"): return
@@ -147,7 +163,9 @@ func step(d: Node3D, dt: float) -> void:
 		if not is_instance_valid(b):
 			release(role)
 			continue
+		var covering:bool=role==&"panj_pharmacy_assistant" and pharmacy_needs_cover(d)
 		if not shoppers.has(i):
+			if covering:continue
 			var slot:=_slot(i,d.state)
 			if slot<0 or _used_slots[i]>=slot or not open or not is_instance_valid(seller) or near>46.*46. or shoppers.size()>=MAX_CUSTOMERS: continue
 			if d.state[role] in [&"off_shift",&"handover"] or not _shopper_at_work(b,d.anchors[role]): continue
@@ -163,7 +181,7 @@ func step(d: Node3D, dt: float) -> void:
 		var walk:PackedVector3Array=row.path
 		var aisle:=site.to_global(Vector3(_lane(i),0,.30))
 		var browse:=site.to_global(_browse(i))
-		if (not open or d.state[role] in [&"off_shift",&"handover"]) and row.phase in [&"to_market",&"enter",&"to_goods",&"study",&"line",&"exchange"]:
+		if (covering or not open or d.state[role] in [&"off_shift",&"handover"]) and row.phase in [&"to_market",&"enter",&"to_goods",&"study",&"line",&"exchange"]:
 			_begin_return(i,row,row.phase!=&"to_market")
 		match row.phase:
 			&"to_market":

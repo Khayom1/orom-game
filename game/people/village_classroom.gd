@@ -46,9 +46,9 @@ func bind(world:Node3D,asset_pool:RefCounted)->bool:
 	room=SchoolRoom.new();room.name="SharedVillageDesks";add_child(room);room.configure(sc,asset_pool,chairs)
 	bound=true;return true
 func lesson(stamp:int)->bool:
-	var m:=posmod(stamp,1440);return m>=START and m<END
+	var m:=posmod(stamp,1440);return Calendar.school_open(stamp) and m>=START and m<END
 func duty(p:Dictionary,base:Dictionary,stamp:int)->Dictionary:
-	if not bound or not presentation.has(p.id):return base
+	if not bound or not presentation.has(p.id) or not Calendar.school_open(stamp):return base
 	var m:=posmod(stamp,1440);var lane:int=presentation[p.id].seat
 	if lesson(stamp):
 		var part:=posmod(stamp-START,50)
@@ -56,7 +56,7 @@ func duty(p:Dictionary,base:Dictionary,stamp:int)->Dictionary:
 	var gate_lag:=lane%6
 	if (m>=START-18+gate_lag and m<START) or (m>=END and m<END+17+gate_lag):
 		return {"site":"y_school","activity":"village_gate" if m<START else "village_dismissal","lane":lane}
-	if m>=END+17+gate_lag and m<1040:
+	if m>=END+17+gate_lag and m<1040 and base.activity!="journey":
 		return {"site":"","activity":"after_school","lane":lane}
 	return base
 func show_at(stamp:int,eye:Vector3,active:Dictionary,closeup:bool=true)->void:

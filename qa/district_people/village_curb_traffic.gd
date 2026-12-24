@@ -39,5 +39,14 @@ func run()->void:
 	expect(not model.clear_to_cross(d,c,5.4),"newly cleared crossing holds briefly")
 	expect(not model.clear_to_cross(d,c,5.7),"second gap sample holds briefly")
 	expect(model.clear_to_cross(d,c,6.01),"clear gap permits walking without moving any actor")
+	# First sample a car 170 m out, then observe it closing at 27 m/s.
+	# It reaches the crossing while a child would be walking across it.
+	var fast:=AnimatableBody3D.new();fast.collision_layer=16;fast.sync_to_physics=false
+	var cc:=CollisionShape3D.new();cc.shape=hull;fast.add_child(cc);root.add_child(fast)
+	for j in 5:
+		var pos:=mid+tangent*(170.-float(j)*8.1)
+		fast.position=Vector3(pos.x,.82,pos.y);await physics_frame;await physics_frame
+		expect(not model.clear_to_cross(d,c,6.4+float(j)*.30),"fast approach beyond old 115 m limit blocks entry")
+	fast.free()
 	print("VILLAGE_CURB_TRAFFIC ",total-failures,"/",total)
 	d.queue_free();c.queue_free();await process_frame;quit(0 if failures==0 else 1)
