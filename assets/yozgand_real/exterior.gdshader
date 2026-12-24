@@ -8,6 +8,9 @@ uniform bool sky_shelter_day = false;
 // Explicit opt-in per Panj material; original Yozgand/Dehbaland shading unaffected.
 // Reuse established relief samples, metric UVs and derivative anti-aliasing.
 uniform bool panj_architecture_pbr = false;
+// Opt-in on the mapped Panj quarter only. Same meshes/texture sample count;
+// different surface response using the existing source-packed mineral study.
+uniform bool panj_surface_finish = false;
 // Fractional obstruction falls with separation instead of painting a
 // metal roof-shadow stripe onto every wall. Unitless, no lookup or ray.
 float near_shelf(float separation,float reach) {
@@ -52,7 +55,7 @@ void fragment(){
 		vec3 across=du*(orient*inversesqrt(max(dot(du,du),1e-12)));
 		float resolvable=nearf*(1.-smoothstep(.14,.46,nx));
 		float rib=sin(a*6.283185);
-		NORMAL=normalize(NORMAL+across*(rib*resolvable*(tin?.37:.25)));
+		NORMAL=normalize(NORMAL+across*(rib*resolvable*(panj_surface_finish?(tin?.54:.38):(tin?.37:.25))));
 
 		// A single filtered sample replaces eight procedural corner hashes.
 		// Rolled tin carries a soft lap and dust; cement has no metallic glint.
@@ -80,6 +83,21 @@ void fragment(){
 			ROUGHNESS=tin?mix(.35,.79,dust):mix(.82,.96,dust);
 			METALLIC=tin?mix(.08,.42,exposed):0.;
 			SPECULAR=tin?.39:.27;
+			if(panj_surface_finish){
+				// Sheet courses of real corrugated cement and painted galvanized tin.
+				// Age clustering comes from the already sampled patina, not noise
+				// evaluated per pixel or an extra roof decal.
+				float lived=smoothstep(.39,.69,patina.r)*(.38+.62*dust);
+				float seam=sig(abs(fract(panel)-.49),.022,fwidth(panel))*lap_resolved;
+				float oxide=lived*(tin?.26:.12);
+				vec3 aged=tin?vec3(.39,.31,.25):vec3(.43,.43,.35);
+				float lum=dot(c,vec3(.299,.587,.114));
+				c=mix(vec3(lum),c,1.28);
+				c=mix(c*.91,aged,oxide);
+				v+=.17*(patina.r-.5)-.12*seam-.04*lived;
+				ROUGHNESS=tin?mix(.34,.81,lived):mix(.75,.96,lived);
+				METALLIC=tin?mix(.19,.41,exposed):0.;
+			}
 		}
 	}else if(tag>1.5 && tag<2.5){
 		// Washed lime plaster: broad mineral mottling, a soft capillary tide mark
@@ -131,6 +149,12 @@ void fragment(){
 			float toe_band=1.-smoothstep(tex_band-.022-max(fwidth(UV.y),.008),tex_band+.024+max(fwidth(UV.y),.008),UV.y);
 			vec3 base_tint=mix(c*.73,vec3(.49,.47,.39),.32);
 			c=mix(c,base_tint,toe_band*.73);
+			if(panj_surface_finish){
+				// Washable, muted mineral base paint, slightly darker than fresh lime.
+				// Continuous metric height around an envelope; never over glazing.
+				vec3 dado=mix(c*.81,vec3(.47,.49,.43),.29);
+				c=mix(c,dado,toe_band*.77);
+			}
 			float top_edge=(1.-smoothstep(.020,.039+fwidth(UV.y),abs(UV.y-(tex_band+.055))));
 			c=mix(c,c*1.15,top_edge*.36);
 			float worn=smoothstep(.56,.73,.65*broad.g+.35*skim.r);
@@ -154,7 +178,7 @@ void fragment(){
 		v+=wear;
 		AO=mix(1.,max(plaster.a,.64),readable*.60);
 		AO_LIGHT_AFFECT=.21;
-		NORMAL=layered_normal(VERTEX,NORMAL,uv_photo,plaster.gb*2.-1.,readable*.58);
+		NORMAL=layered_normal(VERTEX,NORMAL,uv_photo,plaster.gb*2.-1.,readable*(panj_surface_finish?.76:.58));
 		if(panj_architecture_pbr){
 			// Fine-scale worn lime and exposed aggregates. Existing packed texture,
 			// one additional sample reused across pigment, roughness and local normal.
@@ -167,6 +191,23 @@ void fragment(){
 			NORMAL=layered_normal(VERTEX,NORMAL,fine_uv,fine.gb*2.-1.,micro*.26);
 			ROUGHNESS=clamp(ROUGHNESS+(plaster.r-.5)*.08*readable-damp*.055,.72,.99);
 			SPECULAR=.28;
+			if(panj_surface_finish){
+				// Retain the photographic rough plaster; deepen its low-frequency
+				// mineral staining and uneven repainting. Use the samples already
+				// fetched above (broad, skim and real plaster).
+				float mineral=clamp(.58*broad.g+.42*skim.r,0.,1.);
+				float patch=smoothstep(.40,.68,mineral);
+				float salt=smoothstep(.54,.73,broad.b)*smoothstep(.46,.69,skim.g);
+				float drip=smoothstep(.49,.69,rain)*damp;
+				float sunfade=.08*patch+.045*salt;
+				float lum=dot(c,vec3(.299,.587,.114));
+				c=mix(vec3(lum),c,1.13);
+				c=mix(c,vec3(.87,.825,.735),sunfade);
+				c=mix(c,vec3(.49,.42,.32),damp*(.12+.11*drip)+chips*.09);
+				v+=.18*(broad.g-.5)+.13*(skim.r-.5)-.045*drip;
+				ROUGHNESS=clamp(ROUGHNESS+.10*(fine.a-.5),.72,.99);
+				SPECULAR=mix(.22,.30,micro*(1.-damp));
+			}
 		}
 	}else if(tag>2.5 && tag<3.5){
 		// Dusty plinth and courtyard masonry: irregular offsets and recessed mortar,
@@ -206,6 +247,16 @@ void fragment(){
 			c*=1.-.092*mortar*readable;
 			ROUGHNESS=mix(.83,.99,mortar);
 			SPECULAR=.24;
+			if(panj_surface_finish){
+				// Weathered river-stone base: heterogeneous mineral colour follows
+				// the existing stone identity; true bevel stays in the original normal.
+				float ochre=smoothstep(.27,.78,stone);
+				vec3 rock=mix(vec3(.46,.47,.455),vec3(.70,.61,.49),ochre);
+				rock*=.92+.16*mat.r;
+				c=mix(c,rock,(1.-mortar)*.56);
+				c=mix(c,vec3(.56,.52,.45),mortar*.28);
+				v+=.11*(mat.g-.5);
+			}
 		}
 	}else if(tag>3.5 && tag<4.5){
 		float streak=grain(vec2(UV.x*16.,UV.y*.58));
@@ -219,6 +270,12 @@ void fragment(){
 			// Weathered joinery: smooth varnished ridges, matte exposed fibres.
 			ROUGHNESS=mix(.48,.91,clamp(marks+bare_edge*.42,0.,1.));
 			SPECULAR=.35;
+			if(panj_surface_finish){
+				// The existing timber profiles retain their actual relief and paint;
+				// dry worn grain opens the varnish instead of uniformly plastic shine.
+				c=mix(c,vec3(.38,.31,.23),(marks*.12+bare_edge*.13)*nearf);
+				ROUGHNESS=mix(.43,.93,clamp(marks+bare_edge*.45,0.,1.));
+			}
 			float fdom=(fract(UV.x*16.+.5)-.5)*2.;
 			vec2 slopes=vec2(fdom*(.24+.36*fibers),0.)*nearf;
 			NORMAL=layered_normal(VERTEX,NORMAL,UV,slopes,.28);

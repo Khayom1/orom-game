@@ -93,9 +93,14 @@ void fragment(){
   result+=vec3(1.,.94,.82)*((legacy_photo.r-.5)*base_relief*.33);
  }
  float wet_relief=1.0;
- float rough=mix(.94-.1*repair-.058*core,.99,edge);
- float spec=mix(.23,.10,edge);
+ // A dry dielectric mineral/binder is not a black mirror. Near-normal F0
+ // around .035-.04 is consistent with a transparent binder over aggregate.
+ // Wheel-polished binder has a broader but more visible grazing highlight.
+ // Real measured grain normals, paint and gravel retain their existing maps.
+ float rough=mix(.87-.055*repair,.99,edge);
+ float spec=mix(.46+.04*core,.36,edge);
  if(photo_active)rough=road_photo_roughness(rough,study,edge,photo_strength);
+ rough=clamp(rough-.095*core*(1.-edge),.68,.99);
  if(district_pavement_wetness>0.0){
   float allowed=(1.-smoothstep(w-.55,w-.18,ax))*(1.-clamp(coverage,0.,1.));
   float film=rain_paving_film(allowed,mid.g,land.g,mid.r);

@@ -33,6 +33,7 @@ func setup(shell_material:Material,street_material:Material,district:Node3D,road
  if shell_material is ShaderMaterial:
   var panj_skin:=shell_material.duplicate(false) as ShaderMaterial
   panj_skin.set_shader_parameter("panj_architecture_pbr",true)
+  panj_skin.set_shader_parameter("panj_surface_finish",true)
   shell=panj_skin
  street=street_material
  var a:Array=DATA.data.center;center=Vector2(a[0],a[1]);radius=float(DATA.data.radius_m)
