@@ -70,6 +70,7 @@ func setup(shape: Node3D, chassis: RigidBody3D) -> void:
 	courtesy.omni_attenuation=1.0
 	courtesy.light_color=Color("ffedcc")
 	courtesy.shadow_enabled=false
+	courtesy.light_specular=.13
 	courtesy.light_cull_mask=CABIN_LIGHT_LAYER
 	courtesy.light_energy=0
 	courtesy.visible=false
@@ -84,22 +85,21 @@ func setup(shape: Node3D, chassis: RigidBody3D) -> void:
 	sky_fill.light_energy=.22
 	sky_fill.light_cull_mask=CABIN_LIGHT_LAYER
 	sky_fill.shadow_enabled=false
+	# Bounced sky fill is broad diffuse irradiance, not a point specular hotspot on glass.
+	sky_fill.light_specular=0.0
 	sky_fill.visible=false
 	add_child(sky_fill)
 	_finish_materials(shape)
 
 func _lens(z:float,y:float)->MeshInstance3D:
-	var m:=MeshInstance3D.new()
-	var panel:=BoxMesh.new()
-	panel.size=Vector3(.138,.006,.049)
-	m.mesh=panel
+	var diffuser:=Detail.new()
+	for x:float in [-.035,.035]:
+		diffuser.soft_box(Vector3(x,0,0),Vector3(.059,.006,.048),.002,Color.WHITE,"matte")
+	var m:=diffuser.finish(self,"DomeDiffuser",5.0,false)
 	m.material_override=lamp_mat
-	m.name="DomeDiffuser"
 	m.position=Vector3(0,y,z-.014)
-	m.visibility_range_end=5.0
-	m.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(m)
 	return m
+
 
 func _finish_materials(shape:Node3D)->void:
 	# Restrict changes to cockpit material slots. Original maps, normals, trim, exterior optics and paint stay intact.
@@ -140,7 +140,7 @@ func _update_light(level:float)->void:
 	intensity=level
 	courtesy.visible=level>.001
 	courtesy.light_energy=level*.95
-	lamp_mat.emission_energy_multiplier=level*1.65
+	lamp_mat.emission_energy_multiplier=level*1.35
 
 func _update_reading()->void:
 	if not occupied or not is_instance_valid(_body) or not _body.is_inside_tree():return
