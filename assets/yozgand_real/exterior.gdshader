@@ -1,6 +1,8 @@
 shader_type spatial;
 render_mode diffuse_burley, specular_schlick_ggx;
 #include "res://assets/yozgand_real/materials/normal_frame.gdshaderinc"
+uniform sampler2D sash_color_rough : hint_default_white,filter_linear_mipmap_anisotropic,repeat_disable;
+uniform sampler2D sash_normal_ao_metal : hint_default_white,filter_linear_mipmap_anisotropic,repeat_disable;
 uniform sampler2D plaster_study : hint_default_white,filter_linear_mipmap_anisotropic,repeat_enable;
 // Shared exterior material. Tags: corrugate 1, limewash 2, plinth 3, timber 4, pane 5, tin 7, apron 8.
 uniform sampler2D surface_relief : filter_linear_mipmap, repeat_enable;
@@ -36,7 +38,19 @@ void fragment(){
 	float v=1.;
 	ROUGHNESS=.89;
 	SPECULAR=.29;
-	if(tag>19.9 && tag<20.4){
+	if(tag>23.9 && tag<24.1){
+		// Actual source aluminium/paint atlas: RGB + measured roughness,
+		// tangent-space GL normal XY + unused ARM R + metallic.
+		vec4 source=texture(sash_color_rough,UV);
+		vec4 detail=texture(sash_normal_ao_metal,UV);
+		float source_luma=dot(source.rgb,vec3(.299,.587,.114));
+		// Keep established regional paint families, retaining the source
+		// finish, material contrast and unpainted hardware response.
+		c=mix(c*clamp(source_luma/.23,.76,1.24),source.rgb,.16+.5*detail.a);
+		NORMAL=layered_normal(VERTEX,NORMAL,UV,detail.rg*2.-1.,.70);
+		ROUGHNESS=clamp(source.a,.20,.94);METALLIC=detail.a;
+		AO=1.;SPECULAR=.36; // Original glTF has no occlusionTexture.
+	}else if(tag>19.9 && tag<20.4){
 		// New actual raised plaster profiles and wall-mounted exterior fixtures.
 		vec3 stucco=texture(surface_relief,UV*vec2(3.9,2.60)).rgb;
 		float tiny=1.-smoothstep(.026,.24,fp);

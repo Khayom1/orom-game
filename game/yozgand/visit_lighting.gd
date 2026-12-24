@@ -51,6 +51,9 @@ func setup(view: SubViewport, ui: Control, avatar: Node3D, menu_rows: VBoxContai
 		elif child is DirectionalLight3D:
 			_sun=child
 	if _env==null or _env.sky==null or _sun==null: return false
+	var highway_lamps:=view.get_node_or_null("Yozgand/RouteHighwayStreetLights")
+	if is_instance_valid(highway_lamps):
+		lighting_mode_changed.connect(highway_lamps.set_lighting_mode)
 	_mosque_threshold=view.get_node_or_null("Yozgand/CivicDestinations/mosque/ExistingAyvonLightSpill")
 	atmosphere.ultra_daylight = bool(view.get_meta(&"orom_ultra",false))
 	if atmosphere.ultra_daylight:

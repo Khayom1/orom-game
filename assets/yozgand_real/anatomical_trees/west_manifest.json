@@ -1,0 +1,44 @@
+[
+  {
+    "name": "west_shelter",
+    "source": "poplar",
+    "radius_limit": 1.6,
+    "actual_radius": 1.514,
+    "source_xz_ratio": 0.6873743002559891,
+    "target_height": 10.3,
+    "source_height": 10.1,
+    "high_triangles": 39197,
+    "medium_triangles": 255,
+    "bounds_min": [
+      -0.8220754766264207,
+      -0.1960228471303998,
+      -1.0188902842395502
+    ],
+    "bounds_max": [
+      1.1080724382152884,
+      10.366693876951881,
+      1.5015740609716408
+    ]
+  },
+  {
+    "name": "west_orchard",
+    "source": "fruit",
+    "radius_limit": 3.35,
+    "actual_radius": 3.264,
+    "source_xz_ratio": 1.0027418697041708,
+    "target_height": 6.32,
+    "source_height": 4.5,
+    "high_triangles": 41760,
+    "medium_triangles": 403,
+    "bounds_min": [
+      -2.1672751956539282,
+      -0.22275377195685694,
+      -2.073181362127246
+    ],
+    "bounds_max": [
+      2.8517833953955147,
+      6.4349812586167285,
+      3.2598329392956606
+    ]
+  }
+]

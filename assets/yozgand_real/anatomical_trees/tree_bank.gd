@@ -30,7 +30,7 @@ static func high(k:int)->ArrayMesh:
 static func distant(k:int)->ArrayMesh:
  _ensure();return FAR[k]
 
-static func register_close(batch:MultiMeshInstance3D,k:int,poses:Array[Transform3D],colors:PackedColorArray)->void:
+static func register_close(batch:MultiMeshInstance3D,k:int,poses:Array[Transform3D],colors:PackedColorArray,detail_override:ArrayMesh=null)->void:
  if k<0 or k>=3 or batch==null or not batch.is_inside_tree() or batch.multimesh==null or not batch.multimesh.use_colors:return
  if poses.size()!=batch.multimesh.instance_count or colors.size()!=poses.size():return
  var viewport:=batch.get_viewport()
@@ -41,4 +41,4 @@ static func register_close(batch:MultiMeshInstance3D,k:int,poses:Array[Transform
   controller.name="AnatomicalTreeDetail"
   viewport.set_meta(&"orom_tree_close_detail",controller)
   viewport.call_deferred("add_child",controller)
- controller.call("register",batch,k,poses,colors)
+ controller.call("register",batch,k,poses,colors,detail_override)

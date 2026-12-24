@@ -28,6 +28,7 @@ var solid_landscape:Node3D
 var solo_route_signs:Node3D
 var hydro_count: Dictionary = {}
 var route_context: Node3D
+var highway_lights:Node3D
 var corridor: Node3D
 var panj: Node3D
 var terrain: Node3D
@@ -262,6 +263,12 @@ func _build_district() -> void:
 	var lamps:Node3D=preload("res://game/yozgand/settlement_street_fittings.gd").new()
 	lamps.name="SettlementStreetLanterns"
 	add_child(lamps);lamps.setup(self,plants.placed,rural.pole_positions)
+	if is_instance_valid(corridor) and is_instance_valid(route_context):
+		highway_lights=preload("res://game/yozgand/route_highway_lights.gd").new()
+		highway_lights.name="RouteHighwayStreetLights"
+		add_child(highway_lights)
+		if not highway_lights.setup(self,route_context,plants,west_orchard,lamps,roads,shelter_records,barriers,rural.pole_positions):
+			highway_lights.queue_free();highway_lights=null
 	counts = {
 		"source_footprints": data["buildings"].size(), "replacement_footprints": excluded.size(),
 		"planned_exteriors": data["buildings"].size() - excluded.size(), "family_interiors": homes["placements"].size(),
@@ -325,6 +332,7 @@ func set_district_weather(rain: float, wetness: float) -> void:
 	if is_instance_valid(panj): panj.set_pavement_wetness(wetness)
 
 func set_visit_focus(at: Vector3) -> void:
+	if is_instance_valid(highway_lights):highway_lights.update_focus(at)
 	if is_instance_valid(dehbaland_homes):dehbaland_homes.update_focus(at)
 	if is_instance_valid(west_neighborhood):west_neighborhood.update_focus(at)
 	if is_instance_valid(settlement_plants):settlement_plants.update_focus(at)

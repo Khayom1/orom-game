@@ -2,6 +2,9 @@ extends Node3D
 ## Exterior-only village envelopes, metric X east / Z south / +Y up. No GPS or imagery needed at runtime.
 const SHADER = preload("exterior.gdshader")
 const SURFACE_TILE = preload("surface_relief.png")
+const SOURCE_SASH:JSON = preload("real_architecture/sash_mesh.json")
+const SOURCE_SASH_COLOR = preload("real_architecture/sash_color_rough.webp")
+const SOURCE_SASH_DETAIL = preload("real_architecture/sash_normal_ao_metal.webp")
 const CELL = 44.0
 const NEAR_DISTANCE = 95.0
 const EPS = .001
@@ -59,6 +62,9 @@ var _panj_architecture := false
 var regional_architecture := false
 # Independent near-only visual detail; test can compare exact previous meshes.
 var world_facade_finish := true
+# CC0 human-made frame meshes adapted to mapped apertures. A/B test can
+# select the exact previous rails. No runtime downloads or prefab nodes.
+var real_sash_assets := true
 var _fitted_architecture := false
 var _solid := false
 var _phys := PackedVector3Array()
@@ -168,6 +174,44 @@ func _panj_sash_rail(center:Vector3,t:Vector3,n:Vector3,w:float,h:float,col:Colo
 		_quad(d,c,c-back,d-back,Vector3.UP,col.lightened(.05),4.)
 		_quad(b,a,a-back,b-back,Vector3.DOWN,col.darkened(.13),4.)
 
+# Extracted source window frames: real beveled profile mesh, source atlas UVs,
+# and original smoothly shaded corner normals. Mapping to existing wall-local
+# coordinates stays inside the original .112m reveal. Append into FacadeNear
+# without a second material, shadow pass, mesh instance or collision.
+func _source_sash(base:Vector3,t:Vector3,n:Vector3,w:float,h:float,paint:Color)->void:
+	# Real single-frame variant is sufficient for ordinary 1.14m bays;
+	# wider double variant reserved for genuinely broad openings.
+	var source:Dictionary=SOURCE_SASH.data["wide" if w>1.22 and w/h>1.0 else "small"]
+	var bag:Dictionary=_surfs[_slot]
+	var start:int=bag.ix.size()
+	var depth:=.059
+	var center:=base+n*.056
+	bag.ix.append_array(_source_sash_indices(source.near,bag,center,t,n,w,h,depth,paint))
+	# Same material and single surface; lower triangle index buffer only at
+	# source-measured subpixel geometric error. Never alter the visible pane.
+	if not bag.has("sash_lod_spans"):bag.sash_lod_spans=[]
+	bag.sash_lod_spans.append([start,bag.ix.size(),_source_sash_indices(source.far,bag,center,t,n,w,h,depth,paint)])
+	_stats.source_sashes+=1
+	_stats.source_sash_triangles+=int(source.near.triangles)
+	_stats.source_sash_far_triangles+=int(source.far.triangles)
+
+func _source_sash_indices(source:Dictionary,bag:Dictionary,center:Vector3,t:Vector3,n:Vector3,w:float,h:float,depth:float,paint:Color)->Array:
+	var first:int=bag.v.size()
+	for r:Array in source.vertices:
+		bag.v.append(center+t*(float(r[0])*w)+Vector3.UP*(float(r[1])*h)+n*(float(r[2])*depth)-_center)
+		bag.n.append((t*(float(r[3])/w)+Vector3.UP*(float(r[4])/h)+n*(float(r[5])/depth)).normalized())
+		bag.c.append(paint)
+		bag.u.append(Vector2(r[6],r[7]))
+		bag.t.append(Vector2(24.0,_art_profile))
+	var indices:=[]
+	# glTF outward faces are CCW. Godot uses CW.
+	var reversed:=t.cross(Vector3.UP).dot(n)<0.
+	for i in range(0,source.indices.size(),3):
+		indices.append(first+int(source.indices[i]))
+		indices.append(first+int(source.indices[i+1 if reversed else i+2]))
+		indices.append(first+int(source.indices[i+2 if reversed else i+1]))
+	return indices
+
 # Applied lime render, chamfered returns and single opaque sash backing keep envelopes sealed.
 # Four strips have actual depth; no overlapping full-size plates or transparent materials.
 func _window(base:Vector3,t:Vector3,n:Vector3,w:float,h:float,paint:Color,shutters:bool,subtle:bool=false):
@@ -204,25 +248,30 @@ func _window(base:Vector3,t:Vector3,n:Vector3,w:float,h:float,paint:Color,shutte
 		if _panj_architecture:_stats.panj_fitted_windows+=1
 		if _fitted_architecture:_stats.fitted_windows+=1
 	_quad(A,B,C,D,n,glass,glass_type,Vector2.ZERO,Vector2.ONE)
-	# Panj sashes are physical extrusions with shadowed returns, not flat tape.
-	# The maximum depth remains below the original .112 m plaster reveal.
-	var rails:=[]
-	for side in [-1.,1.]:
-		rails.append([p+t*side*(half_w-.031)+n*.014,.062,h])
-		rails.append([p+u*side*(half_h-.037)+n*.016,w-.124,.074])
-	rails.append([p+n*.020,.047,h-.11])
-	rails.append([p+u*h*.23+n*.024,w-.11,.057])
-	for rail:Array in rails:
+	# Source modules are fitted to the actual existing street-facing openings;
+	# back/side rails retain their previous geometry, and no shell is moved.
+	if real_sash_assets and _fitted_architecture and not subtle:
+		_source_sash(base,t,n,w,h,paint)
+	else:
+		# Panj sashes are physical extrusions with shadowed returns, not flat tape.
+		# The maximum depth remains below the original .112 m plaster reveal.
+		var rails:=[]
+		for side in [-1.,1.]:
+			rails.append([p+t*side*(half_w-.031)+n*.014,.062,h])
+			rails.append([p+u*side*(half_h-.037)+n*.016,w-.124,.074])
+		rails.append([p+n*.020,.047,h-.11])
+		rails.append([p+u*h*.23+n*.024,w-.11,.057])
+		for rail:Array in rails:
+			if _fitted_architecture:
+				_panj_sash_rail(rail[0]+n*.006,t,n,float(rail[1]),float(rail[2]),paint)
+			else:
+				_face(rail[0],t,n,float(rail[1]),float(rail[2]),paint)
 		if _fitted_architecture:
-			_panj_sash_rail(rail[0]+n*.006,t,n,float(rail[1]),float(rail[2]),paint)
-		else:
-			_face(rail[0],t,n,float(rail[1]),float(rail[2]),paint)
-	if _fitted_architecture:
-		# Existing shut glazed recess only. Two small hinge plates and a latch.
-		var hardware:=Color("60635d")
-		for ht:float in [-.30,.28]:
-			_face(p-t*(half_w-.039)+u*h*ht+n*.038,t,n,.032,.059,hardware,10.22)
-		_face(p+t*.073-u*h*.09+n*.034,t,n,.029,.077,Color("b6ab93"),10.22)
+			# Existing shut glazed recess only. Two small hinge plates and a latch.
+			var hardware:=Color("60635d")
+			for ht:float in [-.30,.28]:
+				_face(p-t*(half_w-.039)+u*h*ht+n*.038,t,n,.032,.059,hardware,10.22)
+			_face(p+t*.073-u*h*.09+n*.034,t,n,.029,.077,Color("b6ab93"),10.22)
 	# Wide sloping projecting sill: one top, one front and two folded returns.
 	var low_a=a-u*.065+n*.091-t*.055;var low_b=b-u*.065+n*.091+t*.055
 	_quad(a-t*.055,b+t*.055,low_b,low_a,Vector3.UP,Color("c2b69d"))
@@ -1266,7 +1315,19 @@ func _mesh(b:Dictionary)->ArrayMesh:
 	ar[Mesh.ARRAY_TEX_UV]=PackedVector2Array(b.u)
 	ar[Mesh.ARRAY_TEX_UV2]=PackedVector2Array(b.t)
 	var m=ArrayMesh.new()
-	m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,ar)
+	var lods:Dictionary={}
+	if b.has("sash_lod_spans"):
+		var lower:=PackedInt32Array()
+		var cursor:=0
+		for span:Array in b.sash_lod_spans:
+			lower.append_array(PackedInt32Array(b.ix.slice(cursor,int(span[0]))))
+			lower.append_array(PackedInt32Array(span[2]))
+			cursor=int(span[1])
+		lower.append_array(PackedInt32Array(b.ix.slice(cursor)))
+		# Measured source-to-low surface deviation <=28mm. Use a conservative
+		# 45mm screen-error key; Godot accounts for viewport, distance, FOV.
+		lods[.045]=lower
+	m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,ar,[],lods)
 	m.surface_set_material(0,_mat)
 	return m
 
@@ -1290,6 +1351,9 @@ func build(records:Array,elevation:Callable=Callable(),excluded_ids:Array=[],yar
 	_stats.panj_fitted_doors=0
 	_stats.fitted_windows=0
 	_stats.fitted_doors=0
+	_stats.source_sashes=0
+	_stats.source_sash_triangles=0
+	_stats.source_sash_far_triangles=0
 	_stats.world_facade_courses=0
 	_stats.world_window_finishes=0
 	_stats.world_entry_finishes=0
@@ -1301,6 +1365,8 @@ func build(records:Array,elevation:Callable=Callable(),excluded_ids:Array=[],yar
 	_mat.shader=SHADER
 	_mat.set_shader_parameter("surface_relief",SURFACE_TILE)
 	_mat.set_shader_parameter("plaster_study",preload("res://assets/yozgand_real/materials/lime_plaster.webp"))
+	_mat.set_shader_parameter("sash_color_rough",SOURCE_SASH_COLOR)
+	_mat.set_shader_parameter("sash_normal_ao_metal",SOURCE_SASH_DETAIL)
 	var all_panj:=not records.is_empty()
 	for rec in records:
 		if typeof(rec)!=TYPE_DICTIONARY:

@@ -1,0 +1,53 @@
+{
+  "source": "https://polyhaven.com/a/modular_urban_apartments_facade",
+  "author": "James Ray Cock",
+  "license": "CC0-1.0",
+  "license_url": "https://polyhaven.com/license",
+  "use": "Actual source sash meshes in mapped street-facing window apertures. Blender welded positions/decimate at 55% near and 24% distant indices, retaining source UV and custom normals; tested near approximation <0.8mm maximum sampled metric surface error. Source texture channels unchanged, original ARM R unused per source glTF. Existing opaque pane, casing, shell/collision remain.",
+  "inputs": {
+    "modular_urban_apartments_facade_1k.gltf": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/modular_urban_apartments_facade/modular_urban_apartments_facade_1k.gltf",
+      "md5": "81f4252c7816d0e93149c1ca814134ff",
+      "bytes": 270799,
+      "sha256": "1a5a17dffd27fb9e1236dea7e51c4e0393a9d88ed0885a0621e67a37f80b27eb"
+    },
+    "modular_urban_apartments_facade.bin": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/modular_urban_apartments_facade/modular_urban_apartments_facade.bin",
+      "md5": "e54b1de59041da0f44db64efb8bda8f6",
+      "bytes": 8168772,
+      "sha256": "f041e71b6bd31864f20dd64d3a82519454a603c300686161e0349ff44f838bf2"
+    },
+    "textures/modular_urban_apartments_facade_objects_nor_gl_1k.jpg": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_urban_apartments_facade/modular_urban_apartments_facade_objects_nor_gl_1k.jpg",
+      "md5": "e946b86448a627db9d7672a6d2cd3430",
+      "bytes": 544638,
+      "sha256": "e5bac0355cbacb09d4400398f7e5f159624fb0519d5c007b639da75e59137030"
+    },
+    "textures/modular_urban_apartments_facade_objects_diff_1k.jpg": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_urban_apartments_facade/modular_urban_apartments_facade_objects_diff_1k.jpg",
+      "md5": "f37a2e4d64b5d31e35c95b96f1346472",
+      "bytes": 576336,
+      "sha256": "038083f96e63d92e6a30685f1a7f5b5b01a6448118dfecd6ed364d31088db7df"
+    },
+    "textures/modular_urban_apartments_facade_objects_arm_1k.jpg": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_urban_apartments_facade/modular_urban_apartments_facade_objects_arm_1k.jpg",
+      "md5": "0e4c15b0cea8d5ffec1fef80f3398736",
+      "bytes": 790231,
+      "sha256": "16c23388d22461b5fc8f2a879e5549bc1591d99e0da4f0c057fe2a49c458da38"
+    }
+  },
+  "outputs": {
+    "sash_color_rough.webp": {
+      "bytes": 1383002,
+      "sha256": "3a57dd9637d2b5a582b69f0777deab7a1adab6dbf92b9dadcea54bda5ade83ce"
+    },
+    "sash_mesh.json": {
+      "bytes": 122260,
+      "sha256": "65300d12e73ba3ab5b99255a7e8b04143acd9d23d80fe631804198bef3387565"
+    },
+    "sash_normal_ao_metal.webp": {
+      "bytes": 1179054,
+      "sha256": "d4c3863f9d4cea50f548abef14030f7b8e9cc3d02742070871899413dfde80a1"
+    }
+  }
+}

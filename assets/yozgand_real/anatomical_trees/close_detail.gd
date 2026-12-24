@@ -30,7 +30,7 @@ func _ready()->void:
 func _key(p:Vector3)->Vector2i:
  return Vector2i(floori(p.x/CELL),floori(p.z/CELL))
 
-func register(batch:MultiMeshInstance3D,k:int,poses:Array[Transform3D],colors:PackedColorArray)->void:
+func register(batch:MultiMeshInstance3D,k:int,poses:Array[Transform3D],colors:PackedColorArray,detail_override:ArrayMesh=null)->void:
  var id:=batch.get_instance_id()
  if _batch_rows.has(id):return
  var mm:=batch.multimesh
@@ -40,7 +40,7 @@ func register(batch:MultiMeshInstance3D,k:int,poses:Array[Transform3D],colors:Pa
  var records:Array=[]
  for i:int in poses.size():
   var tf:=batch.global_transform*poses[i]
-  var entry:=[StringName("%d:%d"%[id,i]),batch,i,k,tf,colors[i]]
+  var entry:=[StringName("%d:%d"%[id,i]),batch,i,k,tf,colors[i],detail_override]
   var key:=_key(tf.origin)
   if not _bins.has(key):_bins[key]=[]
   _bins[key].append(entry);records.append([key,entry])
@@ -109,7 +109,7 @@ func _show(entry:Array)->void:
  if not is_instance_valid(batch) or not batch.is_inside_tree() or not is_inside_tree():return
  var tf:Transform3D=entry[4];var tint:Color=entry[5]
  var mm:=MultiMesh.new()
- mm.transform_format=MultiMesh.TRANSFORM_3D;mm.use_colors=true;mm.mesh=BANK.high(k);mm.instance_count=1
+ mm.transform_format=MultiMesh.TRANSFORM_3D;mm.use_colors=true;mm.mesh=entry[6] if entry[6]!=null else BANK.high(k);mm.instance_count=1
  mm.set_instance_transform(0,Transform3D.IDENTITY);mm.set_instance_color(0,tint)
  var slot:=MultiMeshInstance3D.new()
  slot.name="Close_%d_%d"%[batch.get_instance_id(),index]

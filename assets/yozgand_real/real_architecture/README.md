@@ -1,0 +1,17 @@
+# Source-fitted architectural frames
+
+These are genuine downloadable **CC0** model components, not whole apartment blocks: Poly Haven / James Ray Cock, [Modular Urban Apartments Facade](https://polyhaven.com/a/modular_urban_apartments_facade), specifically `window_centered_small_03` and `window_centered_large_03`, independent object/frame geometry. [CC0 source terms](https://polyhaven.com/license). The official source URLs, source MD5 and SHA-256 fingerprints, extracted data and texture checksums are in `sash_sources.json`.
+
+Only mapped street-facing fitted sashes are replaced. Actual source frame topology and source PBR atlas are retained, scaled into the existing opening and adapted to the prior regional paint palette. The old pane/casing/footprint/roof/entrance/collision positions remain unchanged. These are illustrative game houses, not claims of actual Tajik residents' windows. The existing painted shut building entrances remain shut.
+
+The source glTF uses diffuse, normal and metallic/roughness maps, no occlusionTexture; ARM red is retained in the packed source map for provenance but is not used as AO. Two lossless 1k texture assets contain original RGB/roughness and normal XY/ARM R/metallic. Godot uses the actual source UVs and normalized source normals. Regional paint color is art-directed, not a claimed source measurement.
+
+Blender 4.3.2, position weld and decimation, source UVs/custom normals preserved:
+- Original 311/622 triangles (small/wide); near 170/342, distance 74/148. Single-sash geometry is used for normal apertures, and double only where width >1.22m and aspect ratio >1.0. All tested mapped region windows use the compact single version.
+- Blender native measurements at actual diverse fitting sizes 0.50×0.74 through 1.31×1.30m (0.059m depth): near source surface sample max deviation ≤0.77mm, far sample max ≤27.2mm; all source UVs are within [0,1] and normals normalized. These are sampled distances, not proof of a continuous Hausdorff bound.
+- The conservative Godot mesh LOD key .045 selects a separate index buffer on the same existing surface based on the viewport/FOV/distance. No second draw surface, transparent pane, extra shell, collision, or shadow caster. The facade retains its existing visibility range.
+- QA exact A/B over 339 Panj, 305 Yozgand and 239 western records: 647/647 invariants; 754 + 645 + 517 source street-facing sashes. Old shell vertices, normals, indices, collider faces, pane geometry, cell/surface counts, shadow policy and all 28 Panj / 33 West near-page manifest entries preserved.
+- Final matched native Godot 4.6.3 Compatibility renderer fixture, 1280×720 scale 1.0: 11 draws both at 2.5m / 14m, 1682→2066 visible triangles, 8 draws both at 70m and 1682→1778 visible triangles (active source LOD).
+- Worst-case entire mapped Panj near geometry 486152→582664; all distant indices 510280. West 322256→388432; all distant 338800. Main Yozgand 383339→465899; all distant 403979. No Android hardware/FPS claim. Source frames add genuine visual geometry; this is not replacement of every simple building model or proof of photographic game quality.
+
+Original full façade kit was intentionally not imported because it portrays unrelated urban apartment architecture. The original source 3D external gutter kit was vetted but not integrated: much more geometry per existing small rain gutter and poor mobile cost. Corrugated roof texture candidate is not included here; current roof geometry/material unchanged.
