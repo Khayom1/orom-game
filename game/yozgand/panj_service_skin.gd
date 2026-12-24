@@ -92,7 +92,7 @@ func set_detail(want_near:bool)->bool:
 			var cushion:=Vector3(-.341,.505,.082) if model=="toyota_corolla_s_2012" else Vector3(-.36,.446,.005)
 			if spec.has("traffic_profile"):cushion=RoadVehicles.vector(spec.traffic_profile.driver_base)+Vector3(0,.51,.46)
 			driver.transform=Cabin.frame(model,0,cushion)
-			if dedicated:driver.transform=Transform3D(Basis(Vector3.UP,PI),Vector3(-.36,.203,-.34))
+			if dedicated:driver.transform=Transform3D(Basis(Vector3.UP,PI),Vector3(-.305,.363,-1.603) if role==&"clinic_transport" else Vector3(-.36,.203,-.34))
 			driver.set_meta(&"actor_id",spec.driver_id);body.add_child(driver)
 			if driver.ready_for_animation:
 				driver.set_instant_vehicle_pose(true,true)
@@ -100,12 +100,48 @@ func set_detail(want_near:bool)->bool:
 					# Pose once when the local cab is visible. Holding these
 					# chassis-local bone angles needs no per-frame IK or RPC.
 					var neutral_grips:Array[Basis]=[]
-					driver.set_driving_pose(body.to_global(Vector3(-.207,1.146,-.364)),body.to_global(Vector3(-.513,1.146,-.364)),1.,.72,neutral_grips,false)
+					var right_grip:=Vector3(-.272,1.369,-1.408) if role==&"clinic_transport" else Vector3(-.207,1.146,-.364)
+					var left_grip:=Vector3(-.551,1.369,-1.408) if role==&"clinic_transport" else Vector3(-.513,1.146,-.364)
+					driver.set_driving_pose(body.to_global(right_grip),body.to_global(left_grip),1.,.72,neutral_grips,false)
 					driver.update_motion(.24,Vector3.ZERO,true,false,true,0.,false)
+					if role==&"clinic_transport":
+						_fit_forward_control_pose()
 					driver.animator.pause()
 	elif is_instance_valid(driver):
 		Retire.detach(driver);driver.queue_free();driver=null
 	return true
+
+# The authored compact UAZ is a forward-control cab. It has a raised footwell,
+# unlike the previous service pickup; solve the actual driver's pose exactly
+# once against its real seat/steering anchors, without any frame callback.
+func _fit_forward_control_pose()->void:
+	var rig:Skeleton3D=driver.skeleton
+	_pose_limb_once(rig,"L UpperArm","L Forearm","L Hand",Vector3(-.551,1.369,-1.408),Vector3(.85,-.5,.15))
+	_pose_limb_once(rig,"R UpperArm","R Forearm","R Hand",Vector3(-.272,1.369,-1.408),Vector3(-.15,-.95,.15))
+	_pose_limb_once(rig,"L Thigh","L Calf","L Foot",Vector3(-.425,.892,-1.59),Vector3(0.,.65,-.85))
+	_pose_limb_once(rig,"R Thigh","R Calf","R Foot",Vector3(-.225,.892,-1.60),Vector3(0.,.65,-.85))
+
+func _pose_limb_once(rig:Skeleton3D,a_name:String,b_name:String,c_name:String,goal:Vector3,pole_car:Vector3)->void:
+	var a:=rig.find_bone("Bip01 "+a_name);var b:=rig.find_bone("Bip01 "+b_name);var c:=rig.find_bone("Bip01 "+c_name)
+	if mini(a,mini(b,c))<0:return
+	var upper:=rig.get_bone_global_pose(a);var bend:=rig.get_bone_global_pose(b);var tip:=rig.get_bone_global_pose(c)
+	var target:=rig.to_local(body.to_global(goal))
+	var direction:Vector3=(target-upper.origin).normalized()
+	var pole:Vector3=(rig.global_basis.inverse()*body.global_basis*pole_car).normalized()
+	var l1:=upper.origin.distance_to(bend.origin);var l2:=bend.origin.distance_to(tip.origin)
+	var d:=clampf(upper.origin.distance_to(target),absf(l1-l2)+.002,l1+l2-.002)
+	var axis:Vector3=(pole-direction*pole.dot(direction)).normalized()
+	var along:=(l1*l1-l2*l2+d*d)/(2.*d)
+	var desired:Vector3=upper.origin+direction*along+axis*sqrt(maxf(l1*l1-along*along,0.))
+	upper.basis=Basis(Quaternion((bend.origin-upper.origin).normalized(),(desired-upper.origin).normalized()))*upper.basis
+	rig.set_bone_global_pose(a,upper)
+	bend=rig.get_bone_global_pose(b)
+	var adjusted:=rig.get_bone_global_pose(c)
+	bend.basis=Basis(Quaternion((adjusted.origin-bend.origin).normalized(),(target-bend.origin).normalized()))*bend.basis
+	rig.set_bone_global_pose(b,bend)
+	adjusted=rig.get_bone_global_pose(c)
+	adjusted.basis=tip.basis
+	rig.set_bone_global_pose(c,adjusted)
 
 static func attach_grounding(chassis:Node3D,offset_y:float,shape_name:String="opel_astra_g")->void:
 	# Traffic artwork has shadows disabled: keep its dozens of material
@@ -141,7 +177,8 @@ func _decorate()->void:
 			var text:=Label3D.new();text.text=str(spec.label);text.font_size=52
 			text.pixel_size=.00144;text.outline_size=1;text.modulate=Color.WHITE
 			text.position=Vector3(side*.852,.801,.06)
-			if WORK_SCENES.has(role):text.position=Vector3(side*.837,.859,-.328)
+			if WORK_SCENES.has(role):text.position=Vector3(side*.769,1.052,.32) if role==&"clinic_transport" else Vector3(side*.837,.859,-.328)
+			if role==&"clinic_transport":text.modulate=Color("#153e39");text.pixel_size=.0021
 			text.rotation.y=side*PI*.5
 			text.visibility_range_end=27.;text.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF;body.add_child(text)
 	# Brake indicators are unlit surfaces, not real lights: no new lights or shadows.
@@ -153,6 +190,9 @@ func _decorate()->void:
 		if WORK_SCENES.has(role):
 			lens.size=Vector3(.135,.042,.011)
 			m.position=Vector3(side*.68,.749,2.074)
+			if role==&"clinic_transport":
+				lens.size=Vector3(.070,.060,.007)
+				m.position=Vector3(side*.681,.905,1.999)
 		if spec.has("traffic_profile"):
 			var tail:=RoadVehicles.vector(spec.traffic_profile.brake_lamp)
 			m.position=Vector3(side*tail.x,tail.y,tail.z)

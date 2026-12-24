@@ -3,6 +3,7 @@ extends Node3D
 ## not a survey of what is built or who lives on any real property.
 const FINISH = preload("exterior.gdshader")
 const TILE = preload("surface_relief.png")
+const STREET_PROPS=preload("street_source/batch.gd")
 const CHUNK := 46.0
 const MAX_SITES := 25
 # Finish IDs are confined to this authored decorative kit. The existing UV2
@@ -36,6 +37,7 @@ var _u := PackedVector2Array()
 var _f := PackedVector2Array()
 var _idx := PackedInt32Array()
 var _center := Vector3.ZERO
+var source_props:=STREET_PROPS.new()
 var _ground: Callable
 
 func _xz(raw) -> Vector2:
@@ -172,6 +174,7 @@ func _reset(ground: Callable) -> void:
 		remove_child(mesh)
 		mesh.free()
 	placements.clear()
+	source_props.records.clear()
 	_cells.clear()
 	_arrival_edges.clear()
 	ultra_verge_roots.clear()
@@ -196,8 +199,10 @@ func _finish() -> Dictionary:
 	for k in _yard_gardens:
 		if not _cells.has(k):_cells[k]=[]
 	var triangles:=0;var vertices:=0;var garden_count:=0
+	var source_triangles:=0;var source_batches:=0
 	for k in _cells:
 		_begin(Vector3(k.x*CHUNK,0,k.y*CHUNK))
+		source_props.begin(_center)
 		for site in _cells[k]:
 			var p:Vector2=site.p
 			var y:float=_ground.call(p.x,p.y)
@@ -226,8 +231,18 @@ func _finish() -> Dictionary:
 		add_child(clip)
 		triangles+=_idx.size()/3
 		vertices+=_v.size()
+		var fitted:ArrayMesh=source_props.finish()
+		if fitted!=null:
+			var panel:=MeshInstance3D.new()
+			panel.name="SourcedProps_%d_%d"%[k.x,k.y]
+			panel.mesh=fitted;panel.position=_center
+			panel.visibility_range_end=105.;panel.visibility_range_end_margin=10.
+			add_child(panel)
+			source_batches+=1
+			source_triangles+=fitted.surface_get_array_index_len(0)/3
+			vertices+=fitted.surface_get_array_len(0)
 	_begin(Vector3.ZERO)
-	return {"sites":placements.size(),"garden_pockets":garden_count,"batches":_cells.size(),"triangles":triangles,"vertices":vertices,"texture_bytes_added":0,"collision_shapes_added":0}
+	return {"sites":placements.size(),"garden_pockets":garden_count,"batches":_cells.size()+source_batches,"triangles":triangles+source_triangles,"source_batches":source_batches,"source_triangles":source_triangles,"retained_triangles":triangles,"vertices":vertices,"texture_bytes_added":12998148,"collision_shapes_added":0}
 
 func _face(a:Vector3,b:Vector3,c:Vector3,d:Vector3,n:Vector3,pigment:Color,tag:float,uv := PackedVector2Array(),extra := 0.) -> void:
 	var normal:Vector3=(b-a).cross(c-a).normalized()
@@ -276,23 +291,11 @@ func _wood_face(a:Vector3,b:Vector3,c:Vector3,d:Vector3,normal:Vector3,pigment:C
 	else:
 		_face(a,b,c,d,normal,pigment,TIMBER_LONG,PackedVector2Array([Vector2.ZERO,Vector2(0.,u),Vector2(v,u),Vector2(v,0.)]),u)
 
-func _pot(t:Transform3D,p:Vector3,r:float,h:float,col:Color) -> void:
-	const LEVELS:=[Vector2(.71,0),Vector2(1,.41),Vector2(.93,.72),Vector2(.76,.89),Vector2(.78,.98),Vector2(.55,.98),Vector2(.50,.79)]
-	const SIDES:=9
-	for j in range(LEVELS.size()-1):
-		for i in SIDES:
-			var u:=Vector3(cos(TAU*i/SIDES),0,sin(TAU*i/SIDES))
-			var v:=Vector3(cos(TAU*(i+1)/SIDES),0,sin(TAU*(i+1)/SIDES))
-			var one:Vector2=LEVELS[j];var two:Vector2=LEVELS[j+1]
-			var a:=t*(p+u*(one.x*r)+Vector3.UP*(one.y*h));var b:=t*(p+v*(one.x*r)+Vector3.UP*(one.y*h))
-			var cc:=t*(p+v*(two.x*r)+Vector3.UP*(two.y*h));var d:=t*(p+u*(two.x*r)+Vector3.UP*(two.y*h))
-			var hint:Vector3=t.basis*(u+v) if j<4 else (Vector3.UP if j==4 else -(t.basis*(u+v)))
-			var u0 := TAU*r*float(i)/float(SIDES)
-			var u1 := TAU*r*float(i+1)/float(SIDES)
-			var uv:=PackedVector2Array([Vector2(u0,one.y),Vector2(u1,one.y),Vector2(u1,two.y),Vector2(u0,two.y)])
-			_face(a,b,cc,d,hint,col.darkened(.10 if j==5 else float(i%3)*.015),FIRED_CLAY,uv)
-	var mouth:=Vector3(r*.65,.017,r*.65)
-	_box(t,p+Vector3.UP*h*.782,mouth,col.darkened(.48))
+func _photo(kind:String,t:Transform3D,p:Vector3,size:Vector3,yaw:=0.)->void:
+	source_props.add(kind,t*Transform3D(Basis(Vector3.UP,yaw),p),size)
+
+func _pot(t:Transform3D,p:Vector3,r:float,h:float,_col:Color)->void:
+	_photo("pot",t,p,Vector3(2.*r,h,2.*r))
 
 func _ground_patch(t:Transform3D,w:float,l:float,c:Color) -> void:
 	var grid:=[]
@@ -330,18 +333,11 @@ func _fixture(t:Transform3D,kind:int,seed:int) -> void:
 		for i in 3:
 			var x:float=(i-1)*.65
 			var y:=.55 if i==1 else .93
-			_box(t,Vector3(x,y+.04,.03),Vector3(.50,.07,.425),dark,4.)
-			for z in [-.212,.23]:
-				for h in [.094,.170,.234]:
-					_box(t,Vector3(x,y+h,z),Vector3(.535,.050,.047),fired,4.)
-			for x1 in [-.25,.25]:
-				_box(t,Vector3(x+x1,y+.168,.009),Vector3(.05,.181,.468),timber,4.)
+			_photo("crate",t,Vector3(x,y,.03),Vector3(.39,.27,.535),PI*.5)
 	elif kind==2:
 		# Raised herb beds and a low masonry resting ledge.
 		_ground_patch(t,2.42,1.22,Color("a79b80"))
-		_box(t,Vector3(-.32,.20,.12),Vector3(1.60,.48,.58),chalk,2.)
-		_box(t,Vector3(-.32,.46,.12),Vector3(1.68,.070,.70),chalk.lightened(.06),3.)
-		_box(t,Vector3(-.32,.51,.12),Vector3(1.40,.054,.43),Color("66523a"))
+		_photo("box",t,Vector3(-.32,0.,.12),Vector3(1.68,.54,.70))
 		_pot(t,Vector3(.76,.01,-.31),.28,.42,fired)
 		_leaves(t,Vector3(.76,.40,-.31),seed,5,.32)
 		for i in 6:
@@ -365,9 +361,9 @@ func _fixture(t:Transform3D,kind:int,seed:int) -> void:
 			var cloth:=Color("a5926d") if i%2==0 else Color("8d9a81")
 			_face(a,b,c,d,Vector3.UP,cloth,AWNING_FACE)
 			_face(d,c,b,a,Vector3.DOWN,cloth.darkened(.15),AWNING_LINING)
-		for x in [-.67,.67]:
-			_box(t,Vector3(x,.195,.38),Vector3(.28,.46,.44),chalk,3.)
-		_box(t,Vector3(0,.446,.375),Vector3(1.74,.075,.48),timber.lightened(.10),4.)
+		# The sourced backrest is inside the rear roof posts, clear of the
+		# surrounding walkway. Original seat anchor and maximum seat width.
+		_photo("bench",t,Vector3(0.,0.,.35),Vector3(1.74,.89,.48),PI)
 		_pot(t,Vector3(.65,.01,-.45),.21,.34,fired)
 
 func _leaves(t:Transform3D,p:Vector3,seed:int,count:int,h:float) -> void:

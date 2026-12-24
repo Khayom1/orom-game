@@ -45,3 +45,13 @@ vehicle art. The Mercedes-Benz C-Class W202-inspired saloon uses new OROM
 geometry, cabin, trim, lamp clusters and wheels. No manufacturer CAD, third-
 party W202 mesh or manufacturer image is included; vehicle names identify the
 design references. The CC BY notices above apply to the four identified works.
+
+Clinic service UAZ-452: “[XYZ_HW_Destruction]UAZ-452-new”, diSSSlocated.
+Creator: https://sketchfab.com/russian_kOndr
+Work: https://sketchfab.com/3d-models/xyz-hw-destructionuaz-452-new-4cbad782fab942b2938d23a063cee4fb
+Licence: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+Changes: staging scenery excluded, scaled to existing swept service envelope,
+PBR colour adaptation, wheel pivots, decimated near and far formats, re-batched
+distance silhouette, local fictional clinic lettering, dedicated seat/hand/foot
+fit and brake optic mount. Public source and SHA-256 in
+tools/transport/clinic_art/README.md. Market supply art remains original OROM.

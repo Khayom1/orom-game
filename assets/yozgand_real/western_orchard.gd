@@ -217,4 +217,4 @@ func _make(kind:int,near:bool)->ArrayMesh:
 
 func collect_wood_contacts(index:Node3D)->void:
 	for item:Array in stem_poses:
-		index.record(transform*item[0],Vector3(0,-.19,0),Vector3(.11,2.16,.13),.18 if int(item[1])==0 else .20)
+		index.record_west_tree(transform*item[0],int(item[1]))

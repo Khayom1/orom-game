@@ -3,6 +3,7 @@ extends Node3D
 ## Art is deployed only in audited exposure windows. A/B can restore the stock canopy via context.
 const SITES:=preload("res://game/yozgand/corridor_landscape.json")
 const FOLIAGE:=preload("res://assets/yozgand_real/foliage.gd")
+const TREE_ART:=preload("res://assets/yozgand_real/anatomical_trees/tree_bank.gd")
 const CELL:=82.0
 const RANGES:=[Vector2(128,365),Vector2(139,385),Vector2(82,0),Vector2(78,0),Vector2(107,0)]
 const MAX_RESIDENT:=34
@@ -75,13 +76,6 @@ func setup(corridor:Node3D, additional_recipe:Dictionary={}, shared_lod_source:N
 		modeler._make_meshes()
 		# Reuse mature canopy art (existing leaf atlas + palette), not a duplicate resource.
 		near_mesh.append(modeler._near[2]);near_mesh.append(modeler._near[0])
-		# Detached corridor modelers used to silently select the opaque
-		# geometric crown LOD. Use the existing baked orthographic leaf
-		# portraits on this corridor, including the distant stock groves.
-		var silhouette:StandardMaterial3D=modeler._leaf_material.duplicate()
-		silhouette.albedo_texture=preload("res://assets/yozgand_real/ultra_tree_silhouettes.res")
-		silhouette.alpha_scissor_threshold=.28
-		modeler._impostor_material=silhouette
 		far_mesh.append(modeler._impostor(2));far_mesh.append(modeler._impostor(0))
 		shrub_mesh=modeler._near[4]
 		modeler.free()
@@ -258,6 +252,8 @@ func _pump()->void:
 			var vp:=_model(mm,coarse.custom_aabb,RANGES[id.z],false,true)
 			vp.name="Near"
 			parent.add_child(vp)
+			var authored:Dictionary=coarse.get_meta("AuthoredInstances")
+			TREE_ART.register_close(vp,2 if id.z==0 else 0,authored.transforms,authored.colors)
 			# Coarse is always visible until its full-quality twin exists.
 			coarse.visibility_range_begin=RANGES[id.z].x
 			_high[id]=vp
@@ -433,41 +429,8 @@ func _cost(mesh:Mesh)->int:
 		n+=floori(float(indexed if indexed>0 else mesh.surface_get_array_len(i))/3.0)
 	return n
 
-func _paint(a:Vector3,b:Vector3,c:Vector3,low:Color,mid:Color,high:Color)->void:
-	var n:Vector3=(c-a).cross(b-a).normalized()
-	_surface.set_normal(n)
-	_surface.set_color(low);_surface.add_vertex(a)
-	_surface.set_color(mid);_surface.add_vertex(b)
-	_surface.set_color(high);_surface.add_vertex(c)
-
-func _blade(p:Vector3,dir:Vector3,h:float,w:float,bend:float,color:Color,head:bool)->void:
-	var normal:=Vector3(-dir.z,0,dir.x)
-	var lower:=color.darkened(.46);var middle:=color.darkened(.15)
-	var a:=p+normal*w;var b:=p-normal*w
-	var c:=p+Vector3.UP*h*.62+dir*bend*.28
-	var d:=c+normal*w*.55;var e:=c-normal*w*.55
-	var tip:=p+Vector3.UP*h+dir*bend
-	_paint(a,b,e,lower,lower,middle);_paint(a,e,d,lower,middle,middle)
-	_paint(d,e,tip,middle,middle,color)
-	if head:
-		var rootpoint:=tip-Vector3.UP*.10-dir*.02
-		for j in 2:
-			var axis:=normal if j==0 else dir
-			_paint(rootpoint+axis*.026,rootpoint-axis*.026,tip+Vector3.UP*.085,color,color,color.lightened(.17))
-
 func _ground_clump(k:int)->ArrayMesh:
-	_surface=SurfaceTool.new();_surface.begin(Mesh.PRIMITIVE_TRIANGLES);_surface.set_material(_ground_material)
-	_random.seed=21492+k*79
-	var nr:=10 if k==4 else 7
-	for j in nr:
-		var angle:=_random.randf()*TAU
-		var stem:=Vector3(cos(angle),0,sin(angle))
-		var p:=stem*_random.randf_range(.05,.32)
-		var color:=Color("#a99460").lerp(Color("#d3be8c"),_random.randf()) if k!=3 else Color("#597448").lerp(Color("#a8a062"),_random.randf())
-		if k==4:
-			_blade(p,stem,_random.randf_range(.23,.51),.023,_random.randf_range(.09,.19),color,j%3==1)
-			continue
-		var h:=_random.randf_range(.35,.73) if k==2 else _random.randf_range(.29,.54)
-		_blade(p,stem,h,_random.randf_range(.024,.043),_random.randf_range(.10,.27),color,k==2 and j%3==0)
-	_surface.index()
-	return _surface.commit()
+	match k:
+		2:return preload("res://assets/vegetation_photographic/seed_grass.res")
+		3:return preload("res://assets/vegetation_photographic/meadow_grass.res")
+		_:return preload("res://assets/vegetation_photographic/cut_grass.res")

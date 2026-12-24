@@ -23,7 +23,8 @@ func run()->void:
   baseline=(load(BASELINE) as Script).new()
   baseline._make_meshes()
  var counts:=[]
- for k in 5:
+ # Broadleaf trees are deliberately replaced and verified by the anatomy QA.
+ for k in [3,4]:
   var m:Mesh=bank._near[k];var a=m.surface_get_arrays(0);var tags:PackedVector2Array=a[Mesh.ARRAY_TEX_UV2]
   var photo:=0;var variant0:=0;var variant1:=0;var blossoms:=0
   for i in range(0,tags.size(),3):

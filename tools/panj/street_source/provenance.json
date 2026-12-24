@@ -1,0 +1,219 @@
+{
+  "planter_pot_clay": {
+    "page": "https://polyhaven.com/a/planter_pot_clay",
+    "license": "CC0-1.0",
+    "authors": {
+      "Amal Kumar": "All"
+    },
+    "origin": 3080,
+    "files": {
+      "planter_pot_clay_1k.gltf": {
+        "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/planter_pot_clay/planter_pot_clay_1k.gltf",
+        "sha256": "f2989068dcff9737c9f3d49d435b70e36d553822ac87134daac055ae9706af1e",
+        "md5": "1c78fcfd6144747c97e2b822a6229c0d",
+        "bytes": 2813
+      },
+      "textures/planter_pot_clay_diff_1k.jpg": {
+        "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/planter_pot_clay/planter_pot_clay_diff_1k.jpg",
+        "sha256": "4f2962fd238401e49fd400596fdccd1ee9e2cca9ed21e44bb924dca3076f524c",
+        "md5": "6823eb18ca73c8cdcb3cbc04704c443b",
+        "bytes": 596319
+      },
+      "planter_pot_clay.bin": {
+        "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/planter_pot_clay/planter_pot_clay.bin",
+        "sha256": "effd0a038a75a054e55e2f5f71a84c57c1c6efc4e453ae3e62d4ce5167a2913c",
+        "md5": "93aa55f6378a47c3e2d03eb5b98da8b0",
+        "bytes": 78096
+      },
+      "textures/planter_pot_clay_arm_1k.jpg": {
+        "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/planter_pot_clay/planter_pot_clay_arm_1k.jpg",
+        "sha256": "68e9e509db4e330b48924c606d4a9a99b54e105c1fe1690ff2811a05d95a0def",
+        "md5": "ec397ae29f1f52292cbc9482037c11c4",
+        "bytes": 613484
+      },
+      "textures/planter_pot_clay_nor_gl_1k.jpg": {
+        "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/planter_pot_clay/planter_pot_clay_nor_gl_1k.jpg",
+        "sha256": "25a564e55b247a94863b513853b1aeaad5c894dd78e92e1fd89e794b83b483c4",
+        "md5": "269b48d6a5038e97acf9d670b7381b3a",
+        "bytes": 506446
+      }
+    }
+  },
+  "planter_box_01": {
+    "page": "https://polyhaven.com/a/planter_box_01",
+    "license": "CC0-1.0",
+    "authors": {
+      "James Ray Cock": "All"
+    },
+    "origin": 8094,
+    "files": {
+      "planter_box_01_1k.gltf": {
+        "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/planter_box_01/planter_box_01_1k.gltf",
+        "sha256": "15c7ff7396d872e5cad6743c796ff0f42e1f3f831fd334a26aa1fdbd11834a1f",
+        "md5": "731d186af61b042dc4b4a2cd4744c35a",
+        "bytes": 2787
+      },
+      "textures/planter_box_01_nor_gl_1k.jpg": {
+        "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/planter_box_01/planter_box_01_nor_gl_1k.jpg",
+        "sha256": "7d2ad01fdfc8ea9e39af0ddc1db710380afad859dc3848302ff72d21a6e21a27",
+        "md5": "a1b6f6fd3d45f05c9554e6a59fe0cab2",
+        "bytes": 707323
+      },
+      "textures/planter_box_01_arm_1k.jpg": {
+        "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/planter_box_01/planter_box_01_arm_1k.jpg",
+        "sha256": "b80b08f88166360af32a076082daaed820f0d364a5bef0acea651485017ccbd6",
+        "md5": "201a4279feacf18a18e15af184fb4e52",
+        "bytes": 745610
+      },
+      "planter_box_01.bin": {
+        "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/planter_box_01/planter_box_01.bin",
+        "sha256": "cc97bc9ee05a90c78e27ca575a83eba86955e863dea8a12826f6ff02c2c11db3",
+        "md5": "644c9dedd7c8b090a10fa2be597d36bb",
+        "bytes": 250580
+      },
+      "textures/planter_box_01_diff_1k.jpg": {
+        "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/planter_box_01/planter_box_01_diff_1k.jpg",
+        "sha256": "5ad77068bf07ca371e18322c04641754a7758f4479e2835b93f671b4a5143bee",
+        "md5": "f30b51ecd4af4d14cfa94794d6b47787",
+        "bytes": 633117
+      }
+    }
+  },
+  "plastic_crate_01": {
+    "page": "https://polyhaven.com/a/plastic_crate_01",
+    "license": "CC0-1.0",
+    "authors": {
+      "PierreB3D": "All"
+    },
+    "origin": 18320,
+    "files": {
+      "plastic_crate_01_1k.gltf": {
+        "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/plastic_crate_01/plastic_crate_01_1k.gltf",
+        "sha256": "42556fc8e39e5834ebf474dff79d4c0524fd3074be6c86c0c6704a10be8b3756",
+        "md5": "af44f97630da80a640c5e6d70e72c56b",
+        "bytes": 2793
+      },
+      "textures/plastic_crate_01_nor_gl_1k.jpg": {
+        "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/plastic_crate_01/plastic_crate_01_nor_gl_1k.jpg",
+        "sha256": "6f0c44778216d50672d6a23660b22dec8b96bb6e71518d699c24630c34cf9217",
+        "md5": "95f73143467ebbf4c55fb599269edc7b",
+        "bytes": 884228
+      },
+      "textures/plastic_crate_01_diff_1k.jpg": {
+        "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/plastic_crate_01/plastic_crate_01_diff_1k.jpg",
+        "sha256": "d9109a42e397e39bbd7f42976d93122dbd5ccdef8ff64bce353571e1c1b994f6",
+        "md5": "0250b2750da634e95ef44b6ffb11681e",
+        "bytes": 518288
+      },
+      "textures/plastic_crate_01_arm_1k.jpg": {
+        "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/plastic_crate_01/plastic_crate_01_arm_1k.jpg",
+        "sha256": "9a4af28d6fe8d5459a3c1a8706c0f8877221873ac9b83de580e6cfa63c3ecaa0",
+        "md5": "a0c021fba58dc9fb16df94b1fdda2308",
+        "bytes": 993636
+      },
+      "plastic_crate_01.bin": {
+        "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/plastic_crate_01/plastic_crate_01.bin",
+        "sha256": "59b307238a27f304739aeef0b1c9622d1e4efb31a96d805d2cfc0c461f9bb06d",
+        "md5": "68c6e126a29ad4b72c21aa85f89a48c1",
+        "bytes": 789920
+      }
+    }
+  },
+  "painted_wooden_bench": {
+    "page": "https://polyhaven.com/a/painted_wooden_bench",
+    "license": "CC0-1.0",
+    "authors": {
+      "Kirill Sannikov": "All"
+    },
+    "origin": 630,
+    "files": {
+      "painted_wooden_bench_1k.gltf": {
+        "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/painted_wooden_bench/painted_wooden_bench_1k.gltf",
+        "sha256": "2289ab82f3fe3045bf18f7b9541743d2c65b9f071cb34bbe424d2bc998f3e507",
+        "md5": "784a49250144aa5299a93c1f3b6968d7",
+        "bytes": 2835
+      },
+      "textures/painted_wooden_bench_diff_1k.jpg": {
+        "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/painted_wooden_bench/painted_wooden_bench_diff_1k.jpg",
+        "sha256": "9bc533313091ee71eaca5fa6334b71d27935d9d75311f64df6a53c28a67c435c",
+        "md5": "60c7d0f34f52b1003345d318e35f468d",
+        "bytes": 545216
+      },
+      "textures/painted_wooden_bench_nor_gl_1k.jpg": {
+        "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/painted_wooden_bench/painted_wooden_bench_nor_gl_1k.jpg",
+        "sha256": "a0f53740d77fc61aac01de0b7e1ae6109445d1756839f739ae31fdf10c9911f2",
+        "md5": "08b74bebcff262c14beae35a4f7b3405",
+        "bytes": 830104
+      },
+      "textures/painted_wooden_bench_arm_1k.jpg": {
+        "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/painted_wooden_bench/painted_wooden_bench_arm_1k.jpg",
+        "sha256": "878785565eeff706b8f1e4db7e3d794a544e9cf0e56cee424d9a271ab4ead47e",
+        "md5": "754ecc7f47b1e5d032e45e22334954f1",
+        "bytes": 586040
+      },
+      "painted_wooden_bench.bin": {
+        "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/painted_wooden_bench/painted_wooden_bench.bin",
+        "sha256": "5799bcb20924105cccd6424de8cdb8e67eb57fddc19c395befeac634a7b2e013",
+        "md5": "ed331b50f955852f007313c1a75c2e2d",
+        "bytes": 25444
+      }
+    }
+  },
+  "native_meshes_atlases": {
+    "pot.res": {
+      "sha256": "f3ce62647a8d55f60154288e5037187513a99b8bc5658f33cf18343aff701afd",
+      "bytes": 9942
+    },
+    "crate.res": {
+      "sha256": "955b19e6bd9483b331592dd54a55805463d94f4a2acdaf911b07b052eea7f13e",
+      "bytes": 24949
+    },
+    "diff.res": {
+      "sha256": "277d2b4a83d94bcf004268a9e8bcefbfc779150d85afe49476b0eaed5b827075",
+      "bytes": 4669789
+    },
+    "bench.res": {
+      "sha256": "8e2b9cefee29bfde5529a605dee8c94b85666c474492b2b4fdeaeadd040d9f7c",
+      "bytes": 12321
+    },
+    "nor_gl.res": {
+      "sha256": "a8e995ae1abf1ebcaf9719014fba38a69856175e08f83f8fbd976c7c87e80336",
+      "bytes": 3708712
+    },
+    "box.res": {
+      "sha256": "7305c19a2c37c9edffca1c6bb5757382b751defb1d0e317ef6225d0323ddc547",
+      "bytes": 29691
+    },
+    "arm.res": {
+      "sha256": "01e65b1c8892223884f62f2c653ceeb81b59c99100b0ec2c0a8dd7ecd592d97b",
+      "bytes": 4619647
+    },
+    "lod_indices.json": {
+      "sha256": "4a6a4539e10c76b7a6cd53a1f2999caf49bba43dfb59c9e1293b2f03feabc703",
+      "bytes": 29559
+    }
+  },
+  "native_index_lods_triangles": {
+    "bench": [
+      630,
+      314,
+      156
+    ],
+    "pot": [
+      560,
+      206,
+      206
+    ],
+    "crate": [
+      1413,
+      269,
+      269
+    ],
+    "box": [
+      1200,
+      538,
+      538
+    ]
+  },
+  "crate_construction": "source 18,320 triangles -> Blender UV-aware collapse 2,900 -> Godot meshoptimizer retained positions/UV compaction 1,413, then distance LOD 269"
+}

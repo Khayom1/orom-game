@@ -30,12 +30,12 @@ func run()->void:
 	if not is_instance_valid(s) or g._loading or not s.world.build_ok:quit(2);return
 	var f=s.world.get_node("OrchardsCourtyardsAndTreeLines")
 	check(bool(s.viewport.get_meta(&"orom_ultra",false))==ultra,"stock viewport selects Ultra art only")
-	check(is_instance_valid(f._impostor_material)==ultra,"only Ultra allocates atlas/material")
+	check(f._far[0].surface_get_material(0).get_shader_parameter("tree_atlas")!=null,"same-source far portrait atlas on every mode")
 	for k in 3:
 		var m:ArrayMesh=f._far[k]
 		check(m.get_surface_count()==1,"one draw surface")
 		var tris:=int(m.surface_get_array_len(0)/3)
-		check(tris==(4 if ultra else 28),"tree triangle budget "+str(tris))
+		check(tris==4,"same-source distant tree triangle budget "+str(tris))
 		check(m.get_aabb().size.y>3.,"valid physical tree scale")
 	var enabled:=0
 	var old:=0

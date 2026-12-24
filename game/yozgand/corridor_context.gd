@@ -63,7 +63,7 @@ func _update_road_wood(at: Vector3) -> void:
 						pose.origin += Vector3(center.x,0.,center.y)
 						# Lower fork and root follow the same source mesh as the
 						# near tree; leave tapered branchlets and the crown passable.
-						_wood.record(pose,Vector3(.07,0.,.08),Vector3(.11,(4.5 if kind==0 else 10.1)*.32,-.05),.14 if kind==0 else .10)
+						_wood.record_tree(pose,2 if kind==0 else 0,.14 if kind==0 else .10)
 	_wood.update_focus(at)
 
 

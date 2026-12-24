@@ -21,12 +21,16 @@ func run() -> void:
 	var bad:=0
 	if n.family_interiors!=20 or n.public_sites!=8 or n.exteriors.buildings!=279:
 		bad+=1
-	if v.sites<12 or m.sites<3 or v.triangles+m.triangles>10000:
+	if v.sites<12 or m.sites<3 or v.retained_triangles+m.retained_triangles>14000 or v.source_triangles+m.source_triangles>125000:
 		bad+=1
 	for group in [village,town]:
 		for child in group.get_children():
 			if child is not MeshInstance3D or child.mesh.get_surface_count()!=1:
 				bad+=1
+			if str(child.name).begins_with("SourcedProps_"):
+				if child.mesh.surface_get_array_index_len(0)>36000 or not child.get_active_material(0).normal_enabled or child.visibility_range_end!=105.:bad+=1
+				var lod:=ImporterMesh.from_mesh(child.mesh)
+				if lod.get_surface_lod_count(0)!=2:bad+=1
 		for site in group.placements:
 			print(group.name," ",site.p," ",site.kind," h=",site.r)
 	print("STREET_COURTS_VILLAGE ",v)

@@ -20,14 +20,15 @@ func run()->void:
    points[key]=at
   var left:Vector3=points["L Hand"];var right:Vector3=points["R Hand"]
   var hip:Vector3=points.Pelvis;var head:Vector3=points.Head
+  var clinic:=role==&"clinic_transport"
   var checks:Array[bool]=[
    who.ready_for_animation and who._sitting,
-   -0.57<head.x and head.x<-.14 and head.y>1.32 and head.y<1.66 and head.z<.24 and head.z>-.23,
-   hip.distance_to(Vector3(-.36,.79,.12))<.06,
-   left.distance_to(Vector3(-.513,1.146,-.364))<.035,
-   right.distance_to(Vector3(-.207,1.146,-.364))<.035,
-   points["L Foot"].y>.24 and points["L Foot"].y<.42,
-   points["R Foot"].y>.24 and points["R Foot"].y<.42,
+   -0.57<head.x and head.x<-.14 and head.y>1.32 and head.y<1.66 and (head.z< -1.03 and head.z> -1.24 if clinic else head.z<.24 and head.z>-.23),
+   hip.distance_to(Vector3(-.305,.954,-1.143) if clinic else Vector3(-.36,.79,.12))<.06,
+   left.distance_to(Vector3(-.551,1.369,-1.408) if clinic else Vector3(-.513,1.146,-.364))<.035,
+   right.distance_to(Vector3(-.272,1.369,-1.408) if clinic else Vector3(-.207,1.146,-.364))<.035,
+   points["L Foot"].distance_to(Vector3(-.425,.892,-1.59))<.03 if clinic else points["L Foot"].y>.24 and points["L Foot"].y<.42,
+   points["R Foot"].distance_to(Vector3(-.225,.892,-1.60))<.03 if clinic else points["R Foot"].y>.24 and points["R Foot"].y<.42,
    not who.animator.is_playing()]
   for ok in checks:
    if ok:good+=1

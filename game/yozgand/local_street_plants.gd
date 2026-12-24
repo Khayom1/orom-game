@@ -59,7 +59,7 @@ func collect_wood_contacts(index:Node3D)->void:
  for item:Array in admitted:
   var k:int=item[1]
   if k<3:
-   index.record(item[2],Vector3(.07,-.02,.08),Vector3(.11,[10.1,6.8,4.5][k]*.32,-.05),[.13,.22,.16][k])
+   index.record_tree(item[2],k)
 
 func gap(key:Vector2i,p:Vector2)->float:
  var start:=Vector2(key)*CELL

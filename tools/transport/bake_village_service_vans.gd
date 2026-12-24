@@ -20,7 +20,10 @@ func _initialize()->void:
  dir_name=OS.get_environment("OROM_VAN_OUT")
  if dir_name.is_empty():dir_name=ProjectSettings.globalize_path("res://assets/panj_service_bodies")
  DirAccess.make_dir_recursive_absolute(dir_name)
- for key in ["clinic","market"]:
+ # Clinic now uses an attributed imported UAZ. This legacy generator must
+ # not silently overwrite it during an ordinary service-art rebuild.
+ var keys:=["clinic","market"] if OS.get_environment("OROM_REBUILD_OLD_CLINIC")=="1" else ["market"]
+ for key in keys:
   for close in [false,true]:build(key,close)
  quit()
 func open_tool(mat:StandardMaterial3D)->SurfaceTool:

@@ -71,9 +71,9 @@ func make_pair(cell:Node3D,arr:Array,k:int,key:Vector2i,shift:Vector3)->void:
  # tree, simplified texture, internal pixel or original near/far species mesh.
  var stock:ArrayMesh=_near[k];var distant:ArrayMesh=_far[k]
  var unit:=stock.get_aabb().merge(distant.get_aabb())
- var box:=AABB();var transforms:Array[Transform3D]=[]
+ var box:=AABB();var transforms:Array[Transform3D]=[];var close_colors:=PackedColorArray()
  for i in arr.size():
-  var tf:Transform3D=arr[i][0];tf.origin-=shift;transforms.append(tf)
+  var tf:Transform3D=arr[i][0];tf.origin-=shift;transforms.append(tf);close_colors.append(arr[i][1])
   var b:=tf*unit;box=b if i==0 else box.merge(b)
  box=box.grow(.12)
  for far:bool in [false,true]:
@@ -87,3 +87,4 @@ func make_pair(cell:Node3D,arr:Array,k:int,key:Vector2i,shift:Vector3)->void:
   inst.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if far else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
   inst.visibility_range_begin=SWITCH if far else 0.;inst.visibility_range_end=515. if far else SWITCH
   cell.add_child(inst)
+  if not far:ART.register_close(inst,k,transforms,close_colors)

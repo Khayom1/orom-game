@@ -2,6 +2,7 @@ extends Node3D
 ## OROM: landscape dressing inspired by the approved Yozgand area, not a tree census.
 ## x=east, z=south (m). Shared leaf atlas and shader, no per-tree nodes, physics changes or process().
 ## build(data, height_local_callable, excluded_polygons) returns integer diagnostics.
+const ART=preload("res://assets/yozgand_real/anatomical_trees/tree_bank.gd")
 const CELL := 96.0
 const SWITCH := 146.0
 const FAR := 1030.0
@@ -252,40 +253,81 @@ func build(data:Dictionary,elevation_callable:Callable, exclusions:Array=[])->Di
 		for k in 5:
 			var a:Array=_records[key][k]
 			if a.is_empty():continue
-			_batch(a,k,key,shift,false)
-			if k<3:_batch(a,k,key,shift,true)
+			var payload:=_batch_payload(a,k,shift)
+			_batch(a,k,key,shift,false,payload)
+			if k<3:_batch(a,k,key,shift,true,payload)
 	return stats.duplicate(true)
-func _batch(a:Array,k:int,key:Vector2i,shift:Vector3,far:bool)->void:
+func _batch(a:Array,k:int,key:Vector2i,shift:Vector3,far:bool,payload:Dictionary={}) -> void:
 	var mm:=MultiMesh.new()
 	mm.transform_format=MultiMesh.TRANSFORM_3D;mm.use_colors=true
 	var m:ArrayMesh=_far[k] if far else _near[k]
 	mm.mesh=m;mm.instance_count=a.size()
-	var lo:=INF;var hi:=-INF
-	# Sedge and shrubs are static, shadowless, without a paired distance LOD.
-	# Their actual union lets the engine reject empty cell area for every camera.
-	var eligible:=not far and k>=3
-	var mesh_bounds:=m.get_aabb() if eligible else AABB()
-	var occupied:=AABB()
+	# Both distance tiers share the same authored poses and one conservative
+	# occupied envelope. Never rebuild the transform/bounds math for the twin.
+	if payload.is_empty():payload=_batch_payload(a,k,shift)
+	var close_colors:=PackedColorArray()
+	if not far and k<3:close_colors.resize(a.size())
 	for i in a.size():
-		var t:Transform3D=a[i][0];t.origin-=shift;mm.set_instance_transform(i,t);mm.set_instance_color(i,a[i][1])
-		lo=minf(lo,t.origin.y);hi=maxf(hi,t.origin.y)
-		if eligible:
-			var box:=t*mesh_bounds
-			occupied=box if i==0 else occupied.merge(box)
+		mm.set_instance_transform(i,payload.transforms[i]);mm.set_instance_color(i,a[i][1])
+		if not far and k<3:close_colors[i]=a[i][1]
 	var ins:=MultiMeshInstance3D.new();ins.name=("%s_%d_%d_%s"%[SPECIES[k],key.x,key.y,"far" if far else "near"])
 	ins.multimesh=mm;ins.position=shift
-	# Identical cell pivot and conservative AABB per near/far pair.
-	var stock:=AABB(Vector3(-7,lo-.8,-7),Vector3(CELL+14,hi-lo+22,CELL+14))
-	ins.custom_aabb=_keep_range_center(stock,occupied.grow(.08),global_transform*Transform3D(Basis.IDENTITY,shift)) if eligible else stock
+	# Renderer owns camera and shadow-volume rejection separately. Preserve
+	# cast-shadow flags and exact shared native visibility-range origin.
+	ins.custom_aabb=payload.draw_bounds
 	ins.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if far or k>=3 else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 	ins.visibility_range_begin=SWITCH if far else 0.0
 	ins.visibility_range_end=FAR if far else ([SWITCH,SWITCH,SWITCH,85.0,137.0][k] as float)
 	ins.visibility_range_begin_margin=0.0;ins.visibility_range_end_margin=0.0
 	add_child(ins)
+	if not far and k<3:ART.register_close(ins,k,payload.transforms,close_colors)
 	var count:=m.surface_get_array_index_len(0)
 	var tris:=(count if count>0 else m.surface_get_array_len(0))/3
 	var which:="far" if far else "near"
 	stats["triangles_"+which+"_all"]+=int(tris)*a.size();stats["batches_"+which]+=1
+
+
+func _batch_payload(a:Array,k:int,shift:Vector3)->Dictionary:
+	var lo:=INF;var hi:=-INF
+	var mesh_bounds:AABB=_near[k].get_aabb()
+	if k<3:mesh_bounds=mesh_bounds.merge(_far[k].get_aabb())
+	var occupied:=AABB()
+	var transforms:Array[Transform3D]=[]
+	transforms.resize(a.size())
+	for i in a.size():
+		var t:Transform3D=a[i][0];t.origin-=shift;transforms[i]=t
+		lo=minf(lo,t.origin.y);hi=maxf(hi,t.origin.y)
+		var box:AABB=t*mesh_bounds
+		occupied=box if i==0 else occupied.merge(box)
+	var stock:=AABB(Vector3(-7,lo-.8,-7),Vector3(CELL+14,hi-lo+22,CELL+14))
+	var world:=global_transform*Transform3D(Basis.IDENTITY,shift)
+	# Up to 3.6 cm wind displacement and float32 quantization are enclosed.
+	# Keep tree and portrait range center identical at every camera distance.
+	# For herbs retain previous fitted envelope algorithm and padding.
+	var fitted:=_fit_tree_range(stock,occupied.grow(.12),world) if k<3 else _keep_range_center(stock,occupied.grow(.08),world)
+	return {"transforms":transforms,"draw_bounds":fitted,"stock_bounds":stock,"occupied":occupied}
+
+
+static func _fit_tree_range(stock:AABB,occupied:AABB,to_world:Transform3D)->AABB:
+	if not occupied.is_finite():return stock
+	# Round the horizontal half-extent out, so the center stays exactly on
+	# the old 96-m grid. The original Y bounds are unchanged for tree LODs.
+	# Conservative per-axis fit can still narrow a batch if the other axis
+	# needs the full original extent. Expanded art never gets clipped.
+	var mid:=stock.get_center()
+	var rx:=ceilf(2.*maxf(absf(occupied.position.x-mid.x),absf(occupied.end.x-mid.x)))*.5
+	var rz:=ceilf(2.*maxf(absf(occupied.position.z-mid.z),absf(occupied.end.z-mid.z)))*.5
+	var fitted:=AABB(Vector3(mid.x-rx,stock.position.y,mid.z-rz),Vector3(rx*2.,stock.size.y,rz*2.))
+	if stock.encloses(occupied):
+		if stock.encloses(fitted) and fitted.encloses(occupied) and fitted.get_center()==mid and (to_world*fitted).get_center()==(to_world*stock).get_center():return fitted
+		return _keep_range_center(stock,occupied,to_world)
+	# A replacement high-detail mesh may exceed the old envelope. Keep old
+	# center with symmetric padded bounds; only fall back to a larger union
+	# if float32 transform quantization prevents an exact center.
+	var ry:=ceilf(2.*maxf(maxf(absf(occupied.position.y-mid.y),absf(occupied.end.y-mid.y)),stock.size.y*.5))*.5
+	fitted.position.y=mid.y-ry;fitted.size.y=ry*2.
+	if fitted.encloses(occupied) and fitted.get_center()==mid and (to_world*fitted).get_center()==(to_world*stock).get_center():return fitted
+	return stock.merge(occupied)
 
 
 static func _keep_range_center(stock:AABB,occupied:AABB,to_world:Transform3D)->AABB:
@@ -475,27 +517,9 @@ func _tree(k:int,far:bool)->ArrayMesh:
 # species outline; no view-facing script, extra draw, node, collider or shadow
 # pass. Clip off empty parts of the atlas to limit distant alpha overdraw.
 func _impostor(k:int)->ArrayMesh:
-	var verts:=PackedVector3Array()
-	var uv:=PackedVector2Array()
-	var normals:=PackedVector3Array()
-	var size:float=IMPOSTOR_SIZE[k]
-	for a in 2:
-		var box:Rect2i=IMPOSTOR_CROP[k][a]
-		var e:=Vector3.RIGHT if a==0 else Vector3.FORWARD
-		var front:=Vector3.BACK if a==0 else Vector3.RIGHT
-		var l:=float(box.position.x)
-		var r:=float(box.end.x)
-		var top:=float(box.position.y)
-		var bot:=float(box.end.y)
-		for px:Vector2 in [Vector2(l,bot),Vector2(l,top),Vector2(r,top),Vector2(l,bot),Vector2(r,top),Vector2(r,bot)]:
-			verts.append(e*((px.x/128.-.5)*size)+Vector3.UP*((1.-px.y/128.)*size-.20))
-			uv.append((Vector2(k*128.,a*128.)+px)/Vector2(512.,256.))
-			normals.append((Vector3.UP*.82+front*.30+e*((px.x-l)/(r-l)-.5)*.66).normalized())
-	var arrays:=[];arrays.resize(Mesh.ARRAY_MAX)
-	arrays[Mesh.ARRAY_VERTEX]=verts;arrays[Mesh.ARRAY_NORMAL]=normals;arrays[Mesh.ARRAY_TEX_UV]=uv
-	var mesh:=ArrayMesh.new();mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
-	mesh.surface_set_material(0,_impostor_material)
-	return mesh
+	# Same model baked in two native orthographic renders, not the old stock
+	# abstract silhouette or a mismatched distant species.
+	return ART.distant(k)
 
 func _make_meshes()->void:
 	if not _near.is_empty():return
@@ -516,17 +540,13 @@ func _make_meshes()->void:
 	_near_herb_material=ShaderMaterial.new()
 	_near_herb_material.shader=preload("res://assets/yozgand_real/verge_understory.gdshader")
 	_near_herb_material.set_shader_parameter("preserve_verge_distance_fade",false)
-	# Only load this extra atlas for an explicit Ultra district. Normal play on
-	# Low/Balanced/High keeps its exact existing far meshes/materials.
-	if is_inside_tree() and bool(get_viewport().get_meta(&"orom_ultra",false)):
-		var portraits:=load("res://assets/yozgand_real/ultra_tree_silhouettes.res") as Texture2D
-		if portraits!=null:
-			_impostor_material=_leaf_material.duplicate() as StandardMaterial3D
-			_impostor_material.albedo_texture=portraits
-			_impostor_material.alpha_scissor_threshold=.28
+	# High physical tree artwork is selected per actual nearby stem. Every
+	# broadleaf cell always retains the same-source low draw medium / far.
+	# Grass uses photo-textured artist geometry; blossom shrubs retain native art.
 	for k in 5:
-		_near.append(_tree(k,false))
-		_far.append((_impostor(k) if _impostor_material!=null else _tree(k,true)) if k<3 else null)
+		_near.append(ART.medium(k) if k<3 else (preload("res://assets/vegetation_photographic/verge_grass.res") if k==3 else _tree(k,false)))
+		_far.append(ART.distant(k) if k<3 else null)
+
 
 ## The position/rotation/scale rows used for rendering, before any LOD shift.
 ## Only collect woody species; never give a bush or leaf a hidden solid box.
@@ -534,4 +554,4 @@ func collect_wood_contacts(index:Node3D)->void:
 	for rows:Array in _records.values():
 		for k in 3:
 			for item:Array in rows[k]:
-				index.record(transform*item[0],Vector3(.07,-.02,.08),Vector3(.11,[10.1,6.8,4.5][k]*.32,-.05),[.13,.22,.16][k])
+				index.record_tree(transform*item[0],k)

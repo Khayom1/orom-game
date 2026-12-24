@@ -302,6 +302,10 @@ func _open(source: PackedScene) -> void:
 		_ultra_visual_policy=preload("res://game/yozgand/ultra_visual_policy.gd").new()
 		_ultra_visual_policy.setup(viewport,_frame_guard_sun())
 
+	# All fresh/rejoining primary players see the same lower bark contact
+	# before any native ground/capsule spawn probe. No branch or grass shape.
+	if primary and world.has_method("install_trunk_contacts"):
+		world.install_trunk_contacts(lan_role.is_empty())
 	var spawn := world.get_node("VisitSpawn") as Marker3D
 	var hud := CanvasLayer.new()
 	viewport.add_child(hud)
@@ -348,16 +352,19 @@ func _open(source: PackedScene) -> void:
 		spawn_position=foot
 		var aim:Vector3=site.to_global(preload("res://game/yozgand/bmw_m5_cs.gd").PARK_LOCAL)-foot
 		facing=atan2(-aim.x,-aim.z)
-	if primary and lan_role=="guest":
-		# Stream the real road and collision before querying the guest ground.
-		# Never spawn into a rendering-only facade from a raw X/Z offset.
+	if primary and not lan_role.is_empty():
+		# Same real trunk/road collision streamed on Host and Guest before
+		# either actor is exposed. Retain the existing guest offset and keep
+		# the original host marker unless a real capsule obstruction exists.
 		if world.has_method("set_visit_focus"):world.set_visit_focus(spawn_position)
 		for _i in 2:
 			await get_tree().physics_frame
 			if is_queued_for_deletion() or not is_instance_valid(world):return
 		var probe:=Spawn.new()
 		probe.setup(world)
-		var safe:=probe.outdoor(spawn_position,spawn_position,lan_car_slot)
+		var safe:=spawn_position
+		if lan_role=="guest" or not probe._fits(spawn_position):
+			safe=probe.outdoor(spawn_position,spawn_position,lan_car_slot if lan_role=="guest" else 1)
 		if not safe.is_finite():
 			# Leave the primary mount incomplete, so the title gives its
 			# existing load failure instead of publishing an unsafe actor.

@@ -291,13 +291,16 @@ func height_local(x: float, z: float) -> float:
 func arrival_marker() -> Vector3:
 	return Vector3(-150.0, height_local(-150.0, -18.0) + 0.12, -18.0)
 
-func install_solo_landscape()->void:
+func install_trunk_contacts(include_solo_utilities:=false)->void:
 	if is_instance_valid(solid_landscape):return
 	solid_landscape=preload("res://game/yozgand/solid_landscape.gd").new()
 	solid_landscape.name="NearbyWoodyStems"
 	add_child(solid_landscape)
-	solid_landscape.setup(self)
+	solid_landscape.setup(self,include_solo_utilities)
 	if is_instance_valid(route_context):route_context.install_solo_road_wood()
+
+func install_solo_landscape()->void:
+	install_trunk_contacts(true)
 	preload("res://game/yozgand/props/dry_utility_foothold.gd").install(get_node_or_null("CivicDestinations/water") as Node3D)
 	if is_instance_valid(corridor):solo_route_signs=corridor.get_node_or_null("RouteRoadsideDetails")
 

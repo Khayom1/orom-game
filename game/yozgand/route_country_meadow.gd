@@ -9,33 +9,11 @@ var committed:=0
 var rejected:=0
 
 func _init()->void:
- var st:=SurfaceTool.new();st.begin(Mesh.PRIMITIVE_TRIANGLES)
- var mat:=ShaderMaterial.new();mat.shader=preload("res://assets/yozgand_real/verge_understory.gdshader")
- mat.set_shader_parameter("preserve_verge_distance_fade",false);st.set_material(mat)
- var rng:=RandomNumberGenerator.new();rng.seed=235502
- # Low blades form natural tuft clusters with differing lean, blade lengths,
- # seed tips and gradient at the roots; these are real 3D triangles.
- for k in 26:
-  var dir:=Vector3(sin(k*2.399+rng.randf_range(-.17,.17)),0.,cos(k*2.399+rng.randf_range(-.17,.17))).normalized()
-  var axis:=Vector3(-dir.z,0.,dir.x)
-  var foot:=dir*rng.randf_range(.04,.36)
-  var h:=rng.randf_range(.13,.37);var bend:=rng.randf_range(.05,.24);var w:=rng.randf_range(.012,.032)
-  var middle:=foot+Vector3.UP*h*.67+dir*bend*.33
-  var tip:=foot+Vector3.UP*h+dir*bend
-  var tone:=Color("#54723e").lerp(Color("#b3b577"),rng.randf_range(.0,.91))
-  var base:=tone.darkened(.40);var mid:=tone.darkened(.13)
-  _tri(st,foot-axis*w,foot+axis*w,middle+axis*w*.48,base,base,mid)
-  _tri(st,foot-axis*w,middle+axis*w*.48,middle-axis*w*.48,base,mid,mid)
-  _tri(st,middle-axis*w*.48,middle+axis*w*.48,tip,mid,mid,tone.lightened(.075))
-  if k%6==0:
-   var head:=Color("#c0b181")
-   _tri(st,tip-axis*.022,tip+axis*.022,tip+Vector3.UP*.055,head,head,head.lightened(.15))
- st.index();grass_mesh=st.commit()
-
-func _tri(st:SurfaceTool,a:Vector3,b:Vector3,c:Vector3,ca:Color,cb:Color,cc:Color)->void:
- var n:Vector3=(c-a).cross(b-a).normalized()
- for q in [[a,ca],[b,cb],[c,cc]]:
-  st.set_normal(n);st.set_color(q[1]);st.add_vertex(q[0])
+ # Actual CC0 Poly Haven source leaves, three-dimensional at close range.
+ # Original instance transforms, threshold, collision-free behavior and
+ # shared spatial batches remain. Native mesh LODs select indexed source
+ # simplification then same-source baked silhouettes only at distance.
+ grass_mesh=preload("res://assets/vegetation_photographic/meadow_grass.res")
 
 func _at(route:Node3D,s:float,offset:float)->Vector3:
  var i:=clampi(route.station.bsearch(s)-1,0,route.frames.size()-2)

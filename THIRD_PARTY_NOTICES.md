@@ -205,3 +205,12 @@ colors still belong to OROM. This is not a photograph taken in Panj.
 
 ### Orchard and shrub photograph-derived foliage
 - [Tree Small 02](https://polyhaven.com/a/tree_small_02), Rico Cilliers, [CC0](https://polyhaven.com/license). Branch-spray mesh and leaf diffuse/alpha used to bake transparent photo foliage cards; trunk diffuse crop used for a seam-safe bark strip. Illustrative broadleaf reference, not botanical census. Native low-cost geometry and photo atlas build documented in `tools/foliage_photo/README.md`.
+
+## Clinic transport art (CC BY 4.0)
+
+diSSSlocated, [XYZ_HW_Destruction]UAZ-452-new
+([artist's work](https://sketchfab.com/3d-models/xyz-hw-destructionuaz-452-new-4cbad782fab942b2938d23a063cee4fb)),
+[Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/).
+OROM fits the original model to its service envelope, adapts finishes and
+seating, and creates game-ready distance levels. Licensed source checksum and
+reproduction: `tools/transport/clinic_art/README.md`.

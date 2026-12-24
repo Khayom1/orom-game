@@ -1,0 +1,51 @@
+{
+  "asset": "Grass Medium 01",
+  "creators": {
+    "modeling": "Rico Cilliers",
+    "photography": "Rob Tuytel"
+  },
+  "license": "CC0",
+  "asset_page": "https://polyhaven.com/a/grass_medium_01",
+  "license_page": "https://polyhaven.com/license",
+  "geometry_sources": [
+    "grass_medium_01_small_b_LOD0",
+    "grass_medium_01_tall_a_LOD0",
+    "grass_medium_01_tall_c_LOD0"
+  ],
+  "source_files": {
+    "geometry_gltf": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/grass_medium_01/grass_medium_01_2k.gltf",
+      "md5": "784c287f7828f8e30c4d28ebcbd90f6e",
+      "size": 27110,
+      "sha256": "aed63929a83fb694e6884e3a5c0fdb962ab8cf9153830247c8201a482ff02664"
+    },
+    "geometry_bin": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/grass_medium_01/grass_medium_01.bin",
+      "md5": "e0527a0561c2dae5b7b5c1b478d8c6bf",
+      "size": 1006632,
+      "sha256": "f4587cabdb96a2e96d8be644923dc954a248edfaaa717a0ff224cacb898bee1f"
+    },
+    "diffuse": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/grass_medium_01/grass_medium_01_diff_2k.jpg",
+      "md5": "000814eb2149add70695cf71bfb52c4b",
+      "size": 1166527,
+      "sha256": "f768aa68daf14f37a92dd96621628a5252b169f4d94b4d1cc830d62cd3ac9e68"
+    },
+    "alpha": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/grass_medium_01/grass_medium_01_alpha_2k.png",
+      "md5": "0810166131307c1094d37e73a8490542",
+      "size": 1580653,
+      "sha256": "4af2c3d5ebf167764ad3746f8c925dc4fbe28f0df023656599123cb593b793dd"
+    }
+  },
+  "converted_assets": {
+    "grass_far_portraits.webp": "3df5f9a76dd5abe219bf663030edc7f102620c52b36ff6a294d4a815eceecf06",
+    "meadow_grass.res": "cc0d455aae6f4eee54351e75e2fe666ea3e49ed21618855dd947cc6865da4d64",
+    "grass_medium_01_atlas.webp": "cb2a76857b4b3854e34e0e381816904d06c92d170c6c5c9300bb13f736368c2a",
+    "cut_grass.res": "4982aef880933c09e7479694e475dc306ee54e7c5dc9440fcf0a96c1562d9532",
+    "grass_photo.tres": "781866638f0a71b5a0301a2cfb9b2faa4ad446f37a4f3695bea597b1ed0f903d",
+    "seed_grass.res": "bb92a9e6c967cf5e0ffdc902d28959636f40858af7c4cd70dd33a82f4eb081a7",
+    "verge_grass.res": "f9e84a77f41c0d91da336547fcdaba8a6c0a4203481eb53ae416b66206af0588",
+    "grass_photo.gdshader": "33a9f5f50f3a380227085cae3bbe7ebb5a0511d3f13e3be1f9d4446a228ee90b"
+  }
+}
