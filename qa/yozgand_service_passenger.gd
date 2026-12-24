@@ -97,7 +97,9 @@ func run()->void:
 	check(travelled>35. and peak_error<.15 and v.get_instance_id()==old_id,"same native taxi carried the player continuously, not a destination teleport")
 	var after:Array=[]
 	for car:RigidBody3D in game.session.fleet.cars:after.append(car.get_instance_id())
-	check(after==ids and ids.size()==4 and not controls.vehicle_mode,"2+2 player cars unchanged after ride")
+	# Panj streams in its one optional BMW. The same four original
+	# ownership slots (and an already present fifth) must retain their IDs.
+	check(ids.size()>=4 and after.slice(0,ids.size())==ids and game.session.fleet.original_roster_intact() and not controls.vehicle_mode,"2+2 original player cars unchanged; only an authentic optional BMW may stream in")
 	place(_foot(Vector3(1.61,.07,-.13)));await ticks(12)
 	await tap_icon(&"context")
 	if check(ride.aboard,"same passenger seat is available for the next journey"):

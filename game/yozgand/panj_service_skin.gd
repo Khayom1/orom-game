@@ -1,6 +1,7 @@
 extends RefCounted
 ## Shared visible skin only. Works on an authoritative chassis or inert
 ## multiplayer Node3D, and never creates an AI, RPC, seat or collision object.
+const Cabin:=preload("chassis_seat_constraint.gd")
 const RoadVehicles:=preload("road_vehicle_catalog.gd")
 const Finish:=preload("traffic_surface_finish.gd")
 const Retire:=preload("transit_visual_retire.gd")
@@ -78,15 +79,19 @@ func set_detail(want_near:bool)->bool:
 			var rig:=load("res://game/people/rigs/"+String(resident.art)+"_LOD1.scn") as PackedScene
 			if rig:
 				driver=Seat.new();body.add_child(driver);driver.setup(resident,rig,false)
-				driver.position=Vector3(-.341,.45,-.38) if model=="toyota_corolla_s_2012" else Vector3(-.36,.422,-.43)
-				if spec.has("traffic_profile"):driver.position=RoadVehicles.vector(spec.traffic_profile.driver_base)+Vector3.UP*.46
+				driver.position=Vector3(-.341,.45,.082) if model=="toyota_corolla_s_2012" else Vector3(-.36,.422,.005)
+				if spec.has("traffic_profile"):
+					# Household art is pelvis-centred; the profile stores the
+					# *animation root* for the other, chair-capture skeleton.
+					driver.position=RoadVehicles.vector(spec.traffic_profile.driver_base)+Vector3(0,.46,.46)
+					if model=="daewoo_nexia":driver.position+=Vector3(0,-.045,.06)
 				driver.rotation.y=PI;driver.set_meta(&"actor_id",resident.id);driver.set_process(false)
 		elif not is_instance_valid(driver):
 			driver=Driver.new();driver.name="ServiceDriver";driver.model_index=int(spec.driver_model)
-			driver.position=(Vector3(-.341,.505,.082) if model=="toyota_corolla_s_2012" else Vector3(-.36,.446,.005))+Vector3(0,-.51,-.46)
-			if dedicated:driver.position=Vector3(-.36,.203,-.34)
-			if spec.has("traffic_profile"):driver.position=RoadVehicles.vector(spec.traffic_profile.driver_base)
-			driver.rotation.y=PI
+			var cushion:=Vector3(-.341,.505,.082) if model=="toyota_corolla_s_2012" else Vector3(-.36,.446,.005)
+			if spec.has("traffic_profile"):cushion=RoadVehicles.vector(spec.traffic_profile.driver_base)+Vector3(0,.51,.46)
+			driver.transform=Cabin.frame(model,0,cushion)
+			if dedicated:driver.transform=Transform3D(Basis(Vector3.UP,PI),Vector3(-.36,.203,-.34))
 			driver.set_meta(&"actor_id",spec.driver_id);body.add_child(driver)
 			if driver.ready_for_animation:
 				driver.set_instant_vehicle_pose(true,true)

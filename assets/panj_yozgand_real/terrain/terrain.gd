@@ -162,6 +162,7 @@ func _rebuild() -> void:
 				mat.set_shader_parameter("planted_beds",atlas)
 				mat.set_shader_parameter("ultra_planted",true)
 	mat.set_shader_parameter("settlement_cover",preload("res://game/yozgand/settlement_cover.res"))
+	mat.set_shader_parameter("frontage_walks",preload("res://game/yozgand/frontage_walks.png"))
 	mat.set_shader_parameter("macro_image", MACRO)
 	mat.set_shader_parameter("detail_image", MICRO)
 	mat.set_shader_parameter("dirt_study",preload("res://assets/yozgand_real/materials/packed_ground.webp"))

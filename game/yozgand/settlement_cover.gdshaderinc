@@ -18,3 +18,44 @@ vec3 settlement_soil(vec2 p,vec3 base,float fine,float broad,float pixel){
  base=mix(base,arable,cover.r*.79);base=mix(base,orchard,cover.g*.70);
  return mix(base,yard,cover.b*.44);
 }
+
+
+// R=layout of sealed footways, G=beaten tracks/driveway strips, B=vegetated
+// margins. All geometry is derived offline from the existing map and clipped
+// outside carriageways, authored civic court and house envelopes. No new draw.
+uniform sampler2D frontage_walks:hint_default_black,filter_linear_mipmap,repeat_disable;
+vec3 frontage_finish(vec2 p,vec3 base,float aggregate,float body,vec2 dx,vec2 dy){
+ bool panj=p.x>2000.;
+ vec2 uv=panj?(p-vec2(2476.,5172.))/728.:(p-vec2(-730.,-414.))/1280.;
+ if(min(uv.x,uv.y)<=.001||max(uv.x,uv.y)>=.999)return base;
+ vec2 d=vec2(.5,1.)/(panj?728.:1280.);
+ vec3 cov=textureGrad(frontage_walks,vec2((uv.x+(panj?1.:0.))*.5,uv.y),dx*d,dy*d).rgb;
+ float exposure=max(cov.r,max(cov.g,cov.b));
+ if(exposure<.004)return base;
+ // Local pale grit of a beaten driveway; an open, darker porous verge
+ // rather than a single yellow rectangle joining every roof to the lane.
+ float mixsoil=clamp(.38+.51*aggregate+.26*(body-.5),0.,1.);
+ vec3 weeds=mix(vec3(.235,.285,.127),vec3(.435,.435,.245),mixsoil);
+ vec3 track=mix(vec3(.402,.347,.263),vec3(.617,.560,.432),mixsoil);
+ base=mix(base,weeds,cov.b*clamp(.60+.90*(body-.33),.36,1.));
+ base=mix(base,track,cov.g*.90);
+ if(cov.r>.003){
+  // Staggered rectangular 60x40cm concrete slabs aligned with local blocks.
+  // Metric UVs with a filtered joint: distant walks keep their mean color.
+  vec2 along=panj?vec2(.782,-.623):vec2(.920,-.392);
+  vec2 across=vec2(-along.y,along.x);
+  vec2 q=vec2(dot(p,along)/.60,dot(p,across)/.40);
+  vec2 w=abs(vec2(dot(dx,along)/.60,dot(dx,across)/.40))+
+         abs(vec2(dot(dy,along)/.60,dot(dy,across)/.40));
+  float row=floor(q.y);q.x+=.5*mod(row,2.);
+  vec2 tile=floor(q);vec2 f=fract(q);vec2 dist=min(f,1.-f);
+  vec2 joint=1.-smoothstep(vec2(.007),vec2(.017)+w*.52,dist);
+  float detail=1.-smoothstep(.22,.85,max(w.x,w.y));
+  float mortar=max(joint.x,joint.y)*detail;
+  float variation=fract(sin(dot(mod(tile,256.),vec2(23.13,97.11)))*4375.8)-.5;
+  vec3 slab=mix(vec3(.493,.474,.428),vec3(.671,.648,.573),mixsoil);
+  slab+=vec3((.044*variation-.108*mortar)*detail);
+  base=mix(base,slab,cov.r*.95);
+ }
+ return base;
+}

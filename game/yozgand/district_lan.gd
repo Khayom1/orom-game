@@ -35,6 +35,13 @@ const PORT := 27842
 # v11 accepts only bits 0-1 of car flags. Its peers would drop the whole
 # vehicle snapshot whenever a new driver enabled the headlights.
 const VERSION := "orom-panj-yozgand/12"
+# Same v12 RPC names and baseline field count. Probe the existing optional
+# user-packet side channel; v12 peers ignore an unknown 5-byte feature tag.
+# Only links which reply get the additional seat/rotation arguments.
+const SEAT_MAGIC := 0x3154534f # OST1
+var _seat_wire_host:=false
+var _seat_probe_due:=0
+var _seat_probe_count:=0
 const RTCLink = preload("res://game/yozgand/district_webrtc_room.gd")
 const RoomProtocol = preload("res://game/yozgand/district_room_protocol.gd")
 const CODE_RESUME_PATH := "user://yozgand-panj-room-ticket.cfg"
@@ -143,6 +150,7 @@ func _ready() -> void:
 	_api.allow_object_decoding = false
 	_api.server_relay = false
 	_civic.setup(self,_api)
+	_api.peer_packet.connect(_seat_capability)
 	get_tree().set_multiplayer(_api, get_path())
 	_api.peer_connected.connect(_peer_connected)
 	_api.peer_disconnected.connect(_peer_disconnected)
@@ -313,6 +321,7 @@ func _drop_peer() -> void:
 	_friend=0; _compatible=false; _other_mounted=false; _guest_loading=false; _until=0
 	_checkpoint_seq=-1;_checkpoint_ms=-1;_condition_rx_at=-1;_condition_tx_due=0
 	_rx_time=-1; _rx_seq=-1; _tx_seq=0; _tx_time=0.0; received_snapshots=0
+	_seat_wire_host=false;_seat_probe_due=0;_seat_probe_count=0
 	_car_tx_ms=-1; _car_rx_ms=-1; _car_rx_seq=-1; _last_parked=false; received_car_snapshots=0
 	_goal=Vector3.ZERO; _speed=Vector3.ZERO; _facing=0.0; _flags=0
 	for row:Dictionary in _avatars.values():
@@ -581,14 +590,48 @@ func _process(delta:float) -> void:
 	for slot:int in _avatars:
 		var row:Dictionary=_avatars[slot]
 		if row.seq<0:continue
-		var passenger:=Transform3D(Basis.IDENTITY,Vector3.INF)
-		if (row.flags&16)!=0 and is_instance_valid(_fleet):passenger=_fleet.friend_passenger_anchor(slot)
-		var anchored:=passenger.origin.is_finite()
-		row.actor.global_position=passenger.origin if anchored else row.actor.global_position.lerp(row.goal,alpha)
-		var motion:Vector3=row.velocity if now-row.ms<400 else Vector3.ZERO
-		row.dt=minf(delta,.1)
-		var yaw:float=passenger.basis.get_euler().y if anchored else row.yaw
-		row.visual.call("update_motion",delta,Vector3.ZERO if anchored else motion,bool(row.flags&1),bool(row.flags&2),bool(row.flags&4),yaw,false)
+		_present_avatar(slot,row,alpha,delta,now)
+
+func _present_avatar(slot:int,row:Dictionary,alpha:float,delta:float,now:int)->void:
+	var in_car:bool=(int(row.flags)&8)!=0
+	var code:=int(row.get("seat_code",-1))
+	# A legacy peer can still seat a driver or an owner-authorized passenger.
+	var anchor:=Transform3D(Basis.IDENTITY,Vector3.INF)
+	var car:Node3D=null
+	if in_car and is_instance_valid(_fleet) and "cars" in _fleet:
+		var owner:=code>>2
+		if code>=0:
+			anchor=_fleet.friend_passenger_anchor(slot,owner,code&3)
+		elif (int(row.flags)&16)!=0:
+			owner=local_slot;anchor=_fleet.friend_passenger_anchor(slot)
+		else:
+			owner=slot;anchor=_fleet.friend_passenger_anchor(slot,owner,0)
+		if anchor.origin.is_finite() and owner>=0 and owner<_fleet.cars.size():car=_fleet.cars[owner]
+	var body:Node3D=row.actor
+	var visual:Node3D=row.visual
+	var mounted:=is_instance_valid(car) and anchor.origin.is_finite()
+	var attached:bool=row.get("attached",false)
+	if mounted:
+		if body.get_parent()!=car:
+			body.reparent(car,false)
+			visual.rotation=Vector3.ZERO
+			body.transform=car.global_transform.affine_inverse()*anchor
+			body.reset_physics_interpolation()
+		else:body.transform=car.global_transform.affine_inverse()*anchor
+		row.attached=true
+	else:
+		if attached:
+			body.reparent(_world,false)
+			body.global_transform=Transform3D(Basis.IDENTITY,row.goal)
+			visual.rotation=Vector3(0.,float(row.yaw)+PI,0.)
+			body.reset_physics_interpolation();row.attached=false
+		else:body.global_position=body.global_position.lerp(row.goal,alpha)
+	var motion:Vector3=row.velocity if now-int(row.ms)<400 and not mounted else Vector3.ZERO
+	row.dt=minf(delta,.1)
+	# seat_local_visual_frame already contains the authored +Z art correction.
+	# Avatar.update_motion adds PI internally, therefore -PI requests local zero.
+	visual.call("update_motion",delta,motion,bool(row.flags&1),bool(row.flags&2),bool(row.flags&4),-PI if mounted else float(row.yaw),false)
+
 
 func set_public_handset_reader(reader:Callable)->void:
 	_public_handset_reader=reader
@@ -621,7 +664,7 @@ func _remote_phone_frame(slot:int)->void:
 		cue.position=Vector3(-.008,.043,-.0049);cue.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		prop.add_child(cue);row.shutter=cue
 	var model:Node3D=row.handset
-	var facing:=Basis(Vector3.UP,vis.global_rotation.y-PI)
+	var facing:=vis.global_basis.orthonormalized()*Basis(Vector3.UP,-PI) if bool(row.get("attached",false)) else Basis(Vector3.UP,vis.global_rotation.y-PI)
 	var ease:=smoothstep(.35,1.,float(row.draw))
 	var pocket:=Vector3(.21,.98,-.06);var held:=Vector3(.14,1.40,-.31)
 	var seated:=bool(int(row.flags)&1)
@@ -667,14 +710,23 @@ func _send_state() -> void:
 	var flags:=int(sitting or in_car) | (int(water)<<1) | (int(_actor.is_on_floor() or in_car)<<2) | (int(in_car)<<3) | (int(passenger)<<4)
 	if _public_handset_reader.is_valid():flags|=clampi(int(_public_handset_reader.call()),0,PhonePose.PUBLIC_SHUTTER)<<5
 	_tx_seq+=1
-	if role=="host":_relay_pose(0,_tx_seq,p,facing,v,flags)
+	var seat_code:=-1
+	if in_car and is_instance_valid(_fleet) and "seat_index" in _fleet and int(_fleet.seat_index) in [0,1,2,3]:
+		var owner:=int(_fleet.passenger_owner_slot()) if passenger else local_slot
+		if owner>=0 and owner<=2:seat_code=owner*4+int(_fleet.seat_index)
+	if role=="host":_relay_pose(0,_tx_seq,p,facing,v,flags,seat_code)
 	else:
-		_guest_pose.rpc_id(1,_tx_seq,p,facing,v,flags)
+		if _seat_wire_host:_guest_pose.rpc_id(1,_tx_seq,p,facing,v,flags,seat_code)
+		else:
+			_guest_pose.rpc_id(1,_tx_seq,p,facing,v,flags)
+			if _seat_probe_count<8 and Time.get_ticks_msec()>=_seat_probe_due:
+				_seat_probe_count+=1;_seat_probe_due=Time.get_ticks_msec()+1000
+				_seat_wire_packet(1,1)
 		if not _departing:_guest_checkpoint.rpc_id(1,_tx_seq,Resume.capture(_actor,_fleet))
 	if not car.is_empty(): _send_car(car)
 
 @rpc("any_peer","call_remote","unreliable_ordered",1)
-func _guest_pose(seq:int,p:Vector3,yaw:float,v:Vector3,flags:int)->void:
+func _guest_pose(seq:int,p:Vector3,yaw:float,v:Vector3,flags:int,seat_code:int=-1)->void:
 	var id:=_api.get_remote_sender_id()
 	var slot:=_active_source(id)
 	if slot<1 or not _pose_valid(p,yaw,v,flags):return
@@ -682,33 +734,44 @@ func _guest_pose(seq:int,p:Vector3,yaw:float,v:Vector3,flags:int)->void:
 	var now:=Time.get_ticks_msec()
 	if seq<=int(link.pose_seq) or seq<=0 or (link.pose_ms>=0 and now-link.pose_ms<20):return
 	link.pose_seq=seq;link.pose_ms=now;link.deadline=now+IDLE_MS
-	if (flags&16)!=0 and not bool(_seat_requests.get(slot,{}).get("accepted",false)):flags &= ~25
-	_accept_pose_slot(slot,seq,p,yaw,v,flags)
-	_relay_pose(slot,seq,p,yaw,v,flags)
+	if (flags&8)==0:seat_code=-1
+	elif (flags&16)!=0:
+		var held:Dictionary=_seat_requests.get(slot,{})
+		if bool(held.get("accepted",false)):
+			seat_code=int(held.owner)*4+int(held.seat)
+		else:flags &= ~25;seat_code=-1
+	elif seat_code<0 or seat_code>11 or (seat_code>>2)!=slot:
+		seat_code=slot*4
+	_accept_pose_slot(slot,seq,p,yaw,v,flags,seat_code)
+	_relay_pose(slot,seq,p,yaw,v,flags,seat_code)
 
-func _relay_pose(slot:int,seq:int,p:Vector3,yaw:float,v:Vector3,flags:int)->void:
+func _relay_pose(slot:int,seq:int,p:Vector3,yaw:float,v:Vector3,flags:int,seat_code:int=-1)->void:
 	for id:int in _links:
 		var row:Dictionary=_links[id]
-		if row.state=="live" and row.slot!=slot:_host_pose.rpc_id(id,slot,int(_groups[slot]),seq,p,yaw,v,flags)
+		if row.state!="live" or row.slot==slot:continue
+		if row.get("seat_wire",false):_host_pose.rpc_id(id,slot,int(_groups[slot]),seq,p,yaw,v,flags,seat_code)
+		else:_host_pose.rpc_id(id,slot,int(_groups[slot]),seq,p,yaw,v,flags)
 
 @rpc("authority","call_remote","unreliable_ordered",1)
-func _host_pose(slot:int,epoch:int,seq:int,p:Vector3,yaw:float,v:Vector3,flags:int)->void:
-	if role!="guest" or int(_groups.get(slot,0))!=epoch or not _pose_valid(p,yaw,v,flags):return
+func _host_pose(slot:int,epoch:int,seq:int,p:Vector3,yaw:float,v:Vector3,flags:int,seat_code:int=-1)->void:
+	if role!="guest" or int(_groups.get(slot,0))!=epoch or not _pose_valid(p,yaw,v,flags) or seat_code < -1 or seat_code>11:return
 	_until=Time.get_ticks_msec()+IDLE_MS
-	_accept_pose_slot(slot,seq,p,yaw,v,flags)
+	_accept_pose_slot(slot,seq,p,yaw,v,flags,seat_code)
 
 func _pose_valid(p:Vector3,yaw:float,v:Vector3,flags:int)->bool:
 	if not p.is_finite() or not v.is_finite() or not is_finite(yaw) or not is_instance_valid(_world):return false
 	if absf(p.x)>20000.0 or absf(p.z)>20000.0 or absf(p.y)>4000.0 or v.length_squared()>22500.0 or flags<0 or (flags>>5)>PhonePose.PUBLIC_SHUTTER or ((flags&16)!=0 and (flags&8)==0):return false
 	return not _world.has_method("valid_visit_position") or _world.valid_visit_position(p)
 
-func _accept_pose_slot(slot:int,seq:int,p:Vector3,yaw:float,v:Vector3,flags:int)->void:
+func _accept_pose_slot(slot:int,seq:int,p:Vector3,yaw:float,v:Vector3,flags:int,seat_code:int=-1)->void:
 	if not _avatars.has(slot):return
 	var row:Dictionary=_avatars[slot]
 	if seq<=int(row.seq) or seq<=0:return
 	if row.seq<0:
 		row.actor.global_position=p;row.actor.visible=true
-	if (flags&24)!=(int(row.flags)&24):row.visual.set_instant_vehicle_pose(bool(flags&8),bool(flags&16))
+	if (flags&24)!=(int(row.flags)&24) or seat_code!=int(row.get("seat_code",-1)):
+		row.visual.set_instant_vehicle_pose(bool(flags&8),bool(flags&16) or (seat_code>=0 and (seat_code&3)!=0))
+	row.seat_code=seat_code if (flags&8)!=0 else -1
 	if (flags&2)!=(int(row.flags)&2):row.visual.set_swimming(bool(flags&2))
 	row.goal=p;row.yaw=wrapf(yaw,-PI,PI);row.velocity=v;row.flags=flags;row.seq=seq;row.ms=Time.get_ticks_msec()
 	if row.actor==remote_actor:
@@ -824,30 +887,56 @@ func _send_car(car:Dictionary) -> void:
 	if parked and _last_parked and _car_tx_ms>=0 and now-_car_tx_ms<1000:return
 	_last_parked=parked;_car_tx_ms=now
 	yaw=wrapf(yaw,-PI,PI);rpm=clampf(rpm,0.0,12000.0);load_value=clampf(load_value,0.0,1.0)
-	if role=="host":_relay_car(0,_tx_seq,p,yaw,v,flags,rpm,load_value)
+	var q:Quaternion=car.get("orientation",Quaternion(Vector3.UP,yaw))
+	if not _orientation_valid(q):return
+	if role=="host":_relay_car(0,_tx_seq,p,yaw,v,flags,rpm,load_value,q)
+	elif _seat_wire_host:_guest_car.rpc_id(1,_tx_seq,p,yaw,v,flags,rpm,load_value,q)
 	else:_guest_car.rpc_id(1,_tx_seq,p,yaw,v,flags,rpm,load_value)
 
-func _relay_car(slot:int,seq:int,p:Vector3,yaw:float,v:Vector3,flags:int,rpm:float,load_value:float)->void:
+func _relay_car(slot:int,seq:int,p:Vector3,yaw:float,v:Vector3,flags:int,rpm:float,load_value:float,q:Variant=null)->void:
 	for id:int in _links:
 		var row:Dictionary=_links[id]
-		if row.state=="live" and row.slot!=slot:_host_car.rpc_id(id,slot,int(_groups[slot]),seq,p,yaw,v,flags,rpm,load_value)
+		if row.state!="live" or row.slot==slot:continue
+		if row.get("seat_wire",false) and q!=null:_host_car.rpc_id(id,slot,int(_groups[slot]),seq,p,yaw,v,flags,rpm,load_value,q)
+		else:_host_car.rpc_id(id,slot,int(_groups[slot]),seq,p,yaw,v,flags,rpm,load_value)
 
 @rpc("authority","call_remote","unreliable_ordered",2)
-func _host_car(slot:int,epoch:int,seq:int,p:Vector3,yaw:float,v:Vector3,flags:int,rpm:float,load_value:float)->void:
-	if role=="guest" and int(_groups.get(slot,0))==epoch and _car_valid(p,yaw,v,flags,rpm,load_value):
-		_accept_car_slot(slot,seq,p,yaw,v,flags,rpm,load_value)
+func _host_car(slot:int,epoch:int,seq:int,p:Vector3,yaw:float,v:Vector3,flags:int,rpm:float,load_value:float,q:Variant=null)->void:
+	if role!="guest" or int(_groups.get(slot,0))!=epoch:return
+	if _car_valid(p,yaw,v,flags,rpm,load_value) and _orientation_valid(q):
+		_accept_car_slot(slot,seq,p,yaw,v,flags,rpm,load_value,q)
 
 @rpc("any_peer","call_remote","unreliable_ordered",2)
-func _guest_car(seq:int,p:Vector3,yaw:float,v:Vector3,flags:int,rpm:float,load_value:float)->void:
+func _guest_car(seq:int,p:Vector3,yaw:float,v:Vector3,flags:int,rpm:float,load_value:float,q:Variant=null)->void:
 	var id:=_api.get_remote_sender_id()
 	var slot:=_active_source(id)
-	if slot<1 or not _car_valid(p,yaw,v,flags,rpm,load_value):return
+	if slot<1:return
 	var link:Dictionary=_links[id]
 	var now:=Time.get_ticks_msec()
+	if not _car_valid(p,yaw,v,flags,rpm,load_value) or not _orientation_valid(q):return
 	if seq<=int(link.car_seq) or seq<=0 or (link.car_ms>=0 and now-link.car_ms<20):return
 	link.car_seq=seq;link.car_ms=now
-	_accept_car_slot(slot,seq,p,yaw,v,flags,rpm,load_value)
-	_relay_car(slot,seq,p,yaw,v,flags,rpm,load_value)
+	_accept_car_slot(slot,seq,p,yaw,v,flags,rpm,load_value,q)
+	_relay_car(slot,seq,p,yaw,v,flags,rpm,load_value,q)
+
+func _seat_wire_packet(id:int,kind:int)->void:
+	var data:=PackedByteArray();data.resize(5)
+	data.encode_u32(0,SEAT_MAGIC);data[4]=kind
+	_api.send_bytes(data,id,MultiplayerPeer.TRANSFER_MODE_RELIABLE,0)
+
+func _seat_capability(id:int,data:PackedByteArray)->void:
+	if data.size()!=5 or data.decode_u32(0)!=SEAT_MAGIC:return
+	if role=="host" and data[4]==1 and _active_source(id)>0:
+		var row:Dictionary=_links[id]
+		var now:=Time.get_ticks_msec()
+		if now-int(row.get("seat_offer_at",-1000))<500:return
+		row.seat_wire=true;row.seat_offer_at=now
+		_seat_wire_packet(id,2)
+	elif role=="guest" and id==1 and data[4]==2 and _seat_probe_count>0 and _has_host_link():
+		_seat_wire_host=true
+
+func _orientation_valid(q:Variant)->bool:
+	return q==null or (q is Quaternion and q.is_finite() and absf(q.length_squared()-1.)<=.015)
 
 func _car_valid(p:Vector3,yaw:float,v:Vector3,flags:int,rpm:float,load_value:float)->bool:
 	if not is_instance_valid(_world) or not p.is_finite() or not v.is_finite() or not is_finite(yaw) or not is_finite(rpm) or not is_finite(load_value):return false
@@ -855,9 +944,11 @@ func _car_valid(p:Vector3,yaw:float,v:Vector3,flags:int,rpm:float,load_value:flo
 	if absf(p.x)>20000.0 or absf(p.z)>20000.0 or absf(p.y)>4000.0:return false
 	return not _world.has_method("valid_visit_position") or _world.valid_visit_position(p)
 
-func _accept_car_slot(slot:int,seq:int,p:Vector3,yaw:float,v:Vector3,flags:int,rpm:float,load_value:float)->void:
+func _accept_car_slot(slot:int,seq:int,p:Vector3,yaw:float,v:Vector3,flags:int,rpm:float,load_value:float,q:Variant=null)->void:
 	if slot==local_slot or seq<=int(_car_seq.get(slot,-1)) or not is_instance_valid(_fleet):return
-	_fleet.apply_peer_car_state({"position":p,"yaw":wrapf(yaw,-PI,PI),"velocity":v,"active":bool(flags&1),"engine":bool(flags&2),"headlights":bool(flags&4),"rpm":rpm,"load":load_value},slot)
+	var state:={"position":p,"yaw":wrapf(yaw,-PI,PI),"velocity":v,"active":bool(flags&1),"engine":bool(flags&2),"headlights":bool(flags&4),"rpm":rpm,"load":load_value}
+	if q!=null:state.orientation=q.normalized()
+	_fleet.apply_peer_car_state(state,slot)
 	_car_seq[slot]=seq;received_car_snapshots+=1
 
 # Phone calls use the existing one-friend connection. The phone never dials a

@@ -162,6 +162,7 @@ void fragment() {
 		}
 	}
 	soil=settlement_soil(ground_m,soil,spread,body,foot);
+ soil=frontage_finish(ground_m,soil,spread,body,dFdx(ground_m),dFdy(ground_m));
 	if (!OUTPUT_IS_SRGB) { soil = pow(soil, vec3(2.2)); }
 	ALBEDO = soil * mix(0.94, 1.06, grain);
 	ROUGHNESS = soil_roughness;

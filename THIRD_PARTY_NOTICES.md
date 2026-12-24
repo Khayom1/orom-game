@@ -191,3 +191,14 @@ paint, materials, cabin texture finish, optics, wheel registration and plates.
 BMW roundel reference: https://commons.wikimedia.org/wiki/File:BMW.svg. BMW
 marks identify the depicted product; no manufacturer endorsement is implied.
 Exact export attribution and integrity hashes are in assets/panj_bmw/BMW-M5-CS.manifest.json.
+
+## Regional daylight vapor study
+
+The cloud forms in `game/yozgand/clear_sky_optics.png` are derived from
+[Kloppenheim 06 (Pure Sky), Poly Haven](https://polyhaven.com/a/kloppenheim_06_puresky)
+under [CC0](https://polyhaven.com/license). The 8192×4096 tonemapped JPEG
+(MD5 `958a8792cecb20d602dab110ebc23e06`) is the input to
+`tools/build_orom_cloud_optics.py`. Only upper-sky extinction, local relief
+and thin veil are retained. The source horizon, solar disk and sunset color
+are discarded; the Tajik landscape, directional light and clouds' in-game
+colors still belong to OROM. This is not a photograph taken in Panj.

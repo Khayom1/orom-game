@@ -14,6 +14,7 @@ var aboard := false
 var interior := false
 var initial_station := -1.0
 var recovering := false
+var _seat_link:=preload("chassis_seat_constraint.gd").new()
 var _staged_ticks := 0
 var _phase := 0 # 0 select spawn, 1 settle chassis, 2 normal, -1 unavailable
 var _saved_first_person := false
@@ -165,7 +166,9 @@ func _board() -> bool:
 	actor.enabled=false
 	actor.avatar.set_first_person(false)
 	aboard=true;interior=false;_look=Vector2.ZERO
-	actor.global_position=car.seat_transform(0).origin
+	actor.avatar.set_instant_vehicle_pose(true)
+	var cushion:Vector3=car.SEAT_FEET[0]
+	_seat_link.attach(actor,car,cushion,Transform3D(Basis(Vector3.UP,PI),cushion+CAR.SEAT_ANIMATION_OFFSET))
 	camera.global_transform=car.camera_transform(false,0)
 	camera.make_current()
 	controls.context_action=&"";controls.context_label=""
@@ -187,7 +190,10 @@ func _exit() -> bool:
 	car.linear_velocity=Vector3.ZERO;car.angular_velocity=Vector3.ZERO
 	car.freeze_mode=RigidBody3D.FREEZE_MODE_STATIC;car.freeze=true
 	car.doors[0].set_open(true,1.6)
+	_seat_link.release(actor)
 	actor.global_position=step;actor.last_safe_position=step;actor.yaw=car.global_rotation.y
+	actor.reset_physics_interpolation()
+	actor.avatar.set_instant_vehicle_pose(false)
 	actor.avatar.set_driving_pose(Vector3.ZERO,Vector3.ZERO,0.0)
 	actor.avatar.position=Vector3.ZERO;actor.sitting=false;actor.first_person=_saved_first_person
 	actor.collision_shape.set_deferred("disabled",false)
@@ -228,13 +234,11 @@ func resume_inputs() -> void:
 	if is_instance_valid(controls):controls.reset_input()
 
 func _run_driver(delta: float) -> void:
-	actor.global_position=car.seat_transform(0).origin
 	actor.yaw=car.global_rotation.y
-	actor.avatar.global_position=actor.global_position+car.global_basis*CAR.SEAT_ANIMATION_OFFSET
 	var grips: Array[Vector3]=car.steering_hand_targets()
 	actor.avatar.set_driving_pose(grips[0],grips[1],1.0,.72,car.steering_hand_bases(),true,car.steering_grip_frame())
 	actor.avatar.set_swimming(false)
-	actor.avatar.update_motion(delta,Vector3.ZERO,true,false,true,actor.yaw,interior)
+	actor.avatar.update_motion(delta,Vector3.ZERO,true,false,true,0.,interior)
 	var at:=car.global_position;var up:=car.global_basis.y.dot(Vector3.UP)
 	var valid:bool=world.valid_visit_position(at)
 	var floor_y:float=world.visit_floor_at(at.x,at.z)

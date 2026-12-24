@@ -6,7 +6,6 @@ const ACTION:=&"solo_shared_taxi_board"
 const HOLD:=&"local_transit_passenger"
 const MASK:=1|2|4|8|16
 const SEAT:=Vector3(.36,.446,.005)
-const VISUAL_OFFSET:=Vector3(0,-.51,-.46)
 const HANDLE:=Vector3(.87,.89,-.16)
 var session:CanvasLayer
 var city:Node
@@ -22,6 +21,7 @@ var _shown:int=0
 var _previous_fp:=false
 var _last_safe:=Vector3.INF
 var _safe_basis:=Basis.IDENTITY
+var _seat_link:=preload("res://game/yozgand/chassis_seat_constraint.gd").new()
 var _boarding_stops:=0
 var _scan:=0.
 var _look:=Vector2.ZERO
@@ -154,6 +154,7 @@ func _board(source:Node)->void:
 	actor.first_person=false;actor.collision_shape.set_deferred("disabled",true)
 	actor.avatar.set_first_person(false);actor.avatar.set_swimming(false)
 	actor.avatar.set_instant_vehicle_pose(true,true)
+	_seat_link.attach(actor,current,SEAT,preload("res://game/yozgand/chassis_seat_constraint.gd").frame("opel_astra_g",1,SEAT))
 	_sync(0.,true)
 	controls.vehicle_mode=true;controls.driver_controls=false;controls.reverse_selected=false
 	controls.reset_input();controls.queue_redraw()
@@ -162,12 +163,10 @@ func _board(source:Node)->void:
 		add_child(camera)
 	_camera_tick(0.);camera.make_current()
 
-func _sync(dt:float,snap:=false)->void:
-	var p:=current.global_transform
-	actor.global_position=p*SEAT;actor.yaw=current.global_rotation.y
-	actor.avatar.global_position=actor.global_position+p.basis*VISUAL_OFFSET
-	if snap:actor.avatar.rotation.y=actor.yaw+PI
-	if actor.avatar.held_pose_update.is_valid():actor.avatar.update_motion(dt,Vector3.ZERO,true,false,true,actor.yaw,inside)
+func _sync(dt:float,_snap:=false)->void:
+	actor.yaw=current.global_rotation.y
+	if actor.avatar.held_pose_update.is_valid():
+		actor.avatar.update_motion(dt,Vector3.ZERO,true,false,true,0.,inside)
 
 func _camera_tick(_dt:float)->void:
 	if not is_instance_valid(camera) or not is_instance_valid(current):return
@@ -230,7 +229,9 @@ func _leave(at:Vector3)->void:
 		if current.has_meta(HOLD):current.remove_meta(HOLD)
 	if is_instance_valid(actor):
 		if is_instance_valid(session) and is_instance_valid(session.handset):session.handset.pocket()
+		_seat_link.release(actor)
 		if at.is_finite():actor.global_position=at;actor.last_safe_position=at
+		actor.reset_physics_interpolation()
 		actor.enabled=true;actor.first_person=_previous_fp
 		if is_instance_valid(actor.avatar):
 			actor.avatar.set_instant_vehicle_pose(false);actor.avatar.set_first_person(_previous_fp);actor.avatar.position=Vector3.ZERO

@@ -3,7 +3,7 @@ extends RefCounted
 ## survival resource or unrelated worker is invented by this timetable.
 const Ownership:=preload("res://game/people/private_car_owners.gd")
 const DRIVERS:=["p015_n03","p031_n01","p016_n01","p018_n02","p037_n02","bahrom","cha_somon","p010_n02","bog_said","p032_n01"]
-const SEATS:=[Vector3(.355,.38,-.40),Vector3(-.385,.40,.62),Vector3(0,.40,.62),Vector3(.385,.40,.62)]
+const SEATS:=[Vector3(.355,.38,.005),Vector3(-.385,.40,.62),Vector3(0,.40,.62),Vector3(.385,.40,.62)]
 const PURPOSES:={"p019_n03":"school","p016_n05":"school","p016_n02":"pharmacy","p019_n01":"seller","bog_rustam":"seller","family_02_n01":"shopping","p021_n02":"shopping","p021_n01":"shopping"}
 const YH=preload("res://world/yozgand/family_sites.json")
 const DH=preload("res://world/dehbaland/house_sites.json")

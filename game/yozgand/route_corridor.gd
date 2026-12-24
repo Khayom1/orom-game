@@ -78,6 +78,7 @@ func setup(route: Dictionary, terrain_sampler: Callable, existing_roads: Array =
 	road_mat.set_shader_parameter("aggregate_tile",shared_aggregate)
 	ground_mat.set_shader_parameter("aggregate_tile",shared_aggregate)
 	ground_mat.set_shader_parameter("settlement_cover",preload("res://game/yozgand/settlement_cover.res"))
+	ground_mat.set_shader_parameter("frontage_walks",preload("res://game/yozgand/frontage_walks.png"))
 	var stone=preload("res://assets/yozgand_real/materials/packed_ground.webp")
 	road_mat.set_shader_parameter("actual_aggregate",stone)
 	road_mat.set_shader_parameter("road_asphalt_detail",preload("res://assets/yozgand_real/materials/road_asphalt_2k.webp"))

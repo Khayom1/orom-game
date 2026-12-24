@@ -81,12 +81,15 @@ vec3 daylight_atmosphere(vec3 ray, bool background_pass) {
 		// independently from the higher-resolution visible sky.
 		float lod=background_pass ? 0.0 : 1.8;
 		vec3 optics=textureLod(regional_cloud_optics,vec2(u,clamp(v,.002,.998)),lod).rgb;
-		vec3 upper=mix(c,cloud_lit.rgb,.71);
-		c=mix(c,upper,optics.b*.27);
-		// Soft dark undersides, bright edges and weaker contrast in aerial haze.
+		// Static upper-hemisphere extinction from a CC0 sky study. The archive
+		// supplies form, not sunset light, photographed ground or a second sun.
+		float atmosphere=smoothstep(.035,.32,y);
 		float silver=(1.-optics.r)*pow(sun_angle,5.);
-		vec3 cumulus=mix(cloud_under.rgb,cloud_lit.rgb,clamp(.12+optics.g*.78+silver*.26,0.,1.));
-		c=mix(c,cumulus,optics.r*(.79+.12*y)*clamp(cloud_strength/.43,0.,1.));
+		c=mix(c,cloud_lit.rgb,optics.b*(.12+.16*atmosphere));
+		float lit=clamp(.045+optics.g*.91+silver*.19,0.,1.);
+		vec3 shadowed=mix(cloud_under.rgb*.81,cloud_under.rgb,.49*(1.-atmosphere));
+		vec3 vapor=mix(shadowed,cloud_lit.rgb,lit);
+		c=mix(c,vapor,optics.r*(.80+.16*atmosphere)*clamp(cloud_strength/.43,0.,1.));
 	} else if (!regional_clouds && y>.06) {
 		vec2 axes=vec2(dot(ray.xz,vec2(.92,-.39)),dot(ray.xz,vec2(.39,.92)));
 		// Smoothstep's weight is exactly zero until the original .08 boundary.

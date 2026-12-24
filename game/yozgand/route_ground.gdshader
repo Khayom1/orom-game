@@ -83,5 +83,6 @@ void fragment(){
   }
  }
  field=settlement_soil(p,field,detail.r,broad.g,px);
+ field=frontage_finish(p,field,detail.r,mid.g,dFdx(p),dFdy(p));
  ALBEDO=work_color(clamp(field,vec3(.1),vec3(.8)));ROUGHNESS=soil_rough;SPECULAR=.12*rock_coverage;
 }

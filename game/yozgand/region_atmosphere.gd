@@ -12,9 +12,12 @@ func apply(env: Environment, colors: ProceduralSkyMaterial, sun: DirectionalLigh
 		_material = ShaderMaterial.new()
 		_material.shader = ATMOSPHERE
 		_material.set_shader_parameter("valley_horizon",VALLEY_HORIZON)
+		# One shared sky study on every production quality profile. In daylight
+		# this replaces the older multi-octave procedural path on default Android.
+		# Cube resolution and update policy remain profile-specific below.
+		_material.set_shader_parameter("regional_cloud_optics",preload("clear_sky_optics.png"))
+		_material.set_shader_parameter("regional_clouds",true)
 		if ultra_daylight:
-			_material.set_shader_parameter("regional_cloud_optics",preload("clear_sky_optics.png"))
-			_material.set_shader_parameter("regional_clouds",true)
 			var path:="res://assets/panj_yozgand_real/terrain/ultra_ridge.res"
 			if ResourceLoader.exists(path):
 				var atlas:=load(path) as Texture2D

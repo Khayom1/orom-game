@@ -81,6 +81,7 @@ var visual:RefCounted
 var _index:=0
 var _slots:Array=[]
 var _look:=Vector2.ZERO
+var _seat_link:=preload("res://game/yozgand/chassis_seat_constraint.gd").new()
 var _facing_snapshot:=0.
 var _first_person:=false
 var _paused:=false
@@ -244,13 +245,18 @@ func release_friend_passenger(ticket:int,rider_slot:int)->void:
 	var held:Dictionary=_friend_passengers.get(rider_slot,{})
 	if ticket>0 and int(held.get("ticket",0))==ticket:_friend_passengers.erase(rider_slot)
 
-func friend_passenger_anchor(rider_slot:int)->Transform3D:
-	var own:=_own_lan_car()
-	var held:Dictionary=_friend_passengers.get(rider_slot,{})
-	if held.is_empty() or own<0 or cars.size()!=FLEET_SLOTS:return Transform3D(Basis.IDENTITY,Vector3.INF)
-	var car:=cars[own]
-	var yaw:=car.global_rotation.y
-	return Transform3D(Basis(Vector3.UP,yaw),car.to_global(_seat_local(car,int(held.seat))+SEATED_VISUAL_OFFSET))
+func friend_passenger_anchor(rider_slot:int,owner_slot:int=-1,seat:int=-1)->Transform3D:
+	# Return the actual DISPLAYED chassis transform, not a later packet target.
+	# With no address, look up the local owner's existing accepted reservation.
+	if owner_slot<0:
+		var held:Dictionary=_friend_passengers.get(rider_slot,{})
+		if held.is_empty():return Transform3D(Basis.IDENTITY,Vector3.INF)
+		owner_slot=_own_lan_car();seat=int(held.seat)
+	if owner_slot<0 or owner_slot>=LAN_DRIVER_SLOTS or seat<0 or seat>3 or cars.size()!=FLEET_SLOTS:return Transform3D(Basis.IDENTITY,Vector3.INF)
+	if owner_slot!=_own_lan_car() and not _peer_cars.get(owner_slot,{}).get("has_target",false):return Transform3D(Basis.IDENTITY,Vector3.INF)
+	var car:=cars[owner_slot]
+	if not is_instance_valid(car) or not car.is_inside_tree():return Transform3D(Basis.IDENTITY,Vector3.INF)
+	return car.global_transform*seat_local_visual_frame(car,seat)
 
 func _clear_join()->void:
 	_join_ticket=0;_join_seat=-1;_join_owner_slot=-1;_join_deadline=0
@@ -581,7 +587,7 @@ func owned_car_state()->Dictionary:
 	var car:=cars[index]
 	var active:=is_driver() and current==car
 	var readback:Dictionary=car.get_vehicle_audio_state() if active else {}
-	return {"position":car.global_position,"yaw":car.global_rotation.y,"velocity":car.linear_velocity if active else Vector3.ZERO,
+	return {"position":car.global_position,"yaw":car.global_rotation.y,"orientation":car.global_basis.orthonormalized().get_rotation_quaternion(),"velocity":car.linear_velocity if active else Vector3.ZERO,
 		"active":active,"headlights":active and _headlights_on(car),"rpm":float(readback.get("rpm",0.)),"load":float(readback.get("load",0.)),"engine":bool(readback.get("engine",false))}
 
 func apply_peer_car_state(value:Dictionary,slot:int)->void:
@@ -593,7 +599,13 @@ func apply_peer_car_state(value:Dictionary,slot:int)->void:
 	if not at.is_finite() or not is_finite(yaw) or not velocity.is_finite() or not land.valid_visit_position(at):return
 	var state:Dictionary=_peer_cars.get(slot,{})
 	_set_headlights(proxy,bool(value.get("active",false)) and bool(value.get("headlights",false)))
-	state.target=Transform3D(Basis(Vector3.UP,yaw),at)
+	var basis:=Basis(Vector3.UP,yaw)
+	if value.has("orientation"):
+		if not value.orientation is Quaternion:return
+		var orientation:Quaternion=value.orientation
+		if not orientation.is_finite() or absf(orientation.length_squared()-1.)>.015:return
+		basis=Basis(orientation.normalized())
+	state.target=Transform3D(basis,at)
 	state.velocity=velocity
 	state.updated=Time.get_ticks_msec()
 	if is_friend_passenger() and _passenger_owner_slot==slot:
@@ -678,6 +690,10 @@ func _seat_local(car:RigidBody3D,seat:int)->Vector3:
 	var points:Array=car.get_meta("district_seat_markers")
 	var marker:Marker3D=points[seat]
 	return car.get_visual_datum_local_m()+marker.position
+
+## Shared with guest rendering: visual root, not pelvis. The art faces +Z.
+func seat_local_visual_frame(car:RigidBody3D,seat:int)->Transform3D:
+	return preload("res://game/yozgand/chassis_seat_constraint.gd").frame(car.model_key,seat,_seat_local(car,seat))
 
 func _side(seat:int)->float:
 	return -1. if seat%2==0 else 1.
@@ -881,6 +897,7 @@ func _board(car:RigidBody3D,seat:int,ticket:=0)->void:
 	actor.avatar.set_first_person(false)
 	actor.avatar.set_swimming(false)
 	actor.avatar.set_instant_vehicle_pose(true,not is_driver())
+	_seat_link.attach(actor,car,_seat_local(car,seat),seat_local_visual_frame(car,seat))
 	_sync_seat(0.,true)
 	controls.vehicle_mode=true;controls.driver_controls=is_driver();controls.reverse_selected=false
 	_context(&"","")
@@ -956,7 +973,9 @@ func _complete_leave(at:Vector3,chosen:int,notify_owner:=true)->void:
 		current.freeze=true;current.set_process(false)
 	if notify_owner and is_friend_passenger() and is_instance_valid(_lan):_lan.release_passenger(_passenger_ticket,_passenger_owner_slot)
 	_passenger_ticket=0;_passenger_owner_slot=-1;_boarding_foot=Vector3.INF;_last_passenger_foot=Vector3.INF
+	_seat_link.release(actor)
 	actor.global_position=at;actor.last_safe_position=at
+	actor.reset_physics_interpolation()
 	actor.yaw=current.global_rotation.y
 	actor.enabled=true;actor.first_person=_first_person
 	actor.avatar.set_instant_vehicle_pose(false)
@@ -972,13 +991,14 @@ func _complete_leave(at:Vector3,chosen:int,notify_owner:=true)->void:
 	if is_instance_valid(car_sound):car_sound.left(_door_point(current,chosen))
 	current=null;seat_index=-1;aboard=false;occupant_changed.emit(false)
 
-func _sync_seat(delta:float,snap:=false)->void:
+func _sync_seat(delta:float,_snap:=false)->void:
 	var forward:Vector3=-current.global_basis.z
-	actor.global_position=current.to_global(_seat_local(current,seat_index))
-	actor.yaw=atan2(-forward.x,-forward.z)
-	actor.avatar.global_position=actor.global_position+current.global_basis*SEATED_VISUAL_OFFSET
-	if snap:actor.avatar.rotation.y=actor.yaw+PI
-	if is_driver() or actor.avatar.held_pose_update.is_valid():actor.avatar.update_motion(delta,Vector3.ZERO,true,false,true,actor.yaw,_interior)
+	if Vector2(forward.x,forward.z).length_squared()>.00001:
+		actor.yaw=atan2(-forward.x,-forward.z)
+	# Azimuth is world-relative for gameplay, but local for the skin. The
+	# socket owns all three axes; animation may articulate bones, not detach.
+	if is_driver() or actor.avatar.held_pose_update.is_valid():
+		actor.avatar.update_motion(delta,Vector3.ZERO,true,false,true,0.,_interior)
 
 func _drive(delta:float)->void:
 	if not is_driver():return
@@ -1013,6 +1033,7 @@ func _update_camera(delta:float)->void:
 	_look.y=clampf(_look.y-look.y*.0022,-.48,.48)
 	var basis:=Basis(Vector3.UP,current.global_rotation.y)
 	if _interior:
+		basis=current.global_basis.orthonormalized()
 		var eye:=CABIN_EYE
 		var pitch:=_look.y
 		if is_driver() and current.model_key=="opel_astra_g":

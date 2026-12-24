@@ -59,9 +59,20 @@ func work():
 	var atmosphere=ATMOS.new();atmosphere.ultra_daylight=true;atmosphere.apply(env,colors,light,0)
 	var m:=env.sky.sky_material as ShaderMaterial
 	var texture:=m.get_shader_parameter("regional_cloud_optics") as Texture2D
-	check(texture!=null and texture.get_size()==Vector2(1536,256) and texture.get_image().has_mipmaps(),"mipmapped linear optical-depth atlas")
+	check(texture!=null and texture.get_size()==Vector2(3072,768) and texture.get_image().has_mipmaps(),"mipmapped linear optical-depth atlas")
 	check(bool(m.get_shader_parameter("regional_clouds")) and bool(m.get_shader_parameter("clear_day")) and env.sky.radiance_size==Sky.RADIANCE_SIZE_256,"visible actual day and 256px reflective sky")
 	atmosphere.apply(env,colors,light,2)
 	check(not bool(m.get_shader_parameter("clear_day")) and float(m.get_shader_parameter("sun_strength"))==0.,"no daylight leak at night")
+	# The stock mobile/non-Ultra route must see the new cloud structure too,
+	# without taking ownership of the Ultra reflection/cubemap budget.
+	var mobile_env:=Environment.new();mobile_env.sky=Sky.new();mobile_env.sky.sky_material=colors
+	var ordinary=ATMOS.new();ordinary.apply(mobile_env,colors,light,0)
+	var mobile_sky:=mobile_env.sky.sky_material as ShaderMaterial
+	check(bool(mobile_sky.get_shader_parameter("regional_clouds")) and mobile_env.sky.radiance_size==Sky.RADIANCE_SIZE_64,"normal mobile day: single sky lookup; unchanged small cube")
+	var skyimg:=texture.get_image()
+	check(skyimg.get_pixel(20,0).r==0. and skyimg.get_pixel(20,0).b==0.,"no source horizon or solar disk")
+	check(skyimg.get_pixel(0,skyimg.get_height()-1)==skyimg.get_pixel(skyimg.get_width()/2,skyimg.get_height()-1),"continuous zenith")
+	var pavement:Texture2D=preload("res://game/yozgand/frontage_walks.png")
+	check(pavement.get_size()==Vector2(2048,1024) and pavement.get_image().has_mipmaps(),"world-space walk atlas and filtered distance")
 	print("DISTRICT_REFLECT_SECTIONS ",ok,"/",ok+failed," engine=",Engine.get_version_info().string)
 	world.queue_free();light.queue_free();await process_frame;await process_frame;quit(1 if failed else 0)

@@ -182,8 +182,7 @@ func _mount(w:Vector2i)->void:
 	driver.set_meta(&"actor_id",Day.BUS_DISPATCHER)
 	driver.set_meta(&"district_job",Day.BUS_DISPATCHER)
 	driver.set_meta(&"market_duty",&"taxi_shift")
-	driver.position=Vector3(-.36,.446,.005)+Vector3(0,-.51,-.46)
-	driver.rotation.y=PI
+	driver.transform=preload("chassis_seat_constraint.gd").frame("opel_astra_g",0,Vector3(-.36,.446,.005))
 	body.add_child(driver)
 	if not driver.ready_for_animation:
 		_release()
