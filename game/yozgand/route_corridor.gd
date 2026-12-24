@@ -37,6 +37,13 @@ var _segment_steps := PackedVector2Array()
 var _segment_length2 := PackedFloat64Array()
 var _query_bins: Dictionary = {}
 var _empty_query := PackedInt32Array()
+# Bounded FIFO; note seen-once cells but do not build anything for isolated
+# terrain-grid queries. A sub-cell nests inside one original 100m query cell.
+const NEAR_CELL:=BIN/4.
+const NEAR_CACHE_LIMIT:=512
+var _near_cache:Dictionary={}
+var _near_keys:Array[Vector2i]=[]
+var _near_cursor:=0
 var roads := {}
 var fields := {}
 var last_focus := Vector3.INF
@@ -251,10 +258,45 @@ func _query_segments(k:Vector2i)->PackedInt32Array:
 	_query_bins[k]=result
 	return result
 
+func _local_segments(p:Vector2)->PackedInt32Array:
+	var k:=Vector2i(floori(p.x/NEAR_CELL),floori(p.y/NEAR_CELL))
+	if _near_cache.has(k):
+		var stored:Variant=_near_cache[k]
+		if stored!=null:return stored
+	else:
+		var initial:=_query_segments(_key(p))
+		if initial.size()<12:return initial
+		if _near_keys.size()<NEAR_CACHE_LIMIT:
+			_near_keys.append(k)
+		else:
+			_near_cache.erase(_near_keys[_near_cursor]);_near_keys[_near_cursor]=k
+			_near_cursor=(_near_cursor+1)%NEAR_CACHE_LIMIT
+		_near_cache[k]=null
+		return initial
+	var base:=_query_segments(_key(p))
+	var center:=(Vector2(k)+Vector2(.5,.5))*NEAR_CELL
+	var distances:=PackedFloat64Array();distances.resize(base.size())
+	var best:=INF
+	for i in base.size():
+		var q:=base[i];var a:=_segment_origins[q];var d:=_segment_steps[q]
+		var t:=clampf((center-a).dot(d)/_segment_length2[q],0.,1.)
+		var ds:=center.distance_squared_to(a+d*t)
+		distances[i]=ds;best=minf(best,ds)
+	# Distance to a finite segment is 1-Lipschitz. Across the cell the best
+	# can get R farther while another segment gets R closer. Thus only
+	# d(center) > best(center) + 2R can be discarded. 5cm is an extra
+	# guard for float32 metres on this 7.2km map. Preserve baseline tie order.
+	var limit:=sqrt(best)+NEAR_CELL*sqrt(2.)+.05
+	var ids:=PackedInt32Array()
+	for i in base.size():
+		if distances[i]<=limit*limit:ids.append(base[i])
+	_near_cache[k]=ids
+	return ids
+
 func nearest(p:Vector2)->Vector3:
 	# x=distance along, y=height, z=absolute lateral distance.
 	var best:=INF;var nearest_q:=-1;var nearest_t:=0.0
-	for q in _query_segments(_key(p)):
+	for q in _local_segments(p):
 		var a:=_segment_origins[q];var d:=_segment_steps[q]
 		var t:=clampf((p-a).dot(d)/_segment_length2[q],0.,1.)
 		var ds:=p.distance_squared_to(a+d*t)

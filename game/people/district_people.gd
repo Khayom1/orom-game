@@ -22,6 +22,8 @@ var street:=preload("res://game/people/street_journeys.gd").new()
 var rows:={}
 var duties:={}
 var landmarks:={}
+var landmark_cells:={}
+const LANDMARK_CELL:=64.
 var walkers:={}
 # Canonical identity leases held by the visible school-to-Panj service.
 var taxi_claims:Dictionary={}
@@ -62,6 +64,7 @@ func setup(s:CanvasLayer,clock:Callable)->void:
 	for h:Dictionary in street.WEST.data.sites:
 		var g:Array=h.gate_xz;var j:Array=h.road_edge_xz
 		landmarks["home_%d"%int(h.address)]=[Vector3(g[0],0,g[1]),Vector3(j[0],0,j[1])]
+	_reindex_landmarks()
 	village_school=preload("res://game/people/village_classroom.gd").new();village_school.name="SharedVillageCatchment";add_child(village_school)
 	speech=Speech.new();speech.name="LocalConversation";add_child(speech);speech.setup(self)
 func _anchors()->void:
@@ -75,7 +78,29 @@ func _anchors()->void:
 		landmarks[key]=[gate,gate+dir*5.4]
 		if tag=="school":
 			classroom=Room.new();classroom.name="PanjClassroom";add_child(classroom);classroom.configure(site,pool)
+	_reindex_landmarks()
 	_panj_seen=true;sites_epoch+=1
+# Only the setup and Panj streaming paths insert anchors. The narrow phase
+# is the original strict horizontal test; these tags are used for membership,
+# not actor order. Do not quantize the player's position or throttle updates.
+func _reindex_landmarks()->void:
+	landmark_cells.clear()
+	for tag:String in landmarks:
+		var p:Vector3=landmarks[tag][0]
+		var k:=Vector2i(floori(p.x/LANDMARK_CELL),floori(p.z/LANDMARK_CELL))
+		if not landmark_cells.has(k):landmark_cells[k]=[]
+		landmark_cells[k].append(tag)
+func _near_landmarks(here:Vector3)->Dictionary:
+	var near:={}
+	const R:=OUT_M+15.
+	for j in range(floori((here.z-R)/LANDMARK_CELL),floori((here.z+R)/LANDMARK_CELL)+1):
+		for i in range(floori((here.x-R)/LANDMARK_CELL),floori((here.x+R)/LANDMARK_CELL)+1):
+			var k:=Vector2i(i,j)
+			if not landmark_cells.has(k):continue
+			for tag:String in landmark_cells[k]:
+				var c:Vector3=landmarks[tag][0]
+				if Vector2(c.x-here.x,c.z-here.z).length_squared()<R*R:near[tag]=true
+	return near
 func foot(p:Vector3,keep_static:bool=true)->Vector3:
 	var k:=Vector2i(roundi(p.x*80.),roundi(p.z*80.))
 	if ground_cache.has(k):return ground_cache[k]
@@ -216,10 +241,7 @@ func _physics_process(dt:float)->void:
 		stamp=minute;cached_epoch=sites_epoch;duties.clear()
 		for p:Dictionary in rows.values():
 			if not home_life.live.has(p.id) and not street.is_house.has(p.id):duties[p.id]=village_school.duty(p,village.plan(p,Calendar.at(p,stamp),stamp),stamp)
-	var available:={};var here:=player.global_position
-	for tag:String in landmarks:
-		var c:Vector3=landmarks[tag][0]
-		if Vector2(c.x-here.x,c.z-here.z).length_squared()<(OUT_M+15.)*(OUT_M+15.):available[tag]=true
+	var here:=player.global_position;var available:=_near_landmarks(here)
 	# A school/shift rider whose first taxi has delivered them remains in
 	# Panj until physically collected. The base timetable cannot put them
 	# outside their village house before they have a ride back.

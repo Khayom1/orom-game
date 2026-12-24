@@ -3,7 +3,7 @@ extends Node
 const WorldContact := preload("res://game/yozgand/world_contact.gd")
 const WIND := preload("res://assets/yozgand_sound/inland_wind.ogg")
 const BIRDS := [preload("res://assets/audio/bird_recorded.ogg"), preload("res://assets/audio/bird_recorded_1.ogg")]
-const WET_PATH := "res://assets/audio/step_water.ogg"
+const WET_PATH := "res://assets/audio/step_water_recorded.res"
 # Optional recorded take: a missing asset must never disable the entire
 # district mixer, footing query and other ambient/contact streams.
 var _wet:AudioStream
