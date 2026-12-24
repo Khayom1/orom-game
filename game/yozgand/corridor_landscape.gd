@@ -18,6 +18,7 @@ const VIEW_MARGIN_DEG:=26.0
 const STATIC_BOUND_PADDING := .12
 var stats:= {}
 var resident_cap:=MAX_RESIDENT
+var shrub_mesh:Mesh
 var spots:= {}
 var range_bins:Array=[]
 var near_mesh:Array[Mesh]=[]
@@ -65,6 +66,7 @@ func setup(corridor:Node3D, additional_recipe:Dictionary={}, shared_lod_source:N
 	var counts:=PackedInt32Array([0,0,0,0,0])
 	if is_instance_valid(shared_lod_source):
 		# Both authored layers use identical high/far art, one copy in VRAM.
+		shrub_mesh=shared_lod_source.shrub_mesh
 		near_mesh.assign(shared_lod_source.near_mesh)
 		far_mesh.assign(shared_lod_source.far_mesh)
 		_ground_material=shared_lod_source._ground_material
@@ -73,7 +75,15 @@ func setup(corridor:Node3D, additional_recipe:Dictionary={}, shared_lod_source:N
 		modeler._make_meshes()
 		# Reuse mature canopy art (existing leaf atlas + palette), not a duplicate resource.
 		near_mesh.append(modeler._near[2]);near_mesh.append(modeler._near[0])
-		far_mesh.append(modeler._far[2]);far_mesh.append(modeler._far[0])
+		# Detached corridor modelers used to silently select the opaque
+		# geometric crown LOD. Use the existing baked orthographic leaf
+		# portraits on this corridor, including the distant stock groves.
+		var silhouette:StandardMaterial3D=modeler._leaf_material.duplicate()
+		silhouette.albedo_texture=preload("res://assets/yozgand_real/ultra_tree_silhouettes.res")
+		silhouette.alpha_scissor_threshold=.28
+		modeler._impostor_material=silhouette
+		far_mesh.append(modeler._impostor(2));far_mesh.append(modeler._impostor(0))
+		shrub_mesh=modeler._near[4]
 		modeler.free()
 		_ground_material=ShaderMaterial.new()
 		_ground_material.shader=preload("res://assets/yozgand_real/verge_understory.gdshader")

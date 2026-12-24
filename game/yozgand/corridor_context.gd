@@ -92,9 +92,13 @@ func setup(data: Dictionary, corridor: Node3D) -> void:
 			_tree_area(row.rings, str(row.id))
 			groves += 1
 	if not fields.is_empty(): _build_mapped_fields(fields)
-	_tree_mesh = _tree()
 	landscape=LANDSCAPE.new();landscape.name="SourceBoundCorridorLandscape"
 	add_child(landscape);landscape.setup(route)
+	# Historical silhouettes used an opaque pointed solid, even at road
+	# distance. Keep all original stems, scale to their old 6.4m height,
+	# but use the same real leaf cards/branch geometry as authored poplars.
+	_tree_mesh=landscape.near_mesh[1]
+	route.set_meadow_shrub(landscape.shrub_mesh)
 	if not route.scenic_verges.is_empty():
 		country_verges=LANDSCAPE.new()
 		country_verges.name="ExtendedCountryRoadVerge"
@@ -228,19 +232,34 @@ func _mount(k: int) -> void:
 	mm.mesh=_tree_mesh
 	mm.use_colors=true
 	mm.instance_count=tree_spots.size()
+	var stock_poses:Array[Transform3D]=[];var stock_colors:Array[Color]=[]
 	for i in mm.instance_count:
 		var p:Vector2=tree_spots[i]
 		var seed:=posmod(roundi(p.x*79.+p.y*91.),31)
-		var s:=.72+float(seed)*.018
+		var s:=(.72+float(seed)*.018)*(6.4/10.1)
 		var basis:=Basis(Vector3.UP,float(seed)*.45).scaled(Vector3(s,s*1.06,s))
-		mm.set_instance_transform(i,Transform3D(basis,Vector3(p.x,_ground_y(p.x,p.y),p.y)))
-		mm.set_instance_color(i,Color(.73+seed*.008,.78+seed*.006,.73+seed*.006))
+		var pose:=Transform3D(basis,Vector3(p.x,_ground_y(p.x,p.y),p.y))
+		var tint:=Color(.73+seed*.008,.78+seed*.006,.73+seed*.006)
+		mm.set_instance_transform(i,pose);mm.set_instance_color(i,tint)
+		stock_poses.append(pose);stock_colors.append(tint)
 	var canopy:=MultiMeshInstance3D.new()
 	canopy.name="HistoricalCanopyStyle"
 	canopy.multimesh=mm
 	canopy.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	canopy.visibility_range_end=355.0
+	canopy.visibility_range_end=100.0
 	parent.add_child(canopy)
+	var far_mesh:=MultiMesh.new()
+	far_mesh.transform_format=MultiMesh.TRANSFORM_3D
+	far_mesh.mesh=landscape.far_mesh[1];far_mesh.use_colors=true
+	far_mesh.instance_count=mm.instance_count
+	for i in mm.instance_count:
+		far_mesh.set_instance_transform(i,stock_poses[i])
+		far_mesh.set_instance_color(i,stock_colors[i])
+	var distant:=MultiMeshInstance3D.new()
+	distant.name="HistoricalLeafPortraits";distant.multimesh=far_mesh
+	distant.visibility_range_begin=100.;distant.visibility_range_end=355.
+	distant.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	parent.add_child(distant)
 
 func _tree_area(rings: Array, id: String) -> void:
 	var region:=PackedVector2Array()
@@ -269,32 +288,3 @@ func _tree_area(rings: Array, id: String) -> void:
 			trees.append(p)
 			added+=1
 			if added>=28:return
-
-func _tree()->Mesh:
-	# One low-poly opaque background silhouette, no live per-tree nodes.
-	var st:=SurfaceTool.new()
-	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var top:=Vector3(0,6.4,0)
-	var low:=Vector3(0,1.65,0)
-	for i in 9:
-		var a:=float(i)*TAU/9.;var b:=float(i+1)*TAU/9.
-		var r:=1.15+.28*sin(float(i*5))
-		var q:=Vector3(cos(a)*r,3.8+.5*sin(float(i*2)),sin(a)*r)
-		var n:=Vector3(cos(b)*(1.15+.28*sin(float((i+1)*5))),3.8+.5*sin(float((i+1)*2)),sin(b)*(1.15+.28*sin(float((i+1)*5))))
-		for p in [top,n,q,low,q,n]:
-			st.set_color(Color("#477143") if p.y>3.0 else Color("#385b36"))
-			st.add_vertex(p)
-	for i in 5:
-		var a:=float(i)*TAU/5.;var b:=float(i+1)*TAU/5.
-		var q:=Vector3(cos(a)*.135,0.,sin(a)*.135);var n:=Vector3(cos(b)*.135,0.,sin(b)*.135)
-		var y:=Vector3.UP*2.7
-		for p in [q,q+y,n,n,q+y,n+y]:
-			st.set_color(Color("#61513b"));st.add_vertex(p)
-	st.generate_normals()
-	var mat:=StandardMaterial3D.new()
-	mat.vertex_color_use_as_albedo=true
-	mat.vertex_color_is_srgb=true
-	mat.cull_mode=BaseMaterial3D.CULL_DISABLED
-	mat.roughness=.98
-	st.set_material(mat)
-	return st.commit()

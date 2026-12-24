@@ -27,3 +27,31 @@ Rebuild the deterministic dataset: `python tools/bake_corridor_relief.py` (numpy
 QA: `qa/yozgand_country_relief_test.gd` compares every complete road ring with an
 unmodified control and checks relief and floor support. Existing
 `qa/yozgand_district_route_test.gd` checks full route center/lane physical support.
+
+## Second visual pass
+The old regional stock grove used a solid pointed diamond, while the detached
+corridor modeler fell back to faceted opaque crowns even in Ultra. This pass
+uses the existing baked orthographic leaf portrait atlas for distant poplars
+and broadleaf trees. Stock grove centers and bounding height remain; their
+near art now shares the detailed branched poplar model and their distant art
+uses the same portrait mesh. Existing detailed stems and art are retained.
+
+8,106 additional meadow candidate poses are baked from map-protected
+station offsets; 6,607 distinct accepted instances were observed in a
+full-route native streaming sweep (5,773 real grass clusters, 834 textured
+leafy shrubs). Dense, irregular low grass groups lie outside the carriageway
+and blend toward raised natural banks; shrub groups never become obstacles.
+Shoulder placement lands on the exact shared road support triangle. Projected
+utility wire paths and post footings have positive buffers. Near detail is
+split into 34 m batches with existing engine visibility rejection, 86 m
+grass range, 152 m shrub range, and no per-instance timers or collisions.
+Both new vegetation meshes are shared (83 triangles per curved grass tuft).
+The same native highway camera increased from 129 draws/172674 primitives to
+137/197476, resolution 1280x720 and scale 1.0, 4x MSAA software Compatibility.
+This is not a phone performance measurement.
+
+Second pass `qa/yozgand_meadow_art_test.gd`: 13218/13218,
+108/108 actual floor support rays, 3172 left/3435 right distinct poses.
+Existing full district route: 1131/1131. Cable envelopes checked for 314
+existing stock stems and 151 authored trees against 447 spans, no overlap.
+Regenerate added meadow manifest with `python tools/bake_country_meadow.py`.

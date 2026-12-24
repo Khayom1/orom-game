@@ -24,7 +24,7 @@ func run()->void:
   for p:Vector2 in bin.trees:
    if area.route_context.landscape.replaces_stock(area.corridor.nearest(p).x):continue
    var seed:=posmod(roundi(p.x*79.+p.y*91.),31)
-   var sz:=.72+float(seed)*.018
+   var sz:=(.72+float(seed)*.018)*(6.4/10.1)
    var pose:=Transform3D(Basis(Vector3.UP,float(seed)*.45).scaled(Vector3(sz,sz*1.06,sz)),Vector3(p.x,area.corridor.base_height(p),p.y))
    var bound:AABB=(pose*area.route_context._tree_mesh.get_aabb()).grow(.33)
    if intersects_wire(bound,line):

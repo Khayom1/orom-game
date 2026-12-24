@@ -5,6 +5,7 @@ extends Node3D
 const ROADSIDE_PROPS = preload("roadside_props.gd")
 const SCENIC_RECIPE=preload("corridor-relief.json")
 const COUNTRY_STONES=preload("route_country_stones.gd")
+const COUNTRY_MEADOW=preload("route_country_meadow.gd")
 const ROAD_SHADER = preload("route_surface.gdshader")
 const POST_SHADER = preload("route_post_reflector.gdshader")
 const GROUND_SHADER = preload("route_ground.gdshader")
@@ -48,6 +49,8 @@ var scenic_verges:Dictionary={}
 var scenic_offsets:Dictionary={}
 var scenic_stones:Dictionary={}
 var _country_stone_mesh:ArrayMesh
+var meadow:RefCounted
+var meadow_cells:Dictionary={}
 var _ready_to_stream := false
 
 func setup(route: Dictionary, terrain_sampler: Callable, existing_roads: Array = [], dem: Dictionary = {}) -> bool:
@@ -170,6 +173,14 @@ func setup(route: Dictionary, terrain_sampler: Callable, existing_roads: Array =
 			for j in range(first,i+2):rect=rect.expand(_xz(frames[j]))
 			cell_bounds.append(rect.grow(13.))
 			first=i+1;start_s=station[i+1]
+	if not scenic_verges.is_empty():
+		meadow=COUNTRY_MEADOW.new()
+		var idx:=0
+		for row:Array in COUNTRY_MEADOW.SOURCE.data.rows:
+			var s:float=row[0]
+			while idx<cell_ranges.size()-1 and s>=station[cell_ranges[idx].y]:idx+=1
+			if not meadow_cells.has(idx):meadow_cells[idx]=[]
+			meadow_cells[idx].append(row)
 	_ready_to_stream=true
 	var roadside: Node3D = ROADSIDE_PROPS.new()
 	roadside.name = "RouteRoadsideDetails"
@@ -177,6 +188,9 @@ func setup(route: Dictionary, terrain_sampler: Callable, existing_roads: Array =
 	if not roadside.setup(self):
 		roadside.queue_free()
 	return true
+
+func set_meadow_shrub(m:Mesh)->void:
+	if meadow!=null:meadow.shrub_mesh=m
 
 func _append(p:Vector3,y:float,s:float)->void:
 	var native:=_native(p.x,p.z)
@@ -403,6 +417,7 @@ func _make_road(idx:int)->MeshInstance3D:
 	if ids.is_empty():return null
 	var mesh:=_piece(_new_mesh(v,n,uv,colors,ids,road_mat),"Road_%03d"%idx)
 	_add_delimiters(mesh,interval)
+	if meadow!=null and meadow_cells.has(idx):meadow.mount(mesh,self,meadow_cells[idx])
 	return mesh
 
 func _post_source()->ArrayMesh:
