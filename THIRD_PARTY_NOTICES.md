@@ -202,3 +202,6 @@ under [CC0](https://polyhaven.com/license). The 8192×4096 tonemapped JPEG
 and thin veil are retained. The source horizon, solar disk and sunset color
 are discarded; the Tajik landscape, directional light and clouds' in-game
 colors still belong to OROM. This is not a photograph taken in Panj.
+
+### Orchard and shrub photograph-derived foliage
+- [Tree Small 02](https://polyhaven.com/a/tree_small_02), Rico Cilliers, [CC0](https://polyhaven.com/license). Branch-spray mesh and leaf diffuse/alpha used to bake transparent photo foliage cards; trunk diffuse crop used for a seam-safe bark strip. Illustrative broadleaf reference, not botanical census. Native low-cost geometry and photo atlas build documented in `tools/foliage_photo/README.md`.

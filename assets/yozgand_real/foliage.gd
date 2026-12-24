@@ -354,7 +354,7 @@ func _sprig(center:Vector3,width:float,height:float,rad:float,tilt:float,k:int,c
 	var uv:=[Vector2(u0,.99),Vector2(u1,.99),Vector2(u1,.01),Vector2(u0,.01)]
 	var n:=(Vector3.UP*.82+side*.35).normalized()
 	for j in [0,2,1,0,3,2]:
-		_v.append(p[j]);_n.append(n);_c.append(col);_uv.append(uv[j]);_detail_uv.append(Vector2(1.,0.))
+		_v.append(p[j]);_n.append(n);_c.append(col);_uv.append(uv[j]);_detail_uv.append(Vector2(1.,2.+float(posmod(int(floor(absf(rad)*2.3)),2)) if k==2 else 0.))
 func _tree(k:int,far:bool)->ArrayMesh:
 	_v.clear();_n.clear();_c.clear();_uv.clear();_detail_uv.clear()
 	var rng:=RandomNumberGenerator.new();rng.seed=88156+712*k
@@ -415,6 +415,51 @@ func _tree(k:int,far:bool)->ArrayMesh:
 					for _f in 2:
 						var p:=tip+dir*.55-Vector3.UP*rng.randf_range(.34,.88)
 						_crown(p,Vector3(.09,.10,.09),Color("#ad7950"),4,2,rng,4.)
+	# Additional real branch volume is authored on top of the unchanged stock
+	# trunk and branch arrays. The detailed, photographed orchard sprays use
+	# the same instanced surface, shadow pass, collision and existing LOD.
+	if not far and k==2:
+		var detail_rng:=RandomNumberGenerator.new();detail_rng.seed=521077
+		var inner:=Vector3(.03,2.93,.12)
+		var origin:=Vector3(.11,1.44,-.05)
+		for j in 12:
+			var az:=TAU*float(j)/12.+detail_rng.randf_range(-.16,.16)
+			var dir:=Vector3(cos(az),0.,sin(az))
+			var level:=float(j%3)
+			var joint:=inner+dir*detail_rng.randf_range(.33,.63)+Vector3.UP*(level-.8)*.25
+			var tip:=inner+dir*detail_rng.randf_range(1.15,1.72)+Vector3.UP*detail_rng.randf_range(-.44,.7)
+			_pole(origin.lerp(joint,.58),joint,.032,.018,bark,4)
+			_pole(joint,tip,.018,.009,bark,4)
+			for q in 3:
+				var spread:=Vector3(cos(az+float(q)*1.7),0.,sin(az+float(q)*1.7))
+				var at:=joint.lerp(tip,.44+float(q)*.22)+spread*.18+Vector3.UP*detail_rng.randf_range(-.16,.22)
+				_sprig(at,detail_rng.randf_range(.55,.90),detail_rng.randf_range(.68,1.04),az+float(q)*1.35,detail_rng.randf_range(-.55,.65),2,Color("#75864e"))
+	if not far and k==4:
+		# Small true geometry blossoms on the existing flowering shrub layer.
+		# Not UI markers or collision volumes. Preserve the original shrub.
+		var flower_rng:=RandomNumberGenerator.new();flower_rng.seed=87004
+		var tag:=PackedVector2Array([Vector2(6.,0.),Vector2(6.,0.),Vector2(6.,0.)])
+		for j in 5:
+			var angle:=TAU*j/5.+flower_rng.randf_range(-.16,.16)
+			var radial:=Vector3(cos(angle),0.,sin(angle))
+			var p:=radial*flower_rng.randf_range(.20,.49)+Vector3.UP*flower_rng.randf_range(.44,.72)
+			var stem:=p-Vector3.UP*.16-radial*.06
+			var side:=radial.cross(Vector3.UP)*.008
+			_tri(stem-side,stem+side,p+side*.4,radial,Color("#76844f"),tag)
+			_tri(stem-side,p+side*.4,p-side*.4,radial,Color("#76844f"),tag)
+			var normal:=(Vector3.UP+radial*.65).normalized()
+			var axis:=normal.cross(radial).normalized()
+			var across:=axis.cross(normal).normalized()
+			for petal in 5:
+				var theta:=TAU*petal/5.+flower_rng.randf_range(-.1,.1)
+				var d:=axis*cos(theta)+across*sin(theta)
+				var w:=normal.cross(d)
+				var tip:=p+d*.045+normal*.009
+				var left:=p+d*.027+w*.017
+				var right:=p+d*.027-w*.017
+				var color:=Color("#e7d9c2").lerp(Color("#d1c4a0"),flower_rng.randf_range(0.,.35))
+				_tri(p,left,tip,normal,color,tag);_tri(p,tip,right,normal,color,tag)
+			_crown(p+normal*.005,Vector3(.013,.011,.013),Color("#ae9045"),5,2,flower_rng,6.)
 	var mesh:=ArrayMesh.new();var arrays:=[];arrays.resize(Mesh.ARRAY_MAX)
 	arrays[Mesh.ARRAY_VERTEX]=_v;arrays[Mesh.ARRAY_NORMAL]=_n;arrays[Mesh.ARRAY_COLOR]=_c;arrays[Mesh.ARRAY_TEX_UV]=_uv
 	if not far:arrays[Mesh.ARRAY_TEX_UV2]=_detail_uv
@@ -461,6 +506,8 @@ func _make_meshes()->void:
 	_near_tree_material=ShaderMaterial.new()
 	_near_tree_material.shader=preload("res://assets/yozgand_real/near_tree_finish.gdshader")
 	_near_tree_material.set_shader_parameter("leaf_atlas",_leaf_material.albedo_texture)
+	_near_tree_material.set_shader_parameter("orchard_photo_sprays",preload("res://assets/yozgand_real/orchard_photo_sprays.png"))
+	_near_tree_material.set_shader_parameter("bark_photo_strip",preload("res://assets/yozgand_real/bark_photo_strip.webp"))
 	_near_herb_material=ShaderMaterial.new()
 	_near_herb_material.shader=preload("res://assets/yozgand_real/verge_understory.gdshader")
 	_near_herb_material.set_shader_parameter("preserve_verge_distance_fade",false)
