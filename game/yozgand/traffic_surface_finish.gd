@@ -19,7 +19,7 @@ const GLASS := {
 static var _weak_finishes:Dictionary={}
 static var _writes:=0
 
-static func apply(mesh:MeshInstance3D,model:String)->void:
+static func apply(mesh:MeshInstance3D,model:String,new_paint:String="")->void:
 	if mesh.mesh==null or not GLASS.has(model):return
 	for i in mesh.mesh.get_surface_count():
 		var src:=mesh.get_active_material(i) as StandardMaterial3D
@@ -34,18 +34,19 @@ static func apply(mesh:MeshInstance3D,model:String)->void:
 		elif name_in_art in GLASS[model]:finish="glass"
 		elif name_in_art=="TrafficExterior" and MAPS.has(model):finish="atlas"
 		if finish=="" or src.has_meta(&"road_surface_finish"):continue
-		var mat:=_surface(src,model,finish)
+		var mat:=_surface(src,model,finish,new_paint if finish=="paint" else "")
 		if mat!=src:mesh.set_surface_override_material(i,mat)
 
-static func _surface(src:StandardMaterial3D,model:String,finish:String)->StandardMaterial3D:
-	var key:=str(src.get_instance_id())+"/"+model+"/"+finish
+static func _surface(src:StandardMaterial3D,model:String,finish:String,new_paint:String="")->StandardMaterial3D:
+	var key:=str(src.get_instance_id())+"/"+model+"/"+finish+"/"+new_paint
 	var weak:WeakRef=_weak_finishes.get(key)
 	if weak!=null:
 		var reused:=weak.get_ref() as StandardMaterial3D
 		if reused!=null:return reused
 	# Respect authored packing. In particular the Niva uses two metallic/
 	# roughness atlases already; it is deliberately excluded.
-	if src.roughness_texture!=null or src.clearcoat_enabled:return src
+	if src.roughness_texture!=null:return src
+	if src.clearcoat_enabled and (finish!="paint" or new_paint.is_empty()):return src
 	var mat:=src.duplicate(false) as StandardMaterial3D
 	if finish=="atlas":
 		var map:=load(String(MAPS[model])) as Texture2D
@@ -57,14 +58,22 @@ static func _surface(src:StandardMaterial3D,model:String,finish:String)->Standar
 		# Native roughness describes the original paint layer. A thin second
 		# specular lobe, not a fake emission or cubemap baked to the vehicle,
 		# catches grazing reflections without turning worn paint into chrome.
+		# Old Lada enamel retains broad, restrained highlights; newer
+		# intact body paint has a second clear lacquer lobe. Avoid chrome
+		# metallic values and eye-searing constant sky reflections.
+		if not new_paint.is_empty() and src.albedo_texture==null:
+			var painted:=Color(new_paint);painted.a=src.albedo_color.a
+			mat.albedo_color=painted
 		mat.clearcoat_enabled=true
-		mat.clearcoat=.20 if model=="vaz_2107" else .45
-		mat.clearcoat_roughness=.32 if model=="vaz_2107" else .22
+		mat.clearcoat=.26 if model=="vaz_2107" else .57
+		mat.clearcoat_roughness=.29 if model=="vaz_2107" else .18
+		mat.roughness=clampf(mat.roughness,.24,.43 if model=="vaz_2107" else .37)
 	else:
 		# Dielectric glazing, not metal. Keep source tint, alpha, transparency
 		# mode and occlusion so driver visibility remains authored at each LOD.
 		mat.metallic=0.
-		mat.roughness=clampf(src.roughness,.12,.22)
+		mat.roughness=clampf(src.roughness,.095,.18)
+		mat.metallic_specular=.5
 	mat.set_meta(&"road_surface_finish",true)
 	_weak_finishes[key]=weakref(mat)
 	_writes+=1

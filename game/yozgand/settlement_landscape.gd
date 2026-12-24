@@ -14,6 +14,7 @@ var realized:=0
 var peak:=0
 var count:=0
 var region_names:Dictionary={}
+var additional_streets:Node3D
 func _cell(p:Vector2)->Vector2i:return Vector2i(floori(p.x/SECTOR),floori(p.y/SECTOR))
 func setup(bank:Node3D,land:Node3D)->void:
  _near=bank._near;_far=bank._far
@@ -29,11 +30,18 @@ func setup(bank:Node3D,land:Node3D)->void:
    if not all.has(key):all[key]=[[],[],[],[],[]];region_names[key]=region.name
    all[key][k].append([tf,color]);count+=1
  _records=all
+ additional_streets=preload("res://game/yozgand/local_street_plants.gd").new()
+ additional_streets.name="LocalStreetVergeDressing"
+ add_child(additional_streets);additional_streets.setup(bank,land,self)
  set_process(false)
+func collect_wood_contacts(index:Node3D)->void:
+ super.collect_wood_contacts(index)
+ if is_instance_valid(additional_streets):additional_streets.collect_wood_contacts(index)
 func _rect_dist(key:Vector2i,p:Vector2)->float:
  var origin:=Vector2(key)*SECTOR;return p.distance_squared_to(p.clamp(origin,origin+Vector2.ONE*SECTOR))
 func update_focus(at:Vector3)->void:
  if not at.is_finite():return
+ if is_instance_valid(additional_streets):additional_streets.update_focus(at)
  var p:=Vector2(at.x,at.z)
  if last_view.is_finite() and p.distance_squared_to(last_view)<36.0:return
  last_view=p;pending.clear()

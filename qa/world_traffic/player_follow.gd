@@ -16,7 +16,7 @@ var rows_meta:Dictionary={}
 func flat(v:Vector3)->Vector3:return Vector3(v.x,0.,v.z)
 func roster()->Array:
 	var r:=[]
-	for n:Node in fleet.cars:r.append(n.get_instance_id())
+	for n:Node in fleet.cars.slice(0,4):r.append(n.get_instance_id())
 	return r
 func visible(p:Vector3)->bool:return regional._visible(p)
 func pedal(slot:int, action:StringName, down:bool)->void:
@@ -176,6 +176,6 @@ func run()->void:
 	check(fault.is_empty() and lead.s-lead0>=72. and station-s0>=52. and peak_turn>=deg_to_rad(16.),"real player car follows same physical trip around a mapped bend")
 	check(looked_off>=12 and reacquired,"turning the camera away and back does not replace the followed car")
 	check(max_gap<65. and min_gap>4.6 and max_dev<4.4 and distance>=52.,"player advances on driveable lane at safe following distance without pushes")
-	check(wheels>25 and supported>=wheels*.94 and roster()==start_ids and start_ids.size()==4 and fleet.current==owned,"native tyres stay supported and all four owner cars keep their identities")
-	check(peak>0 and peak<=({"panj":3,"village":2,"trunk":2}[zone]),"bounded number of local traffic hulls")
+	check(wheels>25 and supported>=wheels*.94 and roster()==start_ids and start_ids.size()==4 and fleet.original_roster_intact() and fleet.current==owned,"native tyres stay supported and all four owner cars keep their identities")
+	check(peak>0 and peak<=({"panj":4,"village":3,"trunk":4}[zone]),"bounded number of local traffic hulls")
 	await finish_qa()

@@ -18,6 +18,10 @@ uniform bool clear_day=false;
 uniform float clock_sky_bridge=0.0;
 // Single, world-fixed angular lookup from a raycast through the historical 60 m DEM.
 // Only inside the measured clear-day ridge tint; no fake geometry or new peaks.
+// Angular, world-fixed clear-day cloud optics; no camera origin, TIME or
+// animation invalidations. The same optical depth drives sky and IBL.
+uniform bool regional_clouds=false;
+uniform sampler2D regional_cloud_optics : filter_linear_mipmap, repeat_enable;
 uniform bool ultra_ridge_relief=false;
 uniform sampler2D ridge_relief : hint_default_black,filter_linear_mipmap,repeat_enable;
 
@@ -68,7 +72,22 @@ vec3 daylight_atmosphere(vec3 ray, bool background_pass) {
 		vec3 land=mix(sky_in_mist.rgb*vec3(.29,.26,.20),sky_in_mist.rgb*vec3(.50,.52,.44),smoothstep(-.45,.06,ray.y));
 		c=mix(c,land,ground);
 	}
-	if (y>.06) {
+	if (regional_clouds && y>.027) {
+		// Avoid implicit azimuth derivatives at the +/-PI texture wrap; they
+		// would pick the coarsest mip and draw a vertical seam.
+		float u=atan(ray.x,-ray.z)/6.2831853+.5;
+		float v=asin(clamp(y,0.,1.))/1.5707963;
+		// Explicit LOD also handles the mip footprint of cubemap capture
+		// independently from the higher-resolution visible sky.
+		float lod=background_pass ? 0.0 : 1.8;
+		vec3 optics=textureLod(regional_cloud_optics,vec2(u,clamp(v,.002,.998)),lod).rgb;
+		vec3 upper=mix(c,cloud_lit.rgb,.71);
+		c=mix(c,upper,optics.b*.27);
+		// Soft dark undersides, bright edges and weaker contrast in aerial haze.
+		float silver=(1.-optics.r)*pow(sun_angle,5.);
+		vec3 cumulus=mix(cloud_under.rgb,cloud_lit.rgb,clamp(.12+optics.g*.78+silver*.26,0.,1.));
+		c=mix(c,cumulus,optics.r*(.79+.12*y)*clamp(cloud_strength/.43,0.,1.));
+	} else if (!regional_clouds && y>.06) {
 		vec2 axes=vec2(dot(ray.xz,vec2(.92,-.39)),dot(ray.xz,vec2(.39,.92)));
 		// Smoothstep's weight is exactly zero until the original .08 boundary.
 		// Avoid both noise fields below it, without changing any cloudy pixel.

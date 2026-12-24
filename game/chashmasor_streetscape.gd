@@ -154,6 +154,13 @@ func _drain(at:Vector2,side:Vector2,span:Vector2)->void:
 	for i in 6:
 		_art.box(p+Vector3(span.x,0.014,span.y)*float(i-2.5)*.069+Vector3.UP*.0138,
 			Vector3(.211,.009,.021),Color("655f52"),"metal",basis)
+	# Rusted cast edge straps and flush fixings remain inside the existing
+	# .225 x .472m grated area. No fresh road obstacles or holes.
+	for k:float in [-1.,1.]:
+		_art.box(p+basis.x*k*.101+Vector3.UP*.016,Vector3(.023,.009,.470),Color("#777667"),"metal",basis)
+		for j:float in [-1.,1.]:
+			var c:=p+basis.x*k*.095+basis.z*j*.208+Vector3.UP*.018
+			_art.rod(c,c+Vector3.UP*.003,.009,Color("#555449"),"metal",6)
 
 func _tactile_rows()->void:
 	# Disabled-access cuts are aligned to the useful civic and market crossings.
@@ -199,22 +206,7 @@ func _bed(where:Vector2,extent:Vector2,yaw:float)->void:
 		_art.panel(at+Vector3.UP*.019,tangent*rng.randf_range(.016,.049),-span*.026,dark,"matte")
 
 func _crop(at:Vector3,rng:RandomNumberGenerator,form:int)->void:
-	var stem:=.19+float(form)*.043
-	var tint:=LEAF.lerp(SAGE,rng.randf_range(.1,.98))
-	for w in 5:
-		var phi:=TAU*float(w)/5.0+float(rng.randf_range(.05,.79))
-		var forward:=Vector3(sin(phi),0,cos(phi))
-		var across:=Vector3(cos(phi),0,-sin(phi))
-		var point:=at+forward*float(rng.randf_range(.13,.245))+Vector3.UP*(stem+rng.randf_range(-.06,.04))
-		var mid:=at.lerp(point,.52)+Vector3.UP*.014
-		var leaf_width:=.027+float(form)*.004
-		_leaf_face(at,mid-across*leaf_width,point,tint)
-		_leaf_face(point,mid+across*leaf_width,at,tint.lightened(.07))
-		if form<2 and w%2==0:
-			_art.panel(point+Vector3.UP*.017,across*.023,Vector3.UP*.021,TERRACOTTA.lerp(COPPER,float(form)*.44))
-
-
-
-func _leaf_face(a:Vector3,b:Vector3,c:Vector3,tint:Color)->void:
-	if (c-a).cross(b-a).y>=0.0:_art.triangle(a,b,c,tint)
-	else:_art.triangle(a,c,b,tint)
+	# Use actual low leafy plants and cultivated flowers inside the existing
+	# road-safe planting contours. Keep original bed footprint and soil floor.
+	var cultivar:int=form if form<2 else -1
+	preload("res://game/yozgand/civic_flower_art.gd").plant(_art,at,rng.randi(),.57+float(form)*.11,cultivar)

@@ -5,7 +5,9 @@ extends RefCounted
 const DAY:=1440
 const FIRST:=342 # 05:42 first village departure
 const LAST:=1197 # last evening town departure
-const MAX_ACTIVE:=2
+const MAX_ACTIVE:=4
+const DENSE_ID_BASE:=1000000000
+const DENSE_DAY_STRIDE:=256
 const MAX_NEAR:=1
 const CADENCE:=57
 const PRESETS:=[
@@ -14,6 +16,11 @@ const PRESETS:=[
 	{"model":"opel_astra_g","tint":"9daba2","role":&"regional_courier","driver_model":4,"driver_id":&"regional_driver","label":"БОР","stripe":"61513d"},
 	{"model":"opel_astra_g","tint":"a69d8f","role":&"regional_civilian","driver_model":0,"driver_id":&"regional_driver","label":"","stripe":"736957"},
 ]
+# Supplemental IDs are private to Solo; original Friends trip IDs and times
+# remain untouched even when crossing midnight or re-entering a streamed road.
+static func trip_day(id:int)->int:
+	return floori(float(id-DENSE_ID_BASE)/DENSE_DAY_STRIDE) if id>500000000 else floori(float(id)/100.)
+static func dense_trip(id:int)->bool:return id>500000000
 static func candidates(minute:float,router:RefCounted,delays:Dictionary={},extra_solo:bool=false)->Array:
 	var out:Array=[]
 	var day:=floori(minute/DAY)
@@ -29,6 +36,16 @@ static func candidates(minute:float,router:RefCounted,delays:Dictionary={},extra
 				# disjoint ID range; never alter the Friends wire timetable.
 				if extra_solo and n%2==0 and depart+28<=day_index*DAY+LAST:
 					_append(out,minute,track,delays,direction,depart+28,day_index*100+64+direction*16+floori(n*.5))
+				if extra_solo:
+					# Keep the original 57/28 minute launches; split their long
+					# gaps into 14–19 second real-time daylight headways.
+					# No extra night departures, no infinite catch-up queue.
+					var gaps:Array=[14,43] if n%2==0 else [19,38]
+					for k in gaps.size():
+						var extra_depart:int=depart+int(gaps[k])
+						if extra_depart>day_index*DAY+LAST:continue
+						var new_id:int=DENSE_ID_BASE+day_index*DENSE_DAY_STRIDE+direction*64+n*2+k
+						_append(out,minute,track,delays,direction,extra_depart,new_id)
 	return out
 
 static func _append(out:Array,minute:float,track:RefCounted,delays:Dictionary,direction:int,depart:int,id:int)->void:

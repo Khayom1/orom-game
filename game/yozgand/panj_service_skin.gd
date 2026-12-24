@@ -63,7 +63,7 @@ func set_detail(want_near:bool)->bool:
 	for mesh:MeshInstance3D in shell.find_children("*","MeshInstance3D",true,false):
 		mesh.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		if not dedicated and not spec.has("traffic_profile"):visual._paint(mesh,"Enamel",str(spec.tint),false)
-		if not dedicated:Finish.apply(mesh,model)
+		if not dedicated:Finish.apply(mesh,model,String(spec.get("road_paint_tint","")) if not spec.has("household_driver") else "")
 		if str(role).begins_with("regional_"):
 			mesh.visibility_range_end=173.
 			mesh.visibility_range_end_margin=9.

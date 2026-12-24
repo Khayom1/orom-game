@@ -8,6 +8,7 @@ const RoadWear = preload("res://game/chashmasor_road_wear.gd")
 const StreetFinish = preload("res://game/chashmasor_streetscape.gd")
 const Grove = preload("res://game/chashmasor_grove.gd")
 const TreeMaker = preload("res://game/chashmasor_tree_mesh.gd")
+const CIVIC_FLOWERS=preload("res://game/yozgand/civic_flower_art.gd")
 const MASK = preload("res://assets/town/chashmasor_paving.png")
 const GRAIN = preload("res://assets/surfaces/dry_river_pebbles.jpg")
 const PALE := Color("e7ddc1")
@@ -412,19 +413,16 @@ func _flowerbox(p:Vector3) -> void:
 	_box(p+Vector3.UP*.378,Vector3(1.23,.084,.86),PALE)
 	_box(p+Vector3.UP*.42,Vector3(1.08,.03,.71),SHADOW)
 	_block(p+Vector3.UP*.21,Vector3(1.22,.42,.86))
-	for i in 9:
-		var flower:=p+Vector3(sin(i*1.63)*.41,.422,cos(i*.83)*.27)
-		for leaf in 4:
-			var angle:=float(i)+leaf*1.571
-			var out:=Vector3(cos(angle),0,sin(angle))
-			var wing:=Vector3(-out.z,0,out.x)*.083
-			var tip:=flower+out*.228+Vector3.UP*(.265+.076*cos(i))
-			var mid:=flower.lerp(tip,.59)+Vector3.UP*.035
-			var green:=Color("46703b") if leaf%2==0 else Color("739449")
-			_art.quad(flower,mid+wing,tip,mid-wing,green)
-			_art.quad(flower,mid-wing,tip,mid+wing,green)
-		var hue:=Color("e18156") if i%3 else Color("e0b55b")
-		_art.rod(flower+Vector3.UP*.203,flower+Vector3.UP*(.288+.092*absf(sin(i*2.68))),.052,hue,"matte",5,.096)
+	# Preserve the same solid limestone box and its exact collider; replace
+	# cylinder-topped placeholder blossoms with hand-modelled folded leaves,
+	# stems, individual petal shapes and seed centers.
+	var seed:=roundi((p.x+52.)*842.+(p.z+74.)*83.)
+	for z in 3:
+		for x in 5:
+			var i:=z*5+x
+			var root:=p+Vector3((x-2)*.205+.023*sin(i*1.64),.435,(z-1)*.22+.021*cos(i*.81))
+			var scale:=.76+.18*sin(i*1.3+seed)
+			CIVIC_FLOWERS.plant(_art,root,seed+i*112,scale,(i+seed)%5)
 
 func _groves(camera_source:Callable) -> void:
 	# Trees frame the schools, central garden, pickup courtyard and houses.

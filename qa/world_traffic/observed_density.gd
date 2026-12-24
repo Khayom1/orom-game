@@ -22,7 +22,7 @@ func run()->void:
  world.set_visit_focus(p);p.y=world.visit_floor_at(p.x,p.z)+.075
  place(p);reg.clock.elapsed=minute-reg.clock.START
  var roster:Array=[]
- for a in game.session.fleet.cars:roster.append(a.get_instance_id())
+ for a in game.session.fleet.cars.slice(0,4):roster.append(a.get_instance_id())
  var all_ids:Dictionary={};var dist:Dictionary={};var prev:Dictionary={};var carframes:=0;var activeframes:=0;var seen_frames:=0;var seen_carframes:=0
  var peak:=0;var peak_view:=0;var peak_motion:=0;var nonempty:=0;var peak_detail:=0
  var overlap:=0;var min_gap:=100000.;var visible_drop:=0;var visible_birth:=0
@@ -63,11 +63,11 @@ func run()->void:
   activeframes+=int(moving>0);carframes+=moving;samples+=1
   seen_carframes+=shown;seen_frames+=int(shown>0);nonempty+=int(not cars.is_empty())
  var after:Array=[]
- for a in game.session.fleet.cars:after.append(a.get_instance_id())
+ for a in game.session.fleet.cars.slice(0,4):after.append(a.get_instance_id())
  var moving_ids:=0;var meters:=0.
  for id in dist:
   meters+=float(dist[id]);moving_ids+=int(dist[id]>2.)
- check(after==roster and roster.size()==4,"four owner cars remain unchanged")
+ check(after==roster and roster.size()==4 and game.session.fleet.original_roster_intact(),"four owner cars unchanged; optional existing Panj BMW may stream naturally")
  check(visible_drop==0 and visible_birth==0,"no nearby observed retirement or camera-visible entry in the window")
  check(overlap==0,"no sampled interpenetration of traffic hull footprints")
  print("DENSITY ",JSON.stringify({"zone":zone,"minute":minute,"frames":samples,"peak_bodies":peak,"peak_moving_near":peak_motion,"peak_moving_in_frustum":peak_view,"body_ids":all_ids.size(),"moving_ids_2m":moving_ids,"peak_high_detail":peak_detail,"moving_car_frames":carframes,"in_frustum_moving_car_frames":seen_carframes,"with_any_moving":activeframes,"any_motion_in_frustum":seen_frames,"aggregate_motion_m":meters,"nearest_pair_m":min_gap if min_gap<100000. else -1.,"hull_overlap_pairframes":overlap,"pops_in":visible_birth,"pops_out":visible_drop,"by_type_count":by_type,"by_type_peak":by_type_peak,"actor_shift_m":p.distance_to(actor.global_position),"passes":checks-failures,"checks":checks}))

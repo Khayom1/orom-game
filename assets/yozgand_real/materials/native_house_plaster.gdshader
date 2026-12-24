@@ -45,8 +45,14 @@ void fragment(){
 		float foot=(1.-smoothstep(.12,.76,h+micro.r*.087))*face*(.84+.16*detail);
 		// Thin dust/capillary shading on mineral paint, rather than an
 		// emitted amber stripe. At night the same surface remains diffuse.
-		ALBEDO *= 1.-foot*(.096+.074*micro.b);
-		AO *= 1.-.121*foot;
+		// Local washed base and worn lime details on the actual exterior
+		// wall only: no interior, window/door or emission edits.
+		float band_top=.56+.11*(micro.r-.5);
+		float rim=face*(1.-smoothstep(.014,.035+fwidth(object_p.y),abs(h-band_top)));
+		float weather=foot*smoothstep(.43,.70,micro.b);
+		float stain=foot*smoothstep(.51,.75,sample_a.a*sample_b.g+.18);
+		ALBEDO *= 1.-foot*(.11+.086*micro.b)-.038*stain+.022*rim;
+		AO *= 1.-.136*foot-.055*weather;
 	}
 	vec2 fine_uv=uv_detail*4.3;
 	float fine_gate=1.-smoothstep(.035,.23,length(fwidth(fine_uv)));

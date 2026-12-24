@@ -33,7 +33,14 @@ void fragment(){
 	float v=1.;
 	ROUGHNESS=.89;
 	SPECULAR=.29;
-	if ((tag>.5 && tag<1.5) || (tag>6.5 && tag<7.5)){
+	if(tag>19.9 && tag<20.4){
+		// New actual raised plaster profiles and wall-mounted exterior fixtures.
+		vec3 stucco=texture(surface_relief,UV*vec2(3.9,2.60)).rgb;
+		float tiny=1.-smoothstep(.026,.24,fp);
+		v=.96+(.20*(stucco.r-.48)+.11*(stucco.g-.5))*tiny;
+		ROUGHNESS=.94;SPECULAR=.22;
+		if(tag>20.1){ROUGHNESS=mix(.42,.79,stucco.g);METALLIC=.14;SPECULAR=.31;}
+	}else if ((tag>.5 && tag<1.5) || (tag>6.5 && tag<7.5)){
 		bool tin=tag>6.5;
 		float a=UV.x*(tin?4.47:4.12);
 		float nx=max(fwidth(a),.004);
@@ -115,6 +122,22 @@ void fragment(){
 			v-=.034*eave*smoothstep(.13,.62,skim.g);
 			ROUGHNESS=max(ROUGHNESS,.89);
 		}
+		// Painted lower wall courses, uneven eroded lime at the toe and
+		// moisture runs below actual apertures. Broader than micro-noise:
+		// visible from a normal road view, still filtered to avoid shimmer.
+		// Existing specially authored paint profiles remain intact.
+		if(UV2.y<=.5 && gable<.5){
+			float tex_band=.61+(.14*(broad.g-.5))+.024*(skim.b-.5);
+			float toe_band=1.-smoothstep(tex_band-.022-max(fwidth(UV.y),.008),tex_band+.024+max(fwidth(UV.y),.008),UV.y);
+			vec3 base_tint=mix(c*.73,vec3(.49,.47,.39),.32);
+			c=mix(c,base_tint,toe_band*.73);
+			float top_edge=(1.-smoothstep(.020,.039+fwidth(UV.y),abs(UV.y-(tex_band+.055))));
+			c=mix(c,c*1.15,top_edge*.36);
+			float worn=smoothstep(.56,.73,.65*broad.g+.35*skim.r);
+			float streaks=smoothstep(.52,.75,rain)*(1.-smoothstep(.20,1.46,UV.y));
+			c=mix(c,vec3(.64,.54,.41),.12*worn*damp+.14*streaks);
+			v+=.045*(skim.r-.5)-.036*streaks;
+		}
 		// Real weathered lime-coat microstructure with the village's own paint.
 		// Use a metric vertical plane, not the mesh's screen-space derivatives.
 		vec3 n_world=mat3(INV_VIEW_MATRIX)*NORMAL;
@@ -170,7 +193,7 @@ void fragment(){
 		}
 		vec3 mat=texture(surface_relief,UV*.84+vec2(stone*.32)).rgb;
 		c*=.963+.068*(stone-.47)+.094*(mat.g-.47)+.073*(mat.r-.5);
-		c=mix(c,c*.79+vec3(.021,.021,.020),mortar*nearf);
+		c=mix(c,c*.75+vec3(.018,.018,.018),mortar*mix(.46,1.,nearf));
 		v=1.+.045*sig(abs(edge.y-.039),.008,f)*nearf;
 		if(panj_architecture_pbr){
 			// The physical shallow bevel darkens the mortar bed and catches sun

@@ -3,6 +3,10 @@ extends RefCounted
 ## fleet, change departures, or send model paths over the network. Both peers
 ## derive the same vehicle from the authoritative trip ID + direction.
 const ROSTER:=preload("res://assets/traffic_fleet/roster.json")
+# Fictional paint catalogue for anonymous commuters. Texture-atlas vehicles
+# retain the exact authored colour; only independent known paint surfaces
+# use this tint. No changes to ownership colours or emergency markings.
+const FRESH_COLOURS:=["b4b1a8","344a65","9aa5a8","594448","757d68","dddcd6","4c5c68","9a8d73","565759","a9afb2","594e47","29444b"]
 const STOCK:=["opel_astra_g","toyota_corolla_s_2012"]
 
 static func spec_for(base:Dictionary,id:int,direction:int,zone:String)->Dictionary:
@@ -21,6 +25,11 @@ static func spec_for(base:Dictionary,id:int,direction:int,zone:String)->Dictiona
 	# state. Rematerializing a trip never changes its body, size, or brakes.
 	var model:String=options[posmod(id+direction*2,options.size())]
 	spec.model=model
+	var dense_id:bool=id>500000000
+	var local_extra:bool=zone!="corridor" and id>=1020000 and id<1040050
+	if dense_id or local_extra:
+		spec.tint=FRESH_COLOURS[posmod(id*7+direction*3,FRESH_COLOURS.size())]
+		spec.road_paint_tint=spec.tint
 	if profiles.has(model):
 		spec.traffic_profile=profiles[model]
 		# These civilian models have no authored courier sign socket.

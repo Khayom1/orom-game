@@ -272,6 +272,26 @@ void fragment(){
 	}else if(loose_road_relief>.003){
 		NORMAL=road_photo_normal(NORMAL,geom_dx,geom_dy,pdx,pdy,road_study,.63*loose_road_relief);
 	}
+	// Only the existing 32cm hard shoulder/coping strip of town roads.
+	// Its real metric UV follows the lane; each cut stone now has a bevel,
+	// mortar and local dust, not the indistinct same asphalt as the road.
+	if(style>.435 && style<.45 && hw<=.18){
+		float course=physical_uv.y/.63;
+		float lip=abs(fract(course+.5)-.5)*.63;
+		float aa=max(.003,min(.052,fwidth(physical_uv.y)));
+		float bed=1.-smoothstep(.009,.017+aa,lip);
+		float chamfer=smoothstep(.009,.024,lip)*(1.-smoothstep(.024,.043+aa,lip));
+		float edge_bevel=smoothstep(hw-.035,hw,abs(x));
+		float stable=1.-smoothstep(.05,.24,dd);
+		vec3 stone=mix(vec3(.57,.54,.46),vec3(.69,.65,.54),coarse.b);
+		stone+=vec3(.105*(grit.r-.50)+.068*cloud);
+		soil=mix(stone,vec3(.385,.367,.316),bed*stable*.86);
+		soil+=vec3(.075*chamfer*stable-.071*edge_bevel);
+		rough=.89+.08*bed;spec=.18;
+		AO=1.-.18*bed*stable;AO_LIGHT_AFFECT=.17;
+		float fold=sign(fract(course+.5)-.5)*chamfer*stable;
+		NORMAL=layered_normal(VERTEX,NORMAL,physical_uv,vec2(0.,fold),.21);
+	}
 	ALBEDO=to_working(clamp(soil,vec3(.025),vec3(.92)));
 	ROUGHNESS=rough;SPECULAR=spec;
 }

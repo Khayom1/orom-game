@@ -57,6 +57,8 @@ var _ultra_frontages := false
 var _panj_architecture := false
 # Shared fitted architectural detail, opted in by the live regional scene and offline West baker.
 var regional_architecture := false
+# Independent near-only visual detail; test can compare exact previous meshes.
+var world_facade_finish := true
 var _fitted_architecture := false
 var _solid := false
 var _phys := PackedVector3Array()
@@ -611,6 +613,8 @@ func _one(row:Dictionary,elevation:Callable,zkey:Vector2i)->bool:
 				var drains:=le>4.5 and not service
 				var outlet:=_eave_assembly(c0,c1,t,n,roofcol,rooftag,trim,service,seed,drains)
 				if drains:_rainpipe(outlet,q0,t,n,trim,seed)
+		if world_facade_finish and le>3.15:
+			_world_facade_course(q0,q1,t,n,base,wall_h,floors,le,wall,seed,i,service,front)
 		var band=mid+Vector3.UP*(wall_h*floors-.14)+n*.065
 		_applied(band,t,n,le,.15,depth,trim)
 		if floors>1:
@@ -645,6 +649,8 @@ func _one(row:Dictionary,elevation:Callable,zkey:Vector2i)->bool:
 					_door(at,t,n,minf((2.1 if seed%3==0 else 1.41) if service else 1.04,le*.62),2.04 if service else 2.14,paint,service)
 					if central_face and central.x==3 and not service:
 						_central_portal(at,t,n,paint,tone)
+					if world_facade_finish and not service and le/bays>2.5:
+						_world_entry_finish(at,t,n,paint,seed)
 					continue
 				if service:
 					if bay%2==0 and le>2.4:
@@ -694,6 +700,9 @@ func _one(row:Dictionary,elevation:Callable,zkey:Vector2i)->bool:
 				var sash=at+Vector3.UP*(sill+.5*wh)
 				var sash_width=minf(ww,le*.54)
 				_window(sash,t,n,sash_width,wh,paint,shutters,not front)
+				if world_facade_finish and (front or (seed+bay+i)%3==0):
+					_world_window_finish(sash,t,n,sash_width,wh,paint,tone,(seed+bay+fl+i)%4)
+
 				if fl==0 and ((gallery_face and bay<=1) or (blue_face and bay<=4)):
 					_ultra_sash_joinery(sash,t,n,sash_width,wh,blue_face,shutters,bay)
 				if central_face and bay%2==0:
@@ -758,6 +767,61 @@ func _one(row:Dictionary,elevation:Callable,zkey:Vector2i)->bool:
 	_stats["storeys_"+str(floors)]+=1
 	_stats["outbuildings" if service else "dwellings"]+=1
 	return true
+
+
+# Shallow mineral cornice/foot course, corner pilasters and distinct joinery
+# are bound to the true wall plane. No new paths, rooms, solid body or door.
+func _world_facade_course(a:Vector3,b:Vector3,t:Vector3,n:Vector3,base:float,story_h:float,floors:int,length:float,tone:Color,seed:int,side:int,service:bool,front:bool)->void:
+	var u:=Vector3.UP
+	var h:=story_h*floors
+	var lime:=tone.lightened(.17 if not service else .09)
+	var shadow:=tone.darkened(.13)
+	var shape:=float((seed+side)%3)
+	var cap:=a.lerp(b,.5)+u*(.14+shape*.018)+n*.026
+	if not front:
+		_applied(cap,t,n,length-.11,.078,.052,shadow,20.0)
+		_applied(cap+u*.059+n*.007,t,n,length-.10,.038,.066,lime,20.0)
+	# Low weatherproof collar and a rail beneath the existing eave. The
+	# maximum .071m reach is less than the original window/door sills.
+	var upper:=a.lerp(b,.5)+u*(h-.29)+n*.039
+	_applied(upper,t,n,length-.10,.10,.062,lime,20.0)
+	_applied(upper-u*.055+n*.012,t,n,length-.10,.032,.072,tone.lightened(.06),20.0)
+	if not service and (front or shape>0.):
+		for sign_:float in [-1.,1.]:
+			var p:=a.lerp(b,.5)+t*sign_*(length*.5-.175)+u*(h*.5)+n*.026
+			var width:=.15+shape*.026
+			_applied(p,t,n,width,h-.66,.052,lime,20.0)
+			_applied(p-u*(h*.5-.36)+n*.011,t,n,width+.070,.11,.072,tone.lightened(.055),20.0)
+			_applied(p+u*(h*.5-.32)+n*.011,t,n,width+.071,.11,.072,lime,20.0)
+	_stats.world_facade_courses+=1
+
+func _world_window_finish(at:Vector3,t:Vector3,n:Vector3,w:float,h:float,paint:Color,tone:Color,variant:int)->void:
+	# Distinct painted mortared head with real bevel edges and weather lip.
+	# Above/below the original frame only; leave the glazing and sill intact.
+	var stone:=tone.lightened(.22)
+	var u:=Vector3.UP
+	var crown:=at+u*(h*.5+.188)+n*.044
+	_applied(crown,t,n,w+.305,.043,.082,stone,20.0)
+	if variant in [0,2]:
+		for sign_:float in [-1.,1.]:
+			_applied(at-u*(h*.5+.171)+t*sign_*w*.31+n*.101,t,n,.081,.10,.061,tone.darkened(.17),20.0)
+	# Powder-coated insect-screen fittings and restrained metal hinge plates;
+	# no duplicate full sash or new glass layer.
+	if variant==1:
+		_applied(at+u*(h*.5+.087)+n*.116,t,n,w+.22,.035,.059,paint.darkened(.12),20.2)
+	_stats.world_window_finishes+=1
+
+func _world_entry_finish(at:Vector3,t:Vector3,n:Vector3,paint:Color,seed:int)->void:
+	# A compact household bell enclosure, cable conduit and a capped meter
+	# plate on the original wall, never on a gate or a playable door prompt.
+	var u:=Vector3.UP
+	var side:=1. if seed%2==0 else -1.
+	var p:=at+t*side*.84+u*1.36+n*.036
+	_applied(p,t,n,.185,.228,.065,Color("#827c6d"),20.2)
+	_applied(p+u*.041+n*.039,t,n,.114,.102,.018,Color("#65777a"),20.2)
+	_applied(p-u*.052+n*.038,t,n,.068,.027,.016,Color("#bdb299"),20.2)
+	_applied(p+u*.34,t,n,.026,.46,.032,paint.darkened(.16),20.2)
+	_stats.world_entry_finishes+=1
 
 # A two-window shade on the sunny, yard side. Keep posts off the walking
 # surface: these hand-cut cantilever brackets bear directly on the wall.
@@ -1226,6 +1290,9 @@ func build(records:Array,elevation:Callable=Callable(),excluded_ids:Array=[],yar
 	_stats.panj_fitted_doors=0
 	_stats.fitted_windows=0
 	_stats.fitted_doors=0
+	_stats.world_facade_courses=0
+	_stats.world_window_finishes=0
+	_stats.world_entry_finishes=0
 	if _ultra_frontages:
 		_stats.ultra_window_panes=0
 		_stats.ultra_seated_thresholds=0

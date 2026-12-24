@@ -12,10 +12,11 @@ const IN_M:=108.
 const OUT_M:=165.
 const FAR_M:=205.
 const DAY:=1440.
-const VILLAGE_DAY_CAP:=2
-const PANJ_DAY_CAP:=3
+const VILLAGE_DAY_CAP:=3
+const PANJ_DAY_CAP:=4
 const SECOND_ID_DELTA:=10003
-const SECOND_MIN_M:=650.
+const SECOND_MIN_M:=420.
+const FOUR_CAR_MIN_M:=1100.
 var visit:CanvasLayer
 var world:Node3D
 var clock:RefCounted
@@ -66,10 +67,12 @@ func _advance_registry()->void:
   # Different driver, same road and same trip period. Half-cycle offset
   # gives real headway without accumulating virtual cars or duplicating rails.
   if track.limit_m>=SECOND_MIN_M:
-   var extra:=id+SECOND_ID_DELTA
    var period:float=track.seconds+(0. if track.loop else 30.+float(id%23))
-   registry[extra]=item;_commuter_ids.append(extra)
-   _timeline[extra]={"anchor":0.,"s":phase+.5*period*track.cruise}
+   var fractions:Array=[.5,.25,.75] if track.limit_m>=FOUR_CAR_MIN_M else [.5]
+   for j in fractions.size():
+    var extra:=id+SECOND_ID_DELTA*(j+1)
+    registry[extra]=item;_commuter_ids.append(extra)
+    _timeline[extra]={"anchor":0.,"s":phase+float(fractions[j])*period*track.cruise}
  # Both directions use their actual mapped street. No new active-car budget.
  for leg:Dictionary in Owners.entries(_build,row):
   var journey:=Track.new();journey.setup(world,leg)
@@ -113,8 +116,10 @@ func _release(id:int)->void:
  else:
   _timeline[id].anchor=now();_timeline[id].s=car.s
  # A sibling driving this very strip still uses its sampled heights.
- var primary:int=registry[id].primary
- if not live.has(primary+SECOND_ID_DELTA if id==primary else primary):t.heights.clear()
+ var keep:=false
+ for other:int in live:
+  if other!=id and registry[other].track==t:keep=true;break
+ if not keep:t.heights.clear()
  car.release();live.erase(id)
 func _physics_process(dt:float)->void:
  if not is_instance_valid(visit) or not visit.active() or visit._app_paused or not visit._app_focused or visit.visit_controls.menu_open:return
@@ -148,6 +153,7 @@ func _refresh()->void:
   # New slots are daylight admissions only: no nearby driver is culled when
   # the day ends. Narrow lanes retain the same spacing and hull guards.
   var limit:=1 if night else (PANJ_DAY_CAP if item.zone=="panj" else VILLAGE_DAY_CAP)
+  if not night and t.limit_m<180.:limit=mini(limit,2)
   if live.size()>=limit:continue
   if night and (id!=int(item.primary) or posmod(id,3)!=0):continue
   if item.has("owner") and live.has(id-1 if item.returning else id+1):continue

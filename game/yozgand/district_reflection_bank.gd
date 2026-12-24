@@ -1,24 +1,33 @@
 extends Node3D
-## Local physical reflections for polished materials at the two inhabited
-## road hubs, not screen-space copies or geometry behind the player hidden
-## from the main camera. Only one stationary engine probe is resident.
-## Open roads retain the high resolution regional radiance cubemap.
+## Local reflections from actual stationary geometry at the inhabited hubs,
+## Dehbaland and the open corridor; not a copy of the camera view.
+## Only one stationary engine probe is resident.
+## At driving speed use directional regional radiance everywhere; at a slower
+## roadside pace a fixed section samples nearby real terrain, trees and electricity poles.
 ## Culling mask contains only the authored scenery; moving people, wheels,
 ## held phone, traffic and particles never leave ghosts in a captured cube.
-const STATIC_CAPTURE_MASK := 1<<16 # 17/18/19 are local character/phone bits.
-const WARM_M := 125.0
-const RELEASE_M := 160.0
+const STATIC_CAPTURE_MASK := 1<<16 # Secondary visibility bit; normal main-camera layer 1 is preserved.
+const WARM_M := 57.0
+const RELEASE_M := 71.0
 const CAPTURE_RANGE_M := 115.0
 const SCAN_BUDGET := 96
 const VILLAGE_ROOTS := ["RoadsFieldsAndRills","ExteriorOnlyBuildings","CivicDestinations","TwentyEnterableFamilyHomes","OrchardsCourtyardsAndTreeLines","WesternNeighborhood","NeighborhoodShadeAndPlanting","YozgandStreetCourts"]
 const PANJ_ROOTS := ["PanjCivicArrival/PanjPublicRealm","PanjCivicArrival/CivicPad","PanjMappedQuarter","NeighborhoodShadeAndPlanting","MappedRoadsideContext"]
+const ROUTE_ROOTS := ["YozgandToPanjRealRoad","MappedRoadsideContext","DocumentedWaterPoints"]
+const HILL_ROOTS := ["DehbalandHouseholds","WesternNeighborhood","NeighborhoodShadeAndPlanting","RoadsFieldsAndRills","OrchardsCourtyardsAndTreeLines"]
+const HILL_SITES := preload("res://world/dehbaland/house_sites.json")
+const ROUTE_DWELL_FRAMES := 60
+const ROUTE_DWELL_M := 9.
+var _dwell_from := -1
+var _dwell_pos := Vector3.INF
+var _freeway_ready := false
 var land:Node3D
 var probe:ReflectionProbe
 var _region := ""
 var _period := -1
 var _wet_class:=0
 var _centre := Vector3.INF
-var _pending:Array[Node] = []
+var _pending:Array[WeakRef] = []
 var _tagged:Array[WeakRef] = []
 var captures := 0
 var tagged_count := 0
@@ -43,7 +52,41 @@ func _candidate(at:Vector3)->Dictionary:
 		var centre:=site.to_global(Vector3(29.25,1.65,-86.2))
 		if _horizontal_squared(at,centre)<=WARM_M*WARM_M and (best.is_empty() or _horizontal_squared(at,centre)<_horizontal_squared(at,best.at)):
 			best={"zone":"panj","at":centre,"roots":PANJ_ROOTS,"size":Vector3(100.,22.,92.),"yaw":site.global_rotation.y}
-	return best
+	if not best.is_empty():return best
+	# Actual front-road positions recorded by the six house assets. Pick the
+	# road, not the centre of a private house or a terrain bounding box.
+	var hills:=land.get_node_or_null("DehbalandHouseholds")
+	if is_instance_valid(hills):
+		var nearest_d:=INF
+		var waiting_for_house:=false
+		for row:Dictionary in HILL_SITES.data.sites:
+			var edge:Array=row.road_edge_xz
+			var ds:=Vector2(at.x,at.z).distance_squared_to(Vector2(edge[0],edge[1]))
+			if ds<53.*53. and ds<nearest_d:
+				# Assets stream asynchronously: a cubemap is immutable once
+				# captured. Never capture an as-yet empty property.
+				if not hills.active.has(int(row.address)):
+					waiting_for_house=true
+					continue
+				nearest_d=ds
+				best={"zone":"dehbaland","at":Vector3(edge[0],land.height_local(edge[0],edge[1])+1.65,edge[1]),"roots":HILL_ROOTS,"size":Vector3(120.,30.,120.),"yaw":0.}
+		if best.is_empty() and waiting_for_house:return {}
+	if not best.is_empty() or not _freeway_ready:return best
+	var road:=land.get_node_or_null("YozgandToPanjRealRoad")
+	if not is_instance_valid(road):return {}
+	var trace:Vector3=road.nearest(Vector2(at.x,at.z))
+	if not trace.is_finite() or trace.z>36. or absf(at.y-trace.y)>13.:return {}
+	# Quantization anchors the capture in world space, not to the driver's
+	# camera, and preserves the profile height of the actual road.
+	var station:=clampf(snappedf(trace.x,64.),0.,road.length_m)
+	var anchor:Vector3=road.point_at(station)
+	return {"zone":"road","at":anchor+Vector3.UP*2.2,"roots":ROUTE_ROOTS,"size":Vector3(142.,34.,142.),"yaw":0.}
+
+func _update_road_dwell(at:Vector3,frame:int)->void:
+	if _dwell_from<0 or _horizontal_squared(at,_dwell_pos)>ROUTE_DWELL_M*ROUTE_DWELL_M:
+		_dwell_pos=at;_dwell_from=frame;_freeway_ready=false
+	else:
+		_freeway_ready=frame-_dwell_from>=ROUTE_DWELL_FRAMES
 
 func tick(at:Vector3,period:int,wetness:=0.0)->void:
 	if not at.is_finite() or not is_instance_valid(land):return
@@ -59,7 +102,9 @@ func tick(at:Vector3,period:int,wetness:=0.0)->void:
 	if not _region.is_empty() and (period!=_period or wet!=_wet_class or _horizontal_squared(at,_centre)>RELEASE_M*RELEASE_M):clear()
 	_wet_class=wet
 	if _region.is_empty():
-		if Engine.get_physics_frames()<_retry_frame:return
+		var frame:=Engine.get_physics_frames()
+		if frame<_retry_frame:return
+		_update_road_dwell(at,frame)
 		var rec:=_candidate(at)
 		if rec.is_empty():_retry_frame=Engine.get_physics_frames()+30;return
 		_region=rec.zone;_period=period;_centre=rec.at
@@ -68,15 +113,18 @@ func tick(at:Vector3,period:int,wetness:=0.0)->void:
 		_capture_size=rec.size;_capture_yaw=rec.yaw
 		for path:String in rec.roots:
 			var top:=land.get_node_or_null(path)
-			if is_instance_valid(top):_pending.append(top)
+			if is_instance_valid(top):_pending.append(weakref(top))
 		if _pending.is_empty():clear();_retry_frame=Engine.get_physics_frames()+60;return
 		for n:Node in get_viewport().get_children():
 			if n is DirectionalLight3D:_tag_light(n)
 	if is_instance_valid(probe):return
 	for i in mini(SCAN_BUDGET,_pending.size()):
-		var item:Node=_pending.pop_back()
-		if not is_instance_valid(item):continue
-		_pending.append_array(item.get_children())
+		var item:=(_pending.pop_back() as WeakRef).get_ref() as Node
+		if not is_instance_valid(item) or item.is_queued_for_deletion():continue
+		if item is CharacterBody3D or item is RigidBody3D or item is AnimatableBody3D or item is GPUParticles3D or item is CPUParticles3D:continue
+		# Collision support, anchors and UI cannot contribute reflected pixels.
+		if item is CollisionShape3D or item is Area3D or item is Control:continue
+		for child:Node in item.get_children():_pending.append(weakref(child))
 		if item is Light3D:
 			if _horizontal_squared(item.global_position,_centre)<CAPTURE_RANGE_M*CAPTURE_RANGE_M:_tag_light(item)
 			continue
@@ -101,7 +149,7 @@ func tick(at:Vector3,period:int,wetness:=0.0)->void:
 	probe.position=to_local(_centre)
 	probe.rotation.y=_capture_yaw
 	probe.size=_capture_size
-	probe.blend_distance=8.
+	probe.blend_distance=15. if _region=="road" or _region=="dehbaland" else 8.
 	probe.box_projection=true
 	probe.max_distance=CAPTURE_RANGE_M
 	probe.enable_shadows=true

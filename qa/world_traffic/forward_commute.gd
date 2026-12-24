@@ -29,6 +29,8 @@ func run()->void:
   if reg.route.ready and local.routes_ready():break
   await physics_frame
  var tr=reg.route.outbound
+ for arg in OS.get_cmdline_user_args():
+  if arg.begins_with("--minute="):reg.clock.elapsed=float(arg.trim_prefix("--minute="))-reg.clock.START
  var stamp:float=reg.clock.START+reg.clock.elapsed
  node_added.connect(skin_added)
  var view:=world.get_viewport().get_camera_3d()
@@ -68,7 +70,7 @@ func run()->void:
   peak=maxi(peak,reg.live.size());high=maxi(high,n)
   if frames%640==0:print("ROAD_SLICE ",roundi(s)," ",seen.keys()," ",physical.keys())
  Engine.time_scale=1.
- check(peak<=2 and high<=1,"unchanged corridor body and shared near-model budgets")
+ check(peak<=4 and high<=1,"bounded expanded corridor bodies and one shared detailed rig")
  var control:=OS.get_cmdline_user_args().has("--stock")
  if not control:
   check(bad_births==0 and not births.is_empty(),"no camera-visible creation within the rendered envelope, sampled at exact skin mount")

@@ -92,9 +92,9 @@ func _refresh()->void:
 	if today!=_day:
 		_day=today
 		for k:int in _delays.keys():
-			if k<(today-1)*100:_delays.erase(k)
+			if Times.trip_day(k)<today-1:_delays.erase(k)
 		for k:int in _done.keys():
-			if k<(today-1)*100:_done.erase(k)
+			if Times.trip_day(k)<today-1:_done.erase(k)
 	var p:Vector3=visit.visitor.global_position
 	for id:int in live.keys():
 		var car:RefCounted=live[id];var at:Vector3=car.body.global_position
@@ -107,7 +107,13 @@ func _refresh()->void:
 		if d>Vision.FORWARD_OUT*Vision.FORWARD_OUT or d>OUT_M*OUT_M and not observed and not warm:
 			_drop(id,car.hold_time>0.);continue
 	refresh_visual_tier()
-	if live.size()>=Times.MAX_ACTIVE:return
+	# Sparse terminal/late-night roads retain the original cap. The open
+	# two-lane highway has a four-body bubble, not a global NPC flood.
+	var close_route:Vector3=world.corridor.nearest(Vector2(p.x,p.z))
+	var day_minute:=fposmod(_now,Times.DAY)
+	var cap:=Times.MAX_ACTIVE
+	if not close_route.is_finite() or close_route.x<150. or close_route.x>world.corridor.length_m-130. or day_minute<330. or day_minute>1250.:cap=2
+	if live.size()>=cap:return
 	var options:Array=[]
 	var rows:=Times.candidates(_now,route,_delays,true)
 	last_rows=rows.size()
@@ -119,10 +125,9 @@ func _refresh()->void:
 		if d>Vision.FORWARD_IN*Vision.FORWARD_IN:continue
 		# Supplementary trips must not materialize close behind the player or
 		# bunch with a delayed highway/town car, even when both are off camera.
-		if posmod(id,100)>=64:
+		var local:=get_node_or_null("LocalRoadTraffic")
+		if Times.dense_trip(id) or posmod(id,100)>=64:
 			if d<27.*27.:continue
-			var local:=get_node_or_null("LocalRoadTraffic")
-			if is_instance_valid(local) and not local._space_between(at):continue
 		# Entirely off-camera activation, even a phone camera, not a fade in
 		# at a visible bend or beside a new player.
 		var preset:=RoadVehicles.spec_for(Times.PRESETS[row.style],id,row.direction,"corridor")
@@ -132,6 +137,9 @@ func _refresh()->void:
 		# A driver looking straight ahead must not have to turn away to meet
 		# oncoming traffic. Prime the same scheduled body beyond its draw range.
 		if d>IN_M*IN_M and not Vision.beyond_visible_ahead(visit,world,at):continue
+		# Use actual hull centre (including wide minibus turnout), and
+		# admit only in the same conservative gap used by the local routes.
+		if is_instance_valid(local) and not local._space_between(at):continue
 		if _visible(at,preset.get("traffic_profile",{})):rejected_visibility+=1;continue
 		options.append([d,row,tr,preset])
 	options.sort_custom(func(a,b):return a[0]<b[0])
