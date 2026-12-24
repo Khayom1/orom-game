@@ -70,14 +70,53 @@ func init_stage(row: Dictionary, catalog: RefCounted, condition: RefCounted, ini
  name = id
  return true
 
+# Unmounted stage/physics fixtures retain their signed-pedal interface.
+# The actual local driver explicitly selects a range and boards in Park.
+var driver_selector_active:=false
+var driver_range:=0 # 0=P, 1=D, 2=N, -1=R; neutral maps to 0 internally.
+var ignition_requested:=true
+var _auto_hold:=false
+
+func begin_driver_range()->void:
+ driver_selector_active=true
+ driver_range=0
+ ignition_requested=true
+ _auto_hold=true
+ request_control(0.,1.,0.,true,0.)
+
+func _selector_stationary()->bool:
+ return Vector2(linear_velocity.x,linear_velocity.z).length()<=.16 and absf(angular_velocity.y)<=.32 and global_basis.y.dot(Vector3.UP)>=.65
+
+func select_driver_range(value:int)->bool:
+ if not driver_selector_active or value not in [-1,0,1,2]:return false
+ if value==driver_range:return true
+ # Neutral safely disconnects drive at speed; no direction/pawl engagement
+ # until the total horizontal speed, including side slip, is almost zero.
+ if value!=2 and not _selector_stationary():return false
+ driver_range=value
+ _auto_hold=value!=2
+ _refresh_bmw_cluster()
+ return true
+
+func set_driver_ignition(on:bool)->bool:
+ if not driver_selector_active or not _selector_stationary():return false
+ if on and driver_range not in [0,2]:return false
+ ignition_requested=on
+ return true
+
+func driver_engine_running()->bool:
+ return ignition_requested and not freeze and _readback!=null and _readback.engine_running
+
 func request_control(throttle: float, brake: float, steer: float, park: bool, rain: float, rear_brake: float = 0.0) -> bool:
  if not is_finite(throttle) or not is_finite(brake) or not is_finite(steer) or not is_finite(rain) or absf(throttle)>1.0 or brake<0.0 or brake>1.0 or absf(steer)>1.0 or rain<0.0 or rain>1.0 or not is_finite(rear_brake) or rear_brake<0.0 or rear_brake>1.0:
   _driver = Vector4.ZERO
   _parking = true
   _rear_brake = 0.0
   return false
+ if driver_selector_active:
+  throttle=clampf(throttle,0.,1.) if driver_range in [1,2] else (clampf(throttle,-1.,0.) if driver_range<0 else 0.)
  _driver = Vector4(throttle,brake,steer,rain)
- _parking = park
+ _parking = park or (driver_selector_active and driver_range==0)
  _rear_brake = rear_brake
  return true
 
@@ -86,7 +125,7 @@ func far_visual(far: bool) -> void:
   _far_visual=far
 
 func service_brake_applied() -> bool:
- return _brake > .04
+ return _brake > .04 and (not _auto_hold or _driver.y > .04)
 
 func set_drive_lamps(mode: int, brake: bool) -> void:
  if not _art.is_empty():_visual_cache.set_drive_lamps(_art,mode,brake)
@@ -143,22 +182,34 @@ func _bridge(state: PhysicsDirectBodyState3D) -> void:
  if _view.get("vehicle_id") != instance_id or int(_view.get("frame",-1)) != _stage_frame:
   _safe("identity_or_sequence")
   return
- var eligible: bool = _view.get("can_start",false) and _view.drive_permission in ["drive","limp"]
+ var eligible: bool = _view.get("can_start",false) and _view.drive_permission in ["drive","limp"] and (not driver_selector_active or ignition_requested)
  var active: bool = _view.get("combustion",false) and eligible
  var speed := state.linear_velocity.dot(-state.transform.basis.z)
  var shaft := get_driven_wheel_angular_speed_rad_s()
  var desired := -1 if _driver.x<-.001 else (1 if _driver.x>.001 else 0)
+ if driver_selector_active and (driver_range==2 or not ignition_requested):desired=0
  var current: int = _readback.gear if _readback != null else 0
  var current_range: int = _readback.range_selected if _readback != null else 0
  var running: bool = _readback.engine_running if _readback != null else false
  var rpm: float = _readback.engine_rpm if _readback != null else 0.0
  var manual: bool = _drivetrain.gearbox=="manual"
  var brake := float(_driver.y)
+ # At a standstill remove converter creep and maintain a tire-contact hold.
+ # At driving speed coasting/engine braking remain untouched. External impacts
+ # and airborne vehicles are still fully dynamic, never frozen or repositioned.
+ var flat_speed:=Vector2(state.linear_velocity.x,state.linear_velocity.z).length()
+ if driver_selector_active and driver_range!=2:
+  if desired!=0 and brake<.04 and not _parking and ignition_requested:_auto_hold=false
+  elif flat_speed<=.16:_auto_hold=true
+  elif flat_speed>.55:_auto_hold=false
+ else:_auto_hold=false
+ stationary_brake_assist=driver_selector_active and (_parking or _auto_hold) and flat_speed<.55
+ if _auto_hold:brake=1.
  var wanted := current if manual else current_range
  var asking_wrong_way := desired != 0 and desired * speed < -0.28
  var selector_threshold := absf(speed)<=0.55 and absf(shaft)<=2.8
  var override_starter := active and not running and absf(speed)<0.3
- if not active or not running or _parking or asking_wrong_way:
+ if not active or not running or _parking or _auto_hold or (driver_selector_active and driver_range==2) or asking_wrong_way:
   wanted = 0
  elif desired != 0 and sign(wanted) != desired:
   if selector_threshold or (desired > 0 and speed >= -0.15 and shaft >= -0.8):
@@ -213,7 +264,7 @@ func _bridge(state: PhysicsDirectBodyState3D) -> void:
   _shift_dwell = maxf(0.0,_shift_dwell-state.step)
   if _readback.gear != current:
    _shift_dwell = float(_drivetrain.shift_dwell_s)
- _proposed_torque = _readback.drive_torque_nm if active else 0.0
+ _proposed_torque = _readback.drive_torque_nm if active and (not driver_selector_active or (driver_range in [1,-1] and not _auto_hold and not _parking)) else 0.0
  # Combustion idles even when this duty flag is false; "powered" is positive
  # tractive shaft work, or positive commanded launch effort near zero angular speed.
  # A forward/reverse overrun is negative signed power and is never fuel duty here.
@@ -248,7 +299,10 @@ func _refresh_bmw_cluster() -> void:
  if not _art.has("bmw_cluster"):return
  var running:bool=not freeze and _readback!=null and _readback.engine_running
  var vel:=Vector2(linear_velocity.x,linear_velocity.z).length()
- _art.bmw_cluster.set_readings(vel, float(_readback.engine_rpm) if running else 0.,int(_readback.gear) if running else 0,running,int(_art.get("beam_level",0)),service_brake_applied())
+ var shown:int=int(_readback.gear) if running else 0
+ if driver_selector_active and running:
+  shown=-2 if driver_range==0 else (-1 if driver_range<0 else (0 if driver_range==2 else maxi(1,shown)))
+ _art.bmw_cluster.set_readings(vel, float(_readback.engine_rpm) if running else 0.,shown,running,int(_art.get("beam_level",0)),service_brake_applied())
 
 func _process(delta: float) -> void:
  if not freeze and _art.has("bmw_cluster"):

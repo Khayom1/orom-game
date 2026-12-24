@@ -51,6 +51,8 @@ var _reflection_bank:Node3D
 var _reflection_clock:Node
 var _map_suspended_world_draw := false
 var _local_weather: Node3D
+var _spawn_input_locked:=false
+var _spawn_probes_allowed:=false
 
 func setup(owner_game: Node3D) -> void:
 	game = owner_game
@@ -80,12 +82,21 @@ func setup(owner_game: Node3D) -> void:
 
 func open_primary(owner_game:Node3D,source:PackedScene)->void:
 	primary=true
+	_spawn_input_locked=lan_role.is_empty()
 	game=owner_game
 	layer=110
 	process_mode=Node.PROCESS_MODE_ALWAYS
 	set_process(false)
 	set_physics_process(false)
 	await _open(source)
+
+func release_spawn_input()->void:
+	if not _spawn_input_locked:return
+	_spawn_input_locked=false
+	visit_controls.reset_input()
+	visitor.controls=visit_controls
+	visit_controls.enabled=true
+	viewport.gui_disable_input=false
 
 func _quality()->int:
 	return clampi(int(game.quality if primary else game.settings.quality),0,3 if primary and game.mobile_startup_profile else 2)
@@ -248,6 +259,7 @@ func _open(source: PackedScene) -> void:
 	container.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	viewport = SubViewport.new()
 	viewport.set_meta(&"orom_ultra",_quality()==3)
+	viewport.set_meta(&"district_fixed_presentation", primary)
 	viewport.own_world_3d = true
 	viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED if primary else SubViewport.UPDATE_ALWAYS
 	viewport.scaling_3d_scale = 1.0 if primary else game.get_viewport().scaling_3d_scale
@@ -358,7 +370,10 @@ func _open(source: PackedScene) -> void:
 	visitor.position = spawn_position
 	visitor.last_safe_position = spawn_position
 	visitor.yaw = facing
-	visitor.controls = visit_controls
+	visitor.controls = null if _spawn_input_locked else visit_controls
+	if _spawn_input_locked:
+		visit_controls.enabled=false
+		viewport.gui_disable_input=true
 	visitor.water_height = func(_x: float, _z: float) -> float: return -INF
 	var authored_water:=world.get_node_or_null("DocumentedWaterPoints")
 	if visitor.district_ground_motion and is_instance_valid(authored_water):
@@ -401,7 +416,7 @@ func _open(source: PackedScene) -> void:
 		light_preview.name = "DistrictLightingPreview"
 		layer_ui.add_child(light_preview)
 		# The lighting system lives independently of the optional menu controls.
-		if not light_preview.setup(viewport, layer_ui, visitor, options_rows):
+		if not light_preview.setup(viewport, layer_ui, visitor, options_rows, primary):
 			light_preview.queue_free()
 			light_preview = null
 	if _queued_drive: _start_drive()
@@ -472,7 +487,8 @@ func _open(source: PackedScene) -> void:
 		if game.mobile_startup_profile and _quality() > 0:
 			_frame_guard = preload("res://game/yozgand/android_frame_guard.gd").new()
 			_frame_guard.setup(viewport, _frame_guard_sun())
-			set_process(true)
+			# The fixed presentation has no per-frame quality hysteresis to sample.
+			set_process(not bool(viewport.get_meta(&"district_fixed_presentation",false)))
 	_queued_drive = false
 	if is_instance_valid(visit_drive) and (_app_paused or not _app_focused):
 		visit_drive.pause_inputs()
@@ -750,7 +766,7 @@ func _physics_process(_delta: float) -> void:
 	if at.is_finite() and at.distance_squared_to(_last_focus) >= 64.0:
 		_last_focus = at
 		world.call("set_visit_focus", _last_focus)
-	if is_instance_valid(_reflection_bank) and is_instance_valid(_reflection_clock) and not _app_paused and _app_focused and visible and not visit_controls.menu_open:
+	if is_instance_valid(_reflection_bank) and is_instance_valid(_reflection_clock) and not _app_paused and _app_focused and visible and not visit_controls.menu_open and (not _spawn_input_locked or _spawn_probes_allowed):
 		_reflection_bank.tick(at,_reflection_clock.reflection_period(),float(world.get("district_pavement_wetness")) if world.has_method("set_district_weather") else 0.)
 
 func _suspend_main_world() -> void:
@@ -763,6 +779,7 @@ func _suspend_main_world() -> void:
 	game.visible = false
 
 func _action(action: StringName) -> void:
+	if _spawn_input_locked:return
 	if is_instance_valid(district_map) and district_map.is_large_open():return
 	if is_instance_valid(taxi_ride) and taxi_ride.input_action(action):return
 	if action==&"crouch_walk":

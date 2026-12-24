@@ -305,19 +305,29 @@ func _update_bmw_lamps(parts:Dictionary,mode:int,brake:bool)->void:
 				var m:=mesh.mesh.surface_get_material(i) as BaseMaterial3D
 				if m==null:continue
 				var label:=m.resource_name
-				var front:=label.contains("L-shaped guides") or label.contains("projector convex optics")
-				var rear:=label.contains("running red LED guides")
-				if not (front or rear):continue
+				var role:=1 if label.contains("L-shaped guides") else 2 if label.contains("projector convex optics") else 3 if label.contains("running red LED guides") else 0
+				if role==0:continue
 				var local:=m.duplicate() as BaseMaterial3D
 				mesh.set_surface_override_material(i,local)
-				cache[local]=front
+				cache[local]=role
 		parts["bmw_lamp_materials"]=cache
 	for material:BaseMaterial3D in cache:
-		var front:bool=cache[material]
+		var role:int=cache[material]
+		var front:=role!=3
 		var light_on:=mode>0 if front else brake or mode>0
 		material.emission_enabled=light_on
-		material.emission=Color("#ffdd7e") if front else Color("#ff1911")
-		material.emission_energy_multiplier=(3.4 if mode==2 else 1.8) if front else (3.1 if brake else 1.0)
+		# Signature amber guides, actual cool white projector optics, and a
+		# separate red running/braking channel; do not tint the outer lens.
+		match role:
+			1:
+				material.emission=Color("#ffdd7e")
+				material.emission_energy_multiplier=1.45
+			2:
+				material.emission=Color("#fff6e5")
+				material.emission_energy_multiplier=3.4 if mode==2 else 1.8
+			3:
+				material.emission=Color("#ff1911")
+				material.emission_energy_multiplier=3.1 if brake else .40
 
 func set_drive_lamps(parts:Dictionary,mode:int,brake:bool)->void:
 	parts["beam_level"]=clampi(mode,0,2);parts["service_braking"]=brake
@@ -442,7 +452,10 @@ func _populate_bmw(parts:Dictionary, target:Array)->bool:
 	shape.add_child(cluster)
 	parts["bmw_cluster"]=cluster
 	parts["bmw_body"]=shape
-	_update_bmw_lamps(parts,0,false)
+	var cabin:=preload("res://game/yozgand/bmw_cabin.gd").new()
+	cabin.setup(shape,parent.get_parent() as RigidBody3D)
+	parts["cabin_courtesy"]=cabin
+	_update_bmw_lamps(parts,int(parts.get("beam_level",0)),bool(parts.get("service_braking",false)))
 	return true
 
 func _populate(parts: Dictionary, is_far: bool) -> bool:

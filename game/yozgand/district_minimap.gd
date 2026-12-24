@@ -148,7 +148,8 @@ func setup(world: Node3D, actor: Node3D) -> void:
 			_add(_pairs(fits.get(record.id,record.footprint)),Layer.BUILDING,1,true)
 	for row in WEST.DATA.data.buildings+QUARTER.data.buildings:
 		_add(_pairs(row.footprint),Layer.BUILDING,1,true)
-	for road in WEST.combined_roads(data.roads)+QUARTER.data.roads+QUARTER.data.game_access:
+	var access_roads:Array=preload("res://game/yozgand/panj_access_decks.gd").district_roads(QUARTER.data.game_access)
+	for road in WEST.combined_roads(data.roads)+QUARTER.data.roads+access_roads:
 		_add(_pairs(road.points),Layer.STREET,road.width_m)
 	if is_instance_valid(land) and is_instance_valid(land.get("corridor")):
 		var c: Node3D = land.get("corridor")
@@ -508,6 +509,10 @@ func _draw() -> void:
 		draw_circle(centre,r,BASE,true,-1,true)
 	var halfview: Vector2=(size*.5 if large else Vector2.ONE*r)/scale_m
 	var area:=Rect2(origin-halfview,halfview*2)
+	# Keep painter order; batch only adjacent strokes with the exact same finish.
+	var mini_strokes := PackedVector2Array()
+	var previous_kind := -1
+	var previous_width := 0.0
 	for line_id in _map_line_ids(area):
 		var line: Dictionary = lines[line_id]
 		var kind: int=line.layer
@@ -522,8 +527,36 @@ func _draw() -> void:
 				translated[i]=centre+(raw[i]-origin)*scale_m
 			draw_polyline(translated,COLORS[kind],width,true)
 		else:
+			var box: Rect2 = line.box
+			# Rects enclose each original point with a one-metre guard. A gap means
+			# the old centreline-circle clipping could not have emitted a stroke.
+			var radius := r-3.
+			var closest := origin.clamp(box.position,box.end)
+			if (closest-origin).length_squared()*scale_m*scale_m > (radius+.1)*(radius+.1):
+				continue
+			if previous_kind!=kind or previous_width!=width:
+				if not mini_strokes.is_empty():
+					draw_multiline(mini_strokes,COLORS[previous_kind],previous_width,true)
+					mini_strokes.clear()
+				previous_kind=kind
+				previous_width=width
+			var farthest := (box.position-origin).abs().max((box.end-origin).abs())*scale_m
+			var enclosed := farthest.length_squared() < (radius-.1)*(radius-.1)
+			var a := (raw[0]-origin)*scale_m
 			for i in range(1,raw.size()):
-				_circle_line(centre,(raw[i-1]-origin)*scale_m,(raw[i]-origin)*scale_m,r-3,COLORS[kind],width)
+				var b := (raw[i]-origin)*scale_m
+				if enclosed:
+					# A disk is convex: all segments of this polyline are inside.
+					# Retain the stock endpoint operation order and its tiny-line guard.
+					var d := b-a
+					if d.length_squared()>=.000001:
+						mini_strokes.append(centre+a)
+						mini_strokes.append(centre+a+d)
+				else:
+					_append_circle_line(mini_strokes,centre,a,b,radius)
+				a=b
+	if not mini_strokes.is_empty():
+		draw_multiline(mini_strokes,COLORS[previous_kind],previous_width,true)
 	var font := get_theme_default_font()
 	if large:
 		var homes:=_visible_home_plots(area,scale_m)
@@ -655,7 +688,7 @@ func _marker(target: CanvasItem,p: Vector2) -> void:
 	target.draw_circle(p,6.6,AQUA,true,-1,true)
 	target.draw_colored_polygon(PackedVector2Array([p+forward*17,p+forward*6-right*5,p+forward*6+right*5]),AQUA)
 
-func _circle_line(center: Vector2,a: Vector2,b: Vector2,r: float,color: Color,width: float) -> void:
+func _append_circle_line(strokes: PackedVector2Array,center: Vector2,a: Vector2,b: Vector2,r: float) -> void:
 	# Clip both endpoints, including a segment passing through with BOTH ends outside.
 	var d:=b-a
 	var dd:=d.length_squared()
@@ -669,4 +702,5 @@ func _circle_line(center: Vector2,a: Vector2,b: Vector2,r: float,color: Color,wi
 	var lo:=maxf(0,u-span)
 	var hi:=minf(1,u+span)
 	if hi>lo:
-		draw_line(center+a+d*lo,center+a+d*hi,color,width,true)
+		strokes.append(center+a+d*lo)
+		strokes.append(center+a+d*hi)

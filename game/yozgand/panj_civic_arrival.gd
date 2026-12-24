@@ -36,6 +36,71 @@ var art := {}
 var buildings: Array[Node3D] = [] # Optional legacy house proxies are absent in the isolated civic court.
 var gates := {}
 var arrival_surface_min := -0.005
+# The shaped pad, its triangle collider, walker queries, and connecting asphalt
+# sample the same rows. Generated once on first civic build, never per render.
+var terrain_floor: Callable
+const PAD_COLUMNS := 64
+const PAD_ROWS: Array[float] = [-.08,0.,.5,1.,1.5,2.,2.5,3.,4.,5.,6.,8.,10.,12.,14.,18.,23.,30.,38.,46.,54.,62.,70.,78.,86.,94.,102.,108.,111.,113.,114.,115.,116.,117.,118.]
+var _pad_heights := PackedFloat32Array()
+
+func _pad_weight(x: float, s: float) -> float:
+	# Keep the market, standing buildings and entries precisely where they are.
+	# Only the unoccupied border of the civic formation slopes into the DSM.
+	var side := smoothstep(0., 10., 69. - absf(x))
+	var back := smoothstep(0., 5., 118. - s)
+	# Preserve the mature grove (trunks start at s=5.38 m) and original
+	# pedestrian furniture. Their planting beds are already on level ground.
+	var central_rise := smoothstep(.4,4.75,s)
+	var broad_rise := smoothstep(0.,12.,s-3.)
+	var front := lerpf(central_rise,broad_rise,smoothstep(30.,39.,absf(x)))
+	var mouth := 1. - smoothstep(4.55 + maxf(s,0.) * 1.42, 9. + maxf(s,0.) * 1.52, absf(x))
+	return side * back * maxf(front, mouth)
+
+func _pad_vertex(x: float, s: float) -> float:
+	var weight := _pad_weight(x, s)
+	if weight >= .99999 or not terrain_floor.is_valid(): return arrival_surface_min
+	var world := to_global(Vector3(x, 0., -s))
+	var exterior := float(terrain_floor.call(Vector2(world.x, world.z))) - approach_origin.y
+	return lerpf(exterior, arrival_surface_min, weight)
+
+func _prepare_grade() -> void:
+	if not _pad_heights.is_empty(): return
+	_pad_heights.resize(PAD_ROWS.size() * (PAD_COLUMNS + 1))
+	for i in PAD_ROWS.size():
+		var s := float(PAD_ROWS[i])
+		var width := _half_width(maxf(0.,s))
+		for j in PAD_COLUMNS + 1:
+			var x := lerpf(-width,width,float(j)/PAD_COLUMNS)
+			_pad_heights[i * (PAD_COLUMNS + 1) + j] = _pad_vertex(x,s)
+
+func pad_support_at(p: Vector2) -> float:
+	# Evaluate the very same triangle drawn and collided. The width of the
+	# entry changes between rows; a rectangular bilinear lookup is incorrect.
+	var s := -p.y
+	if s < PAD_ROWS[0] or s > PAD_ROWS[-1]: return NAN
+	_prepare_grade()
+	var i := clampi(PAD_ROWS.bsearch(s)-1,0,PAD_ROWS.size()-2)
+	var a := float(PAD_ROWS[i]); var b := float(PAD_ROWS[i+1])
+	var f := clampf((s-a)/(b-a),0.,1.)
+	var wa := _half_width(maxf(a,0.)); var wb := _half_width(maxf(b,0.))
+	var width := lerpf(wa,wb,f)
+	if absf(p.x)>width+.002: return NAN
+	var column := clampi(floori((p.x+width)*PAD_COLUMNS/(2.*width)),0,PAD_COLUMNS-1)
+	var u := float(column)/PAD_COLUMNS
+	var xa := lerpf(-wa,wa,u); var xb := lerpf(-wb,wb,u)
+	var da := 2.*wa/PAD_COLUMNS; var db := 2.*wb/PAD_COLUMNS
+	var dx := clampf(p.x-lerpf(xa,xb,f),0.,lerpf(da,db,f))
+	var k := i*(PAD_COLUMNS+1)+column
+	var z0 := _pad_heights[k]; var z1 := _pad_heights[k+1]
+	var z2 := _pad_heights[k+PAD_COLUMNS+1]; var z3 := _pad_heights[k+PAD_COLUMNS+2]
+	var h := 0.
+	if dx <= f*db:
+		h = z0*(1.-f) + z2*(f-dx/db) + z3*dx/db
+	else:
+		var t := clampf((dx-f*db)/da,0.,1.-f)
+		h = z0*(1.-f-t) + z1*t + z3*f
+	return approach_origin.y+h
+
 var yard_report: Dictionary = {}
 # Primary district detected by its handset owner; standalone tests may opt in.
 # The old private visit/archived host deliberately remains radius-based.
@@ -68,10 +133,18 @@ func contains_position(at: Vector3) -> bool:
 	return p.z <= 1.4 and p.z >= -117.0 and absf(p.x) <= _half_width(maxf(0.0, -p.z)) - 0.2
 
 func contains_ground(x: float, z: float) -> bool:
-	return contains_position(Vector3(x, approach_origin.y, z))
+	if not prepared or not is_inside_tree(): return false
+	var p:=to_local(Vector3(x,approach_origin.y,z))
+	if -p.z<PAD_ROWS[0] or -p.z>PAD_ROWS[-1]: return false
+	var s:=-p.z
+	var i:=clampi(PAD_ROWS.bsearch(s)-1,0,PAD_ROWS.size()-2)
+	var t:=(s-PAD_ROWS[i])/(PAD_ROWS[i+1]-PAD_ROWS[i])
+	return absf(p.x)<=lerpf(_half_width(maxf(0.,PAD_ROWS[i])),_half_width(maxf(0.,PAD_ROWS[i+1])),t)+.002
 
 func height_at(x: float, z: float) -> float:
-	return approach_origin.y if contains_ground(x, z) else NAN
+	if not prepared or not is_inside_tree(): return NAN
+	var p:=to_local(Vector3(x,approach_origin.y,z))
+	return pad_support_at(Vector2(p.x,p.z))
 
 func update_focus(at: Vector3) -> void:
 	if not prepared or not is_inside_tree() or not at.is_finite():
@@ -388,12 +461,28 @@ func _build_floor() -> void:
 	_arrival_paving_finish = road
 	road.set_shader_parameter(&"district_pavement_wetness", _pavement_wetness)
 	var pad := SurfaceTool.new()
-	var strips := [-0.08, 0.0, 1.5, 3.0, 118.0]
+	_prepare_grade()
 	pad.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for i in range(strips.size() - 1):
-		var a: float = strips[i]
-		var b: float = strips[i+1]
-		_strip(pad, a, b, _half_width(maxf(0.0, a)), _half_width(maxf(0.0, b)), arrival_surface_min)
+	# Four continuous surface samples per quad; no duplicate ramp colliders.
+	for i in PAD_ROWS.size():
+		var s:=float(PAD_ROWS[i]); var w:=_half_width(maxf(0.,s))
+		for j in PAD_COLUMNS+1:
+			var x:=lerpf(-w,w,float(j)/PAD_COLUMNS)
+			var k:=i*(PAD_COLUMNS+1)+j
+			var v:=Vector3(x,_pad_heights[k],-s)
+			pad.set_uv(Vector2(x,-s)*.125); pad.add_vertex(v)
+	for i in PAD_ROWS.size()-1:
+		var j:=0
+		while j<PAD_COLUMNS:
+			var k:=i*(PAD_COLUMNS+1)+j
+			var m:=k+PAD_COLUMNS+1
+			var span:=1
+			# The core is an exact plane: merge consecutive planar cells,
+			# not the sampled curved shoulders. Same UV mapping and collider.
+			if absf(_pad_heights[k]-arrival_surface_min)<.000001 and absf(_pad_heights[m]-arrival_surface_min)<.000001 and absf(_pad_heights[k+1]-arrival_surface_min)<.000001 and absf(_pad_heights[m+1]-arrival_surface_min)<.000001:
+				while j+span<PAD_COLUMNS and absf(_pad_heights[k+span+1]-arrival_surface_min)<.000001 and absf(_pad_heights[m+span+1]-arrival_surface_min)<.000001: span+=1
+			for ix:int in [k,m,m+span,k,m+span,k+span]: pad.add_index(ix)
+			j+=span
 	pad.generate_normals()
 	var ground := MeshInstance3D.new()
 	ground.name = "CivicPad"

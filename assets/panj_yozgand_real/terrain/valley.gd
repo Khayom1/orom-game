@@ -28,8 +28,11 @@ func regional_height(at:Vector2)->float:
 		lerpf(_sample(ix,iz+1),_sample(ix+1,iz+1),f.x),f.y)
 
 func stitched_height(p:Vector2)->float:
-	var c:=p.clamp(Vector2(-960.,-960.),Vector2(960.,960.))
 	var edge:=maxf(absf(p.x),absf(p.y))-960.
+	# Outside the 340 m seam the native correction is exactly zero. Do not
+	# query the in-town elevation/pad index or repeatedly decode its boundary.
+	if edge>=340.:return regional_height(p)
+	var c:=p.clamp(Vector2(-960.,-960.),Vector2(960.,960.))
 	if edge<=.01:return float(_native.call(c.x,c.y))
 	return regional_height(p)+(float(_native.call(c.x,c.y))-regional_height(c))*(1.-smoothstep(0.,340.,edge))
 

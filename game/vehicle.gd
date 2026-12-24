@@ -14,6 +14,9 @@ const Instruments = preload("res://game/vehicle_instruments.gd")
 const Shore = preload("res://game/shore.gd")
 const Rural = preload("res://game/rural_layout.gd")
 const MODEL_PATH := "res://assets/vehicles/sarband_4x4.glb"
+# Share the district's bundled CC0 field recording. No synthesized fallback.
+const RECORDED_HORN_PATH := "res://assets/yozgand_astra_audio/horn.ogg"
+const RECORDED_HORN_PITCH := .88
 const WHEEL_RADIUS := 0.44
 const SPRING_REST := 0.54
 const SPRING_TRAVEL := 0.66
@@ -532,7 +535,7 @@ func _update_visuals(delta: float) -> void:
 
 func _create_audio() -> void:
 	for stream_name in ["engine","tyres","latch","open","horn"]:
-		var path := "res://assets/vehicles/audio/%s.ogg"%stream_name
+		var path := RECORDED_HORN_PATH if stream_name=="horn" else "res://assets/vehicles/audio/%s.ogg"%stream_name
 		if ResourceLoader.exists(path): _effect_streams[stream_name] = load(path)
 	engine_sound = _audio_source(Vector3(0,0.15,-1.5),32.0)
 	tyre_sound = _audio_source(Vector3(0,-0.20,0),20.0)
@@ -621,7 +624,8 @@ func _panel_moved(kind: StringName, opening: bool) -> void:
 func _play_effect(title: String) -> void:
 	if _audio_shutting_down or _vehicle_audio_blocked() or not audio_enabled or effect_sound == null or not _effect_streams.has(title): return
 	effect_sound.stream = _effect_streams[title]
-	effect_sound.volume_db = -16.0
+	effect_sound.volume_db = -13.0 if title=="horn" else -16.0
+	effect_sound.pitch_scale = RECORDED_HORN_PITCH if title=="horn" else 1.0
 	effect_sound.play()
 
 func honk() -> void:

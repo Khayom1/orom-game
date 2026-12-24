@@ -24,6 +24,8 @@ class Context extends RefCounted:
 	const ROAD_BIN_M := 32.0
 	var _road_bins:Dictionary={}
 	var _empty_road_bin:Array=[]
+	const PLAZA_BIN_M := 8.0
+	var _plaza_bins:Dictionary={}
 	var _fields:Array=[]
 	var _homes:Array=[]
 	var _village_civic:Array=[]
@@ -44,7 +46,30 @@ class Context extends RefCounted:
 
 	func _vec(p:Array)->Vector2:return Vector2(p[0],p[1])
 
+	func _add_plaza_segment(a:Vector2,b:Vector2,radius:float)->void:
+		# Conservative cell assignment. The actual segment/threshold test
+		# below is unchanged; no quantized material or wheel-contact result.
+		var seg:=[a,b,radius]
+		var pad:=Vector2.ONE*(radius+.03)
+		var lo:=Vector2i(((a.min(b)-pad)/PLAZA_BIN_M).floor())
+		var hi:=Vector2i(((a.max(b)+pad)/PLAZA_BIN_M).floor())
+		for z in range(lo.y,hi.y+1):
+			for x in range(lo.x,hi.x+1):
+				var cell:=Vector2i(x,z)
+				if not _plaza_bins.has(cell):_plaza_bins[cell]=[]
+				_plaza_bins[cell].append(seg)
+
+	func _legacy_plaza_paved(place:Vector2)->bool:
+		for seg:Array in _plaza_bins.get(Vector2i((place/PLAZA_BIN_M).floor()),_empty_road_bin):
+			if Geometry2D.get_closest_point_to_segment(place,seg[0],seg[1]).distance_to(place)<float(seg[2]):return true
+		return false
+
 	func _compile_geometry()->void:
+		for lane in RURAL.CHASHMASOR_STREETS:
+			for i in range(lane.points.size()-1):
+				var a:Vector3=lane.points[i];var b:Vector3=lane.points[i+1]
+				_add_plaza_segment(Vector2(a.x,a.z),Vector2(b.x,b.z),float(lane.width)+.1)
+		for path in RURAL.CHASHMASOR_WALKS:_add_plaza_segment(path[0],path[1],1.15)
 		for r in preload("res://game/yozgand/west_neighborhood.gd").combined_roads(VILLAGE.data.roads)+preload("res://game/yozgand/panj-quarter.json").data.roads+preload("res://game/yozgand/panj-quarter.json").data.game_access:
 			var major:bool=str(r.kind) in ["primary","secondary","trunk"] or bool(r.get("game_paved",false))
 			var track:bool=str(r.kind) in ["track","path","service","footway"]
@@ -150,16 +175,10 @@ class Context extends RefCounted:
 		if panj and panj.contains_position(at):
 			for seg in _road_bins.get(Vector2i((p/ROAD_BIN_M).floor()),_empty_road_bin):
 				if seg[3]==&"paving" and Geometry2D.get_closest_point_to_segment(p,seg[0],seg[1]).distance_squared_to(p)<=float(seg[2])*float(seg[2]):return &"paving"
-		if panj and panj.contains_position(at):
 			if panj.solo_arrival_contact_enabled and panj.arrival_asphalt_at(at):return &"paving"
 			var local:Vector3=panj.to_local(at)+PANJ.LEGACY_ARRIVAL
 			var place:=Vector2(local.x,local.z)
-			for lane in RURAL.CHASHMASOR_STREETS:
-				for i in range(lane.points.size()-1):
-					var a:Vector3=lane.points[i]; var b:Vector3=lane.points[i+1]
-					if Geometry2D.get_closest_point_to_segment(place,Vector2(a.x,a.z),Vector2(b.x,b.z)).distance_to(place)<float(lane.width)+.1:return &"paving"
-			for path in RURAL.CHASHMASOR_WALKS:
-				if Geometry2D.get_closest_point_to_segment(place,path[0],path[1]).distance_to(place)<1.15:return &"paving"
+			if _legacy_plaza_paved(place):return &"paving"
 			if Vector2(local.x-280.,local.z-1572.).length()<4.15:return &"paving"
 			return &"grass" if place.y>1540. and absf(place.x-280.)<28. else &"earth"
 		var best:=INF; var result:StringName=&""

@@ -25,6 +25,15 @@ var _mosque_threshold: Node
 # daytime/night plateaus; only changed minute buckets write scene parameters.
 const SKY_COLORS := [&"sky_zenith",&"sky_in_mist",&"soil_horizon",&"cloud_lit",&"cloud_under",&"sun_tint"]
 const SKY_RANGES := [&"sun_strength",&"cloud_strength"]
+# The visible sun is independent of accelerated resident/market schedules.
+# Godot district coordinates are +X east / +Z south. One authored late spring
+# 17:00 art direction: a low western key, not real-time ephemeris or device time.
+const FIXED_MINUTE := 17*60
+const FIXED_SUN_DEGREES := Vector3(-24.,-82.,0.)
+var _fixed_afternoon := false
+var _fixed_sky: Sky
+var _fixed_shadow_distance := 0.
+var _fixed_shadow_mode := DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
 var _clock: RefCounted
 var _states: Array[Dictionary] = []
 var _last_pose := Vector3i(-1,-1,-1)
@@ -32,9 +41,10 @@ var _last_minute := -1
 
 func _ready() -> void: set_physics_process(false)
 
-func setup(view: SubViewport, ui: Control, avatar: Node3D, menu_rows: VBoxContainer = null) -> bool:
+func setup(view: SubViewport, ui: Control, avatar: Node3D, menu_rows: VBoxContainer = null, fixed_afternoon := false) -> bool:
 	if view==null or ui==null or avatar==null or not is_instance_valid(avatar.camera):
 		return false
+	_fixed_afternoon = fixed_afternoon
 	for child in view.get_children():
 		if child is WorldEnvironment:
 			_env=child.environment
@@ -101,10 +111,56 @@ func setup(view: SubViewport, ui: Control, avatar: Node3D, menu_rows: VBoxContai
 	torch.hide()
 	avatar.camera.add_child(torch)
 	atmosphere.apply(_env,_sky,_sun,mode)
+	if _fixed_afternoon:
+		atmosphere._material.set_shader_parameter(&"cloud_lit",Color("#fff4e2"))
+		atmosphere._material.set_shader_parameter(&"cloud_under",Color("#a6b8c7"))
+		_fixed_sky = _env.sky
+		_fixed_shadow_distance = _sun.directional_shadow_max_distance
+		_fixed_shadow_mode = _sun.directional_shadow_mode
+		var district := view.get_node_or_null("Yozgand")
+		if is_instance_valid(district):district.set_meta(&"district_display_minute", FIXED_MINUTE)
+		mode_button.hide()
+		_last_minute = FIXED_MINUTE
+		_last_pose = Vector3i.ZERO
+		_apply_fixed_afternoon()
 	return true
 
+func _apply_fixed_afternoon() -> void:
+	if not is_instance_valid(_sun) or _fixed_sky == null:return
+	# Keep the same compiled material and sky RID through streaming and resume.
+	# Only repair lost bindings; never regenerate a radiance cube every frame.
+	if _env.sky != _fixed_sky:_env.sky = _fixed_sky
+	var material:ShaderMaterial = atmosphere._material
+	if _fixed_sky.sky_material != material:_fixed_sky.sky_material = material
+	if _sun.rotation_degrees.distance_squared_to(FIXED_SUN_DEGREES) > .000001:
+		_sun.rotation_degrees = FIXED_SUN_DEGREES
+	_sun.light_color = Color("#ffebcc")
+	_sun.light_energy = 1.01
+	_sun.light_specular = float(_neutral.sun_specular)
+	_sun.shadow_enabled = true
+	_sun.directional_shadow_max_distance = _fixed_shadow_distance
+	_sun.directional_shadow_mode = _fixed_shadow_mode
+	_sun.shadow_opacity = .87
+	# Diffuse skylight keeps faces, shaded sides and cabin trim legible. The
+	# shadow stays directional rather than darkening everything with exposure.
+	_env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
+	_env.ambient_light_color = Color("#c0cedb")
+	_env.ambient_light_sky_contribution = .43
+	_env.ambient_light_energy = .64
+	var direct := _sun.global_basis.z.normalized()
+	if material.get_shader_parameter(&"sun_position") != direct:
+		material.set_shader_parameter(&"sun_position",direct)
+	if material.get_shader_parameter(&"sun_tint") != _sun.light_color:
+		material.set_shader_parameter(&"sun_tint",_sun.light_color)
+	if mode != 0:_set_period(0)
+
+func _notification(what:int)->void:
+	if _fixed_afternoon and (what==NOTIFICATION_APPLICATION_RESUMED or what==NOTIFICATION_APPLICATION_FOCUS_IN):
+		_apply_fixed_afternoon()
+
+
 func set_mode(value: int) -> void:
-	if _sky==null or _sun==null: return
+	if _fixed_afternoon or _sky==null or _sun==null: return
 	_set_period(clampi(value,0,2))
 	_apply_art(mode)
 
@@ -161,6 +217,7 @@ func _apply_art(mode: int) -> void:
 	atmosphere._material.set_shader_parameter(&"clock_sky_bridge",0.)
 
 func bind_district_clock(source: RefCounted) -> void:
+	if _fixed_afternoon:return # Schedules advance; sunlight and phone time do not.
 	if source==null or not source.has_method("now") or _sky==null or _sun==null: return
 	_clock=source
 	_states.clear()
@@ -185,7 +242,7 @@ func bind_district_clock(source: RefCounted) -> void:
 # A legacy peer can join a previously enhanced room. Restore exactly the
 # previous manual preview selection; never detach a different clock's owner.
 func release_room_clock(source:RefCounted,previous_mode:int,was_visible:bool)->void:
-	if _clock!=source:return
+	if _fixed_afternoon or _clock!=source:return
 	_clock=null;_states.clear();_last_minute=-1;_last_pose=Vector3i(-1,-1,-1)
 	set_physics_process(false)
 	# On whole-world teardown, the viewport sun already left the tree. Drop

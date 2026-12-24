@@ -4,6 +4,58 @@ const PROP_NAME_TJ := "Макаров"
 const MARKET_CONTEXT := &"district_market_docket"
 var has_handset:=false
 var solo_handbrake_enabled:=false
+# The mounted fleet, not touch input, decides whether a requested shift is safe.
+const RANGE_ACTIONS:Array[StringName]=[&"range_p",&"range_d",&"range_n",&"range_r"]
+const RANGE_VALUES:Array[int]=[0,1,2,-1]
+const RANGE_LABELS:Array[String]=["P","D","N","R"]
+var range_selector_active:=false
+var selected_range:=0 # 0 Park, 1 Drive, 2 Neutral, -1 Reverse.
+var range_popup_open:=false
+var engine_requested:=true
+var engine_live:=false
+var beam_mode:=0
+
+func show_drive_range(r:int)->void:
+	selected_range=r
+	reverse_selected=r<0
+	range_popup_open=false
+	queue_redraw()
+
+func show_ignition(on:bool)->void:
+	if engine_requested==on:return
+	engine_requested=on
+	if not on:engine_live=false
+	queue_redraw()
+
+func show_engine_running(on:bool)->void:
+	if engine_live==on:return
+	engine_live=on
+	queue_redraw()
+
+func show_beam_mode(mode:int)->void:
+	var value:=clampi(mode,0,2)
+	if beam_mode==value:return
+	beam_mode=value
+	queue_redraw()
+
+func driver_icon_ink(on:bool)->Color:
+	return Color.WHITE if on else Color("#151819")
+
+func _driver_selector_visible()->bool:
+	return range_selector_active and enabled and hud_visible and vehicle_mode and driver_controls and not menu_open and not phone_focus
+
+func _range_popup_rect()->Rect2:
+	var k:=control_scale()
+	var origin:=Vector2(viewport_size().x-205.*k,viewport_size().y-225.*k)
+	return Rect2(origin-Vector2(42.,45.+192.)*k,Vector2(84.,192.)*k)
+
+func drive_input()->Vector3:
+	var v:=super.drive_input()
+	if range_selector_active:
+		if selected_range==0:v.x=0.0
+		elif selected_range==-1:v.x=-absf(v.x)
+		else:v.x=maxf(0.0,v.x)
+	return v
 var solo_crouch_enabled:=false
 var _crouch_wet:=false
 var _crouch_low:=false
@@ -37,10 +89,18 @@ func action_centers() -> Dictionary:
 		var screen:=viewport_size()
 		var k:=control_scale()
 		shown[&"crouch_walk"]=Vector2(screen.x-205.0*k,screen.y-325.0*k)
-	if _offers_handbrake():
+	if _offers_handbrake() and not range_popup_open:
 		var screen:=viewport_size()
 		var f:=control_scale()
 		shown[&"handbrake"]=Vector2(screen.x-205.0*f,screen.y-325.0*f)
+	if _driver_selector_visible():
+		var screen:=viewport_size()
+		var k:=control_scale()
+		shown[&"engine_power"]=Vector2(screen.x-98.*k,screen.y-325.*k)
+		if range_popup_open:
+			var popup:=_range_popup_rect()
+			for i in 4:
+				shown[RANGE_ACTIONS[i]]=popup.position+Vector2(popup.size.x*.5,(i+.5)*popup.size.y/4.)
 	if prop_available and not menu_open and not vehicle_mode and not phone_focus and hud_visible:
 		var f:=control_scale()
 		var screen:=viewport_size()
@@ -58,9 +118,16 @@ func action_centers() -> Dictionary:
 	return shown
 
 func _action_chrome(action:StringName)->bool:
-	return action!=&"prop_refill" # Reload is the small ammo text, not a third button.
+	return action!=&"prop_refill" and action not in RANGE_ACTIONS # Compact selector paints its own rows.
 
 func _action_at(at:Vector2)->StringName:
+	if _driver_selector_visible() and range_popup_open:
+		var panel:=_range_popup_rect()
+		if panel.has_point(at):
+			return RANGE_ACTIONS[clampi(int((at.y-panel.position.y)/panel.size.y*4.),0,3)]
+		var selector:Vector2=action_centers()[&"reverse"]
+		if at.distance_to(selector)<=45.*control_scale():return &"reverse"
+		return &"close_range_popup"
 	var hit:=super._action_at(at)
 	if hit==&"prop_refill":
 		var f:=control_scale()
@@ -118,7 +185,11 @@ func _begin_action(action: StringName, owner: int) -> void:
 		_opening_taps[owner]=opening_target_token
 		_prop_taps[owner]=&"context"
 		return
-	if action in [&"solo_punch",&"prop_icon",&"prop_use",&"prop_aim",&"prop_refill",&"swim_depth",&"crouch_walk"]:
+	if action==&"close_range_popup":
+		range_popup_open=false
+		queue_redraw()
+		return
+	if action in [&"solo_punch",&"prop_icon",&"prop_use",&"prop_aim",&"prop_refill",&"swim_depth",&"crouch_walk",&"engine_power"] or action in RANGE_ACTIONS or (action==&"reverse" and range_selector_active):
 		_prop_taps[owner]=action
 		return
 	# A district door selects its seat with a single ordinary tap.
@@ -149,6 +220,7 @@ func reset_input()->void:
 	_clear_market_touch()
 	_prop_taps.clear()
 	_opening_taps.clear()
+	range_popup_open=false
 	super.reset_input()
 
 func set_solo_crouch_hud(wet:bool,low:bool,blocked:bool)->void:
@@ -172,6 +244,16 @@ func _in_move_region(at: Vector2) -> bool:
 func _activate(action: StringName) -> void:
 	if vehicle_mode and not driver_controls and action in [&"accelerate",&"brake",&"reverse",&"horn",&"lights"]:
 		return
+	if range_selector_active and (action==&"reverse" or action==&"engine_power" or action in RANGE_ACTIONS):
+		if _driver_selector_visible():
+			if action==&"reverse":
+				range_popup_open=not range_popup_open
+				queue_redraw()
+			elif action==&"engine_power" or range_popup_open:
+				range_popup_open=false
+				queue_redraw()
+				action_requested.emit(action)
+		return
 	# Space continues to be the desktop equivalent of this slot. Never emit
 	# a jump while deep; a swipe/cancel on the touch slot does not toggle.
 	if swimming_mode and action==&"jump":
@@ -180,6 +262,33 @@ func _activate(action: StringName) -> void:
 	super._activate(action)
 
 func _draw_icon(action: StringName, c: Vector2, s: float, ink: Color) -> void:
+	if action==&"reverse" and range_selector_active:
+		var letter:String=RANGE_LABELS[RANGE_VALUES.find(selected_range)]
+		draw_string(ThemeDB.fallback_font,c+Vector2(-18,8)*s,letter,HORIZONTAL_ALIGNMENT_CENTER,36*s,maxi(13,roundi(23*s)),ink)
+		return
+	if action==&"engine_power":
+		var tint:=driver_icon_ink(engine_live)
+		# A quiet hairline keeps the dark OFF glyph readable on dark trim;
+		# the glyph itself remains black. White only when the engine runs.
+		if not engine_live:
+			draw_arc(c,13.*s,-PI/2.+.50,PI*1.5-.50,28,Color("#9ca5a57a"),3.8*s,true)
+			draw_line(c+Vector2(0,-17)*s,c+Vector2(0,-2)*s,Color("#9ca5a57a"),3.8*s,true)
+		draw_arc(c,13.*s,-PI/2.+.50,PI*1.5-.50,28,tint,2.4*s,true)
+		draw_line(c+Vector2(0,-17)*s,c+Vector2(0,-2)*s,tint,2.5*s,true)
+		return
+	if action==&"lights" and range_selector_active:
+		var tint:=driver_icon_ink(beam_mode>0)
+		var optic:=c+Vector2(-3.,0.)*s
+		if beam_mode==0:
+			draw_arc(optic,12.*s,PI/2.,PI*1.5,24,Color("#9ca5a57a"),3.6*s,true)
+			draw_line(optic+Vector2(0.,-12.)*s,optic+Vector2(0.,12.)*s,Color("#9ca5a57a"),3.6*s,true)
+		draw_arc(optic,12.*s,PI/2.,PI*1.5,24,tint,2.2*s,true)
+		draw_line(optic+Vector2(0.,-12.)*s,optic+Vector2(0.,12.)*s,tint,2.2*s,true)
+		if beam_mode>0:
+			for y:float in [-9.,-1.,7.]:
+				# Low beam: downward-sloping rays. High: straight rays.
+				draw_line(c+Vector2(2.,y)*s,c+Vector2(17.,y+(5. if beam_mode==1 else 0.))*s,tint,2.2*s,true)
+		return
 	if action==&"crouch_walk":
 		var tint:=Color("#ffd48b") if _crouch_stand_blocked else (Color("#b4ffcc") if _crouch_low else ink)
 		draw_circle(c+Vector2(4,-12)*s,3.4*s,tint,true)
@@ -240,6 +349,9 @@ func _draw_icon(action: StringName, c: Vector2, s: float, ink: Color) -> void:
 var menu_open := false
 
 func _input(event: InputEvent) -> void:
+	if not _driver_selector_visible() and range_popup_open:
+		range_popup_open=false
+		queue_redraw()
 	if menu_open:
 		_clear_market_touch()
 		return
@@ -307,6 +419,20 @@ func _market_context_layout() -> Dictionary:
 func _draw() -> void:
 	if menu_open:return
 	super._draw()
+	if _driver_selector_visible() and range_popup_open:
+		var k:=control_scale()
+		var panel:=_range_popup_rect()
+		draw_rect(panel,Color("#122124ee"))
+		draw_rect(panel,Color("#b4d7c855"),false,1.*k)
+		for i in 4:
+			var row:=Rect2(panel.position+Vector2(0.,i*panel.size.y/4.),Vector2(panel.size.x,panel.size.y/4.))
+			var is_current:bool=RANGE_VALUES[i]==selected_range
+			if is_current:draw_rect(row.grow(-2.*k),Color("#42987777"))
+			elif i>0:draw_line(row.position,row.position+Vector2(row.size.x,0),Color("#b4d7c833"),1.*k)
+			var font:=ThemeDB.fallback_font
+			var px:=maxi(13,roundi(23.*k))
+			var at:=row.position+Vector2(0.,(row.size.y+font.get_ascent(px)-font.get_descent(px))*.5)
+			draw_string(font,at,RANGE_LABELS[i],HORIZONTAL_ALIGNMENT_CENTER,row.size.x,px,Color("#b4ffcc") if is_current else Color("#f4f8f4"))
 	var caption := _prop_name_layout()
 	if not caption.is_empty():
 		draw_string_outline(ThemeDB.fallback_font,caption.at,caption.text,HORIZONTAL_ALIGNMENT_LEFT,-1,caption.px,2,Color("#112024"))
