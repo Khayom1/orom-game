@@ -85,7 +85,7 @@ func set_detail(want_near:bool)->bool:
 					# *animation root* for the other, chair-capture skeleton.
 					driver.position=RoadVehicles.vector(spec.traffic_profile.driver_base)+Vector3(0,.46,.46)
 					if model=="daewoo_nexia":driver.position+=Vector3(0,-.045,.06)
-				driver.rotation.y=PI;driver.set_meta(&"actor_id",resident.id);driver.set_process(false)
+				driver.rotation.y=PI;driver.set_meta(&"actor_id",resident.id);driver.freeze_cabin_pose()
 		elif not is_instance_valid(driver):
 			driver=Driver.new();driver.name="ServiceDriver";driver.model_index=int(spec.driver_model)
 			var cushion:=Vector3(-.341,.505,.082) if model=="toyota_corolla_s_2012" else Vector3(-.36,.446,.005)

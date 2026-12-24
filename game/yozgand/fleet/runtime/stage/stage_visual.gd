@@ -135,6 +135,8 @@ func _premium(model: String, role: String) -> Node3D:
 		var root := _source(model, role)
 		if root == null:
 			return null
+		if preload("./urban_finish_batch.gd").VERIFIED.has(models.get(model,{}).get("files",{}).get(role,{}).get("sha256","")):
+			preload("./urban_finish_batch.gd").apply(root)
 		var scene := PackedScene.new()
 		var error := scene.pack(root)
 		root.free()

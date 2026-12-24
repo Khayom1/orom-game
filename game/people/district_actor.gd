@@ -33,6 +33,39 @@ var retiring:=false
 var shape_clear:=true
 var step_count:=0
 var lod_time:=0.
+# Ordinary resident walk/idle loops have only bone transform tracks. Their
+# sample times may share a display frame when physics catches up. Collect
+# their scaled timeline distance and evaluate the *last* visible pose once.
+# Timetables, root motion and hull sweeps still execute every physics step.
+var _pose_dt:=0.
+var _pose_blend:=0.
+var _clock_safe:Dictionary={}
+var pose_requests:=0
+var pose_advances:=0
+func _bone_only(clip:String)->bool:
+	if not _clock_safe.has(clip):
+		var a:=anim.get_animation(clip);var ok:=a!=null
+		if a:
+			for i in a.get_track_count():
+				if a.track_get_type(i) not in [Animation.TYPE_POSITION_3D,Animation.TYPE_ROTATION_3D,Animation.TYPE_SCALE_3D]:ok=false;break
+		_clock_safe[clip]=ok
+	return _clock_safe[clip]
+func _flush_samples()->void:
+	if _pose_dt==0. or not is_instance_valid(anim):return
+	var scale_before:=anim.speed_scale
+	anim.speed_scale=1.
+	anim.advance(_pose_dt)
+	anim.speed_scale=scale_before
+	pose_advances+=1;_pose_dt=0.
+func _sample(dt:float)->void:
+	pose_requests+=1
+	if _pose_blend>0. or not _bone_only(current_clip):
+		_flush_samples()
+		anim.advance(dt);pose_advances+=1;_pose_blend=maxf(0.,_pose_blend-dt*absf(anim.speed_scale));return
+	_pose_dt+=dt*anim.speed_scale
+func _process(_dt:float)->void:
+	_flush_samples()
+
 var wait_time:=0.
 var blocked_ticks:=0
 var rest_look:=Vector3.INF
@@ -103,6 +136,8 @@ func update_art(near:bool)->bool:
 	if is_instance_valid(body_art) and near==is_near:return true
 	var sc:PackedScene=art_pool.get_scene(person.art,near)
 	if sc==null:return false
+	_flush_samples()
+	_clock_safe.clear()
 	var phase_before:=Gait.phase_of(anim)
 	var clip_before:=current_clip
 	var next:=sc.instantiate() as Node3D
@@ -134,6 +169,8 @@ func _play(speed_now:float,dt:float)->void:
 	var walking:=speed_now>(.075 if current_clip=="walk" else .16)
 	var clip:="walk" if walking else "idle"
 	if clip!=current_clip:
+		_flush_samples()
+		_pose_blend=.17 if walking else .23
 		anim.get_animation(clip).loop_mode=Animation.LOOP_LINEAR
 		anim.play(clip,.17 if walking else .23)
 		current_clip=clip
@@ -164,6 +201,7 @@ func _physics_process(dt:float)->void:
 	var old:=global_position
 	if sitting_down and transit_seconds<=0.:return
 	if transit_seconds>0.:
+		_flush_samples()
 		transit_seconds=maxf(transit_seconds-dt,0.);fold=smoothstep(0.,1.,transit_seconds/.70)
 		if sitting_down:fold=1.-fold
 		body_art.position=departure_vector*fold
@@ -229,4 +267,4 @@ func _physics_process(dt:float)->void:
 	step_count+=1
 	_play(traveled/maxf(dt,.0001),dt)
 	var interval:=1./30. if is_near else 1./15.
-	if lod_time>=interval:anim.advance(lod_time);lod_time=0.
+	if lod_time>=interval:_sample(lod_time);lod_time=0.

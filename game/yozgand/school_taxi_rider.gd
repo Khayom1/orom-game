@@ -37,7 +37,7 @@ func seat_on(car:RefCounted)->void:
 	seat.position=preload("school_taxi_register.gd").SEATS[slot];seat.rotation.y=PI
 	# A seated passenger moves with the real chassis. One settled pose needs
 	# no 60 Hz clips, IK or collision hulls in a closed car.
-	seat.set_process(false)
+	seat.freeze_cabin_pose()
 func board()->void:
 	_remove();phase="aboard"
 func _cam_watches(q:Vector3)->bool:

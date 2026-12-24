@@ -39,6 +39,7 @@ const IMPOSTOR_CROP := [
 
 var _rng:=RandomNumberGenerator.new()
 var _v:=PackedVector3Array()
+var _ix:=PackedInt32Array()
 var _n:=PackedVector3Array()
 var _c:=PackedColorArray()
 var _water:=PackedVector2Array()
@@ -281,7 +282,8 @@ func _batch(a:Array,k:int,key:Vector2i,shift:Vector3,far:bool)->void:
 	ins.visibility_range_end=FAR if far else ([SWITCH,SWITCH,SWITCH,85.0,137.0][k] as float)
 	ins.visibility_range_begin_margin=0.0;ins.visibility_range_end_margin=0.0
 	add_child(ins)
-	var tris:=m.surface_get_array_len(0)/3
+	var count:=m.surface_get_array_index_len(0)
+	var tris:=(count if count>0 else m.surface_get_array_len(0))/3
 	var which:="far" if far else "near"
 	stats["triangles_"+which+"_all"]+=int(tris)*a.size();stats["batches_"+which]+=1
 
@@ -309,6 +311,7 @@ func _tri(a:Vector3,b:Vector3,c:Vector3,refn:Vector3,color:Color,detail:PackedVe
 	for idx:int in [0,2,1]:
 		var semantic_index:=1-idx if reversed and idx<2 else idx
 		var semantic:=detail[semantic_index] if detail.size()==3 else Vector2(2.,0.)
+		_ix.append(_v.size())
 		_v.append(points[idx]);_n.append(n);_c.append(color);_uv.append(Vector2(.875,.5));_detail_uv.append(semantic)
 func _pole(a:Vector3,b:Vector3,r0:float,r1:float,col:Color,sides:int)->void:
 	var up:=a.direction_to(b)
@@ -353,10 +356,12 @@ func _sprig(center:Vector3,width:float,height:float,rad:float,tilt:float,k:int,c
 	var u0:=(float(k)*128.0+1.2)/512.0;var u1:=(float(k+1)*128.0-1.2)/512.0
 	var uv:=[Vector2(u0,.99),Vector2(u1,.99),Vector2(u1,.01),Vector2(u0,.01)]
 	var n:=(Vector3.UP*.82+side*.35).normalized()
-	for j in [0,2,1,0,3,2]:
+	var first:=_v.size()
+	for j:int in [0,2,1,0,3,2]:_ix.append(first+j)
+	for j in 4:
 		_v.append(p[j]);_n.append(n);_c.append(col);_uv.append(uv[j]);_detail_uv.append(Vector2(1.,2.+float(posmod(int(floor(absf(rad)*2.3)),2)) if k==2 else 0.))
 func _tree(k:int,far:bool)->ArrayMesh:
-	_v.clear();_n.clear();_c.clear();_uv.clear();_detail_uv.clear()
+	_ix.clear();_v.clear();_n.clear();_c.clear();_uv.clear();_detail_uv.clear()
 	var rng:=RandomNumberGenerator.new();rng.seed=88156+712*k
 	var bark:=MAT[k] as Color
 	if k==3:
@@ -461,7 +466,7 @@ func _tree(k:int,far:bool)->ArrayMesh:
 				_tri(p,left,tip,normal,color,tag);_tri(p,tip,right,normal,color,tag)
 			_crown(p+normal*.005,Vector3(.013,.011,.013),Color("#ae9045"),5,2,flower_rng,6.)
 	var mesh:=ArrayMesh.new();var arrays:=[];arrays.resize(Mesh.ARRAY_MAX)
-	arrays[Mesh.ARRAY_VERTEX]=_v;arrays[Mesh.ARRAY_NORMAL]=_n;arrays[Mesh.ARRAY_COLOR]=_c;arrays[Mesh.ARRAY_TEX_UV]=_uv
+	arrays[Mesh.ARRAY_INDEX]=_ix;arrays[Mesh.ARRAY_VERTEX]=_v;arrays[Mesh.ARRAY_NORMAL]=_n;arrays[Mesh.ARRAY_COLOR]=_c;arrays[Mesh.ARRAY_TEX_UV]=_uv
 	if not far:arrays[Mesh.ARRAY_TEX_UV2]=_detail_uv
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
 	mesh.surface_set_material(0,_mat if far else (_near_herb_material if k==3 else _near_tree_material))

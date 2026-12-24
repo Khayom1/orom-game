@@ -889,16 +889,19 @@ func _tick_blink(delta: float) -> void:
 		_blink_phase = 0.0
 		_blink_wait = _rng.randf_range(2.7, 6.8)
 	_blink_phase = minf(_blink_phase + delta / 0.17, 1.0)
-	var close: float = sin(_blink_phase * PI)
+	var close: float = sin(_blink_phase * PI) if _blink_phase<1.0 else 0.0
 	for item in _mouth_meshes:
 		var mouth := item.mesh as MeshInstance3D
 		var current := mouth.get_blend_shape_value(item.index)
-		mouth.set_blend_shape_value(item.index,lerpf(current,_speech_energy*0.66,1.0-exp(-delta*19.0)))
+		var goal:=_speech_energy*.66
+		if current!=goal:
+			var v:=lerpf(current,goal,1.0-exp(-delta*19.0))
+			mouth.set_blend_shape_value(item.index,goal if absf(v-goal)<.000001 else v)
 	for item in _blink_meshes:
 		var mesh := item["mesh"] as MeshInstance3D
-		if item["left"] >= 0:
+		if item["left"] >= 0 and mesh.get_blend_shape_value(item["left"])!=close:
 			mesh.set_blend_shape_value(int(item["left"]), close)
-		if item["right"] >= 0:
+		if item["right"] >= 0 and mesh.get_blend_shape_value(item["right"])!=close*.97:
 			mesh.set_blend_shape_value(int(item["right"]), close * 0.97)
 
 

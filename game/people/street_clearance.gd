@@ -21,6 +21,34 @@ var _legal_until:=0.
 var _legal_dir:=Vector3.ZERO
 var _pass:=true
 
+# Static authored Panj street segments. Store exact bounds/centrelines just
+# once; frequent moving-foot guards no longer rebuild and scan every town
+# street twice for a resident's single 6–18 cm look-ahead.
+const PANJ_CELL:=8.
+static var _road_bins:Dictionary={}
+static func on_panj_lane(point:Vector2,inclusive:bool=false)->bool:
+	if _road_bins.is_empty():
+		for row:Dictionary in TownPlan.CHASHMASOR_STREETS:
+			var w:float=row.width+.30
+			for i in range(1,row.points.size()):
+				var a:Vector3=row.points[i-1];var b:Vector3=row.points[i]
+				var u:=Vector2(a.x,a.z);var v:=Vector2(b.x,b.z)
+				var box:=Rect2(u,Vector2.ZERO).expand(v).grow(w)
+				var seg:=[box,u,v,w*w]
+				for z in range(floori(box.position.y/PANJ_CELL),floori(box.end.y/PANJ_CELL)+1):
+					for x in range(floori(box.position.x/PANJ_CELL),floori(box.end.x/PANJ_CELL)+1):
+						var k:=Vector2i(x,z)
+						if not _road_bins.has(k):_road_bins[k]=[]
+						_road_bins[k].append(seg)
+	var k:=Vector2i(floori(point.x/PANJ_CELL),floori(point.y/PANJ_CELL))
+	if not _road_bins.has(k):return false
+	for seg:Array in _road_bins[k]:
+		var box:Rect2=seg[0]
+		if not box.has_point(point):continue
+		var d:=Geometry2D.get_closest_point_to_segment(point,seg[1],seg[2]).distance_squared_to(point)
+		if d<float(seg[3]) or (inclusive and d==float(seg[3])):return true
+	return false
+
 func outside(district:Node3D,p:Vector3)->bool:
 	var roads:RefCounted=district.get("home_life")
 	if not roads or not roads._outside_lane(p):return false
@@ -31,13 +59,7 @@ func outside(district:Node3D,p:Vector3)->bool:
 	if town.arrival_asphalt_at(p):return false
 	var legacy:Vector3=at+town.LEGACY_ARRIVAL
 	var pos:=Vector2(legacy.x,legacy.z)
-	for row:Dictionary in TownPlan.CHASHMASOR_STREETS:
-		var w:float=row.width+.30
-		for i in range(1,row.points.size()):
-			var a:Vector3=row.points[i-1];var b:Vector3=row.points[i]
-			var u:=Vector2(a.x,a.z);var v:=Vector2(b.x,b.z)
-			if Rect2(u,Vector2.ZERO).expand(v).grow(w).has_point(pos) and Geometry2D.get_closest_point_to_segment(pos,u,v).distance_squared_to(pos)<w*w:return false
-	return true
+	return not on_panj_lane(pos)
 
 func can_step(actor:CharacterBody3D,vel:Vector3,dt:float,authorised_direct:bool)->bool:
 	var here:=actor.global_position
