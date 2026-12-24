@@ -4,6 +4,7 @@ extends Node3D
 ## medium cell draws unchanged except a single per-instance alpha switch.
 ## No whole-world per-frame scan, per-tree nodes, timers or physics bodies.
 const BANK=preload("tree_bank.gd")
+const SHADOW=preload("shadow_bank.gd")
 const CELL=12.0
 const ENTER=6.0
 const LEAVE=7.5
@@ -97,6 +98,7 @@ func _process(delta:float)->void:
  var cam:=get_viewport().get_camera_3d()
  if not is_instance_valid(cam):
   _drop_all();_changed=false;return
+ _update_shadows()
  var p:=cam.global_position
  if not p.is_finite():return
  if not _changed and _last_camera==cam and _last.distance_squared_to(p)<.0144:return
@@ -156,6 +158,47 @@ func _show(entry:Array)->void:
  var suppressed:=tint;suppressed.a=0.
  batch.multimesh.set_instance_color(index,suppressed)
  _live[entry[0]]=[entry,slot];_promoted+=1
+ _refresh_slot_shadow(entry,slot,_shadow_sun())
+
+
+# A single directly authored world sun (the same node visit_lighting uses).
+# If a second direct shadow light is introduced, retain full real geometry.
+func _shadow_sun()->DirectionalLight3D:
+ var sun:DirectionalLight3D=null
+ for child in get_viewport().get_children():
+  if child is Light3D and child.shadow_enabled and child.is_visible_in_tree():
+   if not child is DirectionalLight3D or sun!=null:return null
+   sun=child
+ return sun
+
+func _refresh_slot_shadow(entry:Array,slot:MultiMeshInstance3D,sun:DirectionalLight3D)->void:
+ var batch:MultiMeshInstance3D=entry[1]
+ if not is_instance_valid(batch) or not is_instance_valid(slot):return
+ var original:=batch.cast_shadow
+ var proxy:=slot.get_node_or_null("SourceTreeShadow") as MeshInstance3D
+ var data:Dictionary={}
+ if original==GeometryInstance3D.SHADOW_CASTING_SETTING_ON:
+  data=SHADOW.proxy_for(slot.multimesh.mesh,slot.global_transform,sun)
+ if data.is_empty():
+  if is_instance_valid(proxy):proxy.hide()
+  slot.cast_shadow=original
+  return
+ if not is_instance_valid(proxy):
+  proxy=MeshInstance3D.new()
+  proxy.name="SourceTreeShadow"
+  proxy.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+  proxy.layers=slot.layers
+  proxy.mesh=data["mesh"]
+  proxy.custom_aabb=data["bounds"]
+  slot.add_child(proxy)
+ proxy.show()
+ slot.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+func _update_shadows()->void:
+ if _live.is_empty():return
+ var sun:=_shadow_sun()
+ for pair:Array in _live.values():
+  _refresh_slot_shadow(pair[0],pair[1],sun)
 
 func _hide(id:StringName,restore:bool)->void:
  var pair:Array=_live[id];_live.erase(id)
