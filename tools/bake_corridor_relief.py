@@ -141,9 +141,78 @@ for side in (-1,1):
             t=s+rng.uniform(-2,2); q=pose(t,side*rng.uniform(13.6,22))
             if accept(q,t,False):
                 rocks.append([round(float(q[0]),2),round(float(q[1]),2),round(rng.uniform(.7,1.8),2),rng.randrange(629),rng.randrange(3)])
+# Additional orchard margins and narrow shelterbelt groups. These are illustrative
+# planting choices, not a survey of real trees. Prefer the spaces beside actual
+# mapped house clusters or cultivated boundaries; retain long clear field views.
+# Mature rows tuck behind gardens rather than following the verge like lampposts.
+garden_rng=random.Random(382027)
+stems=[np.array(r[1:3]) for r in recipe["records"]+rows if r[0]<2]
+gardens=[]
+def garden_tree(p,t,kind,scale):
+    if max(np.abs(p))<1080 or not 1250<t<6550:return False
+    sr,gap,_side=nearest(p)
+    if abs(t-sr)>18 or not 18.0<=gap<=79.0:return False
+    if min(abs(sr-j) for j in known_junctions)<32:return False
+    # Nearby existing canopy includes both authored stems and protected stock
+    # woodland masks. No new trees in water, yards/buildings, roads or crops.
+    canopy=(3.1 if kind==0 else 1.55)*scale
+    if box_gap(p,build)<canopy+2. or box_gap(p,damp)<canopy+5.:return False
+    if in_polys(p,fb,fields) or in_polys(p,gb,grove):return False
+    if any(np.linalg.norm(q-p)<5.+canopy*.5 for q in stems):return False
+    if box_gap(p,build)>58. and box_gap(p,fb)>60.:return False
+    p=np.round(p,2);stems.append(p)
+    gardens.append([kind,float(p[0]),float(p[1]),round(scale*100),
+                    garden_rng.randrange(629),garden_rng.randrange(17),1,0])
+    return True
+
+for side in (-1,1):
+    s=1270.+garden_rng.uniform(0,52)
+    while s<6510:
+        s+=garden_rng.uniform(58,136)
+        if garden_rng.random()<.13:continue
+        # Alternating taller poplars and spreading orchard crowns, never the
+        # repetitive single-file arrangement of trees sampled on a road line.
+        kind=1 if garden_rng.random()<.30 else 0
+        lateral=garden_rng.uniform(20.,57.)
+        tilt=garden_rng.uniform(-.50,.50)
+        count=garden_rng.randrange(3,7)
+        spacing=garden_rng.uniform(7.2,10.8)
+        for j in range(count):
+            t=s+(j-count*.5)*spacing+garden_rng.uniform(-1.6,1.6)
+            q=pose(t,side*(lateral+(t-s)*tilt+garden_rng.uniform(-2.0,2.0)))
+            sc=garden_rng.uniform(.88,1.25) if kind==1 else garden_rng.uniform(1.12,1.51)
+            garden_tree(q,t,kind,sc)
+# Where the model already draws actual building footprints, place fruit trees
+# in side gardens, not on roofs or in the road. Preserve an unobstructed front
+# entrance on the road-facing wall. Group by street interval before choosing
+# the plausible yard so an urban cluster is not mechanically planted per house.
+plots={}
+for bld in context["building_candidates"]:
+    centre=np.array(bld["center"]);s,gap,side=nearest(centre)
+    if 1300<s<6500 and 14<gap<73. and bld["area_m2"]>45.:
+        plots.setdefault((int(s//64),side),[]).append((s,centre,bld))
+for key in sorted(plots):
+    if garden_rng.random()<.18:continue
+    options=plots[key]; garden_rng.shuffle(options)
+    count=0
+    for s,centre,bld in options:
+        poly=np.array(bld["footprint"]); edge=poly[:-1] if np.array_equal(poly[0],poly[-1]) else poly
+        order=list(range(len(edge)));garden_rng.shuffle(order)
+        for j in order:
+            a0,a1=edge[j],edge[(j+1)%len(edge)]
+            mid=(a0+a1)*.5;v=mid-centre
+            if np.linalg.norm(v)<1.:continue
+            q=mid+v/np.linalg.norm(v)*garden_rng.uniform(7.8,10.2)
+            t,road_gap,side=nearest(q)
+            if road_gap+2.0<nearest(centre)[1]:continue
+            sc=garden_rng.uniform(1.18,1.63)
+            if garden_tree(q,t,0,sc):count+=1
+            if count>=2:break
+        if count:break
+rows.extend(gardens)
 manifest=dict(version=1,classification="Illustrative roadside artistic terrain and vegetation, not additional geographic survey. No road profile changes.",route_length_m=round(L,3),grid_m=15,
               offset_units="centimetres",relief_grid=grid,
-              verges=dict(tree_windows=[],windows=[dict(id="supplementary_verges",begin=1100,end=6670)],types=recipe["types"],records=rows),
+              verges=dict(tree_windows=[],windows=[dict(id="supplementary_verges",begin=1100,end=6670),dict(id="garden_shelterbelts",begin=1250,end=6550)],types=recipe["types"],records=rows),
               stone_groups=rocks)
 target=BASE/"corridor-relief.json"
 target.write_text(json.dumps(manifest,separators=(",",":"))+"\n")

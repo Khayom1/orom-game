@@ -11,3 +11,17 @@
 - `road_photo_sources.json` pins the original 2K diffuse, OpenGL normal, and roughness map URLs, SHA-256, MD5, byte size and 3 m physical repeat. Reproduce offline with `python tools/bake_road_photo_materials.py <verified-source-directory>`. Both shipped textures remain 2048×2048. The measured luminance (R) and normal XY (GB) are losslessly packed; A is roughness data, not opacity. Asphalt roughness remains original 8 bit; gravel roughness uses 64 scalar levels (maximum error 2/255 to avoid an oversized source blob). All 2K RGB detail is unchanged.
 - Texture import requests high-quality BPTC/ASTC GPU blocks, mipmaps, no alpha-border/premultiply or colour conversion. The two assets are shared per resource, not copied per road. The asphalt was actually imported to 5.4 MiB BPTC/ASTC including mip chain. The bounded gravel ASTC import was not completed under current CPU contention; exact full-2K lossless gravel was used for headless material/support validation. No physical Android device benchmark was run.
 - The same metric photograph, normal map and roughness are bound to the original batched mapped streets, native Panj arrival, painted highway corridor, and civic tarmac. Existing terrain, roads, widths, junctions, crossings, grades, support collision, rills, footways, authored stone colours, paint and night retroreflection stay in their existing surface meshes/shading. The new data is sampled once per interior material pixel; only the narrow asphalt-gravel blend needs two reads. Explicit anisotropic derivatives and an unresolved-grain fade leave the original large scale weathering visible at distance. No new decals, lights, draw surfaces or renderer resolution settings.
+
+## Sparse pasture scan (post-Code37 review)
+- [Sparse Grass](https://polyhaven.com/a/sparse_grass), Amal Kumar, Poly Haven,
+  CC0. The physical repeat is 2 m. The checked-in 2048 × 2048 packed texture
+  has measured diffuse luminance, GL normal XY and vegetation coverage,
+  RGB is losslessly encoded and alpha coverage has 64 levels (at most 2/255 quantization); no alpha-border modification.
+- Rebuild with `python tools/bake_sparse_grass_study.py <verified-local-source-directory>`.
+  Source URLs/digests are pinned in `sparse_grass_source.json`. Generic ground
+  art, not surveyed vegetation in Tajikistan.
+- The terrain shader substitutes one of the existing two fine-earth reads
+  inside the original vegetated plots, preserves the old material on exposed
+  earth, and fades the photo detail when too small to resolve. Subsequent
+  existing frontage/footpath masks remain authoritative. No new terrain mesh
+  or collider, no render-scale change.

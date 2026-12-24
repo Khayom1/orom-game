@@ -259,6 +259,9 @@ func _build_district() -> void:
 	yards.name = "YozgandStreetCourts"
 	add_child(yards)
 	var yard_report: Dictionary = yards.build_village(data, (preload(BASE + "frontages.json") as JSON).data, barriers, plants.placed, elevation)
+	var lamps:Node3D=preload("res://game/yozgand/settlement_street_fittings.gd").new()
+	lamps.name="SettlementStreetLanterns"
+	add_child(lamps);lamps.setup(self,plants.placed,rural.pole_positions)
 	counts = {
 		"source_footprints": data["buildings"].size(), "replacement_footprints": excluded.size(),
 		"planned_exteriors": data["buildings"].size() - excluded.size(), "family_interiors": homes["placements"].size(),

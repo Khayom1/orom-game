@@ -371,17 +371,20 @@ func _instance_payload(cell: Vector2i, k: int, records: Array) -> Dictionary:
 		colors[i] = a.lerp(b, q)
 	_instance_height_queries += records.size()
 	var bounds := AABB(Vector3(-CELL*.5-6,low-1,-CELL*.5-6),Vector3(CELL+12,high-low+15,CELL+12))
-	var draw_bounds := _static_undergrowth_bounds(k,transforms,bounds)
+	var draw_bounds := _static_vegetation_bounds(k,transforms,bounds)
 	var result := {"transforms":transforms,"colors":colors,"bounds":bounds,"draw_bounds":draw_bounds}
 	_instance_payloads[key]=result
 	return result
 
-func _static_undergrowth_bounds(k: int, transforms: Array[Transform3D], original: AABB) -> AABB:
-	# k<2 are the tree casts and the near/far pairs; those don't change.
-	# Corridor clumps are static StandardMaterial meshes with no vertex
-	# displacement or shadow pass. Engine frustum culling remains per camera.
-	if k < 2 or transforms.is_empty(): return original
+func _static_vegetation_bounds(k: int, transforms: Array[Transform3D], original: AABB) -> AABB:
+	# The same clipped world box is used for both near tree geometry and the
+	# crossed distant canopy. These authored trees have static transforms.
+	# Its padded envelope includes both poses and all wind displacement (<=
+	# 0.036 world metres). Godot culls camera and directional shadow volumes
+	# independently; leaving a batch out of one never disables the other.
+	if transforms.is_empty(): return original
 	var geometry := near_mesh[k].get_aabb()
+	if k<2: geometry = geometry.merge(far_mesh[k].get_aabb())
 	var occupied := transforms[0] * geometry
 	for i in range(1,transforms.size()):
 		occupied = occupied.merge(transforms[i] * geometry)

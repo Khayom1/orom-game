@@ -1,0 +1,42 @@
+{
+  "asset": "Sparse Grass",
+  "creator": "Amal Kumar",
+  "license": "CC0",
+  "source": "https://polyhaven.com/a/sparse_grass",
+  "physical_repeat_metres": 2,
+  "size": [
+    2048,
+    2048
+  ],
+  "luminance_p02_p98": [
+    43.5742,
+    96.36
+  ],
+  "packed_channels": {
+    "R": "luminance normalized from measured diffuse",
+    "G": "normal GL X",
+    "B": "normal GL Y",
+    "A": "measured vegetation mask quantized to 64 levels (max error 2/255)"
+  },
+  "inputs": {
+    "Diffuse": {
+      "size": 3733797,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/sparse_grass/sparse_grass_diff_2k.jpg",
+      "md5": "b181e9c61bae87c1bb9b14eecd767d65",
+      "sha256": "3b655de96161164bf2324e136b3409ad8417c9f94750bc008e9c93ee507c2fac"
+    },
+    "nor_gl": {
+      "size": 5892473,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/sparse_grass/sparse_grass_nor_gl_2k.jpg",
+      "md5": "8ec54ff3b639e6e044ea83792d7c49b0",
+      "sha256": "5539a5913653a106a4e8a699a1d288f0b41907775b5fb36156ef5be2e937718b"
+    },
+    "Mask": {
+      "size": 3471157,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/sparse_grass/sparse_grass_mask_2k.jpg",
+      "md5": "3a2c72bb863728531b6f20afd5292c4a",
+      "sha256": "44bee8e9211e5c98874ce545fa1d8dc6af272bd36c03f3b7a49846e9c19b25c6"
+    }
+  },
+  "output_sha256": "4c25cadc37084fd2a856dcf127e7a320cffcd6cad45da4c7409a84b8c842558f"
+}

@@ -8,6 +8,7 @@ const Retire:=preload("transit_visual_retire.gd")
 const Seat:=preload("res://game/people/seated_near.gd")
 const Driver := preload("res://game/character_visual.gd")
 const GROUND_MESH := preload("res://game/yozgand/panj_service_contact.tres")
+const SOLAR_HULLS:MeshLibrary=preload("res://assets/traffic_fleet/afternoon_casters.res")
 const ROLL_RADIUS := .301
 # Baked original local body kits; these strings do not load distant unused vans.
 const WORK_SCENES := {
@@ -106,13 +107,27 @@ func set_detail(want_near:bool)->bool:
 		Retire.detach(driver);driver.queue_free();driver=null
 	return true
 
-static func attach_grounding(chassis:Node3D,offset_y:float)->void:
+static func attach_grounding(chassis:Node3D,offset_y:float,shape_name:String="opel_astra_g")->void:
+	# Traffic artwork has shadows disabled: keep its dozens of material
+	# surfaces out of the shadow passes. This single opaque low-cost caster
+	# is fitted offline to this model's real roof, body and four wheels.
+	# It participates only in the engine's shadow map, NOT the main image,
+	# collision, seats or reflections. The existing contact plane is retained.
+	var id:=SOLAR_HULLS.find_item_by_name(shape_name)
+	if id>=0:
+		var hull:=MeshInstance3D.new();hull.name="TrafficShadowShape"
+		hull.mesh=SOLAR_HULLS.get_item_mesh(id)
+		hull.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+		hull.gi_mode=GeometryInstance3D.GI_MODE_DISABLED
+		# Beyond the largest existing 80 m sun cascade plus a vehicle length.
+		hull.visibility_range_end=88.;hull.visibility_range_end_margin=3.
+		chassis.add_child(hull)
 	var patch:=MeshInstance3D.new();patch.name="GroundContactShade";patch.mesh=GROUND_MESH
 	patch.position.y=offset_y;patch.visibility_range_end=40.
 	patch.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF;chassis.add_child(patch)
 
 func _decorate()->void:
-	attach_grounding(body,.016 if role==&"western_shared_taxi" or str(role).begins_with("regional_") else .047)
+	attach_grounding(body,.016 if role==&"western_shared_taxi" or str(role).begins_with("regional_") else .047, String(role) if WORK_SCENES.has(role) else String(spec.get("model","opel_astra_g")))
 	# Original door strip, Cyrillic lettering, four small wheel-safe extents;
 	# never load another car texture or place a real-world emergency emblem.
 	if not str(spec.label).is_empty():

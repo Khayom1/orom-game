@@ -36,8 +36,10 @@ func run()->void:
    high_rise=maxf(high_rise,g);high_fall=minf(high_fall,g)
  ck(unchanged==r.frames.size(),"all actual road-ring vertices identical including stitched shoulders")
  var layer:Node3D=w.route_context.country_verges
- ck(is_instance_valid(layer) and layer.stats.selected_stems==63 and layer.stats.ground_clumps==2748 and layer.stats.unsafe_runtime_rejections==0,"all new native plants deployed from manifest")
+ ck(is_instance_valid(layer) and layer.stats.selected_stems==193 and layer.stats.ground_clumps==2748 and layer.stats.unsafe_runtime_rejections==0,"all new native plants deployed from manifest")
  ck(layer.near_mesh[0]==w.route_context.landscape.near_mesh[0] and layer.near_mesh[4]==w.route_context.landscape.near_mesh[4],"real shared meshes, no extra GPU assets for plants")
+ ck(layer.stats.by_window["supplementary_verges"]==[29,34,1000,1014,734],"preserve the earlier 63 stems and every earlier understory group")
+ ck(layer.stats.by_window["garden_shelterbelts"]==[98,32,0,0,0],"real native shared orchard/poplar inventory for the new margin layer")
  var plants:=0; var closest:=INF
  for cell:Vector2i in layer.spots:
   for k in 5:

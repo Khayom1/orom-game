@@ -55,3 +55,21 @@ Second pass `qa/yozgand_meadow_art_test.gd`: 13218/13218,
 Existing full district route: 1131/1131. Cable envelopes checked for 314
 existing stock stems and 151 authored trees against 447 spans, no overlap.
 Regenerate added meadow manifest with `python tools/bake_country_meadow.py`.
+
+## Code37 orchard margins and shelterbelts
+
+A second deterministic planting recipe puts spreading orchard crowns in side
+gardens and groups taller poplars at cultivated margins. These are illustrative
+trees, not a reconstruction of individual local holdings. The recipe uses the
+existing mapped building and crop envelopes, avoids wooded and wet polygons,
+keeps entrance-facing walls open and preserves the historic quiet stretches.
+New roots range from 18.80 to 75.52 m off the road centerline, at stations
+1.482–6.505 km. The 130 trees (98 broadleaf, 32 poplar) append to the earlier
+63-stem planting; no existing plant, field, terrain or road geometry is moved.
+They reuse the same mature leafy meshes, bark, cutout artwork, distance
+portraits, spatial instancing and local wood collision registry. There is no
+new tree texture, new per-tree scene node, global frame update or renderer option.
+
+Native route regression: 1,529/1,529 support rings identical to the control,
+4,381/4,381 assertions; 314 stock plus 281 authored tree envelopes against
+447 overhead-wire spans, no intersection. This is not a device FPS test.

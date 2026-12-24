@@ -31,7 +31,7 @@ func run()->void:
     envelope_hits+=1;printerr("COUNTRY STOCK CABLE CLASH ",p)
    stock_count+=1
  print("COUNTRY_UTILITY_CLEARANCE stock_trees=",stock_count," authored_trees=",count," cable_intersections=",envelope_hits," spans=",line.spans.size())
- quit(0 if envelope_hits==0 and count==151 else 1)
+ quit(0 if envelope_hits==0 and count==281 else 1)
 
 
 func intersects_wire(bounds:AABB,line:Node3D)->bool:

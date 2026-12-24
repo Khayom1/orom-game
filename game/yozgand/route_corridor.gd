@@ -92,6 +92,8 @@ func setup(route: Dictionary, terrain_sampler: Callable, existing_roads: Array =
 	road_mat.set_shader_parameter("road_gravel_detail",preload("res://assets/yozgand_real/materials/road_gravel_2k.webp"))
 	road_mat.set_shader_parameter("road_photo_ready",true)
 	ground_mat.set_shader_parameter("actual_aggregate",stone)
+	ground_mat.set_shader_parameter("sparse_grass_study",preload("res://assets/yozgand_real/materials/sparse_grass_2k.webp"))
+	ground_mat.set_shader_parameter("sparse_grass_ready",true)
 	ground_mat.set_shader_parameter("soil_gravel_scan",preload("res://assets/yozgand_real/materials/road_gravel_2k.webp"))
 	ground_mat.set_shader_parameter("soil_gravel_ready",true)
 	# Shared with the existing outer VisualValley; already exported.

@@ -3,6 +3,11 @@ render_mode cull_disabled, diffuse_burley, specular_schlick_ggx;
 #include "res://game/yozgand/panj_surface_detail.gdshaderinc"
 #include "res://game/yozgand/settlement_cover.gdshaderinc"
 #include "res://game/yozgand/soil_gravel_finish.gdshaderinc"
+// Real CC0 sparse pasture scan (Poly Haven, Amal Kumar, 2 m tile).
+// The vegetation material replaces one of the two near-earth study reads;
+// no added mesh, decal or additional texture fetch on close pixels.
+uniform sampler2D sparse_grass_study : hint_default_white, repeat_enable, filter_linear_mipmap_anisotropic;
+uniform bool sparse_grass_ready=false;
 uniform sampler2D aggregate_tile : hint_default_white, repeat_enable, filter_linear_mipmap_anisotropic;
 // Same already shipped regional matte color map and projection as VisualValley.
 uniform sampler2D regional_palette : source_color, filter_linear_mipmap, repeat_disable;
@@ -80,7 +85,27 @@ void fragment(){
   field=mix(field,regional,handoff);
  }else{
   if(relief>0.){
-  vec4 photo=panj_detail_sample(p);
+  vec4 photo;
+  if(sparse_grass_ready){
+   // Respect the existing plot classification and physically scaled
+   // derivatives. Preserve the old two-read soil outside vegetated cells.
+   float grass_fraction=smoothstep(.37,.78,rowid)*(1.-bund*.9);
+   if(grass_fraction>.015){
+    vec2 guv=p*.5+vec2(.17,.38);
+    // Substitutes one of the two old normal/color reads. Reusing the
+    // second soil tile retains non-periodic broad-scale field variation.
+    vec4 base_study=textureGrad(actual_aggregate,p*.56,map_dx*.56,map_dy*.56);
+    vec4 grass_study=textureGrad(sparse_grass_study,guv,map_dx*.5,map_dy*.5);
+    photo=mix(base_study,grass_study,grass_fraction);
+    // True patch-level roots, scattered blades and exposed earth.
+    // The masked tint preserves local land palette and vanishes before
+    // the scan footprint becomes sub-pixel. Tracks and slabs are applied later.
+    float plant=grass_study.a;
+    float texture_tone=(grass_study.r-.5)*.28;
+    vec3 ground_tint=vec3(.035,.006,-.019)+vec3(-.15,.16,-.09)*(plant-.128);
+    field+=grass_fraction*relief*(vec3(1.,.95,.82)*texture_tone+ground_tint);
+   }else{photo=panj_detail_sample(p);}
+  }else{photo=panj_detail_sample(p);}
   field+=vec3(1.,.94,.81)*(photo.r-.5)*relief*.37;
   NORMAL=layered_normal(VERTEX,NORMAL,p,photo.gb*2.-1.,relief);
   }else{NORMAL=normalize(NORMAL);}
