@@ -57,7 +57,7 @@ func layout()->bool:
 	t16=town.global_transform*Transform3D(Basis.IDENTITY,town._tree_points[16].origin)
 	var count:=0
 	for n in public_props.get_children():
-		if str(n.name).begins_with("BarkCore") and n.shape is ConvexPolygonShape3D:count+=1
+		if str(n.name).begins_with("BarkCore") and n.shape is CylinderShape3D:count+=1
 	check(count==45 and not panj.solo_arrival_contact_enabled and public_props.get_node_or_null("PanjRaisedCurb")==null,
 		"identical fitted 45 trunk cores without enabling Solo curb or footwork")
 	var trunk_hit:=ray(t16*Vector3(-.48,.76,.03),t16*Vector3(.10,.76,.03))

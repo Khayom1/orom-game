@@ -28,6 +28,9 @@ func _run()->void:
 		var mesh:=batch.multimesh.mesh as ArrayMesh
 		var arrays:=mesh.surface_get_arrays(0)
 		shapes.append({"bounds":mesh.get_aabb(),"vertices":arrays[Mesh.ARRAY_VERTEX],"indices":arrays[Mesh.ARRAY_INDEX]})
+	var hi:ArrayMesh=grove._geometry.high
+	var hi_arrays:=hi.surface_get_arrays(0)
+	shapes.append({"bounds":hi.get_aabb(),"vertices":hi_arrays[Mesh.ARRAY_VERTEX],"indices":hi_arrays[Mesh.ARRAY_INDEX]})
 	var tested:=0
 	var issues:Array=[]
 	for pair in [[Layout.CHASHMASOR_HOSPITAL,HOSPITAL_VOLUME],[Layout.CHASHMASOR_PHARMACY,PHARMACY_VOLUME]]:
@@ -42,7 +45,7 @@ func _run()->void:
 				var triangles:=_hits(local,shapes[lod],box)
 				if triangles>0:
 					issues.append({"room":site.id,"tree":id,"at":str(world.origin),"lod":lod,"triangles":triangles})
-	var okay:=town._tree_points.size()==45 and tested==270 and issues.is_empty()
+	var okay:=town._tree_points.size()==45 and tested==360 and issues.is_empty()
 	print("CHASHMASOR_CLINICAL_CLEARANCE ",JSON.stringify({"passed":okay,"trees":town._tree_points.size(),"tree_lod_room_pairs":tested,"issues":issues}))
 	town.queue_free()
 	await process_frame

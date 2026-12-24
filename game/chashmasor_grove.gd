@@ -3,6 +3,7 @@ extends Node3D
 ## membership changes. One surface/material per nonempty bin, and one cheap
 ## shadow-only batch close to the two actual render cameras.
 const TreeMaker = preload("res://game/chashmasor_tree_mesh.gd")
+const ART=preload("res://assets/yozgand_real/anatomical_trees/tree_bank.gd")
 const RADII := [13.5,29.0,185.0]
 const SHADOW_DISTANCE := 17.0
 const HYSTERESIS := 1.28
@@ -30,6 +31,8 @@ var _old_optics:Array[Vector4]=[]
 var _camera_source:Callable
 var _old_global:Transform3D
 var _mat:ShaderMaterial
+var _far_mat:ShaderMaterial
+var _shade_tris:=0
 var _clock:=0.0
 var _checks:=0
 var _uploads:=0
@@ -42,13 +45,16 @@ func configure(poses:Array[Transform3D],camera_source:Callable)->void:
 	_camera_source=camera_source
 	if _geometry.is_empty():_geometry=TreeMaker.resources()
 	var meshes:Array=_geometry.meshes
-	_mat=(_geometry.material as ShaderMaterial).duplicate()
+	_mat=_geometry.material
+	_far_mat=_geometry.far_material
+	_shade_tris=_geometry.shade.surface_get_array_index_len(0)/3
 	_assignment.resize(_poses.size());_assignment.fill(NONE)
 	_shade_assignment.resize(_poses.size())
 	var envelope:AABB=meshes[0].get_aabb()
 	for mesh:ArrayMesh in meshes:
 		envelope=envelope.merge(mesh.get_aabb())
-		_tris.append(mesh.surface_get_array_index_len(0)/3)
+		var index_count:=mesh.surface_get_array_index_len(0)
+		_tris.append((index_count if index_count>0 else mesh.surface_get_array_len(0))/3)
 	var union:=AABB()
 	for i in _poses.size():
 		var bounds:AABB=(_poses[i]*envelope).grow(WIND_BOUND)
@@ -62,14 +68,14 @@ func configure(poses:Array[Transform3D],camera_source:Callable)->void:
 		mm.transform_format=MultiMesh.TRANSFORM_3D
 		mm.use_custom_data=true
 		mm.use_colors=true
-		mm.mesh=meshes[mini(i,2)]
+		mm.mesh=_geometry.shade if i==SHADE else meshes[i]
 		mm.instance_count=_poses.size()
 		mm.visible_instance_count=0
 		mm.custom_aabb=union
 		var batch:=MultiMeshInstance3D.new()
 		batch.name=["CrownNear","CrownMid","CrownFar","CrownShade"][i]
 		batch.multimesh=mm
-		batch.material_override=_mat
+		batch.material_override=_far_mat if i==2 else _mat
 		batch.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY if i==SHADE else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		batch.visible=false
 		add_child(batch)
@@ -80,7 +86,8 @@ func configure(poses:Array[Transform3D],camera_source:Callable)->void:
 	update_from_cameras(0.0,true)
 
 func set_weather(state:Dictionary)->void:
-	_mat.set_shader_parameter("wind",clampf(float(state.get("wind",.2))*1.7,0.0,1.85))
+	var amount:=clampf(float(state.get("wind",.2))*1.7,0.0,1.85)
+	_mat.set_shader_parameter("wind",amount);_far_mat.set_shader_parameter("wind",amount)
 
 func _rebuild_world_bounds()->void:
 	_old_global=global_transform
@@ -170,15 +177,19 @@ func _publish(i:int)->void:
 	var visual:=_buckets[i]
 	var mm:=visual.multimesh
 	var members:=_members[i]
+	var poses:Array[Transform3D]=[];var colors:=PackedColorArray()
 	for slot in members.size():
 		var tree:=members[slot]
 		mm.set_instance_transform(slot,_poses[tree])
-		mm.set_instance_color(slot,Color.WHITE)
+		var hue:=Color(_family[tree].r,_family[tree].g,_family[tree].b,1.)
+		mm.set_instance_color(slot,hue)
+		if i==0:poses.append(_poses[tree]);colors.append(hue)
 		mm.set_instance_custom_data(slot,_family[tree])
 		_writes+=1
 	mm.visible_instance_count=members.size()
 	mm.reset_instances_physics_interpolation()
 	visual.visible=not members.is_empty()
+	if i==0:ART.refresh_close(visual,2,poses,colors,_geometry.high)
 	_uploads+=1
 
 func diagnostics()->Dictionary:
@@ -190,7 +201,7 @@ func diagnostics()->Dictionary:
 		if counts[i]>0:color_batches+=1
 	return {"trees":_poses.size(),"lod_counts":counts,"total_culled":_poses.size()-counts[0]-counts[1]-counts[2],
 		"lod_triangle_count":Array(_tris),"color_resource_triangles":color_tris,"color_batches":color_batches,
-		"shadow_count":_members[SHADE].size(),"shadow_resource_triangles":_members[SHADE].size()*_tris[2],
+		"shadow_count":_members[SHADE].size(),"shadow_resource_triangles":_members[SHADE].size()*_shade_tris,
 		"membership":Array(_assignment),"camera_count":_photos.size(),"checks":_checks,"uploads":_uploads,
 		"instance_writes":_writes,"process_peak_ms":float(_peak_usec)/1000.0}
 

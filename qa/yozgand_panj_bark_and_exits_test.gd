@@ -19,7 +19,7 @@ func owner(hit:Dictionary)->Node:
 	return body.shape_owner_get_owner(body.shape_find_owner(hit.shape)) as Node if is_instance_valid(body) else null
 
 func inspect_tree(i:int,pose:Transform3D,verts:PackedVector3Array,index:PackedInt32Array)->void:
-	# Exactly the first three segments of the live near-LOD bark surface,
+	# The actual lower medium stem geometry,
 	# not the hull input. This excludes roots and all decorative leaf cards.
 	for height:float in [.24,.73,1.21,1.49]:
 		var t:=height/5.32
@@ -28,7 +28,7 @@ func inspect_tree(i:int,pose:Transform3D,verts:PackedVector3Array,index:PackedIn
 			var xy:=Vector2.from_angle(TAU*float(j)/12.)*.49
 			var outer:=axis+Vector3(xy.x,0.,xy.y)
 			var skin:=INF
-			for k in range(0,3*9*6,3):
+			for k in range(0,28*3,3):
 				var cross_point:Variant=Geometry3D.segment_intersects_triangle(outer,axis,verts[index[k]],verts[index[k+1]],verts[index[k+2]])
 				if cross_point is Vector3:skin=minf(skin,(pose*(cross_point as Vector3)).distance_to(pose*outer))
 			if not is_finite(skin):continue
@@ -134,12 +134,12 @@ func run()->void:
 	for col:Node in furniture.get_children():
 		if str(col.name).begins_with("BarkCore"):
 			cores+=1
-	check(town._tree_points.size()==EXPECTED and cores==(0 if old else EXPECTED),"45 original placements; exactly one fitted hull per tree when enabled")
+	check(town._tree_points.size()==EXPECTED and cores==(0 if old else EXPECTED),"45 original placements; exactly one lower cylinder per tree when enabled")
 	for i in town._tree_points.size():
 		inspect_tree(i,town._tree_points[i],arrays[Mesh.ARRAY_VERTEX],arrays[Mesh.ARRAY_INDEX])
 	print("PANJ_BARK comparison=",probes," outside=",bark_overruns," unavailable=",misses," max_overrun_m=",max_overrun)
 	check(probes==EXPECTED*4*12 and misses==0,"all live near-mesh bark rays have continuous native physical cores")
-	check(bark_overruns>0 if old else bark_overruns==0,"confirms old invisible square corners or new hull staying within visible bark")
+	check(bark_overruns>0 if old else bark_overruns==0,"confirms old invisible square corners or new cylinder staying within visible bark")
 	bench_samples()
 	await t16_walk()
 	await building_exits(panj)

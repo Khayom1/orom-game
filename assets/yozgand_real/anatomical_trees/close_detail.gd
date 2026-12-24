@@ -45,7 +45,40 @@ func register(batch:MultiMeshInstance3D,k:int,poses:Array[Transform3D],colors:Pa
   if not _bins.has(key):_bins[key]=[]
   _bins[key].append(entry);records.append([key,entry])
  _batch_rows[id]=records
- batch.tree_exiting.connect(_forget.bind(id),CONNECT_ONE_SHOT)
+ var cleanup:=_forget.bind(id)
+ if not batch.tree_exiting.is_connected(cleanup):batch.tree_exiting.connect(cleanup,CONNECT_ONE_SHOT)
+ _changed=true
+
+
+func rebind(batch:MultiMeshInstance3D,k:int,poses:Array[Transform3D],colors:PackedColorArray,detail_override:ArrayMesh=null)->void:
+ var id:=batch.get_instance_id()
+ var retained:Array=[]
+ if _batch_rows.has(id):
+  for row:Array in _batch_rows[id]:
+   var key:Vector2i=row[0];var entry:Array=row[1];var eid:StringName=entry[0]
+   if _live.has(eid):
+    retained.append(_live[eid]);_live.erase(eid)
+   var items:Array=_bins.get(key,[]);items.erase(entry)
+   if items.is_empty():_bins.erase(key)
+  _batch_rows.erase(id)
+ register(batch,k,poses,colors,detail_override)
+ # The publisher has already restored all live medium slot colors. If an
+ # authored stem still exists, retain its high visual node and suppress the
+ # new slot exactly; no single-frame model flicker as neighbours reclassify.
+ for pair:Array in retained:
+  var previous:Array=pair[0];var slot:Node3D=pair[1]
+  var next:Array=[]
+  for row:Array in _batch_rows.get(id,[]):
+   var entry:Array=row[1]
+   if entry[4]==previous[4] and entry[3]==previous[3] and entry[6]==previous[6]:
+    next=entry;break
+  if next.is_empty():
+   if is_instance_valid(slot):slot.hide();slot.queue_free()
+   _demoted+=1
+  else:
+   var hidden:Color=next[5];hidden.a=0.
+   batch.multimesh.set_instance_color(next[2],hidden)
+   _live[next[0]]=[next,slot]
  _changed=true
 
 func _forget(id:int)->void:

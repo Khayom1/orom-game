@@ -446,17 +446,14 @@ func _groves(camera_source:Callable) -> void:
 		var shape:=Vector3(1.0+.13*cos(i*1.32),1.17+.28*sin(i*3.93),1.0+.14*sin(i*.82))
 		var pose:=Basis(Vector3.UP,2.399*i).scaled(shape*scale_factor)
 		_tree_points.append(Transform3D(pose,p))
-		if matching_panj_prop_contacts:
-			var stem:=CollisionShape3D.new()
-			stem.name="BarkCore%02d"%i
-			stem.position=p
-			stem.set_meta("impact_material",&"wood")
-			var hull:=ConvexPolygonShape3D.new()
-			hull.points=TreeMaker.lower_bark_hull(_tree_points[i])
-			stem.shape=hull
-			_body.add_child(stem)
-		else:
-			_block(p+Vector3.UP*1.16,Vector3(.34*scale_factor,2.32,.34*scale_factor))
+		var stem:=CollisionShape3D.new()
+		stem.name="BarkCore%02d"%i
+		stem.set_meta("impact_material",&"wood")
+		var geometry:=TreeMaker.lower_bark_cylinder(_tree_points[i])
+		var cylinder:=CylinderShape3D.new()
+		cylinder.radius=geometry.radius;cylinder.height=geometry.height
+		stem.transform=geometry.transform;stem.shape=cylinder
+		_body.add_child(stem)
 	_grove=Grove.new()
 	_grove.name="GroveRenderer"
 	add_child(_grove)

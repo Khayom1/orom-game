@@ -18,7 +18,7 @@ func run()->void:
   tris.append(mesh.surface_get_array_index_len(0)/3)
   boxes.append(str(mesh.get_aabb()))
   ok(mesh.get_surface_count()==1,"no extra render surfaces")
- var bark:=var_to_bytes(TreeMaker.lower_bark_hull(Transform3D.IDENTITY)).hex_encode()
+ var bark:=var_to_bytes(TreeMaker.lower_bark_cylinder(Transform3D.IDENTITY)).hex_encode()
  var finished:bool=ResourceLoader.exists("res://game/yozgand/panj_market_fascias.res")
  var m:Mesh=load("res://game/yozgand/panj_market_fascias.res") if finished else null
  if m:
@@ -41,5 +41,5 @@ func run()->void:
  var panj:=Panj.new();root.add_child(panj)
  var p=panj._new_realm()
  if finished:ok(p.locality_text=="Панҷ","Panj locality")
- print("PANJ_ART_GEOMETRY ",JSON.stringify({"trees_permanent":45,"lod_tris":tris,"bounds":boxes,"lower_bark_hull":str(bark).sha256_text(),"new_market_tris":6 if finished else 0,"new_market_surfaces":1 if finished else 0,"checks":n,"failed":failed}))
+ print("PANJ_ART_GEOMETRY ",JSON.stringify({"trees_permanent":45,"lod_tris":tris,"bounds":boxes,"lower_bark_cylinder":str(bark).sha256_text(),"new_market_tris":6 if finished else 0,"new_market_surfaces":1 if finished else 0,"checks":n,"failed":failed}))
  panj.queue_free();await process_frame;quit(1 if failed else 0)
