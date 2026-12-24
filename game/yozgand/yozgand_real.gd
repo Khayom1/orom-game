@@ -103,6 +103,7 @@ func _build_district() -> void:
 		if panj.prepare(corridor.point_at(corridor.length_m), corridor.point_at(corridor.length_m - 24.0)):
 			add_child(panj)
 			corridor.terrain_modifier = Callable(panj, "shape_underlay")
+			panj.terrain_floor = Callable(corridor, "base_height")
 		else:
 			panj.free()
 			panj = null

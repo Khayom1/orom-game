@@ -13,6 +13,12 @@ const COUNT := 65
 const SUBDIV := 10
 const CHUNK_CELLS := 16
 var _bytes := Marshalls.base64_to_raw(SOURCE.OFFSETS_B64)
+# The historical 65×65 source never changes. Preserve the original double
+# multiply exactly; avoid decoding the same little-endian samples per actor.
+var _source_metres := _decode_source(_bytes)
+var _grade_slot := PackedInt32Array()
+var _grade_samples := PackedFloat64Array()
+const GRADE_STRIDE := SUBDIV+1
 var _local_pads: Array[Dictionary] = []
 var _bins: Dictionary = {}
 var _terrain_root: Node3D
@@ -27,8 +33,14 @@ func _ready() -> void:
 func contains_xz(x: float, z: float) -> bool:
 	return absf(x) <= HALF and absf(z) <= HALF
 
+static func _decode_source(data:PackedByteArray)->PackedFloat64Array:
+	var h:=PackedFloat64Array()
+	h.resize(COUNT*COUNT)
+	for i in h.size(): h[i]=float(data.decode_s16(2*i))*.01
+	return h
+
 func _grid_point(ix: int, iz: int) -> float:
-	return float(_bytes.decode_s16(2 * (iz * COUNT + ix))) * 0.01
+	return _source_metres[iz*COUNT+ix]
 
 func _cell(v: float) -> int:
 	return clampi(floori((v+HALF)/STEP),0,COUNT-2)
@@ -36,8 +48,9 @@ func _cell(v: float) -> int:
 func ungraded_height_local(x: float, z: float) -> float:
 	if not contains_xz(x,z):
 		return NAN
-	var ix := _cell(x)
-	var iz := _cell(z)
+	return _base_of_cell(x,z,_cell(x),_cell(z))
+
+func _base_of_cell(x:float,z:float,ix:int,iz:int)->float:
 	var fx := (x+HALF)/STEP-float(ix)
 	var fz := (z+HALF)/STEP-float(iz)
 	# Mesh and collision share the NW/SE diagonal. The fourth corner has zero
@@ -80,6 +93,16 @@ func configure_pads(recipes: Array) -> void:
 				var key := j*(COUNT-1)+i
 				if not _bins.has(key): _bins[key]=[]
 				_bins[key].append(k)
+	# Every configure (including an empty replacement) invalidates old grades.
+	# Slots are per coarse cell, so neighboring pad recipes never alias edges.
+	_grade_slot.resize((COUNT-1)*(COUNT-1))
+	_grade_slot.fill(-1)
+	var cursor:=0
+	for key:int in _bins:
+		_grade_slot[key]=cursor
+		cursor+=GRADE_STRIDE*GRADE_STRIDE
+	_grade_samples.resize(cursor)
+	_grade_samples.fill(NAN)
 	fine_cell_count=_bins.size()
 	if is_node_ready(): _rebuild()
 
@@ -100,12 +123,21 @@ func _graded(x: float, z: float, ids: Array) -> float:
 			target=p.y
 	return lerpf(base,target,strength)
 
+func _cached_grade(slot:int,x:float,z:float,ids:Array)->float:
+	var h:=_grade_samples[slot]
+	if is_nan(h):
+		h=_graded(x,z,ids)
+		_grade_samples[slot]=h
+	return h
+
 func height_local(x: float, z: float) -> float:
 	if not contains_xz(x,z): return NAN
 	var ix:=_cell(x)
 	var iz:=_cell(z)
-	var ids: Array=_bins.get(iz*(COUNT-1)+ix,[])
-	if ids.is_empty(): return ungraded_height_local(x,z)
+	var key:=iz*(COUNT-1)+ix
+	var slot:=-1 if _grade_slot.is_empty() else _grade_slot[key]
+	if slot<0: return _base_of_cell(x,z,ix,iz)
+	var ids:Array=_bins[key]
 	var fine := STEP/float(SUBDIV)
 	var xo := ix*STEP-HALF
 	var zo := iz*STEP-HALF
@@ -113,15 +145,15 @@ func height_local(x: float, z: float) -> float:
 	var j:=clampi(floori((z-zo)/fine),0,SUBDIV-1)
 	var px:=xo+i*fine
 	var pz:=zo+j*fine
-	# Only grade the three vertices of this fine triangle. No height cache:
-	# configure_pads() can replace the recipes between visits.
+	# Three exact Float64 values, invalidated whenever pad recipes change.
+	slot+=j*GRADE_STRIDE+i
 	var fx := (x-px)/fine
 	var fz := (z-pz)/fine
-	var a := _graded(px,pz,ids)
-	var d := _graded(px+fine,pz+fine,ids)
+	var a := _cached_grade(slot,px,pz,ids)
+	var d := _cached_grade(slot+GRADE_STRIDE+1,px+fine,pz+fine,ids)
 	if fx >= fz:
-		return a*(1.0-fx)+_graded(px+fine,pz,ids)*(fx-fz)+d*fz
-	return a*(1.0-fz)+_graded(px,pz+fine,ids)*(fz-fx)+d*fx
+		return a*(1.0-fx)+_cached_grade(slot+1,px+fine,pz,ids)*(fx-fz)+d*fz
+	return a*(1.0-fz)+_cached_grade(slot+GRADE_STRIDE,px,pz+fine,ids)*(fz-fx)+d*fx
 
 func absolute_height_m(x: float, z: float) -> float:
 	# Historical DSM, unaffected by gameplay pads.
@@ -202,7 +234,8 @@ func _make_chunk(rx:int,rz:int,mat:Material) -> void:
 						registry[key]=idx
 						var x:=float(gx)*fine-HALF
 						var z:=float(gz)*fine-HALF
-						verts.append(Vector3(x,_graded(x,z,ids),z))
+						var h:=_base_of_cell(x,z,_cell(x),_cell(z)) if ids.is_empty() else _cached_grade(_grade_slot[j*(COUNT-1)+i]+sj*GRADE_STRIDE+si,x,z,ids)
+						verts.append(Vector3(x,h,z))
 						norms.append(_normal_at(x,z))
 						uvs.append(Vector2((x+HALF)/(2.0*HALF),(z+HALF)/(2.0*HALF)))
 					row.append(idx)

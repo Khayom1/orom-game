@@ -542,10 +542,10 @@ func district_weather_text() -> String:
 	return "Бе борон"
 
 func world_time() -> String:
-	# The negotiated room clock and school/sky use the same named district day.
+	# Fixed primary district time takes precedence over the service schedule.
 	# Solo and archived visits retain their original fallback.
 	if is_instance_valid(district_world):
-		for key:StringName in [&"room_civic_clock_minute",&"solo_market_clock_minute"]:
+		for key:StringName in [&"district_display_minute",&"room_civic_clock_minute",&"solo_market_clock_minute"]:
 			if district_world.has_meta(key):
 				var minute:=posmod(int(district_world.get_meta(key)),1440)
 				return "%02d:%02d" % [floori(minute/60.0),posmod(minute,60)]

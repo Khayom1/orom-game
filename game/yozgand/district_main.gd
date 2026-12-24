@@ -4,6 +4,8 @@ extends Node3D
 const DISTRICT_PATH := "res://game/yozgand/yozgand_real.tscn"
 const Session = preload("res://game/yozgand/visit.gd")
 const StartMenu = preload("res://game/yozgand/district_start_menu.gd")
+const SpawnPreparation:=preload("res://game/yozgand/solo_spawn_preparation.gd")
+var last_spawn_preparation:Dictionary={}
 const ANDROID_MIC := "android.permission.RECORD_AUDIO"
 const LAN_PATH := "res://game/yozgand/district_lan.gd"
 var session: CanvasLayer
@@ -21,6 +23,10 @@ const STAGE_LABELS := {
 	"terrain":"Омодасозии замин", "route":"Омодасозии роҳ то Панҷ", "homes":"Омодасозии хонаҳо",
 	"public_sites":"Омодасозии биноҳои ҷамъиятӣ", "exteriors":"Омодасозии кӯчаҳо ва биноҳо",
 	"foliage":"Омодасозии дарахтон", "courtyards":"Омодасозии ҳавлӣ",
+	"valley":"Омодасозии водӣ", "streets":"Омодасозии роҳҳо", "approaches":"Пайваст кардани даромадгоҳҳо",
+	"undergrowth":"Омодасозии сабзазор", "village_details":"Омодасозии маҳалла", "orchard":"Омодасозии боғҳо", "courtyards":"Омодасозии ҳавлӣ", "world_built":"Мавқеи оғоз муайян мешавад",
+	"spawn_area":"Биноҳо ва сабзазори назди шумо бор мешаванд", "spawn_life":"Омодасозии мошинҳо ва рафтуомад",
+	"spawn_light":"Омодасозии рӯшноӣ ва инъикос", "spawn_view":"Омодасозии тасвири аввал ва сояҳо",
 	"view":"Омодасозии тасвир", "ready":"Бозӣ омода аст",
 }
 var handset_directory:="user://yozgand-panj/phone"
@@ -75,7 +81,7 @@ func _ready()->void:
 	overlay.add_child(menu)
 	_settings_changed(menu.get_settings())
 	menu.show_home()
-	if not recovered_from.is_empty():menu.show_status("Оғози пешина қатъ шуд (%s). Ҳоло графика дар ҳолати сабук аст."%recovered_from)
+	if not recovered_from.is_empty():menu.show_status("Оғози пешина қатъ шуд (%s). Танзимоти графикаат нигоҳ дошта шуд."%recovered_from)
 
 # Last three seconds of real playable frames only. No network or persistent ID.
 var _sample_start:=-1
@@ -226,6 +232,7 @@ func _network_game()->void:
 	_mount(true)
 
 func _mount(networked:bool)->void:
+	last_spawn_preparation={}
 	_loading=true
 	_mount_sequence+=1
 	var ticket:=_mount_sequence
@@ -264,18 +271,15 @@ func _mount(networked:bool)->void:
 	if not scene.active():
 		return_to_menu("Кушодани ноҳияи Ёзғанд–Панҷ муяссар нашуд.")
 		return
-	if not networked and is_instance_valid(scene.fleet) and scene.fleet._panj_start:
-		var deadline:=Time.get_ticks_msec()+30_000
-		while not is_instance_valid(scene.fleet.panj_bmw):
-			if scene.fleet._bmw_failed or Time.get_ticks_msec()>deadline:
-				_exit_to_title()
-				menu.show_status("Мошинҳои таваққуфгоҳи Панҷ омода нашуданд.",true)
-				return
-			await get_tree().physics_frame
-			if ticket!=_mount_sequence or not is_instance_valid(scene) or scene!=session or scene.is_queued_for_deletion():return
-		if not scene.fleet.failures.is_empty():
+	if not networked:
+		var fence:=SpawnPreparation.new()
+		var prepared:bool=await fence.run(self,scene,ticket)
+		if ticket!=_mount_sequence or not is_instance_valid(scene) or scene!=session or scene.is_queued_for_deletion():return
+		last_spawn_preparation=fence.report
+		if not prepared:
+			push_warning("Solo spawn was not ready: "+fence.error)
 			_exit_to_title()
-			menu.show_status("Таваққуфгоҳи Панҷ омода нашуд.",true)
+			menu.show_status("Маҳалли оғоз пурра бор нашуд. Аз нав кӯшиш кунед.",true)
 			return
 	if networked:
 		var resume:Array=lan.take_resume_checkpoint()
@@ -293,6 +297,7 @@ func _mount(networked:bool)->void:
 	scene.viewport.render_target_update_mode=SubViewport.UPDATE_WHEN_VISIBLE
 	await get_tree().process_frame
 	if ticket!=_mount_sequence or not is_instance_valid(scene) or scene!=session or scene.is_queued_for_deletion():return
+	if not networked:scene.release_spawn_input()
 	menu.hide()
 	_loading=false
 	mount_stage="ready"
@@ -300,6 +305,8 @@ func _mount(networked:bool)->void:
 	if mobile_startup_profile:_clear_after_presented(ticket)
 
 func record_mount_stage(stage:String)->void:
+	# A built district is not a presentable local view yet.
+	if _loading and stage=="ready":stage="world_built"
 	mount_stage=stage
 	print("OROM_STARTUP ",stage)
 	if is_instance_valid(menu) and menu.page=="loading":

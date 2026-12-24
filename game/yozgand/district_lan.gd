@@ -42,6 +42,12 @@ const SEAT_MAGIC := 0x3154534f # OST1
 var _seat_wire_host:=false
 var _seat_probe_due:=0
 var _seat_probe_count:=0
+# Additional opt-in on the existing raw capability channel. Keep VERSION and
+# every RPC signature stable; old peers still accept every transform.
+var _lamp_wire_host:=false
+var _lamp_probe_due:=0
+var _lamp_probe_count:=0
+var _last_car_flags:=-1
 const RTCLink = preload("res://game/yozgand/district_webrtc_room.gd")
 const RoomProtocol = preload("res://game/yozgand/district_room_protocol.gd")
 const CODE_RESUME_PATH := "user://yozgand-panj-room-ticket.cfg"
@@ -322,6 +328,7 @@ func _drop_peer() -> void:
 	_checkpoint_seq=-1;_checkpoint_ms=-1;_condition_rx_at=-1;_condition_tx_due=0
 	_rx_time=-1; _rx_seq=-1; _tx_seq=0; _tx_time=0.0; received_snapshots=0
 	_seat_wire_host=false;_seat_probe_due=0;_seat_probe_count=0
+	_lamp_wire_host=false;_lamp_probe_due=0;_lamp_probe_count=0;_last_car_flags=-1
 	_car_tx_ms=-1; _car_rx_ms=-1; _car_rx_seq=-1; _last_parked=false; received_car_snapshots=0
 	_goal=Vector3.ZERO; _speed=Vector3.ZERO; _facing=0.0; _flags=0
 	for row:Dictionary in _avatars.values():
@@ -873,6 +880,20 @@ func _forget_rides(slot:int)->void:
 		var row:Dictionary=_seat_requests[rider]
 		if rider==slot or row.owner==slot:_release_ride(rider,row.owner,row.ticket)
 
+# Flag layout: legacy active/engine/lamp bits stay 0..2. Modern peers opt in
+# to parked lights, distinct high beam and service stop lamps in bits 2..4.
+static func car_flags(car:Dictionary)->int:
+	var active:=bool(car.get("active",false))
+	var beam:=clampi(int(car.get("beam_mode",1 if bool(car.get("headlights",false)) else 0)),0,2)
+	return int(active) | (int(bool(car.get("engine",false)))<<1) | (int(beam>0)<<2) | (int(beam==2)<<3) | (int(active and bool(car.get("braking",false)))<<4)
+
+static func legacy_car_flags(flags:int)->int:
+	return flags&7 if (flags&1)!=0 else flags&3
+
+static func valid_car_flags(flags:int,modern:bool)->bool:
+	if not modern:return flags>=0 and flags<=7 and ((flags&4)==0 or (flags&1)!=0)
+	return flags>=0 and flags<=31 and ((flags&8)==0 or (flags&4)!=0) and ((flags&16)==0 or (flags&1)!=0)
+
 func _send_car(car:Dictionary) -> void:
 	if not (car.get("position") is Vector3 and car.get("velocity") is Vector3):return
 	var p:Vector3=car.position
@@ -881,29 +902,37 @@ func _send_car(car:Dictionary) -> void:
 	var rpm:=float(car.get("rpm",0.))
 	var load_value:=float(car.get("load",0.))
 	if not p.is_finite() or not v.is_finite() or not is_finite(yaw) or not is_finite(rpm) or not is_finite(load_value):return
-	var flags:=int(bool(car.get("active",false))) | (int(bool(car.get("engine",false)))<<1) | (int(bool(car.get("headlights",false)))<<2)
-	var parked:=flags==0 and v.length_squared()<0.01
+	var flags:=car_flags(car)
+	var parked:bool=(flags&3)==0 and v.length_squared()<0.01
 	var now:=Time.get_ticks_msec()
-	if parked and _last_parked and _car_tx_ms>=0 and now-_car_tx_ms<1000:return
-	_last_parked=parked;_car_tx_ms=now
+	if role=="guest" and not _lamp_wire_host and _lamp_probe_count<8 and now>=_lamp_probe_due:
+		_lamp_probe_count+=1;_lamp_probe_due=now+1000
+		_seat_wire_packet(1,3)
+	# Illuminated but stationary cars retain the one-Hz parked cadence.
+	# Send changes to light switch, brakes or ignition immediately.
+	if parked and _last_parked and _last_car_flags==flags and _car_tx_ms>=0 and now-_car_tx_ms<1000:return
+	_last_parked=parked;_last_car_flags=flags;_car_tx_ms=now
 	yaw=wrapf(yaw,-PI,PI);rpm=clampf(rpm,0.0,12000.0);load_value=clampf(load_value,0.0,1.0)
 	var q:Quaternion=car.get("orientation",Quaternion(Vector3.UP,yaw))
 	if not _orientation_valid(q):return
 	if role=="host":_relay_car(0,_tx_seq,p,yaw,v,flags,rpm,load_value,q)
-	elif _seat_wire_host:_guest_car.rpc_id(1,_tx_seq,p,yaw,v,flags,rpm,load_value,q)
-	else:_guest_car.rpc_id(1,_tx_seq,p,yaw,v,flags,rpm,load_value)
+	else:
+		var wire_flags:=flags if _lamp_wire_host else legacy_car_flags(flags)
+		if _seat_wire_host:_guest_car.rpc_id(1,_tx_seq,p,yaw,v,wire_flags,rpm,load_value,q)
+		else:_guest_car.rpc_id(1,_tx_seq,p,yaw,v,wire_flags,rpm,load_value)
 
 func _relay_car(slot:int,seq:int,p:Vector3,yaw:float,v:Vector3,flags:int,rpm:float,load_value:float,q:Variant=null)->void:
 	for id:int in _links:
 		var row:Dictionary=_links[id]
 		if row.state!="live" or row.slot==slot:continue
-		if row.get("seat_wire",false) and q!=null:_host_car.rpc_id(id,slot,int(_groups[slot]),seq,p,yaw,v,flags,rpm,load_value,q)
-		else:_host_car.rpc_id(id,slot,int(_groups[slot]),seq,p,yaw,v,flags,rpm,load_value)
+		var wire_flags:=flags if bool(row.get("lamp_wire",false)) else legacy_car_flags(flags)
+		if row.get("seat_wire",false) and q!=null:_host_car.rpc_id(id,slot,int(_groups[slot]),seq,p,yaw,v,wire_flags,rpm,load_value,q)
+		else:_host_car.rpc_id(id,slot,int(_groups[slot]),seq,p,yaw,v,wire_flags,rpm,load_value)
 
 @rpc("authority","call_remote","unreliable_ordered",2)
 func _host_car(slot:int,epoch:int,seq:int,p:Vector3,yaw:float,v:Vector3,flags:int,rpm:float,load_value:float,q:Variant=null)->void:
 	if role!="guest" or int(_groups.get(slot,0))!=epoch:return
-	if _car_valid(p,yaw,v,flags,rpm,load_value) and _orientation_valid(q):
+	if _car_valid(p,yaw,v,flags,rpm,load_value,_lamp_wire_host) and _orientation_valid(q):
 		_accept_car_slot(slot,seq,p,yaw,v,flags,rpm,load_value,q)
 
 @rpc("any_peer","call_remote","unreliable_ordered",2)
@@ -913,7 +942,7 @@ func _guest_car(seq:int,p:Vector3,yaw:float,v:Vector3,flags:int,rpm:float,load_v
 	if slot<1:return
 	var link:Dictionary=_links[id]
 	var now:=Time.get_ticks_msec()
-	if not _car_valid(p,yaw,v,flags,rpm,load_value) or not _orientation_valid(q):return
+	if not _car_valid(p,yaw,v,flags,rpm,load_value,bool(link.get("lamp_wire",false))) or not _orientation_valid(q):return
 	if seq<=int(link.car_seq) or seq<=0 or (link.car_ms>=0 and now-link.car_ms<20):return
 	link.car_seq=seq;link.car_ms=now
 	_accept_car_slot(slot,seq,p,yaw,v,flags,rpm,load_value,q)
@@ -934,19 +963,28 @@ func _seat_capability(id:int,data:PackedByteArray)->void:
 		_seat_wire_packet(id,2)
 	elif role=="guest" and id==1 and data[4]==2 and _seat_probe_count>0 and _has_host_link():
 		_seat_wire_host=true
+	elif role=="host" and data[4]==3 and _active_source(id)>0:
+		var row:Dictionary=_links[id]
+		var now:=Time.get_ticks_msec()
+		if now-int(row.get("lamp_offer_at",-1000))<500:return
+		row.lamp_wire=true;row.lamp_offer_at=now
+		_seat_wire_packet(id,4)
+	elif role=="guest" and id==1 and data[4]==4 and _lamp_probe_count>0 and _has_host_link():
+		_lamp_wire_host=true
+		_car_tx_ms=-1
 
 func _orientation_valid(q:Variant)->bool:
 	return q==null or (q is Quaternion and q.is_finite() and absf(q.length_squared()-1.)<=.015)
 
-func _car_valid(p:Vector3,yaw:float,v:Vector3,flags:int,rpm:float,load_value:float)->bool:
+func _car_valid(p:Vector3,yaw:float,v:Vector3,flags:int,rpm:float,load_value:float,modern:=false)->bool:
 	if not is_instance_valid(_world) or not p.is_finite() or not v.is_finite() or not is_finite(yaw) or not is_finite(rpm) or not is_finite(load_value):return false
-	if flags<0 or flags>7 or (flags&4 and not flags&1) or rpm<0.0 or rpm>12000.0 or load_value<0.0 or load_value>1.0 or v.length_squared()>15625.0:return false
+	if not valid_car_flags(flags,modern) or rpm<0.0 or rpm>12000.0 or load_value<0.0 or load_value>1.0 or v.length_squared()>15625.0:return false
 	if absf(p.x)>20000.0 or absf(p.z)>20000.0 or absf(p.y)>4000.0:return false
 	return not _world.has_method("valid_visit_position") or _world.valid_visit_position(p)
 
 func _accept_car_slot(slot:int,seq:int,p:Vector3,yaw:float,v:Vector3,flags:int,rpm:float,load_value:float,q:Variant=null)->void:
 	if slot==local_slot or seq<=int(_car_seq.get(slot,-1)) or not is_instance_valid(_fleet):return
-	var state:={"position":p,"yaw":wrapf(yaw,-PI,PI),"velocity":v,"active":bool(flags&1),"engine":bool(flags&2),"headlights":bool(flags&4),"rpm":rpm,"load":load_value}
+	var state:={"position":p,"yaw":wrapf(yaw,-PI,PI),"velocity":v,"active":bool(flags&1),"engine":bool(flags&2),"headlights":bool(flags&4),"beam_mode":2 if bool(flags&8) else 1 if bool(flags&4) else 0,"braking":bool(flags&16),"rpm":rpm,"load":load_value}
 	if q!=null:state.orientation=q.normalized()
 	_fleet.apply_peer_car_state(state,slot)
 	_car_seq[slot]=seq;received_car_snapshots+=1

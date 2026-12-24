@@ -1,7 +1,6 @@
 extends Node3D
-## Two short, original slow-speed public connectors. Independent of missions,
-## traffic, homes or entrances. A native flat pad supports the inner half;
-## only its outer lip needs a ramp down to the existing DSM triangles.
+## Continuous local access ribbons. Ground/collision comes from the graded
+## civic pad or the original DSM triangles, not a floating second roadway.
 var bounds:Array[Rect2]=[]
 var triangles:Array[PackedVector3Array]=[]
 var _route:Node3D
@@ -10,10 +9,45 @@ func as2(p:Vector3)->Vector2:return Vector2(p.x,p.z)
 func at3(p:Vector2,y:float)->Vector3:return Vector3(p.x,y,p.y)
 func _deck(p:Vector2)->float:
  var q:Vector3=_town.to_local(at3(p,_town.approach_origin.y))
- var h:float=_route.base_height(p);var pad:float=_town.approach_origin.y+_town.arrival_surface_min
- # Stay flush with the existing civic support until the rim, then blend into
- # the actual surface. Never sink under the broad base terrain.
- return maxf(h,lerpf(pad,h,smoothstep(0.,19.,absf(q.x)-69.)))
+ var h:float=_town.pad_support_at(Vector2(q.x,q.z))
+ if is_finite(h):return h
+ return _route.base_height(p)
+
+const DISTRICT_DATA: JSON = preload("res://game/yozgand/panj-quarter.json")
+static func _world(point:Vector2)->Array:
+ var center:Array=DISTRICT_DATA.data.center
+ var axis:Array=DISTRICT_DATA.data.native_forward
+ return [float(center[0])-point.x*float(axis[1])-point.y*float(axis[0]),float(center[1])+point.x*float(axis[0])-point.y*float(axis[1])]
+
+static func _link_local(key:String,points:Array,width:float)->Dictionary:
+ var line:Array=[]
+ for p:Vector2 in points:line.append(_world(p))
+ return {"id":key,"width_m":width,"points":line,"junction_fill":true}
+
+static func _link_between(key:String,tail:Array,points:Array,head:Array,width:float)->Dictionary:
+ var row:=_link_local(key,points,width)
+ row.points.push_front(tail);row.points.append(head)
+ return row
+
+static func district_roads(roads:Array)->Array:
+ var out:=roads.duplicate()
+ # Bridges cut when the original protected plaza was removed from the OSM
+ # mesh. Keep the survey endpoints, and route fictional fills around the
+ # flat pad/real buildings instead of extrapolating a road through a house.
+ var by_id:Dictionary={}
+ for r:Dictionary in DISTRICT_DATA.data.roads:by_id[r.id]=r.points
+ var a:Array=by_id["panj-quarter:377332212:0"];var b:Array=by_id["panj-quarter:377332212:1"]
+ out.append(_link_between("east-entry",a[-1],[Vector2(57.4,1.9),Vector2(59.7,.1),Vector2(63.4,-1.8),Vector2(67.4,-4.1),Vector2(69.9,-6.4)],b[0],4.8))
+ a=by_id["panj-quarter:377332244:0"];b=by_id["panj-quarter:377332244:1"]
+ out.append(_link_between("west-entry",a[-1],[Vector2(-63.2,2.8),Vector2(-66.1,1.8),Vector2(-68.8,.5),Vector2(-70.8,-1.8),Vector2(-72.1,-5.5),Vector2(-72.3,-12.),Vector2(-72.,-24.),Vector2(-71.8,-38.),Vector2(-71.85,-47.5)],b[0],4.8))
+ # The service loop previously stopped 9.45 m short of the visitor lane.
+ # Join it to the transverse residential street; no road through bazaar stalls.
+ out.append(_link_local("market-to-residential",[Vector2(0.,-76.7),Vector2(0.,-80.2),Vector2(0.,-86.2),Vector2(0.,-92.5)],5.0))
+ # This 4.8 m public lane goes through the clear gap between lots 2 and 3.
+ a=by_id["panj-quarter:377332172:0"]
+ var rear:=_link_local("rear-residential-exit",[Vector2(-18.7,-92.5),Vector2(-18.7,-99.),Vector2(-18.7,-107.5),Vector2(-19.,-110.8),Vector2(-20.3,-113.5),Vector2(-23.8,-117.4)],4.8)
+ rear.points.append(a[0]);out.append(rear)
+ return out
 func _row(t:SurfaceTool,a:Vector3,b:Vector3,c:Vector3,color:Color,uvs:PackedVector2Array)->void:
  var v:=[a,b,c];var norm:Vector3=(b-a).cross(c-a).normalized()
  if norm.y<0.:norm=-norm
@@ -23,8 +57,7 @@ func _row(t:SurfaceTool,a:Vector3,b:Vector3,c:Vector3,color:Color,uvs:PackedVect
 func setup(town:Node3D,route:Node3D,st:Material,roads:Array)->void:
  _town=town;_route=route
  var t:=SurfaceTool.new();t.begin(Mesh.PRIMITIVE_TRIANGLES)
- var physical:=PackedVector3Array()
- for row:Dictionary in roads:
+ for row:Dictionary in district_roads(roads):
   var cs:=PackedVector2Array()
   for pair:Array in row.points:
    var p:=Vector2(pair[0],pair[1])
@@ -41,7 +74,8 @@ func setup(town:Node3D,route:Node3D,st:Material,roads:Array)->void:
    if i==cs.size()-1:d1=d0
    var n0:=Vector2(-d0.y,d0.x);var n1:=Vector2(-d1.y,d1.x);var n:=(n0+n1).normalized()
    var lx:=absf(_town.to_local(at3(p,_town.approach_origin.y)).x)
-   n*=lerpf(2.5,3.3,smoothstep(68.,86.,lx))/maxf(.70,n.dot(n1))
+   var halfw:=float(row.width_m)*.5 if row.get("junction_fill",false) else lerpf(2.5,3.3,smoothstep(68.,86.,lx))
+   n*=halfw/maxf(.70,n.dot(n1))
    var l:=at3(p-n,_deck(p-n));var r:=at3(p+n,_deck(p+n))
    box=box.expand(p-n).expand(p+n)
    if not start:
@@ -50,15 +84,12 @@ func setup(town:Node3D,route:Node3D,st:Material,roads:Array)->void:
     _row(t,old_l,l,r,Color("#666562"),PackedVector2Array([uv0,uv2,uv3]))
     var faces:=PackedVector3Array([old_l,r,old_r,old_l,l,r])
     tris.append_array(faces)
-    # No second road collider while the entire strip lies on original pad.
-    if maxf(absf(town.to_local(l).x),absf(town.to_local(r).x))>=68.8:physical.append_array(faces)
+    # Base terrain and pad already own support. A new coincident trimesh
+    # here formerly left two competing wheel normals at the strip edges.
    start=false;old_l=l;old_r=r;prior=far
   bounds.append(box.grow(.015));triangles.append(tris)
  t.index();var mesh:=MeshInstance3D.new();mesh.name="StreetAdapters";mesh.mesh=t.commit();mesh.material_override=st
  mesh.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF;add_child(mesh);preload("res://game/people/shoe_support.gd").install(mesh)
- var body:=StaticBody3D.new();body.name="GroundTransition";body.collision_layer=1;body.collision_mask=0
- var hit:=CollisionShape3D.new();var solid:=ConcavePolygonShape3D.new();solid.backface_collision=true;solid.set_faces(physical);hit.shape=solid
- body.add_child(hit);add_child(body)
 func support_y(p:Vector2)->float:
  for i in bounds.size():
   if not bounds[i].has_point(p):continue
@@ -68,5 +99,5 @@ func support_y(p:Vector2)->float:
    var ab:=as2(b-a);var ac:=as2(c-a);var ap:=p-as2(a);var den:=ab.cross(ac)
    if absf(den)<.00001:continue
    var u:=ap.cross(ac)/den;var v:=ab.cross(ap)/den
-   if u>=-.0001 and v>=-.0001 and u+v<=1.0001:return a.y+u*(b.y-a.y)+v*(c.y-a.y)
+   if u>=-.0001 and v>=-.0001 and u+v<=1.0001:return _deck(p)
  return NAN

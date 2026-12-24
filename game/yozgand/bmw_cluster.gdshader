@@ -42,6 +42,10 @@ void fragment(){
 		vec2 q=(pixel-vec2(91.,31.))/42.;
 		float g=0.;
 		if(gear>0) g=digit(q,gear);
+		else if(gear==-2){ // P: no diagonal leg, unlike reverse.
+			g=max(stroke(q,vec2(.10,.10),vec2(.10,1.90)),stroke(q,vec2(.88,.10),vec2(.88,1.)));
+			g=max(g,max(stroke(q,vec2(.10,.10),vec2(.88,.10)),stroke(q,vec2(.10,1.),vec2(.88,1.))));
+		}
 		else {
 			g=max(stroke(q,vec2(.10,.10),vec2(.10,1.90)),stroke(q,vec2(.88,.10),vec2(.88,gear==0?1.90:.94)));
 			if(gear==0)g=max(g,stroke(q,vec2(.10,.10),vec2(.88,1.9)));

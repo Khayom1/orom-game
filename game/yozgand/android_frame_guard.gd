@@ -11,6 +11,7 @@ var _view: SubViewport
 var _sun: DirectionalLight3D
 var _base_lod := 1.0
 var _locked_ultra := false
+var _fixed_presentation := false
 var _base_distance := 64.0
 var _base_mode := DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
 var _prev := -1
@@ -26,6 +27,7 @@ func setup(view: SubViewport, sun: DirectionalLight3D) -> void:
 	_sun = sun
 	_base_lod = view.mesh_lod_threshold
 	_locked_ultra = view.get_meta(&"orom_ultra",false)
+	_fixed_presentation = view.get_meta(&"district_fixed_presentation",false)
 	if is_instance_valid(sun):
 		_base_distance = sun.directional_shadow_max_distance
 		_base_mode = sun.directional_shadow_mode
@@ -40,7 +42,7 @@ func interrupt() -> void:
 
 func observe(now: int) -> void:
 	# Explicit Ultra is a fidelity contract. No hidden LOD, AA or shadow reductions.
-	if _locked_ultra: return
+	if _fixed_presentation or _locked_ultra: return
 	if _prev == -1 or now <= _prev:
 		interrupt()
 		_prev = now
@@ -70,7 +72,7 @@ func observe(now: int) -> void:
 		_set_level(level - 1)
 
 func _set_level(next: int) -> void:
-	if _locked_ultra: return
+	if _fixed_presentation or _locked_ultra: return
 	level = next
 	_good = 0
 	_bad = 0

@@ -74,6 +74,7 @@ func run()->void:
 			if not ck(f.selected==car and f.selected_seat==0 and s.visit_controls.context_action==&"district_vehicle_enter","reachable driver door "+car.model_key):continue
 			s.visit_controls._activate(&"context");await ticks(6)
 			ck(f.is_driver() and f.current==car,"HUD grants real driving "+car.model_key)
+			s.visit_controls._activate(&"reverse");s.visit_controls._activate(&"range_d") # Explicit P -> D on boarding.
 			await ticks(20)
 			var av:Node3D=s.visitor.avatar
 			ck(av._drive_weight>.99 and av._grip_bases.size()==2,"both real IK grips active "+car.model_key)

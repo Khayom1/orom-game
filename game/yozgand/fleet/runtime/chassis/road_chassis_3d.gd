@@ -27,6 +27,8 @@ var _steer_request := 0.0
 var _steer_now := 0.0
 var _brake := 0.0
 var _handbrake := 0.0
+# Enabled only by the player's explicit parking/auto-hold range selector.
+var stationary_brake_assist := false
 # Native collider tags have priority. A district may supply an authored material
 # at the existing ray contact point when a single terrain collider spans roads
 # and fields. Each wheel has ONE cached contact, no grid of visited positions.
@@ -321,6 +323,22 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 	var contacts: Array[Dictionary] = []
 	for i in range(4):
 		contacts.append(_find_contact(state, i, up))
+	# Brake friction has a static branch at (nearly) zero tire slip; purely
+	# viscous slip alone cannot oppose gravity on an incline until it rolls.
+	if stationary_brake_assist:
+		var normals:=Vector3.ZERO
+		var load_total:=0.
+		var count:=0
+		for h:Dictionary in contacts:
+			if h.is_empty() or float(h.normal_force)<=0. or not (h.collider is StaticBody3D):continue
+			var n:Vector3=h.normal
+			normals+=n*float(h.normal_force)
+			load_total+=float(h.normal_force);count+=1
+		if count>=3 and normals.length_squared()>1.:
+			var normal:=normals.normalized()
+			if normal.y>.65:
+				var slope_reaction:Vector3=-state.total_gravity.slide(normal)*mass
+				state.apply_central_force(slope_reaction.limit_length(load_total*.72))
 	var antiroll: Vector2 = _spec["antiroll"]
 	for axle in range(2):
 		var l := axle * 2

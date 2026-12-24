@@ -110,7 +110,7 @@ func _repaint(node: Node) -> void:
 
 func _create_audio() -> void:
 	for title in ["engine","tyres","latch","open","horn"]:
-		var path: String="res://assets/rural_vehicle/audio/%s.ogg"%title
+		var path: String=RECORDED_HORN_PATH if title=="horn" else "res://assets/rural_vehicle/audio/%s.ogg"%title
 		if ResourceLoader.exists(path):_effect_streams[title]=load(path)
 	engine_sound=_audio_source(Vector3(0,.15,-1.5),34)
 	tyre_sound=_audio_source(Vector3(0,-.2,.2),22)

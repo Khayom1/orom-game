@@ -601,7 +601,7 @@ func clear_peer_car_state(slot:int=-1)->void:
 		_peer_cars.erase(index)
 		# Exit teardown can reach a detached sibling; touch only a live proxy.
 		if not is_instance_valid(proxy) or not proxy.is_inside_tree():continue
-		_set_headlights(proxy,false)
+		_set_headlights(proxy,false);_set_stop_lamps(proxy,false)
 		proxy.freeze=true
 		proxy.linear_velocity=Vector3.ZERO
 		proxy.angular_velocity=Vector3.ZERO
@@ -616,7 +616,7 @@ func owned_car_state()->Dictionary:
 	var active:=is_driver() and current==car
 	var readback:Dictionary=car.get_vehicle_audio_state() if active else {}
 	return {"position":car.global_position,"yaw":car.global_rotation.y,"orientation":car.global_basis.orthonormalized().get_rotation_quaternion(),"velocity":car.linear_velocity if active else Vector3.ZERO,
-		"active":active,"headlights":active and _headlights_on(car),"rpm":float(readback.get("rpm",0.)),"load":float(readback.get("load",0.)),"engine":bool(readback.get("engine",false))}
+		"active":active,"headlights":_headlights_on(car),"beam_mode":int(car.get_meta(&"beam_mode",0)),"braking":active and bool(car.get_meta(&"service_stops_lit",false)),"rpm":float(readback.get("rpm",0.)),"load":float(readback.get("load",0.)),"engine":bool(readback.get("engine",false))}
 
 func apply_peer_car_state(value:Dictionary,slot:int)->void:
 	var proxy:=_peer_proxy(slot)
@@ -626,13 +626,15 @@ func apply_peer_car_state(value:Dictionary,slot:int)->void:
 	var velocity:Vector3=value.get("velocity",Vector3.ZERO) if value.get("velocity",Vector3.ZERO) is Vector3 else Vector3.ZERO
 	if not at.is_finite() or not is_finite(yaw) or not velocity.is_finite() or not land.valid_visit_position(at):return
 	var state:Dictionary=_peer_cars.get(slot,{})
-	_set_headlights(proxy,bool(value.get("active",false)) and bool(value.get("headlights",false)))
+
 	var basis:=Basis(Vector3.UP,yaw)
 	if value.has("orientation"):
 		if not value.orientation is Quaternion:return
 		var orientation:Quaternion=value.orientation
 		if not orientation.is_finite() or absf(orientation.length_squared()-1.)>.015:return
 		basis=Basis(orientation.normalized())
+	_set_beam_mode(proxy,int(value.get("beam_mode",1 if bool(value.get("headlights",false)) else 0)))
+	_set_stop_lamps(proxy,bool(value.get("active",false)) and bool(value.get("braking",false)))
 	state.target=Transform3D(basis,at)
 	state.velocity=velocity
 	state.updated=Time.get_ticks_msec()
@@ -808,6 +810,7 @@ func _set_beam_mode(car:RigidBody3D,mode:int)->void:
 	if int(car.get_meta(&"beam_mode",0))==mode:return
 	car.set_meta(&"beam_mode",mode)
 	var toyota:bool=car.model_key=="toyota_corolla_s_2012"
+	var bmw:bool=car.model_key==BMW.MODEL
 	var high:=mode==2
 	var datum:Vector3=car.get_visual_datum_local_m()
 	for side:int in [-1,1]:
@@ -815,25 +818,31 @@ func _set_beam_mode(car:RigidBody3D,mode:int)->void:
 		var spot:=car.get_node_or_null(node_name) as SpotLight3D
 		if spot==null and mode!=0:
 			spot=SpotLight3D.new();spot.name=node_name
+			# Bound the work to two finite local lights; do not create a third
+			# central lamp, volumetric cone, decal or two extra shadow passes.
 			spot.shadow_enabled=false
-			spot.light_color=Color("#fff0d7" if toyota else "#fff1cc")
+			spot.light_color=Color("#fff6e5" if bmw else "#fff0d7" if toyota else "#fff1cc")
+			spot.light_specular=.5
 			car.add_child(spot)
 		if spot==null:continue
 		if mode!=0:
-			# Measured front optic centres; start forward of the optical cover.
-			var half_width:=((.62 if high else .73) if toyota else (.55 if high else .63))
-			spot.position=datum+Vector3(side*half_width,.68 if toyota else .65,-2.12 if toyota else -2.05)
-			if car.model_key==BMW.MODEL:spot.position=datum+Vector3(side*(.61 if high else .756),.635,-2.24)
-			spot.rotation=Vector3(deg_to_rad(-1.9 if high else -5.0),deg_to_rad(-float(side)*(2.0 if high else 7.0)),0.)
-			spot.spot_angle=15.0 if high else 25.0
+			# Use each real authored optic, not a single light at bumper centre.
+			# Slight outward toe gives near beam width while high reaches ahead.
+			var half_width:=((.633 if high else .716) if toyota else (.49 if high else .63))
+			spot.position=datum+Vector3(side*half_width,.683 if toyota else .65,-2.12 if toyota else -2.05)
+			if bmw:spot.position=datum+Vector3(side*(.61 if high else .756),.635,-2.24)
+			# Low axis pitches downward; the cone's top just grazes the horizon.
+			# High axis is near-level and its energy reaches farther along road.
+			spot.rotation=Vector3(deg_to_rad(-1.8 if high else -14.),deg_to_rad(-float(side)*(.35 if high else 1.1)),0.)
+			spot.spot_angle=13.5 if high else 15.5
 			spot.spot_angle_attenuation=1.0
-			spot.spot_attenuation=.62 if high else .78
-			spot.spot_range=76.0 if high else 32.0
-			spot.light_energy=5.2 if high else 2.45
+			spot.spot_attenuation=.82 if high else .92
+			spot.spot_range=82.0 if high else 43.0
+			spot.light_energy=6.0 if high else 3.15
 		spot.visible=mode!=0
 	car.set_drive_lamps(mode,bool(car.get_meta(&"service_stops_lit",false)))
 
-# The existing room wire can safely carry on/off; older peers use a low beam.
+# Boolean fallback for legacy peers and actual disconnected-car teardown.
 func _set_headlights(car:RigidBody3D,on:bool)->void:
 	_set_beam_mode(car,1 if on else 0)
 
@@ -867,9 +876,23 @@ func input_action(action:StringName)->bool:
 	if action==&"exit_vehicle":
 		_leave()
 		return true
+	if action in [&"range_p",&"range_d",&"range_n",&"range_r"]:
+		if is_driver() and not _paused and controls.enabled and not controls.menu_open and not controls.phone_focus:
+			var next:= {&"range_p":0,&"range_d":1,&"range_n":2,&"range_r":-1}
+			if current.select_driver_range(int(next[action])):controls.show_drive_range(int(next[action]))
+			else:_message("Аввал мошинро боздоред.")
+		return true
+	if action==&"engine_power":
+		if is_driver() and not _paused and controls.enabled and not controls.menu_open and not controls.phone_focus:
+			var running:=not bool(current.ignition_requested)
+			if current.set_driver_ignition(running):controls.show_ignition(running)
+			else:_message("Мошинро боздоред ва P ё N интихоб кунед.")
+		return true
 	if action==&"lights":
 		if is_driver() and not _paused and not controls.menu_open and not controls.phone_focus:
-			_set_beam_mode(current,(int(current.get_meta(&"beam_mode",0))+1)%3)
+			var mode:=(int(current.get_meta(&"beam_mode",0))+1)%3
+			_set_beam_mode(current,mode)
+			_message(["Фарҳо: хомӯш","Фарҳо: наздик","Фарҳо: дур"][mode])
 		return true
 	if action==&"horn":
 		if is_driver() and is_instance_valid(car_sound):car_sound.horn()
@@ -913,7 +936,9 @@ func _board(car:RigidBody3D,seat:int,ticket:=0)->void:
 	car_sound=_sound_by_car.get(car)
 	current.far_visual(false)
 	if is_instance_valid(car_sound):car_sound.boarded(seat,_door_point(car,seat))
+	if car._art.has("cabin_courtesy"):car._art.cabin_courtesy.door_passage(true,session.handset)
 	if is_driver():
+		current.begin_driver_range()
 		current.freeze=false
 		current.sleeping=false
 		current.set_process(true)
@@ -933,7 +958,10 @@ func _board(car:RigidBody3D,seat:int,ticket:=0)->void:
 	actor.avatar.set_instant_vehicle_pose(true,not is_driver())
 	_seat_link.attach(actor,car,_seat_local(car,seat),seat_local_visual_frame(car,seat))
 	_sync_seat(0.,true)
-	controls.vehicle_mode=true;controls.driver_controls=is_driver();controls.reverse_selected=false
+	controls.vehicle_mode=true;controls.driver_controls=is_driver()
+	controls.range_selector_active=is_driver();controls.show_drive_range(0);controls.show_ignition(true)
+	controls.show_engine_running(current.driver_engine_running() if is_driver() else false)
+	controls.show_beam_mode(int(current.get_meta(&"beam_mode",0)) if is_driver() else 0)
 	_context(&"","")
 	controls.reset_input();controls.queue_redraw()
 	if not is_instance_valid(camera):
@@ -998,10 +1026,13 @@ func _safe_exit(car:RigidBody3D,seat:int)->Dictionary:
 
 func _complete_leave(at:Vector3,chosen:int,notify_owner:=true)->void:
 	if is_driver():
-		_set_headlights(current,false);_set_stop_lamps(current,false)
+		# The lamp switch is a chassis state, not a driver animation. Leave
+		# the selected beam and tail running lights on; release only stop LEDs.
+		_set_stop_lamps(current,false)
 	if is_instance_valid(session.handset):session.handset.pocket()
 	if is_driver():
 		current.request_control(0.,1.,0.,true,0.)
+		current.ignition_requested=false
 		current.linear_velocity=Vector3.ZERO;current.angular_velocity=Vector3.ZERO
 		current.sync_visual_wheels(0.)
 		current.freeze=true;current.set_process(false)
@@ -1019,12 +1050,15 @@ func _complete_leave(at:Vector3,chosen:int,notify_owner:=true)->void:
 	actor.collision_shape.set_deferred("disabled",false)
 	actor.reset_motion();actor.camera.make_current()
 	if is_instance_valid(camera) and camera.get_parent()!=self:camera.reparent(self,false)
-	controls.vehicle_mode=false;controls.driver_controls=false;controls.reverse_selected=false
+	controls.vehicle_mode=false;controls.driver_controls=false
+	controls.range_selector_active=false;controls.show_drive_range(0)
+	controls.show_engine_running(false);controls.show_beam_mode(0)
 	controls.reset_input();controls.queue_redraw()
 	if chosen!=seat_index:
 		if (chosen^seat_index)&2:_message("Аз дари дигари бехатар фаромадед.")
 		else:_message("Дар ин тараф ҷой нест. Аз дари муқобил фаромадед.")
 	if is_instance_valid(car_sound):car_sound.left(_door_point(current,chosen))
+	if current._art.has("cabin_courtesy"):current._art.cabin_courtesy.door_passage(false,null)
 	current=null;seat_index=-1;aboard=false;occupant_changed.emit(false)
 
 func _sync_seat(delta:float,_snap:=false)->void:
@@ -1043,6 +1077,10 @@ func _sync_seat(delta:float,_snap:=false)->void:
 
 func _drive(delta:float)->void:
 	if not is_driver():return
+	# Draw the actual selected optics and combustion, never a second UI toggle.
+	# The setters only repaint on a changed state.
+	controls.show_engine_running(current.driver_engine_running())
+	controls.show_beam_mode(int(current.get_meta(&"beam_mode",0)))
 	var at:=current.global_position
 	var speed:Vector3=current.linear_velocity
 	var ahead:=at+Vector3(speed.x,0,speed.z)*.46

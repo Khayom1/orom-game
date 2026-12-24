@@ -58,7 +58,8 @@ func _ready() -> void:
 			"quality": persisted_quality,
 			"solo_handbrake": saved.get_value("menu", "solo_handbrake", false),
 		})
-	if recovering_startup:_values.quality=0
+	# A cancelled/killed cold start does not imply unsupported graphics.
+	# Keep the saved profile; the existing Settings screen remains available.
 	_hero = VBoxContainer.new()
 	_hero.mouse_filter = MOUSE_FILTER_IGNORE
 	_hero.add_theme_constant_override("separation", 1)

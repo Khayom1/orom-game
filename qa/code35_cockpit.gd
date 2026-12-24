@@ -43,6 +43,7 @@ func go()->void:
 		s.visitor.last_safe_position=s.visitor.global_position;s.visitor.reset_motion();await ticks(12)
 		ctrl._activate(&"context");await ticks(5)
 		if not ck(f.is_driver() and f.current==car,model+" driver door/HUD"):continue
+		ctrl._activate(&"reverse");ctrl._activate(&"range_d") # P -> D
 		ctrl.keyboard_keys[KEY_W]=true;await ticks(30)
 		ck(car.get_longitudinal_speed_mps()>.1,"moving: "+model)
 		ctrl.look_delta=Vector2(-300.,60.);await ticks(2)

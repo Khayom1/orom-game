@@ -6,10 +6,15 @@ const LOOPS:=["engine_idle","engine_mid","engine_load","tire_asphalt","tire_grav
 const ONESHOTS:=["engine_start","brake","horn","door_open","door_close","impact_metal","impact_wood","impact_masonry","impact_earth"]
 const Catalog=preload("world_contact_catalog.gd")
 const MATERIALS:=[&"metal",&"wood",&"masonry",&"earth"]
+# Existing CC0 recorded road-car horn (sources.json), not a generated beep.
+const HORN_PITCH:=.88
+const HORN_DB:=-7.
+const HORN_OFFSET:=Vector3(0.,.40,-1.82)
 var vehicle:RigidBody3D
 var _road:Callable
 var _players:Dictionary={}
 var _fx:Array[AudioStreamPlayer3D]=[]
+var _horn:AudioStreamPlayer3D
 var _banks:Dictionary={}
 var _fx_slot:=0
 var _enabled:=true
@@ -75,14 +80,22 @@ func setup(car:RigidBody3D, road_query:Callable)->void:
 		else:_banks[key]=source
 	for i in 3:
 		_fx.append(_make_player("ContactVoice"+str(i)))
+	# A horn must never be stolen by a collision/door sound or inherit a
+	# point voice's velocity after a teleport. Keep one car-relative emitter.
+	if _banks.has("horn"):
+		_horn=_make_player("HornEmitter",false)
+		_horn.stream=_banks["horn"]
+		_horn.position=HORN_OFFSET
+		_horn.volume_db=HORN_DB
+		_horn.pitch_scale=HORN_PITCH
 	set_process(not _players.is_empty())
 
-func _make_player(label:String)->AudioStreamPlayer3D:
+func _make_player(label:String,doppler:=true)->AudioStreamPlayer3D:
 	var player:=AudioStreamPlayer3D.new()
 	player.name=label
 	player.unit_size=3.8
 	player.max_distance=43.
-	player.doppler_tracking=AudioStreamPlayer3D.DOPPLER_TRACKING_IDLE_STEP
+	player.doppler_tracking=AudioStreamPlayer3D.DOPPLER_TRACKING_IDLE_STEP if doppler else AudioStreamPlayer3D.DOPPLER_TRACKING_DISABLED
 	player.panning_strength=.63
 	add_child(player)
 	if label.begins_with("engine"):player.position=Vector3(0.,.42,-1.45)
@@ -93,6 +106,7 @@ func _make_player(label:String)->AudioStreamPlayer3D:
 func set_exterior_bus(bus:StringName)->void:
 	for p:AudioStreamPlayer3D in _players.values():p.bus=bus
 	for p:AudioStreamPlayer3D in _fx:p.bus=bus
+	if is_instance_valid(_horn):_horn.bus=bus
 
 func is_audible()->bool:return _enabled and _focused and _app_active
 
@@ -113,12 +127,14 @@ func _notification(what:int)->void:
 func _stop_all()->void:
 	for p:AudioStreamPlayer3D in _players.values():p.stop()
 	for p:AudioStreamPlayer3D in _fx:p.stop()
+	if is_instance_valid(_horn):_horn.stop()
 	_engine_live=false
 
 func _exit_tree()->void:
 	_stop_all()
 	for p:AudioStreamPlayer3D in _players.values():p.stream=null
 	for p:AudioStreamPlayer3D in _fx:p.stream=null
+	if is_instance_valid(_horn):_horn.stream=null
 	_road=Callable()
 
 func boarded(seat:int,at:Vector3)->void:
@@ -143,9 +159,11 @@ func left(at:Vector3)->void:
 	_horn_wait=0.
 
 func horn()->void:
-	if _seat!=0 or _horn_wait>0. or not is_audible():return
+	if _seat!=0 or _horn_wait>0. or not is_audible() or not is_instance_valid(_horn):return
+	if _horn.playing:return
 	_horn_wait=.58
-	_play("horn",vehicle.to_global(Vector3(0.,.40,-1.82)),-10.,1.)
+	_horn.play()
+	_fired["horn"]=int(_fired.get("horn",0))+1
 
 func _play(key:String,at:Vector3,db:float,pitch:float)->void:
 	if not is_audible() or not _banks.has(key) or _fx.is_empty() or not at.is_finite():return
