@@ -46,6 +46,66 @@ jobs:
             assets/wildlife/sparrow.glb
             assets/wildlife/source_manifest.json
           key: orom-assets-v5-${{ runner.os }}-${{ hashFiles('tools/fetch_*.py', 'tools/convert_*.py', 'tools/decode_*.mjs', 'tools/optimize_rock.py', 'tools/tonemap.py', 'tools/generate_audio.py', 'tools/field_audio.py', 'assets/characters/sources.json', 'assets/characters/textures/player_m017_body_color.png.import', 'assets/characters/textures/player_m017_head_color.png.import', 'assets/characters/textures/kamol_m002_body_color.png.import', 'assets/characters/LICENSE-*.md', 'assets/wildlife/LICENSE-*.txt', 'assets/audio/sources.json', 'assets/audio/NATURE-RECORDING-LICENSES.txt') }}
+      - name: Hydrate only the original pinned MIT character assets if needed
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Guard the exact reviewed pipeline and its input/license pins.
+          # These paths are identical to Code36; no arbitrary pipeline or
+          # newly changed URLs are permitted on this candidate.
+          git diff --exit-code HEAD --
+          test "$(git rev-parse HEAD:assets/characters/sources.json)" = a4036e7376860985597f72143e974b8124b9bac4
+          test "$(git rev-parse HEAD:assets/characters/LICENSE-MICROSOFT.md)" = 9bcfb3ece5301a55d3a41bbd00a029ab27d61d13
+          test "$(git rev-parse HEAD:assets/characters/LICENSE-CONVERSION.md)" = 08b836469ae29cb1c5883bc66496fcf6918fed52
+          test "$(git rev-parse HEAD:assets/characters/LICENSE-MESHOPTIMIZER.md)" = a5c3b1ccca7bbe958d17644bde2ec1fc6f14c19d
+          test "$(git rev-parse HEAD:tools/fetch_character.py)" = a40b90f0ce6563d444718dfa83bb6c585c35b084
+          test "$(git rev-parse HEAD:tools/convert_character_run.py)" = e202f7f044d2ddd4474bb46d652d83f8e9dade96
+          test "$(git rev-parse HEAD:tools/decode_character.mjs)" = 44b5d2ce661d389d5dda6570b2db4dbd0240f355
+          if ! [ -s assets/characters/player.glb ] || ! [ -s assets/characters/player_arms.glb ] || ! [ -s assets/characters/kamol.glb ]; then
+            if ! command -v blender >/dev/null; then
+              sudo apt-get update -q
+              sudo apt-get install -y --no-install-recommends blender
+            fi
+            blender --version | head -n1
+            node --version
+            venv="$RUNNER_TEMP/code37-character-python"
+            python3 -m venv "$venv"
+            "$venv/bin/python" -m pip install --disable-pip-version-check --only-binary=:all: 'numpy==2.2.6' 'Pillow==11.3.0'
+            # Existing recipe validates all original upstream body, motion,
+            # reference-rig, archive-member and decoder input byte/hash pins.
+            # ONLY this non-audio asset recipe runs. No alternate character,
+            # synthetic sound, music, or other missing game asset is produced.
+            timeout 600 "$venv/bin/python" tools/fetch_character.py
+            printf 'Original hash-pinned character preparation ran.\n' >> "$GITHUB_STEP_SUMMARY"
+          fi
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib, json, struct
+          root = Path("assets/characters")
+          manifest = json.loads((root / "manifest.json").read_text())
+          source = json.loads((root / "sources.json").read_text())
+          assert manifest["license"] == source["license"] == "MIT"
+          assert manifest["source"] == source["upstream"]
+          rows = {row["file"]: row for row in manifest["models"]}
+          ids = {row["name"]+".glb":row["id"] for row in source["models"]}
+          for name in ("player.glb", "player_arms.glb", "kamol.glb"):
+              path = root / name
+              data = path.read_bytes()
+              magic,version,length=struct.unpack_from("<III", data)
+              assert (magic,version,length) == (0x46546c67,2,len(data)), f"Invalid native GLB: {name}"
+              sha = hashlib.sha256(data).hexdigest()
+              if name != "player_arms.glb":
+                  assert rows[name]["bytes"]==len(data) and rows[name]["sha256"]==sha
+                  assert rows[name]["source_id"]==ids[name]
+              print(name,len(data),sha)
+          PY
+          git diff --exit-code HEAD --
+      - name: Run exact-source mathematical regression scripts (no packages / network)
+        shell: bash
+        run: |
+          set -euo pipefail
+          node qa/code37_minimap_strokes.mjs
+          node qa/code37_valley_seam.mjs
       - name: Confirm tracked source and asset closure
         id: closure
         shell: bash
@@ -184,6 +244,9 @@ jobs:
             run_gate qa/code37_spawn_preparation.gd prep-village --test-village
             run_gate qa/code37_spawn_preparation.gd prep-cancel --test-cancel
             run_gate qa/code37_spawn_preparation.gd prep-recovery --test-recovery
+          fi
+          if [ -f qa/code37_fixed_afternoon.gd ]; then
+            run_gate qa/code37_fixed_afternoon.gd afternoon-village --test-village
           fi
           run_gate qa/code35_spawn.gd spawn-panj
           run_gate qa/code35_spawn.gd spawn-village --test-village
