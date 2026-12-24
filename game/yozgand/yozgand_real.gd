@@ -114,6 +114,10 @@ func _build_district() -> void:
 		drain.name = "DocumentedWaterPoints"
 		add_child(drain)
 		hydro_count = drain.setup(HYDRO_DATA.data.duplicate(true), corridor)
+		var feeder:Node3D=preload("res://game/yozgand/route_utility_line.gd").new()
+		feeder.name="RouteDistributionLine"
+		corridor.add_child(feeder)
+		feeder.setup(corridor)
 	else:
 		push_error("Panj corridor is unavailable: invalid route manifest")
 		corridor.free()

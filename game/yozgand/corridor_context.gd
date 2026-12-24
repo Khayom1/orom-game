@@ -18,6 +18,7 @@ var _tree_mesh: Mesh
 var _last := Vector3.INF
 var _ground_layer: Node3D
 var landscape: Node3D
+var country_verges:Node3D
 var dressed := true
 const WOOD := preload("res://game/yozgand/solid_landscape.gd")
 var _wood_enabled := false
@@ -44,21 +45,25 @@ func _update_road_wood(at: Vector3) -> void:
 	# 82 m cells. Expand their search by a metre for the offset bark centres.
 	var lo := (Vector2(k)-Vector2.ONE)*WOOD.TILE-Vector2.ONE
 	var hi := (Vector2(k)+Vector2.ONE*2.)*WOOD.TILE+Vector2.ONE
-	for x in range(floori(lo.x/LANDSCAPE.CELL),floori(hi.x/LANDSCAPE.CELL)+1):
-		for z in range(floori(lo.y/LANDSCAPE.CELL),floori(hi.y/LANDSCAPE.CELL)+1):
-			var src := Vector2i(x,z)
-			if _wood_registered.has(src) or not landscape.spots.has(src): continue
-			_wood_registered[src] = true
-			var center: Vector2 = landscape._center(src)
-			for kind in 2: # orchard or upright poplar; never grass, scrub or crop rows
-				var records: Array = landscape.spots[src][kind]
-				if records.is_empty(): continue
-				var authored: Dictionary = landscape._instance_payload(src,kind,records)
-				for pose: Transform3D in authored.transforms:
-					pose.origin += Vector3(center.x,0.,center.y)
-					# Lower fork and root follow the same source mesh as the
-					# near tree; leave tapered branchlets and the crown passable.
-					_wood.record(pose,Vector3(.07,0.,.08),Vector3(.11,(4.5 if kind==0 else 10.1)*.32,-.05),.14 if kind==0 else .10)
+	for layer_id in 2:
+		var layer:Node3D=landscape if layer_id==0 else country_verges
+		if not is_instance_valid(layer):continue
+		for x in range(floori(lo.x/LANDSCAPE.CELL),floori(hi.x/LANDSCAPE.CELL)+1):
+			for z in range(floori(lo.y/LANDSCAPE.CELL),floori(hi.y/LANDSCAPE.CELL)+1):
+				var src := Vector2i(x,z)
+				var key:=Vector3i(src.x,src.y,layer_id)
+				if _wood_registered.has(key) or not layer.spots.has(src): continue
+				_wood_registered[key] = true
+				var center: Vector2 = layer._center(src)
+				for kind in 2: # orchard or upright poplar; never grass, scrub or crop rows
+					var records: Array = layer.spots[src][kind]
+					if records.is_empty(): continue
+					var authored: Dictionary = layer._instance_payload(src,kind,records)
+					for pose: Transform3D in authored.transforms:
+						pose.origin += Vector3(center.x,0.,center.y)
+						# Lower fork and root follow the same source mesh as the
+						# near tree; leave tapered branchlets and the crown passable.
+						_wood.record(pose,Vector3(.07,0.,.08),Vector3(.11,(4.5 if kind==0 else 10.1)*.32,-.05),.14 if kind==0 else .10)
 	_wood.update_focus(at)
 
 
@@ -90,6 +95,12 @@ func setup(data: Dictionary, corridor: Node3D) -> void:
 	_tree_mesh = _tree()
 	landscape=LANDSCAPE.new();landscape.name="SourceBoundCorridorLandscape"
 	add_child(landscape);landscape.setup(route)
+	if not route.scenic_verges.is_empty():
+		country_verges=LANDSCAPE.new()
+		country_verges.name="ExtendedCountryRoadVerge"
+		country_verges.resident_cap=20
+		add_child(country_verges)
+		country_verges.setup(route,route.scenic_verges,landscape)
  
 # One input record may have several neighbouring pieces. Keep every piece of
 # each original record together. Only split two disjoint envelopes: if future
@@ -153,6 +164,7 @@ func update_focus(at: Vector3) -> void:
 		return
 	_last=at
 	landscape.update_focus(at)
+	if is_instance_valid(country_verges):country_verges.update_focus(at)
 	_update_road_wood(at)
 	var p := Vector2(at.x,at.z)
 	var station: Vector3=route.nearest(p)
@@ -187,6 +199,7 @@ func set_landscape_dressed(value:bool,at:Vector3)->void:
 			_wood=null
 	_drop_all()
 	landscape.set_enabled(dressed,at)
+	if is_instance_valid(country_verges):country_verges.set_enabled(dressed,at)
 	_last=Vector3.INF;update_focus(at)
 
 func _drop_all() -> void:

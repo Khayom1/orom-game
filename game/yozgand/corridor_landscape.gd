@@ -17,6 +17,7 @@ const RANGE_PREFETCH_M:=32.0
 const VIEW_MARGIN_DEG:=26.0
 const STATIC_BOUND_PADDING := .12
 var stats:= {}
+var resident_cap:=MAX_RESIDENT
 var spots:= {}
 var range_bins:Array=[]
 var near_mesh:Array[Mesh]=[]
@@ -50,29 +51,35 @@ var _instance_payloads: Dictionary = {}
 var _instance_height_queries := 0
 var _instance_cache_hits := 0
 
-func setup(corridor:Node3D)->void:
+func setup(corridor:Node3D, additional_recipe:Dictionary={}, shared_lod_source:Node3D=null)->void:
 	_route=corridor
 	_instance_payloads.clear()
 	_instance_height_queries = 0
 	_instance_cache_hits = 0
 	set_process(false)
-	var recipe:Dictionary=SITES.data
+	var recipe:Dictionary=SITES.data if additional_recipe.is_empty() else additional_recipe
 	_coverage=recipe.tree_windows
 	var coverage:Dictionary={}
 	stats={"selected_stems":0,"ground_clumps":0,"by_window":coverage,"unsafe_runtime_rejections":0,
 		"collision_nodes_added":0,"geometry_batches_per_cell_cap":7}
 	var counts:=PackedInt32Array([0,0,0,0,0])
-	var modeler:Node3D=FOLIAGE.new()
-	modeler._make_meshes()
-	# Reuse mature canopy art (existing leaf atlas + palette), not a duplicate resource.
-	near_mesh.append(modeler._near[2]);near_mesh.append(modeler._near[0])
-	far_mesh.append(modeler._far[2]);far_mesh.append(modeler._far[0])
-	modeler.free()
-	_ground_material=ShaderMaterial.new()
-	_ground_material.shader=preload("res://assets/yozgand_real/verge_understory.gdshader")
-	_ground_material.set_shader_parameter("preserve_verge_distance_fade",false)
-	for k in range(2,5):
-		near_mesh.append(_ground_clump(k));far_mesh.append(null)
+	if is_instance_valid(shared_lod_source):
+		# Both authored layers use identical high/far art, one copy in VRAM.
+		near_mesh.assign(shared_lod_source.near_mesh)
+		far_mesh.assign(shared_lod_source.far_mesh)
+		_ground_material=shared_lod_source._ground_material
+	else:
+		var modeler:Node3D=FOLIAGE.new()
+		modeler._make_meshes()
+		# Reuse mature canopy art (existing leaf atlas + palette), not a duplicate resource.
+		near_mesh.append(modeler._near[2]);near_mesh.append(modeler._near[0])
+		far_mesh.append(modeler._far[2]);far_mesh.append(modeler._far[0])
+		modeler.free()
+		_ground_material=ShaderMaterial.new()
+		_ground_material.shader=preload("res://assets/yozgand_real/verge_understory.gdshader")
+		_ground_material.set_shader_parameter("preserve_verge_distance_fade",false)
+		for k in range(2,5):
+			near_mesh.append(_ground_clump(k));far_mesh.append(null)
 	for row in recipe.records:
 		var kind:=int(row[0]);var p:=Vector2(row[1],row[2]);var near:Vector3=corridor.nearest(p)
 		if not near.is_finite() or near.z<12.75 or near.z>85.1:
@@ -183,7 +190,7 @@ func _refresh_coarse(work:Vector2)->void:
 	need.sort_custom(_closer)
 	for option:Array in need:
 		var key:Vector2i=option[1]
-		if active.size()>=MAX_RESIDENT and not active.has(key):continue
+		if active.size()>=resident_cap and not active.has(key):continue
 		var live:Array=_ensure_cell(key)
 		for kind in 2:
 			if live[kind]!=null or spots[key][kind].is_empty():continue
@@ -245,7 +252,7 @@ func _pump()->void:
 			coarse.visibility_range_begin=RANGES[id.z].x
 			_high[id]=vp
 		else:
-			if active.size()>=MAX_RESIDENT and not active.has(key):continue
+			if active.size()>=resident_cap and not active.has(key):continue
 			var cell:=_ensure_cell(key)
 			parent=_batch(key,id.z,spots[key][id.z],false)
 			cell[id.z]=parent

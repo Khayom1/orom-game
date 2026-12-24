@@ -3,6 +3,8 @@ extends Node3D
 ## Scene metres: x east, z south; y relative to the village's DSM reference.
 ## Source coordinates are never scaled to make a nominal distance.
 const ROADSIDE_PROPS = preload("roadside_props.gd")
+const SCENIC_RECIPE=preload("corridor-relief.json")
+const COUNTRY_STONES=preload("route_country_stones.gd")
 const ROAD_SHADER = preload("route_surface.gdshader")
 const POST_SHADER = preload("route_post_reflector.gdshader")
 const GROUND_SHADER = preload("route_ground.gdshader")
@@ -42,6 +44,10 @@ var ground_mat := ShaderMaterial.new()
 var max_grade := 0.
 var shared_visual_m := 0.
 var terrain_bounds := Rect2()
+var scenic_verges:Dictionary={}
+var scenic_offsets:Dictionary={}
+var scenic_stones:Dictionary={}
+var _country_stone_mesh:ArrayMesh
 var _ready_to_stream := false
 
 func setup(route: Dictionary, terrain_sampler: Callable, existing_roads: Array = [], dem: Dictionary = {}) -> bool:
@@ -108,6 +114,17 @@ func setup(route: Dictionary, terrain_sampler: Callable, existing_roads: Array =
 			var t:=float(j)/ct
 			_append(input[i].lerp(input[i+1],t),lerpf(h[i],h[i+1],t),raw_dist[i]+ds*t)
 	_append(input[-1],h[-1],raw_dist[-1]);length_m=station[-1]
+	# This optional art belongs to the exact route/DEM coordinates. Retain
+	# original station heights, drivable triangles and all endpoint grades.
+	if str(route.get("schema",""))=="OROM.route-geodata.v1" and not grid_data.is_empty() and absf(length_m-float(SCENIC_RECIPE.data.route_length_m))<.04:
+		for row:Array in SCENIC_RECIPE.data.relief_grid:
+			scenic_offsets[Vector2i(int(row[0]),int(row[1]))]=float(row[2])*.01
+		scenic_verges=SCENIC_RECIPE.data.verges
+		for row:Array in SCENIC_RECIPE.data.stone_groups:
+			var k:=Vector2i(floori(float(row[0])/TILE),floori(float(row[1])/TILE))
+			if not scenic_stones.has(k):scenic_stones[k]=[]
+			scenic_stones[k].append(row)
+		_country_stone_mesh=COUNTRY_STONES.build()
 	if frames.size()>=4 and station[-1]-station[-2]<4.:
 		var incoming:=(_xz(frames[-2])-_xz(frames[-3])).normalized()
 		var turn:=(_xz(frames[-1])-_xz(frames[-2])).normalized()
@@ -269,6 +286,9 @@ func _cached_grid(ix:int,iz:int)->float:
 	var k:=Vector2i(ix,iz)
 	if not height_cache.has(k):
 		var x:=ix*GRID;var z:=iz*GRID;var y:=_grid_height(Vector2(x,z))
+		# Bake only the guarded off-carriageway grid control vertices. This
+		# same height cache drives visual terrain, support shapes and placement.
+		y+=float(scenic_offsets.get(k,0.0))
 		if terrain_modifier.is_valid():
 			var modified:=float(terrain_modifier.call(x,z,y))
 			if is_finite(modified):y=modified
@@ -442,7 +462,10 @@ func _make_ground(k:Vector2i)->MeshInstance3D:
 			if ix==count or iz==count:continue
 			var a:=iz*stride+ix;var b:=a+1;var c:=a+stride;var d:=c+1
 			ids.append_array(PackedInt32Array([a,b,d,a,d,c]))
-	return _piece(_new_mesh(v,n,uv,PackedColorArray(),ids,ground_mat),"Land_%d_%d"%[k.x,k.y])
+	var land:=_piece(_new_mesh(v,n,uv,PackedColorArray(),ids,ground_mat),"Land_%d_%d"%[k.x,k.y])
+	if scenic_stones.has(k):
+		COUNTRY_STONES.mount(land,_country_stone_mesh,scenic_stones[k],base_height)
+	return land
 
 func _rect_dist(p:Vector2,r:Rect2)->float:return p.distance_to(p.clamp(r.position,r.end))
 func _drop(n:Variant)->void:
