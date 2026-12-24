@@ -132,7 +132,8 @@ func input_action(action:StringName)->bool:
 		return true
 	if action==&"camera" and (not is_instance_valid(session.handset) or not session.handset.is_out()):
 		inside=not inside;actor.first_person=inside;actor.avatar.set_first_person(inside)
-		_camera_tick(0.);return true
+		controls.consume_look();_look=Vector2.ZERO
+		_camera_tick(0.);camera.reset_physics_interpolation();return true
 	# Keep existing phone/menu camera-focus controls. All driver/on-foot intents
 	# are consumed while in a passenger seat; the taxi alone decides where to go.
 	return action in [&"accelerate",&"brake",&"steer",&"reverse",&"horn",&"lights",&"jump",&"secondary",&"crouch_walk",&"district_vehicle_enter",&"vehicle_enter"]

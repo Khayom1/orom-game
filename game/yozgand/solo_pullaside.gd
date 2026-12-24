@@ -17,6 +17,7 @@ const WEST_BAYS:={
  "west:377212651":[Vector2(-455.32,139.55),Vector2(-421.00,190.00),Vector2(-422.76,209.25)],
  "west:377212634":[Vector2(-359.71,21.05)]
 }
+var stalled_pass:=preload("stationary_car_pass.gd").new()
 var manager:Node
 var subject:RefCounted
 var blocker:WeakRef
@@ -142,7 +143,8 @@ func _other_route(other:CollisionObject3D)->Dictionary:
   # Player is never moved. Test directional clearance along their present
   # heading; the live hull keeps checking real player motion afterward.
   return {"actor":other,"station":0.,"size":Vector3(1.88,1.45,4.65),"pose":func(d:float)->Transform3D:
-   return Transform3D(other.global_basis,other.global_position-other.global_basis.z*d)}
+   var datum:Vector3=other.global_transform*other.get_visual_datum_local_m() if other.has_method("get_visual_datum_local_m") else other.global_position
+   return Transform3D(other.global_basis,datum-other.global_basis.z*d)}
  return {}
 
 func _support(p:Transform3D,car:RefCounted)->bool:
@@ -242,8 +244,10 @@ func _separating_clear(car:RefCounted,a:Transform3D,b:Transform3D,peer:Node3D)->
  return clear
 
 func try_start(car:RefCounted)->bool:
- if is_instance_valid(subject):return false
- var other:=_approach(car)
+ if is_instance_valid(subject) or stalled_pass.busy():return false
+ if stalled_pass.try_start(self,car):return true
+ if stalled_pass.deciding_parked and car._yield_probe<stalled_pass.OFFSETS.size():return false
+ var other:CollisionObject3D=stalled_pass._parked(self,car) if stalled_pass.deciding_parked else _approach(car)
  if not is_instance_valid(other):return false
  var info:=_other_route(other)
  if info.is_empty():return false
@@ -253,12 +257,21 @@ func try_start(car:RefCounted)->bool:
  # Lower ID keeps the lane initially. If the higher ID has no usable bay,
  # the other driver can try after two more seconds. Never begin simultaneously.
  if info.get("commuter",false) and car.id<int(info.actor.id) and car._yield_wait<3.4:return false
- var i:int=car._yield_probe%(LENGTHS.size()*OFFSETS.size())
- car._yield_probe+=1;attempts+=1
+ var offlist:=OFFSETS
+ # A car stopped facing the player may back into a verified passing pocket
+ # on either side when there is no continuous pass around a bend. It stays
+ # there, leaving the player's full footprint free, until they have passed.
+ var player_bay:bool=stalled_pass.deciding_parked
+ if player_bay:
+  if not stalled_pass._future_clear(self,car):return false
+  offlist=[-2.29,-2.16,-2.40,2.29,2.16]
+ var i:int=(int(car._yield_probe/2) if player_bay else car._yield_probe)%(LENGTHS.size()*offlist.size())
+ if not player_bay:car._yield_probe+=1
+ attempts+=1
  var rows:=_segments(car.body.global_position)
- var path:=_plan(car,other,info,LENGTHS[i%LENGTHS.size()],OFFSETS[i/LENGTHS.size()],rows)
+ var path:=_plan(car,other,info,LENGTHS[i%LENGTHS.size()],offlist[i/LENGTHS.size()],rows)
  if path.is_empty():
-  if (i+1)==LENGTHS.size()*OFFSETS.size():car._yield_retry=1.70
+  if (i+1)==LENGTHS.size()*offlist.size():car._yield_retry=1.70
   return false
  poses=path;miles.resize(path.size());miles[0]=0.
  for k in range(1,path.size()):miles[k]=miles[k-1]+path[k-1].origin.distance_to(path[k].origin)
@@ -283,12 +296,14 @@ func _can_merge(car:RefCounted)->bool:
   if not car.clear_at(car.at(car.s+ahead)):return false
  return true
 
-func active(car:RefCounted)->bool:return subject==car
+func active(car:RefCounted)->bool:return subject==car or stalled_pass.active(car)
 func cancel(car:RefCounted)->void:
+ stalled_pass.cancel(car)
  if subject!=car:return
  subject=null;blocker=null;poses.clear();miles.clear()
 
 func tick(car:RefCounted,dt:float)->void:
+ if stalled_pass.active(car):stalled_pass.tick(self,car,dt);return
  if phase==1:
   car.mode=&"waiting_to_pass";car.skin._braking(true);car.speed=0.
   next_probe-=dt

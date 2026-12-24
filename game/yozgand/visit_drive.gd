@@ -211,7 +211,8 @@ func input_action(action: StringName) -> bool:
 		return false
 	match action:
 		&"camera":
-			interior=not interior;_look=Vector2.ZERO
+			interior=not interior;controls.consume_look();_look=Vector2.ZERO
+			_update_camera(0.,true);camera.reset_physics_interpolation()
 			return true
 		&"exit_vehicle":
 			_request=action;return true
@@ -274,7 +275,7 @@ func _return_to_safe() -> void:
 	_message_for("Ба ҷои бехатари охирин баргаштед.")
 	recovering=false
 
-func _update_camera(delta: float) -> void:
+func _update_camera(delta: float, snap:=false) -> void:
 	var look:Vector2=controls.consume_look()*actor.sensitivity
 	_look.x=clampf(_look.x-look.x*.0022,-1.18,1.18)
 	_look.y=clampf(_look.y-look.y*.0022*(-1.0 if actor.invert_y else 1.0),-.57,.41)
@@ -296,5 +297,5 @@ func _update_camera(delta: float) -> void:
 		if wanted.distance_squared_to(target)>.015:
 			desired=Transform3D(Basis.looking_at(target-wanted,Vector3.UP),wanted)
 		# Position stays collision-tested each frame. Smooth look only.
-		camera.global_transform=Transform3D(camera.global_basis.slerp(desired.basis,1.0-exp(-delta*16.0)),desired.origin)
+		camera.global_transform=Transform3D(desired.basis if snap else camera.global_basis.slerp(desired.basis,1.0-exp(-delta*16.0)),desired.origin)
 	camera.make_current()

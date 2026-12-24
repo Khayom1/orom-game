@@ -11,6 +11,12 @@ const SEATS := [Vector3(-.39,.39,.087),Vector3(.39,.39,.087),Vector3(-.41,.40,1.
 const HANDLE_X := [.94,.94]
 const HANDLE_Y := [.81,.85]
 const HANDLE_Z := [.15,1.10]
-const CABIN_EYE := Vector3(0.,.66,-.12)
+const CABIN_EYE := Vector3(0.,.66,-.12) # passenger view
+# Driver lens only: 1.19 m above the authored road datum, below the padded
+# headliner at 1.264 m here. The occupant/seat socket is deliberately unchanged.
+const DRIVER_EYE := Vector3(0.,.80,-.12)
+const DRIVER_PITCH := -.045
+# Pedestrian aisle, facing the fronts of the cars rather than a wall.
+const PLAYER_START := Vector3(29.25,.14,-89.)
 const PARK_LOCAL := Vector3(29.25,0.,-81.55)
 const PARK_SLOTS := [Vector3(30.75,0.,-81.64),Vector3(27.75,0.,-81.64),Vector3(33.75,0.,-81.64),Vector3(24.75,0.,-81.64)]

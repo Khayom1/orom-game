@@ -18,6 +18,9 @@ var _app_active:=true
 var _seat:=-1
 var _managed_parking:=false
 var _engine_live:=false
+var _bmw:=false
+var _shift_dip:=0.
+var _running_gear:=0
 var _peer_engine:Dictionary={}
 var _peer_engine_at:=-1
 var _horn_wait:=0.
@@ -55,6 +58,7 @@ static func tag_authored_sites(world:Node3D,solo:=false)->void:
 
 func setup(car:RigidBody3D, road_query:Callable)->void:
 	vehicle=car
+	_bmw=(car.get("model_key")=="bmw_m5_cs")
 	_road=road_query
 	for key:String in LOOPS+ONESHOTS:
 		var path:=BASE+key+".ogg"
@@ -186,12 +190,31 @@ func _process(delta:float)->void:
 	if running and not _engine_live:
 		_play("engine_start",vehicle.to_global(Vector3(0.,.37,-1.35)),-13.,1.)
 	_engine_live=running
-	var low:=1.-smoothstep(940.,1510.,rpm)
-	var high:=smoothstep(1740.,2940.,rpm)*(0.65+.35*load_factor)
-	var middle:=maxf(0.,1.-low-high)
-	_engine_layer("engine_idle",low,rpm/830.,running,-16.,delta)
-	_engine_layer("engine_mid",middle,rpm/1350.,running,-21.+5.*load_factor-4.*overrun,delta)
-	_engine_layer("engine_load",high,rpm/2610.,running,-21.+4.5*load_factor-3.*overrun,delta)
+	if _bmw:
+		# One set of the actual bundled recordings. Keep the engine audible behind
+		# glass, without turning up tyres, contacts, music, voice, or the global bus.
+		var current_gear:=int(s.get("gear",0))
+		if running and current_gear>0 and _running_gear>0 and current_gear!=_running_gear:_shift_dip=1.
+		_running_gear=current_gear if running else 0
+		_shift_dip=maxf(0.,_shift_dip-delta*5.8)
+		var idx:=AudioServer.get_bus_index((_players.engine_idle as AudioStreamPlayer3D).bus) if _players.has("engine_idle") else -1
+		var cabin_comp:=clampf(-AudioServer.get_bus_volume_db(idx)*.34,0.,6.8) if idx>0 else 0.
+		var mid:=smoothstep(890.,1910.,rpm)
+		var top:=smoothstep(1880.,4200.,rpm)
+		var demand:=clampf(load_factor,0.,1.)
+		var high_weight:=top*(.71+.29*demand)
+		var sweep:=clampf((rpm-680.)/6500.,0.,1.)
+		var shift_db:=-4.8*_shift_dip
+		_engine_layer("engine_idle",1.-mid,.75+clampf((rpm-570.)/1970.,0.,.76),running,-13.+cabin_comp,delta)
+		_engine_layer("engine_mid",mid*(1.-high_weight),.79+1.31*sweep,running,-17.+4.*demand-3.*overrun+cabin_comp+shift_db,delta)
+		_engine_layer("engine_load",high_weight,.73+1.38*sweep,running,-17.+6.*demand-5.*overrun+cabin_comp+shift_db,delta)
+	else:
+		var low:=1.-smoothstep(940.,1510.,rpm)
+		var high:=smoothstep(1740.,2940.,rpm)*(0.65+.35*load_factor)
+		var middle:=maxf(0.,1.-low-high)
+		_engine_layer("engine_idle",low,rpm/830.,running,-16.,delta)
+		_engine_layer("engine_mid",middle,rpm/1350.,running,-21.+5.*load_factor-4.*overrun,delta)
+		_engine_layer("engine_load",high,rpm/2610.,running,-21.+4.5*load_factor-3.*overrun,delta)
 	var speed:float=float(s.get("speed",0.))
 	if live_peer and s.get("velocity") is Vector3:speed=s.velocity.slide(Vector3.UP).length()
 	var touching:bool=int(s.get("grounded",0))>=2

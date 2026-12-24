@@ -58,7 +58,7 @@ func _ensure_lease(id:String)->bool:
 	return true
 func _cease(id:String)->void:d.taxi_claims.erase(id)
 func _car(u:Dictionary,eye:Vector3)->void:
-	var pose:Transform3D=u.track.pose(u.s);var dist:=eye.distance_to(pose.origin)
+	var pos:Vector3=u.track.point(u.s);var dist:=eye.distance_to(pos)
 	if u.car and dist>202.:
 		for rider in u.riders:rider.unseat()
 		u.car.release();u.car=null
@@ -68,7 +68,7 @@ func _car(u:Dictionary,eye:Vector3)->void:
 		if v.car:live+=1
 	if live>=NEAR_CAP:return
 	# Nearby cars may not pop up in front of the main or handset camera.
-	if dist<=182. and reg._visible(pose.origin):return
+	if dist<=182. and reg._visible(pos):return
 	var driver:String=Book.DRIVERS[u.n]
 	if not _ensure_lease(driver):return
 	var spec:Dictionary={"model":"opel_astra_g","tint":"cabd9a","stripe":"715936","label":"ТАКСӢ","role":&"regional_school_taxi","driver_model":0 if u.n%2==0 else 4,"driver_id":driver}
@@ -90,7 +90,7 @@ func _drive(u:Dictionary,dt:float,eye:Vector3,goal:float)->bool:
 	if u.car:
 		u.car.end_station=goal;u.car.tick(dt);u.s=u.car.s
 	else:
-		var t:Transform3D=u.track.pose(u.s);var dist:=t.origin.distance_to(eye)
+		var pos:Vector3=u.track.point(u.s);var dist:=pos.distance_to(eye)
 		# Far simulation is budgeted in game-time: one second of the game
 		# clock represents one minute. Only accelerate outside all view.
 		# Do not let a newly observed lane jump across its assembly radius.
@@ -235,7 +235,7 @@ func _occupant(home:bool,bay:int)->Dictionary:
 func _board(u:Dictionary,now:float,eye:Vector3)->void:
 	var home:bool=u.phase=="stand"
 	if u.riders.size()>=Book.SEATS.size() or now<u.board_at:return
-	if not u.car and eye.distance_to(u.track.pose(u.s).origin)<193.:return
+	if not u.car and eye.distance_to(u.track.point(u.s))<193.:return
 	var waiting:Dictionary={}
 	for e in offboard:
 		if e.state!="to_rank" or e.home!=home or e.bay!=u.bay:continue

@@ -311,6 +311,31 @@ func _open(source: PackedScene) -> void:
 		world.panj.lower_homes_enabled=true
 		world.panj.solo_arrival_contact_enabled=visitor.district_ground_motion
 	var spawn_position:=spawn.global_position
+	var facing:=spawn.global_rotation.y
+	if primary and lan_role.is_empty() and game.menu.solo_start==&"panj" and is_instance_valid(world.get("panj")):
+		# Let the streamed civic floor, furniture and car park register before
+		# exposing a character or the first visible game frame.
+		var site:Node3D=world.panj
+		spawn_position=site.to_global(preload("res://game/yozgand/bmw_m5_cs.gd").PLAYER_START)
+		world.set_visit_focus(spawn_position)
+		while not site.built:
+			await get_tree().process_frame
+			if not is_inside_tree() or is_queued_for_deletion() or not is_instance_valid(world):return
+		for _tick in 2:
+			await get_tree().physics_frame
+			if not is_inside_tree() or is_queued_for_deletion() or not is_instance_valid(world):return
+		var probe:=Spawn.new()
+		probe.setup(world)
+		var foot:Vector3=probe._sample_ground(spawn_position,1.6,1.6)
+		if not foot.is_finite() or not probe.can_restore(foot):
+			foot=probe.outdoor(spawn_position,spawn_position)
+		if not foot.is_finite():
+			visitor.free()
+			visitor=null
+			return
+		spawn_position=foot
+		var aim:Vector3=site.to_global(preload("res://game/yozgand/bmw_m5_cs.gd").PARK_LOCAL)-foot
+		facing=atan2(-aim.x,-aim.z)
 	if primary and lan_role=="guest":
 		# Stream the real road and collision before querying the guest ground.
 		# Never spawn into a rendering-only facade from a raw X/Z offset.
@@ -332,7 +357,7 @@ func _open(source: PackedScene) -> void:
 		spawn_position=safe
 	visitor.position = spawn_position
 	visitor.last_safe_position = spawn_position
-	visitor.yaw = spawn.global_rotation.y
+	visitor.yaw = facing
 	visitor.controls = visit_controls
 	visitor.water_height = func(_x: float, _z: float) -> float: return -INF
 	var authored_water:=world.get_node_or_null("DocumentedWaterPoints")

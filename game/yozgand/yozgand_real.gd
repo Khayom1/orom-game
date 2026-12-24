@@ -337,12 +337,15 @@ func set_visit_focus(at: Vector3) -> void:
 func valid_visit_position(at: Vector3) -> bool:
 	if not at.is_finite():
 		return false
+	# The village grid is a sufficient member of this union. No road-segment
+	# search is needed to rediscover membership while already in the village.
+	if is_instance_valid(terrain) and absf(at.x)<955.0 and absf(at.z)<955.0:return true
 	if is_instance_valid(panj_quarter) and panj_quarter.contains(at):return true
 	if is_instance_valid(panj) and panj.contains_position(at):
 		return true
 	if is_instance_valid(corridor) and corridor.contains_position(at):
 		return true
-	return is_instance_valid(terrain) and absf(at.x) < 955.0 and absf(at.z) < 955.0
+	return false
 
 func visit_floor_at(x: float, z: float) -> float:
 	if is_instance_valid(panj) and panj.contains_ground(x, z):

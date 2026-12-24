@@ -201,10 +201,11 @@ func _physics_process(delta: float) -> void:
 	if sitting and movement.length() > 0.18:
 		stand_up()
 	var ground_provider:=water_bed_height if water_bed_height.is_valid() else terrain_height
-	var ground_y: float = ground_provider.call(global_position.x, global_position.z) if ground_provider.is_valid() else global_position.y
+	var ground_y: float = global_position.y
 	# walk_height can describe a bridge deck above a person walking beneath it.
 	# Actual feet support wins once the physics solver confirms ground contact.
-	if is_on_floor(): ground_y=global_position.y
+	if not is_on_floor() and ground_provider.is_valid():
+		ground_y=ground_provider.call(global_position.x,global_position.z)
 	water_level=water_surface_at(global_position.x,global_position.z)
 	swim_motion.sample(water_level,ground_y,global_position.y)
 	in_water = swim_motion.in_water
@@ -281,7 +282,7 @@ func _physics_process(delta: float) -> void:
 	else:
 		_jump_prepare_time = -1.0
 		velocity.y = minf(velocity.y, 0.0)
-	if terrain_ready.is_valid():
+	if (velocity.x!=0.0 or velocity.z!=0.0) and terrain_ready.is_valid():
 		var next:=global_position+Vector3(velocity.x,0,velocity.z)*maxf(delta,.20)
 		if not bool(terrain_ready.call(next)):
 			velocity.x=0;velocity.z=0

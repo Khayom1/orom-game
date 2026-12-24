@@ -436,6 +436,9 @@ func _populate_bmw(parts:Dictionary, target:Array)->bool:
 		target.append(pivot)
 	# Only the original high-detail mesh is present; the engine chooses
 	# visibility and built-in imported LOD. No duplicate model.
+	var cluster:=preload("res://game/yozgand/bmw_cluster.gd").new()
+	shape.add_child(cluster)
+	parts["bmw_cluster"]=cluster
 	parts["bmw_body"]=shape
 	_update_bmw_lamps(parts,0,false)
 	return true

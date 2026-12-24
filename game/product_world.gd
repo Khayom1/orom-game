@@ -211,21 +211,27 @@ func _cycle_camera() -> void:
 	if transition: return
 	if _phone_focus_pending:
 		_phone_focus_pending=false
-		if seat>=0:interior=false
+		if seat>=0:_switch_car_view(false)
 		else:game.player.first_person=false
 		return
 	if phone!=null and phone.is_open:
 		if phone.focus_mode:
 			phone.set_focus(false)
-			if seat>=0: interior=false
+			if seat>=0:_switch_car_view(false)
 			else: game.player.first_person=false
 		elif (seat>=0 and interior) or (seat<0 and game.player.first_person):
 			_phone_focus_pending=true
 			_try_phone_focus()
-		elif seat>=0: interior=true
+		elif seat>=0:_switch_car_view(true)
 		else: game.player.first_person=true
-	elif seat>=0: interior=not interior
+	elif seat>=0:_switch_car_view(not interior)
 	else: game.player.toggle_camera()
+
+func _switch_car_view(inside:bool)->void:
+	interior=inside;car_look=Vector2.ZERO;game.controls.consume_look()
+	if is_instance_valid(car_camera) and is_instance_valid(vehicle):
+		_update_car_camera(0.,false,true)
+		car_camera.reset_physics_interpolation()
 
 func _process(_delta: float) -> void:
 	if _ready_complete and _client(): _reconcile_rural_driver()
@@ -408,7 +414,7 @@ func _prepare_held_pose(delta: float) -> void:
 	if phone.sync_held_pose(delta,player.avatar.global_rotation.y-PI,seat!=0 or player.avatar._drive_weight<.001):
 		player.avatar.set_phone_pose(phone.hand_target(),phone.grip_weight,phone.grip_basis())
 
-func _update_car_camera(delta: float, focus: bool) -> void:
+func _update_car_camera(delta: float, focus: bool, snap:=false) -> void:
 	if focus: return
 	var look: Vector2 = game.controls.consume_look()
 	car_look.x=clampf(car_look.x-look.x*0.0022,-1.35,1.35)
@@ -427,7 +433,7 @@ func _update_car_camera(delta: float, focus: bool) -> void:
 	# An interior eye is fixed in cabin coordinates. World-space chase smoothing
 	# lagged ~0.5 m at driving speed, moving the eye behind the seat/headrest.
 	# Exterior cameras retain their deliberate chase lag; look input is separate.
-	car_camera.global_transform=desired if interior else car_camera.global_transform.interpolate_with(desired,1.0-exp(-delta*12.0))
+	car_camera.global_transform=desired if interior or snap else car_camera.global_transform.interpolate_with(desired,1.0-exp(-delta*12.0))
 	car_camera.make_current()
 
 func _finish_exit() -> void:

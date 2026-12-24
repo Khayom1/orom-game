@@ -77,6 +77,36 @@ func _ready()->void:
 	menu.show_home()
 	if not recovered_from.is_empty():menu.show_status("Оғози пешина қатъ шуд (%s). Ҳоло графика дар ҳолати сабук аст."%recovered_from)
 
+# Last three seconds of real playable frames only. No network or persistent ID.
+var _sample_start:=-1
+var _sample_frames:=0
+var _sample_largest_gap:=0
+var _sample_last:=-1
+func _process(_delta:float)->void:
+	if mount_stage!="ready" or _loading or not is_instance_valid(session) or not session.visible or session._app_paused or not session._app_focused or session.visit_controls.menu_open:
+		_sample_start=-1
+		return
+	var now:=Time.get_ticks_usec()
+	if _sample_start<0:
+		_sample_start=now
+		_sample_last=now
+		_sample_frames=0
+		_sample_largest_gap=0
+		return
+	_sample_frames+=1
+	_sample_largest_gap=maxi(_sample_largest_gap,now-_sample_last)
+	_sample_last=now
+	var elapsed:=now-_sample_start
+	if elapsed<3_000_000:return
+	var size_px:Vector2i=session.viewport.size
+	var calls:int=session.viewport.get_render_info(Viewport.RENDER_INFO_TYPE_VISIBLE,Viewport.RENDER_INFO_DRAW_CALLS_IN_FRAME)
+	var triangles:int=session.viewport.get_render_info(Viewport.RENDER_INFO_TYPE_VISIBLE,Viewport.RENDER_INFO_PRIMITIVES_IN_FRAME)
+	var shadow_calls:int=session.viewport.get_render_info(Viewport.RENDER_INFO_TYPE_SHADOW,Viewport.RENDER_INFO_DRAW_CALLS_IN_FRAME)
+	menu.last_perf_sample="%.1f FPS · %.1f мс/кадр · сусттарин %.1f мс\n%d × %d · %d фармони тасвир · %d секунҷа\nсоя: %d · physics: %.1f мс · process: %.1f мс\n%s · quality %d · scale %.2f" % [1e6*_sample_frames/elapsed,.001*elapsed/_sample_frames,.001*_sample_largest_gap,size_px.x,size_px.y,calls,triangles,shadow_calls,1000.*Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS),1000.*Performance.get_monitor(Performance.TIME_PROCESS),RenderingServer.get_current_rendering_method(),quality,session.viewport.scaling_3d_scale]
+	_sample_start=now
+	_sample_frames=0
+	_sample_largest_gap=0
+
 func _notification(what:int)->void:
 	if what!=NOTIFICATION_WM_GO_BACK_REQUEST or not mobile_startup_profile or not is_instance_valid(menu):return
 	# WM_GO_BACK_REQUEST is not a key event on Android. Back through the
@@ -234,6 +264,19 @@ func _mount(networked:bool)->void:
 	if not scene.active():
 		return_to_menu("Кушодани ноҳияи Ёзғанд–Панҷ муяссар нашуд.")
 		return
+	if not networked and is_instance_valid(scene.fleet) and scene.fleet._panj_start:
+		var deadline:=Time.get_ticks_msec()+30_000
+		while not is_instance_valid(scene.fleet.panj_bmw):
+			if scene.fleet._bmw_failed or Time.get_ticks_msec()>deadline:
+				_exit_to_title()
+				menu.show_status("Мошинҳои таваққуфгоҳи Панҷ омода нашуданд.",true)
+				return
+			await get_tree().physics_frame
+			if ticket!=_mount_sequence or not is_instance_valid(scene) or scene!=session or scene.is_queued_for_deletion():return
+		if not scene.fleet.failures.is_empty():
+			_exit_to_title()
+			menu.show_status("Таваққуфгоҳи Панҷ омода нашуд.",true)
+			return
 	if networked:
 		var resume:Array=lan.take_resume_checkpoint()
 		var condition:PackedByteArray=lan.take_resume_condition()

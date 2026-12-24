@@ -169,6 +169,9 @@ func ground_trace_wheels() -> Array[Dictionary]:
 func get_telemetry() -> Dictionary:
 	return _telemetry.duplicate(true)
 
+func get_steering_center_rad()->float:
+	return _steer_now
+
 func set_driver_inputs(steer: float, brake: float, handbrake: float,
 		surface_id: String = "dry_asphalt", wetness: float = 0.0) -> bool:
 	if not is_finite(steer) or not is_finite(brake) or not is_finite(handbrake) 			or not is_finite(wetness) or not Catalog.has_surface(surface_id):

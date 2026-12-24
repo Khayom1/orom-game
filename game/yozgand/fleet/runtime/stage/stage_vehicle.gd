@@ -243,12 +243,24 @@ func _bridge(state: PhysicsDirectBodyState3D) -> void:
  _view = projected
  _stage_frame += 1
 
+var _dash_timer:=0.0
+func _refresh_bmw_cluster() -> void:
+ if not _art.has("bmw_cluster"):return
+ var running:bool=not freeze and _readback!=null and _readback.engine_running
+ var vel:=Vector2(linear_velocity.x,linear_velocity.z).length()
+ _art.bmw_cluster.set_readings(vel, float(_readback.engine_rpm) if running else 0.,int(_readback.gear) if running else 0,running,int(_art.get("beam_level",0)),service_brake_applied())
+
 func _process(delta: float) -> void:
+ if not freeze and _art.has("bmw_cluster"):
+  _dash_timer+=delta
+  if _dash_timer>=.05:
+   _dash_timer=fmod(_dash_timer,.05)
+   _refresh_bmw_cluster()
  if not freeze and DisplayServer.get_name()!="headless":
   sync_visual_wheels(delta)
 
 func sync_visual_wheels(delta: float) -> void:
- if _art.is_empty() or not is_finite(delta) or delta<0.0 or delta>.10:
+ if _art.is_empty() or not is_finite(delta) or delta<0.0:
   return
  var telemetry := get_telemetry()
  if _art.has("instruments"):

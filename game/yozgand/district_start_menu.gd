@@ -18,6 +18,9 @@ const CONFIG := "user://district-start.cfg"
 const RoomProtocol=preload("res://game/yozgand/district_room_protocol.gd")
 
 var page := "home"
+# Each new installation starts at Panj; changing this selects a new Solo start, not a teleport.
+var solo_start := &"panj"
+var last_perf_sample := ""
 var mobile_startup_profile := false
 var recovering_startup := false
 var _values := {"audio_enabled": true, "master_volume": 1.0, "quality": 2, "solo_handbrake": false}
@@ -60,9 +63,8 @@ func _ready() -> void:
 	_hero.mouse_filter = MOUSE_FILTER_IGNORE
 	_hero.add_theme_constant_override("separation", 1)
 	add_child(_hero)
-	_label(_hero, "ЁЗҒАНД   /   ПАНҶ", 19, GOLD)
 	_label(_hero, "ОРОМ", 82, INK)
-	_label(_hero, "Роҳ аз ин ҷо оғоз мешавад.", 22, SOFT)
+	_label(_hero, "Панҷ  ·  Ёзғанд", 22, SOFT)
 	_card = PanelContainer.new()
 	_card.name = "MenuCard"
 	_card.add_theme_stylebox_override("panel", _style(Color("#152a27"), Color("#577062"), 20))
@@ -97,9 +99,9 @@ func _fit() -> void:
 	var edge := minf(42.0, size.x * 0.045)
 	var frame_w := minf(494.0, (size.x * 0.48 if wide else size.x - 2.0 * edge))
 	var left := size.x - edge - frame_w if wide else (size.x - frame_w) * 0.5
-	var page_height := 380.0
+	var page_height := 418.0
 	match page:
-		"friends": page_height = 530.0 if wide else 625.0
+		"friends": page_height = 590.0 if wide else 650.0
 		"settings": page_height = 440.0
 		"code", "code_lobby": page_height = 540.0
 		"lobby": page_height = 510.0 if wide else 550.0
@@ -150,7 +152,7 @@ func _label(parent: Control, caption: String, font_size: int, tint: Color) -> La
 	parent.add_child(label)
 	return label
 
-func _button(key: String, caption: String, action: Callable, primary := false) -> Button:
+func _button(key: String, caption: String, action: Callable, primary := false, row:Container=null) -> Button:
 	var button := Button.new()
 	button.name = key
 	button.text = caption
@@ -169,8 +171,8 @@ func _button(key: String, caption: String, action: Callable, primary := false) -
 	var focus := _style(Color.TRANSPARENT, Color("#f1ebd4"), 10)
 	focus.set_border_width_all(2)
 	button.add_theme_stylebox_override("focus", focus)
-	button.pressed.connect(action, CONNECT_DEFERRED) # Finish dispatch before replacing focused controls.
-	_body.add_child(button)
+	if action.is_valid():button.pressed.connect(action, CONNECT_DEFERRED) # Finish dispatch before replacing focused controls.
+	(row if row != null else _body).add_child(button)
 	return button
 
 func _begin(next: String, title: String) -> void:
@@ -188,7 +190,6 @@ func _begin(next: String, title: String) -> void:
 		child.queue_free()
 	_scroller.scroll_vertical = 0
 	_fit()
-	_label(_body, "ОРОМ   /   ЁЗҒАНД · ПАНҶ", 15, GOLD)
 	_label(_body, title, 30, INK)
 	show()
 
@@ -199,17 +200,30 @@ func _feedback() -> void:
 
 func show_home() -> void:
 	_begin("home", "Оғози бозӣ")
+	_label(_body,"Ҷойи оғози бозии танҳо",17,SOFT)
+	var row:=HBoxContainer.new()
+	row.add_theme_constant_override("separation",8)
+	_body.add_child(row)
+	var group:=ButtonGroup.new()
+	for choice:StringName in [&"panj",&"yozgand"]:
+		var panj:=choice==&"panj"
+		var b:=_button("SpawnPanj" if panj else "SpawnYozgand","Панҷ" if panj else "Ёзғанд",Callable(),false,row)
+		b.toggle_mode=true
+		b.button_group=group
+		b.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+		b.add_theme_stylebox_override("pressed",_style(GOLD,GOLD.lightened(.12),10))
+		b.add_theme_stylebox_override("hover_pressed",_style(GOLD,GOLD.lightened(.12),10))
+		b.add_theme_color_override("font_pressed_color",Color("#182b23"))
+		b.add_theme_color_override("font_hover_pressed_color",Color("#182b23"))
+		b.set_pressed_no_signal(choice==solo_start)
+		b.toggled.connect(func(on:bool):if on:solo_start=choice)
 	_button("SoloButton", "Танҳо бозӣ кардан", func(): solo_requested.emit(), true)
 	_button("FriendButton", "Бо дӯст бозӣ кардан", _friend_pressed)
-	_button("CodeFriendButton","Бо дӯст аз интернет",func():
-		show_code_room()
-		friends_requested.emit())
 	_button("SettingsButton", "Танзимот", _show_settings)
 	_feedback()
 
 func show_loading() -> void:
 	_begin("loading", "Бозӣ кушода мешавад")
-	_label(_body, "Харитаи Ёзғанд–Панҷ омода шуда истодааст.", 18, SOFT)
 	_feedback()
 	show_status("Омодасозии бозӣ…")
 
@@ -234,6 +248,8 @@ func show_friends() -> void:
 	_address.text_submitted.connect(func(_text: String): _join_pressed())
 	_body.add_child(_address)
 	_join = _button("JoinButton", "Ба бозии дӯст пайвастан", _join_pressed)
+	if RoomProtocol.valid_wss_endpoint(RoomProtocol.signaling_endpoint()):
+		_button("CodeFriendButton","Бо рамз аз интернет",show_code_room)
 	_feedback()
 	_button("MenuBack", "Бозгашт", _back)
 
@@ -394,6 +410,11 @@ func _show_settings() -> void:
 	if mobile_startup_profile:
 		_feedback()
 		_ultra_hint()
+	if not last_perf_sample.is_empty():
+		_label(_body,"Санҷиши охирини бозӣ",17,SOFT)
+		_label(_body,last_perf_sample,17,INK).name="LastGameplaySample"
+		if DisplayServer.has_feature(DisplayServer.FEATURE_CLIPBOARD):
+			_button("CopyPerf","Нусхаи натиҷа",func():DisplayServer.clipboard_set(last_perf_sample))
 	_button("MenuBack", "Бозгашт", _back)
 
 func _toggle_audio() -> void:
@@ -411,7 +432,7 @@ func _cycle_quality() -> void:
 	settings_changed.emit(get_settings())
 
 func _handbrake_caption() -> String:
-	return "Тормози дастӣ (Solo, B): фаъол" if _values.solo_handbrake else "Тормози дастӣ (Solo, B): хомӯш"
+	return "Тормози дастӣ: фаъол" if _values.solo_handbrake else "Тормози дастӣ: хомӯш"
 
 func _toggle_handbrake() -> void:
 	_values.solo_handbrake = not bool(_values.solo_handbrake)

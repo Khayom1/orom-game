@@ -27,6 +27,7 @@ func virtual_advance(s:float,outbound:bool,dt:float)->float:
 	# restriction and kilometre of each physically different route.
 	var length_s:=outbound_time if outbound else data.seconds-outbound_time
 	return data.estimate(virtual_time(s)+dt*length_s/166.)
+func point(s:float)->Vector3:return data.point(s)
 func pose(s:float)->Transform3D:return data.pose(s)
 func cap(s:float)->float:return data.cap(s)
 func _closest(t:RefCounted,v:Vector2)->int:

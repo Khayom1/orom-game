@@ -87,6 +87,8 @@ var _drive_desired := 0.0
 var _drive_is_steering := true
 var _drive_spine_lean := 0.0
 var _drive_wheel_frame := Transform3D.IDENTITY
+var _drive_wrap_outer:=false
+var _drive_rim := Vector2(.190,.020)
 var _grip_strength := 0.72
 var _grip_bases: Array[Basis] = []
 var _swimming := false
@@ -410,11 +412,13 @@ func _market_apply(rig:Skeleton3D,bones:Dictionary) -> void:
 		_reach_hand(rig,bones,"L",to_global(carry),.80*w.w,Vector3(.85,-.65,0))
 		_grip_fingers(rig,bones,"L",.78,w.w)
 
-func set_driving_pose(right: Vector3, left: Vector3, weight: float, grip_strength:=0.72, grip_bases: Array[Basis]=[], steering_support:=true, wheel_frame:=Transform3D.IDENTITY) -> void:
+func set_driving_pose(right: Vector3, left: Vector3, weight: float, grip_strength:=0.72, grip_bases: Array[Basis]=[], steering_support:=true, wheel_frame:=Transform3D.IDENTITY, wheel_rim:=Vector2(.190,.020), outer_wrap:=false) -> void:
 	_drive_targets.assign([right,left])
 	_drive_desired = clampf(weight,0.0,1.0)
 	_drive_is_steering = steering_support
 	_drive_wheel_frame = wheel_frame
+	_drive_rim = wheel_rim
+	_drive_wrap_outer=outer_wrap
 	_grip_strength = clampf(grip_strength,0.0,1.0)
 	_grip_bases.assign(grip_bases)
 
@@ -1248,9 +1252,11 @@ func _steering_finger_contacts(rig:Skeleton3D,bones:Dictionary,side:String,weigh
 		# Four distal pads wrap the far side of the unchanged 0.19 m rim;
 		# the thumb opposes them on its near/inner surface. The existing
 		# analytic digit solver retains both imported phalanx lengths.
-		var local_target:=radial*(.175 if digit==0 else .19)+Vector3(0,0,.023 if digit==0 else -.028)
+		var local_target:=radial*(_drive_rim.x-.015 if digit==0 else _drive_rim.x)+Vector3(0,0,_drive_rim.y+.003 if digit==0 else -_drive_rim.y-.008)
+		if _drive_wrap_outer:
+			local_target=radial*(_drive_rim.x+.014 if digit==0 else _drive_rim.x)+Vector3(0,0,_drive_rim.y+.005 if digit==0 else -_drive_rim.y-.008)
 		var pole:Vector3=_drive_wheel_frame.basis.z*(1.0 if digit==0 else -1.0)
-		_place_digit(rig,bones,side,digit,_drive_wheel_frame*local_target,pole,-(_drive_wheel_frame.basis*radial),weight)
+		_place_digit(rig,bones,side,digit,_drive_wheel_frame*local_target,pole,(_drive_wheel_frame.basis*radial)*(1. if _drive_wrap_outer else -1.),weight)
 
 func _steering_reach_fits(angle:float,pivot:Vector3,shoulders:Array[Vector3],targets:Array[Vector3],reach_squared:Array[float]) -> bool:
 	var turn:=Basis(Vector3.RIGHT,angle)

@@ -63,6 +63,7 @@ var cars:Array[RigidBody3D]=[]
 var failures:Array[String]=[]
 var parking_ready:=false
 var panj_bmw:RigidBody3D
+var _panj_start:=false
 var _bmw_scan:=0.0
 var _bmw_requested:=false
 var _bmw_failed:=false
@@ -123,7 +124,13 @@ func setup(owner:CanvasLayer,world:Node3D,player:CharacterBody3D,hud:Control,lay
 		failures.append("district fleet resources")
 		parking_ready=true
 		return
-	_slots=parking.data.get("slots",[])
+	_slots=parking.data.get("slots",[]).duplicate(true)
+	_panj_start=owner.primary and lan_role.is_empty() and owner.game.menu.solo_start==&"panj" and is_instance_valid(land.get("panj"))
+	if _panj_start:
+		# Move one existing Astra and one Corolla instead of duplicating cars
+		# or changing any original IDs. Two original village cars stay there.
+		for idx:int in [1,3]:_slots[idx]=_panj_driver_stall(idx)
+
 	if _slots.size()!=FLEET_SLOTS or _slots.size()!=Roster.data.vehicles.size():
 		failures.append("district stall count")
 		parking_ready=true
@@ -146,11 +153,12 @@ func tick(delta:float,legacy:Node)->void:
 		else:parking_ready=true
 	# BMW lives in the marked Panj visitor parking, outside the lane. Keep
 	# original four private parking identities and network wire untouched.
-	if parking_ready and lan_role.is_empty() and not is_instance_valid(panj_bmw):
+	if parking_ready and lan_role.is_empty() and (not is_instance_valid(panj_bmw) or (not _panj_start and _panj_extra<2)):
 		_bmw_scan-=delta
 		if _bmw_scan<=0.:
 			_bmw_scan=.8
-			_try_panj_bmw()
+			if not is_instance_valid(panj_bmw):_try_panj_bmw()
+			else:_try_panj_from_village()
 	_visual_clock+=minf(delta,.15)
 	_lod_elapsed+=delta
 	if _lod_elapsed>=.075:
@@ -183,7 +191,7 @@ func bind_lan(link:Node)->void:
 # Distinguish the four fixed legacy ownership slots from the one Solo bonus.
 # Regression callers can check the original identities after visiting Panj.
 func original_roster_intact()->bool:
-	if cars.size()<FLEET_SLOTS or cars.size()>FLEET_SLOTS+1:return false
+	if cars.size()<FLEET_SLOTS or cars.size()>FLEET_SLOTS+1+_panj_extra:return false
 	for i in FLEET_SLOTS:
 		if cars[i].instance_id!=Roster.data.vehicles[i].instance_id or cars[i].model_key!=Roster.data.vehicles[i].model_key:return false
 	return cars.size()==FLEET_SLOTS or (lan_role.is_empty() and cars[4]==panj_bmw and panj_bmw.model_key==BMW.MODEL)
@@ -425,6 +433,26 @@ func _place_row(i:int,slot:Dictionary,row:Dictionary,report_failure:bool)->bool:
 	_sound_by_car[car]=sound
 	if car_sound==null:car_sound=sound
 	return true
+
+func _panj_driver_stall(index:int)->Dictionary:
+	var corolla:=index==3
+	var bay:Vector3=BMW.PARK_SLOTS[2 if corolla else 3]
+	# Adjacent driver doors face outwards. Leave room to approach either door.
+	if corolla:bay.z-=.85
+	var pos:Vector3=land.panj.to_global(bay)
+	return {"x":pos.x,"z":pos.z,"yaw_deg":rad_to_deg(land.panj.global_rotation.y)+(180. if corolla else 0.)}
+
+# Village starts keep the four existing sentries/IDs in the original garage.
+# Only upon visiting Panj do its two extra parked actors stream in. No new
+# art bank, live engine or driver simulation is allocated for a parked car.
+var _panj_extra:=0
+func _try_panj_from_village()->void:
+	if _panj_start or _panj_extra>=2 or not is_instance_valid(panj_bmw):return
+	if actor.global_position.distance_squared_to(land.panj.to_global(BMW.PARK_LOCAL))>390.*390.:return
+	var source_idx:=1 if _panj_extra==0 else 3
+	var row:Dictionary=Roster.data.vehicles[source_idx].duplicate()
+	row.instance_id="panj_visitor_opel" if _panj_extra==0 else "panj_visitor_corolla"
+	if _place_row(5+_panj_extra,_panj_driver_stall(source_idx),row,false):_panj_extra+=1
 
 func _try_panj_bmw()->void:
 	var site:Node3D=land.get("panj")
@@ -848,6 +876,12 @@ func input_action(action:StringName)->bool:
 		return true
 	if action==&"camera":
 		_interior=not _interior
+		# A drag may still be queued in the very frame the camera button fires.
+		# Each mode starts neutral, independent of ALL previous orbit/look input.
+		controls.consume_look()
+		_look=Vector2.ZERO
+		_update_camera(0.)
+		camera.reset_physics_interpolation()
 		if not is_driver():actor.avatar.set_first_person(_interior)
 		return true
 	# Never let riding inputs fall through to on-foot actions or another chassis.
@@ -971,6 +1005,7 @@ func _complete_leave(at:Vector3,chosen:int,notify_owner:=true)->void:
 		current.linear_velocity=Vector3.ZERO;current.angular_velocity=Vector3.ZERO
 		current.sync_visual_wheels(0.)
 		current.freeze=true;current.set_process(false)
+		current._refresh_bmw_cluster()
 	if notify_owner and is_friend_passenger() and is_instance_valid(_lan):_lan.release_passenger(_passenger_ticket,_passenger_owner_slot)
 	_passenger_ticket=0;_passenger_owner_slot=-1;_boarding_foot=Vector3.INF;_last_passenger_foot=Vector3.INF
 	_seat_link.release(actor)
@@ -983,6 +1018,7 @@ func _complete_leave(at:Vector3,chosen:int,notify_owner:=true)->void:
 	actor.avatar.position=Vector3.ZERO
 	actor.collision_shape.set_deferred("disabled",false)
 	actor.reset_motion();actor.camera.make_current()
+	if is_instance_valid(camera) and camera.get_parent()!=self:camera.reparent(self,false)
 	controls.vehicle_mode=false;controls.driver_controls=false;controls.reverse_selected=false
 	controls.reset_input();controls.queue_redraw()
 	if chosen!=seat_index:
@@ -997,6 +1033,11 @@ func _sync_seat(delta:float,_snap:=false)->void:
 		actor.yaw=atan2(-forward.x,-forward.z)
 	# Azimuth is world-relative for gameplay, but local for the skin. The
 	# socket owns all three axes; animation may articulate bones, not detach.
+	if is_driver():
+		if controls.phone_focus or actor.avatar._phone_desired>.01:
+			actor.avatar.set_driving_pose(Vector3.ZERO,Vector3.ZERO,0.)
+		else:
+			preload("res://game/yozgand/district_wheel_grip.gd").apply(actor.avatar,current,current.get_steering_center_rad())
 	if is_driver() or actor.avatar.held_pose_update.is_valid():
 		actor.avatar.update_motion(delta,Vector3.ZERO,true,false,true,0.,_interior)
 
@@ -1041,13 +1082,17 @@ func _update_camera(delta:float)->void:
 			eye=Vector3(0.,.709,.008)
 			pitch-=.34
 		elif current.model_key==BMW.MODEL:
-			eye=BMW.CABIN_EYE
-			pitch-=.12
+			eye=BMW.DRIVER_EYE if is_driver() else BMW.CABIN_EYE
+			pitch+=BMW.DRIVER_PITCH if is_driver() else -.12
 		elif is_driver() and current.model_key=="toyota_corolla_s_2012":
 			eye=Vector3(0.,.664,-.075)
 			pitch-=.16
-		camera.global_transform=Transform3D(basis*Basis(Vector3.UP,_look.x)*Basis(Vector3.RIGHT,pitch),current.to_global(_seat_local(current,seat_index)+eye))
+		# Seat cameras must inherit the chassis' final physics/render pose. A
+		# once-per-tick global copy trails by v*dt when the solver moves next.
+		if camera.get_parent()!=current:camera.reparent(current,false)
+		camera.transform=Transform3D(Basis(Vector3.UP,_look.x)*Basis(Vector3.RIGHT,pitch),_seat_local(current,seat_index)+eye)
 	else:
+		if camera.get_parent()!=self:camera.reparent(self,false)
 		var center:Vector3=current.global_position+Vector3.UP*.67
 		var want:=center+basis*Vector3(0,1.86-_look.y*2.,5.72).rotated(Vector3.UP,_look.x)
 		var q:=PhysicsRayQueryParameters3D.create(center,want,WORLD_MASK,[current.get_rid(),actor.get_rid()])

@@ -135,9 +135,11 @@ func _inspect()->void:
 	var reach:=clampf(2.+speed*.24+speed*speed/(2.*BRAKE),2.,32.)
 	var space:PhysicsDirectSpaceState3D=host.road_space()
 	var safe:=INF;var advanced:=0.
+	# Consecutive static route sweeps share exactly the previous endpoint.
+	var a:=p
 	while advanced<reach-.02:
 		var delta:=minf(5.,reach-advanced)
-		var a:=at(s+advanced);var b:=at(s+advanced+delta)
+		var b:=at(s+advanced+delta)
 		_probe.transform=Transform3D(a.basis,a*_up)
 		_probe.motion=(b*_up)-(a*_up)
 		var hit:=space.cast_motion(_probe);casts+=1
@@ -147,7 +149,7 @@ func _inspect()->void:
 		# new orientation at each sampled bend/segment boundary explicitly.
 		if not clear_at(b):
 			safe=advanced;break
-		advanced+=delta
+		advanced+=delta;a=b
 	_probe.motion=Vector3.ZERO
 	_supported=supported(at(s+maxf(.5,minf(reach*.5,5.25))))
 	if not _supported:safe=0.
