@@ -10,6 +10,20 @@ var guests:={}
 var itineraries:={}
 var day:=-1
 var nearby:Array=[]
+# The route calendar is immutable within the simulated day. Only keep
+# itineraries intersecting this small time block; never scan every nearby
+# household or duplicate its current path at each 0.29-second poll.
+const BLOCK_MINUTES:=24
+var _block_day:=-2147483648
+var _block_minute:=-1
+var _block_events:Array=[]
+var _sample_stamp:=-2147483648
+var _suffix_cache:Dictionary={}
+# Diagnostic counters count actual calendar and suffix work, not frames.
+var block_builds:=0
+var window_records:=0
+var suffix_samples:=0
+
 var current_cell:=Vector2i(2147483647,0)
 func _v(x:Array)->Vector3:return Vector3(x[0],0,x[1])
 func _cell(p:Vector3)->Vector2i:return Vector2i(floori(p.x/48.),floori(p.z/48.))
@@ -90,27 +104,51 @@ func _schedule(h:Dictionary,home:RefCounted,stamp:int)->Array:
 			offset-=w.y-w.x+1
 	return ans
 
+func _prepare_block(home:RefCounted,stamp:int,minute:int)->void:
+	var block:=floori(float(minute)/BLOCK_MINUTES)
+	if _block_day==day and _block_minute==block:return
+	_block_day=day;_block_minute=block;_block_events.clear();block_builds+=1
+	var lower:=block*BLOCK_MINUTES;var upper:=lower+BLOCK_MINUTES
+	# Keep the existing cell-order and slot-order (including tied costs).
+	# The half-open overlap cannot admit a walk at its ending minute.
+	for hid:String in nearby:
+		var h:Dictionary=home.homes[hid]
+		for event:Dictionary in _schedule(h,home,stamp):
+			window_records+=1
+			if int(event.begin)<upper and int(event.end)>lower:_block_events.append([h,event])
+
 func collect(d:Node3D,journeys:RefCounted,here:Vector3,stamp:int,out:Array)->void:
 	var next:=floori(float(stamp)/1440.)
 	if day!=next:day=next;itineraries.clear()
 	var cell:=_cell(here)
 	if current_cell!=cell:
-		current_cell=cell
+		current_cell=cell;_block_minute=-1
 		var members:={}
 		for x in range(-3,4):
 			for z in range(-3,4):
 				var k:=cell+Vector2i(x,z);if index.has(k):members.merge(index[k])
 		nearby=members.keys()
 	var m:=posmod(stamp,1440)
-	for hid:String in nearby:
-		var h:Dictionary=d.home_life.homes[hid];var id:String=h.resident_id
+	_prepare_block(d.home_life,stamp,m)
+	if _sample_stamp!=stamp:
+		_sample_stamp=stamp;_suffix_cache.clear()
+	for record:Array in _block_events:
+		var h:Dictionary=record[0];var event:Dictionary=record[1]
+		if m<event.begin or m>=event.end:continue
+		var id:String=h.resident_id
+		# These mutable checks are deliberately NOT cached, even during the
+		# same minute when a taxi claim, completion or body mount changes.
 		if d.walkers.has(id) or d.taxi_claims.has(id) or d.taxi_visits.has(id) or not Cars.scheduled_duty(id,stamp).is_empty():continue
-		for event:Dictionary in _schedule(h,d.home_life,stamp):
-			if m<event.begin or m>=event.end:continue
-			var key:=id+":walk:"+str(day)+":"+str(event.slot)
-			if journeys.completed.has(key):continue
-			var suffix:PackedVector3Array=journeys._suffix(event.path,float(m-event.begin)*float(event.speed))
-			if suffix.size()<2:continue
-			var feet:=suffix[0];var gap:=Vector2(feet.x-here.x,feet.z-here.z).length_squared()
-			if gap>95.*95.:continue
-			out.append({"id":id,"h":h,"trip":key,"inward":true,"endpoint":"facade_"+hid,"other":"public_verge_"+String(h.road),"purpose":"neighborhood_walk","path":suffix,"cost":gap+36.,"until":day*1440+int(event.end),"road_id":h.road})
+		var key:=id+":walk:"+str(day)+":"+str(event.slot)
+		if journeys.completed.has(key):continue
+		# `_suffix` still performs the original exact distance interpolation.
+		# Duplicate at successful admission only: callers may mutate a
+		# PackedVector3Array in place, so do not expose shared cache storage.
+		if not _suffix_cache.has(key):
+			_suffix_cache[key]=journeys._suffix(event.path,float(m-event.begin)*float(event.speed))
+			suffix_samples+=1
+		var suffix:PackedVector3Array=_suffix_cache[key]
+		if suffix.size()<2:continue
+		var feet:=suffix[0];var gap:=Vector2(feet.x-here.x,feet.z-here.z).length_squared()
+		if gap>95.*95.:continue
+		out.append({"id":id,"h":h,"trip":key,"inward":true,"endpoint":"facade_"+String(h.id),"other":"public_verge_"+String(h.road),"purpose":"neighborhood_walk","path":suffix.duplicate(),"cost":gap+36.,"until":day*1440+int(event.end),"road_id":h.road})
