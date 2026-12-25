@@ -1385,6 +1385,9 @@ func build(records:Array,elevation:Callable=Callable(),excluded_ids:Array=[],yar
 	for e in excluded_ids: excluded[str(e)]=true
 	_mat.shader=SHADER
 	_mat.set_shader_parameter("surface_relief",SURFACE_TILE)
+	_mat.set_shader_parameter("fitted_roof_skin",true)
+	_mat.set_shader_parameter("roof_sheet",preload("res://assets/yozgand_real/materials/roof_sheet.webp"))
+	_mat.set_shader_parameter("gable_board",preload("res://assets/yozgand_real/materials/gable_boards.webp"))
 	_mat.set_shader_parameter("plaster_study",preload("res://assets/yozgand_real/materials/lime_plaster.webp"))
 	_mat.set_shader_parameter("sash_color_rough",SOURCE_SASH_COLOR)
 	_mat.set_shader_parameter("sash_normal_ao_metal",SOURCE_SASH_DETAIL)

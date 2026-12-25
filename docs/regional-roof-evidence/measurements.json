@@ -1,0 +1,52 @@
+{
+  "checked_against_tree": "65d87701f6b4e93e2ba5ef9fea5f0cd9a2d6185f",
+  "renderer": "native Godot 4.6.3 Compatibility, Mesa llvmpipe, same mapped district and game lighting at 17:00; paired shader switch in place; no physical phone run",
+  "render_groups": [
+    "SHELL_VIEW panj version=0 camera=(2798.19, 15.82152, 5536.551) focus=(2784.18, 12.71893, 5537.81) visible=151/120851 shadow=0/50773",
+    "SHELL_VIEW panj version=1 camera=(2798.19, 15.82152, 5536.551) focus=(2784.18, 12.71893, 5537.81) visible=151/120851 shadow=0/50773",
+    "SHELL_VIEW yozgand version=0 camera=(9.277352, 3.087964, 214.0065) focus=(-4.95, 0.824743, 215.62) visible=260/177888 shadow=0/66628",
+    "SHELL_VIEW yozgand version=1 camera=(9.277352, 3.087964, 214.0065) focus=(-4.95, 0.824743, 215.62) visible=260/177888 shadow=0/66628",
+    "SHELL_VIEW west version=0 camera=(-470.4913, 3.05355, -91.17738) focus=(-450.44, -1.6242, -92.67) visible=447/220540 shadow=0/53939",
+    "SHELL_VIEW west version=1 camera=(-470.4913, 3.05355, -91.17738) focus=(-450.44, -1.6242, -92.67) visible=447/220540 shadow=0/53939"
+  ],
+  "delta": {
+    "panj": {
+      "changed_gt_8_rgb_pct_full_frame": 7.938,
+      "mean_absmax_rgb_full_frame": 3.06
+    },
+    "yozgand": {
+      "changed_gt_8_rgb_pct_full_frame": 3.826,
+      "mean_absmax_rgb_full_frame": 1.544
+    },
+    "west": {
+      "changed_gt_8_rgb_pct_full_frame": 2.076,
+      "mean_absmax_rgb_full_frame": 0.45
+    }
+  },
+  "asset_parity": {
+    "panj_quarter": {
+      "matching_files": 30,
+      "list_hash": "2099d495c27832f49ba8b30ede146b15d4ffc9fa7b3ecb330e3c90e3e3fbf044"
+    },
+    "yozgand_west": {
+      "matching_files": 35,
+      "list_hash": "73f11c7b958ca2a2269e703dc68fcc6ffc6511d93191478da488ff6f26dea984"
+    }
+  },
+  "census": [
+    "ROOF_CENSUS region=Panj shared_base={\"crossfall_faces\":258,\"crossfall_m2\":2864.22760268896,\"draw_groups\":28,\"faces\":2648,\"gable_faces\":5576,\"gable_m2\":9684.04476630937,\"m2\":39802.5874347224} near_only={\"crossfall_faces\":0,\"crossfall_m2\":0.0,\"draw_groups\":145,\"faces\":1442,\"gable_faces\":0,\"gable_m2\":0.0,\"m2\":2039.79985412955} near_pages=28",
+    "ROOF_CENSUS region=Yozgand-West shared_base={\"crossfall_faces\":151,\"crossfall_m2\":2090.3235596229,\"draw_groups\":33,\"faces\":1621,\"gable_faces\":3770,\"gable_m2\":4317.70719997163,\"m2\":26276.3612506579} near_only={\"crossfall_faces\":0,\"crossfall_m2\":0.0,\"draw_groups\":122,\"faces\":1054,\"gable_faces\":0,\"gable_m2\":0.0,\"m2\":1580.78516915441} near_pages=33",
+    "ROOF_TEXTURE roof_sheet (512.0, 512.0)",
+    "ROOF_TEXTURE gable_boards (384.0, 384.0)",
+    "ROOF_PASS 6836/6836"
+  ],
+  "pictures": {
+    "panj-0.png": "83cb9592487ebd02315ce7ff28065ff2731c88a1d2f22c0c40317a973e242913",
+    "panj-1.png": "bde6644db6b643ac78269d7a17d2806cd47b2b9c662169fe2ed8c8d5fb42dd90",
+    "west-0.png": "67dfec4b8cf549ed51f509e6c1780348abfc8ac45f5e11516b244a589c747244",
+    "west-1.png": "79c535e110ea0518d4a64c5d6b9439cdac654ca9024f3d9d694ab3f4e62f38f0",
+    "yozgand-0.png": "36e55204dec443f4b7d388f8486faa181b917f9c8ff37db33ea1314a51af51cb",
+    "yozgand-1.png": "45ad14aee1e931acad10c8ed0fe9dea344aac8cf65bc52ce2334a883e54dfc5e"
+  },
+  "limitations": "Roof and upper gable material/fall line only, not a replacement village, benchmark, mobile FPS, APK, or proof every building uses these meshes. Lower façades, existing CC0 door/sash components, and gameplay unchanged."
+}

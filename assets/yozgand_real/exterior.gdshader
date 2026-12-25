@@ -3,6 +3,10 @@ render_mode diffuse_burley, specular_schlick_ggx;
 #include "res://assets/yozgand_real/materials/normal_frame.gdshaderinc"
 uniform sampler2D sash_color_rough : hint_default_white,filter_linear_mipmap_anisotropic,repeat_disable;
 uniform sampler2D sash_normal_ao_metal : hint_default_white,filter_linear_mipmap_anisotropic,repeat_disable;
+// Bound only by the actual district shell kit (including West/Panj streamed copies).
+uniform bool fitted_roof_skin = false;
+uniform sampler2D roof_sheet : hint_default_white,filter_linear_mipmap_anisotropic,repeat_enable;
+uniform sampler2D gable_board : hint_default_white,filter_linear_mipmap_anisotropic,repeat_enable;
 uniform sampler2D plaster_study : hint_default_white,filter_linear_mipmap_anisotropic,repeat_enable;
 // Shared exterior material. Tags: corrugate 1, limewash 2, plinth 3, timber 4, pane 5, tin 7, apron 8.
 uniform sampler2D surface_relief : filter_linear_mipmap, repeat_enable;
@@ -59,6 +63,46 @@ void fragment(){
 		if(tag>20.1){ROUGHNESS=mix(.42,.79,stucco.g);METALLIC=.14;SPECULAR=.31;}
 	}else if ((tag>.5 && tag<1.5) || (tag>6.5 && tag<7.5)){
 		bool tin=tag>6.5;
+		vec3 sunward=normalize(mat3(INV_VIEW_MATRIX)*NORMAL);
+		// Real pitches only; horizontal flashings keep their authored non-sheet finish.
+		float tilt=length(sunward.xz);
+		if(fitted_roof_skin && sunward.y>.55 && tilt>.075){
+			// Orthogonal frames in true metres on EACH facet. Hip-end sheets now
+			// follow gravity towards their own eave instead of running along it.
+			vec3 course=vec3(-sunward.z,0.,sunward.x)/tilt;
+			vec3 down=cross(sunward,course);
+			vec2 sheet_m=vec2(dot(world_m,course),dot(world_m,down));
+			vec2 sheet_uv=sheet_m/1.12;
+			vec4 src=texture(roof_sheet,sheet_uv);
+			vec2 deriv=fwidth(sheet_m);
+			float rib_fade=1.-smoothstep(.017,.057,max(deriv.x,deriv.y*.24));
+			vec2 slope=(src.rg*2.-1.)*(tin?.93:.63)*rib_fade;
+			NORMAL=normalize(NORMAL+mat3(VIEW_MATRIX)*(course*slope.x+down*slope.y));
+			float luma=clamp(src.b/.688,.54,1.30);
+			// Select stock sheet families; never turn matte fibre-cement into shiny steel.
+			float panel_u=sheet_m.x/1.045;
+			float panel_v=sheet_m.y/2.10+floor(panel_u)*.018;
+			float joint_u=sig(abs(fract(panel_u+.5)-.5),.003,deriv.x/1.045);
+			float joint_v=sig(abs(fract(panel_v+.5)-.5),.005,deriv.y/2.10);
+			float seams=max(joint_u,joint_v)*(1.-smoothstep(.014,.10,length(deriv)));
+			float wear=smoothstep(.67,.92,src.a);
+			// Real sheet widths, not screen noise: adjacent production batches
+			// and an occasional replaced panel age differently. Edges coincide
+			// with actual panel laps; average away only beyond pixel resolution.
+			vec2 sheet_id=floor(vec2(panel_u,panel_v));
+			float batch=hash21(vec2(sheet_id.x,0.));
+			float patch=hash21(sheet_id+vec2(.12,19.6));
+			float repair=smoothstep(.89,.99,patch);
+			float panel_read=1.-smoothstep(.085,.45,max(deriv.x,deriv.y*.49));
+			float panel_tone=(batch-.5)*.085+(patch-.5)*.082+repair*.092;
+			c=mix(c,c*vec3(.93,.90,.86),tin?wear*.50:wear*.28);
+			c*=mix(vec3(1.),vec3(1.025,1.005,.975),panel_read*(1.-batch)*wear);
+			v=mix(.97,luma,tin?.89:.70)*(1.-seams*.19)*(1.+panel_read*panel_tone);
+
+			ROUGHNESS=tin?clamp(src.a*.76+.06,.37,.89):clamp(.79+src.a*.15,.81,.96);
+			METALLIC=tin?mix(.46,.18,wear):0.;
+			SPECULAR=tin?.41:.24;
+		}else{
 		float a=UV.x*(tin?4.47:4.12);
 		float nx=max(fwidth(a),.004);
 		// The mesh has metric UVs but no tangent attribute. Its U surface gradient
@@ -113,6 +157,19 @@ void fragment(){
 				METALLIC=tin?mix(.19,.41,exposed):0.;
 			}
 		}
+		}
+	}else if(fitted_roof_skin && tag>2.30 && tag<2.36){
+		// Original gable infill polygons above the eave, not the habitable wall.
+		// Weathered and locally painted timber rather than the raw orange source.
+		vec3 wn=normalize(mat3(INV_VIEW_MATRIX)*NORMAL);
+		vec2 horizontal=normalize(vec2(-wn.z,wn.x)+vec2(.00001));
+		vec2 local=vec2(dot(world_m.xz,horizontal),world_m.y);
+		float grain_l=texture(gable_board,local*vec2(.82,.41)).r;
+		float board=clamp(grain_l/.429,.48,1.38);
+		float faded=clamp((grain_l-.26)*1.5,0.,.78);
+		vec3 painted=mix(c*vec3(.82,.77,.68),vec3(.50,.49,.44),.24);
+		c=mix(painted*board,painted*(.79+.39*faded),.26);
+		ROUGHNESS=.88;SPECULAR=.25;
 	}else if(tag>1.5 && tag<2.5){
 		// Washed lime plaster: broad mineral mottling, a soft capillary tide mark
 		// tied to the plinth, weak rain drag under eaves. No colony of dark dots.
