@@ -1,0 +1,146 @@
+{
+  "base_commit": "8901600c2dcdb47c1d98e10fedeff30f2f6f6636",
+  "base_tree": "e2b29a1ed471971736312143ba916d626d3604d1",
+  "adult_household_profiles_per_civilian_model": 84,
+  "distinct_active_models": 9,
+  "total_exhaustive_pose_combinations": 636,
+  "exhaustive_checks": 3785,
+  "exhaustive_failures": 0,
+  "full_first_run": {
+    "checks": 3784,
+    "failures": 8,
+    "scope": "only VAZ right shoe contacts; superseded by isolated final VAZ run"
+  },
+  "vaz_final": {
+    "checks": 517,
+    "failures": 0
+  },
+  "final_native_motion": {
+    "checks": 389,
+    "failures": 0,
+    "speed_m_s": 67,
+    "roll_deg": 180,
+    "motion": "deterministic authoritative AnimatableBody3D transform trajectories, not handling/physics performance measurement"
+  },
+  "method": "weighted skinned native mesh points; 25-mm extremal XZ bins, actual shell vertical triangle intersections, measured cabin floor references, actual head clearance and lateral skin bounds; no hidden geometry",
+  "scope": "No desktop FPS or Android phone FPS measurement; native Godot 4.6.3 body/pose and fixture rendering",
+  "renderer_capture": "Mesa Compatibility native 1280x720 scale 1.0",
+  "models": {
+    "clinic_transport": {
+      "min_after_floor": 0.0143522977828979,
+      "min_after_outer": 0.0166476368904114,
+      "min_after_skin_y": 0.789352297782898,
+      "min_before_floor": 0.0143522977828979,
+      "min_before_outer": 0.0166476368904114,
+      "min_roof": 0.125097632408142,
+      "missing": 0,
+      "profiles": 1
+    },
+    "daewoo_nexia": {
+      "min_after_floor": 0.0183820962905884,
+      "min_after_outer": 0.0274267196655273,
+      "min_after_skin_y": 0.243382096290588,
+      "min_before_floor": -0.343511252105236,
+      "min_before_outer": -0.333591692149639,
+      "min_roof": 0.0182124376296997,
+      "missing": 0,
+      "profiles": 86
+    },
+    "lada_niva": {
+      "min_after_floor": 0.028381860256195,
+      "min_after_outer": 0.0860390663146973,
+      "min_after_skin_y": 0.428381860256195,
+      "min_before_floor": -0.188187205791473,
+      "min_before_outer": -0.204543679952621,
+      "min_roof": 0.0811904668807983,
+      "missing": 0,
+      "profiles": 86
+    },
+    "market_supply": {
+      "min_after_floor": 0.0742670154571533,
+      "min_after_outer": 0.136839285492897,
+      "min_after_skin_y": 0.214267015457153,
+      "min_before_floor": 0.0742673134803772,
+      "min_before_outer": -0.242541939020157,
+      "min_roof": 0.0899587869644165,
+      "missing": 0,
+      "profiles": 1
+    },
+    "mercedes_c_class_w202": {
+      "min_after_floor": 0.0833819460868835,
+      "min_after_outer": 0.021062046289444,
+      "min_after_skin_y": 0.338381946086884,
+      "min_before_floor": -0.208187227249146,
+      "min_before_outer": -0.54965603351593,
+      "min_roof": 0.016329288482666,
+      "missing": 0,
+      "profiles": 86
+    },
+    "mercedes_sprinter": {
+      "min_after_floor": 0.0283820915222168,
+      "min_after_outer": 0.195097267627716,
+      "min_after_skin_y": 0.748382091522217,
+      "min_before_floor": -0.266511292457581,
+      "min_before_outer": -0.160142749547958,
+      "min_roof": 0.440113186836243,
+      "missing": 0,
+      "profiles": 86
+    },
+    "opel_astra_g": {
+      "min_after_floor": 0.0107500147819519,
+      "min_after_outer": 0.105250015854836,
+      "min_after_skin_y": 0.240750014781952,
+      "min_before_floor": -0.330869536399841,
+      "min_before_outer": -0.236369535326958,
+      "min_roof": 0.0342538356781006,
+      "missing": 0,
+      "profiles": 118
+    },
+    "toyota_corolla_s_2012": {
+      "min_after_floor": 0.0122167801856994,
+      "min_after_outer": 0.196939542889595,
+      "min_after_skin_y": 0.352216780185699,
+      "min_before_floor": -0.376511287093163,
+      "min_before_outer": -0.191868681460619,
+      "min_roof": 0.0416704416275024,
+      "missing": 0,
+      "profiles": 86
+    },
+    "vaz_2107": {
+      "min_after_floor": 0.0233819556236267,
+      "min_after_outer": 0.0476139783859253,
+      "min_after_skin_y": 0.328381955623627,
+      "min_before_floor": -0.282511271834373,
+      "min_before_outer": -0.401279278099537,
+      "min_roof": 0.0224666595458984,
+      "missing": 0,
+      "profiles": 86
+    }
+  },
+  "native_matched_capture_hashes": {
+    "opel_astra_g_new.png": {
+      "sha256": "f713f05d946983e70fd041978cd286f8309af763903cdd1d2f47df1617f7a35a",
+      "bytes": 205000
+    },
+    "opel_astra_g_old.png": {
+      "sha256": "3f130566bcf949f99e439524360e7d2721cbbee9e386e76a8d76c2780452dd76",
+      "bytes": 209122
+    },
+    "daewoo_nexia_close.png": {
+      "sha256": "48573759f85d47e367b9307a78077d9b243412725811c62f95aae6fc9e332fcf",
+      "bytes": 731662
+    },
+    "daewoo_nexia_old.png": {
+      "sha256": "6484c3e57e282509dbc132b4ef230fcad090ba7843b57b9d4bb9b160b1d938df",
+      "bytes": 316947
+    },
+    "opel_astra_g_close.png": {
+      "sha256": "fb1cd5f55678ca21e8225968fb2015ec07f5b6ef767a95338ff1ca46c6ad9e8f",
+      "bytes": 375744
+    },
+    "daewoo_nexia_new.png": {
+      "sha256": "ae025bd6fc14cdeef559b00d4cabbc0928a5b1a279c6a5a5e1071766bae98637",
+      "bytes": 313545
+    }
+  }
+}

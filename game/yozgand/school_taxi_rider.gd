@@ -3,6 +3,7 @@ extends RefCounted
 ## and destination. Far travel is a cursor on the *same* path, not a new NPC.
 const Actor=preload("res://game/people/district_actor.gd")
 const Seated=preload("res://game/people/seated_near.gd")
+const CabinFit=preload("traffic_cabin_fit.gd")
 var id:String
 var p:Dictionary
 var d:Node3D
@@ -38,6 +39,7 @@ func seat_on(car:RefCounted)->void:
 	# A seated passenger moves with the real chassis. One settled pose needs
 	# no 60 Hz clips, IK or collision hulls in a closed car.
 	seat.freeze_cabin_pose()
+	CabinFit.fit_taxi_passenger(car.body,seat,slot)
 func board()->void:
 	_remove();phase="aboard"
 func _cam_watches(q:Vector3)->bool:

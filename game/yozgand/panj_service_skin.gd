@@ -2,6 +2,7 @@ extends RefCounted
 ## Shared visible skin only. Works on an authoritative chassis or inert
 ## multiplayer Node3D, and never creates an AI, RPC, seat or collision object.
 const Cabin:=preload("chassis_seat_constraint.gd")
+const CabinFit:=preload("traffic_cabin_fit.gd")
 const RoadVehicles:=preload("road_vehicle_catalog.gd")
 const Finish:=preload("traffic_surface_finish.gd")
 const Retire:=preload("transit_visual_retire.gd")
@@ -87,14 +88,7 @@ func set_detail(want_near:bool)->bool:
 					driver.position=RoadVehicles.vector(spec.traffic_profile.driver_base)+Vector3(0,.46,.46)
 					if model=="daewoo_nexia":driver.position+=Vector3(0,-.045,.06)
 				driver.rotation.y=PI;driver.set_meta(&"actor_id",resident.id);driver.freeze_cabin_pose()
-				if model=="mercedes_c_class_w202":
-					# Household seating otherwise leaves the shins straight down in the
-					# road. Fit this left-hand drive footwell once, not every tick.
-					_fit_w202_resident(driver.rig)
-				if model=="lada_niva":
-					# The real donor Niva's pedals and wheel are farther forward than the
-					# generic household chair. Fit once while the cabin is materialized.
-					_fit_niva_resident(driver.rig)
+				CabinFit.fit_driver(body,driver.rig,model)
 		elif not is_instance_valid(driver):
 			driver=Driver.new();driver.name="ServiceDriver";driver.model_index=int(spec.driver_model)
 			var cushion:=Vector3(-.341,.505,.082) if model=="toyota_corolla_s_2012" else Vector3(-.36,.446,.005)
@@ -104,6 +98,7 @@ func set_detail(want_near:bool)->bool:
 			driver.set_meta(&"actor_id",spec.driver_id);body.add_child(driver)
 			if driver.ready_for_animation:
 				driver.set_instant_vehicle_pose(true,true)
+				if not dedicated:CabinFit.fit_driver(body,driver.skeleton,model,true)
 				if dedicated:
 					# Pose once when the local cab is visible. Holding these
 					# chassis-local bone angles needs no per-frame IK or RPC.
@@ -120,8 +115,8 @@ func set_detail(want_near:bool)->bool:
 						var rig:Skeleton3D=driver.skeleton
 						_pose_limb_once(rig,"L UpperArm","L Forearm","L Hand",left_grip,Vector3(.85,-.5,.15))
 						_pose_limb_once(rig,"R UpperArm","R Forearm","R Hand",right_grip,Vector3(-.15,-.95,.15))
-						_pose_limb_once(rig,"L Thigh","L Calf","L Foot",Vector3(-.446,.317,-.681),Vector3(0.,.65,-.85))
-						_pose_limb_once(rig,"R Thigh","R Calf","R Foot",Vector3(-.264,.317,-.685),Vector3(0.,.65,-.85))
+						_pose_limb_once(rig,"L Thigh","L Calf","L Foot",Vector3(-.446,.317,-.505),Vector3(0.,.65,-.85))
+						_pose_limb_once(rig,"R Thigh","R Calf","R Foot",Vector3(-.264,.317,-.505),Vector3(0.,.65,-.85))
 					driver.animator.pause()
 	elif is_instance_valid(driver):
 		Retire.detach(driver);driver.queue_free();driver=null
@@ -130,20 +125,6 @@ func set_detail(want_near:bool)->bool:
 # The authored compact UAZ is a forward-control cab. It has a raised footwell,
 # unlike the previous service pickup; solve the actual driver's pose exactly
 # once against its real seat/steering anchors, without any frame callback.
-func _fit_niva_resident(rig:Skeleton3D)->void:
-	_pose_limb_once(rig,"L Thigh","L Calf","L Foot",Vector3(-.49,.498,-.67),Vector3(-.14,.85,-.75))
-	_pose_limb_once(rig,"R Thigh","R Calf","R Foot",Vector3(-.26,.482,-.67),Vector3(.14,.85,-.75))
-	_pose_limb_once(rig,"L UpperArm","L Forearm","L Hand",Vector3(-.51,.998,-.25),Vector3(-.65,-.72,.19))
-	_pose_limb_once(rig,"R UpperArm","R Forearm","R Hand",Vector3(-.23,.998,-.25),Vector3(.65,-.72,.19))
-
-func _fit_w202_resident(rig:Skeleton3D)->void:
-	_pose_limb_once(rig,"L Thigh","L Calf","L Foot",Vector3(-.492,.365,-.652),Vector3(-.16,.85,-.78))
-	_pose_limb_once(rig,"R Thigh","R Calf","R Foot",Vector3(-.254,.349,-.657),Vector3(.16,.85,-.78))
-	# Hands have no per-frame controller; attach at either side of the actual
-	# tilted steering rim, leaving the pelvis, height and root transform alone.
-	_pose_limb_once(rig,"L UpperArm","L Forearm","L Hand",Vector3(-.504,.851,-.422),Vector3(-.65,-.72,.19))
-	_pose_limb_once(rig,"R UpperArm","R Forearm","R Hand",Vector3(-.246,.851,-.422),Vector3(.65,-.72,.19))
-
 func _fit_forward_control_pose()->void:
 	var rig:Skeleton3D=driver.skeleton
 	_pose_limb_once(rig,"L UpperArm","L Forearm","L Hand",Vector3(-.551,1.369,-1.408),Vector3(.85,-.5,.15))
@@ -152,26 +133,7 @@ func _fit_forward_control_pose()->void:
 	_pose_limb_once(rig,"R Thigh","R Calf","R Foot",Vector3(-.225,.892,-1.60),Vector3(0.,.65,-.85))
 
 func _pose_limb_once(rig:Skeleton3D,a_name:String,b_name:String,c_name:String,goal:Vector3,pole_car:Vector3)->void:
-	var a:=rig.find_bone("Bip01 "+a_name);var b:=rig.find_bone("Bip01 "+b_name);var c:=rig.find_bone("Bip01 "+c_name)
-	if mini(a,mini(b,c))<0:return
-	var upper:=rig.get_bone_global_pose(a);var bend:=rig.get_bone_global_pose(b);var tip:=rig.get_bone_global_pose(c)
-	var target:=rig.to_local(body.to_global(goal))
-	var direction:Vector3=(target-upper.origin).normalized()
-	var pole:Vector3=(rig.global_basis.inverse()*body.global_basis*pole_car).normalized()
-	var l1:=upper.origin.distance_to(bend.origin);var l2:=bend.origin.distance_to(tip.origin)
-	var d:=clampf(upper.origin.distance_to(target),absf(l1-l2)+.002,l1+l2-.002)
-	var axis:Vector3=(pole-direction*pole.dot(direction)).normalized()
-	var along:=(l1*l1-l2*l2+d*d)/(2.*d)
-	var desired:Vector3=upper.origin+direction*along+axis*sqrt(maxf(l1*l1-along*along,0.))
-	upper.basis=Basis(Quaternion((bend.origin-upper.origin).normalized(),(desired-upper.origin).normalized()))*upper.basis
-	rig.set_bone_global_pose(a,upper)
-	bend=rig.get_bone_global_pose(b)
-	var adjusted:=rig.get_bone_global_pose(c)
-	bend.basis=Basis(Quaternion((adjusted.origin-bend.origin).normalized(),(target-bend.origin).normalized()))*bend.basis
-	rig.set_bone_global_pose(b,bend)
-	adjusted=rig.get_bone_global_pose(c)
-	adjusted.basis=tip.basis
-	rig.set_bone_global_pose(c,adjusted)
+	CabinFit.limb(body,rig,a_name,b_name,c_name,goal,pole_car)
 
 static func attach_grounding(chassis:Node3D,offset_y:float,shape_name:String="opel_astra_g")->void:
 	# Traffic artwork has shadows disabled: keep its dozens of material
