@@ -18,6 +18,10 @@ const SURNAMES:=["Раҳимзода","Каримзода","Саидзода","�
 var address_no:={}
 var by_resident:={}
 var areas:={}
+# Intersection checks for pedestrian strides and detours use narrower bins than
+# household streaming. Every touched bin holds the same immutable segment.
+const ROAD_CELL:=16.
+const ROAD_BOUNDS_PAD:=.015625
 var road_hash:={}
 var detour_used:=false
 var spawn_probes:=0
@@ -87,11 +91,13 @@ func setup()->void:
 			for i in range(1,arr.size()):
 				var u:=Vector2(arr[i-1][0],arr[i-1][1]);var v:=Vector2(arr[i][0],arr[i][1])
 				var radius:=float(line.width_m)*.5+.32
-				var lo:Vector2=u.min(v)-Vector2.ONE*radius;var hi:Vector2=u.max(v)+Vector2.ONE*radius
-				for xx in range(floori(lo.x/CELL),floori(hi.x/CELL)+1):
-					for zz in range(floori(lo.y/CELL),floori(hi.y/CELL)+1):
+				var margin:=Vector2.ONE*(radius+ROAD_BOUNDS_PAD)
+				var lo:Vector2=u.min(v)-margin;var hi:Vector2=u.max(v)+margin
+				var segment: Array=[u,v,radius*radius]
+				for xx in range(floori(lo.x/ROAD_CELL),floori(hi.x/ROAD_CELL)+1):
+					for zz in range(floori(lo.y/ROAD_CELL),floori(hi.y/ROAD_CELL)+1):
 						var k:=Vector2i(xx,zz);if not road_hash.has(k):road_hash[k]=[]
-						road_hash[k].append([u,v,radius])
+						road_hash[k].append(segment)
 	for h:Dictionary in Homes.data:
 		address_no[h.id]=1001+homes.size();homes[h.id]=h;by_resident[h.resident_id]=h;_insert(close_homes,_cell(_v(h.screen)),h.id)
 	# Re-use the mapped entrance paths and the separately vetted road-verge
@@ -254,8 +260,9 @@ func _sample(raw:PackedVector3Array,dist:float)->Array:
 	return [raw[-1],raw.size()-1]
 func _outside_lane(f:Vector3)->bool:
 	var x:=Vector2(f.x,f.z)
-	for r:Array in road_hash.get(_cell(f),[]):
-		if x.distance_squared_to(Geometry2D.get_closest_point_to_segment(x,r[0],r[1]))<float(r[2])*float(r[2]):return false
+	var cell:=Vector2i(floori(f.x/ROAD_CELL),floori(f.z/ROAD_CELL))
+	for r:Array in road_hash.get(cell,[]):
+		if x.distance_squared_to(Geometry2D.get_closest_point_to_segment(x,r[0],r[1]))<float(r[2]):return false
 	return true
 func _bypass(d:Node3D,a:CharacterBody3D,s:Dictionary)->bool:
 	if detour_used:return false
