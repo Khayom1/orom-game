@@ -14,6 +14,7 @@ import struct
 import subprocess
 import sys
 import tempfile
+from astra_tyre_bake import enhance as bake_astra_tread
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / 'prototypes/jarvis3/j3-lr127-rural-fleet/integration_public/stage_public.py'
@@ -97,6 +98,10 @@ def build(src, out, full_yard=False, corolla_packs=PACKS):
                 compressed = source.read_bytes()
                 raw = subprocess.check_output(['zstd', '-dc', str(source)])
                 require(sha(raw) == ASTRA_PINS[level], f'Astra LOD{level} source drift')
+                if level == 1:
+                    raw = bake_astra_tread(raw)
+                    require(sha(raw) == 'b4fdd40fc6ba9e073fad9d2336fd1640e54a022477100a5b5c4a75730b05c235', 'Astra wheel bake drift')
+                    compressed = subprocess.run(['zstd', '-T1', '-q', '-19', '-c'], input=raw, stdout=subprocess.PIPE, check=True).stdout
                 filename = f'astra_lod{level}.orom'
                 (out / filename).write_bytes(compressed)
                 art[role] = record(filename, 0, compressed, raw, 'zstd')

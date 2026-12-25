@@ -14,9 +14,9 @@
           "codec": "zstd",
           "file": "astra_lod1.orom",
           "offset": 0,
-          "packed": 1101051,
-          "sha256": "61bdfcd068a23824c0d694180d12f1e1e19893bc26faa5737dc299c94efef1f3",
-          "size": 3157276
+          "packed": 1119440,
+          "sha256": "b4fdd40fc6ba9e073fad9d2336fd1640e54a022477100a5b5c4a75730b05c235",
+          "size": 3217496
         }
       },
       "radius": 0.301,

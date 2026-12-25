@@ -164,6 +164,8 @@ func _premium(model: String, role: String) -> Node3D:
 			return null
 		if preload("./urban_finish_batch.gd").VERIFIED.has(models.get(model,{}).get("files",{}).get(role,{}).get("sha256","")):
 			preload("./urban_finish_batch.gd").apply(root)
+		if model==ASTRA and role=="premium_near":
+			_fit_astra_master_tread(root)
 		if model==COROLLA and role=="premium_near":
 			_fit_corolla_seat_weave(root)
 		var scene := PackedScene.new()
@@ -173,6 +175,24 @@ func _premium(model: String, role: String) -> Node3D:
 			return null
 		_cache[key] = scene
 	return (_cache[key] as PackedScene).instantiate() as Node3D
+
+# The four driving tyres share one material and renderer mesh. A single baked
+# sector repeats 56x. Native imported mip chains avoid GLTFDocument's base-only
+# embedded PNGs, runtime readbacks and shimmer; the far LOD never requests them.
+func _fit_astra_master_tread(car:Node3D)->void:
+	var tire:=car.find_child("Rubber195FL",true,false) as MeshInstance3D
+	if tire==null or tire.mesh==null or tire.mesh.get_surface_count()!=1:return
+	var mat:=tire.mesh.surface_get_material(0) as StandardMaterial3D
+	if mat==null or mat.resource_name!="Astra 195-60R15 master tread":return
+	var color:=load("res://assets/astra_wheel/rubber-occlusion.png") as Texture2D
+	var normal:=load("res://assets/astra_wheel/tread-normal.png") as Texture2D
+	if color==null or normal==null:return
+	mat.albedo_texture=color
+	mat.normal_texture=normal
+	mat.normal_scale=.78
+	mat.normal_enabled=true
+	mat.texture_repeat=true
+	mat.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
 
 # The supplier's woven panel is already a textured draw with authored seat UVs.
 # Replace only its albedo; close, per cached tier, shared between car instances.
