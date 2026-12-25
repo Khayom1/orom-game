@@ -10,6 +10,8 @@ const QUIET:=3
 var presented:=0
 var error:=""
 var report:Dictionary={}
+var taxi_ready_checks:=0
+const TAXI_READY_CHECK_LIMIT:=30
 func _post_draw()->void:presented+=1
 func _valid(shell,scene,ticket:int)->bool:
 	return is_instance_valid(shell) and shell.is_inside_tree() and ticket==shell._mount_sequence and shell._loading and is_instance_valid(scene) and not scene.is_queued_for_deletion() and shell.session==scene
@@ -40,6 +42,11 @@ func _queues(s:CanvasLayer)->Dictionary:
 	if is_instance_valid(region):
 		var local:Node=region.get_node_or_null("LocalRoadTraffic")
 		traffic=int(not region.route.ready)+int(region._day == -10000)+int(not is_instance_valid(local) or not local.routes_ready())
+		var taxi:=region.get_node_or_null("SchoolMarketTaxis")
+		# Only wait for initialized logical ranks, never for blocked
+		# collision bodies. The bounded grace cannot strand startup.
+		if traffic==0 and is_instance_valid(taxi) and not taxi.ranks_ready and taxi_ready_checks<TAXI_READY_CHECK_LIMIT:
+			taxi_ready_checks+=1;traffic+=1
 	if is_instance_valid(people):
 		rigs=int(people.stamp<0)
 		# Only wait for rig IO actually requested for local residents. A far

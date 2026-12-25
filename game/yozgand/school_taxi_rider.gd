@@ -4,6 +4,7 @@ extends RefCounted
 const Actor=preload("res://game/people/district_actor.gd")
 const Seated=preload("res://game/people/seated_near.gd")
 const CabinFit=preload("traffic_cabin_fit.gd")
+const Book=preload("school_taxi_register.gd")
 var id:String
 var p:Dictionary
 var d:Node3D
@@ -30,12 +31,14 @@ func retire()->void:
 func unseat()->void:
 	if is_instance_valid(seat):seat.hide();seat.queue_free();seat=null
 func seat_on(car:RefCounted)->void:
+	if not Book.allowed_seat(p,slot):
+		unseat();return
 	if not is_instance_valid(car) or not is_instance_valid(car.body) or d.player.global_position.distance_squared_to(car.body.global_position)>20.*20.:
 		unseat();return
 	if is_instance_valid(seat):return
 	var src:PackedScene=d.pool.get_scene(p.art,false);if src==null:return
 	seat=Seated.new();car.body.add_child(seat);seat.setup(p,src,false)
-	seat.position=preload("school_taxi_register.gd").SEATS[slot];seat.rotation.y=PI
+	seat.position=Book.SEATS[slot];seat.rotation.y=PI
 	# A seated passenger moves with the real chassis. One settled pose needs
 	# no 60 Hz clips, IK or collision hulls in a closed car.
 	seat.freeze_cabin_pose()

@@ -24,6 +24,14 @@ var reservations:Dictionary={}
 var pool_cursor:=0
 var school_day:=-1
 const NEAR_CAP:=4
+# Game minutes use the existing shared clock (one minute per game second).
+# Depart independently when an incoming car needs the bay; a late or empty
+# opposite terminal must never lock the entire inter-town service.
+const MIN_DWELL:=5.0
+const MAX_DWELL:=22.0
+const LOADED_HEADWAY:=32.0
+const RANK_CLEAR_M:=8.5
+const MAX_WAIT_DOOR:=6.0
 # Existing residents from both villages; only genuine, mapped addresses.
 # No fake worker or phantom passenger gets created when demand is low.
 const SHOPPERS:=["p022_n01","p018_n03","cha_firuza","cha_jamshed","p015_n01","p039_n03","bog_family_02_n01","cha_family_02_n01","p011_n01","p010_n03","p020_n01","p032_n02","bog_madina","cha_sitora","p022_n02","p018_n01","p013_n01","p039_n01","p012_n02","p022_n03","p020_n02","cha_yusuf","p017_n01","p035_n02"]
@@ -59,16 +67,18 @@ func _ensure_lease(id:String)->bool:
 func _cease(id:String)->void:d.taxi_claims.erase(id)
 func _car(u:Dictionary,eye:Vector3)->void:
 	var pos:Vector3=u.track.point(u.s);var dist:=eye.distance_to(pos)
-	if u.car and dist>202.:
+	if u.car and dist>225. and _player_slot(u)<0:
 		for rider in u.riders:rider.unseat()
 		u.car.release();u.car=null
-	if u.car or dist>193. or reg.visit.fleet.visual==null:return
+	if u.car or dist>210. or reg.visit.fleet.visual==null:return
 	var live:=0
 	for v in units:
 		if v.car:live+=1
 	if live>=NEAR_CAP:return
 	# Nearby cars may not pop up in front of the main or handset camera.
-	if dist<=182. and reg._visible(pos):return
+	# The owner sees an opaque startup/menu cover while loading; parked
+	# rank vehicles must already exist before the view is released.
+	if dist<=182. and reg._visible(pos) and not reg.visit.game._loading:return
 	var driver:String=Book.DRIVERS[u.n]
 	if not _ensure_lease(driver):return
 	var spec:Dictionary={"model":"opel_astra_g","tint":"cabd9a","stripe":"715936","label":"ТАКСӢ","role":&"regional_school_taxi","driver_model":0 if u.n%2==0 else 4,"driver_id":driver}
@@ -85,7 +95,48 @@ func _curb(u:Dictionary,home:bool,idx:int)->Vector3:
 	var t:Transform3D=u.track.pose(0. if home else u.track.market)
 	var p:Vector3=u.track.home_curb if home else u.track.town_curb
 	# Waiting people are staggered along the footway. No capsule overlap.
-	return p+t.basis.z*(.58+idx*.78)
+	# Panj riders stand on the outside of the west bay, not with their
+	# capsule grazing the car's shoulder. The real door remains separate.
+	var extra:Vector3=Vector3.ZERO if home else (u.track.town_curb-u.track.town_origin).slide(Vector3.UP).normalized()*.95
+	return p+extra+t.basis.z*(.58+idx*.78)
+func _town_path(u:Dictionary,slot:int,purpose:String)->PackedVector3Array:
+	var town:Node3D=reg.world.panj
+	var q:=_curb(u,false,slot)
+	# Use the mapped civic crossing (legacy z=1530, local z=-42).
+	# Its western approach must pass around the real footway furniture,
+	# not through the parked car's front swept hull or a plan-view bench.
+	var path:=PackedVector3Array([q])
+	if tracks.size()==2 and u.track==tracks[1]:
+		# The southern bay has another real planter at z~-36.5. Four
+		# capsule-swept, measured corner points take each queue slot west
+		# of it without rounding through the vehicle or other queue.
+		var turn:Vector2=[Vector2(-21.5,-38.0),Vector2(-21.5,-38.0),Vector2(-21.75,-39.25),Vector2(-21.25,-37.25)][clampi(slot,0,3)]
+		path.append(town.to_global(Vector3(turn.x,0.,turn.y)))
+	path.append(town.to_global(Vector3(-21.9,0.,-42.)))
+	var old:=Book.panj_path(town,q,purpose)
+	if purpose=="school":return path
+	if purpose=="pharmacy":
+		# The existing west-side pharmacy walk has two furniture posts.
+		# Stay outside them, then rejoin the original service frontage.
+		path.append(town.to_global(Vector3(-19.8,0.,-46.5)))
+		path.append(town.to_global(Vector3(-19.5,0.,-59.5)))
+		for i in range(2,old.size()):path.append(old[i])
+	else:
+		path.append(town.to_global(Vector3(-12.,0.,-42.)))
+		path.append(town.to_global(Vector3(-6.,0.,-42.)))
+		for i in range(3,old.size()):path.append(old[i])
+	return path
+func _back_to_queue(u:Dictionary,e:Dictionary,now:float)->void:
+	var r:RefCounted=e.r
+	var at:Vector3=r.body.global_position if is_instance_valid(r.body) else r.position
+	var queue:=_curb(u,bool(e.home),int(r.slot))
+	r.start(PackedVector3Array([at,queue]))
+	if is_instance_valid(r.body):r.body.follow_once(PackedVector3Array([queue]))
+	e.retry_door_at=now+MAX_WAIT_DOOR
+func _release_door_walkers(u:Dictionary,now:float)->void:
+	for e in offboard:
+		if e.state=="to_rank" and e.bay==u.bay and e.home==(u.phase=="stand") and e.r.at_door:
+			_back_to_queue(u,e,now)
 func _drive(u:Dictionary,dt:float,eye:Vector3,goal:float)->bool:
 	if u.car:
 		u.car.end_station=goal;u.car.tick(dt);u.s=u.car.s
@@ -127,11 +178,20 @@ func _label(u:Dictionary)->void:
 		if part is Label3D:part.text="ТАКСӢ · "+dest
 
 func _eligible(id:String)->bool:
+	var bus:=reg.get_node_or_null("SchoolMinibusService")
+	if is_instance_valid(bus) and bus.has_method("claims_resident"):
+		if bus.claims_resident(id):return false
+		# A ready school fleet has its own working driver, just as the ten
+		# ordinary taxis do. Do not book that driver as a shopper on a long
+		# intertown journey which can outlast the next morning's reservation.
+		# Their ordinary home life remains unchanged; absent/unready bus
+		# leaves the resident eligible for ordinary trips.
+		if bus.track!=null and not bus.profile.is_empty() and id==String(bus.DRIVER):return false
 	return not assigned.has(id) and not Book.Ownership.owns_car(id) and not id in Book.DRIVERS and d.rows.has(id) and Book.FOOTWAYS.data.has(str(int(d.rows[id].address)))
 func _new(id:String,track:RefCounted,home:bool,bay:int,slot:int)->Variant:
 	if not _eligible(id) or not _ensure_lease(id):return null
 	var row:Dictionary=d.rows[id];var u:Dictionary={"track":track}
-	var path:=Book.house_path(row,_curb(u,true,slot)) if home else Book.panj_path(reg.world.panj,_curb(u,false,slot),Book.purpose(id))
+	var path:=Book.house_path(row,_curb(u,true,slot)) if home else _town_path(u,slot,Book.purpose(id))
 	if not home:path.reverse()
 	if path.size()<2:_cease(id);return null
 	var r:=Person.new();r.prepare(d,row,path,slot);assigned[id]=r
@@ -148,16 +208,26 @@ func _open(now:float)->void:
 		elif i>=4:
 			phase="outbound" if i<7 else "inbound"
 			s=t.service_station(i<7,fractions[i-4])
-		var u:Dictionary={"n":i,"bay":bay,"track":t,"s":s,"phase":phase,"car":null,"riders":[],"board_at":now,"cycles":0}
+		var u:Dictionary={"n":i,"bay":bay,"track":t,"s":s,"phase":phase,"car":null,"riders":[],"board_at":now,"stand_since":now,"cycles":0,"player_arrival_hold":false}
 		units.append(u);_ensure_lease(Book.DRIVERS[i])
 		if i>=4:
 			var r=_new(SEED_CARGO[i-4],t,phase=="outbound",bay,0)
-			if r:r.board();u.riders.append(r);used_on[r.id]=floori(now/1440.)
+			if r:
+				r.slot=_free_slot(u,r)
+				if r.slot>=0:r.board();u.riders.append(r);used_on[r.id]=floori(now/1440.)
+				else:r.retire();assigned.erase(r.id);_cease(r.id)
 	# Two original Panj visitors per rank, finishing real market errands.
 	for n in 4:
 		var bay:=n%2;var r=_new(SEED_CARGO[6+n],tracks[bay],false,bay,n/2)
 		if r:_go_rank(r,false,bay,now);used_on[r.id]=floori(now/1440.)
 	ranks_ready=true
+func _free_queue_place(home:bool,bay:int)->int:
+	var used:Dictionary={}
+	for e in offboard:
+		if e.state=="to_rank" and e.home==home and e.bay==bay:used[int(e.r.slot)]=true
+	for i in Book.SEATS.size():
+		if not used.has(i):return i
+	return -1
 func _queue_size(home:bool,bay:int)->int:
 	var count:=0
 	for e in offboard:
@@ -214,8 +284,10 @@ func _walks(dt:float,now:float,eye:Vector3,scan:bool)->void:
 			if not scan or now<e.due:continue
 			var other:int=1-int(e.bay)
 			if _queue_size(false,other)<_queue_size(false,e.bay):e.bay=other;t=tracks[other]
-			var p:=Book.panj_path(reg.world.panj,_curb({"track":t},false,r.slot),Book.purpose(r.id));p.reverse()
-			if _reclaim(r,p):e.state="to_rank"
+			var place:=_free_queue_place(false,int(e.bay))
+			if place<0:continue # wait at the real errand site, not a crowded road
+			var p:=_town_path({"track":t},place,Book.purpose(r.id));p.reverse()
+			if _reclaim(r,p):r.slot=place;e.state="to_rank"
 		elif e.state=="delivering":
 			r.step(dt,eye)
 			if not r.arrived:continue
@@ -232,63 +304,127 @@ func _occupant(home:bool,bay:int)->Dictionary:
 	for u in units:
 		if u.phase==ph and u.bay==bay:return u
 	return {}
+func _player_slot(u:Dictionary)->int:
+	if u.car and is_instance_valid(u.car.body) and int(u.car.body.get_meta("local_transit_passenger",0))>0:
+		return clampi(int(u.car.body.get_meta("player_taxi_seat",-1)),-1,Book.SEATS.size()-1)
+	return -1
+func _free_slot(u:Dictionary,r:RefCounted)->int:
+	var occupied:Dictionary={}
+	var player:=_player_slot(u)
+	if player>=0:occupied[player]=true
+	for rider in u.riders:occupied[int(rider.slot)]=true
+	var minor:=int(r.p.get("age",0))<18 or String(r.p.get("category","")) in ["student","pre_school"]
+	for slot in Book.SEATS.size():
+		if not occupied.has(slot) and not (slot==0 and minor):return slot
+	return -1
+func _occupied_count(u:Dictionary)->int:
+	return u.riders.size()+int(_player_slot(u)>=0)
 func _board(u:Dictionary,now:float,eye:Vector3)->void:
 	var home:bool=u.phase=="stand"
-	if u.riders.size()>=Book.SEATS.size() or now<u.board_at:return
+	if _occupied_count(u)>=Book.SEATS.size() or now<u.board_at:return
 	if not u.car and eye.distance_to(u.track.point(u.s))<193.:return
+	# Preserve exact NPC identity and reserved seat number. A minor or full
+	# rear row cannot monopolise the board door indefinitely.
 	var waiting:Dictionary={}
 	for e in offboard:
 		if e.state!="to_rank" or e.home!=home or e.bay!=u.bay:continue
-		if e.r.at_door:waiting=e;break
+		if _free_slot(u,e.r)<0 or now<float(e.get("retry_door_at",0.)):continue
+		if e.r.at_door and e.r.arrived:waiting=e;break
+		if e.r.at_door:
+			# A blocked kerb can hold a real person, not every taxi forever.
+			if now-float(e.get("door_since",now))<=MAX_WAIT_DOOR:return
+			_back_to_queue(u,e,now)
+			continue
 		if e.r.arrived and waiting.is_empty():waiting=e
 	if waiting.is_empty():return
 	var r:RefCounted=waiting.r
-	if not r.arrived:return
 	if not r.at_door:
 		var door:Vector3=u.track.home_curb if home else u.track.town_curb
-		r.start(PackedVector3Array([r.position,door]));r.at_door=true
+		r.start(PackedVector3Array([r.position,door]));r.at_door=true;waiting.door_since=now
 		if is_instance_valid(r.body):r.body.follow_once(PackedVector3Array([door]))
 		return
-	r.slot=u.riders.size();r.board();u.riders.append(r);offboard.erase(waiting);u.board_at=now+1.3;boardings+=1
-func _waiting_for_door(u:Dictionary)->bool:
+	var slot:=_free_slot(u,r)
+	if slot<0:return
+	r.slot=slot;r.board();u.riders.append(r);offboard.erase(waiting);u.board_at=now+1.3;boardings+=1
+
+func _waiting_for_door(u:Dictionary,now:float)->bool:
 	for e in offboard:
-		if e.state=="to_rank" and e.bay==u.bay and e.home==(u.phase=="stand") and e.r.at_door:return true
+		if e.state=="to_rank" and e.bay==u.bay and e.home==(u.phase=="stand") and e.r.at_door and _free_slot(u,e.r)>=0 and now-float(e.get("door_since",now))<=MAX_WAIT_DOOR:return true
 	return false
-func _depart(u:Dictionary)->void:
+func _depart(u:Dictionary,now:float)->void:
+	_release_door_walkers(u,now)
 	var home:bool=u.phase=="stand"
 	u.s=0. if home else u.track.market
 	if u.car:u.car.s=u.s;u.car.hold_time=0.;u.car.speed=0.
 	u.phase="outbound" if home else "inbound";dispatches+=1;_label(u)
-func _exchange(now:float)->void:
-	# Symmetric headway even during the after-school surge: release one
-	# loaded car at each end as a pair, instead of drifting to 0:6 or 6:0.
-	# Physical departures may naturally beat the two arrivals by seconds.
-	var at_home:Dictionary={};var at_town:Dictionary={}
-	var close_h:=INF;var close_t:=INF
+func _departure_ready(u:Dictionary,now:float,needed:bool)->bool:
+	# A player who has just arrived cannot be swept away on a new trip
+	# while the exit controller is waiting for a safe curb.
+	if u.player_arrival_hold:
+		if _player_slot(u)>=0:return false
+		u.player_arrival_hold=false
+	var dwell:=maxf(0.,now-float(u.stand_since))
+	if dwell<MIN_DWELL or now<u.board_at:return false
+	if u.car and bool(u.car.body.get_meta("player_taxi_boarding",false)):return false
+	if not u.car and d.player.global_position.distance_to(u.track.point(u.s))<180.:return false
+	if dwell<MAX_DWELL and _waiting_for_door(u,now):return false
+	# Empty reposition is essential to release a bay when its incoming
+	# counterpart is physically near. A loaded/player cab also has a
+	# finite ordinary headway if the next service is delayed upstream.
+	return needed and (_occupied_count(u)>0 or dwell>=MAX_DWELL) or (_occupied_count(u)>0 and dwell>=LOADED_HEADWAY)
+func _reserved_for(home:bool,bay:int)->bool:
 	for incoming in units:
-		if incoming.phase not in ["inbound","outbound"] or reservations.has(incoming.n):continue
-		var home:bool=incoming.phase=="inbound";var distance:float=(incoming.track.limit_m if home else incoming.track.market)-incoming.s
-		if distance>45.:continue
-		var occupied:=_occupant(home,incoming.bay)
-		if occupied.is_empty() or occupied.riders.is_empty() or now<occupied.board_at or _waiting_for_door(occupied):continue
-		if home and distance<close_h:at_home=incoming;close_h=distance
-		if not home and distance<close_t:at_town=incoming;close_t=distance
-	if at_home.is_empty() or at_town.is_empty():return
-	for inbound in [at_home,at_town]:
-		var home:bool=inbound.phase=="inbound"
-		var outgoing:=_occupant(home,inbound.bay)
-		reservations[inbound.n]=true;_depart(outgoing);rank_swaps+=1
+		if incoming.bay==bay and incoming.phase==("inbound" if home else "outbound") and reservations.has(incoming.n):return true
+	return false
+func _bay_released(u:Dictionary,home:bool)->bool:
+	if not reservations.has(u.n):return false
+	var id:=int(reservations[u.n])
+	if id<0:return true
+	var outgoing:Dictionary=units[id]
+	var expected:="outbound" if home else "inbound"
+	if outgoing.phase!=expected:return true
+	var start:float=0. if home else outgoing.track.market
+	return float(outgoing.s)-start>=RANK_CLEAR_M
+func _exchange(now:float)->void:
+	# One FIFO incoming per real physical bay. Each endpoint may dispatch
+	# immediately when its own bay needs turnover, regardless of whether
+	# the other terminal happens to have a loaded taxi at the same instant.
+	for home:bool in [true,false]:
+		for bay in 2:
+			if _reserved_for(home,bay):continue
+			var closest:Dictionary={};var distance:=INF
+			for incoming in units:
+				if incoming.bay!=bay or incoming.phase!=("inbound" if home else "outbound"):continue
+				var gap:float=(incoming.track.limit_m if home else incoming.track.market)-incoming.s
+				if gap<distance and gap<=75.:
+					distance=gap;closest=incoming
+			var outgoing:=_occupant(home,bay)
+			if closest.is_empty():
+				if not outgoing.is_empty() and _departure_ready(outgoing,now,false):_depart(outgoing,now)
+				continue
+			if outgoing.is_empty():
+				# The last outgoing may still be clearing the same bay.
+				var departure:=-1
+				for other in units:
+					if other.bay!=bay or other.phase!=("outbound" if home else "inbound"):continue
+					var start:float=0. if home else other.track.market
+					if float(other.s)-start<RANK_CLEAR_M:departure=other.n;break
+				reservations[closest.n]=departure
+			elif _departure_ready(outgoing,now,true):
+				reservations[closest.n]=outgoing.n
+				_depart(outgoing,now);rank_swaps+=1
 func _dock(u:Dictionary,home:bool,now:float)->void:
 	reservations.erase(u.n)
 	if u.car:u.car.speed=0.
 	for r in u.riders:
 		r.unseat()
-		var p:=Book.house_path(r.p,_curb(u,true,r.slot)) if home else Book.panj_path(reg.world.panj,_curb(u,false,r.slot),Book.purpose(r.id))
+		var p:=Book.house_path(r.p,_curb(u,true,r.slot)) if home else _town_path(u,r.slot,Book.purpose(r.id))
 		if home:p.reverse()
 		# Step out at the actual kerbside door, not several queue slots away.
 		p.insert(0,u.track.home_curb if home else u.track.town_curb);r.start(p)
 		offboard.append({"r":r,"state":"delivering","home":home,"bay":u.bay,"due":now})
-	u.riders=[];u.phase="stand" if home else "panj_stand";u.cycles+=1;u.board_at=now+1.2
+	u.riders=[];u.phase="stand" if home else "panj_stand";u.cycles+=1;u.board_at=now+1.2;u.stand_since=now
+	u.player_arrival_hold=_player_slot(u)>=0
 	u.s=0. if home else u.track.market
 	if u.car:u.car.s=u.s
 	_label(u);arrivals+=1
@@ -306,12 +442,24 @@ func _run(u:Dictionary,dt:float,now:float,eye:Vector3,scan:bool)->void:
 	var home:bool=u.phase=="inbound";var terminal:float=u.track.limit_m if home else u.track.market
 	var ahead:float=terminal-u.s
 	var goal:=terminal
-	if ahead<75. and not reservations.has(u.n):
+	if ahead<75. and not _bay_released(u,home):
 		goal=maxf(u.s,terminal-22.)
 	# No offscreen rear-ending a second held arrival in the same bay.
+	var pose:Transform3D=u.track.pose(u.s)
+	var forward:Vector3=-pose.basis.z
 	for v in units:
-		if v.n==u.n or v.bay!=u.bay or v.phase!=u.phase:continue
-		if v.s>u.s and v.s-u.s<80.:goal=minf(goal,maxf(u.s,v.s-9.))
+		if v.n==u.n or v.phase!=u.phase:continue
+		if v.bay==u.bay:
+			if v.s>u.s and v.s-u.s<80.:goal=minf(goal,maxf(u.s,v.s-9.))
+		elif not u.car:
+			# Both bay paths join the same trunk. The offscreen virtual
+			# bodies still need the same physical headway across bay IDs.
+			var other:Transform3D=v.track.pose(v.s)
+			var delta:Vector3=other.origin-pose.origin
+			var along:=delta.dot(forward)
+			var side:=delta-forward*along
+			if delta.length_squared()<80.*80. and along>.015 and side.length_squared()<3.2*3.2 and forward.dot(-other.basis.z)>.65:
+				goal=minf(goal,maxf(u.s,u.s+along-9.))
 	if _drive(u,dt,eye,goal) and goal>=terminal-.026:
 		if _occupant(home,u.bay).is_empty():_dock(u,home,now)
 func snapshot()->Dictionary:

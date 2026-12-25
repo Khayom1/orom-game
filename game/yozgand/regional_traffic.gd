@@ -33,6 +33,8 @@ func setup(s:CanvasLayer,c:RefCounted)->void:
 	route.begin(world);pull_aside.setup(self)
 	var local:=preload("res://game/yozgand/local_road_traffic.gd").new()
 	local.name="LocalRoadTraffic";add_child(local);local.setup(self)
+	var school_bus:=preload("res://game/yozgand/school_minibus_service.gd").new()
+	school_bus.name="SchoolMinibusService";add_child(school_bus);school_bus.setup(self)
 	var service:=preload("res://game/yozgand/school_taxi_service.gd").new()
 	service.name="SchoolMarketTaxis";add_child(service);service.setup(self)
 func solo_pullaside()->RefCounted:return pull_aside

@@ -27,7 +27,7 @@ func run()->void:
 	c.action_requested.connect(func(a:StringName)->void:actions.append(a))
 	var at:Vector2=c.action_centers()[&"context"]
 	var away:=Vector2(650,36)
-	for offer_row:Array in [[&"solo_shared_taxi_board","","taxi:101","taxi:102"],[&"district_people_talk","Шаҳрванд","person:17","person:18"],[&"talk","Духтур","room-person:clinic","room-person:hospital"]]:
+	for offer_row:Array in [[&"solo_shared_taxi_board","","taxi:101","taxi:102"],[&"solo_shared_taxi_board","","taxi:101:0:1","taxi:101:3:1"],[&"solo_shared_taxi_board","","taxi:101:2:1","taxi:101:2:-1"],[&"district_people_talk","Шаҳрванд","person:17","person:18"],[&"talk","Духтур","room-person:clinic","room-person:hospital"]]:
 		var kind:StringName=offer_row[0];var label:String=offer_row[1];var one:String=offer_row[2];var two:String=offer_row[3]
 		offer(kind,label,one);touch(at,true);expect(0,"no action on "+str(kind)+" finger down")
 		touch(at,false);check(actions==[kind],"commit single original "+str(kind));actions.clear()
@@ -40,7 +40,7 @@ func run()->void:
 		touch(at,true);c.notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT);c.notification(Node.NOTIFICATION_APPLICATION_FOCUS_IN);touch(at,false);expect(0,"focus loss clears held target")
 		touch(at,true);c.menu_open=true;touch(at,false);c.menu_open=false;touch(at,false);expect(0,"menu closes gesture")
 		touch(at,true);touch(at,true,false,8);touch(at,false,false,8);expect(0,"other finger cannot commit");touch(at,false);expect(1,"original finger alone commits")
-	for invalid:String in ["","person:17","taxi:","taxi:bogus","taxi:-3","taxi:0"]:
+	for invalid:String in ["","person:17","taxi:","taxi:bogus","taxi:-3","taxi:0","taxi:101:4:1","taxi:101:0:0","taxi:101:0","taxi:101:zero:1","taxi:0:0:1"]:
 		offer(&"solo_shared_taxi_board","",invalid);touch(at,true);touch(at,false);expect(0,"invalid taxi token "+invalid)
 	offer(&"district_people_talk","","person:15");touch(at,true);touch(at,false);expect(0,"empty person caption not eligible")
 	offer(&"district_market_docket","Варақа","");touch(at,true);expect(0,"market waits");offer(&"district_market_docket","Ҳисоб","");touch(at,false);expect(0,"market old offer expired")

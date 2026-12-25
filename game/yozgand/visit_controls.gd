@@ -160,8 +160,9 @@ func _qualified_context(kind:StringName,label_text:String,identity:String)->bool
 		&"district_people_talk":return not label_text.is_empty() and identity.begins_with("person:") and identity.length()>7
 		&"talk":return not label_text.is_empty() and identity.begins_with("room-person:") and identity.length()>12
 		&"solo_shared_taxi_board":
-			var body:=identity.trim_prefix("taxi:")
-			return identity.begins_with("taxi:") and body.is_valid_int() and body.to_int()>0
+			var parts:=identity.split(":")
+			if parts.size() not in [2,4] or parts[0]!="taxi" or not parts[1].is_valid_int() or parts[1].to_int()<=0:return false
+			return parts.size()==2 or (parts[2].is_valid_int() and parts[2].to_int() in [0,1,2,3] and parts[3] in ["-1","1"])
 		MARKET_CONTEXT:return not label_text.is_empty()
 	return false
 

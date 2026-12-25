@@ -1,0 +1,410 @@
+{
+  "base_commit": "128f849825e2cdaaaeb12afb9be6f61e64891bb2",
+  "base_tree": "88b5cdc7e923093c1dbe2b8f88736d4d3a794fed",
+  "baseline": {
+    "arrivals": 24,
+    "baseline": true,
+    "boardings": 36,
+    "clock_minutes": 1250.0,
+    "directions": {
+      "home": 12,
+      "panj": 12
+    },
+    "dispatches": 24,
+    "final": {
+      "drivers": {
+        "bahrom": true,
+        "bog_said": true,
+        "cha_somon": true,
+        "p010_n02": true,
+        "p015_n03": true,
+        "p016_n01": true,
+        "p018_n02": true,
+        "p031_n01": true,
+        "p032_n01": true,
+        "p037_n02": true
+      },
+      "inbound": 3,
+      "live": 0,
+      "occupied_transit": 6,
+      "outbound": 3,
+      "panj_stand": 2,
+      "seated": {
+        "bog_madina": 2,
+        "cha_sitora": 3,
+        "p012_n02": 0,
+        "p013_n01": 5,
+        "p018_n01": 6,
+        "p022_n02": 4,
+        "p032_n02": 9,
+        "p039_n01": 1
+      },
+      "stand": 2
+    },
+    "homecomings": 18,
+    "identities_and_slots_unique": true,
+    "max_home_bays": 2,
+    "max_offscreen_station_step": 29.7318524085058,
+    "max_panj_bays": 2,
+    "maximum_fully_idle_game_minutes": 375.5,
+    "moving_four_plus_samples": 212,
+    "native": {},
+    "opened": {
+      "drivers": {
+        "bahrom": true,
+        "bog_said": true,
+        "cha_somon": true,
+        "p010_n02": true,
+        "p015_n03": true,
+        "p016_n01": true,
+        "p018_n02": true,
+        "p031_n01": true,
+        "p032_n01": true,
+        "p037_n02": true
+      },
+      "inbound": 3,
+      "live": 1,
+      "occupied_transit": 6,
+      "outbound": 3,
+      "panj_stand": 2,
+      "seated": {
+        "cha_firuza": 6,
+        "cha_jamshed": 7,
+        "p015_n01": 8,
+        "p018_n03": 5,
+        "p022_n01": 4,
+        "p039_n03": 9
+      },
+      "stand": 2
+    },
+    "progress": {
+      "0": 20451.2011472761,
+      "1": 20457.4633304978,
+      "2": 21423.6111296848,
+      "3": 21415.5192279518,
+      "4": 14606.9170533651,
+      "5": 16725.0206682246,
+      "6": 18842.7755859436,
+      "7": 14549.595533309,
+      "8": 17486.9007231399,
+      "9": 20357.0110686956
+    },
+    "sample_count": 313
+  },
+  "candidate": {
+    "arrivals": 56,
+    "baseline": false,
+    "boardings": 45,
+    "clock_minutes": 1250.0,
+    "directions": {
+      "home": 28,
+      "panj": 28
+    },
+    "dispatches": 56,
+    "final": {
+      "drivers": {
+        "bahrom": true,
+        "bog_said": true,
+        "cha_somon": true,
+        "p010_n02": true,
+        "p015_n03": true,
+        "p016_n01": true,
+        "p018_n02": true,
+        "p031_n01": true,
+        "p032_n01": true,
+        "p037_n02": true
+      },
+      "inbound": 3,
+      "live": 0,
+      "occupied_transit": 0,
+      "outbound": 3,
+      "panj_stand": 2,
+      "seated": {},
+      "stand": 2
+    },
+    "homecomings": 28,
+    "identities_and_slots_unique": true,
+    "legacy_local": {
+      "panj_local": {
+        "stop_distance_to_intertown_bays_m": 2.77546954154968,
+        "wheel_m": 4.0375
+      },
+      "west_local": {
+        "station_moved": 4.0443,
+        "stop_distance_to_intertown_bays_m": 233.431777954102
+      }
+    },
+    "max_home_bays": 2,
+    "max_offscreen_station_step": 29.7321026239551,
+    "max_panj_bays": 2,
+    "maximum_fully_idle_game_minutes": 0.0,
+    "moving_four_plus_samples": 313,
+    "native": {
+      "home": {
+        "delta_m": 12.0111445705415,
+        "mode": "driving",
+        "mounted": true,
+        "peak_step_m": 0.05417575314641,
+        "phase": "outbound",
+        "same_body": true,
+        "speed_mps": 3.25,
+        "wheel_m": 12.0111445705414
+      },
+      "panj": {
+        "delta_m": 12.0214996789564,
+        "mode": "driving",
+        "mounted": true,
+        "peak_step_m": 0.0562356077134609,
+        "phase": "inbound",
+        "same_body": true,
+        "speed_mps": 3.34999990463257,
+        "wheel_m": 12.0214996789297
+      }
+    },
+    "opened": {
+      "drivers": {
+        "bahrom": true,
+        "bog_said": true,
+        "cha_somon": true,
+        "p010_n02": true,
+        "p015_n03": true,
+        "p016_n01": true,
+        "p018_n02": true,
+        "p031_n01": true,
+        "p032_n01": true,
+        "p037_n02": true
+      },
+      "inbound": 3,
+      "live": 2,
+      "occupied_transit": 6,
+      "outbound": 3,
+      "panj_stand": 2,
+      "seated": {
+        "cha_firuza": 6,
+        "cha_jamshed": 7,
+        "p015_n01": 8,
+        "p018_n03": 5,
+        "p022_n01": 4,
+        "p039_n03": 9
+      },
+      "stand": 2
+    },
+    "progress": {
+      "0": 38427.4873528154,
+      "1": 40006.9898503645,
+      "2": 40760.4943995125,
+      "3": 37119.3031920587,
+      "4": 36913.5407689493,
+      "5": 38146.2416427589,
+      "6": 40287.0641276861,
+      "7": 36460.3565252722,
+      "8": 37937.474085315,
+      "9": 40830.6247823565
+    },
+    "sample_count": 313,
+    "town_paths": {
+      "invalid_ground": 0,
+      "issues": [],
+      "samples": 4458,
+      "static_contacts": 0
+    }
+  },
+  "candidate_service_sha256": "bc03f962e7da76a6b8cf80902c62deef9d2ce7ae25310c218925294f2cd89d0a",
+  "checks": 11,
+  "combined_final": {
+    "before_bell": 6,
+    "clock_day": 1,
+    "duplicate_claims": [],
+    "final_bus": {
+      "actual_boardings": 18,
+      "before_bell": 6,
+      "boarded": {},
+      "day": 1,
+      "dispatched": 3,
+      "late_riders": 0,
+      "live": false,
+      "mount_attempts": 0,
+      "mount_rejections": 0,
+      "phase": "idle",
+      "return_boarded": 12,
+      "returned": 12,
+      "riders": 0,
+      "school_arrivals": 6,
+      "station": 0.0,
+      "visibility_holds": 0
+    },
+    "general_dispatches": 47,
+    "reservation_samples": 210,
+    "samples": 1998,
+    "school_arrivals": 6,
+    "school_boardings": 12,
+    "school_homecomings": 6,
+    "taxi_snapshot": {
+      "drivers": {
+        "bahrom": true,
+        "bog_said": true,
+        "cha_somon": true,
+        "p010_n02": true,
+        "p015_n03": true,
+        "p016_n01": true,
+        "p018_n02": true,
+        "p031_n01": true,
+        "p032_n01": true,
+        "p037_n02": true
+      },
+      "inbound": 3,
+      "live": 0,
+      "occupied_transit": 6,
+      "outbound": 5,
+      "panj_stand": 1,
+      "seated": {
+        "bog_madina": 1,
+        "p013_n01": 8,
+        "p018_n01": 7,
+        "p020_n01": 5,
+        "p032_n02": 4,
+        "p039_n01": 3
+      },
+      "stand": 1
+    }
+  },
+  "combined_final_checks": "7/7",
+  "combined_first_rejected": {
+    "before_bell": 3,
+    "clock_day": 1,
+    "duplicate_claims": [],
+    "final_bus": {
+      "actual_boardings": 12,
+      "before_bell": 3,
+      "boarded": {},
+      "day": 1,
+      "dispatched": 3,
+      "late_riders": 1,
+      "live": false,
+      "mount_attempts": 0,
+      "mount_rejections": 0,
+      "phase": "idle",
+      "return_boarded": 9,
+      "returned": 9,
+      "riders": 0,
+      "school_arrivals": 3,
+      "station": 0.0,
+      "visibility_holds": 0
+    },
+    "general_dispatches": 46,
+    "reservation_samples": 0,
+    "samples": 2001,
+    "school_arrivals": 3,
+    "school_boardings": 6,
+    "school_homecomings": 3,
+    "taxi_snapshot": {
+      "drivers": {
+        "bahrom": true,
+        "bog_said": true,
+        "cha_somon": true,
+        "p010_n02": true,
+        "p015_n03": true,
+        "p016_n01": true,
+        "p018_n02": true,
+        "p031_n01": true,
+        "p032_n01": true,
+        "p037_n02": true
+      },
+      "inbound": 4,
+      "live": 0,
+      "occupied_transit": 7,
+      "outbound": 4,
+      "panj_stand": 1,
+      "seated": {
+        "bog_madina": 5,
+        "cha_sitora": 8,
+        "p010_n03": 3,
+        "p013_n01": 9,
+        "p018_n01": 7,
+        "p020_n01": 4,
+        "p032_n02": 6
+      },
+      "stand": 1
+    }
+  },
+  "combined_school_reservation_policy": "51/51",
+  "combined_school_seat_policy": "1938/1938",
+  "combined_stock_panj_checks": "21/21 before final driver-only eligibility rule; physical controls/routes unchanged",
+  "dedicated_driver_fix": "When actual school bus track/profile exists, its working driver cannot be booked as a general taxi shopper. No active lease is erased and missing bus leaves general trip fallback available.",
+  "export_closure": {
+    "auto_dependencies": 150,
+    "driver_rule_adds_no_dependencies": true,
+    "explicit": 785,
+    "missing": 0,
+    "preset_git_blob": "c2272b144b0e4943ae7ce53ad0ccfa6e9be73e77",
+    "source_bytes_verified": 935
+  },
+  "export_file_sha256": "d63423762fc876da8de404bb9ca864af27fb65be8e0903b69bd39584ab3b55c7",
+  "failures": 0,
+  "final_combined_service_sha256": "728c5a0128aa3e10048bfa20d0d0b02624f5d0cd55b6080d8420e027aebf16ff",
+  "limitations": "Native stock Solo schedule, real surveyed routes and live physical initial departure; 1250 game minutes via existing virtual offscreen progression. No Android device FPS claim. Friends room has no intertown service authority/replication and is not implemented by this patch.",
+  "native_checks": "12/12",
+  "player_final_panj": {
+    "checks": "20/20",
+    "former_blocker_layer": 4,
+    "former_blocker_taxi_relative_m": {
+      "bog_family_02_n01": [
+        -8.091553,
+        -0.029175,
+        5.376953
+      ],
+      "p011_n01": [
+        -7.386719,
+        -0.029656,
+        6.973145
+      ]
+    },
+    "phase": "inbound",
+    "same_unit": 2,
+    "seat_attachment_error_m": 0,
+    "travel_m": 12.0094166874187
+  },
+  "scope": "source-only Solo; no APK, Friends, or Android FPS claim",
+  "true_blocked_panj": {
+    "actual_blocker_ids": [
+      "p011_n01",
+      "bog_family_02_n01"
+    ],
+    "speed_mps": 0,
+    "support": true,
+    "unit": 2,
+    "wait_seconds": 129.933333333329
+  },
+  "yozgand_startup": {
+    "fence": {
+      "dummy": true,
+      "elapsed_ms": 6534,
+      "final_pending": {
+        "parking": 0,
+        "people": 0,
+        "plants": 0,
+        "reflections": 0,
+        "sites": 0,
+        "traffic": 0
+      },
+      "geometry_checks": 75,
+      "peak_pending": {
+        "parking": 0,
+        "people": 0,
+        "plants": 78,
+        "reflections": 0,
+        "sites": 0,
+        "traffic": 3
+      },
+      "presented": 0,
+      "primitives": 0,
+      "quiet": 0,
+      "renderer": "mobile",
+      "required_presented": 3,
+      "simulation_reason": "headless"
+    },
+    "ranks_ready": true,
+    "spawn": "yozgand"
+  },
+  "yozgand_startup_checks": "3/3"
+}

@@ -8,6 +8,16 @@ const PURPOSES:={"p019_n03":"school","p016_n05":"school","p016_n02":"pharmacy","
 const YH=preload("res://world/yozgand/family_sites.json")
 const DH=preload("res://world/dehbaland/house_sites.json")
 const FOOTWAYS=preload("res://game/yozgand/school_taxi_footways.json")
+## Front passenger seat is an adult-only place. Never infer seat safety from
+## passenger order: age/role and actual free slot both matter.
+static func allowed_seat(row:Dictionary,slot:int)->bool:
+	if slot<0 or slot>=SEATS.size():return false
+	var minor:bool=int(row.get("age",0))<18 or row.get("category","") in ["student","pre_school"]
+	return slot>0 or not minor
+const MINIBUS_DRIVER:="p020_n02"
+const MINIBUS_PUPILS:=["p019_n03","p016_n05","family_03_n02","p018_n05","p017_n03","p017_n04"]
+static func school_minibus_rider(id:String)->bool:return id in MINIBUS_PUPILS
+static func school_minibus_driver(id:String)->bool:return id==MINIBUS_DRIVER
 static func purpose(id:String)->String:return PURPOSES.get(id,"shopping")
 static func manifest(rows:Dictionary,day:int)->Array:
 	var out:Array=[[],[]]

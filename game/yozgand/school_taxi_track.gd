@@ -41,7 +41,7 @@ func _school(world:Node3D,q:Vector2)->void:
 func _leg(world:Node3D,a:Vector2,b:Vector2)->void:
 	var n:=maxi(1,ceili(a.distance_to(b)/2.))
 	for i in range(1,n+1):_school(world,a.lerp(b,float(i)/n))
-func build(road:Node,slot:int)->void:
+func build(road:Node,slot:int,town_slot_override:int=-99)->void:
 	var ob:RefCounted=road.route.outbound;var ib:RefCounted=road.route.inbound
 	var forward:=(FORK-JOIN).normalized();var schoolside:=Vector2(-forward.y,forward.x)
 	var center:=JOIN+forward*(14.2-8.4*slot)
@@ -58,7 +58,8 @@ func build(road:Node,slot:int)->void:
 	for i in range(ob_index,ob.pts.size()):data.append(ob.pts[i],ob.speed[i])
 	# The incoming/outgoing municipal road is one continuous loop through
 	# the Panj stop. Insert a short curbside pull-in on its west street.
-	var target:=Vector2(-11.53,-35.2+8.2*slot)
+	var town_slot:=slot if town_slot_override==-99 else town_slot_override
+	var target:=Vector2(-11.53,-35.2+8.2*town_slot)
 	var town:Node3D=road.world.panj;var best:=INF;var ib_end:=_closest(ib,JUNCTION)
 	var all:=Regional.Track.new()
 	for i in data.pts.size():all.append(data.pts[i],data.speed[i])
