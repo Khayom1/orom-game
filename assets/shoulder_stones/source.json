@@ -1,0 +1,51 @@
+{
+  "asset": "Namaqualand Stones 01",
+  "author": {
+    "photography": "Greg Zaal",
+    "modeling": "Jenelle van Heerden"
+  },
+  "source_page": "https://polyhaven.com/a/namaqualand_stones_01",
+  "files_api": "https://api.polyhaven.com/files/namaqualand_stones_01",
+  "license": "CC0-1.0",
+  "terms": "https://polyhaven.com/license",
+  "legal": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "files": [
+    {
+      "name": "rocks.gltf",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/namaqualand_stones_01/namaqualand_stones_01_1k.gltf",
+      "publisher_md5": "54f6b6211437fa4798ad6513e0371064",
+      "sha256": "680f5de5895379682d5c08b4e768c91b8225ffc88ddbb979c052df4b452889cd",
+      "size": 8681
+    },
+    {
+      "name": "namaqualand_stones_01_arm_1k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/namaqualand_stones_01/namaqualand_stones_01_arm_1k.jpg",
+      "publisher_md5": "c9ca770eda12ab5919aaed3e887ab3bd",
+      "sha256": "03fe5cc74dd04f81ba52dc0b0be236bd825d9f811b20c0622ec71296e33ffca7",
+      "size": 694449
+    },
+    {
+      "name": "namaqualand_stones_01_nor_gl_1k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/namaqualand_stones_01/namaqualand_stones_01_nor_gl_1k.jpg",
+      "publisher_md5": "1c99a5c24e6a7531e24a5cc05cf7b39f",
+      "sha256": "94dd39818d510b6db680866eec82ffb1afafb4058c521b2722e906042576f842",
+      "size": 1091306
+    },
+    {
+      "name": "namaqualand_stones_01.bin",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/namaqualand_stones_01/namaqualand_stones_01.bin",
+      "publisher_md5": "65f3ea82d94ebf1113eae180aa85d68a",
+      "sha256": "435e06e2dbe6f9d1a7eceffb2f95abd24f330714bcc9cc7502519ac592881e77",
+      "size": 1599304
+    },
+    {
+      "name": "namaqualand_stones_01_diff_1k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/namaqualand_stones_01/namaqualand_stones_01_diff_1k.jpg",
+      "publisher_md5": "9646b4b939dd3936de3917762ec81bb6",
+      "sha256": "d7e5de69810c991fd71df0edd0d2c40408b906ab72a7263ca02ea8118d75ce74",
+      "size": 761118
+    }
+  ],
+  "source_tris_at_acquired_gltf": 70124,
+  "changes": "All five scanned quartz stones, baked offline into one native ArrayMesh with 9 pieces placed at the historical per-piece positions, UVs and tangent frames retained, LODs 1754 / 435 /127. No new scatter positions or collision."
+}

@@ -214,3 +214,12 @@ diSSSlocated, [XYZ_HW_Destruction]UAZ-452-new
 OROM fits the original model to its service envelope, adapts finishes and
 seating, and creates game-ready distance levels. Licensed source checksum and
 reproduction: `tools/transport/clinic_art/README.md`.
+
+## Market delivery van (CC BY 4.0)
+
+Logotyp, [ИЖ-2715 (IZH-2715)](https://sketchfab.com/3d-models/2715-izh-2715-8ab0b960823a4b9bbeff0ddf143458f8),
+[Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/).
+OROM adapts the independently authored vehicle and its painted PBR atlas to
+the Panj market service chassis, two geometric LODs and fictional signage.
+Original author and vehicle manufacturer do not sponsor OROM. See
+`tools/transport/market_art/README.md` for provenance and reproduction.

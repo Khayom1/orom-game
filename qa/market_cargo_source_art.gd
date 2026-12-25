@@ -40,6 +40,7 @@ func go()->void:
   var b:=mesh.get_aabb()
   ck(b.size.distance_to(expected)<.001 and b.get_center().length()<.001,"grounded and centered game scale")
   var a:=mesh.surface_get_arrays(0)
+  ck(a[Mesh.ARRAY_VERTEX].size()==(1255 if steel else 657),"compact shared vertex bank")
   ck(a[Mesh.ARRAY_INDEX].size()==3*(1606 if steel else 698),"near genuine indexed source topology")
   ck(a[Mesh.ARRAY_NORMAL].size()==a[Mesh.ARRAY_VERTEX].size() and a[Mesh.ARRAY_TANGENT].size()==4*a[Mesh.ARRAY_VERTEX].size(),"indexed light normals and normal-map tangents")
   ck(a[Mesh.ARRAY_TEX_UV].size()==a[Mesh.ARRAY_VERTEX].size(),"native surface source UVs")

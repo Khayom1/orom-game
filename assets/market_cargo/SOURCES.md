@@ -9,7 +9,7 @@ Both original models and their PBR materials are [CC0, via Poly Haven](https://p
 
 Two shared ArrayMeshes; each uses one draw surface and one 1,024 × 1,024 albedo/ORM/OpenGL-normal set with mipmaps. No extra collision or per-body script. The two mesh resources are requested only when Solo mounts its reactive cargo; title and multiplayer do not preload the art. All bodies retain their original simple colliders, masses, interaction/sleep rules and 90 m visibility range. Original five positions (four local + the single staged Panj bazaar placement) are untouched.
 
-The fitted 6,428-triangle can source is reduced in Godot using the source error metric, down to 1,606 / 802 / 400 / 200 triangles. The crate is 698 / 348 / 108 / 76. On the close-range native GL fixture at 1280×720 and 36° vertical FOV, the actual counters at 0.7, 6, 20, 50 and 85 m were 1,606/802/400/200/200 for the can and 698/348/108/76/76 for the crate. These are per-object submitted geometry numbers, not Android FPS.
+The fitted 6,428-triangle can source is reduced in Godot using the source error metric, down to 1,606 / 802 / 400 / 200 triangles. The crate is 698 / 348 / 108 / 76. On the close-range native GL fixture at 1280×720 and 36° vertical FOV, the actual counters at 0.7, 6, 20, 50 and 85 m were 1,606/802/400/200/200 for the can and 698/348/108/76/76 for the crate. These are per-object submitted geometry numbers, not Android FPS. Offline removal of vertices never used by any retained can LOD reduces its vertex/attribute streams from 69,728 to 20,080 bytes. All 9,024 can triangle corners and all 3,690 crate corners across LODs were checked: same decoded positions, normals, tangents and UVs; same bounds.
 
 ## Regenerate outside the game
 

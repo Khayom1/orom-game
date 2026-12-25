@@ -54,4 +54,11 @@ Changes: staging scenery excluded, scaled to existing swept service envelope,
 PBR colour adaptation, wheel pivots, decimated near and far formats, re-batched
 distance silhouette, local fictional clinic lettering, dedicated seat/hand/foot
 fit and brake optic mount. Public source and SHA-256 in
-tools/transport/clinic_art/README.md. Market supply art remains original OROM.
+tools/transport/clinic_art/README.md.
+
+Panj market goods van: ИЖ-2715 (IZH-2715) by Logotyp.
+https://sketchfab.com/3d-models/2715-izh-2715-8ab0b960823a4b9bbeff0ddf143458f8
+https://creativecommons.org/licenses/by/4.0/ (CC BY 4.0)
+OROM modifications: axle orientation, body scale/fit, wheel groups, cab glass,
+texture compression, geometric LODs, seat/hand anchors, text and solar shadow.
+This is independently produced adapted art, not official vehicle manufacturer content.

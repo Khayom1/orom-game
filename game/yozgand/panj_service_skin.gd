@@ -92,7 +92,7 @@ func set_detail(want_near:bool)->bool:
 			var cushion:=Vector3(-.341,.505,.082) if model=="toyota_corolla_s_2012" else Vector3(-.36,.446,.005)
 			if spec.has("traffic_profile"):cushion=RoadVehicles.vector(spec.traffic_profile.driver_base)+Vector3(0,.51,.46)
 			driver.transform=Cabin.frame(model,0,cushion)
-			if dedicated:driver.transform=Transform3D(Basis(Vector3.UP,PI),Vector3(-.305,.363,-1.603) if role==&"clinic_transport" else Vector3(-.36,.203,-.34))
+			if dedicated:driver.transform=Transform3D(Basis(Vector3.UP,PI),Vector3(-.305,.363,-1.603) if role==&"clinic_transport" else Vector3(-.306,.030,-.598))
 			driver.set_meta(&"actor_id",spec.driver_id);body.add_child(driver)
 			if driver.ready_for_animation:
 				driver.set_instant_vehicle_pose(true,true)
@@ -100,12 +100,20 @@ func set_detail(want_near:bool)->bool:
 					# Pose once when the local cab is visible. Holding these
 					# chassis-local bone angles needs no per-frame IK or RPC.
 					var neutral_grips:Array[Basis]=[]
-					var right_grip:=Vector3(-.272,1.369,-1.408) if role==&"clinic_transport" else Vector3(-.207,1.146,-.364)
-					var left_grip:=Vector3(-.551,1.369,-1.408) if role==&"clinic_transport" else Vector3(-.513,1.146,-.364)
+					var right_grip:=Vector3(-.272,1.369,-1.408) if role==&"clinic_transport" else Vector3(-.132,.919,-.450)
+					var left_grip:=Vector3(-.551,1.369,-1.408) if role==&"clinic_transport" else Vector3(-.480,.919,-.450)
 					driver.set_driving_pose(body.to_global(right_grip),body.to_global(left_grip),1.,.72,neutral_grips,false)
 					driver.update_motion(.24,Vector3.ZERO,true,false,true,0.,false)
 					if role==&"clinic_transport":
 						_fit_forward_control_pose()
+					else:
+						# The IZH is a left-hand drive conventional cab. Use the
+						# artist's tilted steering rim and its real footwell.
+						var rig:Skeleton3D=driver.skeleton
+						_pose_limb_once(rig,"L UpperArm","L Forearm","L Hand",left_grip,Vector3(.85,-.5,.15))
+						_pose_limb_once(rig,"R UpperArm","R Forearm","R Hand",right_grip,Vector3(-.15,-.95,.15))
+						_pose_limb_once(rig,"L Thigh","L Calf","L Foot",Vector3(-.446,.317,-.681),Vector3(0.,.65,-.85))
+						_pose_limb_once(rig,"R Thigh","R Calf","R Foot",Vector3(-.264,.317,-.685),Vector3(0.,.65,-.85))
 					driver.animator.pause()
 	elif is_instance_valid(driver):
 		Retire.detach(driver);driver.queue_free();driver=null
@@ -177,7 +185,7 @@ func _decorate()->void:
 			var text:=Label3D.new();text.text=str(spec.label);text.font_size=52
 			text.pixel_size=.00144;text.outline_size=1;text.modulate=Color.WHITE
 			text.position=Vector3(side*.852,.801,.06)
-			if WORK_SCENES.has(role):text.position=Vector3(side*.769,1.052,.32) if role==&"clinic_transport" else Vector3(side*.837,.859,-.328)
+			if WORK_SCENES.has(role):text.position=Vector3(side*.769,1.052,.32) if role==&"clinic_transport" else Vector3(side*.754,1.22,.94)
 			if role==&"clinic_transport":text.modulate=Color("#153e39");text.pixel_size=.0021
 			text.rotation.y=side*PI*.5
 			text.visibility_range_end=27.;text.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF;body.add_child(text)
@@ -188,8 +196,8 @@ func _decorate()->void:
 	for side:float in [-1.,1.]:
 		var m:=MeshInstance3D.new();m.mesh=lens;m.position=Vector3(side*.66,.74,2.004)
 		if WORK_SCENES.has(role):
-			lens.size=Vector3(.135,.042,.011)
-			m.position=Vector3(side*.68,.749,2.074)
+			lens.size=Vector3(.090,.060,.008)
+			m.position=Vector3(side*.652,.484,1.875)
 			if role==&"clinic_transport":
 				lens.size=Vector3(.070,.060,.007)
 				m.position=Vector3(side*.681,.905,1.999)

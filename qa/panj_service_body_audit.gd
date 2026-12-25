@@ -32,28 +32,29 @@ func run()->void:
     for i in n.mesh.get_surface_count():
      var arr:=n.mesh.surface_get_arrays(i)
      var vertices:PackedVector3Array=arr[Mesh.ARRAY_VERTEX]
-     var colors:PackedColorArray=arr[Mesh.ARRAY_COLOR]
+     var colors:PackedColorArray=arr[Mesh.ARRAY_COLOR] if arr[Mesh.ARRAY_COLOR]!=null else PackedColorArray()
      var m:=n.mesh.surface_get_material(i) as StandardMaterial3D
-     var plain_glass:=kind=="clinic" and m!=null and m.resource_name.begins_with("Glass") and m.transparency!=BaseMaterial3D.TRANSPARENCY_DISABLED
-     test(colors.size()==vertices.size() or plain_glass,"color per vertex or clear dielectric")
+     var plain_glass:=m!=null and m.resource_name.begins_with("Glass") and m.transparency!=BaseMaterial3D.TRANSPARENCY_DISABLED
+     var atlas:=kind=="market" and lod=="near" and m!=null and m.albedo_texture is PortableCompressedTexture2D and m.normal_texture is PortableCompressedTexture2D and m.roughness_texture is PortableCompressedTexture2D
+     test(colors.size()==vertices.size() or plain_glass or (atlas and (arr[Mesh.ARRAY_TEX_UV] as PackedVector2Array).size()==vertices.size()),"artist UV atlas, source tint or clear dielectric")
      var indices:PackedInt32Array=arr[Mesh.ARRAY_INDEX]
      tri+=(indices.size() if indices.size() else vertices.size())/3
      draws+=1
-     test(m!=null and m.albedo_texture==null and (m.vertex_color_use_as_albedo or plain_glass),"no new texture")
+     test(m!=null and (atlas or (m.albedo_texture==null and (m.vertex_color_use_as_albedo or plain_glass))),"one shared mobile PBR atlas only on near IZH")
      if m and m.transparency!=BaseMaterial3D.TRANSPARENCY_DISABLED:glass+=1
    if lod=="near":
     test(glass==1 and draws<=(13 if kind=="clinic" else 6),"single transparent cab pass and bounded opaque detail")
     for lab in ["WheelFL","WheelFR","WheelRL","WheelRR"]:
      var wheel=body.find_child(lab,true,false)
      test(wheel and is_equal_approx(wheel.position.y,.306),"grounded tire "+lab)
-    test(tri<16000 if kind=="clinic" else tri<5000,"bounded near shell and four rolling wheels")
-   else:test(draws==1 and tri<(3200 if kind=="clinic" else 1600) and glass==0,"one opaque distant batch")
+    test(tri<16000,"bounded near shell and four rolling wheels")
+   else:test(draws==1 and tri<(3200 if kind=="clinic" else 2100) and glass==0,"one opaque distant batch")
    test(bb.position.y>-.01 and bb.position.y<.04,"tire sits on local contact")
    test(bb.size.x<1.85 and bb.size.z<4.25 and bb.end.y<2.041,"swept envelope bounds")
    print("VAN_BODY ",kind," ",lod," draws=",draws," tris=",tri," bounds=",bb)
    lod_sizes.append([tri,bb.end.y]);body.free()
   test(lod_sizes.size()==2 and lod_sizes[1][0]>=lod_sizes[0][0]*1.45,"distance budget")
   totals[kind]=lod_sizes
- test(bytes<410000,"detailed externally sourced clinic plus retained market below 410 kB total")
+ test(bytes<2560000,"both artist vans incl folded close PBR textures below 2.56 MB on disk")
  test(totals.clinic[1][1]>totals.market[1][1]+.1,"two distinct roof heights")
  print("VAN_NATIVE ",good,"/",good+bad," bytes=",bytes);quit(1 if bad else 0)

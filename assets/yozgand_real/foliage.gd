@@ -403,6 +403,7 @@ func _sprig(center:Vector3,width:float,height:float,rad:float,tilt:float,k:int,c
 	for j in 4:
 		_v.append(p[j]);_n.append(n);_c.append(col);_uv.append(uv[j]);_detail_uv.append(Vector2(1.,2.+float(posmod(int(floor(absf(rad)*2.3)),2)) if k==2 else 0.))
 func _tree(k:int,far:bool)->ArrayMesh:
+	_ensure_legacy_materials()
 	_ix.clear();_v.clear();_n.clear();_c.clear();_uv.clear();_detail_uv.clear()
 	var rng:=RandomNumberGenerator.new();rng.seed=88156+712*k
 	var bark:=MAT[k] as Color
@@ -521,11 +522,13 @@ func _impostor(k:int)->ArrayMesh:
 	# abstract silhouette or a mismatched distant species.
 	return ART.distant(k)
 
-func _make_meshes()->void:
-	if not _near.is_empty():return
+# Retained for matched historical QA captures. None of these materials or their
+# photo atlases need to load when the active world uses only the artist meshes.
+func _ensure_legacy_materials()->void:
+	if _mat!=null:return
 	_mat=StandardMaterial3D.new();_mat.vertex_color_use_as_albedo=true;_mat.vertex_color_is_srgb=true;_mat.roughness=.96
 	_leaf_material=_mat.duplicate() as StandardMaterial3D
-	_leaf_material.albedo_texture=preload("res://assets/yozgand_real/yozgand_leafatlas.png")
+	_leaf_material.albedo_texture=load("res://assets/yozgand_real/yozgand_leafatlas.png")
 	_leaf_material.cull_mode=BaseMaterial3D.CULL_DISABLED
 	_leaf_material.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
 	_leaf_material.alpha_scissor_threshold=.27
@@ -533,13 +536,15 @@ func _make_meshes()->void:
 	_leaf_material.alpha_antialiasing_edge=.17
 	_leaf_material.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	_near_tree_material=ShaderMaterial.new()
-	_near_tree_material.shader=preload("res://assets/yozgand_real/near_tree_finish.gdshader")
+	_near_tree_material.shader=load("res://assets/yozgand_real/near_tree_finish.gdshader")
 	_near_tree_material.set_shader_parameter("leaf_atlas",_leaf_material.albedo_texture)
-	_near_tree_material.set_shader_parameter("orchard_photo_sprays",preload("res://assets/yozgand_real/orchard_photo_sprays.png"))
-	_near_tree_material.set_shader_parameter("bark_photo_strip",preload("res://assets/yozgand_real/bark_photo_strip.webp"))
+	_near_tree_material.set_shader_parameter("orchard_photo_sprays",load("res://assets/yozgand_real/orchard_photo_sprays.png"))
+	_near_tree_material.set_shader_parameter("bark_photo_strip",load("res://assets/yozgand_real/bark_photo_strip.webp"))
 	_near_herb_material=ShaderMaterial.new()
-	_near_herb_material.shader=preload("res://assets/yozgand_real/verge_understory.gdshader")
+	_near_herb_material.shader=load("res://assets/yozgand_real/verge_understory.gdshader")
 	_near_herb_material.set_shader_parameter("preserve_verge_distance_fade",false)
+func _make_meshes()->void:
+	if not _near.is_empty():return
 	# High physical tree artwork is selected per actual nearby stem. Every
 	# broadleaf cell always retains the same-source low draw medium / far.
 	# Grass and flowering shrubs are batched photo-textured artist geometry.

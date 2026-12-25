@@ -58,7 +58,7 @@ func gap(car:Node3D,shell:Node3D,points:PackedVector3Array)->float:
 
 func run()->void:
 	var body:=Node3D.new();root.add_child(body)
-	var skin:=FleetSkin.new();var role:=&"clinic_transport"
+	var skin:=FleetSkin.new();var role:=&"market_supply" if "--market" in OS.get_cmdline_user_args() else &"clinic_transport"
 	assert(skin.mount(body,RefCounted.new(),role,TT.RUNS[role]));assert(skin.set_detail(true))
 	for i in 4:await process_frame
 	var points:=vertices(body,skin.driver.body);var bb:=AABB(points[0],Vector3.ZERO)
@@ -70,14 +70,14 @@ func run()->void:
 		var k:=Vector2i(floori(pt.x/.025),floori(pt.z/.025));if not bins.has(k) or pt.y>bins[k].y:bins[k]=pt
 	crest=PackedVector3Array(bins.values())
 	var vertical:=gap(body,skin.shell,crest)
-	print("CLINIC RIG ",points.size()," vertices swept AABB ",bb," min roof clearance ",vertical)
-	var safe:=points.size()>500 and bb.position.x>-.719 and bb.end.y<1.89 and bb.position.y>.775 and bb.position.z> -1.99 and vertical>.012
+	print("SERVICE RIG ",role," ",points.size()," vertices swept AABB ",bb," min roof clearance ",vertical)
+	var safe:=points.size()>500 and bb.position.x>-.719 and bb.end.y<1.89 and bb.position.y>(.775 if role==&"clinic_transport" else .17) and bb.position.z>(-1.99 if role==&"clinic_transport" else -1.09) and vertical>.012
 	# Entire visible rig stays inside the measured cab envelope before vehicle motion.
 	body.rotation=Vector3(.23,.6,PI);body.position=Vector3(112,8,-54)
 	await process_frame
 	var rotated:=vertices(body,skin.driver.body);var d:=0.
 	for i in points.size():d=maxf(d,points[i].distance_to(rotated[i]))
-	print("CLINIC RIG chassis roll local drift ",d)
+	print("SERVICE RIG ",role," chassis roll local drift ",d)
 	safe=safe and d<.002
 	body.free()
 	quit(0 if safe else 1)

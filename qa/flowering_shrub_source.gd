@@ -12,6 +12,7 @@ func ck(ok:bool,note:String)->void:
 func _initialize()->void:run.call_deferred()
 func run()->void:
  var b:=BANK.new();b._make_meshes()
+ ck(b._mat==null and b._leaf_material==null and b._near_tree_material==null and b._near_herb_material==null,"active bank does not allocate any legacy materials")
  ck(b._near[4]==SHRUB,"active species bank uses the imported real flowering shrub")
  ck(SHRUB.get_surface_count()==1 and SHRUB.surface_get_array_index_len(0)==2874*3,"one instanced surface / authored triangle budget")
  var a=SHRUB.surface_get_arrays(0);var p:PackedVector3Array=a[Mesh.ARRAY_VERTEX];var u:PackedVector2Array=a[Mesh.ARRAY_TEX_UV];var k:PackedVector2Array=a[Mesh.ARRAY_TEX_UV2];var index:PackedInt32Array=a[Mesh.ARRAY_INDEX]
