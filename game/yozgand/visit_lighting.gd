@@ -30,6 +30,15 @@ const SKY_RANGES := [&"sun_strength",&"cloud_strength"]
 # 17:00 art direction: a low western key, not real-time ephemeris or device time.
 const FIXED_MINUTE := 17*60
 const FIXED_SUN_DEGREES := Vector3(-24.,-82.,0.)
+# Display transform for the fixed late-afternoon scene. A linear output clips
+# specular roof, wet asphalt and vehicle highlights. The built-in Mobile /
+# Compatibility Reinhard rolloff retains near-white distinctions without a
+# screen-copy/LUT, extra render pass, altered material, or auto-exposure loop.
+# Exposure 1.13 and white 2.0 were calibrated against the authored street,
+# school, house, hospital and textured player samples at native scale: lower
+# near-white clipping while retaining midtones and shaded readable features.
+const FIXED_TONEMAP_EXPOSURE := 1.13
+const FIXED_TONEMAP_WHITE := 2.0
 var _fixed_afternoon := false
 var _fixed_sky: Sky
 var _fixed_shadow_distance := 0.
@@ -150,6 +159,14 @@ func _apply_fixed_afternoon() -> void:
 	_env.ambient_light_color = Color("#c0cedb")
 	_env.ambient_light_sky_contribution = .43
 	_env.ambient_light_energy = .64
+	# Set only on the fixed art path and repair on resume. Dynamic weather,
+	# every material's BRDF, physical sun and existing shadow budget stay intact.
+	if _env.tonemap_mode != Environment.TONE_MAPPER_REINHARDT:
+		_env.tonemap_mode = Environment.TONE_MAPPER_REINHARDT
+	if not is_equal_approx(_env.tonemap_exposure,FIXED_TONEMAP_EXPOSURE):
+		_env.tonemap_exposure = FIXED_TONEMAP_EXPOSURE
+	if not is_equal_approx(_env.tonemap_white,FIXED_TONEMAP_WHITE):
+		_env.tonemap_white = FIXED_TONEMAP_WHITE
 	var direct := _sun.global_basis.z.normalized()
 	if material.get_shader_parameter(&"sun_position") != direct:
 		material.set_shader_parameter(&"sun_position",direct)
