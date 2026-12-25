@@ -10,6 +10,18 @@ ENTRY = "game/yozgand/district_main.tscn"
 TEXT = {".gd", ".gdshader", ".gdshaderinc", ".tscn", ".tres"}
 REFERENCES = re.compile(r'["\']res://([^"\'\r\n]+)["\']')
 RELATIVE = re.compile(r'\b(?:preload|load)\(["\']([^"\'\r\n]+)["\']\)')
+# Native binary scenes and materials are not traversed by the text walker.
+# Keep these explicitly selected even after refresh; fail if the original
+# licensed avatars have not been hydrated instead of making a partial APK.
+REQUIRED_BINARY_AND_CHARACTER = (
+    "assets/traffic_fleet/niva_artist_base.res",
+    "assets/traffic_fleet/niva_artist_normal.res",
+    "assets/traffic_fleet/niva_artist_orm.res",
+    "assets/traffic_fleet/w202_optics.res",
+    "assets/characters/player.glb",
+    "assets/characters/player_arms.glb",
+    "assets/characters/kamol.glb",
+)
 # These are streamed by service type, not hard-referenced by the PackedScene.
 DYNAMIC = (
     # These six previously archived indigenous house layouts are looked up
@@ -38,8 +50,7 @@ DYNAMIC = (
     "assets/shoulder_stones/*.res", "assets/shoulder_stones/*.tres",
     "assets/shoulder_stones/*.jpg",
     "assets/audio/bird_recorded.ogg", "assets/audio/bird_recorded_1.ogg", "assets/audio/step_water_recorded.res",
-    "assets/phone/wallpaper.svg", "assets/characters/player.glb",
-    "assets/characters/player_arms.glb", "assets/characters/kamol.glb",
+    "assets/phone/wallpaper.svg",
     "game/people/*.gd", "game/people/*.gdshader", "game/people/*.json", "game/people/rigs/*.scn",
     "game/people/rigs/*.res", "game/people/voices/*.res",
     "game/yozgand/*.gd", "game/yozgand/*.gdshader",
@@ -65,7 +76,12 @@ def manifest(path):
     return json.loads((ROOT / path).read_text())
 
 def main(check_only=False):
-    files={ENTRY}
+    missing = [path for path in REQUIRED_BINARY_AND_CHARACTER
+               if not (ROOT / path).is_file()]
+    if missing:
+        raise SystemExit("Required district binary/character assets missing; "
+                         "hydrate originals before refreshing export: " + ", ".join(missing))
+    files = {ENTRY, *REQUIRED_BINARY_AND_CHARACTER}
     addresses={row["address"] for row in manifest("world/yozgand/family_sites.json")["placements"]}
     files.update(row["scene"].removeprefix("res://") for row in
                  manifest("world/yozgand/family_catalog.json")["households"] if row["address"] in addresses)
@@ -100,7 +116,18 @@ def main(check_only=False):
     if "assets/yozgand_real/field_swale.gd" not in files:
         raise SystemExit("Required authored field-drain dependency missing from closure")
     if check_only:
-        if cfg.read_text() != source:
+        # Explicit resources may have been appended for binary scenes. Their
+        # order is immaterial to Godot; validate exact membership and reject
+        # duplicates/malformed selections instead of rewriting a valid preset.
+        listing = re.findall(r"^export_files=PackedStringArray\((.*)\)$",
+                             cfg.read_text(), re.MULTILINE)
+        try:
+            selected = json.loads("[" + listing[0] + "]") if len(listing) == 1 else []
+        except (ValueError, TypeError):
+            selected = []
+        if (not all(isinstance(path, str) for path in selected)
+                or len(selected) != len(set(selected))
+                or set(selected) != {"res://" + path for path in files}):
             raise SystemExit("Stale Android export list; hydrate the game assets, then run tools/refresh_district_export.py")
     else:
         cfg.write_text(source)
