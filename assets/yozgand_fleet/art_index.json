@@ -6,17 +6,17 @@
           "codec": "zstd",
           "file": "astra_lod2.orom",
           "offset": 0,
-          "packed": 341682,
-          "sha256": "ff1259382111d113de0eef531fb97ff651ab5e9711c59bb0c80833fe0457e962",
+          "packed": 366317,
+          "sha256": "b7eaae9ac414761d2f78db880fe1575f8e92e823682e8238b9a348506c53bc65",
           "size": 760944
         },
         "premium_near": {
           "codec": "zstd",
           "file": "astra_lod1.orom",
           "offset": 0,
-          "packed": 1119440,
-          "sha256": "b4fdd40fc6ba9e073fad9d2336fd1640e54a022477100a5b5c4a75730b05c235",
-          "size": 3217496
+          "packed": 1609158,
+          "sha256": "be1da25fcfbc19ea2b4a8d174614a6a8846d1374dd2d950037393862eba6ca90",
+          "size": 3748224
         }
       },
       "radius": 0.301,

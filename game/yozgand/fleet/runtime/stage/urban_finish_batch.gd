@@ -6,8 +6,8 @@ extends RefCounted
 # The approved constants/material/rig audit applies only to these verified authored GLBs.
 # On asset reauthoring the original renderer is used until the new car is revalidated.
 const VERIFIED = {
- "b4fdd40fc6ba9e073fad9d2336fd1640e54a022477100a5b5c4a75730b05c235":true,
- "ff1259382111d113de0eef531fb97ff651ab5e9711c59bb0c80833fe0457e962":true,
+ "be1da25fcfbc19ea2b4a8d174614a6a8846d1374dd2d950037393862eba6ca90":true,
+ "b7eaae9ac414761d2f78db880fe1575f8e92e823682e8238b9a348506c53bc65":true,
  "685e69c61de6c422607a79db6fab29a5e963dc7e54fa25d3178296e717f676e4":true,
  "8e186f4114055ac77d066025fddd71c742dd04e443cb3dd77ef944f66188f665":true,
 }

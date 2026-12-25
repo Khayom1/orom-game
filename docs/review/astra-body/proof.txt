@@ -1,0 +1,15 @@
+ASTRA_RUNTIME {"car":"opel_astra_g","device":"llvmpipe (LLVM 19.1.7, 256 bits)","draws":61,"scale":1.0,"tier":"near","triangles":88108,"version":"before"}
+ASTRA_RUNTIME {"car":"opel_astra_g","device":"llvmpipe (LLVM 19.1.7, 256 bits)","draws":4,"scale":1.0,"tier":"far","triangles":14498,"version":"before"}
+ASTRA_RUNTIME {"car":"opel_astra_g","device":"llvmpipe (LLVM 19.1.7, 256 bits)","draws":61,"scale":1.0,"tier":"near","triangles":124980,"version":"after"}
+ASTRA_RUNTIME {"car":"opel_astra_g","device":"llvmpipe (LLVM 19.1.7, 256 bits)","draws":4,"scale":1.0,"tier":"far","triangles":14498,"version":"after"}
+BODY_SWEEP base1.glb 286 0 []
+BODY_SWEEP new1.glb 286 0 []
+ASTRA_BODY_TRIS 88108 -> 124980 far=14498
+ASTRA_SHELL_REFIT 42/42
+RIGID36 opel_astra_g premium_near nodes=15 reduced_surfaces=76 checked_corners=167883 position_err_m=0.0 normal_delta=0.00012320930546 render_AABB_exact=true; decoded_box_err_m=0.00000999867916 check_ms=126
+RIGID36 opel_astra_g premium_far nodes=1 reduced_surfaces=4 checked_corners=32091 position_err_m=0.0 normal_delta=0.00012782422709 render_AABB_exact=true; decoded_box_err_m=0.0 check_ms=85
+RIGID36 toyota_corolla_s_2012 premium_near nodes=6 reduced_surfaces=69 checked_corners=125454 position_err_m=0.0 normal_delta=0.00012646609684 render_AABB_exact=true; decoded_box_err_m=0.0 check_ms=187
+RIGID36 toyota_corolla_s_2012 premium_far nodes=5 reduced_surfaces=44 checked_corners=22038 position_err_m=0.0 normal_delta=0.00011513580102 render_AABB_exact=true; decoded_box_err_m=0.0 check_ms=75
+RIGID36 failures=0
+ASTRA_SAMPLER repeat=true filter=5 normal=(96.0, 256.0) mipmap=true
+ASTRA_MASTER_TREAD 36/36 corners=12180 max_delta_m=0.00001262678506
