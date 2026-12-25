@@ -1,0 +1,101 @@
+{
+  "candidate_distance_evals_same_focus": 0,
+  "candidate_hits": 15372,
+  "checks": 777,
+  "detail": [
+    {
+      "cells": 38,
+      "focus": "(-0.581, 0.103609, -21.133)",
+      "median_cached_us": 448,
+      "median_old_us": 5180,
+      "near": 0
+    },
+    {
+      "cells": 106,
+      "focus": "(-0.581, 0.103609, -21.133)",
+      "median_cached_us": 396,
+      "median_old_us": 12704,
+      "near": 0
+    },
+    {
+      "cells": 38,
+      "focus": "(-200.148, 1.197969, 502.822)",
+      "median_cached_us": 747,
+      "median_old_us": 4792,
+      "near": 0
+    },
+    {
+      "cells": 106,
+      "focus": "(-200.148, 1.197969, 502.822)",
+      "median_cached_us": 430,
+      "median_old_us": 13389,
+      "near": 0
+    },
+    {
+      "cells": 38,
+      "focus": "(-124.9101, 2.286317, 828.3893)",
+      "median_cached_us": 385,
+      "median_old_us": 5647,
+      "near": 0
+    },
+    {
+      "cells": 106,
+      "focus": "(-124.9101, 2.286317, 828.3893)",
+      "median_cached_us": 4002,
+      "median_old_us": 19757,
+      "near": 7
+    },
+    {
+      "cells": 38,
+      "focus": "(536.0284, 2.990001, 2468.119)",
+      "median_cached_us": 630,
+      "median_old_us": 180244,
+      "near": 0
+    },
+    {
+      "cells": 106,
+      "focus": "(536.0284, 2.990001, 2468.119)",
+      "median_cached_us": 73033,
+      "median_old_us": 117321,
+      "near": 20
+    },
+    {
+      "cells": 38,
+      "focus": "(1666.675, 8.821243, 4380.119)",
+      "median_cached_us": 109374,
+      "median_old_us": 214868,
+      "near": 11
+    },
+    {
+      "cells": 106,
+      "focus": "(1666.675, 8.821243, 4380.119)",
+      "median_cached_us": 15366,
+      "median_old_us": 38626,
+      "near": 11
+    },
+    {
+      "cells": 38,
+      "focus": "(2840.453, 13.62645, 5530.285)",
+      "median_cached_us": 430,
+      "median_old_us": 12133,
+      "near": 0
+    },
+    {
+      "cells": 106,
+      "focus": "(2840.453, 13.62645, 5530.285)",
+      "median_cached_us": 1231,
+      "median_old_us": 37909,
+      "near": 0
+    }
+  ],
+  "failures": 0,
+  "legacy_distance_evals_for_compared_plans": 1106784,
+  "locations": 6,
+  "sum_alternating_median_candidate_us": 206472,
+  "sum_alternating_median_original_us": 662570,
+  "total_candidate_distance_evals_including_movement": 864,
+  "base_commit": "c0e6de5a55463ce8165b0e4dc33469d984a9fa7c",
+  "base_tree": "9dd54c97fb108ef563547611a02d939a4e85d043",
+  "native_test_renderer": "Godot 4.6.3 DummyRenderer; actual mapped world and physics, not hardware frame timing",
+  "claim_limit": "Only measured camera-plan workload; no Android FPS, thermal or whole-world frame-time claim"
+}

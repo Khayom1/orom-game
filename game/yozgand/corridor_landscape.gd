@@ -32,6 +32,15 @@ var _ground_material:ShaderMaterial
 var _surface:SurfaceTool
 var _coverage:Array=[]
 var _cells:Array=[]
+# Camera-only updates may replan detail ten times per second while the
+# actual player focus stays fixed. Distance eligibility belongs to the
+# focus, not the yaw. Cache only the ordered near candidate records, never
+# scene nodes or alternate geometry. Coarse and near plans share it.
+var _near_focus:=Vector2.INF
+var _near_candidates:Array=[]
+var _candidate_rebuilds:=0
+var _candidate_distance_checks:=0
+var _candidate_hits:=0
 var _random:=RandomNumberGenerator.new()
 var _view:Vector4=Vector4.ZERO
 var _view_clock:=0.0
@@ -56,6 +65,8 @@ var _instance_cache_hits := 0
 func setup(corridor:Node3D, additional_recipe:Dictionary={}, shared_lod_source:Node3D=null)->void:
 	_route=corridor
 	_instance_payloads.clear()
+	_near_focus=Vector2.INF;_near_candidates.clear()
+	_candidate_rebuilds=0;_candidate_distance_checks=0;_candidate_hits=0
 	_instance_height_queries = 0
 	_instance_cache_hits = 0
 	set_process(false)
@@ -177,6 +188,22 @@ func _safely_behind(center:Vector2,gap:float,view:Vector4)->bool:
 	var tolerance:=minf(PI,direction_and_angle.length()+bound_angle)
 	return direction_and_angle.normalized().dot(delta/distance)<cos(tolerance)
 
+func _near_records(work:Vector2)->Array:
+	if _near_focus==work:
+		_candidate_hits+=1
+		return _near_candidates
+	_near_focus=work
+	_near_candidates=[]
+	_candidate_rebuilds+=1
+	_candidate_distance_checks+=_cells.size()
+	# Keep the original insertion order, exact distance computation and
+	# strict <420m comparison, including the existing stable/tied requests.
+	for key:Vector2i in _cells:
+		var center:=_center(key)
+		var gap:=center.distance_to(work)
+		if gap<420.0:_near_candidates.append([gap,key,center])
+	return _near_candidates
+
 func _refresh_coarse(work:Vector2)->void:
 	for key:Vector2i in active.keys():
 		var live:Array=active[key]
@@ -188,9 +215,9 @@ func _refresh_coarse(work:Vector2)->void:
 				_remove(live[typ]);live[typ]=null
 		if live.count(null)==5:active.erase(key)
 	var need:Array=[]
-	for key:Vector2i in _cells:
-		var gap:=_center(key).distance_to(work)
-		if gap<420.0 and (not spots[key][0].is_empty() or not spots[key][1].is_empty()):need.append([gap,key])
+	for row:Array in _near_records(work):
+		var key:Vector2i=row[1]
+		if not spots[key][0].is_empty() or not spots[key][1].is_empty():need.append([row[0],key])
 	need.sort_custom(_closer)
 	for option:Array in need:
 		var key:Vector2i=option[1]
@@ -206,9 +233,11 @@ func _plan(view:Vector4)->void:
 	var work:=Vector2(_last.x,_last.z)
 	var next:Dictionary={}
 	var asked:Array=[]
-	for key:Vector2i in _cells:
-		var gap:=_center(key).distance_to(work)
-		if gap>=420. or _safely_behind(_center(key),gap,view):continue
+	for row:Array in _near_records(work):
+		var gap:float=row[0]
+		var key:Vector2i=row[1]
+		var center:Vector2=row[2]
+		if _safely_behind(center,gap,view):continue
 		for kind in 5:
 			if spots[key][kind].is_empty():continue
 			if kind<2:
