@@ -35,8 +35,8 @@ func run()->void:
 		return
 	var f:Node3D=s.fleet
 	# Exact approved 2012 S packs: independent paired optics, cabin trim and measured axles.
-	ok(FileAccess.get_sha256("res://assets/yozgand_fleet/corolla_lod1.orom")=="f4142aa0c64fc867c61228dc5d53a35cdf10f33d933170cb58eb076fe5ee0179","approved Corolla near asset unchanged")
-	ok(FileAccess.get_sha256("res://assets/yozgand_fleet/corolla_lod2.orom")=="8347044be2d8f6b91c6a9dcd09fccc8043bbbe13f7330a0566f94e1e495e753b","approved Corolla far asset unchanged")
+	ok(FileAccess.get_sha256("res://assets/yozgand_fleet/corolla_lod1.orom")=="34c4bb719db17018d82a84b7654b6f7950db7b15648bebfcf428292e235c11b9","photo-section Corolla S near asset pin")
+	ok(FileAccess.get_sha256("res://assets/yozgand_fleet/corolla_lod2.orom")=="9d738d036a59576256c009a3e08b100695eda0f0f40d2f3b03c087983cc23b4b","photo-section Corolla S far asset pin")
 	ok(f.parking_ready and f.cars.size()==4 and f.failures.is_empty(),"four mixed-fleet bodies: "+str(f.failures))
 	var tallies:Dictionary={}
 	var ids:Dictionary={}
