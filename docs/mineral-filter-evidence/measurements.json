@@ -1,0 +1,52 @@
+{
+  "base_head": "2cac727220cb8f18a29728fa70072e355657a36e",
+  "base_blobs": {
+    "exterior.gdshader": "6a9be2ca774ce65d11ac450fee49b69722025fce",
+    "native_house_plaster.gdshader": "894ab0d4fadd33ccdba5ae56483389e0294d2633",
+    "lime_plaster.webp.import": "5774e780adab2750c16768f23e53dfdd154861eb"
+  },
+  "native_test": [
+    "MINERAL_DATA_TEST 30/30 dims (512, 512) mipLevels 9 bytes 1398100"
+  ],
+  "actual_district_lines": [
+    "MINERAL_MARK panj version=0 camera=(2797.066, 14.49489, 5536.131) focus=(2784.18, 12.71893, 5537.81) visible=149/118689 shadow=0/50370",
+    "MINERAL_MARK panj version=1 camera=(2797.066, 14.49489, 5536.131) focus=(2784.18, 12.71893, 5537.81) visible=149/118689 shadow=0/50370",
+    "MINERAL_MARK yozgand version=0 camera=(8.628859, 2.360485, 213.743) focus=(-4.95, 0.824743, 215.62) visible=262/177884 shadow=0/68089",
+    "MINERAL_MARK yozgand version=1 camera=(8.628859, 2.360485, 213.743) focus=(-4.95, 0.824743, 215.62) visible=262/177884 shadow=0/68089"
+  ],
+  "fixture_lines": [
+    "SOURCE_DOOR_CAPTURE /workspace/scratch/f2ca83c81572/mineral27-proof/finalfixture/material-fixture-1-0.png saved=0 resolution=(1280, 720) scale=1.0 calls=11 triangles=2377",
+    "SOURCE_DOOR_CAPTURE /workspace/scratch/f2ca83c81572/mineral27-proof/finalfixture/material-fixture-1-1.png saved=0 resolution=(1280, 720) scale=1.0 calls=11 triangles=2377",
+    "SOURCE_DOOR_CAPTURE /workspace/scratch/f2ca83c81572/mineral27-proof/finalfixture/material-fixture-2-0.png saved=0 resolution=(1280, 720) scale=1.0 calls=11 triangles=2377",
+    "SOURCE_DOOR_CAPTURE /workspace/scratch/f2ca83c81572/mineral27-proof/finalfixture/material-fixture-2-1.png saved=0 resolution=(1280, 720) scale=1.0 calls=11 triangles=2377"
+  ],
+  "delta": {
+    "Actual Panj envelope, isolated close": {
+      "changed_gt8_rgb_pct": 5.645,
+      "mean_absmax_rgb_difference": 1.449
+    },
+    "Same envelope, isolated middle": {
+      "changed_gt8_rgb_pct": 0.94,
+      "mean_absmax_rgb_difference": 0.241
+    },
+    "Panj real district": {
+      "changed_gt8_rgb_pct": 4.114,
+      "mean_absmax_rgb_difference": 1.045
+    },
+    "Yozgand real district": {
+      "changed_gt8_rgb_pct": 6.397,
+      "mean_absmax_rgb_difference": 1.448
+    }
+  },
+  "raw_render_sha256": {
+    "finalviews/yozgand-0.png": "9492c559fe45226e8ba1c3167581912f6887c9aa54909dd170cf8f464ceb71c9",
+    "finalviews/panj-1.png": "956a332061185a7f484e299d4918a82ba2b219bb69d91d7aaf4b369a8e13fba0",
+    "finalviews/panj-0.png": "6ba6e2772f0669088f683df9a7747f830f6a5532e2bb3487eb8c4c86ac8b9beb",
+    "finalviews/yozgand-1.png": "3c55511f2127df25257e66791d50ac549f3456b8e80b6f4eae9a5c7ccda334a0",
+    "finalfixture/material-fixture-2-0.png": "65db8430f3f215079157f4df22e7393638a863a3cb6fa197a568dfa9847e25fa",
+    "finalfixture/material-fixture-1-0.png": "4bc6438014836a8c1af0f600d79c5be79b91376dff8cdca863e0e7807be1572b",
+    "finalfixture/material-fixture-2-1.png": "17418d2ceb7d0dae1c6244483a79902926c9935edec9179c25ea1a2b06727f74",
+    "finalfixture/material-fixture-1-1.png": "a014d1282eee54c36a832e71922e2abd3dee78f9c9ea9bf64fac47683cc6eec9"
+  },
+  "scope": "Only shader materials and import settings; source texture and existing mesh/physics/footprints unchanged. Native Godot 4.6.3 software Compatibility, not A35 measurement. No global house completion claim."
+}

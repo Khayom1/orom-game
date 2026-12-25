@@ -5,6 +5,8 @@ uniform sampler2D sash_color_rough : hint_default_white,filter_linear_mipmap_ani
 uniform sampler2D sash_normal_ao_metal : hint_default_white,filter_linear_mipmap_anisotropic,repeat_disable;
 // Bound only by the actual district shell kit (including West/Panj streamed copies).
 uniform bool fitted_roof_skin = false;
+// Default finished pass; switch only for matched independent review.
+uniform bool architecture_filter_v2 = true;
 uniform sampler2D roof_sheet : hint_default_white,filter_linear_mipmap_anisotropic,repeat_enable;
 uniform sampler2D gable_board : hint_default_white,filter_linear_mipmap_anisotropic,repeat_enable;
 uniform sampler2D plaster_study : hint_default_white,filter_linear_mipmap_anisotropic,repeat_enable;
@@ -238,18 +240,25 @@ void fragment(){
 		vec3 n_world=mat3(INV_VIEW_MATRIX)*NORMAL;
 		vec2 face_m=vec2(abs(n_world.x)>.707 ? world_m.z : world_m.x,world_m.y);
 		vec2 uv_photo=face_m/1.38;
+		if(architecture_filter_v2){
+			// Metric distance along the actual facade, including diagonal footprints.
+			// A true horizontally level tangent avoids stretching the photographic grains.
+			vec2 tangent=normalize(vec2(n_world.z,-n_world.x)+vec2(1e-10));
+			uv_photo=vec2(dot(world_m.xz,tangent),world_m.y)/1.38;
+		}
 		vec4 coat_a=texture(plaster_study,uv_photo);
 		vec4 coat_b=texture(plaster_study,uv_photo+vec2(.431,.679));
 		vec4 plaster=mix(coat_a,coat_b,smoothstep(.25,.68,broad.b));
 		float readable=1.-smoothstep(.020,.164,length(fwidth(uv_photo)));
 		float exposure=mix(.62,.90,max(damp,eave));
-		float wear=(plaster.r-.50)*(.42+.20*exposure)*readable;
+		float wear=(plaster.r-.50)*(architecture_filter_v2 ? (.30+.16*exposure) : (.42+.20*exposure))*readable;
 		float scar=smoothstep(.60,.82,skim.g)*(1.-smoothstep(.14,.72,abs(UV.y-.57)));
 		c=mix(c,vec3(.42,.355,.272),scar*(1.-plaster.a)*.22*readable);
 		v+=wear;
 		AO=mix(1.,max(plaster.a,.64),readable*.60);
 		AO_LIGHT_AFFECT=.21;
-		NORMAL=layered_normal(VERTEX,NORMAL,uv_photo,plaster.gb*2.-1.,readable*(panj_surface_finish?.76:.58));
+		vec2 coat_slope=(plaster.gb*2.-1.)*readable*(panj_surface_finish?.76:.58);
+		if(!architecture_filter_v2)NORMAL=layered_normal(VERTEX,NORMAL,uv_photo,plaster.gb*2.-1.,readable*(panj_surface_finish?.76:.58));
 		if(panj_architecture_pbr){
 			// Fine-scale worn lime and exposed aggregates. Existing packed texture,
 			// one additional sample reused across pigment, roughness and local normal.
@@ -259,7 +268,8 @@ void fragment(){
 			float chips=smoothstep(.60,.79,skim.g)*(1.-plaster.a)*damp;
 			v+=micro*(fine.r-.50)*.105-chips*.067*readable;
 			AO*=mix(1.,max(fine.a,.73),micro*.22);
-			NORMAL=layered_normal(VERTEX,NORMAL,fine_uv,fine.gb*2.-1.,micro*.26);
+			if(architecture_filter_v2)coat_slope+=(fine.gb*2.-1.)*micro*.26;
+			else NORMAL=layered_normal(VERTEX,NORMAL,fine_uv,fine.gb*2.-1.,micro*.26);
 			ROUGHNESS=clamp(ROUGHNESS+(plaster.r-.5)*.08*readable-damp*.055,.72,.99);
 			SPECULAR=.28;
 			if(panj_surface_finish){
@@ -280,6 +290,16 @@ void fragment(){
 				SPECULAR=mix(.22,.30,micro*(1.-damp));
 			}
 		}
+		if(architecture_filter_v2){
+			// Both layers have the same metric axes. Perturb the geometric normal
+			// once rather than recomputing a tangent frame on a perturbed normal.
+			NORMAL=layered_normal(VERTEX,NORMAL,uv_photo,coat_slope,.92);
+			ROUGHNESS=clamp(ROUGHNESS+.035*(.66-plaster.a)*readable,.78,.98);
+			// Distinguish pale reflective lime from the darker, damp plinth.
+			c=mix(c,c*vec3(1.045,1.035,1.015),1.-damp);
+			v+=.034*(1.-damp);
+		}
+
 	}else if(tag>2.5 && tag<3.5){
 		// Dusty plinth and courtyard masonry: irregular offsets and recessed mortar,
 		// with derivative coverage to prevent fizzy distant courses.
@@ -304,6 +324,13 @@ void fragment(){
 			c*=.84+.26*stone;
 		}
 		vec3 mat=texture(surface_relief,UV*.84+vec2(stone*.32)).rgb;
+		vec4 mineral=vec4(.5,.5,.5,1.);
+		vec2 mineral_uv=UV/0.72;
+		if(architecture_filter_v2){
+			mineral=texture(plaster_study,mineral_uv+vec2(stone*.32));
+			// Preserve the existing mortar geometry and filtered course boundaries.
+			// The photographic detail belongs to the mineral micro-surface only.
+		}
 		c*=.963+.068*(stone-.47)+.094*(mat.g-.47)+.073*(mat.r-.5);
 		c=mix(c,c*.75+vec3(.018,.018,.018),mortar*mix(.46,1.,nearf));
 		v=1.+.045*sig(abs(edge.y-.039),.008,f)*nearf;
@@ -313,7 +340,14 @@ void fragment(){
 			vec2 turn=step(edge.xy,edge.yx)*sign(fract(cell)-.5);
 			float readable=1.-smoothstep(.06,.30,fp);
 			vec2 slope=turn*(1.-smoothstep(.015,.071,d))*readable;
-			NORMAL=layered_normal(VERTEX,NORMAL,UV,slope,.34);
+			if(architecture_filter_v2){
+				// Measured lime/mineral relief is solely a fine grain; the existing
+				// large bevel remains the stone shape and mortar edge.
+				float micro=1.-smoothstep(.035,.22,length(fwidth(mineral_uv)));
+				slope=slope*.34+(mineral.gb*2.-1.)*.26*micro*(1.-mortar*.64);
+				NORMAL=layered_normal(VERTEX,NORMAL,UV,slope,1.);
+				c*=1.+(mineral.r-.5)*.26*micro;
+			}else NORMAL=layered_normal(VERTEX,NORMAL,UV,slope,.34);
 			AO=mix(1.,.70,mortar*readable);
 			c*=1.-.092*mortar*readable;
 			ROUGHNESS=mix(.83,.99,mortar);
@@ -581,8 +615,22 @@ void fragment(){
 		// catch the real key light; not painted-on black seams or a new normal map.
 		vec2 axis=step(edge.xy,edge.yx)*sign(fract(q)-.5);
 		vec2 bevel=axis*(1.-smoothstep(.002,.017,seam))*resolved;
-		NORMAL=layered_normal(VERTEX,NORMAL,m,bevel,.24);
-		ROUGHNESS=.95;SPECULAR=.21;
+		if(architecture_filter_v2){
+			// Existing painted brick units keep their dimensional course and
+			// measured joint width. The shared real mineral study supplies
+			// photographic fine texture only; not claimed as a specific brick scan.
+			vec2 mineral_uv=m/.66;
+			vec4 mineral=texture(plaster_study,mineral_uv);
+			float micro=1.-smoothstep(.036,.25,length(fwidth(mineral_uv)));
+			vec2 slopes=bevel*.24+(mineral.gb*2.-1.)*.20*micro*(1.-cover*.67);
+			NORMAL=layered_normal(VERTEX,NORMAL,m,slopes,1.);
+			c*=1.+(mineral.r-.5)*.35*micro;
+			ROUGHNESS=mix(.88,.97,cover);
+			SPECULAR=mix(.26,.20,cover);
+		}else{
+			NORMAL=layered_normal(VERTEX,NORMAL,m,bevel,.24);
+			ROUGHNESS=.95;SPECULAR=.21;
+		}
 		if(UV2.y>3.5 && UV2.y<4.5){
 			// Sparse mineral run-off follows the same physical joints.
 			float phase=UV.x/.84+.23;

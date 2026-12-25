@@ -9,6 +9,7 @@ uniform float authored_roughness=.90;
 uniform float authored_specular=.35;
 uniform bool use_vertex_pigment=true;
 uniform bool exterior_foot=false;
+uniform bool architecture_filter_v2=true;
 uniform vec4 foot_planes;
 uniform float foot_height=0.;
 varying vec3 world_p;
@@ -23,13 +24,18 @@ void vertex(){
 void fragment(){
 	vec3 n_world=mat3(INV_VIEW_MATRIX)*NORMAL;
 	vec2 uv_detail=vec2(abs(n_world.x)>.707 ? world_p.z:world_p.x, world_p.y)/1.38;
+	if(architecture_filter_v2 && abs(n_world.y)<.35){
+		vec2 tangent=normalize(vec2(n_world.z,-n_world.x)+vec2(1e-10));
+		uv_detail=vec2(dot(world_p.xz,tangent),world_p.y)/1.38;
+	}
 	vec4 sample_a=texture(relief,uv_detail);
 	vec4 sample_b=texture(relief,uv_detail+vec2(.43,.68));
 	float mingle=.50+.37*sin(world_p.x*.70+world_p.z*.51+world_p.y*.40);
 	vec4 micro=mix(sample_a,sample_b,mingle);
 	float detail=1.-smoothstep(.021,.168,length(fwidth(uv_detail)));
 	ALBEDO=authored_color.rgb*(use_vertex_pigment?COLOR.rgb:vec3(1.))*texture(authored_paint,UV).rgb*(1.+(micro.r-.50)*.40*detail);
-	NORMAL=layered_normal(VERTEX,NORMAL,uv_detail,micro.gb*2.-1.,detail*.55);
+	vec2 coat_slope=(micro.gb*2.-1.)*detail*.55;
+	if(!architecture_filter_v2)NORMAL=layered_normal(VERTEX,NORMAL,uv_detail,micro.gb*2.-1.,detail*.55);
 	AO=mix(1.,max(micro.a,.64),detail*.46);
 	AO_LIGHT_AFFECT=.16;
 	if(exterior_foot){
@@ -58,7 +64,10 @@ void fragment(){
 	float fine_gate=1.-smoothstep(.035,.23,length(fwidth(fine_uv)));
 	vec4 fine=texture(relief,fine_uv);
 	ALBEDO*=1.+(fine.r-.50)*fine_gate*.092;
-	NORMAL=layered_normal(VERTEX,NORMAL,fine_uv,fine.gb*2.-1.,fine_gate*.23);
+	if(architecture_filter_v2){
+		coat_slope+=(fine.gb*2.-1.)*fine_gate*.23;
+		NORMAL=layered_normal(VERTEX,NORMAL,uv_detail,coat_slope,1.);
+	}else NORMAL=layered_normal(VERTEX,NORMAL,fine_uv,fine.gb*2.-1.,fine_gate*.23);
 	AO*=mix(1.,max(fine.a,.72),fine_gate*.16);
 	ROUGHNESS=clamp(authored_roughness+(micro.r-.50)*detail*.07,0.,1.);
 	SPECULAR=authored_specular;
