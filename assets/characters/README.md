@@ -30,6 +30,33 @@ ZIP and both original member sizes and SHA-256 values before writing either to
 the local cache. It doesn't repin changed inputs, extract arbitrary ZIP paths or
 fetch assets at game runtime.
 
+## Offline recovery from the original mid-detail release
+
+If the pinned Pages avatar URLs are unavailable, use the converter's
+[official v0.1.3 mid-detail archive](https://github.com/ch-bas/rocketbox-threejs/releases/download/v0.1.3/rocketbox-threejs-mid.zip).
+Its public release metadata identifies the existing conversion commit
+`2ab4d4908ca0ec177dc9ff1c1b867de57c997c6f`. The ZIP is exactly 107,382,880 bytes;
+SHA-256: `6b212909b4dc295462f95c3d6dd925f50e13116224373fec84e5a43d35b8ada7`.
+
+Download that release directly (official GitHub link above), then in the
+repository use Python 3.11 or newer:
+
+    python tools/seed_character_mid_archive.py --project . --archive /absolute/path/rocketbox-threejs-mid.zip --verify-only
+    python tools/seed_character_mid_archive.py --project . --archive /absolute/path/rocketbox-threejs-mid.zip
+    python tools/fetch_character.py
+
+This helper checks the exact entire archive digest, every member name and mode,
+and the seven original model sizes and hashes in the existing `sources.json`
+before writing any cache entries. It rejects unsafe, duplicate, encrypted or
+symlink entries; never extracts filenames to the filesystem; and writes only
+the seven verified avatar basenames into the local `.asset-cache/characters`.
+No pins or normal generator behavior change. The original runtime GLBs and PNG
+files are generated as before, not checked into Git. The existing original
+Microsoft, converter, and meshoptimizer MIT notices apply and must accompany
+redistributed files. This route was verified against all seven pins and the
+unchanged generator's 4/4 offline asset checks and 112 native character checks.
+No APK or physical Android FPS was tested.
+
 The motion library includes authored breathing, idle weight shifts, looking
 around, walking, strolling, sitting down, seated rest, standing up, listening,
 phone typing, phone calls, conversation gestures and waving. All characters additionally include the
