@@ -3,6 +3,7 @@ extends Node3D
 const SHADER = preload("exterior.gdshader")
 const SURFACE_TILE = preload("surface_relief.png")
 const SOURCE_SASH:JSON = preload("real_architecture/sash_mesh.json")
+const SOURCE_DOOR:JSON = preload("real_architecture/door_mesh.json")
 const SOURCE_SASH_COLOR = preload("real_architecture/sash_color_rough.webp")
 const SOURCE_SASH_DETAIL = preload("real_architecture/sash_normal_ao_metal.webp")
 const CELL = 44.0
@@ -65,6 +66,7 @@ var world_facade_finish := true
 # CC0 human-made frame meshes adapted to mapped apertures. A/B test can
 # select the exact previous rails. No runtime downloads or prefab nodes.
 var real_sash_assets := true
+var real_door_assets := true
 var _fitted_architecture := false
 var _solid := false
 var _phys := PackedVector3Array()
@@ -195,14 +197,14 @@ func _source_sash(base:Vector3,t:Vector3,n:Vector3,w:float,h:float,paint:Color)-
 	_stats.source_sash_triangles+=int(source.near.triangles)
 	_stats.source_sash_far_triangles+=int(source.far.triangles)
 
-func _source_sash_indices(source:Dictionary,bag:Dictionary,center:Vector3,t:Vector3,n:Vector3,w:float,h:float,depth:float,paint:Color)->Array:
+func _source_sash_indices(source:Dictionary,bag:Dictionary,center:Vector3,t:Vector3,n:Vector3,w:float,h:float,depth:float,paint:Color,tag:float=24.)->Array:
 	var first:int=bag.v.size()
 	for r:Array in source.vertices:
 		bag.v.append(center+t*(float(r[0])*w)+Vector3.UP*(float(r[1])*h)+n*(float(r[2])*depth)-_center)
 		bag.n.append((t*(float(r[3])/w)+Vector3.UP*(float(r[4])/h)+n*(float(r[5])/depth)).normalized())
 		bag.c.append(paint)
 		bag.u.append(Vector2(r[6],r[7]))
-		bag.t.append(Vector2(24.0,_art_profile))
+		bag.t.append(Vector2(tag,_art_profile))
 	var indices:=[]
 	# glTF outward faces are CCW. Godot uses CW.
 	var reversed:=t.cross(Vector3.UP).dot(n)<0.
@@ -314,6 +316,18 @@ func _ultra_door_lining(mid:Vector3,t:Vector3,n:Vector3,w:float,h:float,paint:Co
 	if _panj_architecture:_stats.panj_fitted_doors+=1
 	if _fitted_architecture:_stats.fitted_doors+=1
 
+# Original residential door leaf and metal lever, source UVs and normal maps.
+# Match the existing sealed doorway. No additional surfaces, nodes or bodies.
+func _source_door(mid:Vector3,t:Vector3,n:Vector3,w:float,h:float,paint:Color) -> void:
+	var bag:Dictionary=_surfs[_slot]
+	var source:Dictionary=SOURCE_DOOR.data
+	var start:int=bag.ix.size()
+	var center:=mid+n*.068
+	bag.ix.append_array(_source_sash_indices(source.near,bag,center,t,n,w,h,.098,paint,24.0625))
+	if not bag.has("sash_lod_spans"):bag.sash_lod_spans=[]
+	bag.sash_lod_spans.append([start,bag.ix.size(),_source_sash_indices(source.far,bag,center,t,n,w,h,.098,paint,24.0625)])
+	_stats.source_doors+=1
+
 func _door(base:Vector3,t:Vector3,n:Vector3,w:float,h:float,paint:Color,service:bool):
 	var mid=base+Vector3.UP*h*.5
 	if _ultra_frontages or _fitted_architecture:
@@ -321,26 +335,30 @@ func _door(base:Vector3,t:Vector3,n:Vector3,w:float,h:float,paint:Color,service:
 	else:
 		_face(mid+n*.013,t,n,w+.19,h+.12,Color("82705a"))
 		_face(mid+n*.027,t,n,w+.09,h+.05,Color("dcd1b6"))
-	_face(mid+n*.037,t,n,w,h,paint,4.)
-	var inset=paint.lightened(.07)
-	for sig in [-1,1]:
-		var x=t*sig*w*.234
-		for val in [.25,.67]:
-			var cent=base+x+Vector3.UP*h*val+n*.049
-			if service or val<.5:
-				_face(cent,t,n,w*.38,h*.28,inset,4)
-				_face(cent+n*.010,t,n,w*.28,h*.19,paint.darkened(.055),4)
-			else:
-				# Build raised and fielded door joinery on the two eye-level panels.
-				var l=t*w*.189;var u=Vector3.UP*h*.142
-				var bl=cent-l-u;var br=cent+l-u;var tr=cent+l+u;var tl=cent-l+u
-				var il=l*.71;var iu=u*.78;var face=cent+n*.030
-				var p0=face-il-iu;var p1=face+il-iu;var p2=face+il+iu;var p3=face-il+iu
-				_quad(bl,br,p1,p0,-Vector3.UP,paint.darkened(.13),4)
-				_quad(tl,p3,p2,tr,Vector3.UP,inset,4)
-				_quad(bl,p0,p3,tl,-t,paint.darkened(.08),4)
-				_quad(p1,br,tr,p2,t,paint.lightened(.06),4)
-				_quad(p0,p1,p2,p3,n,paint.darkened(.03),4)
+	var source_leaf:bool=_fitted_architecture and not service and real_door_assets
+	if source_leaf:
+		_source_door(mid,t,n,w,h,paint)
+	else:
+		_face(mid+n*.037,t,n,w,h,paint,4.)
+		var inset=paint.lightened(.07)
+		for sig in [-1,1]:
+			var x=t*sig*w*.234
+			for val in [.25,.67]:
+				var cent=base+x+Vector3.UP*h*val+n*.049
+				if service or val<.5:
+					_face(cent,t,n,w*.38,h*.28,inset,4)
+					_face(cent+n*.010,t,n,w*.28,h*.19,paint.darkened(.055),4)
+				else:
+					# Build raised and fielded door joinery on the two eye-level panels.
+					var l=t*w*.189;var u=Vector3.UP*h*.142
+					var bl=cent-l-u;var br=cent+l-u;var tr=cent+l+u;var tl=cent-l+u
+					var il=l*.71;var iu=u*.78;var face=cent+n*.030
+					var p0=face-il-iu;var p1=face+il-iu;var p2=face+il+iu;var p3=face-il+iu
+					_quad(bl,br,p1,p0,-Vector3.UP,paint.darkened(.13),4)
+					_quad(tl,p3,p2,tr,Vector3.UP,inset,4)
+					_quad(bl,p0,p3,tl,-t,paint.darkened(.08),4)
+					_quad(p1,br,tr,p2,t,paint.lightened(.06),4)
+					_quad(p0,p1,p2,p3,n,paint.darkened(.03),4)
 	if service and w>1.55:
 		_face(base+n*.057+Vector3.UP*h*.52,t,n,.026,h*.96,paint.darkened(.40))
 		for level in [.13,.81]:
@@ -351,6 +369,8 @@ func _door(base:Vector3,t:Vector3,n:Vector3,w:float,h:float,paint:Color,service:
 	if not service:
 		_applied(base+Vector3.UP*(h+.14)+n*.15,t,n,w+.36,.09,.36,Color("8a8674"))
 		_shell_rect(base+n*.16+Vector3.UP*.065,t,n,w+.19,.13,.32,Color("948c7a"),3)
+	if source_leaf:
+		return # Source hardware is part of the leaf, never draw the old latch twice.
 	if _fitted_architecture:
 		# Powder-coated steel/bronze latch assembly fitted to the existing leaf;
 		# no entry interaction or collision changes. Hinge straps on the opposite jamb.
@@ -1352,6 +1372,7 @@ func build(records:Array,elevation:Callable=Callable(),excluded_ids:Array=[],yar
 	_stats.fitted_windows=0
 	_stats.fitted_doors=0
 	_stats.source_sashes=0
+	_stats.source_doors=0
 	_stats.source_sash_triangles=0
 	_stats.source_sash_far_triangles=0
 	_stats.world_facade_courses=0
