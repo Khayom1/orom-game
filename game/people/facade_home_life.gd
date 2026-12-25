@@ -33,7 +33,16 @@ var retry_after:={}
 var blocked:={}
 var loaded_at:=Vector2i(2147483647,2147483647)
 var nearby:={}
-var here_doors:={}
+var door_cells:Array[Vector2i]=[]
+# Candidate ordinals refer to the original nearby dictionary order. Keeping
+# them sorted preserves the previous rotating tie-break when distances match.
+const BLOCK_MINUTES:=24
+var _block_valid:=false
+var _block_day:=0
+var _block_minute:=0
+var _block_ids:=PackedInt32Array()
+var _block_records:Array[Dictionary]=[]
+var _block_times:Array[Vector3i]=[]
 var elapsed:=0.
 var screen_mesh:=ArrayMesh.new()
 var screen_shape:=BoxShape3D.new()
@@ -176,43 +185,46 @@ func _cut_window(windows:Array,low:int,high:int)->Array:
 func _update_zone(pos:Vector3)->void:
 	var cell:=_cell(pos)
 	if cell==loaded_at:return
-	loaded_at=cell;nearby.clear();here_doors.clear()
+	loaded_at=cell;nearby.clear();door_cells.clear();_block_valid=false
 	for i in range(-2,3):
 		for j in range(-2,3):
 			var key:=cell+Vector2i(i,j)
 			if areas.has(key):nearby.merge(areas[key])
-			if close_homes.has(key):here_doors.merge(close_homes[key])
+			if close_homes.has(key):door_cells.append(key)
 func _screens(d:Node3D,pos:Vector3)->void:
-	var work:=0
 	for cell:Vector2i in groups.keys():
 		var g:Dictionary=groups[cell]
 		var ctr:=Vector2(float(cell.x)*CELL+CELL*.5,float(cell.y)*CELL+CELL*.5)
 		if ctr.distance_squared_to(Vector2(pos.x,pos.z))>153.*153.:
 			g.body.queue_free();groups.erase(cell)
 			for hid:String in g.ids:screens.erase(hid)
-	for id:String in here_doors:
-		var h:Dictionary=homes[id];var pt:=_v(h.screen);var cell:=_cell(pt)
-		if groups.has(cell) or Vector2(pt.x-pos.x,pt.z-pos.z).length_squared()>102.*102.:continue
-		if h.zone=="panj" and (not is_instance_valid(d.land.panj_quarter) or not is_instance_valid(d.land.panj_quarter.cells)):continue
-		# One draw for every screen in this small street block, no individual
-		# near-camera panel meshes and no collision nodes for remote homes.
-		var body:=StaticBody3D.new();body.name="PrivacyScreens_%d_%d"%[cell.x,cell.y];body.collision_layer=1;body.collision_mask=0
-		var transforms:Array[Transform3D]=[];var ids:Array[String]=[]
-		var origin:=Vector3(cell.x*CELL,0,cell.y*CELL)
-		for hid:String in close_homes[cell]:
-			var row:Dictionary=homes[hid];var f:Vector3=d.foot(_v(row.screen));if not f.is_finite():continue
-			var yaw:=atan2(-float(row.axis[1]),float(row.axis[0]))
-			var frame:=Transform3D(Basis(Vector3.UP,yaw),f+Vector3.UP*1.055-origin)
-			var shape:=CollisionShape3D.new();shape.shape=screen_shape;shape.transform=frame;body.add_child(shape)
-			transforms.append(frame);ids.append(hid)
-		if transforms.is_empty():body.free();continue
-		var mm:=MultiMesh.new();mm.transform_format=MultiMesh.TRANSFORM_3D;mm.mesh=screen_mesh;mm.instance_count=transforms.size()
-		for i in transforms.size():mm.set_instance_transform(i,transforms[i])
-		var vis:=MultiMeshInstance3D.new();vis.multimesh=mm;vis.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		body.add_child(vis);body.position=d.to_local(origin);d.add_child(body)
-		groups[cell]={"body":body,"ids":ids}
-		for hid:String in ids:screens[hid]=body
-		work+=1;if work>=1:break
+	# A mounted block already represents every door in it. Do not visit its
+	# individual houses again. Retain cell/door order and the one-block budget.
+	for cell:Vector2i in door_cells:
+		if groups.has(cell):continue
+		for id:String in close_homes[cell]:
+			var h:Dictionary=homes[id];var pt:=_v(h.screen)
+			if Vector2(pt.x-pos.x,pt.z-pos.z).length_squared()>102.*102.:continue
+			if h.zone=="panj" and (not is_instance_valid(d.land.panj_quarter) or not is_instance_valid(d.land.panj_quarter.cells)):continue
+			# One draw for every screen in this small street block, no individual
+			# near-camera panel meshes and no collision nodes for remote homes.
+			var body:=StaticBody3D.new();body.name="PrivacyScreens_%d_%d"%[cell.x,cell.y];body.collision_layer=1;body.collision_mask=0
+			var transforms:Array[Transform3D]=[];var ids:Array[String]=[]
+			var origin:=Vector3(cell.x*CELL,0,cell.y*CELL)
+			for hid:String in close_homes[cell]:
+				var row:Dictionary=homes[hid];var f:Vector3=d.foot(_v(row.screen));if not f.is_finite():continue
+				var yaw:=atan2(-float(row.axis[1]),float(row.axis[0]))
+				var frame:=Transform3D(Basis(Vector3.UP,yaw),f+Vector3.UP*1.055-origin)
+				var shape:=CollisionShape3D.new();shape.shape=screen_shape;shape.transform=frame;body.add_child(shape)
+				transforms.append(frame);ids.append(hid)
+			if transforms.is_empty():body.free();continue
+			var mm:=MultiMesh.new();mm.transform_format=MultiMesh.TRANSFORM_3D;mm.mesh=screen_mesh;mm.instance_count=transforms.size()
+			for i in transforms.size():mm.set_instance_transform(i,transforms[i])
+			var vis:=MultiMeshInstance3D.new();vis.multimesh=mm;vis.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			body.add_child(vis);body.position=d.to_local(origin);d.add_child(body)
+			groups[cell]={"body":body,"ids":ids}
+			for hid:String in ids:screens[hid]=body
+			return
 func _seen(d:Node3D,feet:Vector3)->bool:
 	var cam:=d.get_viewport().get_camera_3d() as Camera3D
 	if not cam:return false
@@ -350,28 +362,50 @@ func _advance(d:Node3D,id:String,dt:float,here:Vector3)->void:
 		_proxy_done(id,s.day,s.ret);blocked[id]=true;d._remove(id);return
 	if a.is_near!=(f.distance_squared_to(here)<(13.*13. if a.is_near else 9.*9.)) and d._swaps==0:
 		if a.update_art(not a.is_near):d._swaps=1
-func tick(d:Node3D,stamp:int,dt:float)->void:
-	detour_used=false;spawn_probes=0;elapsed+=dt;var pos:Vector3=d.player.global_position
-	_update_zone(pos);_screens(d,pos)
-	for id:String in live.keys():_advance(d,id,dt,pos)
-	if live.size()>=MAX_ACTIVE or d.walkers.size()>=d.WALKERS:return
-	# Prewarm before a resident rounds into sight, while prioritising people
-	# actually nearest to this street. Same three physics bodies and three
-	# spawn probes maximum. A watched prospect cannot starve hidden arrivals.
-	var ids:=nearby.keys();var choices:Array=[]
-	for step in ids.size():
-		var i:=posmod(step+branches,ids.size());var h:Dictionary=homes[ids[i]];var id:String=h.resident_id
-		if d.walkers.has(id) or live.has(id) or d.taxi_claims.has(id) or elapsed<float(retry_after.get(id,0.)) or not Cars.scheduled_duty(id,stamp).is_empty() or int(h.visit_day)!=posmod(floori(float(stamp)/1440.),2):continue
-		var t:=timing(h,stamp);if t.y<=0:continue
-		var m:=posmod(stamp,1440);var ret:=m>=t.z;var age:=m-(t.z if ret else t.x)
+func _prepare_departure_block(stamp:int,day:int,minute:int)->void:
+	var start:=minute-minute%BLOCK_MINUTES
+	if _block_valid and day==_block_day and start==_block_minute:return
+	_block_valid=true;_block_day=day;_block_minute=start
+	_block_ids.clear();_block_records.clear();_block_times.clear()
+	var end:=start+BLOCK_MINUTES
+	var ordinal:=-1
+	for hid:String in nearby:
+		ordinal+=1
+		var h:Dictionary=homes[hid]
+		if int(h.visit_day)!=posmod(day,2):continue
+		var t:=timing(h,stamp)
+		if t.y<=1:continue
+		# Half-open intervals. A return starts exactly at t.z; the last
+		# minute of each leg is intentionally excluded by the existing rules.
+		if not ((t.x<end and t.x+t.y-1>start) or (t.z<end and t.z+t.y-1>start)):continue
+		_block_ids.append(ordinal);_block_records.append(h);_block_times.append(t)
+func _departure_choices(d:Node3D,stamp:int,pos:Vector3)->Array:
+	var day:=floori(float(stamp)/1440.)
+	var minute:=posmod(stamp,1440)
+	_prepare_departure_block(stamp,day,minute)
+	var choices:Array=[]
+	if _block_ids.is_empty():return choices
+	var first:=_block_ids.bsearch(posmod(branches,nearby.size()))
+	for step in _block_ids.size():
+		var n:=(first+step)%_block_ids.size()
+		var t:=_block_times[n];var ret:=minute>=t.z;var age:=minute-(t.z if ret else t.x)
 		if age<0 or age>=t.y-1:continue
-		var key:=floori(float(stamp)/1440.)*2+int(ret)
-		if int(recent.get(id,-2))>=key:continue
+		var h:=_block_records[n];var id:String=h.resident_id
+		# All mutable gameplay checks still run for every actual prospect.
+		if d.walkers.has(id) or live.has(id) or d.taxi_claims.has(id) or elapsed<float(retry_after.get(id,0.)) or not Cars.scheduled_duty(id,stamp).is_empty():continue
+		if int(recent.get(id,-2))>=day*2+int(ret):continue
 		var fraction:=float(age)/t.y
 		var probe:Vector3=_sample(paths[h.id],float(legs[h.id])*(1.-fraction if ret else fraction))[0]
 		var dist:=Vector2(pos.x-probe.x,pos.z-probe.z).length_squared()
 		if dist<=STREAM_IN*STREAM_IN:choices.append([dist,h,ret,age])
 	choices.sort_custom(func(a:Array,b:Array)->bool:return float(a[0])<float(b[0]))
+	return choices
+func tick(d:Node3D,stamp:int,dt:float)->void:
+	detour_used=false;spawn_probes=0;elapsed+=dt;var pos:Vector3=d.player.global_position
+	_update_zone(pos);_screens(d,pos)
+	for id:String in live.keys():_advance(d,id,dt,pos)
+	if live.size()>=MAX_ACTIVE or d.walkers.size()>=d.WALKERS:return
+	var choices:=_departure_choices(d,stamp,pos)
 	for c:Array in choices:
 		var h:Dictionary=c[1]
 		if _stage(d,h,c[2],c[3],stamp,pos):break
