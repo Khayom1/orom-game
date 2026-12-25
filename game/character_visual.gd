@@ -43,6 +43,12 @@ var _action_duration: float = 0.0
 var _event_sent: bool = false
 var _first_person: bool = false
 var _sitting: bool = false
+# Playable cabin foot contacts are measured in chassis-local metres. This
+# leaves the original torso/skin/socket/art intact and follows every roll.
+var _cabin_foot_car: Node3D
+var _cabin_foot_points: Array[Vector3] = []
+var _cabin_toe_pitch:=0.
+var _cabin_knee_bias:=Vector2.ZERO
 var _carrying: bool = false
 var _gaze_target: Vector3
 var _has_gaze: bool = false
@@ -696,6 +702,69 @@ func _turn_skin(delta:float, desired:float, allow_pivot:bool) -> void:
 	rotation.y=lerp_angle(rotation.y,desired,1.-exp(-delta*13.))
 
 
+func set_cabin_feet(car:Node3D,points:Array[Vector3],toe_pitch:=0.,knee_bias:=Vector2.ZERO)->void:
+	_cabin_foot_car=car
+	_cabin_toe_pitch=clampf(toe_pitch,-.25,.55)
+	_cabin_knee_bias=knee_bias.clamp(Vector2(-1.,-1.),Vector2(1.,1.))
+	_cabin_foot_points=points.duplicate()
+	if _sitting and ready_for_animation:_apply_cabin_feet()
+
+func clear_cabin_feet()->void:
+	_cabin_foot_car=null
+	_cabin_foot_points.clear()
+	_cabin_toe_pitch=0.
+	_cabin_knee_bias=Vector2.ZERO
+
+func _apply_cabin_feet()->void:
+	if not is_instance_valid(_cabin_foot_car) or _cabin_foot_points.size()!=2:return
+	# Foot-local +X points down, +Y points toward the toe. Measure the
+	# original heel/ball skin anchors; never translate a skinned foot away
+	# from its calf. The two-link solve keeps both bone lengths intact.
+	var chassis:Transform3D=_cabin_foot_car.global_transform
+	var to_rig:=skeleton.global_transform.affine_inverse()
+	var foot_local_basis:=Basis(Vector3.RIGHT,_cabin_toe_pitch)*Basis(Vector3.DOWN,Vector3.FORWARD,Vector3.RIGHT)
+	var foot_world_basis:=chassis.basis.orthonormalized()*foot_local_basis
+	var target_basis: Basis=(to_rig.basis*foot_world_basis).orthonormalized()
+	for i:int in 2:
+		# Select a plausible knee bend direction in the actual footwell,
+		# rather than folding the knee into the steering rim or console.
+		var pole_local:=Vector3.FORWARD+Vector3.UP*.35+Vector3.RIGHT*_cabin_knee_bias[i]
+		var pole:Vector3=(to_rig.basis*chassis.basis*pole_local).normalized()
+		var side:String=["L","R"][i]
+		var upper:int=_bones.get(side+" Thigh",-1)
+		var lower:int=_bones.get(side+" Calf",-1)
+		var foot_id:int=_bones.get(side+" Foot",-1)
+		if upper<0 or lower<0 or foot_id<0:continue
+		var ankle_at:Vector3=_cabin_foot_points[i]
+		var sole_depth:=.103
+		for marker:Vector3 in _sole_sets.get(side,[]):sole_depth=maxf(sole_depth,-(foot_local_basis*marker).y)
+		ankle_at.y+=sole_depth*target_height/1.74+.016
+		var wanted:Vector3=to_rig*(chassis*ankle_at)
+		var hip:=skeleton.get_bone_global_pose(upper)
+		var knee:=skeleton.get_bone_global_pose(lower)
+		var foot:=skeleton.get_bone_global_pose(foot_id)
+		var a:=hip.origin.distance_to(knee.origin)
+		var b:=knee.origin.distance_to(foot.origin)
+		var offset:=wanted-hip.origin
+		if a<.05 or b<.05 or offset.length_squared()<.0001:continue
+		var direction:=offset.normalized()
+		var reach:=clampf(offset.length(),absf(a-b)+.002,a+b-.002)
+		var aim:=hip.origin+direction*reach
+		var bend:=pole-direction*pole.dot(direction)
+		if bend.length_squared()<.00001:bend=(knee.origin-hip.origin).slide(direction)
+		if bend.length_squared()<.00001:continue
+		var along:float=(a*a-b*b+reach*reach)/(2.*reach)
+		var knee_goal:=hip.origin+direction*along+bend.normalized()*sqrt(maxf(a*a-along*along,0.))
+		hip.basis=Basis(Quaternion((knee.origin-hip.origin).normalized(),(knee_goal-hip.origin).normalized()))*hip.basis
+		skeleton.set_bone_global_pose(upper,hip)
+		knee=skeleton.get_bone_global_pose(lower)
+		foot=skeleton.get_bone_global_pose(foot_id)
+		knee.basis=Basis(Quaternion((foot.origin-knee.origin).normalized(),(aim-knee.origin).normalized()))*knee.basis
+		skeleton.set_bone_global_pose(lower,knee)
+		foot=skeleton.get_bone_global_pose(foot_id)
+		foot.basis=target_basis
+		skeleton.set_bone_global_pose(foot_id,foot)
+
 func set_instant_vehicle_pose(seated: bool, hold_pose := false) -> void:
 	# A district car seat is a pose, not the on-foot chair entry action.
 	# Synchronize the flag before update_motion so it cannot enqueue that clip.
@@ -715,6 +784,8 @@ func set_instant_vehicle_pose(seated: bool, hold_pose := false) -> void:
 	animator.seek(0.0,true)
 	if arms_animator != null:
 		arms_animator.seek(0.0,true)
+	if seated:_apply_cabin_feet()
+	else:clear_cabin_feet()
 	if hold_pose:
 		animator.pause()
 		if arms_animator != null:
@@ -871,6 +942,7 @@ func update_motion(delta: float, velocity: Vector3, sitting: bool, in_water: boo
 	if on_floor and not sitting and _swim_weight < 0.01 and not _has_interaction_target:
 		_ground_feet(delta,free_ground_gait and active_clip in ["walk","run","stroll"] and action_name.is_empty())
 	if _walk_crouch>0.:CrouchMotion.apply_pose(self,skeleton,_bones,_walk_crouch)
+	if sitting:_apply_cabin_feet()
 	if _first_person or (_phone_view_layers and _phone_camera_active):
 		_sync_first_person_arms()
 	_tick_blink(delta)

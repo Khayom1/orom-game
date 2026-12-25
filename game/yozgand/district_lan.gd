@@ -625,9 +625,15 @@ func _present_avatar(slot:int,row:Dictionary,alpha:float,delta:float,now:int)->v
 			body.transform=car.global_transform.affine_inverse()*anchor
 			body.reset_physics_interpolation()
 		else:body.transform=car.global_transform.affine_inverse()*anchor
+		var seat:int=code&3 if code>=0 else (int(_fleet._friend_passengers.get(slot,{}).get("seat",0)) if (int(row.flags)&16)!=0 else 0)
+		if not attached or int(row.get("foot_seat",-1))!=seat or row.get("foot_car")!=car:
+			var foot_solver=preload("res://game/yozgand/chassis_seat_constraint.gd")
+			visual.set_cabin_feet(car,foot_solver.foot_points(car,seat,_fleet._seat_local(car,seat)),foot_solver.foot_pitch(car,seat),foot_solver.foot_knee_bias(car,seat))
+			row.foot_seat=seat;row.foot_car=car
 		row.attached=true
 	else:
 		if attached:
+			visual.clear_cabin_feet();row.erase("foot_seat");row.erase("foot_car")
 			body.reparent(_world,false)
 			body.global_transform=Transform3D(Basis.IDENTITY,row.goal)
 			visual.rotation=Vector3(0.,float(row.yaw)+PI,0.)

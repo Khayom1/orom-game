@@ -23,7 +23,53 @@ static func frame(model:String,seat:int,cushion:Vector3)->Transform3D:
 	if model=="daewoo_nexia":origin+=Vector3(0,-.108,.045)
 	if model=="toyota_corolla_s_2012":
 		origin+=Vector3(0,-.032,0) if seat<2 else Vector3(0,-.055,-.075)
+	# The BMW's longer seat track lets the driver rest farther back on its
+	# cushion. Unlike the rejected Opel/Corolla shift this is validated by
+	# the original 65-angle BMW hand/steering intersection gate.
+	if model=="bmw_m5_cs" and seat==0:origin+=Vector3(0,-.025,.12)
 	return Transform3D(posture*Basis(Vector3.UP,PI),origin)
+
+# Sole contact planes from vertical intersections of the real imported
+# cabin floor meshes, in the unchanged wheelbase-centred art datum. The
+# rear bench needs its own footwell, not the negative-pitch chair root.
+static func foot_points(car:Node3D,seat:int,cushion:Vector3)->Array[Vector3]:
+	if not car.has_method("get_visual_datum_local_m"):return []
+	var model:String=str(car.model_key)
+	var fore:=seat<2
+	var floor_y:=0.
+	var z:=0.
+	match model:
+		"opel_astra_g":floor_y=.255 if fore else .248;z=-.45 if seat==0 else -.48 if fore else .40
+		"toyota_corolla_s_2012":floor_y=.365 if fore else .360;z=-.40 if seat==0 else -.48 if fore else .58
+		"bmw_m5_cs":floor_y=.289 if fore else .225;z=-.53 if fore else .43
+		_:return []
+	var datum:Vector3=car.get_visual_datum_local_m()
+	var side_shift:=signf(cushion.x)*.050 if model=="bmw_m5_cs" and not fore else 0.
+	var spread:=.16 if seat==0 and model=="opel_astra_g" else .11
+	var left_x:=cushion.x-spread+side_shift
+	var right_x:=cushion.x+spread+side_shift
+	var left_z:=z
+	var right_z:=z
+	if model=="toyota_corolla_s_2012":
+		if seat==0:left_x-=.02;right_x-=.01
+		elif seat==2:right_x-=.04;right_z-=.01
+		elif seat==3:left_x+=.04;left_z-=.01
+	return [Vector3(left_x,datum.y+floor_y,datum.z+left_z),
+		Vector3(right_x,datum.y+floor_y,datum.z+right_z)]
+
+static func foot_pitch(car:Node3D,seat:int)->float:
+	match str(car.model_key):
+		"opel_astra_g":return .12 if seat==0 else .14 if seat==1 else .10
+		"toyota_corolla_s_2012":return .12 if seat==0 else .15 if seat==1 else .12
+		"bmw_m5_cs":return .12 if seat<2 else .09
+	return 0.
+
+static func foot_knee_bias(car:Node3D,seat:int)->Vector2:
+	# Native calibrated knee directions: each knee follows its own footwell;
+	# no steering wheel touch while palms retain the original steering IK.
+	if seat==0 and str(car.model_key)=="opel_astra_g":return Vector2(-.45,.50)
+	if seat==0 and str(car.model_key)=="toyota_corolla_s_2012":return Vector2(-.55,.35)
+	return Vector2.ZERO
 
 func attach(actor:CharacterBody3D,car:Node3D,cushion:Vector3,skin_frame:Transform3D)->void:
 	on_foot_basis=actor.global_basis
@@ -34,6 +80,11 @@ func attach(actor:CharacterBody3D,car:Node3D,cushion:Vector3,skin_frame:Transfor
 	# Snap in the event tick too (including a paused or sleeping chassis).
 	actor.global_transform=Transform3D(car.global_basis.orthonormalized(),car.to_global(cushion))
 	actor.avatar.transform=Transform3D(skin_frame.basis,skin_frame.origin-cushion)
+	if actor.avatar.has_method("set_cabin_feet"):
+		var markers:Array=car.get_meta("district_seat_markers",[])
+		for i:int in markers.size():
+			if (car.get_visual_datum_local_m()+markers[i].position).distance_squared_to(cushion)<.000001:
+				actor.avatar.set_cabin_feet(car,foot_points(car,i,cushion),foot_pitch(car,i),foot_knee_bias(car,i));break
 	socket.remote_path=socket.get_path_to(actor)
 	socket.force_update_cache()
 	actor.reset_physics_interpolation()
@@ -47,5 +98,6 @@ func release(actor:CharacterBody3D)->void:
 	if actor.is_inside_tree():
 		actor.global_basis=on_foot_basis
 	if is_instance_valid(actor.avatar):
+		if actor.avatar.has_method("clear_cabin_feet"):actor.avatar.clear_cabin_feet()
 		actor.avatar.transform=Transform3D(Basis(Vector3.UP,actor.yaw+PI),Vector3.ZERO)
 	actor.reset_physics_interpolation()
