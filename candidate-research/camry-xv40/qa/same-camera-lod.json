@@ -1,0 +1,14 @@
+{
+  "near_distance_triangles": 241855,
+  "far_distance_triangles": 17715,
+  "triangle_reduction_percent": 92.67536333753695,
+  "same_camera_dark_car_plus_shadow_mask_iou": 0.9523642732049037,
+  "crop_mean_absolute_rgb_error": 1.161252204585538,
+  "crop": [
+    520,
+    315,
+    700,
+    420
+  ],
+  "caveat": "Mask includes shadow, not quantitative geometry or phone FPS validation; no switch hysteresis tested."
+}
