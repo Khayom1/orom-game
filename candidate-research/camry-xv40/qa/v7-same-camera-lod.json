@@ -1,0 +1,8 @@
+{
+  "near_distance_triangles": 256830,
+  "far_distance_triangles": 19780,
+  "triangle_reduction_percent": 92.29840750691119,
+  "same_camera_dark_car_plus_shadow_mask_iou": 0.9662491301322199,
+  "crop_mean_absolute_rgb_error": 1.0344444444444445,
+  "caveat": "Mask includes shadows; isolated render not physical FPS or gameplay."
+}
