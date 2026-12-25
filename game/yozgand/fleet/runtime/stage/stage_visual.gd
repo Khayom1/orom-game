@@ -15,6 +15,33 @@ var _cache: Dictionary = {}
 var _paint_cache: Dictionary = {}
 const COROLLA_LOW_BEAM_NODES := ["Corolla_LowBeam_Emitter_L", "Corolla_LowBeam_Emitter_R"]
 var _corolla_emitter_on: Dictionary = {}
+# The original lamp surface is a 10-cm faceted bowl, not a self-lit white disc.
+# Position is car asset local (the rim has no UVs). Only these two authored
+# meshes use this material. Dark parts retain metal response and environment.
+var _corolla_bowl_shader:Shader
+const COROLLA_BOWL_CODE:="""
+shader_type spatial;
+render_mode cull_disabled;
+uniform vec4 al_source:source_color;
+uniform float metal;
+uniform float rough;
+uniform float strength;
+varying vec2 ellipse;
+void vertex(){
+ vec2 bend=vec2(abs(VERTEX.x)-.71279,VERTEX.z+2.03417);
+ ellipse=vec2(dot(bend,vec2(.86,.51))/.058,(VERTEX.y-.6801)/.0555);
+}
+void fragment(){
+ float r2=dot(ellipse,ellipse);
+ float filament=exp(-r2*48.);
+ float scatter=exp(-r2*5.5);
+ float flank=abs(dot(normalize(NORMAL),normalize(VIEW)));
+ float reveal=.12*pow(flank,8.)*(1.-smoothstep(.35,1.,r2));
+ ALBEDO=al_source.rgb;METALLIC=metal;ROUGHNESS=rough;
+ EMISSION=vec3(1.,.86,.62)*strength*(3.8*filament+1.34*scatter+reveal);
+}
+"""
+
 var _optic_shader:Shader
 var _optics:Dictionary={}
 # Source Code30 packs merge active and passive chambers into existing surfaces.
@@ -375,13 +402,20 @@ func set_corolla_low_beam(parts: Dictionary, enabled: bool) -> void:
 			if not enabled:
 				optic.set_surface_override_material(0, null)
 				continue
-			var key := authored.get_instance_id()
+			var mode:int=2 if parts.get("beam_level",1)==2 else 1
+			var key:=str(authored.get_instance_id())+":"+str(mode)
 			if not _corolla_emitter_on.has(key):
-				var filament := authored.duplicate() as BaseMaterial3D
-				filament.emission_enabled = true
-				filament.emission = Color("#fff0d7")
-				filament.emission_energy_multiplier = 1.20
-				_corolla_emitter_on[key] = filament
+				if _corolla_bowl_shader==null:
+					_corolla_bowl_shader=Shader.new()
+					_corolla_bowl_shader.code=COROLLA_BOWL_CODE
+				var filament:=ShaderMaterial.new()
+				filament.shader=_corolla_bowl_shader
+				filament.resource_name="Corolla / focused filament"
+				filament.set_shader_parameter("al_source",authored.albedo_color)
+				filament.set_shader_parameter("metal",authored.metallic)
+				filament.set_shader_parameter("rough",authored.roughness)
+				filament.set_shader_parameter("strength",1.25 if mode==2 else .84)
+				_corolla_emitter_on[key]=filament
 			optic.set_surface_override_material(0, _corolla_emitter_on[key])
 
 

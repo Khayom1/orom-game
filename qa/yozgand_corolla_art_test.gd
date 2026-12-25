@@ -10,8 +10,8 @@ func active_emitters(root_node: Node3D) -> int:
     var count := 0
     for lens: MeshInstance3D in root_node.find_children("*", "MeshInstance3D", true, false):
         for surface in lens.mesh.get_surface_count():
-            var material := lens.get_surface_override_material(surface) as BaseMaterial3D
-            if material != null and material.emission_enabled:
+            var material := lens.get_surface_override_material(surface) as ShaderMaterial
+            if material!=null and material.resource_name=="Corolla / focused filament" and float(material.get_shader_parameter("strength"))>0.:
                 count += 1
     return count
 
@@ -78,10 +78,17 @@ func probe() -> void:
         check(active_emitters(neighbor)==0,"second Corolla still has its own switch state")
         for side: String in ["L", "R"]:
             var emitter := switched.find_child("Corolla_LowBeam_Emitter_"+side,true,false) as MeshInstance3D
-            var active: BaseMaterial3D = emitter.get_surface_override_material(0) if emitter!=null and emitter.mesh.get_surface_count()==1 else null
-            check(active!=null and active.emission_enabled,"separate "+side+" low-beam optic emits")
+            var active: ShaderMaterial = emitter.get_surface_override_material(0) as ShaderMaterial if emitter!=null and emitter.mesh.get_surface_count()==1 else null
+            check(active!=null and active.resource_name=="Corolla / focused filament" and is_equal_approx(float(active.get_shader_parameter("strength")),.84),"separate "+side+" low-beam optic emits")
             var lens := switched.find_children("*wraparound*headlamp*lens*"+side+"*", "MeshInstance3D",true,false)
             check(lens.size()==1 and lens[0].get_surface_override_material(0)==null,"clear "+side+" cover remains unlit")
+        parts["beam_level"]=2
+        x.set_corolla_low_beam(parts,true)
+        for side:String in ["L","R"]:
+            var emitter:=switched.find_child("Corolla_LowBeam_Emitter_"+side,true,false) as MeshInstance3D
+            var active:=emitter.get_surface_override_material(0) as ShaderMaterial if emitter!=null else null
+            check(active!=null and is_equal_approx(float(active.get_shader_parameter("strength")),1.25),"higher filament intensity "+side)
+        check(active_emitters(neighbor)==0,"high mode does not alter other instance")
         x.set_corolla_low_beam(parts,false)
         check(active_emitters(switched)==0,"headlight surface returns to original PBR")
         frame.free()
