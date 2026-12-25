@@ -27,7 +27,14 @@ var cell_ranges: Array[Vector2i] = []
 var cell_bounds: Array[Rect2] = []
 var native_elevation: Callable
 var grid_data := {}
-var terrain_modifier:Callable
+# Road rings are immutable after the visit's terrain modifier is bound.
+# Utility anchors, meadow patches, edge posts and road mesh generation all
+# ask for the *same* seven surveyed cross-section points many times.
+var _ring_cache:Dictionary={}
+var terrain_modifier:Callable:
+	set(value):
+		terrain_modifier=value
+		_ring_cache.clear()
 var highway_stations:=Vector2(INF,-INF)
 var post_mesh:ArrayMesh
 var terminal_apron:=false
@@ -46,6 +53,14 @@ var _near_keys:Array[Vector2i]=[]
 var _near_cursor:=0
 var roads := {}
 var fields := {}
+# Keep a tiny visit-local LRU of *detached* recently generated meshes. This
+# avoids rebuilding the exact road, meadow and ground on a U-turn or revisit.
+# Detached nodes have no viewport, collision objects or per-frame work.
+const ROAD_REUSE_LIMIT:=4
+const FIELD_REUSE_LIMIT:=6
+var _road_reuse:Dictionary={}
+var _field_reuse:Dictionary={}
+var stream_stats:Dictionary={"road_builds":0,"field_builds":0,"road_reused":0,"field_reused":0,"support_builds":0,"support_reused":0,"evictions":0,"ring_builds":0,"ring_reused":0}
 var last_focus := Vector3.INF
 var road_mat := ShaderMaterial.new()
 var ground_mat := ShaderMaterial.new()
@@ -370,6 +385,10 @@ func height_at(x:float,z:float)->float:
 	return base_height(Vector2(x,z))
 
 func _ring(i:int)->PackedVector3Array:
+	if _ring_cache.has(i):
+		stream_stats.ring_reused+=1
+		return _ring_cache[i]
+	stream_stats.ring_builds+=1
 	var r:=PackedVector3Array();var p:=frames[i];var centre:=_xz(p)
 	for j in OFFSETS.size():
 		var o:float=OFFSETS[j]
@@ -385,6 +404,7 @@ func _ring(i:int)->PackedVector3Array:
 			2:h-=.10
 			3:h=base_height(xz)+.022
 		r.append(Vector3(xz.x,h,xz.y))
+	_ring_cache[i]=r
 	return r
 
 func _new_mesh(v:PackedVector3Array,n:PackedVector3Array,uv:PackedVector2Array,colors:PackedColorArray,idx:PackedInt32Array,material:Material)->ArrayMesh:
@@ -405,29 +425,35 @@ func _solid(n:MeshInstance3D,enabled:bool)->void:
 			n.remove_child(body);body.queue_free()
 		return
 	if is_instance_valid(body) or bool(n.get_meta("NativeSupportOnly",false)):return
-	var tri:ConcavePolygonShape3D
-	if n.name.begins_with("Road_") and native_elevation.is_valid():
-		var arr:=n.mesh.surface_get_arrays(0);var verts:PackedVector3Array=arr[Mesh.ARRAY_VERTEX]
-		var idx:PackedInt32Array=arr[Mesh.ARRAY_INDEX];var floor_faces:=PackedVector3Array()
-		for i in range(0,idx.size(),3):
-			var largest:=0.
-			for j in 3:
-				var p:=verts[idx[i+j]];largest=maxf(largest,maxf(absf(p.x),absf(p.z)))
-			if largest<NATIVE_HALF-62.:continue
-			for j in 3:
-				var p:=verts[idx[i+j]];var d:=maxf(absf(p.x),absf(p.z))
-				if d<NATIVE_HALF:
-					var ground:=_native(p.x,p.z)
-					if is_finite(ground):p.y=lerpf(ground-.24,p.y,smoothstep(NATIVE_HALF-52.,NATIVE_HALF-3.,d))
-				floor_faces.append(p)
-		if floor_faces.is_empty():n.set_meta("NativeSupportOnly",true);return
-		tri=ConcavePolygonShape3D.new();tri.set_faces(floor_faces)
-	else:tri=n.mesh.create_trimesh_shape()
+	var tri:=n.get_meta(&"RouteSupportShape") as ConcavePolygonShape3D if n.has_meta(&"RouteSupportShape") else null
+	if tri!=null:
+		stream_stats.support_reused+=1
+	else:
+		if n.name.begins_with("Road_") and native_elevation.is_valid():
+			var arr:=n.mesh.surface_get_arrays(0);var verts:PackedVector3Array=arr[Mesh.ARRAY_VERTEX]
+			var idx:PackedInt32Array=arr[Mesh.ARRAY_INDEX];var floor_faces:=PackedVector3Array()
+			for i in range(0,idx.size(),3):
+				var largest:=0.
+				for j in 3:
+					var p:=verts[idx[i+j]];largest=maxf(largest,maxf(absf(p.x),absf(p.z)))
+				if largest<NATIVE_HALF-62.:continue
+				for j in 3:
+					var p:=verts[idx[i+j]];var d:=maxf(absf(p.x),absf(p.z))
+					if d<NATIVE_HALF:
+						var ground:=_native(p.x,p.z)
+						if is_finite(ground):p.y=lerpf(ground-.24,p.y,smoothstep(NATIVE_HALF-52.,NATIVE_HALF-3.,d))
+					floor_faces.append(p)
+			if floor_faces.is_empty():n.set_meta("NativeSupportOnly",true);return
+			tri=ConcavePolygonShape3D.new();tri.set_faces(floor_faces)
+		else:tri=n.mesh.create_trimesh_shape()
+		n.set_meta(&"RouteSupportShape",tri)
+		stream_stats.support_builds+=1
 	body=StaticBody3D.new();body.name="Support";body.collision_layer=1;body.collision_mask=0
 	var shape:=CollisionShape3D.new();tri.backface_collision=true
 	shape.shape=tri;body.add_child(shape);n.add_child(body)
 
 func _make_road(idx:int)->MeshInstance3D:
+	stream_stats.road_builds+=1
 	var interval:=cell_ranges[idx]
 	var v:=PackedVector3Array();var n:=PackedVector3Array();var uv:=PackedVector2Array();var colors:=PackedColorArray();var ids:=PackedInt32Array()
 	for i in range(interval.x,interval.y+1):
@@ -504,6 +530,7 @@ func _add_delimiters(parent:MeshInstance3D,interval:Vector2i)->void:
 	parent.add_child(vis)
 
 func _make_ground(k:Vector2i)->MeshInstance3D:
+	stream_stats.field_builds+=1
 	var count:=roundi(TILE/GRID);var stride:=count+1
 	var v:=PackedVector3Array();var n:=PackedVector3Array();var uv:=PackedVector2Array();var ids:=PackedInt32Array()
 	# Tile-local one-cell halo holds the exact shared-grid heights. Use
@@ -528,21 +555,50 @@ func _make_ground(k:Vector2i)->MeshInstance3D:
 	return land
 
 func _rect_dist(p:Vector2,r:Rect2)->float:return p.distance_to(p.clamp(r.position,r.end))
-func _drop(n:Variant)->void:
-	if is_instance_valid(n):
-		remove_child(n);n.queue_free()
+func _stash(key:Variant,n:Variant,cache:Dictionary,limit:int)->void:
+	if not is_instance_valid(n):return
+	# Drop physical Support before detaching the chunk. The cached shape
+	# resource remains metadata only; no inactive collider can survive.
+	_solid(n,false)
+	remove_child(n)
+	cache[key]=n
+	while cache.size()>limit:
+		var oldest:Variant=cache.keys()[0]
+		var old:Node=cache[oldest]
+		cache.erase(oldest);old.free();stream_stats.evictions+=1
+
+func _reuse(key:Variant,cache:Dictionary,stat:String)->MeshInstance3D:
+	if not cache.has(key):return null
+	var n:=cache[key] as MeshInstance3D
+	cache.erase(key)
+	add_child(n);stream_stats[stat]+=1
+	return n
+
+func _exit_tree()->void:
+	# Cached nodes are deliberately not children; explicitly release them.
+	# No persistent resource or node crosses between visits.
+	for cache in [_road_reuse,_field_reuse]:
+		for n:Node in cache.values():
+			if is_instance_valid(n):n.free()
+		cache.clear()
 
 func set_focus(at:Vector3)->void:
 	if not _ready_to_stream or not at.is_finite():return
 	if at.distance_squared_to(last_focus)<64.:return
 	last_focus=at
 	var p:=_xz(at)
+	# Retirement before realization avoids a transient doubled working set
+	# after a long-distance relocation. Distances and hysteresis unchanged.
+	for i:int in roads.keys():
+		if _rect_dist(p,cell_bounds[i])>RENDER_RANGE+65.:
+			_stash(i,roads[i],_road_reuse,ROAD_REUSE_LIMIT);roads.erase(i)
 	for i in cell_ranges.size():
 		var d:=_rect_dist(p,cell_bounds[i])
-		if d>RENDER_RANGE+65.:
-			if roads.has(i):_drop(roads[i]);roads.erase(i)
-		elif d<=RENDER_RANGE:
-			if not roads.has(i):roads[i]=_make_road(i)
+		if d<=RENDER_RANGE:
+			if not roads.has(i):
+				var road:=_reuse(i,_road_reuse,"road_reused")
+				roads[i]=road if road!=null else _make_road(i)
+		if roads.has(i):
 			var n:Variant=roads[i]
 			if is_instance_valid(n):_solid(n,d<=SOLID_RANGE)
 	var visited:Dictionary={}
@@ -553,9 +609,12 @@ func set_focus(at:Vector3)->void:
 		for i in range(k.x-radius,k.x+radius+1):
 			if native_elevation.is_valid() and i>=-4 and i<4 and j>=-4 and j<4:continue
 			var key:=Vector2i(i,j);var rect:=Rect2(i*TILE,j*TILE,TILE,TILE);var d:=_rect_dist(p,rect)
-			if d>RENDER_RANGE:continue
-			visited[key]=true
-			if not fields.has(key):fields[key]=_make_ground(key)
-			_solid(fields[key],d<=SOLID_RANGE)
+			if d<=RENDER_RANGE:visited[key]=d
 	for key in fields.keys():
-		if not visited.has(key):_drop(fields[key]);fields.erase(key)
+		if not visited.has(key):
+			_stash(key,fields[key],_field_reuse,FIELD_REUSE_LIMIT);fields.erase(key)
+	for key:Vector2i in visited:
+		if not fields.has(key):
+			var ground:=_reuse(key,_field_reuse,"field_reused")
+			fields[key]=ground if ground!=null else _make_ground(key)
+		_solid(fields[key],float(visited[key])<=SOLID_RANGE)

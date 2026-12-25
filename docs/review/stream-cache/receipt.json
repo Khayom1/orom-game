@@ -1,0 +1,172 @@
+{
+  "base_commit": "2cac727220cb8f18a29728fa70072e355657a36e",
+  "renderer": "Godot 4.6.3 headless / Compatibility Mesa for threaded loading test",
+  "resolution_changed": false,
+  "android_fps_verified": false,
+  "native_runtime": {
+    "baseline": {
+      "checks": 1909,
+      "failures": 0,
+      "ground_rays": 48,
+      "other_world_focus_p95_ms": 1492.157,
+      "pages": {
+        "cache_peak": null,
+        "leave_ms": 0.077,
+        "lost": 1,
+        "prefetch_reads": null,
+        "read_count": null,
+        "return_ms": 42.534,
+        "reused": 0
+      },
+      "remounts": 64,
+      "route_p50_ms": 21.443,
+      "route_p95_ms": 776.574,
+      "route_stats": {},
+      "route_total_ms": 3168.526,
+      "same_node_reused": 0
+    },
+    "route_page_cache_candidate": {
+      "checks": 2338,
+      "failures": 0,
+      "ground_rays": 48,
+      "other_world_focus_p95_ms": 4063.175,
+      "pages": {
+        "cache_peak": 1,
+        "leave_ms": 0.119,
+        "lost": 1,
+        "prefetch_reads": 0,
+        "read_count": 6,
+        "return_ms": 34.399,
+        "reused": 1
+      },
+      "remounts": 64,
+      "route_p50_ms": 16.323,
+      "route_p95_ms": 1178.362,
+      "route_stats": {
+        "evictions": 165,
+        "field_builds": 178,
+        "field_reused": 19,
+        "ring_builds": 1265,
+        "ring_reused": 14421,
+        "road_builds": 35,
+        "road_reused": 4,
+        "support_builds": 49,
+        "support_reused": 27
+      },
+      "route_total_ms": 6113.315,
+      "same_node_reused": 23
+    },
+    "matched_geometry_sha256": {
+      "old": "bae3fd18e1ea430a2028c38628588b73199cb4d10434b376dc323e954f85c1c3",
+      "final": "bae3fd18e1ea430a2028c38628588b73199cb4d10434b376dc323e954f85c1c3",
+      "complete": "bae3fd18e1ea430a2028c38628588b73199cb4d10434b376dc323e954f85c1c3"
+    },
+    "ring_context": "1571/1571 original_ms=[1798.088, 2780.13, 3489.137, 5453.605, 5454.456] memo_ms=[84.431, 105.398, 112.694, 113.233, 411.26] per_sample_calls=24000 context_builds=9 context_reused=3 same_nodes=3 ring_cache=1529",
+    "prefetch": [
+      "TOWN_PREFETCH true real threaded resource reader",
+      "TOWN_PREFETCH true real movement toward an actual road-side facade page",
+      "TOWN_PREFETCH true not visible or loaded as a required page at initial location",
+      "TOWN_PREFETCH true initial stationary spawn does not speculate",
+      "TOWN_PREFETCH true threaded look-ahead has one bounded PackedScene",
+      "TOWN_PREFETCH true no speculative work blocks spawn readiness",
+      "TOWN_PREFETCH true real authored warm resource retained",
+      "TOWN_PREFETCH true prefetched detail has no live scene tree or draws",
+      "TOWN_PREFETCH true actual prefetched page immediately becomes real visual inside original ENTER_M",
+      "TOWN_PREFETCH true actual facade geometry mounted",
+      "TOWN_PREFETCH_FINAL 10/10 warmed=2 hits=1 reads=4 maximum_cached=1"
+    ],
+    "headless_solo": {
+      "panj": {
+        "dummy": true,
+        "elapsed_ms": 6203,
+        "final_pending": {
+          "parking": 0,
+          "people": 0,
+          "plants": 0,
+          "reflections": 0,
+          "sites": 0,
+          "traffic": 0
+        },
+        "geometry_checks": 149,
+        "peak_pending": {
+          "parking": 2,
+          "people": 0,
+          "plants": 13,
+          "reflections": 0,
+          "sites": 0,
+          "traffic": 3
+        },
+        "presented": 0,
+        "primitives": 0,
+        "quiet": 0,
+        "renderer": "mobile",
+        "required_presented": 3,
+        "simulation_reason": "headless"
+      },
+      "yozgand": {
+        "dummy": true,
+        "elapsed_ms": 3234,
+        "final_pending": {
+          "parking": 0,
+          "people": 0,
+          "plants": 0,
+          "reflections": 0,
+          "sites": 0,
+          "traffic": 0
+        },
+        "geometry_checks": 167,
+        "peak_pending": {
+          "parking": 0,
+          "people": 0,
+          "plants": 78,
+          "reflections": 0,
+          "sites": 0,
+          "traffic": 3
+        },
+        "presented": 0,
+        "primitives": 0,
+        "quiet": 0,
+        "renderer": "mobile",
+        "required_presented": 3,
+        "simulation_reason": "headless"
+      }
+    },
+    "final_candidate": {
+      "checks": 2571,
+      "context_stats": {
+        "bin_builds": 11,
+        "bin_reused": 3
+      },
+      "failures": 0,
+      "ground_rays": 48,
+      "other_world_focus_p95_ms": 3163.454,
+      "pages": {
+        "cache_peak": 1,
+        "leave_ms": 0.126,
+        "lost": 1,
+        "prefetch_reads": 0,
+        "read_count": 6,
+        "return_ms": 85.754,
+        "reused": 1
+      },
+      "remounts": 64,
+      "route_cpu_ticks": 0,
+      "route_p50_ms": 15.362,
+      "route_p95_ms": 1394.27,
+      "route_stats": {
+        "evictions": 165,
+        "field_builds": 178,
+        "field_reused": 19,
+        "ring_builds": 1265,
+        "ring_reused": 14421,
+        "road_builds": 35,
+        "road_reused": 4,
+        "support_builds": 49,
+        "support_reused": 27
+      },
+      "route_total_ms": 6292.501,
+      "same_node_reused": 23
+    },
+    "cpu_tick_note": "OS process tick sampler returned 0 on the sandbox host; unavailable, not used as evidence of speedup."
+  }
+}

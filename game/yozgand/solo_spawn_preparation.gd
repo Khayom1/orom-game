@@ -16,7 +16,7 @@ func _valid(shell,scene,ticket:int)->bool:
 func _pages_left(n:Node)->int:
 	if not is_instance_valid(n):return 0
 	if not n.failed.is_empty():error="facade resource"
-	return n.queued.size()+int(n.read_index>=0)
+	return n.required_pending_count() if n.has_method("required_pending_count") else n.queued.size()+int(n.read_index>=0)
 func _queues(s:CanvasLayer)->Dictionary:
 	var land:Node3D=s.world
 	var town:Node=land.panj_quarter

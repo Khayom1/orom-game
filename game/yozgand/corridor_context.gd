@@ -11,6 +11,12 @@ const CAP := 6
 var route: Node3D
 var bins: Dictionary = {}
 var active: Dictionary = {}
+# At most two fully detached native background bins. Existing physical
+# shell children leave the PhysicsServer world when the bin is detached.
+const BIN_REUSE_LIMIT:=2
+var bin_reuse:Dictionary={}
+var bin_builds:=0
+var bin_reused:=0
 var admitted := 0
 var crops := 0
 var groves := 0
@@ -179,7 +185,7 @@ func update_focus(at: Vector3) -> void:
 		var s := (int(key)+.5)*CELL
 		if absf(s-station.x)>UNLOAD:
 			var n: Node3D = active[key]
-			remove_child(n);n.queue_free();active.erase(key)
+			active.erase(key);_stash_bin(key,n)
 	var wanted: Array = []
 	for key in bins.keys():
 		var s := (int(key)+.5)*CELL
@@ -201,17 +207,39 @@ func set_landscape_dressed(value:bool,at:Vector3)->void:
 			remove_child(_wood)
 			_wood.queue_free()
 			_wood=null
-	_drop_all()
+	_drop_all(false);_clear_bin_cache()
 	landscape.set_enabled(dressed,at)
 	if is_instance_valid(country_verges):country_verges.set_enabled(dressed,at)
 	_last=Vector3.INF;update_focus(at)
 
-func _drop_all() -> void:
-	for n: Node3D in active.values():
-		remove_child(n);n.queue_free()
+func _stash_bin(k:int,n:Node3D)->void:
+	remove_child(n);bin_reuse[k]=n
+	while bin_reuse.size()>BIN_REUSE_LIMIT:
+		var first:int=bin_reuse.keys()[0]
+		var old:Node3D=bin_reuse[first]
+		bin_reuse.erase(first);old.free()
+
+func _clear_bin_cache()->void:
+	for n:Node3D in bin_reuse.values():
+		if is_instance_valid(n):n.free()
+	bin_reuse.clear()
+
+func _exit_tree()->void:
+	_clear_bin_cache()
+
+func _drop_all(remember:bool=true) -> void:
+	for k:int in active.keys():
+		var n:Node3D=active[k]
+		if remember:_stash_bin(k,n)
+		else:
+			remove_child(n);n.queue_free()
 	active.clear()
 
 func _mount(k: int) -> void:
+	if bin_reuse.has(k):
+		var existing:Node3D=bin_reuse[k]
+		bin_reuse.erase(k);add_child(existing);active[k]=existing;bin_reused+=1;return
+	bin_builds+=1
 	var parent := Node3D.new()
 	parent.name="NearbyBackground%03d"%k
 	add_child(parent)
