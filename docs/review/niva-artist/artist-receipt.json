@@ -1,0 +1,11 @@
+{
+  "name": "Lada Niva 1600 - \u0412\u0410\u0417-2121 \u00ab\u041d\u0438\u0432\u0430\u00bb",
+  "description": "This Lada was created completely by myself over the course of several weeks. I learned a lot regarding modelling, texturing and shading and I hope you share my love for these render! I think this car turned out to be the best car i ever did, both from technical as well as from an more artsy point of view.\nI used Blender and Autodesk Maya for modelling and unwrapping, Substance Painter for Baking and Texturing and Blender for Rendering. Im also currently into making this car work in Unreal Engine - more to be expected soon!",
+  "faceCount": 315453,
+  "isDownloadable": true,
+  "author": "marcteuber",
+  "license": "http://creativecommons.org/licenses/by/4.0/",
+  "original_artist": "https://sketchfab.com/marcteuber",
+  "artifact": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-057/f6f344ba44464afcaecd6e73ac59f50b.glb",
+  "sha256": "cccd87352a0d6fbbbb6d3258d2fa46b9c03a91f870bed120e0731048409fa4f9"
+}

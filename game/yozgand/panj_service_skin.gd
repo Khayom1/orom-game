@@ -91,6 +91,10 @@ func set_detail(want_near:bool)->bool:
 					# Household seating otherwise leaves the shins straight down in the
 					# road. Fit this left-hand drive footwell once, not every tick.
 					_fit_w202_resident(driver.rig)
+				if model=="lada_niva":
+					# The real donor Niva's pedals and wheel are farther forward than the
+					# generic household chair. Fit once while the cabin is materialized.
+					_fit_niva_resident(driver.rig)
 		elif not is_instance_valid(driver):
 			driver=Driver.new();driver.name="ServiceDriver";driver.model_index=int(spec.driver_model)
 			var cushion:=Vector3(-.341,.505,.082) if model=="toyota_corolla_s_2012" else Vector3(-.36,.446,.005)
@@ -126,6 +130,12 @@ func set_detail(want_near:bool)->bool:
 # The authored compact UAZ is a forward-control cab. It has a raised footwell,
 # unlike the previous service pickup; solve the actual driver's pose exactly
 # once against its real seat/steering anchors, without any frame callback.
+func _fit_niva_resident(rig:Skeleton3D)->void:
+	_pose_limb_once(rig,"L Thigh","L Calf","L Foot",Vector3(-.49,.498,-.67),Vector3(-.14,.85,-.75))
+	_pose_limb_once(rig,"R Thigh","R Calf","R Foot",Vector3(-.26,.482,-.67),Vector3(.14,.85,-.75))
+	_pose_limb_once(rig,"L UpperArm","L Forearm","L Hand",Vector3(-.51,.998,-.25),Vector3(-.65,-.72,.19))
+	_pose_limb_once(rig,"R UpperArm","R Forearm","R Hand",Vector3(-.23,.998,-.25),Vector3(.65,-.72,.19))
+
 func _fit_w202_resident(rig:Skeleton3D)->void:
 	_pose_limb_once(rig,"L Thigh","L Calf","L Foot",Vector3(-.492,.365,-.652),Vector3(-.16,.85,-.78))
 	_pose_limb_once(rig,"R Thigh","R Calf","R Foot",Vector3(-.254,.349,-.657),Vector3(.16,.85,-.78))
@@ -216,6 +226,7 @@ func _decorate()->void:
 		if spec.has("traffic_profile"):
 			var tail:=RoadVehicles.vector(spec.traffic_profile.brake_lamp)
 			m.position=Vector3(side*tail.x,tail.y,tail.z)
+			if spec.get("model","")=="lada_niva":lens.size=Vector3(.095,.045,.010)
 		m.visible=false;m.visibility_range_end=29.;m.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		body.add_child(m);_lamps.append(m)
 

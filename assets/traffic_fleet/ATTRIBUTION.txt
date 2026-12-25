@@ -14,11 +14,16 @@ nor the vehicle manufacturers are represented as sponsoring OROM.
   Changes: scaled and oriented to road coordinates, wheels assigned rolling
   pivots, diffuse textures resized/compacted, distance mesh and Godot scenes.
 
-• Lada Niva: “Lada Niva Low Poly”, kuwalol93.
-  Creator: https://sketchfab.com/kuwalol93
-  Work: https://sketchfab.com/3d-models/lada-niva-low-poly-f685db8377ef4979839d7a99d63aeb8f
-  Changes: normalized scale and winding, animated wheel pivots, revised olive
-  finish, glazing, cabin, light lenses and wheel detail; near/far Godot scenes.
+• Lada Niva 1600 (VAZ-2121): “Lada Niva 1600 - ВАЗ-2121 «Нива»”, marcteuber.
+  Creator: https://sketchfab.com/marcteuber
+  Work: https://sketchfab.com/3d-models/lada-niva-1600-2121-f6f344ba44464afcaecd6e73ac59f50b
+  Public CC BY 4.0 artist-labelled copy: https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-057/f6f344ba44464afcaecd6e73ac59f50b.glb
+  Changes: undo presentation open-panel transforms, adapt matching original
+  door/bumper/cabin/glazing and artist PBR textures, mirror matching closed
+  door and mirrors, mute paint hue, fit four preserved source wheel pivots,
+  source-derived near/far LODs and shared compressed mobile atlases.
+  This replaces the older kuwalol93 Niva; its attribution remains in
+  tools/traffic_art/vendor_notes/lada-adaptation.md as historical provenance.
 
 • Daewoo Nexia: “Small price car”, Oliv1e, modeled after the 2004 Daewoo Nexia.
   Creator: https://sketchfab.com/Oliv1e

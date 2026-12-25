@@ -1,0 +1,61 @@
+{
+  "checks": 3865,
+  "adult_profiles": 84,
+  "skinned_vertex_samples_per_orientation": 496859,
+  "min_roof_clearance_m": 0.13220179080963,
+  "min_lowest_skin_point_m": 0.41588392853737,
+  "shared_solar_checks": "101/101",
+  "triangle_counts": {
+    "near": [
+      13785,
+      14562
+    ],
+    "far": [
+      6387,
+      6241
+    ]
+  },
+  "rendered_scene_draws": {
+    "near": [
+      13,
+      13
+    ],
+    "far": [
+      4,
+      4
+    ]
+  },
+  "rendered_scene_primitives": {
+    "near": [
+      23093,
+      23870
+    ],
+    "far": [
+      6391,
+      6245
+    ]
+  },
+  "source_native_asset_bytes": {
+    "lada_niva_far.scn": {
+      "size": 125377,
+      "sha256": "a5cc3f323098bce8209f304da88c984625cb4616ae17c8893ada0f917319bf8f"
+    },
+    "lada_niva_near.scn": {
+      "size": 381469,
+      "sha256": "c8238d020302a1de1b93050fb81bb9146a1106c212ea6dbc2bb418cd0b60705b"
+    },
+    "niva_artist_base.res": {
+      "size": 3114881,
+      "sha256": "91c40d5ad5184bee08540aa434c294ef2250ece9be1790263460a86734f44524"
+    },
+    "niva_artist_normal.res": {
+      "size": 2665940,
+      "sha256": "ca3bc5f57962906b1131f40e672c6ee762620888b2c911a98000839317731473"
+    },
+    "niva_artist_orm.res": {
+      "size": 2726120,
+      "sha256": "aab6e7901cff4fad1133ec68ee9e60ee23d08eb22cb77c8785830616d72c2b77"
+    }
+  },
+  "phone_fps_verified": false
+}
