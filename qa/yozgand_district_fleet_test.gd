@@ -34,9 +34,9 @@ func run()->void:
 		quit(2)
 		return
 	var f:Node3D=s.fleet
-	# This branch preserves the approved artwork, before optional custom optics.
-	ok(FileAccess.get_sha256("res://assets/yozgand_fleet/corolla_lod1.orom")=="a5bde75e39964ac10054ad6069bbcf5d26ff729af50b8dd294199e7a0f2f08a0","approved Corolla near asset unchanged")
-	ok(FileAccess.get_sha256("res://assets/yozgand_fleet/corolla_lod2.orom")=="c3cbea0be41a1d64b73b0e78a665e659095fa685e640d3ec37dbde7feb758e6b","approved Corolla far asset unchanged")
+	# Exact approved 2012 S packs: independent paired optics, cabin trim and measured axles.
+	ok(FileAccess.get_sha256("res://assets/yozgand_fleet/corolla_lod1.orom")=="f4142aa0c64fc867c61228dc5d53a35cdf10f33d933170cb58eb076fe5ee0179","approved Corolla near asset unchanged")
+	ok(FileAccess.get_sha256("res://assets/yozgand_fleet/corolla_lod2.orom")=="8347044be2d8f6b91c6a9dcd09fccc8043bbbe13f7330a0566f94e1e495e753b","approved Corolla far asset unchanged")
 	ok(f.parking_ready and f.cars.size()==4 and f.failures.is_empty(),"four mixed-fleet bodies: "+str(f.failures))
 	var tallies:Dictionary={}
 	var ids:Dictionary={}

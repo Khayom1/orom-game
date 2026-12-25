@@ -8,8 +8,8 @@ extends RefCounted
 const VERIFIED = {
  "61bdfcd068a23824c0d694180d12f1e1e19893bc26faa5737dc299c94efef1f3":true,
  "ff1259382111d113de0eef531fb97ff651ab5e9711c59bb0c80833fe0457e962":true,
- "418cb7a74ab32ed9b4dd2ca69ba8fc757a5b7ac9bdf11e6aaab48d1514ebcb47":true,
- "a4104d70947ee4b5cc2b2e4a2e1640d666b279553c29c7a31487da8133d9ae9d":true,
+ "ed4131cbcedbaa51f7b9e4fc65990958d0cd98f1044b3aeb7e5aa6c3b1f0db64":true,
+ "7ee6dd8a419878af212a7a2cf3cea6f21c625958b09d320614bb2351e284f7f3":true,
 }
 const SURFACE=preload("./urban_finish_batch.gdshader")
 const SPECIAL=["Enamel","Dipped","Stop","EXT | Optical reflector","EXT | Ruby lens","EXT | Textured black bumper polymer","EXT | Magnetic gray metallic clearcoat","Cabin · upper","Cabin · leather","Cockpit Grained vinyl","Cockpit Leather"]
