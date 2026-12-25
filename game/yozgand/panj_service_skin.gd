@@ -87,6 +87,10 @@ func set_detail(want_near:bool)->bool:
 					driver.position=RoadVehicles.vector(spec.traffic_profile.driver_base)+Vector3(0,.46,.46)
 					if model=="daewoo_nexia":driver.position+=Vector3(0,-.045,.06)
 				driver.rotation.y=PI;driver.set_meta(&"actor_id",resident.id);driver.freeze_cabin_pose()
+				if model=="mercedes_c_class_w202":
+					# Household seating otherwise leaves the shins straight down in the
+					# road. Fit this left-hand drive footwell once, not every tick.
+					_fit_w202_resident(driver.rig)
 		elif not is_instance_valid(driver):
 			driver=Driver.new();driver.name="ServiceDriver";driver.model_index=int(spec.driver_model)
 			var cushion:=Vector3(-.341,.505,.082) if model=="toyota_corolla_s_2012" else Vector3(-.36,.446,.005)
@@ -122,6 +126,14 @@ func set_detail(want_near:bool)->bool:
 # The authored compact UAZ is a forward-control cab. It has a raised footwell,
 # unlike the previous service pickup; solve the actual driver's pose exactly
 # once against its real seat/steering anchors, without any frame callback.
+func _fit_w202_resident(rig:Skeleton3D)->void:
+	_pose_limb_once(rig,"L Thigh","L Calf","L Foot",Vector3(-.492,.365,-.652),Vector3(-.16,.85,-.78))
+	_pose_limb_once(rig,"R Thigh","R Calf","R Foot",Vector3(-.254,.349,-.657),Vector3(.16,.85,-.78))
+	# Hands have no per-frame controller; attach at either side of the actual
+	# tilted steering rim, leaving the pelvis, height and root transform alone.
+	_pose_limb_once(rig,"L UpperArm","L Forearm","L Hand",Vector3(-.504,.851,-.422),Vector3(-.65,-.72,.19))
+	_pose_limb_once(rig,"R UpperArm","R Forearm","R Hand",Vector3(-.246,.851,-.422),Vector3(.65,-.72,.19))
+
 func _fit_forward_control_pose()->void:
 	var rig:Skeleton3D=driver.skeleton
 	_pose_limb_once(rig,"L UpperArm","L Forearm","L Hand",Vector3(-.551,1.369,-1.408),Vector3(.85,-.5,.15))

@@ -62,3 +62,7 @@ https://creativecommons.org/licenses/by/4.0/ (CC BY 4.0)
 OROM modifications: axle orientation, body scale/fit, wheel groups, cab glass,
 texture compression, geometric LODs, seat/hand anchors, text and solar shadow.
 This is independently produced adapted art, not official vehicle manufacturer content.
+
+Mercedes C-Class W202 headlamp and grille texture only: photographic crops from “Mercedes-Benz W202 - C class.jpg”, Ben griffiths uk (own work), public-domain dedication.
+https://commons.wikimedia.org/wiki/File:Mercedes-Benz_W202_-_C_class.jpg
+OROM adaptations: perspective rectification, luminance compression, guards, fit to W202 curved lens and grille. The 3D body remains OROM artwork.

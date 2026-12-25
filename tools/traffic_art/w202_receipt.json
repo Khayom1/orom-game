@@ -32,17 +32,17 @@
   "lods": [
     {
       "lod": "near",
-      "triangles": 13650,
+      "triangles": 13552,
       "surface_triangles": {
         "Enamel": 4112,
-        "Trim": 4006,
+        "Trim": 3908,
         "Glazing": 44,
         "Wheel_x4": 5488
       },
       "unique_materials": 4,
       "draw_surfaces": 7,
-      "glb_bytes": 738908,
-      "sha256": "057aaa4459c55cea98157ab92df596bbb15d1a77c5d6af60baffebb2ff431e0a",
+      "glb_bytes": 900020,
+      "sha256": "d39ec7f6e14b3fa4598265cd7120b386dbcb9c70e31c85d7b9ec72fa87de8e73",
       "wheels": {
         "WheelFL": [
           -0.7495,
@@ -68,17 +68,17 @@
     },
     {
       "lod": "far",
-      "triangles": 3198,
+      "triangles": 3158,
       "surface_triangles": {
         "Enamel": 1016,
-        "Trim": 1370,
+        "Trim": 1330,
         "Glazing": 44,
         "Wheel_x4": 768
       },
       "unique_materials": 4,
       "draw_surfaces": 7,
-      "glb_bytes": 208108,
-      "sha256": "282e2cd3f711ac89b100fae69a18d79fa89ea54532988cb29df9238c48788938",
+      "glb_bytes": 328848,
+      "sha256": "d76fec41527da17ef230bc0a4cbdf648f153e884b1886e15a21e20a3a92c4274",
       "wheels": {
         "WheelFL": [
           -0.7495,
@@ -104,5 +104,5 @@
     }
   ],
   "reference": "https://media.mercedes-benz.com/en/article/e8cd17bc-742d-4ef5-a784-7057c08b5975",
-  "provenance": "New original vertex geometry, using only the OROM mesh utility and measured dimensions; photo is a visual reference only. No downloaded art, logos or textures."
+  "provenance": "OROM body/wheels; optical photograph by Ben griffiths uk released to the public domain; rectification by OROM. No third-party full-body model."
 }

@@ -9,7 +9,7 @@ def verify(path):
  assert magic==b'glTF' and ver==2 and n==len(raw) and chunk==b'JSON'
  gltf=json.loads(raw[20:20+njson]);buf=raw[28+njson:]
  def attr(ix):
-  a=gltf['accessors'][ix];view=gltf['bufferViews'][a['bufferView']];k={'VEC3':3,'VEC4':4,'SCALAR':1}[a['type']];fmt={5126:'f',5123:'H',5121:'B'}[a['componentType']]
+  a=gltf['accessors'][ix];view=gltf['bufferViews'][a['bufferView']];k={'VEC2':2,'VEC3':3,'VEC4':4,'SCALAR':1}[a['type']];fmt={5126:'f',5123:'H',5121:'B'}[a['componentType']]
   return list(struct.iter_unpack('<'+fmt*k,buf[view['byteOffset']:view['byteOffset']+view['byteLength']]))
  w={i['name']:i for i in gltf['nodes'] if i['name'].startswith('Wheel')}
  assert len(w)==4 and set(w)=={'WheelFL','WheelFR','WheelRL','WheelRR'} and {i['mesh'] for i in w.values()}=={1}
@@ -20,7 +20,12 @@ def verify(path):
    assert all(math.isfinite(v) for a in pos for v in a) and max(idx)<len(pos) and len(idx)%3==0
    assert all(.9998 < sum(v*v for v in n) < 1.0002 for n in nor)
    tris+=factor*len(idx)//3
- assert not gltf.get('textures') and len(gltf['materials'])==4
+ assert len(gltf['textures'])==1 and len(gltf['materials'])==4
+ assert gltf['materials'][1]['pbrMetallicRoughness']['baseColorTexture']['index']==0
+ uv=attr(body['primitives'][1]['attributes']['TEXCOORD_0'])
+ assert all(0<=x<=1 and 0<=y<=1 for x,y in uv)
+ assert sum(y<.5 and x<.5 for x,y in uv)>30 and sum(y<.5 and x>.5 for x,y in uv)>10
+ assert sum(y>.7 for x,y in uv)>400
  assert abs(min(x[1] for x in attr(wheel['primitives'][0]['attributes']['POSITION']))+.307)<.00001
  assert abs(w['WheelRL']['translation'][2]-w['WheelFL']['translation'][2]-2.690)<.00001
  return tris,sh(raw)

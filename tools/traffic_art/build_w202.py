@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """OROM-owned 1990s W202-inspired traffic art. Run python3 tools/traffic_art/build_w202.py OUTPUT.
-New surface lofts, optics, ornamental seams and wheels; uses project LR127 mesh math. No third-party art data."""
+Original lofts and wheels using project LR127 math; front optics from an adapted public-domain W202 photograph."""
 import sys,math,struct,json,hashlib
+import base64
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'prototypes/jarvis3/j3-lr127-rural-fleet/lanes/art/tools'))
@@ -191,6 +192,63 @@ def clad(parts,near):
  for s in [-1,1]:
   if near:tube(t,[add(hood(z,s*(.86-.36*sat((-z-1.02)/1.22))),(0,.002,0)) for z in ls(-2.224,-1.035,13)],.0038,col('#50616a'),4)
  cabbody(parts,near)
+
+# Bend the photo-derived optics over the existing negative-Z fascia. No extra mesh or
+# material: ordinary trim samples a white swatch, optical faces alone receive local UVs.
+def mapped_quad(t,Q,UV,normal):
+ if not hasattr(t,'optuv'):t.optuv={}
+ # Each optical position/normal has a unique white vertex for sampling.
+ mark=len(t.ind); t.quad(*Q,(1.,1.,1.,1.),normal)
+ for idx in t.ind[mark:]:
+  pi=min(range(4),key=lambda j:sum((t.pos[idx][k]-Q[j][k])**2 for k in range(3)))
+  t.optuv[idx]=UV[pi]
+def tileUV(x,u,v):
+ return ((x+.5+223*u)/512.,(16.5+103*v)/256.)
+def optic_sheet(t,face,side,near):
+ # u from fender to grille; v from top to bottom of the moulded W202 optic.
+ top=[(0,.706,.682),(.10,.686,.710),(.26,.642,.718),(.61,.504,.736),(.87,.399,.740),(1,.357,.723)]
+ bot=[(0,.729,.573),(.10,.704,.555),(.26,.639,.548),(.61,.501,.542),(.87,.401,.544),(1,.338,.555)]
+ curvature=lambda u:math.sin(math.pi*u)
+ def at(u,v):
+  xt=interp([(a,b) for a,b,_ in top],u);xb=interp([(a,b) for a,b,_ in bot],u)
+  yt=interp([(a,c) for a,_,c in top],u);yb=interp([(a,c) for a,_,c in bot],u)
+  return face(side*(xt*(1-v)+xb*v),yt*(1-v)+yb*v,.035+.007*curvature(u)*math.sin(math.pi*v))
+ us=sorted({*[a for a,_,_ in top],*ls(0.,1.,6 if near else 4)});vs=ls(0.,1.,2 if near else 1)
+ rim=[at(u,0) for u in us]+[at(u,1) for u in reversed(us)]
+ center=tuple(sum(q[i] for q in rim)/len(rim) for i in range(3))
+ for a,b in zip(rim,rim[1:]+rim[:1]):
+  outside=lambda q:(center[0]+(q[0]-center[0])*1.036,center[1]+(q[1]-center[1])*1.080,q[2]+.003)
+  t.quad(outside(a),outside(b),b,a,GASK,(0,0,-1))
+ for a,b in zip(us,us[1:]):
+  for v,w in zip(vs,vs[1:]):
+   uv=[(a,v),(b,v),(b,w),(a,w)]
+   mapped_quad(t,[at(x,y) for x,y in uv],[tileUV(16,x,y) for x,y in uv],(0,0,-1))
+
+ # The amber prism wraps continuously onto the fender. All points follow the
+ # section of the *actual* bumper and wing; no isolated floating side polygon.
+ stations=[-L*.5,-2.21,-2.17,-2.145] if near else [-L*.5,-2.145]
+ tip_top=at(0,0);tip_bottom=at(0,1)
+ for j,z in enumerate(stations):
+  f=(z+L*.5)/(.100)
+  top_y=.682-.021*f;bot_y=.573+.033*f
+  p=lambda y:(side*(side_x(z,y)+.0035),y,zsurf(z,1))
+  next_top,next_bottom=p(top_y),p(bot_y)
+  mapped_quad(t,[tip_top,next_top,next_bottom,tip_bottom],[tileUV(16,u,v) for u,v in [(.01,0),(.17,0),(.17,1),(.01,1)]],(side,0,-.2))
+  tip_top,tip_bottom=next_top,next_bottom
+
+def grille_sheet(t,face,near):
+ # Rectified mesh has a physical brow and louver depth, not a rectangle floating over the bumper.
+ def at(u,v):
+  w=.313*(1-v)+.274*v
+  y=.764*(1-v)+.555*v
+  return face((u*2.-1.)*w,y,.026+.005*(1-(2*u-1)**2)+(.0013*math.cos(16*math.pi*v) if near else 0))
+ us=ls(0.,1.,2); vs=ls(0.,1.,16 if near else 2)
+ for a,b in zip(us,us[1:]):
+  for c,d in zip(vs,vs[1:]):
+   uv=[(a,c),(b,c),(b,d),(a,d)]
+   # Grille photograph is symmetric except for the real centre divider.
+   mapped_quad(t,[at(x,y) for x,y in uv],[tileUV(272,x,y) for x,y in uv],(0,0,-1))
+
 def fascia(parts,near):
  p,t=parts['Enamel'],parts['Trim']
  # A true curved face continuous with side/hood. Column z also varies across bumper levels.
@@ -227,36 +285,14 @@ def fascia(parts,near):
     patch([(s0*.217,.302),(s0*.608,.302),(s0*.638,.313),(s0*.219,.313)],.041,col('#6c7678'))
    # Elevated upright trapezoidal brightwork grille and W202 rectangular wraparound compound lamps.
    q=[(-.296,.543),(.296,.543),(.346,.752),(.325,.784),(-.325,.784),(-.346,.752)];ring(q,.020,.095,CH,col('#20272a'))
-   for j in range(4 if near else 3):
-    y=.565+j*.047;w=.282+j*.010;patch([(-w,y),(w,y),(w,y+.007),(-w,y+.007)],.028,BRIGHT)
-   patch([(-.006,.548),(.006,.548),(.006,.774),(-.006,.774)],.029,CH)
+   grille_sheet(t,face,near)
    patch([(-.436,.289),(.436,.289),(.457,.349),(-.457,.349)],.023,DARK)
    if near:
     for j in range(9):
      x=-.398+j*.1;patch([(x,.293),(x+.014,.293),(x+.014,.344),(x,.344)],.025,BUMP)
    for s in [-1,1]:
-    coords=[(.327,.547),(.475,.535),(.688,.553),(.743,.681),(.704,.721),(.365,.744),(.342,.712)]
-    coords=[(s*x,y) for x,y in coords];ring(coords,.023,.073,GASK,col('#b3bdba'))
-    # Curved prismatic reflector/lens, warm corner indicator on the outside.
-    for cx,rx,cy,ry in [(.435,.061,.637,.054),(.571,.057,.625,.049)]:
-     n=18 if near else 6
-     def q(rx,ry,i,d):
-      a=math.tau*i/n;return face(s*(cx+rx*math.cos(a)),cy+ry*math.sin(a),d)
-     for j in range(n):
-      color=rgba('#d2d5c7') if math.sin((j+.5)*math.tau/n)>.0 else rgba('#8a9290')
-      t.quad(q(rx,ry,j,.027),q(rx,ry,j+1,.027),q(rx*.48,ry*.50,j+1,.031),q(rx*.48,ry*.50,j,.031),color,(0,0,-1))
-      t.tri(q(rx*.48,ry*.5,j,.031),q(rx*.48,ry*.5,j+1,.031),face(s*cx,cy,.035),BRIGHT,(0,0,-1))
-    patch([(s*.666,.554),(s*.692,.56),(s*.730,.68),(s*.701,.693),(s*.673,.676)],.035,AMBER)
-    if near:
-     for k in range(9):
-      x=.366+k*.033; t.quad(face(s*x,.566,.037),face(s*(x+.002),.566,.037),face(s*(x+.009),.704,.037),face(s*(x+.007),.704,.037),col('#a8b3af'),(0,0,-1))
+    optic_sheet(t,face,s,near)
     patch([(s*.51,.309),(s*.644,.316),(s*.660,.347),(s*.507,.340)],.044,col('#788687'))
-    # The outer lens physically returns around the front fender, so amber remains visible from the side.
-    root=face(s*.729,.624,.033)
-    outer=lambda y,z,m:(s*m,y,z)
-    pts=[outer(.568,root[2]+.001,.725),outer(.681,root[2]+.01,.739),outer(.691,-2.045,.789),outer(.664,-2.019,.803),outer(.602,-2.041,.793)]
-    t.poly(pts,col('#a28a5b'),(s,0,-.73))
-    t.poly([outer(.606,-2.055,.786),outer(.674,-2.046,.794),outer(.663,-2.011,.807),outer(.608,-2.024,.802)],AMBER,(s,0,-.3))
   else:
    for s in [-1,1]:
     # Signature triangular / vertically ribbed tail clusters flow from trunk into rear quarters.
@@ -311,29 +347,34 @@ def export(near):
  buf=bytearray();acc=[];views=[];materials=[]
  for name,metal,rough in [('Enamel',.38,.31),('Trim',.17,.43),('Glazing',.05,.20),('Wheel',.17,.53)]:
   mat={'name':name,'pbrMetallicRoughness':{'baseColorFactor':[1,1,1,1],'metallicFactor':metal,'roughnessFactor':rough}}
+  if name=='Trim':mat['pbrMetallicRoughness']['baseColorTexture']={'index':0}
   if name=='Glazing' and near:mat.update(alphaMode='BLEND',doubleSided=True)
   materials.append(mat)
  def attr(vals,k,fmt,ctype,target):
   buf.extend(b'\x00'*(-len(buf)%4));start=len(buf);data=[x for v in vals for x in v] if k>1 else vals
   buf.extend(struct.pack('<'+str(len(data))+fmt,*data));views.append({'buffer':0,'byteOffset':start,'byteLength':len(buf)-start,'target':target})
-  a={'bufferView':len(views)-1,'componentType':ctype,'type':{1:'SCALAR',3:'VEC3',4:'VEC4'}[k],'count':len(vals)}
+  a={'bufferView':len(views)-1,'componentType':ctype,'type':{1:'SCALAR',2:'VEC2',3:'VEC3',4:'VEC4'}[k],'count':len(vals)}
   if k==4:a['normalized']=True
   if k==3:a.update(min=[min(x[i] for x in vals) for i in range(3)],max=[max(x[i] for x in vals) for i in range(3)])
   acc.append(a);return len(acc)-1
  def prim(part,mat):
   ci=attr([[max(0,min(255,round(a*255))) for a in q] for q in part.color],4,'B',5121,34962)
-  return {'attributes':{'POSITION':attr(part.pos,3,'f',5126,34962),'NORMAL':attr(part.norm,3,'f',5126,34962),'COLOR_0':ci},'indices':attr(part.ind,1,'H',5123,34963),'material':mat}
+  spec={'attributes':{'POSITION':attr(part.pos,3,'f',5126,34962),'NORMAL':attr(part.norm,3,'f',5126,34962),'COLOR_0':ci},'indices':attr(part.ind,1,'H',5123,34963),'material':mat}
+  if mat==1:spec['attributes']['TEXCOORD_0']=attr([part.optuv.get(i,(.50,.84)) for i in range(len(part.pos))],2,'f',5126,34962)
+  return spec
  meshes=[{'name':'Body','primitives':[prim(part,i) for i,part in enumerate(body.values())]},{'name':'StampedAlloy','primitives':[prim(w,3)]}]
  nodes=[{'name':'Body','mesh':0}];wheels={}
  for i,ax in enumerate(AX):
   for s in [-1,1]:
    name='Wheel'+'FR'[i]+('L' if s<0 else 'R');loc=[s*TRACK[i]/2,R,ax];nodes.append(dict(name=name,mesh=1,translation=loc));wheels[name]=loc
  doc={'asset':{'version':'2.0','generator':'OROM original W202 traffic loft v1'},'scene':0,'scenes':[{'name':ID,'nodes':list(range(5))}],'nodes':nodes,'meshes':meshes,'materials':materials,'buffers':[{'byteLength':len(buf)}],'bufferViews':views,'accessors':acc}
+ image=(Path(__file__).resolve().parent/'w202_optics.png').read_bytes()
+ doc.update(images=[{'name':'Esprit optics','uri':'data:image/png;base64,'+base64.b64encode(image).decode()}],samplers=[{'magFilter':9729,'minFilter':9987,'wrapS':33071,'wrapT':33071}],textures=[{'source':0,'sampler':0}])
  meta=json.dumps(doc,separators=(',',':')).encode();meta+=b' '*(-len(meta)%4);buf.extend(b'\0'*(-len(buf)%4))
  data=struct.pack('<4sIII4s',b'glTF',2,len(meta)+len(buf)+28,len(meta),b'JSON')+meta+struct.pack('<I4s',len(buf),b'BIN\0')+buf
  lod='near' if near else 'far';file=OUT/(ID+'_'+lod+'.glb');file.write_bytes(data)
  counts={k:len(v.ind)//3 for k,v in body.items()};counts['Wheel_x4']=4*len(w.ind)//3
  return dict(lod=lod,triangles=sum(counts.values()),surface_triangles=counts,unique_materials=4,draw_surfaces=7,glb_bytes=len(data),sha256=hashlib.sha256(data).hexdigest(),wheels=wheels)
 if __name__=='__main__':
- result={'id':ID,'dimensions_m':[W,H,L],'track_front_rear_m':TRACK,'wheel_radius_m':R,'axles_z_m':AX,'brake_lens_right_xyz_m':[.62,.736,2.170],'driver_seat_xyz_m':[-.375,.514,.025],'driver_base_xyz_m':[-.375,.004,-.435],'lods':[export(True),export(False)],'reference':'https://media.mercedes-benz.com/en/article/e8cd17bc-742d-4ef5-a784-7057c08b5975','provenance':'New original vertex geometry, using only the OROM mesh utility and measured dimensions; photo is a visual reference only. No downloaded art, logos or textures.'}
+ result={'id':ID,'dimensions_m':[W,H,L],'track_front_rear_m':TRACK,'wheel_radius_m':R,'axles_z_m':AX,'brake_lens_right_xyz_m':[.62,.736,2.170],'driver_seat_xyz_m':[-.375,.514,.025],'driver_base_xyz_m':[-.375,.004,-.435],'lods':[export(True),export(False)],'reference':'https://media.mercedes-benz.com/en/article/e8cd17bc-742d-4ef5-a784-7057c08b5975','provenance':'OROM body/wheels; optical photograph by Ben griffiths uk released to the public domain; rectification by OROM. No third-party full-body model.'}
  print(json.dumps(result,indent=2));(OUT/'w202_receipt.json').write_text(json.dumps(result,indent=2)+'\n')

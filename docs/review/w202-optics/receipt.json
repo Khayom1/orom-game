@@ -1,0 +1,50 @@
+{
+  "adult_profiles": 84,
+  "art_rigs": [
+    "F01M01",
+    "F01M02",
+    "F02M03"
+  ],
+  "total_posed_vertex_samples_per_orientation": 496859,
+  "production_clearance_tests": "W202_NATIVE 2858/2858",
+  "old_lowest_skinned_point_range_m": [
+    -0.022511,
+    0.055911
+  ],
+  "new_lowest_skinned_point_range_m": [
+    0.282884,
+    0.297988
+  ],
+  "roof_gap_range_m": [
+    0.016329,
+    0.119544
+  ],
+  "old_profiles_below_sill": 84,
+  "new_profiles_below_sill": 0,
+  "near_triangles_before_after": [
+    13650,
+    13552
+  ],
+  "far_triangles_before_after": [
+    3198,
+    3158
+  ],
+  "same_capture_draws_before_after_near": [
+    14,
+    14
+  ],
+  "same_capture_draws_before_after_far": [
+    9,
+    9
+  ],
+  "capture_scene_primitives_before_after_near": [
+    22958,
+    22860
+  ],
+  "capture_scene_primitives_before_after_far": [
+    3202,
+    3162
+  ],
+  "hardware_phone_fps": null,
+  "native_runtime": "Godot 4.6.3 Linux x86_64; Mesa software OpenGL Compatibility (captures); native headless with real skin weights (fit checks)."
+}
