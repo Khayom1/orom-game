@@ -223,3 +223,5 @@ OROM adapts the independently authored vehicle and its painted PBR atlas to
 the Panj market service chassis, two geometric LODs and fictional signage.
 Original author and vehicle manufacturer do not sponsor OROM. See
 `tools/transport/market_art/README.md` for provenance and reproduction.
+
+- Corolla S near-seat woven insert: [Fabric 012 by ambientCG](https://ambientcg.com/view?id=Fabric012), [CC0](https://docs.ambientcg.com/license/); neutral charcoal albedo adaptation. See [source and evidence](docs/COROLLA_MODEL_HANDOFF.md).

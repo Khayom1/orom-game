@@ -137,6 +137,8 @@ func _premium(model: String, role: String) -> Node3D:
 			return null
 		if preload("./urban_finish_batch.gd").VERIFIED.has(models.get(model,{}).get("files",{}).get(role,{}).get("sha256","")):
 			preload("./urban_finish_batch.gd").apply(root)
+		if model==COROLLA and role=="premium_near":
+			_fit_corolla_seat_weave(root)
 		var scene := PackedScene.new()
 		var error := scene.pack(root)
 		root.free()
@@ -144,6 +146,22 @@ func _premium(model: String, role: String) -> Node3D:
 			return null
 		_cache[key] = scene
 	return (_cache[key] as PackedScene).instantiate() as Node3D
+
+# The supplier's woven panel is already a textured draw with authored seat UVs.
+# Replace only its albedo; close, per cached tier, shared between car instances.
+# No per-frame work or added materials/surfaces. The distant shell never loads it.
+func _fit_corolla_seat_weave(car:Node3D)->void:
+	var cabin:=car.find_child("CorollaCabin",true,false) as MeshInstance3D
+	if cabin==null or not cabin.mesh is ArrayMesh:return
+	for slot in cabin.mesh.get_surface_count():
+		var mat:=cabin.mesh.surface_get_material(slot) as StandardMaterial3D
+		if mat==null or mat.resource_name!="Cabin · woven" or mat.albedo_texture==null:continue
+		var weave:=load("res://assets/corolla_cabin/charcoal_woven.png") as Texture2D
+		if weave==null:return
+		# The imported materials belong to this freshly parsed GLB, before cache packing.
+		mat.albedo_texture=weave
+		mat.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+		return
 
 func _mesh_child(parent: Node3D, mesh: Mesh, label: String) -> MeshInstance3D:
 	var n := MeshInstance3D.new()
