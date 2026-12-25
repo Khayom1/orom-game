@@ -542,9 +542,9 @@ func _make_meshes()->void:
 	_near_herb_material.set_shader_parameter("preserve_verge_distance_fade",false)
 	# High physical tree artwork is selected per actual nearby stem. Every
 	# broadleaf cell always retains the same-source low draw medium / far.
-	# Grass uses photo-textured artist geometry; blossom shrubs retain native art.
+	# Grass and flowering shrubs are batched photo-textured artist geometry.
 	for k in 5:
-		_near.append(ART.medium(k) if k<3 else (preload("res://assets/vegetation_photographic/verge_grass.res") if k==3 else _tree(k,false)))
+		_near.append(ART.medium(k) if k<3 else (preload("res://assets/vegetation_photographic/verge_grass.res") if k==3 else preload("res://assets/flowering_shrub/shrub.res")))
 		_far.append(ART.distant(k) if k<3 else null)
 
 

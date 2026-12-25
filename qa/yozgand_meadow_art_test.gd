@@ -13,7 +13,7 @@ func run()->void:
  var w:=AREA.instantiate() as Node3D;root.add_child(w)
  var r:Node3D=w.corridor
  var layer:Node3D=w.route_context.landscape
- ck(layer.far_mesh[0].surface_get_material(0).albedo_texture!=null and layer.far_mesh[1].surface_get_material(0).albedo_texture!=null,"actual far species use textured silhouettes")
+ ck(layer.far_mesh[0].surface_get_material(0).get_shader_parameter("tree_atlas") is Texture2D and layer.far_mesh[1].surface_get_material(0).get_shader_parameter("tree_atlas") is Texture2D,"actual far species use textured silhouettes")
  ck(w.route_context._tree_mesh==layer.near_mesh[1],"old stock cone replaced by genuine shared poplar art")
  var records:Dictionary={};var left:=0;var right:=0;var herb:=0;var shrub:=0;var peak_batches:=0;var peak_instances:=0
  var floor_ok:=0;var floor_sample:=0;var min_gap:=INF

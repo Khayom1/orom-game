@@ -32,6 +32,9 @@ DYNAMIC = (
     # Binary grass meshes reference external photo material and two atlases.
     "assets/vegetation_photographic/*.res", "assets/vegetation_photographic/*.webp",
     "assets/vegetation_photographic/*.tres", "assets/vegetation_photographic/*.gdshader",
+    # Source shrub mesh uses two photo atlases through its binary material.
+    "assets/flowering_shrub/*.res", "assets/flowering_shrub/*.webp",
+    "assets/flowering_shrub/*.tres", "assets/flowering_shrub/*.gdshader",
     "assets/audio/bird_recorded.ogg", "assets/audio/bird_recorded_1.ogg", "assets/audio/step_water_recorded.res",
     "assets/phone/wallpaper.svg", "assets/characters/player.glb",
     "assets/characters/player_arms.glb", "assets/characters/kamol.glb",

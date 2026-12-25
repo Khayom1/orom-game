@@ -33,7 +33,11 @@ vec3 road_photo_colour(vec3 pigment, vec4 data, float gravel_share, float resolv
 	return pigment*(1.+grain);
 }
 float road_photo_roughness(float rough, vec4 data, float gravel_share, float strength) {
-	float measured=mix(clamp(data.a,.69,.93),clamp(data.a,.84,.99),gravel_share);
+	// The actual 2K asphalt atlas is concentrated at 144..149 / 255.
+	// A hard 0.69 minimum flattened all but one of its 4,194,304 texels.
+	// Add a soft weathering bias instead: retain measured stone-to-binder
+	// ordering and broaden loose gravel, without turning dry paving into water.
+	float measured=mix(data.a*.84+.19, data.a*.65+.32, gravel_share);
 	return mix(rough,measured,.77*strength);
 }
 vec3 road_photo_normal(vec3 n, vec3 dx, vec3 dy, vec2 ux, vec2 uy,

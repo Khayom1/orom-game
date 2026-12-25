@@ -81,6 +81,15 @@ void fragment(){
 			soil=road_photo_colour(soil,road_study,photo_gravel,photo_cover);
 			rough=road_photo_roughness(rough,road_study,photo_gravel,photo_cover);
 		}
+		// A real two-lane road has a pair of contact paths in each lane;
+		// use a single axle pair on a narrow shared road, fade through junctions.
+		float lane_offset=max(hw*.5-.08,0.)*smoothstep(2.2,3.15,hw);
+		float tyre_distance=abs(abs(abs(x+body*.16)-lane_offset)-.74);
+		float wheel=(1.-smoothstep(.12,.46,tyre_distance))*tint.a*(1.-grit_bank);
+		rough=max(.53,rough-.065*wheel);
+		// Dielectric binder reflects at grazing angles; unsealed ground still
+		// uses the existing dust response. No global reflection boost.
+		spec=mix(.33+.025*wheel,.21,grit_bank);
 		// Fine binder seals trace only irregular repair boundaries. Stable AA.
 		float patch_aa=clamp(fwidth(rem)*.55,.001,.030);
 		soil-=vec3(.021)*(1.-smoothstep(.003+patch_aa,.010+patch_aa,abs(rem-.620)));

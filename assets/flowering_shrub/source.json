@@ -1,0 +1,51 @@
+{
+  "artist": "Rico Cilliers",
+  "title": "Shrub 01",
+  "publisher": "Poly Haven",
+  "asset": "https://polyhaven.com/a/shrub_01",
+  "metadata": "https://api.polyhaven.com/files/shrub_01",
+  "terms": "https://polyhaven.com/license",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "scope": "CC0 asset geometry and its photograph-derived material only; no website imagery used.",
+  "used_files": [
+    {
+      "local": "plant.gltf",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/shrub_01/shrub_01_2k.gltf",
+      "size": 2895,
+      "publisher_md5": "b4dba9051ffc1eae61780af528973499",
+      "sha256": "21f6db42b2e8948b44f635cfc26bdd8c00b91f11c6a3bd46c7c27d789168009b"
+    },
+    {
+      "local": "shrub_01.bin",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/shrub_01/shrub_01.bin",
+      "size": 5239664,
+      "publisher_md5": "baf77d162f397f43fa4737b545d73e1a",
+      "sha256": "a8646f51386c84b12a6be8324dd0c2357c393c9108aac911847a203cf490b426"
+    },
+    {
+      "local": "shrub_01_diff_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/shrub_01/shrub_01_diff_2k.jpg",
+      "size": 1651989,
+      "publisher_md5": "cd89f941ba9e5c60cbeee50e0b269e2c",
+      "sha256": "d464a823982b28832a92d3edacc62461adfb3f99117829127e79eb253051e940"
+    },
+    {
+      "local": "alpha.png",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/shrub_01/shrub_01_alpha_2k.png",
+      "size": 297762,
+      "publisher_md5": "dabea4c2ea5710c231d58cf94b85e6b3",
+      "sha256": "238e65642075a5317d5a68b509dfef4f369fd6e76b84528bc37eac95587edd24"
+    }
+  ],
+  "derived": "Six of the supplied flowering weed specimens composed into one roadside plant. Root-connected stem reductions, source UV leaves, localized two-axis captures of 21 source inflorescences, two trimmed full-source far portraits. No claim as to local plant species.",
+  "topology": {
+    "source_selected_triangles": 145460,
+    "native_triangles": [
+      2874,
+      1673,
+      4
+    ],
+    "surfaces": 1
+  }
+}

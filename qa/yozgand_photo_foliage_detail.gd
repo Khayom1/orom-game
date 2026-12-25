@@ -24,7 +24,12 @@ func run()->void:
   baseline._make_meshes()
  var counts:=[]
  # Broadleaf trees are deliberately replaced and verified by the anatomy QA.
- for k in [3,4]:
+ # The new scanned shrub uses real flower clusters and a distinct photo atlas.
+ # Its geometry and both index LODs are covered by flowering_shrub_source.gd.
+ var shrub:Mesh=bank._near[4]
+ check(shrub==preload("res://assets/flowering_shrub/shrub.res"),"new scanned flowering species selected")
+ check(shrub.get_surface_count()==1,"one instanced shrub surface")
+ for k in [3]:
   var m:Mesh=bank._near[k];var a=m.surface_get_arrays(0);var tags:PackedVector2Array=a[Mesh.ARRAY_TEX_UV2]
   var photo:=0;var variant0:=0;var variant1:=0;var blossoms:=0
   for i in range(0,tags.size(),3):

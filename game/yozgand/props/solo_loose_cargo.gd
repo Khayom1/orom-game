@@ -38,9 +38,14 @@ var _panj:Node3D
 var _pending_market:Node3D
 var _shapes:Array[Shape3D]=[]
 var _materials:Array[PhysicsMaterial]=[]
-var _meshes:Array[ArrayMesh]=[]
+# Script is visible to all session types. Request the shared assets only when
+# this Solo node actually mounts, not when a title or LAN script is parsed.
+const ART_FILES := ["res://assets/market_cargo/crate.res","res://assets/market_cargo/can.res"]
+var _art:Array[ArrayMesh]=[]
 
 func _ready()->void:
+	for path:String in ART_FILES:
+		ResourceLoader.load_threaded_request(path,"ArrayMesh")
 	var land:=get_parent()
 	if land.has_signal("initial_build_finished") and not land.get("build_ok"):
 		land.connect("initial_build_finished",_after_mount,CONNECT_ONE_SHOT)
@@ -87,6 +92,10 @@ func _physics_process(_dt:float)->void:
 	set_physics_process(false)
 
 func _build_profiles()->void:
+	for path:String in ART_FILES:
+		var status:=ResourceLoader.load_threaded_get_status(path)
+		var art:ArrayMesh=load(path) if status==ResourceLoader.THREAD_LOAD_INVALID_RESOURCE else ResourceLoader.load_threaded_get(path)
+		_art.append(art)
 	var crate:=BoxShape3D.new();crate.size=Vector3(.65,.42,.49)
 	var can:=CylinderShape3D.new();can.radius=.225;can.height=.59
 	_shapes=[crate,can]
@@ -94,7 +103,7 @@ func _build_profiles()->void:
 		var surf:=PhysicsMaterial.new()
 		surf.friction=.48 if steel else .73
 		surf.bounce=.11 if steel else .035
-		_materials.append(surf);_meshes.append(_mesh(steel))
+		_materials.append(surf)
 
 func _place(row:Array,approx:Vector3,facing:Vector3,context:RefCounted=null)->void:
 	var steel:bool=row[1]
@@ -131,50 +140,6 @@ func _place(row:Array,approx:Vector3,facing:Vector3,context:RefCounted=null)->vo
 	var hull:=CollisionShape3D.new()
 	hull.shape=_shapes[k];body.add_child(hull)
 	var visual:=MeshInstance3D.new()
-	visual.mesh=_meshes[k];visual.visibility_range_end=90.;body.add_child(visual)
+	visual.mesh=_art[k];visual.visibility_range_end=90.;body.add_child(visual)
 	add_child(body)
 	body.sleeping=true
-
-func _mesh(steel:bool)->ArrayMesh:
-	# Bake trim and silhouette to one mesh/surface per family; shared by its instances.
-	var s:=SurfaceTool.new()
-	s.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var mat:=StandardMaterial3D.new()
-	mat.vertex_color_use_as_albedo=true;mat.vertex_color_is_srgb=true
-	mat.roughness=.55 if steel else .92
-	mat.metallic=.42 if steel else 0.
-	s.set_material(mat)
-	if steel:
-		# Closed galvanized return can, two rolled seams, lid and folded handle.
-		for ring in [[-.295,.265,.211,.214,Color("#708b8c")],[-.19,-.167,.224,.224,Color("#a8bbb5")],[.16,.185,.224,.224,Color("#a8bbb5")],[.264,.279,.219,.217,Color("#afc1ba")]]:
-			var cy:=CylinderMesh.new()
-			cy.radial_segments=16;cy.rings=0
-			cy.height=float(ring[1])-float(ring[0]);cy.bottom_radius=ring[2];cy.top_radius=ring[3]
-			_append(s,cy,Vector3.UP*(float(ring[1])+float(ring[0]))*.5,ring[4])
-		_box(s,Vector3(.11,.017,.036),Vector3(0,.286,0),Color("#576b68"))
-	else:
-		var pale:=Color("#ad804e");var dark:=Color("#765232")
-		_box(s,Vector3(.61,.046,.46),Vector3(0,-.185,0),dark)
-		for x in [-1.,1.]:
-			for z in [-1.,1.]:
-				_box(s,Vector3(.046,.405,.044),Vector3(x*.293,-.004,z*.214),dark)
-		for j in 3:
-			var y:float=-.127+j*.145
-			var shade:=pale.darkened(.085*float(j%2))
-			for sign_v in [-1.,1.]:
-				_box(s,Vector3(.65,.107,.026),Vector3(0,y,sign_v*.232),shade)
-				_box(s,Vector3(.026,.107,.424),Vector3(sign_v*.310,y,0),shade.lightened(.04))
-	s.index()
-	return s.commit()
-
-func _box(s:SurfaceTool,size:Vector3,at:Vector3,color:Color)->void:
-	var b:=BoxMesh.new()
-	b.size=size
-	_append(s,b,at,color)
-
-func _append(s:SurfaceTool,mesh:PrimitiveMesh,at:Vector3,color:Color)->void:
-	var data:=mesh.get_mesh_arrays()
-	var verts:PackedVector3Array=data[Mesh.ARRAY_VERTEX]
-	var normals:PackedVector3Array=data[Mesh.ARRAY_NORMAL]
-	for i:int in data[Mesh.ARRAY_INDEX]:
-		s.set_color(color);s.set_normal(normals[i]);s.add_vertex(verts[i]+at)

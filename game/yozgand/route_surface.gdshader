@@ -100,7 +100,9 @@ void fragment(){
  float rough=mix(.87-.055*repair,.99,edge);
  float spec=mix(.46+.04*core,.36,edge);
  if(photo_active)rough=road_photo_roughness(rough,study,edge,photo_strength);
- rough=clamp(rough-.095*core*(1.-edge),.68,.99);
+ // The wearing course and patches remain diffuse, except for the
+ // broad directional lobe of traffic polish. No mirror or emission.
+ rough=clamp(rough-.080*core*(1.-edge),.52,.99);
  if(district_pavement_wetness>0.0){
   float allowed=(1.-smoothstep(w-.55,w-.18,ax))*(1.-clamp(coverage,0.,1.));
   float film=rain_paving_film(allowed,mid.g,land.g,mid.r);

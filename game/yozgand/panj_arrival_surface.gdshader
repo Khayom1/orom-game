@@ -46,6 +46,7 @@ float ground_duff(vec2 m, vec2 at, float r) {
 }
 void fragment(){
 	vec2 p=street_m;
+	vec2 local_span=fwidth(p); // before discontinuous coverage/discard
 	float ahead=max(p.y,0.);
 	float side=p.x<0.?-1.:1.;
 	float lane=lane_x(ahead,side);
@@ -83,10 +84,6 @@ void fragment(){
 	float photo_strength=road_photo_coverage(world_dx,world_dy)*(1.-soft_shoulder);
 	vec4 study=vec4(.5,.5,.5,.9);
 	bool photo_active=road_photo_ready && !ground_only && photo_strength>.001;
-	if(photo_active){
-		study=road_photo_sample(photo_uv,photo_dx,photo_dy,edge);
-		result=road_photo_colour(result,study,edge,photo_strength);
-	}
 	float pavement_detail_mask=1.;
 	float paint_coverage=0.;
 	if(ground_only){
@@ -123,11 +120,24 @@ void fragment(){
 		// Reveal the older pavement inside the hinge. The original approach
 		// kerb does not end under a full-width hard-cut rectangle.
 		if(ahead<6.5 && smoothstep(.05,6.5,ahead)<continuity)discard;
-		vec2 aa=clamp(vec2(fwidth(p.x),fwidth(p.y))*.66,vec2(.003),vec2(.65));
+		vec2 aa=clamp(local_span*.66,vec2(.003),vec2(.65));
 		// One crossing aligned with the existing central civic promenade; divides
 		// into two bars over the actual bypass branches, never across bare soil.
 		float s=8.9;
 		float crossing=area(p,vec2(-19.,s-1.16),vec2(19.,s+1.16),aa);
+		float falloff=smoothstep(hw+1.32,hw+1.76,d);
+		float mobility=max(crossing*(1.-smoothstep(15.4,16.0,absx)),1.-falloff);
+		if(ahead>3.0 && mobility<continuity)discard;
+		// Leave the existing central stone spine intact where the cross-street
+		// landings do not intentionally join it at the new zebra crossing.
+		float spine=(1.-smoothstep(1.36,1.92,absx))*smoothstep(6.0,9.0,ahead)*(1.-crossing);
+		if(spine>continuity)discard;
+		// UV gradients were computed above the discard: rejected approach
+		// pixels no longer read either 2K pavement texture.
+		if(photo_active){
+			study=road_photo_sample(photo_uv,photo_dx,photo_dy,edge);
+			result=road_photo_colour(result,study,edge,photo_strength);
+		}
 		float lam=max(aa.x,.012)/.66;
 		float u=absx/.66;
 		float strip=(bars_integral(u+lam)-bars_integral(u-lam))/(2.*lam);
@@ -138,13 +148,6 @@ void fragment(){
 		// stock floor remains the walk collider and carries wheels back out.
 		float curb_gate=smoothstep(5.2,7.2,ahead)*(1.-smoothstep(16.0,20.,ahead));
 		float verge_strip=smoothstep(hw+.04,hw+.17,d)*(1.-smoothstep(hw+1.36,hw+1.63,d))*curb_gate;
-		float falloff=smoothstep(hw+1.32,hw+1.76,d);
-		float mobility=max(crossing*(1.-smoothstep(15.4,16.0,absx)),1.-falloff);
-		if(ahead>3.0 && mobility<continuity)discard;
-		// Leave the existing central stone spine intact where the cross-street
-		// landings do not intentionally join it at the new zebra crossing.
-		float spine=(1.-smoothstep(1.36,1.92,absx))*smoothstep(6.0,9.0,ahead)*(1.-crossing);
-		if(spine>continuity)discard;
 		float path_area=smoothstep(hw-.08,hw+.03,d)*crossing*(1.-smoothstep(14.85,16.17,absx));
 		vec2 grout=p/vec2(.46,.32);
 		grout.x+=.5*mod(floor(grout.y),2.);
@@ -169,13 +172,18 @@ void fragment(){
 		// Existing pedestrian paving/curbs/tactile tiles keep their stone relief.
 		pavement_detail_mask=(1.-max(max(verge_strip,path_area),max(curb,swale*.59)));
 		float tile=area(p,vec2(-16.,s-.85),vec2(16.,s+.85),aa)*smoothstep(hw+.08,hw+.15,d)*(1.-smoothstep(hw+.59,hw+.70,d));
-		float pip_fade=1.-smoothstep(.019,.088,length(fwidth(p)));
+		float pip_fade=1.-smoothstep(.019,.088,length(local_span));
 		float pips=mix(.48,smoothstep(.26,.61,length(fract(p*9.)-.5)),pip_fade);
 		result=mix(result,vec3(.621,.482,.257)+vec3(-.038*pips+chip*.17),tile*.86);
 		pavement_detail_mask*=1.-tile*.86;
 		result=mix(result,vec3(.751,.720,.626)+vec3(chip*.13),paint);
 		op_rough=mix(.94-.10*repair,.98,edge);
 		if(photo_active)op_rough=road_photo_roughness(op_rough,study,edge,photo_strength*pavement_detail_mask*(1.-paint));
+		// Follow the two actual branch centrelines, not a world-space stripe.
+		float bare=pavement_detail_mask*(1.-edge)*(1.-paint);
+		float wheel=(1.-smoothstep(.12,.46,abs(d+.15*bed-.74)))*bare;
+		op_rough=max(.53,op_rough-.065*wheel);
+		op_spec=mix(op_spec,.33+.025*wheel,bare);
 		if(district_pavement_wetness>0.0){
 			float allowed=smoothstep(3.9,6.5,ahead)*(1.-smoothstep(18.,19.,ahead))
 				*(1.-smoothstep(hw-.48,hw-.18,d))*(1.-clamp(crossing,0.,1.));
