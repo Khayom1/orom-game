@@ -12,6 +12,8 @@ var units:Array=[]
 var tracks:Array=[]
 var offboard:Array=[]
 var assigned:Dictionary={}
+# Only this controller may release its own resident claims.
+var owned_claims:Dictionary={}
 var used_on:Dictionary={}
 var ranks_ready:=false
 var poll:=0.
@@ -23,6 +25,7 @@ var rank_swaps:=0
 var reservations:Dictionary={}
 var pool_cursor:=0
 var school_day:=-1
+var pending_manifest:Array=[[],[]]
 const NEAR_CAP:=4
 # Game minutes use the existing shared clock (one minute per game second).
 # Depart independently when an incoming car needs the bay; a late or empty
@@ -54,7 +57,7 @@ func _update(dt:float,now:float,eye:Vector3,scan:bool)->void:
 	_walks(dt,now,eye,scan)
 	for u:Dictionary in units:_run(u,dt,now,eye,scan)
 func _ensure_lease(id:String)->bool:
-	if d.taxi_claims.has(id):return true
+	if d.taxi_claims.has(id):return owned_claims.has(id)
 	if is_instance_valid(d.room_for(id)) or d.passage.trip.has(id):return false
 	if d.walkers.has(id):
 		var a:CharacterBody3D=d.walkers[id]
@@ -62,9 +65,10 @@ func _ensure_lease(id:String)->bool:
 		# timetable can reclaim them at a distant doorway/cab.
 		if is_instance_valid(a) and d._watched(a.global_position) and a.global_position.distance_squared_to(d.player.global_position)<45.*45.:return false
 		d._remove(id)
-	d.taxi_claims[id]=true
+	d.taxi_claims[id]=true;owned_claims[id]=true
 	return true
-func _cease(id:String)->void:d.taxi_claims.erase(id)
+func _cease(id:String)->void:
+	if owned_claims.erase(id):d.taxi_claims.erase(id)
 func _car(u:Dictionary,eye:Vector3)->void:
 	var pos:Vector3=u.track.point(u.s);var dist:=eye.distance_to(pos)
 	if u.car and dist>225. and _player_slot(u)<0:
@@ -81,7 +85,7 @@ func _car(u:Dictionary,eye:Vector3)->void:
 	if dist<=182. and reg._visible(pos) and not reg.visit.game._loading:return
 	var driver:String=Book.DRIVERS[u.n]
 	if not _ensure_lease(driver):return
-	var spec:Dictionary={"model":"opel_astra_g","tint":"cabd9a","stripe":"715936","label":"ТАКСӢ","role":&"regional_school_taxi","driver_model":0 if u.n%2==0 else 4,"driver_id":driver}
+	var spec:Dictionary={"model":"opel_astra_g","tint":"cabd9a","stripe":"715936","label":"ТАКСӢ","role":&"regional_school_taxi","driver_model":0 if u.n%2==0 else 4,"driver_id":driver,"household_driver":d.rows[driver]}
 	var n:=Car.new()
 	if n.mount(reg,{"id":2300040+u.n,"depart":0,"direction":0,"station":u.s},u.track,spec):
 		u.car=n
@@ -202,6 +206,8 @@ func _open(now:float)->void:
 	# A saved world opens mid-service: these are six trips already in
 	# progress, not six cars teleporting away from the newly watched rank.
 	var fractions:=[.82,.51,.22,.82,.51,.22]
+	var minute:=fposmod(now,1440.)
+	var service_open:=minute>=340. and minute<=1150.
 	for i in 10:
 		var bay:=i%2;var t:RefCounted=tracks[bay];var phase:="stand";var s:=0.
 		if i in [2,3]:phase="panj_stand";s=t.market
@@ -210,14 +216,14 @@ func _open(now:float)->void:
 			s=t.service_station(i<7,fractions[i-4])
 		var u:Dictionary={"n":i,"bay":bay,"track":t,"s":s,"phase":phase,"car":null,"riders":[],"board_at":now,"stand_since":now,"cycles":0,"player_arrival_hold":false}
 		units.append(u);_ensure_lease(Book.DRIVERS[i])
-		if i>=4:
+		if i>=4 and service_open:
 			var r=_new(SEED_CARGO[i-4],t,phase=="outbound",bay,0)
 			if r:
 				r.slot=_free_slot(u,r)
 				if r.slot>=0:r.board();u.riders.append(r);used_on[r.id]=floori(now/1440.)
 				else:r.retire();assigned.erase(r.id);_cease(r.id)
 	# Two original Panj visitors per rank, finishing real market errands.
-	for n in 4:
+	for n in (4 if service_open else 0):
 		var bay:=n%2;var r=_new(SEED_CARGO[6+n],tracks[bay],false,bay,n/2)
 		if r:_go_rank(r,false,bay,now);used_on[r.id]=floori(now/1440.)
 	ranks_ready=true
@@ -237,12 +243,29 @@ func _queue_size(home:bool,bay:int)->int:
 	return count
 func _demand(now:float)->void:
 	var day:=floori(now/1440.);var minute:=fposmod(now,1440.)
-	if minute>=345. and minute<760. and school_day!=day:
-		school_day=day;var ids:=Book.manifest(d.rows,day)
+	# Keep an actual daily manifest pending until a verified path, free
+	# queue place and resident claim are all available. Never enqueue the
+	# same resident twice or wrap a full queue onto an occupied position.
+	if school_day!=day:
+		school_day=day
+		pending_manifest=Book.manifest(d.rows,day)
+	if minute>=345. and minute<760.:
 		for bay in 2:
-			for id:String in ids[bay]:
-				var r=_new(id,tracks[bay],true,bay,_queue_size(true,bay)%4)
-				if r:used_on[id]=day;_go_rank(r,true,bay,now)
+			for id:String in pending_manifest[bay].duplicate():
+				if used_on.get(id,-1)==day:
+					pending_manifest[bay].erase(id);continue
+				# A child must travel before school, not be booked as a
+				# late substitute at noon after the real morning deadline.
+				if Book.purpose(id)=="school" and minute>=430.:
+					pending_manifest[bay].erase(id);continue
+				if Book.Ownership.owns_car(id):
+					pending_manifest[bay].erase(id);continue
+				var place:=_free_queue_place(true,bay)
+				if place<0:break
+				var r=_new(id,tracks[bay],true,bay,place)
+				if r:
+					used_on[id]=day;_go_rank(r,true,bay,now)
+					pending_manifest[bay].erase(id)
 	# Extra ordinary errands are staggered and at most once per resident
 	# per day. A school passenger must already attend the real Panj shift.
 	if minute<340. or minute>1150.:return
@@ -251,10 +274,13 @@ func _demand(now:float)->void:
 		for j in SHOPPERS.size():
 			var idx: int=posmod(pool_cursor+j+day*7,SHOPPERS.size());var id: String=SHOPPERS[idx]
 			if used_on.get(id,-1)==day or not _eligible(id):continue
-			var r=_new(id,tracks[bay],true,bay,_queue_size(true,bay))
+			var place:=_free_queue_place(true,bay)
+			if place<0:break
+			var r=_new(id,tracks[bay],true,bay,place)
 			if r:
 				_go_rank(r,true,bay,now);used_on[id]=day;pool_cursor+=j+1;break
 func _reclaim(r:RefCounted,path:PackedVector3Array)->bool:
+	if d.taxi_claims.has(r.id) and not owned_claims.has(r.id):return false
 	if is_instance_valid(r.body):
 		var foot:Vector3=r.body.global_position;r.start(path);r.position=foot
 		r.body.follow_once(PackedVector3Array([path[0],path[1]]));return true
@@ -266,7 +292,7 @@ func _reclaim(r:RefCounted,path:PackedVector3Array)->bool:
 			# replace a watched person with a copy parked at the rank.
 			var q:=a.global_position
 			if Vector2(q.x-path[0].x,q.z-path[0].z).length()<24.:
-				d.walkers.erase(r.id);d.taxi_claims[r.id]=true;r.body=a;r.start(path);r.position=q
+				d.walkers.erase(r.id);d.taxi_claims[r.id]=true;owned_claims[r.id]=true;r.body=a;r.start(path);r.position=q
 				a.retiring=false;a.follow_once(PackedVector3Array([path[0],path[1]]));return true
 	if not _ensure_lease(r.id):return false
 	r.start(path);return true

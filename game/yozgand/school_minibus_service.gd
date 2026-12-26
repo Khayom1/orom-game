@@ -21,6 +21,10 @@ const START_PICKUP:=380.
 const TARGET_DEPARTURE:=410.
 const LAST_DEPARTURE:=430.
 const DISMISSAL:=746.
+# Five in-game hours are 300 minutes on the shared world clock,
+# independent of wall time or rendering speed.
+const SCHOOL_VISIT_MINUTES:=300.
+const SCHOOL_BELL:=465.
 const RETURN_DEADLINE:=790.
 const RETURN_LATEST:=820.
 const HOME_STOP_SLOT:=-1
@@ -53,6 +57,7 @@ var mount_rejections:=0
 var visibility_holds:=0
 var last_depart:=0.
 var last_arrive:=0.
+var school_ready_at:=0.
 func setup(owner:Node)->void:reg=owner
 func _physics_process(dt:float)->void:
  if not is_instance_valid(reg) or not reg.route.ready or not reg.visit.active() or reg.visit._app_paused or not reg.visit._app_focused or reg.visit.visit_controls.menu_open:return
@@ -128,7 +133,7 @@ func _admit(now:float,minute:float)->void:
  var today:=floori(now/1440.)
  if today==day or minute<START_PICKUP or minute>RETURN_DEADLINE or minute>=LAST_DEPARTURE and minute<465.:return
  if not _lease(DRIVER):return
- day=today;station=0.
+ day=today;station=0.;school_ready_at=0.
  if is_instance_valid(car):
   # Re-admit the driver to the retained parked shell, not a second bus.
   car.skin.set_detail(false);car.s=0.;car.speed=0.
@@ -138,6 +143,8 @@ func _admit(now:float,minute:float)->void:
   # record of a ride that was not simulated.
   if minute<465. or minute>RETURN_DEADLINE:_cease(DRIVER);return
   station=track.market;phase="class_wait"
+  # Recovery follows the actual school timetable, not an invented boarding.
+  school_ready_at=_return_ready_time(day,SCHOOL_BELL+day*1440.)
   for slot in PUPILS.size():
    var id:String=PUPILS[slot]
    if _eligible(id) and Calendar.at(d.rows[id],floori(now)).get("site","")=="panj_school":_spawn_pupil(id,slot,false)
@@ -217,7 +224,10 @@ func _depart(now:float,home:bool)->void:
   _finish_shift();return
  phase="outbound" if home else "inbound";last_depart=now;dispatched+=1
  if is_instance_valid(car):car.speed=0.;car.hold_time=0.
+static func _return_ready_time(service_day:int, arrived_abs:float)->float:
+ return maxf(service_day*1440.+DISMISSAL,arrived_abs+SCHOOL_VISIT_MINUTES)
 func _drop(now:float,home:bool)->void:
+ if not home:school_ready_at=_return_ready_time(day,now)
  for id:String in boarded.keys():
   var e:Dictionary=riders[id];var r:RefCounted=e.r;r.unseat()
   var path:=_path(r.p,home,r.slot)
@@ -296,14 +306,14 @@ func tick(dt:float,now:float,eye:Vector3)->void:
     if r.arrived:
      _handoff(r,false);e.state="class";school_arrivals+=1
      if m<465.:dropped_before_bell+=1
-   if poll and now>=day*1440.+DISMISSAL and e.state=="class":
+   if poll and now>=school_ready_at and e.state=="class":
     if _reclaim(r):e.state="to_stop"
-  if now>=day*1440.+DISMISSAL:
+  if now>=school_ready_at:
    _step_board(now,eye,dt,false)
    # Delayed children keep their school-side whereabouts; the bus does
    # not leave until the same actual roster is aboard, never strands them.
    if poll and not boarded.is_empty() and boarded.size()==riders.size():_depart(now,false)
-   elif poll and now>=maxf(day*1440.+RETURN_LATEST,last_arrive+65.):
+   elif poll and now>=maxf(day*1440.+RETURN_LATEST,school_ready_at+65.):
     # Bounded wait. A genuinely blocked/missed passenger returns through
     # ordinary resident commute, rather than vanishing or freezing the bus.
     for id:String in riders.keys():
@@ -337,7 +347,7 @@ func claims_resident(id:String)->bool:
  var m:=fposmod(current_minute,1440.)
  return phase=="idle" and day!=today and is_instance_valid(d) and track!=null and not profile.is_empty() and Calendar.school_open(floori(current_minute)) and m>=340. and m<START_PICKUP and _available(DRIVER) and (id==DRIVER or id in PUPILS)
 func snapshot()->Dictionary:
- return {"day":day,"phase":phase,"station":station,"boarded":boarded.duplicate(),"riders":riders.size(),"dispatched":dispatched,"school_arrivals":school_arrivals,"returned":homecomings,"actual_boardings":actual_boardings,"before_bell":dropped_before_bell,"return_boarded":return_boarded,"late_riders":late_riders,"live":is_instance_valid(car),"mount_attempts":mount_attempts,"mount_rejections":mount_rejections,"visibility_holds":visibility_holds}
+ return {"day":day,"phase":phase,"station":station,"boarded":boarded.duplicate(),"riders":riders.size(),"dispatched":dispatched,"school_arrivals":school_arrivals,"returned":homecomings,"actual_boardings":actual_boardings,"before_bell":dropped_before_bell,"return_boarded":return_boarded,"return_ready_at":school_ready_at,"late_riders":late_riders,"live":is_instance_valid(car),"mount_attempts":mount_attempts,"mount_rejections":mount_rejections,"visibility_holds":visibility_holds}
 func _exit_tree()->void:
  for e:Dictionary in riders.values():e.r.retire()
  if is_instance_valid(d):
