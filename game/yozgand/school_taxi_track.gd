@@ -19,6 +19,7 @@ var town_origin:=Vector3.ZERO
 var home_origin:=Vector3.ZERO
 var child_drop_station:=-1.
 var child_drop_door:=Vector3.ZERO
+var child_drop_stops:Array[Dictionary]=[]
 func virtual_time(s:float)->float:
 	var i:int=data._index(s)
 	return lerpf(data.times[i],data.times[i+1],clampf((s-data.dist[i])/maxf(.001,data.dist[i+1]-data.dist[i]),0.,1.))
@@ -102,23 +103,33 @@ const CHILD_DROP_BASE:=13602.
 const CHILD_DROP_OFFSET:=3.4
 const CHILD_DROP_TAPER:=28.
 func add_child_dropoff(world:Node3D)->bool:
-	if data.limit_m<CHILD_DROP_BASE+CHILD_DROP_TAPER or market>=CHILD_DROP_BASE-CHILD_DROP_TAPER:return false
-	var anchor:=data.point(CHILD_DROP_BASE)
-	# Fail closed if the map/route has changed since its native audit.
-	if Vector2(anchor.x,anchor.z).distance_to(Vector2(9.,122.))>8.:return false
+	var southern:=_insert_child_dropoff(world,CHILD_DROP_BASE,CHILD_DROP_OFFSET,Vector2(9.,122.),[133,134])
+	# The private route to gate 123 has no safe shoulder directly outside
+	# the gate. A wider screened section one block farther on is used.
+	if southern:
+		_insert_child_dropoff(world,13828.,3.0,Vector2(-68.,335.),[123])
+		_insert_child_dropoff(world,13140.,3.0,Vector2(-215.923,308.8653),[135])
+	return southern
+
+func _insert_child_dropoff(world:Node3D,base_station:float,lateral:float,expected:Vector2,addresses:Array)->bool:
+	if data.limit_m<base_station+CHILD_DROP_TAPER or market>=base_station-CHILD_DROP_TAPER:return false
+	for existing:Dictionary in child_drop_stops:
+		if absf(float(existing.station)-base_station)<70.:return false
+	var anchor:=data.point(base_station)
+	if Vector2(anchor.x,anchor.z).distance_to(expected)>8.:return false
 	var old:=data
 	var changed:=Regional.Track.new()
 	var new_station:=-1.
-	var lo:=CHILD_DROP_BASE-CHILD_DROP_TAPER
-	var hi:=CHILD_DROP_BASE+CHILD_DROP_TAPER
+	var lo:=base_station-CHILD_DROP_TAPER
+	var hi:=base_station+CHILD_DROP_TAPER
 	for i in old.pts.size():
 		if old.dist[i]>=lo:break
 		changed.append(old.pts[i],old.speed[i])
 	for j in range(57):
 		var s:=lo+float(j)
 		var p:=old.pose(s)
-		var taper:=1.-smoothstep(6.,CHILD_DROP_TAPER,absf(s-CHILD_DROP_BASE))
-		var v:=p.origin+p.basis.x*CHILD_DROP_OFFSET*taper
+		var taper:=1.-smoothstep(6.,CHILD_DROP_TAPER,absf(s-base_station))
+		var v:=p.origin+p.basis.x*lateral*taper
 		v.y=world.visit_floor_at(v.x,v.z)+.103
 		if not v.is_finite():return false
 		changed.append(v,minf(3.25,old.cap(s)))
@@ -126,6 +137,14 @@ func add_child_dropoff(world:Node3D)->bool:
 	for i in old.pts.size():
 		if old.dist[i]>hi:changed.append(old.pts[i],old.speed[i])
 	if new_station<=market:return false
-	data=changed;limit_m=data.limit_m;child_drop_station=new_station
-	child_drop_door=data.pose(child_drop_station)*Vector3(1.6,0.,.2)
+	var delta:=changed.limit_m-old.limit_m
+	data=changed;limit_m=data.limit_m
+	for existing:Dictionary in child_drop_stops:
+		if float(existing.station)>hi:existing.station=float(existing.station)+delta
+		existing.door=data.pose(float(existing.station))*Vector3(1.6,0.,.2)
+	child_drop_stops.append({"station":new_station,"door":data.pose(new_station)*Vector3(1.6,0.,.2),"addresses":addresses})
+	child_drop_stops.sort_custom(func(a:Dictionary,b:Dictionary)->bool:return float(a.station)<float(b.station))
+	for existing:Dictionary in child_drop_stops:
+		if 133 in existing.addresses:
+			child_drop_station=float(existing.station);child_drop_door=existing.door
 	return true

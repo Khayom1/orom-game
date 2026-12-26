@@ -77,7 +77,41 @@ four-wheel support tests, with zero failures; 2,397 sampled pedestrian
 positions across the three actual children were clear. Native separate
 stop/path QA 11/11; native school roundtrip 13/13, six early drop-offs
 across two tested returns, all twelve homecomings and zero late riders.
-The inspected near-gate pull-out for house #123 did not meet hull clearance
-and is not enabled; #123, #132 and #135 still use the northern shared
-lay-by and their individually mapped home walks. These are valid measured
+At the southern-stop revision, the inspected near-gate pull-out for
+#123 did not meet hull clearance; #123, #132 and #135 still used the
+northern shared lay-by, pending broader shoulder screening. These are valid measured
 game-space positions, not an assertion of surveyed roadside infrastructure.
+
+## Final verified near-home stop expansion
+
+Broader native clearance screening and child-sized pedestrian path
+correction enabled two more intermediate return stops: #135 and #123.
+The ordinary shared northern rank remains the safe stop for #132.
+All six assigned pupils now reach their actual home gate with at most
+approximately 121.2 game-space metres of walking from their assigned
+return stop:
+
+| House | Pupils | Walking distance from return stop |
+| --- | ---: | ---: |
+| 123 | 1 | 57.7 m |
+| 132 | 1 | approximately 119 m (shared rank, unchanged) |
+| 133 | 2 | 121.1 m each |
+| 134 | 1 | 42.6 m |
+| 135 | 1 | 43.2 m |
+
+The exact new route checks cover three intermediate shoulders, 843 actual
+hull positions and swept collision checks, with zero contacts, sweep
+failures or wheel-support failures. 3,254 child-capsule path samples
+for the five earlier drop-offs are clear. Candidate #132 shoulder
+positions that failed native hull/support checks were deliberately
+rejected rather than placed on the road. The minibus visits the
+intermediate stops in route order, releases pupils individually, and
+reaches the shared rank with the final pupil. No sedan route, application
+identity, save path or Android package changes.
+
+Final native Godot 4.6.3 world tests: 18/18 shoulder/path checks and
+13/13 full school roundtrip checks. The two tested returns account for
+10 intermediate drop-offs and 12 actual homecomings, no late riders,
+and clean final claims/seats. The additional stops bring the normal
+observed game-clock homecoming completion to 13:24 (departure from Panj
+12:42), without shortening classes or speeding a visible physical bus.

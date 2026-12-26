@@ -58,7 +58,7 @@ var visibility_holds:=0
 var last_depart:=0.
 var last_arrive:=0.
 var school_ready_at:=0.
-var child_drop_done:=false
+var child_drop_index:=0
 var child_drop_count:=0
 func setup(owner:Node)->void:reg=owner
 func _physics_process(dt:float)->void:
@@ -136,7 +136,7 @@ func _admit(now:float,minute:float)->void:
  var today:=floori(now/1440.)
  if today==day or minute<START_PICKUP or minute>RETURN_DEADLINE or minute>=LAST_DEPARTURE and minute<465.:return
  if not _lease(DRIVER):return
- day=today;station=0.;school_ready_at=0.;child_drop_done=false
+ day=today;station=0.;school_ready_at=0.;child_drop_index=0
  if is_instance_valid(car):
   # Re-admit the driver to the retained parked shell, not a second bus.
   car.skin.set_detail(false);car.s=0.;car.speed=0.
@@ -239,12 +239,16 @@ func _drop(now:float,home:bool)->void:
   r.start(path);e.state="home_walk" if home else "school_walk"
  boarded.clear();phase="home_walk" if home else "class_wait";last_arrive=now
  if is_instance_valid(car):car.speed=0.
-# The three children at houses 133/134 no longer need to walk the
-# entire distance from the northern rank. Paths follow the measured
-# pedestrian joins and child-sized capsule-cleared final gate approaches.
+# Five pupils from 123, 133, 134 and 135 use three nearer return stops.
+# The pupil from 132 retains the validated shared rank and mapped gate.
+# Paths follow measured child-capsule-cleared pedestrian joins.
 static func child_drop_path(row:Dictionary,door:Vector3)->PackedVector3Array:
  var points:=PackedVector3Array([door])
  match int(row.address):
+  123:
+   for q:Vector2 in [Vector2(-69.99,336.4),Vector2(-63.2287,319.3258),Vector2(-61.54167,314.619),Vector2(-54.42,292.96),Vector2(-51.94,285.52),Vector2(-52.80649,285.25413)]:points.append(Vector3(q.x,0.,q.y))
+  135:
+   for q:Vector2 in [Vector2(-212.84,308.38),Vector2(-218.8,270.2),Vector2(-218.75,268.25),Vector2(-217.70518,267.85737)]:points.append(Vector3(q.x,0.,q.y))
   133:
    for q:Vector2 in [Vector2(11.16,114.27),Vector2(41.02,65.14),Vector2(72.26,32.36),Vector2(78.,38.5),Vector2(79.13671,38.98513)]:points.append(Vector3(q.x,0.,q.y))
   134:
@@ -253,14 +257,17 @@ static func child_drop_path(row:Dictionary,door:Vector3)->PackedVector3Array:
  return points
 func _drop_near_homes(now:float)->void:
  if now<board_at:return
+ if child_drop_index>=track.child_drop_stops.size():phase="inbound";return
+ var stop:Dictionary=track.child_drop_stops[child_drop_index]
  for id:String in boarded.keys():
   var e:Dictionary=riders[id];var r:RefCounted=e.r
-  var path:=child_drop_path(r.p,track.child_drop_door)
+  if int(r.p.address) not in stop.addresses:continue
+  var path:=child_drop_path(r.p,stop.door)
   if path.size()<2:continue
   r.unseat();r.start(path);e.state="early_home_walk";boarded.erase(id)
   child_drop_count+=1;board_at=now+1.2
   return
- child_drop_done=true;phase="inbound"
+ child_drop_index+=1;phase="inbound"
 func _early_home_walks(dt:float,eye:Vector3)->void:
  for id:String in riders.keys():
   var e:Dictionary=riders[id]
@@ -354,8 +361,8 @@ func tick(dt:float,now:float,eye:Vector3)->void:
      var missed:RefCounted=riders[id].r;_fallback(missed,false);riders.erase(id);late_riders+=1
     _depart(now,false)
  elif phase=="inbound":
-  if not child_drop_done and track.child_drop_station>track.market:
-   if _drive(dt,eye,track.child_drop_station):
+  if child_drop_index<track.child_drop_stops.size():
+   if _drive(dt,eye,float(track.child_drop_stops[child_drop_index].station)):
     phase="child_drop_wait";board_at=now+1.2
     if is_instance_valid(car):car.speed=0.
   elif _drive(dt,eye,track.limit_m):_drop(now,true)
