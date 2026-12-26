@@ -103,6 +103,8 @@ jobs:
           for recording in water_recorded wind_recorded bird_recorded bird_recorded_1 bird_recorded_2; do
             test -s "assets/audio/$recording.ogg"
           done
+          # The steering proof reads one pinned model patch outside the shallow checkout.
+          git fetch --no-tags --depth=1 origin 0eaa863ffe32060ca7be086efd648ed705b40bf6
           python -m unittest discover -s tests -v
           python tools/phone_assets.py --check
           python tools/settlement_assets.py --check
@@ -137,6 +139,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          python tools/prepare_orom_webrtc_native.py
           godot --headless --path . --editor --import 2>&1 | tee build/import.log
           python tools/configure_imports.py
           python tools/cabin_quality_assets.py --configure-import
@@ -825,6 +828,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          python tools/prepare_orom_webrtc_native.py
           godot --headless --path . --editor --import 2>&1 | tee build/soak-import.log
           python tools/configure_imports.py
           python tools/cabin_quality_assets.py --configure-import
