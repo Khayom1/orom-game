@@ -292,6 +292,18 @@ func shutdown() -> int:
 		output.stream_paused=false
 		output.stop()
 		output.stream=null
+		# Godot 4.6 keeps a separate native reference when a 3D play was
+		# requested before its first physics update. stop()/stream=null
+		# cancel the scheduled play, but destroying its owner releases it.
+		# Shutdown is terminal, so drain the complete emitter pool here
+		# instead of leaving those refs alive until the parent scene exits.
+		output.queue_free()
+	nature=null
+	wind=null
+	music=null
+	speaker=null
+	players.clear()
+	layer_players.clear()
 	streams.clear()
 	_spatial.clear()
 	_lifecycle_pause_restore.clear()

@@ -269,7 +269,7 @@ func run()->void:
 	await retire(sound,"shutdown while both blockers are active retires native playbacks")
 	sound._notification(Node.NOTIFICATION_APPLICATION_RESUMED);sound._notification(Node.NOTIFICATION_APPLICATION_FOCUS_IN)
 	var after_shutdown:=await record("after-shutdown",.20)
-	check("late lifecycle releases cannot revive a shut-down soundscape",after_shutdown.frames>=BLOCK*2 and after_shutdown.peak<=SILENT_PEAK and sound.streams.is_empty() and output_rows().all(func(row):return row.node.stream==null and not row.node.playing),after_shutdown)
+	check("late lifecycle releases cannot revive a shut-down soundscape",after_shutdown.frames>=BLOCK*2 and after_shutdown.peak<=SILENT_PEAK and sound.streams.is_empty() and output_rows().all(func(row):return not is_instance_valid(row.node)),after_shutdown)
 	first_identity.clear();first_settled.clear();identity.clear();music_reference=null
 	# Notification before setup is valid during scene construction. It must
 	# survive player allocation and an unrelated FocusIn, then resume normally.
