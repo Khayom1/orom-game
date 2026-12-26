@@ -52,7 +52,7 @@ jobs:
           sha512sum -c selected-checksums.txt
           unzip -q "$engine"
           install -m 755 "Godot_v$GODOT_RELEASE"_linux.x86_64 "$RUNNER_TEMP/godot/godot"
-          unzip -q "$templates" 'templates/android_debug.apk' 'templates/android_release.apk' 'templates/version.txt'
+          unzip -q "$templates" 'templates/android_debug.apk' 'templates/android_release.apk' 'templates/android_source.zip' 'templates/version.txt'
           cp templates/* "$HOME/.local/share/godot/export_templates/$GODOT_VERSION.stable/"
           echo "$RUNNER_TEMP/godot" >> "$GITHUB_PATH"
           printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\nexport/android/java_sdk_path = "%s"\nexport/android/android_sdk_path = "%s"\n' "$JAVA_HOME" "$ANDROID_HOME" > "$HOME/.config/godot/editor_settings-4.6.tres"
@@ -166,6 +166,14 @@ jobs:
           export GODOT_ANDROID_KEYSTORE_DEBUG_USER=androiddebugkey
           export GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD=android
           apk="$PWD/build/VEYLROAD-Code38-test-ARM64.apk"
+          # Godot 4.6.3 prebuilt export rewrites both provider authorities to
+          # .fileprovider. Let the matching official Gradle template perform
+          # Android manifest merging and applicationId placeholder expansion.
+          godot --headless --path . --editor --install-android-build-template --quit 2>&1 | tee build/install-android-template.log
+          test -f android/build/build.gradle
+          test -f android/.build_version
+          sed -i 's/^gradle_build\/use_gradle_build=false$/gradle_build\/use_gradle_build=true/' export_presets.cfg
+          grep -Fx 'gradle_build/use_gradle_build=true' export_presets.cfg
           godot --headless --path . --export-debug Android "$apk" 2>&1 | tee build/export.log
           test -s "$apk"
           "$ANDROID_HOME/build-tools/35.0.1/apksigner" verify --verbose --print-certs "$apk" | tee build/signature.txt
