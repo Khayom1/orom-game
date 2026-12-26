@@ -75,6 +75,12 @@ var _bmw_failed:=false
 var aboard:=false
 var selected:RigidBody3D
 var selected_seat:=-1
+# Solo voluntary entry: keep the player outside until the actual hand-reach
+# gesture finishes. Save restoration and LAN seat ownership stay immediate.
+var _entry_car:RigidBody3D
+var _entry_seat:=-1
+var _entry_elapsed:=0.0
+var _entry_finished:=false
 var seat_index:=-1
 var current:RigidBody3D
 var actor:CharacterBody3D
@@ -152,6 +158,7 @@ func setup(owner:CanvasLayer,world:Node3D,player:CharacterBody3D,hud:Control,lay
 	orders=Orders.new()
 	orders.setup(self)
 	if orders.enabled():
+		actor.avatar.action_event.connect(_on_solo_entry_action)
 		# A new Solo world has no private pre-spawn cars. LAN's established
 		# owner-slot topology remains untouched.
 		_panj_start=false
@@ -202,6 +209,8 @@ func tick(delta:float,legacy:Node)->void:
 				_sync_seat(delta,true)
 			if is_friend_passenger():_remember_passenger_exit()
 			_update_camera(delta)
+	elif _entry_seat>=0:
+		_tick_solo_entry(delta)
 	elif (not is_instance_valid(legacy) or not legacy.aboard and legacy._phase>=2):
 		_update_near(is_instance_valid(legacy))
 	_notice=maxf(0.,_notice-delta)
@@ -903,6 +912,7 @@ func input_action(action:StringName)->bool:
 						_join_ticket=_join_serial;_join_seat=shown_seat;_join_owner_slot=owner_slot
 						_join_deadline=Time.get_ticks_msec()+3200
 						_context(&"","")
+				elif orders_enabled():_begin_solo_entry(shown,shown_seat)
 				else:_board(shown,shown_seat)
 			else:_update_near(false)
 			return true
@@ -953,6 +963,41 @@ func pause_inputs(paused:bool)->void:
 
 func _message(s:String)->void:
 	_alert.text=s;_notice=3.
+
+func _entry_eligible(car:RigidBody3D,seat:int)->bool:
+	return orders_enabled() and is_instance_valid(car) and car.freeze and not aboard and not _paused and controls.enabled and not controls.menu_open and not controls.phone_focus and actor.enabled and actor.is_on_floor() and not actor.sitting and not actor.in_water and controls.movement().length_squared()<.01 and not _seat_reserved(seat) and _can_reach_handle(car,seat,actor.global_position) and (not is_instance_valid(session.handset) or not session.handset.is_out()) and (not is_instance_valid(session.district_map) or not session.district_map.is_large_open())
+
+func _begin_solo_entry(car:RigidBody3D,seat:int)->void:
+	if _entry_seat>=0 or not _entry_eligible(car,seat):return
+	if not actor.avatar.ready_for_animation or not actor.avatar.action_name.is_empty():return
+	# No cinematic camera takeover, movement lock, or fake door movement.
+	var datum:Vector3=car.get_visual_datum_local_m()
+	actor.avatar.set_interaction_target(car.to_global(datum+_handle_local(seat,car)))
+	actor.avatar.play_action("door")
+	_entry_car=car;_entry_seat=seat;_entry_elapsed=0.;_entry_finished=false
+	_context(&"","")
+
+func _on_solo_entry_action(action:String,phase:String)->void:
+	if _entry_seat>=0 and action=="door" and phase=="finished":_entry_finished=true
+
+func _cancel_solo_entry()->void:
+	_entry_car=null;_entry_seat=-1;_entry_elapsed=0.;_entry_finished=false
+	if is_instance_valid(actor) and is_instance_valid(actor.avatar):actor.avatar.cancel_door_reach()
+
+func _tick_solo_entry(delta:float)->void:
+	if not _entry_eligible(_entry_car,_entry_seat):
+		_cancel_solo_entry();return
+	_entry_elapsed+=delta
+	if not _entry_finished:
+		# Only the actual animation-finished signal can commit the seat change.
+		if actor.avatar.action_name!="door" or _entry_elapsed>1.5:_cancel_solo_entry()
+		return
+	if not actor.avatar.action_name.is_empty():
+		_cancel_solo_entry();return
+	var car:=_entry_car
+	var seat:=_entry_seat
+	_cancel_solo_entry()
+	_board(car,seat)
 
 func _board(car:RigidBody3D,seat:int,ticket:=0)->void:
 	if controls.menu_open or controls.phone_focus or aboard or seat<0 or seat>=_seat_capacity(car) or _is_lan_spare(car):return

@@ -482,6 +482,17 @@ func set_interaction_target(world_position: Vector3) -> void:
 	_has_interaction_target = true
 
 
+func cancel_door_reach() -> void:
+	if action_name != "door":
+		return
+	action_name = ""
+	_action_time = 0.0
+	_action_duration = 0.0
+	action_progress = 0.0
+	_event_sent = false
+	_has_interaction_target = false
+
+
 func play_action(action: String) -> void:
 	if not ready_for_animation:
 		return

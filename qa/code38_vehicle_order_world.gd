@@ -76,10 +76,33 @@ func run()->void:
 	ck(fleet.selected==delivered and fleet.selected_seat==0 and session.visit_controls.context_action==&"district_vehicle_enter","ordinary native driver door is reachable")
 	session.visit_controls._activate(&"context")
 	await ticks(5)
+	ck(not fleet.aboard and actor.avatar.action_name=="door","actual on-foot reach occurs before boarding")
+	# Interrupt with normal movement: never attach an occupant on a stale handle.
+	session.visit_controls.keyboard_keys[KEY_W]=true
+	await ticks(3);session.visit_controls.keyboard_keys.erase(KEY_W)
+	ck(not fleet.aboard and fleet._entry_seat==-1 and actor.avatar.action_name!="door","ordinary movement cancels pending boarding")
+	await ticks(18)
+	fleet._update_near(false)
+	if not ck(fleet.selected==delivered and fleet.selected_seat==0,"driver handle remains reachable after interruption"):stop();return
+	session.visit_controls._activate(&"context")
+	await ticks(65)
 	if ck(fleet.is_driver() and fleet.current==delivered,"ordered car boards through ordinary context and real cabin socket"):
 		ck(delivered.driver_range==0,"ordered driver starts in Park")
-		ck(delivered.select_driver_range(1),"ordered real car selects Drive")
+		session.visit_controls._activate(&"reverse")
+		session.visit_controls._activate(&"range_d")
+		ck(delivered.driver_range==1 and session.visit_controls.selected_range==1,"actual HUD range selector engages Drive")
 		session.visit_controls.keyboard_keys[KEY_W]=true
-		await ticks(70);session.visit_controls.keyboard_keys.erase(KEY_W)
+		await ticks(120);session.visit_controls.keyboard_keys.erase(KEY_W)
+		print("WORLD_DRIVE speed_mps=",delivered.get_longitudinal_speed_mps()," running=",delivered.driver_engine_running()," range=",delivered.driver_range," at=",delivered.global_position)
 		ck(delivered.get_longitudinal_speed_mps()>.2 and delivered.driver_engine_running(),"ordered world car drives through actual HUD input")
+		session.visit_controls.keyboard_keys[KEY_SPACE]=true
+		for i in 300:
+			await physics_frame
+			if delivered.linear_velocity.length()<.25:break
+		session.visit_controls.keyboard_keys.erase(KEY_SPACE)
+		session.visit_controls._activate(&"reverse")
+		session.visit_controls._activate(&"range_p")
+		session.visit_controls._activate(&"exit_vehicle")
+		await ticks(15)
+		ck(not fleet.aboard and actor.enabled and session.world.valid_visit_position(actor.global_position),"normal HUD exit returns actor to valid ground")
 	stop()

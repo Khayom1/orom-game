@@ -27,7 +27,12 @@ Porsche is the already licensed CC0 derivative in `docs/PANJ_PORSCHE_GT3_RS.md`.
 - Source-backed driver seat and grip/foot anchors; additional seats are not
   invented. These traffic cabins have baked steering wheels and merged body
   doors. Independently animated door panels and real full enter/exit clips are
-  not complete. No claim of photorealistic cabin animation or new passenger
+  not complete. Voluntary Solo boarding now plays the existing skeletal
+  hand-reach gesture before the seat attach, with real animation completion
+  and a fresh handle/reach check. Walking, menus, phone, loss of ground or an
+  invalid car cancel the pending entry. The actual body-to-seat transition
+  remains instantaneous; no invisible door or clipping fix is claimed. No
+  claim of photorealistic cabin animation or new passenger
   behavior. Solo-only orders; the existing LAN ownership protocol is unchanged.
 - Existing safe placement, cooldown, distinct IDs and no-respawn-on-spam remain.
   Checkpoint cap 16 and 96 KiB permit all eleven ordered identities plus bounded
@@ -53,10 +58,11 @@ Porsche is the already licensed CC0 derivative in `docs/PANJ_PORSCHE_GT3_RS.md`.
 | Solo checkpoint / new-game archives | 25/25, plus 2/2 fresh-process reads |
 | Order safety | 21/21 fixture cases, native solver plus real delivery policy |
 | Fixed afternoon controller | 12/12, actual state/grade and split blending, not optical comparison |
+| Mounted world fixed afternoon | 18/18, actual world phase/focus restoration |
+| Mounted world phone-to-driver round trip | 18/18, actual Opel order, on-foot skeletal reach, interruption, fresh reach, HUD range selection, driving (4.34 m/s), braking and safe exit |
 
 The actual motion capture dry run observed idle, ordinary walk/run, a 0.95 m ground-to-ground jump and the punch overlay. It did not reach the driver door, so it failed closed and no complete optical or entry/exit animation proof is claimed. Full-world all-order test used QA-only position changes between delivery trials.
-It did not replace player-game movement with teleport or certify every door
-animation. Individual native driving fixtures used a flat collision test strip.
+The mounted driver test used a QA-only relocation to the actual door standing point, then exercised the ordinary context button, interrupted and repeated the actual gesture, selected Drive in the real HUD and drove and exited. It does not prove natural pedestrian pathfinding to the door or a continuous body/door animation. Individual native driving fixtures used a flat collision test strip.
 Android, real-time physical device FPS, optical render-quality certification,
 new driving passenger identities in LAN, complete body-door articulation and
 all movement animation reviews are not claimed by this checkpoint.
