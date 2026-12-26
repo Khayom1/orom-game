@@ -1,3 +1,31 @@
+## Code37 traffic and integration checkpoint — 26 December 2026
+
+Continue on `jarvis/code37-review`. This entry supersedes the older source-only instruction below for this delivery. The owner authorized a signed ARM64 release after validation. Code36 remains the only published APK. The review preset already specifies versionCode 37, versionName 0.5.8 and the original package. No device FPS or APK correspondence has been established for Code37.
+
+- Started from remote `f1a9eba577f87b2fd56f91b2f83339d303c90b25`. Runtime and tested Android preset pack are from `cb154df1f023d126f0fe184e52ce249d0771dfa6`. Subsequent fixture and documentation changes are outside the exported game.
+- `3f8a867` interpolates the delayed trip's station back to elapsed time on Solo and Friends host unload. Reproduced a 3.875 m jump, then measured 0.000000 m maximum error in 14 immediate reloads on a 4 m sampled track. Equal-distance host selections changed from [3,2] and [3,1] to [3,1] in both insertion orders. No packet format change.
+- The timetable skips expired and future departure groups while accounting for delays and supplemental departures. 12,000 comparisons against a full scan passed. A separate 4,000-case comparison with the original script also matched. Two before/after passes of 4,000 Solo calls each on a synthetic 7.2 km track yielded p50 268/266 → 140/142 µs, p95 614/578 → 397/363 µs, p99 1086/1002 → 913/657 µs. Shared CPU, isolated dispatch only.
+- `5a4eff2` restores Python test discovery and uses the actual P→D control in the seat and exit regressions. `5f6e9fa` prepares pinned WebRTC before both CI imports and fetches the historical steering reference. `cb154df` serializes BMW loading on the headless dummy renderer after an intermittent RID allocation error during the seated phone test. Rerun clean, no Android loading change. Ultra recovery now tests the Code37 choice-preservation contract and checks original car IDs in the expanded fleet.
+- Godot 4.6.3 stable on Linux. Successfully ran `python tools/fetch_character.py`, `python tools/prepare_orom_webrtc_native.py`, editor import and `python tools/refresh_district_export.py --check` (785 entries). No substitute characters. Android preset PCK SHA-256 `c9b976fbf0f74050d3ddef9345fdcca283baf2f5a9e5b12eea352923dd3a606f`, verified with `tools/verify_district_pck.sh`. Dependencies 200/200, world stress 10/10, 27/27 native sign contacts, zero idle streamed node additions/removals. Standalone PCK has the expected missing Linux WebRTC library warning. This is an unsigned resource pack.
+- Native checks passed for timetable 5/5, seat/driver/brake 102/102, three-model range and ignition controls 69/69, alternate exit (5.94 m drive, front doors blocked, rear exit, 2.46 m grounded walk), suspension/tyres 36/36, LAN unit 49/49, microphone lifecycle, vehicle and phone mixer, phone lifecycle 24/24, phone memory lifecycle 33/33 and seated phone 58/58. Use real time for mixer tests. Ultra Android-profile checks 38/38 and reflection policy 22/22. No changes to shipped art, shaders, graphics settings or collision geometry.
+
+### Comparison and remaining gates
+
+On Linux Vulkan Mobile llvmpipe (LLVM 19.1.7), run the same [fixture](../qa/world_traffic/corolla_frame_sample.gd) from outside the project against each checkout with `--path` and `--script`, no fixed FPS. The isolated near Corolla under one light at 1280×720 scale 1.0, MSAA 4×, 16× filtering and LOD threshold 0.65 produced byte-identical PNGs (SHA-256 `60ac8a1f3272283613113d93340b08f1f22976dda2e1a2e5bcd1c704cf6a76cd`). Each pass had 20 warm-up frames then 100 sampled frames.
+
+| Runtime | FPS | p50 / p95 / p99 ms | Godot static bytes at end | Median draws / primitives | Frames over 33.33 ms |
+|---|---:|---|---:|---|---:|
+| f1a9eba | 4.241 | 230.627 / 287.521 / 331.341 | 44,615,519 | 18 / 244,627 | 100 |
+| cb154df | 4.243 | 226.286 / 290.945 / 378.766 | 44,644,698 | 18 / 244,627 | 100 |
+
+No measured rendering improvement. The p99 was worse in this pair. Full district comparison was inconclusive. The changed build remained at spawn_view with zero reported presentations when the 420 s software-rendering timeout expired. The baseline harness did not complete mounting. Physical Galaxy A35 performance, device startup, longer memory soak, two-device voice and multiplayer passenger behavior remain unverified.
+
+[Actions run 51877349247](https://github.com/Khayom1/orom-game/actions/runs/51877349247) on 3f8a867 failed at asset regressions and soak import before signing. Detailed remote logs were inaccessible. Later workflow changes have local validation only. Local `python -m unittest discover -s tests -v` reached 731 tests, five failures, one setup error and one skip. The same issues reproduced on the starting runtime in the four affected suites. No historical assertion was bypassed. The only listed signing cache belongs to `feature/orom-sarband`, outside review-branch cache scope. Preserve the certificate below. Never generate a replacement key.
+
+**Next task** Reconstruct the exact Source16 player GLB expected by `tools/hand_quality_analyze.py` in a separate fixture directory and verify the pinned digest. Isolate the historical cabin, weather/water and steering-camera comparisons against their intended revisions while retaining current gameplay checks. Re-run both Actions jobs on the review SHA, resolve the cold-start presentation stall on a real GPU and restore authorized access to the existing signing identity through the maintainer's process. Check version availability again before export. Verify embedded SHA, package, ABI and certificate before release.
+
+---
+
 # OROM / engineering handoff — 25 December 2026
 
 **Current authoritative review branch:** [`jarvis/code37-review`](https://github.com/Khayom1/orom-game/tree/jarvis/code37-review). Do not continue the old Godot branches or Unreal experiment by mistake. Pull this branch before editing. Latest Android release remains Code36; review source is Code37, not a published APK. Owner requests source-only improvements until explicit APK approval. Do not trigger Android export/signing or version/name/package changes without that approval. No paid downloads or services.
