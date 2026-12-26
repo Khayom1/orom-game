@@ -147,6 +147,13 @@ func run()->void:
 		session.visit_controls.keyboard_keys.erase(KEY_SPACE)
 		session.visit_controls._activate(&"reverse")
 		session.visit_controls._activate(&"range_p")
+		# The light switch belongs to the car, not to the driver HUD.
+		hud._activate(&"lights");await ticks(3)
+		hud._activate(&"lights");await ticks(3)
+		var selected_beam:int=delivered.get_meta(&"beam_mode",0)
+		ck(selected_beam==2 and hud.beam_mode==2,"actual HUD selects high beam before exit")
+		var left:=delivered.get_node_or_null("DistrictBeamLeft") as SpotLight3D
+		var right:=delivered.get_node_or_null("DistrictBeamRight") as SpotLight3D
 		# Simulate the old on-foot pivot preserving a pre-drive bearing:
 		# placing the new camera must not show that stale bearing for a frame.
 		var retained_pitch:float=actor.pitch
@@ -155,6 +162,11 @@ func run()->void:
 		ck(not fleet.aboard and absf(angle_difference(actor.pivot.rotation.y,actor.yaw))<deg_to_rad(1.) and absf(actor.pivot.rotation.x-retained_pitch)<.001,"exit camera matches intended facing and pitch in the event tick")
 		await ticks(15)
 		ck(not fleet.aboard and actor.enabled and session.world.valid_visit_position(actor.global_position),"normal HUD exit returns actor to valid ground")
+		ck(selected_beam==2 and delivered.get_meta(&"beam_mode",0)==selected_beam and is_instance_valid(left) and is_instance_valid(right) and left.is_visible_in_tree() and right.is_visible_in_tree() and delivered._art.get("beam_level",0)==selected_beam and not delivered.get_meta(&"service_stops_lit",false),"parked car keeps selected high beam and tail running lights, releases brake lights")
+		delivered.far_visual(true);await ticks(3)
+		ck(delivered.get_meta(&"beam_mode",0)==selected_beam and left.is_visible_in_tree() and right.is_visible_in_tree() and delivered._art.get("beam_level",0)==selected_beam,"parked beam stays on after far LOD")
+		delivered.far_visual(false);await ticks(3)
+		ck(delivered._art.get("beam_level",0)==selected_beam,"parked beam stays on after near LOD")
 		# Standing capsule must include full head clearance, not 6 cm less.
 		var ground:Vector3=actor.global_position
 		ground.y=session.world.visit_floor_at(ground.x,ground.z)
