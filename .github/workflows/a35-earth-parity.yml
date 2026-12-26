@@ -147,6 +147,8 @@ jobs:
           timeout 600 xvfb-run -a -s '-screen 0 1280x720x24' godot --path . --rendering-method mobile --rendering-driver vulkan --audio-driver Dummy --resolution 1280x720 --script res://qa/a35_earth_exact_zero_render.gd 2>&1 | tee build/earth-ab.log
           grep -F 'EARTH_AA_TOTAL 7/7' build/earth-ab.log
           grep -F 'EARTH_EXACT_TOTAL 7/7' build/earth-ab.log
+          grep -F 'EARTH_ALL_TRUE_TOTAL 7/7' build/earth-ab.log
+          grep -F 'EARTH_GARDEN_POSITIVE true' build/earth-ab.log
           if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/earth-ab.log; then exit 1; fi
       - name: Upload exact control evidence only
         if: always()

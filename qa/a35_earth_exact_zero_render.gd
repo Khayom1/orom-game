@@ -54,6 +54,9 @@ func run()->void:
  var afters:Array=[];var befores:Array=[];var controls:Array=[]
  var map_a:Dictionary={};var map_b:Dictionary={}
  var garden_disabled:=0
+ var all_true:Array=[];var all_false:Array=[]
+ var map_true:Dictionary={};var map_false:Dictionary={}
+ var candidate_variants:=false
  for n:MeshInstance3D in meshes:
   var a:=n.get_active_material(0) as ShaderMaterial
   if a==null:quit(2);return
@@ -62,13 +65,25 @@ func run()->void:
    map_a[key]=mat_clone(a,BEFORE)
    map_b[key]=mat_clone(a,BEFORE)
    if map_a[key]==null or map_b[key]==null:quit(2);return
+   if "garden_enabled" in uniforms(a.shader):
+    candidate_variants=true
+    map_true[key]=mat_clone(a,a.shader);map_false[key]=mat_clone(a,a.shader)
+    if map_true[key]==null or map_false[key]==null:quit(2);return
+    map_true[key].set_shader_parameter("garden_enabled",true)
+    map_false[key].set_shader_parameter("garden_enabled",false)
+  if candidate_variants:
+   var bounds:=n.mesh.get_aabb()
+   var end:=bounds.end
+   var outside:=end.x< -360. or bounds.position.x>560. or end.z< -505. or bounds.position.z>415.
+   if a.get_shader_parameter("garden_enabled")!=(not outside):push_error("wrong chunk garden flag: "+n.name);quit(2);return
+   all_true.append(map_true[key]);all_false.append(map_false[key])
   afters.append(a);befores.append(map_a[key]);controls.append(map_b[key])
   if a.get_shader_parameter("garden_enabled")==false:garden_disabled+=1
  print("EARTH_BINDINGS ",meshes.size()," chunks; ",map_a.size()," candidate materials; garden disabled=",garden_disabled)
- if garden_disabled not in [0,7]:quit(2);return
+ if not candidate_variants or garden_disabled!=7 or map_a.size()!=2:push_error("candidate must have 7 outside and 9 full chunks");quit(2);return
  var cam:=Camera3D.new();root.add_child(cam);cam.fov=71.;cam.current=true
  var sun:=DirectionalLight3D.new();root.add_child(sun);sun.rotation_degrees=Vector3(-45.,38.,0.);sun.shadow_enabled=true
- var bad:=0;var controls_bad:=0
+ var bad:=0;var controls_bad:=0;var all_true_bad:=0
  var output:=OS.get_environment("OROM_UHD_BENCH_DIR")
  if not output.is_empty():DirAccess.make_dir_recursive_absolute(output)
  var points:Array[Vector3]=[Vector3(0.,1.3,0.),Vector3(700.,1.3,0.),Vector3(-375.,4.5,0.),Vector3(500.,180.,100.),Vector3(560.,4.5,300.),Vector3(-480.,4.5,-120.),Vector3(0.,8.,480.)]
@@ -78,6 +93,7 @@ func run()->void:
   cam.rotation_degrees=Vector3(-15. if point.y<10. else -55.,-30.,0.)
   apply_materials(meshes,befores);var a:Image=await shot();var aa:Image=await shot()
   apply_materials(meshes,controls);var clone:Image=await shot()
+  apply_materials(meshes,all_true);var full:Image=await shot()
   apply_materials(meshes,afters);var b:Image=await shot()
   apply_materials(meshes,befores);var tail:Image=await shot()
   var stable:=compare(a,aa,tag+"-same-AA","")
@@ -86,6 +102,15 @@ func run()->void:
   var equivalent:=compare(a,b,tag+"-candidate-AB",output)
   if not stable or not copied or not bracket:controls_bad+=1
   if not equivalent:bad+=1
+  if not compare(a,full,tag+"-all-true-AB",output):all_true_bad+=1
+ # Positive efficacy control on a measured nonzero garden atlas patch.
+ cam.position=Vector3(-138.,t.height_local(-138.,-109.)+18.,-109.)
+ cam.rotation_degrees=Vector3(-90.,0.,0.)
+ apply_materials(meshes,all_true);var on:Image=await shot()
+ apply_materials(meshes,all_false);var off:Image=await shot()
+ var differs:=not compare(on,off,"earth-garden-positive-control",output)
+ print("EARTH_GARDEN_POSITIVE ",differs)
  print("EARTH_AA_TOTAL ",points.size()-controls_bad,"/",points.size())
+ print("EARTH_ALL_TRUE_TOTAL ",points.size()-all_true_bad,"/",points.size())
  print("EARTH_EXACT_TOTAL ",points.size()-bad,"/",points.size())
- t.queue_free();await process_frame;quit(1 if bad or controls_bad else 0)
+ t.queue_free();await process_frame;quit(1 if bad or controls_bad or all_true_bad or not differs else 0)

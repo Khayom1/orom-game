@@ -8,6 +8,8 @@ uniform sampler2D dirt_study : hint_default_white,filter_linear_mipmap_anisotrop
 uniform sampler2D macro_image : source_color, filter_linear_mipmap, repeat_disable;
 uniform sampler2D detail_image : hint_default_white, filter_linear_mipmap, repeat_enable;
 uniform sampler2D garden_cover : hint_default_black, filter_linear_mipmap, repeat_disable;
+// Set per authored terrain chunk, never based on time, camera or frame rate.
+uniform bool garden_enabled = true;
 uniform sampler2D lane_contact : hint_default_black, filter_linear_mipmap, repeat_disable;
 uniform bool north_verge_finish = true;
 uniform bool ultra_planted=false;
@@ -23,9 +25,13 @@ void fragment() {
 	vec3 loam = vec3(0.505, 0.440, 0.345);
 	vec3 soil = mix(loam, clamp(source_display, loam * 0.74, loam * 1.22), 0.72);
 	vec2 guv = (ground_m - vec2(-360.0,-505.0)) / 920.0;
-	float grass = texture(garden_cover, guv).r;
-	// Satellite-derived loam remains underneath; this tint adds the authored garden mosaic.
-	grass *= step(0.0,guv.x)*step(0.0,guv.y)*step(guv.x,1.0)*step(guv.y,1.0);
+	// Entire chunks outside this inclusive mask are exactly zero. A uniform
+	// branch preserves the original implicit derivatives within each draw.
+	float grass = 0.0;
+	if(garden_enabled){
+		grass = texture(garden_cover, guv).r;
+		grass *= step(0.0,guv.x)*step(0.0,guv.y)*step(guv.x,1.0)*step(guv.y,1.0);
+	}
 	float spread = texture(detail_image, ground_m * 0.09).r;
 	vec3 leaf = mix(vec3(0.335,0.360,0.188),vec3(0.430,0.458,0.282),spread);
 	soil = mix(soil, leaf, clamp(grass * 1.42, 0.0, 0.84));

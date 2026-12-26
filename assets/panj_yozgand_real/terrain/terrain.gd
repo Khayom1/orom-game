@@ -203,11 +203,19 @@ func _rebuild() -> void:
 	mat.set_shader_parameter("ground_contacts",preload("res://assets/yozgand_real/materials/ground_contacts.webp"))
 	mat.set_shader_parameter("garden_cover", COVER)
 	mat.set_shader_parameter("lane_contact", LANE_CONTACT)
+	var no_garden:=mat.duplicate() as ShaderMaterial
+	no_garden.set_shader_parameter("garden_enabled",false)
+	mat.set_shader_parameter("garden_enabled",true)
 	chunk_count=0
 	tri_count=0
 	for rz in range(0,COUNT-1,CHUNK_CELLS):
 		for rx in range(0,COUNT-1,CHUNK_CELLS):
-			_make_chunk(rx,rz,mat)
+			var origin:=Vector2(rx*STEP-HALF,rz*STEP-HALF)
+			var end:=origin+Vector2.ONE*(CHUNK_CELLS*STEP)
+			# Strictly outside the original inclusive authored garden mask;
+			# same mesh, source textures and shader arithmetic elsewhere.
+			var outside:=end.x< -360. or origin.x>560. or end.y< -505. or origin.y>415.
+			_make_chunk(rx,rz,no_garden if outside else mat)
 
 func _make_chunk(rx:int,rz:int,mat:Material) -> void:
 	var verts:=PackedVector3Array()
