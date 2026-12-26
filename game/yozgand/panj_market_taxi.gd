@@ -119,7 +119,8 @@ func _physics_process(dt:float)->void:
 	if _dwell>0:
 		_dwell=maxf(0.,_dwell-dt);mode=&"waiting";return
 	var remaining:=maxf(_target-station,0.)
-	var target_speed:=minf(MAX_SPEED,sqrt(2.*BRAKE*remaining))
+	var preferred:=MAX_SPEED*(.94+.06*sin(station/21.+float(posmod(_dispatch,17))))
+	var target_speed:=minf(preferred,sqrt(2.*BRAKE*remaining))
 	_next_poll-=dt
 	if _next_poll<=0:
 		_next_poll=.12

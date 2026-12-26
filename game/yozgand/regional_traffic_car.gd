@@ -122,6 +122,8 @@ func skin_visible(wanted:bool)->bool:
 func _inspect()->void:
 	_scan=.14
 	var limit:float=track.cap(s)
+	var taxi:=spec.has("taxi_driver_style") and track.has_method("taxi_speed_limit")
+	if taxi:limit=track.taxi_speed_limit(s,int(spec.taxi_driver_style))
 	if _wide:limit=minf(limit,lerpf(3.4,11.65,smoothstep(0.,55.,minf(s-track.wide_first,end_station-s))))
 	var p:=at(s)
 	var f:=-p.basis.z
@@ -131,8 +133,8 @@ func _inspect()->void:
 		var heading:Vector3=-at(s+d).basis.z
 		curvature=maxf(curvature,absf(f.signed_angle_to(heading,Vector3.UP))/d)
 	_steer=clampf(atan(_wheelbase*f.signed_angle_to(-at(s+2.1).basis.z,Vector3.UP)/2.1),-.51,.51)
-	_turn=minf(limit,sqrt(LAT/maxf(.010,curvature)))
-	var reach:=clampf(2.+speed*.24+speed*speed/(2.*BRAKE),2.,32.)
+	_turn=minf(limit,sqrt(LAT/maxf(.001 if taxi else .010,curvature)))
+	var reach:=clampf(2.+speed*.24+speed*speed/(2.*BRAKE),2.,110. if taxi else 32.)
 	var space:PhysicsDirectSpaceState3D=host.road_space()
 	var safe:=INF;var advanced:=0.
 	# Consecutive static route sweeps share exactly the previous endpoint.
@@ -190,6 +192,16 @@ func tick(dt:float)->void:
 			if not supported(p):
 				_supported=false;speed=0.;_safe=0.;_blocked=true;_scan=.14;mode=&"yielding";return
 			_support_distance=.80
+		# Fast taxis may move farther than a narrow obstacle per replay
+		# step. Guard the complete current motion, not only its endpoint.
+		if spec.has("taxi_driver_style") and m>.20:
+			var old:=body.global_transform
+			_probe.transform=Transform3D(old.basis,old*_up)
+			_probe.motion=(p*_up)-(old*_up)
+			var swept:PackedFloat32Array=host.road_space().cast_motion(_probe)
+			_probe.motion=Vector3.ZERO
+			if swept.size()==2 and swept[0]<.999:
+				speed=0.;_blocked=true;_safe=0.;_scan=0.;mode=&"yielding";return
 		if not clear_at(p):
 			speed=0.;_blocked=true;_safe=0.;mode=&"yielding";return
 		s=fposmod(s+m,track.limit_m) if circuit else s+m;wheel_travel+=m;body.global_transform=p;skin._roll(m,_steer)

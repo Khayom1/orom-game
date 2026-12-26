@@ -151,7 +151,7 @@ func _car(u:Dictionary,eye:Vector3)->void:
 	if dist<=182. and reg._visible(pos) and not reg.visit.game._loading:return
 	var driver:String=Book.DRIVERS[u.n]
 	if not _ensure_lease(driver):return
-	var spec:Dictionary={"model":"opel_astra_g","tint":"cabd9a","stripe":"715936","label":"ТАКСӢ","role":&"regional_school_taxi","driver_model":0 if u.n%2==0 else 4,"driver_id":driver,"household_driver":d.rows[driver]}
+	var spec:Dictionary={"model":"opel_astra_g","tint":"cabd9a","stripe":"715936","label":"ТАКСӢ","role":&"regional_school_taxi","driver_model":0 if u.n%2==0 else 4,"driver_id":driver,"household_driver":d.rows[driver],"taxi_driver_style":int(u.n)}
 	var n:=Car.new()
 	if n.mount(reg,{"id":2300040+u.n,"depart":0,"direction":0,"station":u.s},u.track,spec):
 		u.car=n
@@ -216,7 +216,7 @@ func _drive(u:Dictionary,dt:float,eye:Vector3,goal:float)->bool:
 		# clock represents one minute. Only accelerate outside all view.
 		# Do not let a newly observed lane jump across its assembly radius.
 		if dist<180.:return false # no phantom taxi can arrive beside the observer
-		var next:float=u.track.virtual_advance(u.s,u.phase=="outbound",dt) if dist>205. else u.s+dt*u.track.cap(u.s)
+		var next:float=u.track.driver_virtual_advance(u.s,u.phase=="outbound",dt,int(u.n)) if dist>205. else u.s+dt*u.track.cap(u.s)
 		u.s=minf(goal,next)
 	return u.s>=goal-.026
 func _handoff(r:RefCounted,home:bool=false)->void:

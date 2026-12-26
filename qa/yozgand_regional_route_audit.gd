@@ -5,6 +5,8 @@ const Day:=preload("res://game/yozgand/regional_traffic_day.gd")
 func run()->void:
 	if not check(await mount_solo(),"title touch enters native district"):quit(1);return
 	var mgr:Node=world.get_node("PanjMarketTaxi/RegionalRoadTraffic")
+	var initial_private_ids:=[]
+	for car:RigidBody3D in game.session.fleet.cars:initial_private_ids.append(car.get_instance_id())
 	await ticks(150)
 	if not check(mgr.route.ready,"both directed paths built incrementally"):quit(1);return
 	var count:=0;var misses:=0;var solid:=0;var bad:Array=[];var residual:=0.;var off:=0.;var peak_step:=0.
@@ -47,7 +49,11 @@ func run()->void:
 			if row.depart<1440 and row.depart>=0:counts[row.direction][row.id]=true
 	print("REGIONAL_SCHEDULE unique_out_in=",[counts[0].size(),counts[1].size()]," max_simultaneous_logical=",active)
 	check(counts[0].size()>=15 and counts[1].size()>=15 and active>10,"regular two-way finite journeys, not a pair of parked examples")
-	check(mgr.live.size()<=2 and mgr.peak_detail<=1 and game.session.fleet.original_roster_intact(),"private 2+2 remains distinct, detail and live caps bounded")
+	var final_private_ids:=[]
+	for car:RigidBody3D in game.session.fleet.cars:final_private_ids.append(car.get_instance_id())
+	var private_ok:bool=initial_private_ids==final_private_ids if game.session.fleet.orders_enabled() else game.session.fleet.original_roster_intact()
+	print("FLEET_GUARD order_mode=",game.session.fleet.orders_enabled()," private_before=",initial_private_ids.size()," after=",final_private_ids.size()," live_peak=",mgr.peak_live," max=",Day.MAX_ACTIVE," detail_peak=",mgr.peak_detail)
+	check(mgr.peak_live<=Day.MAX_ACTIVE and mgr.peak_detail<=1 and private_ok,"existing private roster stays distinct, detail and documented live caps bounded")
 	game.return_to_menu();await ticks(8)
 	print("REGIONAL_ROUTE_AUDIT ",checks-failures,"/",checks)
 	quit(0 if failures==0 else 1)

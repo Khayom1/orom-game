@@ -8,6 +8,12 @@ const GATE=Vector2(-183.55,347.56)
 const JOIN=Vector2(-185.68,352.68)
 const FORK=Vector2(-212.54,341.54)
 const JUNCTION=Vector2(13.89,115.51)
+# Stable individual driving preferences; not a new dice roll each frame.
+# Only the mapped inter-town trunk admits highway speeds. All other
+# portions keep their existing much lower civic/village/kerb limits.
+const DRIVER_KPH:=[64.,85.,68.,88.,71.,81.,90.,62.,76.,83.]
+const TAXI_LAT:=2.1
+const TAXI_PLAN_BRAKE:=2.35
 var loop:=false
 var data:=Regional.Track.new()
 var market:=0.
@@ -30,6 +36,41 @@ func virtual_advance(s:float,outbound:bool,dt:float)->float:
 	# restriction and kilometre of each physically different route.
 	var length_s:=outbound_time if outbound else data.seconds-outbound_time
 	return data.estimate(virtual_time(s)+dt*length_s/166.)
+static func driver_cruise_kph(id:int,s:float)->float:
+	var i:=posmod(id,DRIVER_KPH.size())
+	return clampf(DRIVER_KPH[i]+2.2*sin(s/240.+i*1.73)+.9*sin(s/83.+i*.91),60.,90.)
+func driver_virtual_advance(s:float,outbound:bool,dt:float,driver:int)->float:
+	# Offscreen trips preserve the production clock compression while
+	# keeping the same individual pace ordering. No faster car can jump a
+	# physical queue; the service controller still enforces station gaps.
+	return virtual_advance(s,outbound,dt*driver_cruise_kph(driver,s)/76.)
+func _driver_limit(s:float,driver:int)->float:
+	var base:=data.cap(s)
+	# The route builder uses 11.65 m/s as the old uniformly slow trunk
+	# class, 6.15 and below on village approaches and civic loops.
+	var trunk:=smoothstep(10.2,11.65,base)
+	var cruise:=driver_cruise_kph(driver,s)/3.6
+	var local:=base*(.91+.06*sin(s/42.+float(driver)*1.41))
+	var allowed:=lerpf(local,cruise,trunk)
+	# Use the actual horizontal tangent on each side of this station.
+	# This remains safe on the tight loops even if a driver wants 90.
+	var a:=data.point(s)-data.point(s-5.)
+	var b:=data.point(s+5.)-data.point(s)
+	a.y=0.;b.y=0.
+	if a.length_squared()>.04 and b.length_squared()>.04:
+		var bend:=absf(a.normalized().signed_angle_to(b.normalized(),Vector3.UP))/maxf(1.,(a.length()+b.length())*.5)
+		allowed=minf(allowed,sqrt(TAXI_LAT/maxf(.003,bend)))
+	return allowed
+func taxi_speed_limit(s:float,driver:int)->float:
+	var v:=_driver_limit(s,driver)
+	# Look far enough to slow BEFORE a bend or village entry. A driver
+	# aiming at 90 km/h needs over 100 m of planning at 2.35 m/s².
+	var lookahead:=clampf(v*v/(2.*TAXI_PLAN_BRAKE)+12.,24.,150.)
+	for step in range(6,ceili(lookahead)+6,6):
+		var ahead:=minf(s+float(step),limit_m)
+		var future:=_driver_limit(ahead,driver)
+		v=minf(v,sqrt(future*future+2.*TAXI_PLAN_BRAKE*maxf(0.,ahead-s)))
+	return v
 func point(s:float)->Vector3:return data.point(s)
 func pose(s:float)->Transform3D:return data.pose(s)
 func cap(s:float)->float:return data.cap(s)
@@ -88,7 +129,7 @@ func build(road:Node,slot:int,town_slot_override:int=-99)->void:
 	for i in range(12,path.size()-1):
 		var b:=Vector2(path[i][0],path[i][1]);var h:=(b-a).normalized()
 		if h.length_squared()<.1:continue
-		var edge:=Vector2(-h.y,h.x)*1.0
+		var edge:=Vector2(-h.y,h.x)*1.25
 		_leg(road.world,a+edge,b+edge);a=b
 	var approach:=bay-forward*12.-schoolside*3.25
 	_leg(road.world,a+schoolside,approach)

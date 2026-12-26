@@ -179,7 +179,7 @@ func setup(route: Dictionary, terrain_sampler: Callable, existing_roads: Array =
 		var trunk:=0.
 		if highway_stations.is_finite():
 			trunk=smoothstep(highway_stations.x-12.,highway_stations.x+18.,station[i])*(1.-smoothstep(highway_stations.y-20.,highway_stations.y+12.,station[i]))
-		var w:=lerpf(2.65,3.55,trunk)
+		var w:=lerpf(2.85,3.55,trunk)
 		if terminal_apron:w=lerpf(w,4.55,smoothstep(length_m-18.,length_m-5.,station[i]))
 		widths.append(w)
 		if i==frames.size()-1: break

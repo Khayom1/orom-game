@@ -43,7 +43,7 @@ class Track extends RefCounted:
 		# The outer gravel verge goes to +/-5m; slide from the lane to a
 		# stop just inside that existing shoulder. No new road or teleport.
 		var edge:=minf(a-wide_first,wide_last-a)
-		return p.origin+p.basis.x*2.27*(1.-smoothstep(0.,38.,edge))
+		return p.origin+p.basis.x*2.05*(1.-smoothstep(0.,38.,edge))
 	func road_pose(s:float,wide:bool)->Transform3D:
 		if not wide:return pose(s)
 		var t:=clampf(s,wide_first,wide_last)
@@ -106,10 +106,10 @@ func _village(t:Track,forward:bool)->void:
 		var h:=(b-a).normalized();var right:=Vector2(-h.y,h.x)
 		var n:=maxi(1,ceili(a.distance_to(b)/4.))
 		for k in n:
-			var q:=a.lerp(b,float(k)/n)+right*.99
+			var q:=a.lerp(b,float(k)/n)+right*1.25
 			t.append(Vector3(q.x,world.height_local(q.x,q.y)+.103,q.y),5.1)
 		if j==path.size()-2:
-			var q:=b+right*.99
+			var q:=b+right*1.25
 			t.append(Vector3(q.x,world.height_local(q.x,q.y)+.103,q.y),5.1)
 
 func _civic(t:Track,outgoing:bool)->void:
@@ -134,7 +134,7 @@ func _highway(t:Track,s:float,signum:float)->void:
 	var forward:=Vector2(f.x,f.z).normalized()*signum
 	var right:=Vector2(-forward.y,forward.x)
 	var trunk:=smoothstep(geo.highway_stations.x-12.,geo.highway_stations.x+20.,s)*(1.-smoothstep(geo.highway_stations.y-20.,geo.highway_stations.y+12.,s))
-	var q:=Vector2(p.x,p.z)+right*lerpf(1.0,1.48,trunk)
+	var q:=Vector2(p.x,p.z)+right*lerpf(1.25,1.70,trunk)
 	# Use the same graded village floor inside the native grid, rather than a
 	# smoothed regional DEM placing tyres above the near lane on a bend.
 	var y:=p.y+.035

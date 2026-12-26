@@ -71,7 +71,7 @@ func build(district:Node3D,extension:Node)->bool:
 		var edge:=Vector2(-heading.y,heading.x)
 		var foot:=Geometry2D.get_closest_point_to_segment(p,SPANS[-1][1],SPANS[-1][2])
 		var gap:=p.distance_to(foot)
-		var offset:=lerpf(.51,1.35,1.-smoothstep(1.,11.,gap))
+		var offset:=lerpf(1.25,1.70,1.-smoothstep(1.,11.,gap))
 		lane.append(p+edge*offset)
 	road.bake_interval=1.0
 	for i in lane.size():

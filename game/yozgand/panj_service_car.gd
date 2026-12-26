@@ -105,7 +105,9 @@ func _approach_cap()->float:
 	var front:=pose(station+2.4)
 	var theta:=(-current.basis.z).signed_angle_to(-front.basis.z,Vector3.UP)/2.4
 	_steer=clampf(atan(2.61*theta),-.50,.50)
-	return clampf(sqrt(LATERAL_LIMIT/maxf(.012,absf(theta))),1.3,float(spec.speed))
+	var preferred:=float(spec.speed)
+	if role==&"western_shared_taxi":preferred*=.95+.05*sin(station/65.+float(posmod(departure,17)))
+	return clampf(sqrt(LATERAL_LIMIT/maxf(.012,absf(theta))),1.3,preferred)
 
 func _pedestrian_crossing_ahead()->float:
 	# Look on both approaches to the actual crossing before entering. Someone

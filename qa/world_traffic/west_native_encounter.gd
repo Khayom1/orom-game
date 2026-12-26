@@ -15,6 +15,7 @@ func run()->void:
  var pedestrian:="--pedestrian" in OS.get_cmdline_user_args()
  var block_old:="--expect-old" in OS.get_cmdline_user_args()
  var solved:="--expect-fixed" in OS.get_cmdline_user_args()
+ var two_lanes:="--expect-two-lanes" in OS.get_cmdline_user_args()
  var blocked:="--expect-blocked" in OS.get_cmdline_user_args()
  for arg: String in OS.get_cmdline_user_args():
   if arg.begins_with("--minute="):minute=float(arg.trim_prefix("--minute="))
@@ -68,7 +69,10 @@ func run()->void:
  var dropped:=0
  var was_valid:=false
  var local_shown:Array=[]
- var old_private:Vector3=game.session.fleet.cars[0].global_position
+ var private_car:RigidBody3D=game.session.fleet.cars[0] if not game.session.fleet.cars.is_empty() else null
+ if parked and not is_instance_valid(private_car):
+  check(false,"parked-case fixture requires a live private car");game.return_to_menu();await ticks(8);quit(1);return
+ var old_private:Vector3=private_car.global_position if is_instance_valid(private_car) else Vector3.INF
  var phases:Dictionary={}
  var recovery_taxi_pass:=false
  var unsupported:=0
@@ -134,7 +138,7 @@ func run()->void:
   var distance:float=dx.length()
   min_gap=minf(min_gap,distance)
   min_player_gap=minf(min_player_gap,minf(actor.global_position.distance_to(a.origin),actor.global_position.distance_to(b.origin)))
-  min_pc=minf(min_pc,minf(old_private.distance_to(a.origin),old_private.distance_to(b.origin)))
+  if old_private.is_finite():min_pc=minf(min_pc,minf(old_private.distance_to(a.origin),old_private.distance_to(b.origin)))
   if distance<6.8 and overlap_hull(a,car._shape.size,b,taxi.collider_size):overlap+=1
   var along:float=dx.dot(a.basis.z)
   var facing:bool=a.basis.z.dot(b.basis.z)<-.65
@@ -156,7 +160,7 @@ func run()->void:
   last_positions=[i,a.origin,b.origin,car.s,taxi.station,str(car.mode),str(taxi.mode)]
   if trace and i%120==0:
    trace_frames.append([i,pack(a.origin),pack(b.origin),car.speed,taxi.speed,car.mode,taxi.mode])
- var stats:Dictionary={"minute":minute,"target":target,"side":side,"rotate":rotate,"pair_frames":pair_frames,"nose_frames":close_nose_frames,"both_stopped_frames":both_stopped_frames,"longest_stop":maximum_stop_run,"gap_m":min_gap,"player_center_gap_m":min_player_gap,"private_center_gap_m":min_pc,"reverse_m":reverse,"max_step_m":max_step,"interpenetration_frames":overlap,"swap":swaps,"body_replacements":ids_changed,"recovery_phase_frames":phases,"passing_taxi_ahead_before_return":recovery_taxi_pass,"unsupported_manoeuvre_frames":unsupported,"frames_off_camera_after_pair":dropped,"overlaps":overlap,"nearby_at_first":local_shown,"started":0,"completed":0,"probes":0,"stopped_at":near_stopped,"player_overlap_frames":actor_overlaps,"player_wait_frames":ped_ticks,"player_in":enter_frame,"player_clear":leave_frame,"private_move_m":old_private.distance_to(game.session.fleet.cars[0].global_position)}
+ var stats:Dictionary={"minute":minute,"target":target,"side":side,"rotate":rotate,"pair_frames":pair_frames,"nose_frames":close_nose_frames,"both_stopped_frames":both_stopped_frames,"longest_stop":maximum_stop_run,"gap_m":min_gap,"player_center_gap_m":min_player_gap,"private_center_gap_m":min_pc,"reverse_m":reverse,"max_step_m":max_step,"interpenetration_frames":overlap,"swap":swaps,"body_replacements":ids_changed,"recovery_phase_frames":phases,"passing_taxi_ahead_before_return":recovery_taxi_pass,"unsupported_manoeuvre_frames":unsupported,"frames_off_camera_after_pair":dropped,"overlaps":overlap,"nearby_at_first":local_shown,"started":0,"completed":0,"probes":0,"stopped_at":near_stopped,"player_overlap_frames":actor_overlaps,"player_wait_frames":ped_ticks,"player_in":enter_frame,"player_clear":leave_frame,"private_move_m":old_private.distance_to(private_car.global_position) if is_instance_valid(private_car) else 0.}
  if not last_positions.is_empty():
   stats.first=[first_positions[0],pack(first_positions[1]),pack(first_positions[2]),first_positions[3],first_positions[4]]
   stats.last=[last_positions[0],pack(last_positions[1]),pack(last_positions[2]),last_positions[3],last_positions[4],last_positions[5],last_positions[6]]
@@ -164,7 +168,7 @@ func run()->void:
  if "pull_aside" in regional and regional.pull_aside!=null:
   var recovery=regional.pull_aside
   stats.started=recovery.started;stats.completed=recovery.completed;stats.probes=recovery.attempts
- if solved or blocked or block_old:
+ if solved or blocked or block_old or two_lanes:
   check(pair_frames>600 and ids_changed==0 and dropped==0,"same natural real trip and taxi bodies remain nearby")
   check(min_gap<6. and max_step<.18 and overlap==0,"sensible physical speed; close visit but no overlap or relocation")
   check((pedestrian or p.distance_to(actor.global_position)<.35) and original_private.size()==game.session.fleet.cars.size(),"observer and private fleet are not commandeered")
@@ -175,6 +179,8 @@ func run()->void:
  if solved:
   check(int(stats.started)==1 and int(stats.completed)==1 and recovery_taxi_pass and unsupported==0,"one supported manoeuvre finished after the peer passed")
   check(swaps==1 and float(stats.moved[0])>28. and float(stats.moved[1])>27. and reverse>3.5,"the same two drivers genuinely pass and both resume along their scheduled routes")
+ if two_lanes:
+  check(swaps==1 and overlap==0 and float(stats.moved[0])>20. and float(stats.moved[1])>20.,"normal opposing drivers pass and carry on without touching")
  if blocked or block_old:
   check(maximum_stop_run>500 and min_gap>4. and not recovery_taxi_pass and unsupported==0,"old or fully blocked shoulder holds without penetration")
  print("NATIVE_ENCOUNTER ",JSON.stringify(stats))
