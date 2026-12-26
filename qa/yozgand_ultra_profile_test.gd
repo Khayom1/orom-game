@@ -50,7 +50,7 @@ func run()->void:
 	var sun:DirectionalLight3D=s._frame_guard_sun()
 	var guard:RefCounted=s._frame_guard
 	need(v.get_meta(&"orom_ultra",false),"art receives actual Ultra flag")
-	need(s.world.build_ok and s.fleet.cars.size()==4 and s.world.family_layer.houses.size()==20,"whole district active")
+	need(s.world.build_ok and s.fleet.original_roster_intact() and s.world.family_layer.houses.size()==20,"whole district active")
 	need(s.fleet.visual.allow_lane_coat,"Ultra preserves existing High parking radiance")
 	s.set_process(false)
 	need(v.size==Vector2i(2340,1080) and is_equal_approx(v.scaling_3d_scale,1.),"1080p native, no supersampling")
@@ -88,18 +88,18 @@ func run()->void:
 	need(FileAccess.get_sha256("user://district-start.cfg")==prior and g.quality==3,"no permanent config mutations")
 	s._show_options(true);await tap("ReturnDistrictTitle")
 	need(not is_instance_valid(g.session) and g.menu.visible,"clean title return")
-	# An interrupted first-presentation journal must still override saved Ultra.
+	# Code37 reports interrupted presentation and retains the explicit quality choice.
 	var marker:=FileAccess.open("user://orom-startup-stage.txt",FileAccess.WRITE)
 	marker.store_string("view");marker.close()
 	reload_current_scene();await frames(5);g=current_scene
-	need(g.quality==0 and g.menu.recovering_startup,"interrupted Ultra starts safe Low")
+	need(g.quality==3 and g.menu.recovering_startup,"interrupted startup retains saved Ultra")
 	await tap("SettingsButton")
-	for i in 3:await tap("QualityButton")
-	need(g.quality==3,"explicit Ultra can be reselected")
 	await tap("QualityButton")
 	need(g.quality==0,"Ultra cycles to Low")
 	hint=g.find_child("MenuStatus",true,false)
 	need(not hint.visible,"warning not shown on Low")
+	for i in 3:await tap("QualityButton")
+	need(g.quality==3,"explicit Ultra can be reselected")
 	await tap("MenuBack")
 	g.queue_free();await frames(4)
 	print("ULTRA_PROFILE ",count-errors,"/",count)

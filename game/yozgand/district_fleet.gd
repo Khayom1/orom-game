@@ -462,6 +462,13 @@ func _try_panj_bmw()->void:
 	# Warm the real model before the existing civic builder finishes; avoid
 	# first-opening the GLB when the user gets to the parking bay.
 	if not _bmw_requested:
+		# The dummy renderer cannot safely allocate materials concurrently
+		# with the nearby fleet detail rebuild. Match headless district pages.
+		if DisplayServer.get_name()=="headless":
+			visual.bmw_scene=load(BMW.ASSET_PATH) as PackedScene
+			_bmw_requested=visual.bmw_scene!=null
+			_bmw_failed=not _bmw_requested
+			return
 		_bmw_requested=ResourceLoader.load_threaded_request(BMW.ASSET_PATH,"PackedScene")==OK
 		if not _bmw_requested:_bmw_failed=true
 		return
