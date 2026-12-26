@@ -9,6 +9,16 @@ func ck(ok:bool,label:String)->bool:
 func ticks(n:int):
 	for i in n:await physics_frame
 func stop()->void:
+	# Defer until the scenario stack releases its references, then use the
+	# production exit and allow queued resources to retire before termination.
+	_finish.call_deferred()
+func _finish()->void:
+	if is_instance_valid(current_scene):
+		if is_instance_valid(current_scene.session):
+			current_scene.return_to_menu()
+			for i in 12:await process_frame
+		current_scene.queue_free()
+		for i in 12:await process_frame
 	print("CODE38_ORDER_WORLD ",checks-failed,"/",checks);quit(1 if failed else 0)
 func _initialize()->void:run.call_deferred()
 func run()->void:
