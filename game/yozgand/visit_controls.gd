@@ -3,6 +3,13 @@ extends "res://game/touch_controls.gd"
 const PROP_NAME_TJ := "Макаров"
 const MARKET_CONTEXT := &"district_market_docket"
 var has_handset:=false
+var recovery_available:=false
+
+func set_recovery_available(value:bool)->void:
+	if recovery_available==value:return
+	recovery_available=value
+	queue_redraw()
+
 var solo_handbrake_enabled:=false
 # The mounted fleet, not touch input, decides whether a requested shift is safe.
 const RANGE_ACTIONS:Array[StringName]=[&"range_p",&"range_d",&"range_n",&"range_r"]
@@ -85,6 +92,8 @@ func action_centers() -> Dictionary:
 	var shown := super.action_centers()
 	shown.erase(&"settings")
 	if not has_handset:shown.erase(&"phone")
+	if recovery_available and enabled and hud_visible and not menu_open and not phone_focus and not vehicle_mode:
+		shown[&"recovery_drop"]=Vector2(viewport_size().x*.5,56.*control_scale())
 	if _offers_crouch_walk():
 		var screen:=viewport_size()
 		var k:=control_scale()
@@ -190,7 +199,7 @@ func _begin_action(action: StringName, owner: int) -> void:
 		range_popup_open=false
 		queue_redraw()
 		return
-	if action in [&"solo_punch",&"prop_icon",&"prop_use",&"prop_aim",&"prop_refill",&"swim_depth",&"crouch_walk",&"engine_power"] or action in RANGE_ACTIONS or (action==&"reverse" and range_selector_active):
+	if action in [&"recovery_drop",&"solo_punch",&"prop_icon",&"prop_use",&"prop_aim",&"prop_refill",&"swim_depth",&"crouch_walk",&"engine_power"] or action in RANGE_ACTIONS or (action==&"reverse" and range_selector_active):
 		_prop_taps[owner]=action
 		return
 	# A district door selects its seat with a single ordinary tap.
@@ -263,6 +272,14 @@ func _activate(action: StringName) -> void:
 	super._activate(action)
 
 func _draw_icon(action: StringName, c: Vector2, s: float, ink: Color) -> void:
+	if action==&"recovery_drop":
+		# Two opposing curved arrows (🔄), drawn as vectors for all Android
+		# fonts and densities. The icon contains no lettering.
+		draw_arc(c,14.*s,-PI,-.15,24,ink,2.6*s,true)
+		draw_arc(c,14.*s,0.,PI-.15,24,ink,2.6*s,true)
+		_path(c,s,ink,[Vector2(8,-7),Vector2(14,0),Vector2(20,-7)])
+		_path(c,s,ink,[Vector2(-8,7),Vector2(-14,0),Vector2(-20,7)])
+		return
 	if action==&"reverse" and range_selector_active:
 		var letter:String=RANGE_LABELS[RANGE_VALUES.find(selected_range)]
 		draw_string(ThemeDB.fallback_font,c+Vector2(-18,8)*s,letter,HORIZONTAL_ALIGNMENT_CENTER,36*s,maxi(13,roundi(23*s)),ink)

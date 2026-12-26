@@ -106,7 +106,7 @@ func _action_at(at: Vector2) -> StringName:
 			continue
 		if name == &"secondary" and not secondary_visible:
 			continue
-		var radius: float = (38.0 if name in [&"settings", &"camera", &"phone"] else 45.0) * control_scale()
+		var radius: float = (38.0 if name in [&"settings", &"camera", &"phone", &"recovery_drop"] else 45.0) * control_scale()
 		var distance:=at.distance_squared_to(centers[name])
 		if distance<=radius*radius and distance<nearest:
 			nearest=distance
@@ -344,7 +344,7 @@ func _draw() -> void:
 		if action == &"secondary" and not secondary_visible:
 			continue
 		var c: Vector2 = centers[action]
-		var r := (27.0 if action in [&"settings", &"camera", &"phone"] else 36.0) * f
+		var r := (27.0 if action in [&"settings", &"camera", &"phone", &"recovery_drop"] else 36.0) * f
 		if not _action_chrome(action):continue
 		draw_circle(c, r, Color(0.62, 0.76, 0.70, 0.36) if feedback.has(action) else glass)
 		draw_arc(c, r, 0, TAU, 36, Color(0.95, 0.96, 0.90, 0.22), f, true)

@@ -72,15 +72,25 @@ func run()->void:
 		if is_instance_valid(main.session) and not main._loading and main.mount_stage=="ready":break
 	if not ck(is_instance_valid(main.session) and main.mount_stage=="ready","actual title mounts Solo world"):quit(1);return
 	var s:CanvasLayer=main.session;var actor:CharacterBody3D=s.visitor
-	s.menu_button.pressed.emit();await ticks(2)
-	var rescue:=s.options_rows.get_node_or_null("RecoveryDrop") as Button
-	if not ck(is_instance_valid(rescue) and rescue.is_visible_in_tree() and not rescue.disabled,"actual in-game menu offers recovery without cluttering HUD"):quit(1);return
-	rescue.pressed.emit()
+	var hud:Control=s.visit_controls
 	await ticks(2)
-	ck(actor.manual_drop_active and absf(actor.global_position.y-actor.last_safe_position.y-10.)<.13 and not s.options_panel.visible,"actual menu queues ten metre recovery and closes")
-	s.menu_button.pressed.emit();await ticks(2)
-	ck(rescue.disabled,"repeat menu recovery unavailable while falling")
-	s.menu_button.pressed.emit()
+	var centers:Dictionary=hud.action_centers()
+	if not ck(centers.has(&"recovery_drop") and centers[&"recovery_drop"].y<100. and hud._action_at(centers[&"recovery_drop"])==&"recovery_drop","actual top HUD offers the icon-only recovery action"):quit(1);return
+	ck(s.options_rows.get_node_or_null("RecoveryDrop")==null,"old textual menu button removed")
+	# Real touch recognizer: leaving the icon during a drag does not rescue.
+	var finger:=InputEventScreenTouch.new();finger.index=19;finger.position=centers[&"recovery_drop"];finger.pressed=true
+	hud._input(finger)
+	var drag:=InputEventScreenDrag.new();drag.index=19;drag.position=finger.position+Vector2(140,120)
+	hud._input(drag)
+	finger.position=drag.position;finger.pressed=false;hud._input(finger);await ticks(2)
+	ck(not actor.manual_drop_active,"dragged-away icon touch does not relocate the player")
+	finger.position=centers[&"recovery_drop"];finger.pressed=true;hud._input(finger)
+	await ticks(1)
+	ck(not actor.manual_drop_active,"icon presses do not recover until released")
+	finger.pressed=false;hud._input(finger)
+	await ticks(2)
+	ck(actor.manual_drop_active and absf(actor.global_position.y-actor.last_safe_position.y-10.)<.13 and not s.options_panel.visible,"actual top icon queues ten metre recovery")
+	ck(not hud.action_centers().has(&"recovery_drop"),"repeat icon recovery unavailable while falling")
 	var minimum:=0.;var air:=false
 	for i in 180:
 		await physics_frame

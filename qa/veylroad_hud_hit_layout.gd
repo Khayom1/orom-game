@@ -15,12 +15,13 @@ func run()->void:
 	for size:Vector2i in [Vector2i(720,480),Vector2i(1280,720),Vector2i(2340,1080)]:
 		root.size=size;await process_frame;await process_frame
 		var note:=str(root.size)
-		hud.vehicle_mode=false;hud.driver_controls=false;hud.phone_focus=false;hud.range_selector_active=false;hud.hud_visible=true;hud.context_action=&""
+		hud.vehicle_mode=false;hud.driver_controls=false;hud.phone_focus=false;hud.range_selector_active=false;hud.hud_visible=true;hud.context_action=&"";hud.set_recovery_available(true)
 		var centers:Dictionary=hud.action_centers()
 		var phone:Vector2=centers[&"phone"];var camera:Vector2=centers[&"camera"]
 		ck(hud._action_at(phone)==&"phone" and hud._action_at(camera)==&"camera",note+" normal phone and camera are distinct")
 		ck(hud._action_at(phone.lerp(camera,.49))==&"phone" and hud._action_at(phone.lerp(camera,.51))==&"camera",note+" ambiguous touch goes to nearest visible icon")
 		ck(hud._action_at(centers[&"context"])==&"",note+" hidden contextual action cannot receive a tap")
+		ck(centers.has(&"recovery_drop") and centers[&"recovery_drop"].y<root.size.y*.2 and hud._action_at(centers[&"recovery_drop"])==&"recovery_drop",note+" top recovery icon only on foot")
 		hud.phone_focus=true;centers=hud.action_centers()
 		ck(centers.size()==2 and centers.has_all([&"phone",&"camera"]),note+" only phone/camera controls while handset focused")
 		hud.phone_focus=false;hud.vehicle_mode=true;hud.driver_controls=false;centers=hud.action_centers()
