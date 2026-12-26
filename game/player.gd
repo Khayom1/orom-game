@@ -375,7 +375,7 @@ func _physics_process(delta: float) -> void:
 		# Switch visible arms at actual eye distance, avoiding a floating-arm zoom.
 		var close_view:=camera.global_position.distance_to(pivot.global_position)<0.38
 		var visual_motion:=velocity
-		if is_on_floor() and not in_water and not sitting and folded<.01:
+		if is_on_floor() and not in_water and not sitting:
 			# move_and_slide may have stopped an intended stride at a wall.
 			# Never spend that untravelled distance in the skin's gait.
 			var actual:=get_real_velocity()-get_platform_velocity()

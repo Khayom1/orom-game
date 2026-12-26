@@ -1,4 +1,5 @@
 extends RefCounted
+const Timing=preload("res://game/people/locomotion_timing.gd")
 const LimbIK=preload("res://game/limb_ik.gd")
 ## Original contact-driven jump pose. This changes only evaluated bone poses;
 ## the owning CharacterBody supplies all displacement, gravity and collision.
@@ -16,6 +17,13 @@ var _last_vertical:=0.0
 var _launch_speed:=5.7
 var _forward_ratio:=0.0
 var _flight_progress:=0.0
+
+func reset_to_support()->void:
+	# Explicit seat/door change: a stale airborne/impact pose must not be
+	# inherited by the seat or played back after getting out of a car.
+	phase=&"grounded";anticipation=0.;air_weight=0.;foot_lift=0.;compression=0.
+	balance_weight=0.;landing_strength=0.;_grounded=true;_air_time=0.
+	_landing_time=1.;_last_vertical=0.;_forward_ratio=0.;_flight_progress=0.
 
 func advance(delta:float,velocity:Vector3,grounded:bool,allowed:bool,preparation:float) -> void:
 	delta=clampf(delta,0.0,.25)
@@ -59,7 +67,7 @@ func advance(delta:float,velocity:Vector3,grounded:bool,allowed:bool,preparation
 	foot_lift=move_toward(foot_lift,wanted_lift,delta*2.0)
 	var landing_bend:=0.0
 	if grounded and _landing_time<.30:
-		landing_bend=sin(_landing_time/.30*PI)*.15*landing_strength
+		landing_bend=Timing.landing_envelope(_landing_time)*.15*landing_strength
 	var wanted_compression:=maxf(anticipation*.115,landing_bend)
 	compression=move_toward(compression,wanted_compression,delta*1.8)
 	balance_weight=clampf(air_weight*.86+compression*2.0,0.0,.95)

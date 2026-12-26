@@ -43,6 +43,9 @@ var _action_duration: float = 0.0
 var _event_sent: bool = false
 var _first_person: bool = false
 var _sitting: bool = false
+var _seat_settle_age:=1.0
+var _seat_settle_enter:=false
+const SEAT_SETTLE_SECONDS:=.23
 # Playable cabin foot contacts are measured in chassis-local metres. This
 # leaves the original torso/skin/socket/art intact and follows every roll.
 var _cabin_foot_car: Node3D
@@ -769,6 +772,16 @@ func set_instant_vehicle_pose(seated: bool, hold_pose := false) -> void:
 	# A district car seat is a pose, not the on-foot chair entry action.
 	# Synchronize the flag before update_motion so it cannot enqueue that clip.
 	_sitting = seated
+	# An instantaneous legal seat attachment must not transport a saved shoe
+	# plant, foot correction, jump or scenery gesture to the next surface.
+	_turn_anchors.clear();_turn_corrections.clear();_brake_from.clear()
+	_market_plants.clear();_pivot_active=false;_pivot_rate=0.;_pivot_age=0.
+	_brake_restart=false;_brake_age=0.;_brake_dip=0.
+	_feet_offset["L"]=0.;_feet_offset["R"]=0.
+	_gait_last_speed=0.;_gait_bank=Vector2.ZERO
+	solo_punch_weight=0.;solo_gesture_shape=0.;jump_preparation=0.
+	jump_pose.reset_to_support();jump_phase=jump_pose.phase
+	_seat_settle_age=1.0 if hold_pose else 0.;_seat_settle_enter=seated
 	action_name = ""
 	_action_time = 0.0
 	_action_duration = 0.0
@@ -863,7 +876,6 @@ func update_motion(delta: float, velocity: Vector3, sitting: bool, in_water: boo
 	else:_gait_bank=Vector2.ZERO
 	_gait_last_speed=speed
 	var last_gait:=active_clip=="walk" or active_clip=="run" or active_clip=="stroll"
-	var free_ground_gait:=not in_water and _walk_crouch<.01 and _phone_weight<.01 and _drive_weight<.01
 	# Input always wins: standing/moving cancels an autonomous gesture immediately.
 	if speed > 0.25 and action_name in ["greet", "wave", "talk", "listen", "yawn"]:
 		action_name = ""
@@ -899,12 +911,10 @@ func update_motion(delta: float, velocity: Vector3, sitting: bool, in_water: boo
 			_play("idle",0.16)
 		elif _phone_weight > 0.2 and speed < 0.1:
 			_play("idle_breathe" if _phone_ear_blend>.02 else "phone_text",0.3)
-		elif speed>(.08 if active_clip in ["stroll","walk","run"] else .12) and free_ground_gait:
+		elif speed>(.08 if active_clip in ["stroll","walk","run"] else .12) and not in_water:
 			_play_ground_gait(speed)
 			_idle_age=0.
-		elif not free_ground_gait and speed > 2.7 and not in_water:
-			_play("run", 0.18, clampf(speed / 3.3, 0.85, 1.45))
-		elif not free_ground_gait and speed > 0.10:
+		elif in_water and speed > 0.10:
 			_play("stroll" if speed < 0.9 else "walk", 0.22, clampf(speed / 1.4, 0.55, 1.55))
 			_idle_age = 0.0
 		else:
@@ -940,7 +950,7 @@ func update_motion(delta: float, velocity: Vector3, sitting: bool, in_water: boo
 	if market_overlay and market_eligible and _market_layer!=Vector4.ZERO:_market_apply(skeleton,_bones)
 	if not _brake_from.is_empty():_brake_weight_transfer(delta)
 	if on_floor and not sitting and _swim_weight < 0.01 and not _has_interaction_target:
-		_ground_feet(delta,free_ground_gait and active_clip in ["walk","run","stroll"] and action_name.is_empty())
+		_ground_feet(delta,not in_water and active_clip in ["walk","run","stroll"] and action_name.is_empty())
 	if _walk_crouch>0.:CrouchMotion.apply_pose(self,skeleton,_bones,_walk_crouch)
 	if sitting:_apply_cabin_feet()
 	if _first_person or (_phone_view_layers and _phone_camera_active):
@@ -993,6 +1003,17 @@ func _apply_additive(rig: Skeleton3D, bones: Dictionary, delta: float,
 	if chest >= 0:
 		var breath: float = sin(animation_clock * (1.6 + exertion * 1.6)) * (0.0025 + exertion * 0.004)
 		rig.set_bone_pose_scale(chest, Vector3(1.0, 1.0 + breath, 1.0 + breath))
+	# A small weight transfer inside the cabin (or as the feet find the
+	# ground). Never interpolate the player across the closed door, move the
+	# seat root, modify wheel targets, or delay the input/camera switch.
+	if _seat_settle_age<SEAT_SETTLE_SECONDS:
+		_seat_settle_age=minf(SEAT_SETTLE_SECONDS,_seat_settle_age+delta)
+		var u:=_seat_settle_age/SEAT_SETTLE_SECONDS
+		var envelope:=sin(u*PI)*sin(u*PI)
+		if chest>=0:
+			var settle:=rig.get_bone_global_pose(chest)
+			settle.basis=Basis(Vector3.RIGHT,envelope*(.040 if _seat_settle_enter else -.032))*settle.basis
+			rig.set_bone_global_pose(chest,settle)
 	if chest>=0 and _gait_bank.length_squared()>.000006:
 		var upper:=rig.get_bone_global_pose(chest)
 		upper.basis=Basis(Vector3.RIGHT,_gait_bank.x)*Basis(Vector3.BACK,-_gait_bank.y)*upper.basis
@@ -1047,12 +1068,13 @@ func _apply_additive(rig: Skeleton3D, bones: Dictionary, delta: float,
 		# free arm follow the same signed motion arc; don't disturb base legs.
 		if chest>=0:
 			var gesture:=rig.get_bone_global_pose(chest)
-			gesture.basis=Basis(Vector3.UP,solo_gesture_shape*.20)*Basis(Vector3.RIGHT,solo_gesture_shape*.065)*gesture.basis
+			var amount:=solo_gesture_shape*solo_punch_weight
+			gesture.basis=Basis(Vector3.UP,amount*.20)*Basis(Vector3.RIGHT,amount*.065)*gesture.basis
 			rig.set_bone_global_pose(chest,gesture)
 		var free_arm:int=bones.get("L UpperArm",-1)
 		if free_arm>=0:
 			var arm_pose:=rig.get_bone_global_pose(free_arm)
-			arm_pose.basis=Basis(Vector3.RIGHT,-solo_gesture_shape*.17)*arm_pose.basis
+			arm_pose.basis=Basis(Vector3.RIGHT,-solo_gesture_shape*solo_punch_weight*.17)*arm_pose.basis
 			rig.set_bone_global_pose(free_arm,arm_pose)
 		_reach_hand(rig,bones,"R",solo_punch_target,solo_punch_weight)
 		_pose_hand_basis(rig,bones,"R",solo_punch_basis,solo_punch_weight)

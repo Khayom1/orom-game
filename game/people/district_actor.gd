@@ -26,6 +26,7 @@ var mesh:MeshInstance3D
 var anim:AnimationPlayer
 var current_clip:=""
 var gait_speed:=0.
+var _gait_timing:=preload("res://game/people/locomotion_timing.gd").new()
 var is_near:=false
 var capsule:CollisionShape3D
 var speed:=1.05
@@ -166,7 +167,7 @@ func _play(speed_now:float,dt:float)->void:
 	# Distance travelled after collision, not requested velocity: a resident
 	# against a wall settles, and a slow first frame cannot lock their gait.
 	gait_speed=lerpf(gait_speed,speed_now,1.-exp(-18.*dt))
-	var walking:=speed_now>(.075 if current_clip=="walk" else .16)
+	var walking:=_gait_timing.resident_walk(speed_now,current_clip=="walk",dt)
 	var clip:="walk" if walking else "idle"
 	if clip!=current_clip:
 		_flush_samples()
@@ -174,7 +175,7 @@ func _play(speed_now:float,dt:float)->void:
 		anim.get_animation(clip).loop_mode=Animation.LOOP_LINEAR
 		anim.play(clip,.17 if walking else .23)
 		current_clip=clip
-	anim.speed_scale=Gait.cadence(person.art,body_art.scale.y,gait_speed) if walking else 1.
+	anim.speed_scale=(Gait.cadence(person.art,body_art.scale.y,gait_speed) if speed_now>.075 else 0.) if walking else 1.
 func reassign(next_activity:String,new_path:PackedVector3Array)->void:
 	if not guided and road==new_path and activity==next_activity:return
 	guided=false;guided_arrived=false;_fresh_leg()
