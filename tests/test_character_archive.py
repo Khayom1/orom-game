@@ -64,6 +64,27 @@ class CharacterArchiveTests(unittest.TestCase):
             self.assertIs(builder.animation_inputs(self.rows),backup.return_value)
         backup.assert_called_once_with(self.rows)
 
+    def test_microsoft_raw_mismatch_uses_same_commit_and_same_pins(self):
+        for key in ('run', 'run_reference'):
+            with self.subTest(input=key):
+                entry = builder.SOURCES['build_inputs'][key]
+                expected = self.cache / entry['file']
+                with patch.object(builder, 'download', side_effect=[builder.AssetMismatch('short body'), expected]) as get:
+                    self.assertEqual(builder.microsoft_fbx(key), expected)
+                primary, alternate = [call.args for call in get.call_args_list]
+                self.assertEqual(primary[0], builder.MICROSOFT + entry['path'])
+                self.assertEqual(alternate[0], builder.MICROSOFT_API[key])
+                self.assertTrue(alternate[0].endswith('?ref=' + builder.SOURCES['upstream']['commit']))
+                self.assertEqual(primary[1:], alternate[1:])
+                self.assertEqual(alternate[1:], (entry['file'], entry['sha256'], entry['bytes']))
+
+    def test_microsoft_fallback_rejects_wrong_pin_and_unapproved_api_paths(self):
+        with patch.object(builder, 'download', side_effect=[OSError('offline'), builder.AssetMismatch('wrong ABI')]):
+            with self.assertRaises(builder.AssetMismatch):
+                builder.microsoft_fbx('run')
+        with self.assertRaises(ValueError):
+            builder.download('https://api.github.com/repos/unrelated/contents/sample.fbx', 'sample.fbx', '0' * 64)
+
     def test_catalog_is_explicit_in_selective_export(self):
         selection=(builder.ROOT/'export_presets.cfg').read_text().splitlines()
         roots=[line for line in selection if line.startswith('export_files=')]

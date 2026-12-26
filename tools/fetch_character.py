@@ -17,7 +17,7 @@ import shutil
 import struct
 import subprocess
 import time
-from urllib.parse import urlsplit
+from urllib.parse import quote, urlsplit
 from urllib.request import Request, urlopen
 
 from zipfile import ZipFile
@@ -30,6 +30,11 @@ OUT = ROOT / 'assets/characters'
 CACHE = ROOT / '.asset-cache/characters'
 SOURCES = json.loads((OUT / 'sources.json').read_text())
 MICROSOFT = 'https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/' + SOURCES['upstream']['commit'] + '/'
+MICROSOFT_API = {
+    key: 'https://api.github.com/repos/microsoft/Microsoft-Rocketbox/contents/'
+         + quote(SOURCES['build_inputs'][key]['path'], safe='/') + '?ref=' + SOURCES['upstream']['commit']
+    for key in ('run', 'run_reference')
+}
 DTYPES = {5120: '<i1', 5121: '<u1', 5122: '<i2', 5123: '<u2', 5125: '<u4', 5126: '<f4'}
 COMPONENTS = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4, 'MAT4': 16}
 CLIPS = {'idle', 'idle_breathe', 'idle_look_around', 'yawn', 'walk', 'stroll', 'sit_down_chair',
@@ -48,9 +53,13 @@ EXPRESSIONS = {'AK_09_EyeBlinkLeft', 'AK_10_EyeBlinkRight', 'AK_25_JawOpen',
 
 
 def download(url: str, name: str, checksum: str, expected_bytes: int | None = None) -> Path:
-    if url != ARCHIVE_URL and (urlsplit(url).scheme != 'https' or urlsplit(url).hostname not in {
+    api_route = url in MICROSOFT_API.values()
+    if not api_route and url != ARCHIVE_URL and (urlsplit(url).scheme != 'https' or urlsplit(url).hostname not in {
             'ch-bas.github.io', 'raw.githubusercontent.com'}):
         raise ValueError('Unapproved character source')
+    headers = {'User-Agent': 'OROM-Asset-Builder/0.2'}
+    if api_route:
+        headers['Accept'] = 'application/vnd.github.raw+json'
     target = CACHE / name
     target.parent.mkdir(parents=True, exist_ok=True)
     if (target.is_file() and (expected_bytes is None or target.stat().st_size == expected_bytes)
@@ -58,7 +67,7 @@ def download(url: str, name: str, checksum: str, expected_bytes: int | None = No
         return target
     for attempt in range(3):
         try:
-            with urlopen(Request(url, headers={'User-Agent': 'OROM-Asset-Builder/0.2'}), timeout=45) as stream:
+            with urlopen(Request(url, headers=headers), timeout=45) as stream:
                 data = stream.read(24 * 1024 * 1024 + 1)
             if len(data) > 24 * 1024 * 1024 or (expected_bytes is not None and len(data) != expected_bytes):
                 raise AssetMismatch('Character asset size mismatch: ' + name)
@@ -73,6 +82,20 @@ def download(url: str, name: str, checksum: str, expected_bytes: int | None = No
                 raise
             time.sleep(attempt + 1)
     raise RuntimeError('Download did not finish')
+
+
+def microsoft_fbx(key: str) -> Path:
+    entry = SOURCES['build_inputs'][key]
+    alternate = MICROSOFT_API[key]
+    args = (entry['file'], entry['sha256'], entry['bytes'])
+    try:
+        return download(MICROSOFT + entry['path'], *args)
+    except (OSError, AssetMismatch) as reason:
+        # The official public contents API returns the same immutable commit
+        # bytes when raw CDN delivery fails or serves an incomplete response.
+        # Both paths enforce exactly the original digest and size.
+        print(f'OROM Rocketbox input: raw delivery unavailable ({reason}); trying official same-commit contents API')
+        return download(alternate, *args)
 
 
 def animation_archive_members(entries: list[dict]) -> dict[str, Path]:
@@ -414,10 +437,8 @@ def build() -> None:
         if not entry['file'].endswith('.glb'):
             continue
         animations[entry['skeleton']] = decoded(inputs[entry['file']])
-    entry = SOURCES['build_inputs']['run']
-    run_source = download(MICROSOFT + entry['path'], entry['file'], entry['sha256'], entry['bytes'])
-    entry = SOURCES['build_inputs']['run_reference']
-    run_rig = download(MICROSOFT + entry['path'], entry['file'], entry['sha256'], entry['bytes'])
+    run_source = microsoft_fbx('run')
+    run_rig = microsoft_fbx('run_reference')
     run = CACHE / 'run.glb'
     subprocess.run(['blender', '-b', '-P', str(ROOT / 'tools/convert_character_run.py'), '--',
                     '--input', str(run_source), '--rig', str(run_rig), '--name', 'run', '--output', str(run)], check=True)
