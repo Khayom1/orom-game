@@ -33,7 +33,7 @@ class FleetFixture extends Node3D:
 	var session:Node
 	var land:Node3D
 	var actor:CharacterBody3D
-	var visual:=Art.new()
+	var visual:RefCounted=Art.new()
 	var map:=Map.new()
 	var condition:=Condition.new(true)
 	var cars:Array[RigidBody3D]=[]
@@ -78,11 +78,16 @@ func run()->void:
 	var actor:=Walker.new();world.add_child(actor);actor.collision_layer=2
 	var c:=CollisionShape3D.new();var capsule:=CapsuleShape3D.new();capsule.radius=.29;capsule.height=1.74;c.shape=capsule;c.position.y=.88;actor.add_child(c)
 	var fleet:=FleetFixture.new();world.add_child(fleet);fleet.session=session;fleet.land=world;fleet.actor=actor
+	var real_art:bool="--real-art" in OS.get_cmdline_user_args()
+	if real_art:
+		var Visual=load("res://game/yozgand/fleet/runtime/stage/stage_visual.gd") as Script
+		if not Visual:quit(3);return
+		fleet.visual=Visual.new()
 	var orders:=Orders.new();orders.setup(fleet)
 	await frames(3)
 	var model="opel_astra_g";var dims:Vector3=Catalog.get_spec(model).dims
 	ck(orders.enabled() and fleet.cars.is_empty(),"Solo begins without a private parking car")
-	ck(orders.rows().size()>=3 and not orders.available(orders._row_for("bmw_m5_cs")),"unavailable imported model never claimed executable")
+	ck(orders.rows().size()>=3 and orders.available(orders._row_for("bmw_m5_cs"))==real_art,"actual imported model admission matches loaded visual catalog")
 	ck(not orders.validate(Vector3(8,0,0),0.,dims).is_empty(),"flat dry free footprint accepted")
 	var barrier:=box(world,Vector3(4,2,5),Vector3(8,1,0),16);await frames(2)
 	ck(orders.validate(Vector3(8,0,0),0.,dims).is_empty(),"occupied footprint rejected")
@@ -127,6 +132,21 @@ func run()->void:
 		ck(orders.restore("yozgand_corolla_01",Vector3(17,0.,0.),0.)==restored and fleet.cars.size()==2,"duplicate save ID not respawned")
 	var bad:=orders.restore("panj_bmw_m5_cs",Vector3(10.,-30.,0.),0.)
 	ck(bad==null,"unavailable or malformed saved model rejected")
+	if real_art:
+		ck(original.get_node_or_null("FleetVisual")!=null,"ordered Opel has actual loaded vehicle visual")
+		original.far_visual(false)
+		ck(original.has_near_visual(),"ordered Opel upgrades to authored near/cabin visual")
+		if restored:
+			restored.far_visual(false)
+			ck(restored.has_near_visual() and restored.get_node_or_null("FleetVisual")!=null,"restored Corolla has actual authored near/cabin visual")
+		actor.enabled=true
+		actor.global_position=Vector3(3,0,-11);await frames(2);orders.next_request=0
+		orders.request("bmw_m5_cs");orders.tick();await frames(2)
+		var bmw:=orders.owned("panj_bmw_m5_cs")
+		ck(is_instance_valid(bmw) and fleet.panj_bmw==bmw,"actual imported BMW delivered through same native request")
+		if is_instance_valid(bmw):
+			bmw.far_visual(false)
+			ck(bmw.has_near_visual() and bmw.get_node_or_null("FleetVisual")!=null,"BMW retains native imported near body and wheel art")
 	# Actual Stage controls, engine/physics; the test art is a fixture only.
 	actor.enabled=true;original.freeze=false
 	original.begin_driver_range()
