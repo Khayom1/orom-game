@@ -25,6 +25,7 @@ pointing/emulate_touch_from_mouse=false
 [physics]
 common/physics_ticks_per_second=60
 3d/physics_engine="GodotPhysics3D"
+3d/default_gravity=9.81
 
 [rendering]
 renderer/rendering_method="mobile"

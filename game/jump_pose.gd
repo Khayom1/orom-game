@@ -13,7 +13,7 @@ var _grounded:=true
 var _air_time:=0.0
 var _landing_time:=1.0
 var _last_vertical:=0.0
-var _launch_speed:=5.7
+var _launch_speed:=3.25
 var _forward_ratio:=0.0
 var _flight_progress:=0.0
 
@@ -40,7 +40,7 @@ func advance(delta:float,velocity:Vector3,grounded:bool,allowed:bool,preparation
 	else:
 		if _grounded:
 			_air_time=0.0
-			_launch_speed=maxf(velocity.y,4.0)
+			_launch_speed=maxf(velocity.y,.75)
 		_air_time+=delta
 		_landing_time=1.0
 		landing_strength=0.0
@@ -61,7 +61,9 @@ func advance(delta:float,velocity:Vector3,grounded:bool,allowed:bool,preparation
 	if grounded and _landing_time<.30:
 		landing_bend=sin(_landing_time/.30*PI)*.15*landing_strength
 	var wanted_compression:=maxf(anticipation*.115,landing_bend)
-	compression=move_toward(compression,wanted_compression,delta*1.8)
+	# Short supported takeoff prep needs a small, visible knee/hip load
+	# even for the lower human-scale launch; landing remains impact-driven.
+	compression=move_toward(compression,wanted_compression,delta*(2.4 if anticipation>0.0 else 1.8))
 	balance_weight=clampf(air_weight*.86+compression*2.0,0.0,.95)
 	_grounded=grounded
 	_last_vertical=velocity.y

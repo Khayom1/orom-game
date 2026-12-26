@@ -69,14 +69,14 @@ func _run() -> void:
 		lengths_stable=lengths_stable and absf(row.upper_length-rest.upper_length)<.0015 and absf(row.lower_length-rest.lower_length)<.0015
 		if row.phase in ["rising","apex","falling"]:arms_below_shoulders=arms_below_shoulders and row.right_elbow_height<row.right_shoulder_height-.045 and row.right_hand_height<row.right_shoulder_height+.02
 	check("real input preloads on supported ground then launches within 50 ms",phases.has("anticipation") and first_air>=1 and first_air<=3,{"first_air_tick":first_air,"phases":phases})
-	check("one input jump keeps existing physical height and returns to ground",max_y-origin.y>.84 and max_y-origin.y<1.03 and player.is_on_floor() and absf(player.position.y-origin.y)<.025,{"rise_m":max_y-origin.y,"final":player.position})
+	check("one input jump has human-scale rise under Earth gravity and returns to ground",max_y-origin.y>.47 and max_y-origin.y<.61 and player.is_on_floor() and absf(player.position.y-origin.y)<.025,{"rise_m":max_y-origin.y,"final":player.position})
 	check("airborne repeat input cannot produce a second jump",player.jump_count==before_count+1,player.jump_count-before_count)
 	check("evaluated hips compress while supported instead of teleporting the body",float(rest.pelvis_y)-min_hips>.07,{"hip_compression_m":float(rest.pelvis_y)-min_hips})
 	check("evaluated knees flex rather than twisting straight calves",max_bend>.13,max_bend)
 	check("procedural solve preserves both evaluated leg segment lengths",lengths_stable)
 	check("airborne elbows stay below shoulders without rigid raised wings",arms_below_shoulders)
 	check("actual descent progresses through apex falling landing and recovery",phases.has("rising") and phases.has("apex") and phases.has("falling") and phases.has("landing") and str(avatar.jump_phase)=="grounded",phases)
-	check("real impact produces bounded crouch and exactly one landing sound",max_compression>.065 and contacts.size()==1 and contacts[0].grounded and contacts[0].phase=="landing" and float(contacts[0].intensity)>.35,{"compression_m":max_compression,"events":contacts})
+	check("real impact produces bounded crouch and exactly one landing sound",max_compression>.045 and contacts.size()==1 and contacts[0].grounded and contacts[0].phase=="landing" and float(contacts[0].intensity)>.35,{"compression_m":max_compression,"events":contacts})
 	# Running momentum must remain governed by CharacterBody, not bone motion.
 	key(KEY_W,true);key(KEY_SHIFT,true);await frames(28)
 	var running_origin:=player.position;before_count=player.jump_count

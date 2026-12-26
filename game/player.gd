@@ -10,8 +10,10 @@ signal posture_changed(sitting: bool)
 
 const WALK_SPEED := 2.35
 const RUN_SPEED := 4.70
-const GRAVITY := 18.0
-const JUMP_SPEED := 5.7
+# Use the same gravity setting as the native rigid-body world.
+# 3.25 m/s gives an approximately half-metre standing jump at 9.81 m/s².
+var gravity_m_s2:float=float(ProjectSettings.get_setting("physics/3d/default_gravity",9.81))
+const JUMP_SPEED := 3.25
 const JUMP_PREPARATION := 0.05
 var controls: Control
 var pivot: Node3D
@@ -58,6 +60,7 @@ var landing_recovery := 0.0
 # After automatic recovery, the solver's previous floor belongs to the old
 # pose. Wait for fresh contact before arming jump grace or reporting footsteps.
 var _await_recovery_floor := false
+var manual_drop_active:=false
 var water_level := -INF
 var terrain_ready: Callable
 var playable_position: Callable
@@ -117,6 +120,7 @@ func _ready() -> void:
 	camera.current = true
 
 func request_jump() -> void:
+	if manual_drop_active:return
 	if request_crouch_stand():return
 	if not enabled or swimming:
 		return
@@ -198,6 +202,10 @@ func _physics_process(delta: float) -> void:
 		var multiplier: float = 0.0028 * sensitivity * 1280.0 / maxf(get_viewport().get_visible_rect().size.x, 1.0)
 		yaw -= look.x * multiplier
 		pitch = clampf(pitch - look.y * multiplier * (-1.0 if invert_y else 1.0), -1.18, 0.68)
+	if manual_drop_active:
+		movement=Vector2.ZERO
+		running=false
+		jump_buffer=0.
 	if sitting and movement.length() > 0.18:
 		stand_up()
 	var ground_provider:=water_bed_height if water_bed_height.is_valid() else terrain_height
@@ -278,7 +286,7 @@ func _physics_process(delta: float) -> void:
 			velocity.y = minf(velocity.y, 0.0)
 	elif not is_on_floor():
 		_jump_prepare_time = -1.0
-		velocity.y -= GRAVITY * delta
+		velocity.y -= gravity_m_s2 * delta
 	else:
 		_jump_prepare_time = -1.0
 		velocity.y = minf(velocity.y, 0.0)
@@ -337,6 +345,7 @@ func _physics_process(delta: float) -> void:
 	if is_on_floor() and not in_water and not invalid_pose:
 		last_safe_position = global_position
 	if invalid_pose:
+		manual_drop_active=false
 		_reset_pinch()
 		global_position = last_safe_position + Vector3.UP * 0.1
 		reset_physics_interpolation()
@@ -351,6 +360,11 @@ func _physics_process(delta: float) -> void:
 		_await_recovery_floor=true
 		_update_camera(delta)
 		return
+	# The first tick after a manual relocation still has old floor history.
+	# Once airborne, allow the authentic falling/landing animation and impact.
+	if manual_drop_active:
+		if not is_on_floor():_await_recovery_floor=false
+		elif not supported_before:manual_drop_active=false
 	var reacquiring := _await_recovery_floor
 	if reacquiring and is_on_floor():_await_recovery_floor=false
 	# Releasing a run lowers the stride threshold. A partially completed
@@ -635,6 +649,21 @@ func _land_horizontal(current:Vector2, target:Vector2, dt:float) -> Vector2:
 	if brake:effort*=clampf(1.+grade*.28,.74,1.26)
 	var absorbed:=clampf(landing_recovery/.24,0.,1.)
 	return current.move_toward(target*pace*(1.-.16*absorbed),effort*(1.-.38*absorbed)*dt)
+
+## The caller must already have verified the entire native collision corridor.
+## Only the recovery itself relocates the actor; the descent uses gravity,
+## move_and_slide, normal landing response and the actual character skeleton.
+func begin_manual_drop(landing:Vector3)->bool:
+	if not enabled or manual_drop_active or not landing.is_finite():return false
+	stand_up()
+	reset_motion()
+	coyote_time=0.
+	_await_recovery_floor=true
+	manual_drop_active=true
+	last_safe_position=landing
+	global_position=landing+Vector3.UP*10.
+	reset_physics_interpolation()
+	return true
 
 func reset_motion() -> void:
 	_reset_pinch()

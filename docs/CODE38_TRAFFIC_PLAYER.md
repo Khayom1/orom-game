@@ -68,3 +68,33 @@ Actual dry-motion Panj QA ran 420 frames using ordinary walking/running, a 0.950
 Android, real-time physical device FPS, optical render-quality certification,
 new driving passenger identities in LAN, complete body-door articulation and
 all movement animation reviews are not claimed by this checkpoint.
+
+## Local recovery and Earth gravity
+
+The in-game options menu now offers **↟ Аз бандӣ баромадан** on foot,
+without adding a permanent HUD button. It runs only after explicit selection.
+The native placement probe checks playable ground, open sky, occupancy,
+water, a full standing-capsule sweep from ten metres above the destination,
+and two walkable escape directions. It tries the current location, nearby
+rings and a nearby last-safe fallback. It refuses if every candidate is
+unsafe. It is unavailable in vehicles, during an active drop or within the
+five-second cooldown. One explicit relocation to the validated overhead
+point is followed by native collision, gravity and ordinary landing, not a
+second teleport. Input cannot steer the rescue fall through an obstruction.
+Existing checkpoint and LAN ownership data are not changed by this action;
+the real mounted Solo path is tested, a separate remote peer session is not.
+
+The project has explicit 9.81 m/s² 3D gravity. The CharacterBody player reads
+the same project setting rather than the previous 18 m/s² arcade value. The
+launch is 3.25 m/s, not a scaled-up jump. Physical tests measured 0.566 m
+jump rise, 9.80999 m/s² player and rigid-body acceleration and a 1.45 s,
+ten-metre fall under the 60 Hz solver. The rigid-bodied car solver already
+used 9.81 for force calibration; the world default is now explicit as well.
+
+| Additional native QA | Outcome |
+|---|---|
+| Recovery placement and actual mounted Solo menu/fall | 17/17 (roof, water, invalid domain, repeated action, real landing) |
+| Jump contact and evaluated skeletal pose | 15/15 (0.566 m rise, supported preparation, actual collision/landing) |
+| Independent rigid-body gravity | 3/3 (native 9.80999 m/s², 1.45 s real physics fall) |
+
+No physical Android FPS or rendered motion certification is implied.

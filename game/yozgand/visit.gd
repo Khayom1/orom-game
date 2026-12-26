@@ -38,6 +38,9 @@ var back_button: Button
 var menu_button: Button
 var options_panel: PanelContainer
 var options_rows: VBoxContainer
+var recovery_button:Button
+var _recovery_pending:=false
+var _recovery_next_ms:=0
 var waypoint_panel: PanelContainer
 var navigation_button: Button
 var start_button: Button
@@ -756,6 +759,12 @@ func _build_options() -> void:
 	keep_playing.name = "ResumeVisit"
 	keep_playing.pressed.connect(func(): _show_options(false))
 	rows.add_child(keep_playing)
+	if primary:
+		recovery_button=_button("↟  Аз бандӣ баромадан")
+		recovery_button.name="RecoveryDrop"
+		recovery_button.tooltip_text="Аз 10 м болои замини бехатар фаромадан"
+		recovery_button.pressed.connect(func():_recovery_pending=true)
+		rows.add_child(recovery_button)
 	navigation_button = _button("Самтнамо")
 	navigation_button.name = "ToggleWayfinder"
 	navigation_button.toggle_mode = true
@@ -805,7 +814,11 @@ func _show_options(value: bool) -> void:
 	if value and is_instance_valid(handset):handset.pocket()
 	if value and is_instance_valid(district_map) and district_map.is_large_open():district_map.close_map()
 	options_panel.visible = value
-	if value: _size_options()
+	if value:
+		if is_instance_valid(recovery_button):
+			recovery_button.text="↟  Аз бандӣ баромадан"
+			recovery_button.disabled=not _can_recovery_drop()
+		_size_options()
 	visit_controls.menu_open = value
 	visit_controls.reset_input()
 	visit_controls.queue_redraw()
@@ -813,6 +826,25 @@ func _show_options(value: bool) -> void:
 		if value or _app_paused or not _app_focused: visit_drive.pause_inputs()
 		else: visit_drive.resume_inputs()
 	_refresh_visit_hud()
+
+func _can_recovery_drop()->bool:
+	return primary and active() and not _spawn_input_locked and not _app_paused and _app_focused and visitor.enabled and not visitor.manual_drop_active and not visit_controls.vehicle_mode and (not is_instance_valid(fleet) or not fleet.aboard) and Time.get_ticks_msec()>=_recovery_next_ms
+
+func _recover_from_stuck()->void:
+	if not _can_recovery_drop():return
+	var probe:=Spawn.new()
+	probe.setup(world,[visitor.get_rid()])
+	var ground:=probe.recovery_floor(visitor.global_position,visitor.last_safe_position,visitor.water_surface_at)
+	if not ground.is_finite():
+		recovery_button.text="Ҷои бехатар нест"
+		return
+	if is_instance_valid(fleet) and fleet._entry_seat>=0:fleet._cancel_solo_entry()
+	if is_instance_valid(handset):handset.pocket()
+	if not visitor.begin_manual_drop(ground):return
+	_recovery_next_ms=Time.get_ticks_msec()+5000
+	_show_options(false)
+	_last_focus=ground
+	world.set_visit_focus(ground)
 
 func _set_clean_view(value: bool) -> void:
 	if not active(): return
@@ -869,6 +901,9 @@ func _input(event: InputEvent) -> void:
 
 func _physics_process(_delta: float) -> void:
 	if not active(): return
+	if _recovery_pending:
+		_recovery_pending=false
+		if is_instance_valid(options_panel) and options_panel.visible:_recover_from_stuck()
 	if is_instance_valid(_local_weather) and not _app_paused and _app_focused and visible and not visit_controls.menu_open:
 		_local_weather.tick(_delta, self)
 	if is_instance_valid(sidearm):sidearm.refresh_availability()

@@ -91,6 +91,40 @@ func _outdoor_candidate(reference:Vector3,offset:Vector2,host_start:Vector3)->Ve
 	if not p.is_finite() or absf(coarse.y-p.y)>.49 or p.distance_squared_to(host_start)<3.06:return Vector3.INF
 	return p if _fits(p) and open_air(p) and _open_lane(p,3) else Vector3.INF
 
+## Explicit "unstuck" only: local open ground, a clear standing capsule and
+## the entire ten-metre vertical fall corridor. No arbitrary map teleport.
+func recovery_floor(reference:Vector3,last_safe:Vector3,water_at:Callable)->Vector3:
+	for base in [reference,last_safe]:
+		if not base.is_finite():continue
+		# The previous safe position is only a nearby fallback, not fast travel.
+		if reference.is_finite() and Vector2(reference.x-base.x,reference.z-base.z).length()>35.:continue
+		var own:=_recovery_candidate(base,Vector2.ZERO,water_at)
+		if own.is_finite():return own
+		for radius in [2.8,5.5,8.,12.,17.,24.]:
+			for d:Vector2i in DIRS:
+				var p:=_recovery_candidate(base,Vector2(d).normalized()*float(radius),water_at)
+				if p.is_finite():return p
+	return Vector3.INF
+
+func _recovery_candidate(reference:Vector3,offset:Vector2,water_at:Callable)->Vector3:
+	var coarse:=reference+Vector3(offset.x,0.,offset.y)
+	if not world.has_method("visit_floor_at"):return Vector3.INF
+	coarse.y=float(world.visit_floor_at(coarse.x,coarse.z))+.05
+	if not coarse.is_finite() or not _allowed(coarse):return Vector3.INF
+	var p:=_sample_ground(coarse,.75,1.20)
+	if not p.is_finite() or absf(coarse.y-p.y)>.45:return Vector3.INF
+	if water_at.is_valid():
+		var surface:=float(water_at.call(p.x,p.z))
+		if is_finite(surface) and surface>=p.y-.10:return Vector3.INF
+	if not _fits(p) or not open_air(p):return Vector3.INF
+	var above:=p+Vector3.UP*10.
+	if not _allowed(above) or not _fits(above):return Vector3.INF
+	var q:=_body_at(above)
+	q.motion=Vector3.DOWN*10.
+	var moved:=space.cast_motion(q)
+	if moved.size()!=2 or moved[0]<.995:return Vector3.INF
+	return p if _open_lane(p,3) else Vector3.INF
+
 func can_restore(at:Vector3,water_height:float=-INF)->bool:
 	if not _fits(at):return false
 	var support:=_sample_ground(at,.20,2.8)

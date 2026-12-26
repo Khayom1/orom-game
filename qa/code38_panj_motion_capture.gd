@@ -107,7 +107,7 @@ func _run()->void:
 	if not await frame("jump"):return
 	key(KEY_SPACE,false)
 	if not await block("jump",45):return
-	if not jumped or peak_jump<.5 or not s.visitor.is_on_floor():finish("actual ground-to-ground jump not observed");return
+	if not jumped or peak_jump<.47 or peak_jump>.61 or not s.visitor.is_on_floor():finish("actual ground-to-ground jump not observed");return
 	s.visit_controls._activate(&"solo_punch")
 	if not await block("gesture",27):return
 	if not gestured:finish("real gesture did not play");return
