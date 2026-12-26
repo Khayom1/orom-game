@@ -54,13 +54,11 @@ func run() -> void:
 	check((screen.find_child("VisibleGameTitle", true, false) as Label).text == "VEYLROAD", "native display title")
 	check(str(ProjectSettings.get_setting("application/config/name")) == "ОРОМ", "legacy save/application identity unchanged")
 	check(screen.solo_start == &"panj", "Panj default")
-	if DisplayServer.get_name() != "headless" and ResourceLoader.exists(screen._showcase.CAR_PATH,"PackedScene"):
-		var deadline := Time.get_ticks_msec()+18000
-		while not screen._showcase.has_live_model() and Time.get_ticks_msec() < deadline: await process_frame
-		check(screen._showcase.has_live_model(),"native authored 3D preview loaded in home")
-		if screen._showcase.has_live_model():
-			await RenderingServer.frame_post_draw
-			await RenderingServer.frame_post_draw
+	check(screen._showcase == null, "no live 3D showroom over art")
+	check(screen._native_slides.size() == 10, "ten dedicated cinematic artwork textures")
+	for tex: Texture2D in screen._native_slides:
+		check(tex.resource_path.begins_with("res://assets/ui/cinema_art_") and tex.get_width() >= 1500, "original cinematic asset, not gameplay")
+	check(screen._slide_caption.text.begins_with("Арт"), "art caption distinguishes promotional imagery")
 	await capture("01-home")
 	await tap("SpawnYozgand")
 	check(screen.solo_start == &"yozgand", "Yozgand chosen by touch")
@@ -85,7 +83,7 @@ func run() -> void:
 	check((screen.find_child("ActualLoadingPhase",true,false) as Label).text == "Марҳила 5 аз 5", "real presentation gate")
 	check((screen.find_child("MenuStatus",true,false) as Label).text == "Омодасозии тасвир","actual stage caption")
 	await capture("03-loading-native-stage-qa")
-	check(screen.find_child("OriginalMenuKeyArt",true,false) == null, "no generated artwork disguised as gameplay")
+	check(screen.find_child("CinematicArtworkCurrent",true,false) != null and screen._slide_caption.text.begins_with("Арт"), "loading uses explicitly labeled original artwork")
 	var n: int = screen._native_slides.size()
 	if n >= 2:
 		var before: int = screen._slide_index
@@ -94,14 +92,16 @@ func run() -> void:
 		screen._slide_time = 8.0
 		screen._process(0.1)
 		check(screen._slide_fade == 0.0, "start native crossfade")
+		var next: int = screen._pending_slide_index
+		check(next != before, "shuffle never immediately repeats")
 		screen._process(0.525)
 		check(is_equal_approx(screen._slide_front.modulate.a, 0.5), "smooth half blend")
 		screen._process(0.525)
-		check(screen._slide_index == (before+1)%n and screen._slide_front.modulate.a == 0.0,"next actual source image")
+		check(screen._slide_index == next and screen._slide_front.modulate.a == 0.0,"next actual source image")
 	elif n == 0:
-		check(screen.find_child("NativeGameplayCurrent",true,false)==null,"honest no-image fallback")
+		check(screen.find_child("CinematicArtworkCurrent",true,false)==null,"honest no-image fallback")
 	else:
-		check(screen.find_child("NativeGameplayCurrent",true,false)!=null,"one verified still only")
+		check(screen.find_child("CinematicArtworkCurrent",true,false)!=null,"one verified still only")
 	screen.show_home()
 	await frames()
 	await tap("SoloButton")
@@ -117,6 +117,11 @@ func run() -> void:
 	screen.set_continue_available(true)
 	await frames()
 	check(screen.find_child("ContinueButton",true,false)!=null and screen.find_child("SpawnPanj",true,false)==null,"valid save home has Continue and no inline start destination")
+	var resume := screen.find_child("ContinueButton",true,false) as Button
+	var fresh := screen.find_child("NewGameButton",true,false) as Button
+	check(resume.text == "Идома" and fresh.text == "Оғози нав", "clear Tajik Continue/New Game labels")
+	check(resume.icon != null and fresh.icon != null and resume.icon != fresh.icon, "distinct loaded play and plus-in-circle icons")
+	check(resume.icon.resource_path.ends_with("menu_play.svg") and fresh.icon.resource_path.ends_with("menu_new.svg"), "standard play versus add-new visual semantics")
 	await tap("ContinueButton")
 	check(continued==1 and requested==1,"Continue signal separate from New")
 	await tap("NewGameButton")
@@ -157,5 +162,5 @@ func run() -> void:
 
 
 	screen.queue_free();await frames()
-	print("VEYLROAD native UI: %d passed; %d failed. Native gameplay slides loaded: %d." % [passed, failed.size(), n])
+	print("VEYLROAD native UI: %d passed; %d failed. Original cinematic slides loaded: %d." % [passed, failed.size(), n])
 	quit(0 if failed.is_empty() else 1)

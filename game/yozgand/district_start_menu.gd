@@ -13,11 +13,18 @@ signal settings_changed(values: Dictionary)
 
 ## Display brand is independent of the legacy application identity and user:// paths.
 const DISPLAY_TITLE := "VEYLROAD"
+# Original generated key art, never presented as a gameplay capture.
 const SLIDE_CANDIDATES := [
-	["res://assets/ui/native_slide_market.jpg", "Бозори Панҷ"],
-	["res://assets/ui/native_slide_panj.jpg", "Панҷ"],
-	["res://assets/ui/native_slide_yozgand.jpg", "Ёзғанд"],
-	["res://assets/ui/native_slide_highway.jpg", "Роҳи Панҷ — Ёзғанд"],
+	["res://assets/ui/cinema_art_panj.webp", "Бозори Панҷ"],
+	["res://assets/ui/cinema_art_yozgand.webp", "Ёзғанд"],
+	["res://assets/ui/cinema_art_highway.webp", "Роҳи Панҷ — Ёзғанд"],
+	["res://assets/ui/cinema_art_night.webp", "Шоми Панҷ"],
+	["res://assets/ui/cinema_art_school.webp", "Роҳи мактаб"],
+	["res://assets/ui/cinema_art_garage.webp", "Устохонаи мошин"],
+	["res://assets/ui/cinema_art_river.webp", "Заминҳои кишт"],
+	["res://assets/ui/cinema_art_courtyard.webp", "Ҳавлии деҳа"],
+	["res://assets/ui/cinema_art_town.webp", "Маркази Панҷ"],
+	["res://assets/ui/cinema_art_rain.webp", "Роҳи боронӣ"],
 ]
 const LOAD_PHASES := {
 	"title": 0, "resources": 0, "world": 1, "terrain": 1, "route": 1,
@@ -37,12 +44,11 @@ const TEAL := Color("#211d30")
 const DARK := Color("#100e1b")
 const ACCENT := Color("#ff947d")
 const ICONS := {
- "SoloButton":"res://assets/ui/menu_play.svg", "ContinueButton":"res://assets/ui/menu_play.svg", "ConfirmNewGame":"res://assets/ui/menu_play.svg", "FriendButton":"res://assets/ui/menu_friends.svg", "SettingsButton":"res://assets/ui/menu_settings.svg",
+ "SoloButton":"res://assets/ui/menu_new.svg", "ContinueButton":"res://assets/ui/menu_play.svg", "NewGameButton":"res://assets/ui/menu_new.svg", "ConfirmNewGame":"res://assets/ui/menu_new.svg", "FriendButton":"res://assets/ui/menu_friends.svg", "SettingsButton":"res://assets/ui/menu_settings.svg",
  "MenuBack":"res://assets/ui/menu_back.svg", "SpawnPanj":"res://assets/ui/menu_pin.svg", "SpawnYozgand":"res://assets/ui/menu_pin.svg",
  "LobbyStartButton":"res://assets/ui/menu_play.svg", "CodeFriendButton":"res://assets/ui/menu_friends.svg"
 }
 const CONFIG := "user://district-start.cfg"
-const Showcase = preload("res://game/yozgand/menu_showcase.gd")
 const RoomProtocol=preload("res://game/yozgand/district_room_protocol.gd")
 
 var page := "home"
@@ -72,6 +78,9 @@ var _slide_back: TextureRect
 var _slide_front: TextureRect
 var _slide_caption: Label
 var _slide_index := 0
+var _slide_order: Array[int] = []
+var _slide_cursor := 0
+var _pending_slide_index := -1
 var _slide_time := 0.0
 var _slide_fade := -1.0
 var _loading_segments: HBoxContainer
@@ -112,9 +121,7 @@ func _ready() -> void:
 	# A cancelled/killed cold start does not imply unsupported graphics.
 	# Keep the saved profile; the existing Settings screen remains available.
 	_build_art()
-	_showcase = Showcase.new()
-	_showcase.name = "NativeMenuShowcase"
-	add_child(_showcase)
+	# Full-screen artwork is the sole title stage; no live 3D showroom.
 	_hero = VBoxContainer.new()
 	_hero.name = "VeylroadBrand"
 	_hero.mouse_filter = MOUSE_FILTER_IGNORE
@@ -202,9 +209,8 @@ func _notification(what: int) -> void:
 func _load_native_slides() -> void:
 	_native_slides.clear()
 	_slide_names.clear()
-	# Only same-project native gameplay captures may occupy this slideshow.
-	# Missing or unimported resources leave the neutral graphic background;
-	# marketing artwork is never a fallback for a gameplay image.
+	# Only original VEYLROAD key art may occupy this slideshow.
+	# Missing/unimported resources leave the neutral graphic background.
 	for spec: Array in SLIDE_CANDIDATES:
 		if ResourceLoader.exists(str(spec[0]), "Texture2D"):
 			var tex := load(str(spec[0])) as Texture2D
@@ -216,9 +222,11 @@ func _build_art() -> void:
 	if _native_slides.is_empty():
 		set_process(false)
 		return
-	_slide_back = _art_layer("NativeGameplayCurrent")
-	_slide_back.texture = _native_slides[0]
-	_slide_front = _art_layer("NativeGameplayNext")
+	_shuffle_slide_order()
+	_slide_index = _slide_order[0]
+	_slide_back = _art_layer("CinematicArtworkCurrent")
+	_slide_back.texture = _native_slides[_slide_index]
+	_slide_front = _art_layer("CinematicArtworkNext")
 	_slide_front.modulate.a = 0.0
 	# A fixed contrast gradient keeps actual images visible without changing their content.
 	var g := Gradient.new()
@@ -244,7 +252,7 @@ func _build_art() -> void:
 	shade.stretch_mode=TextureRect.STRETCH_SCALE;shade.texture=bottom
 
 	_slide_caption = Label.new()
-	_slide_caption.name = "NativeGameplayCaption"
+	_slide_caption.name = "CinematicArtworkCaption"
 	_slide_caption.mouse_filter = MOUSE_FILTER_IGNORE
 	_slide_caption.add_theme_font_size_override("font_size", 16)
 	_slide_caption.add_theme_color_override("font_color", Color("#f7f4ee"))
@@ -258,7 +266,7 @@ func _build_art() -> void:
 	_slide_caption.offset_right = -26
 	_slide_caption.offset_top = -42
 	_slide_caption.offset_bottom = -15
-	_slide_caption.text = "Аз дохили бозӣ  ·  " + _slide_names[0]
+	_slide_caption.text = "Арт  ·  " + _slide_names[_slide_index]
 	set_process(_native_slides.size() > 1)
 
 func _art_layer(key: String) -> TextureRect:
@@ -283,12 +291,13 @@ func _sync_slide_memory() -> void:
 	if _native_slides.is_empty():
 		_load_native_slides()
 		if _native_slides.is_empty():return
-		_slide_index = 0
+		_shuffle_slide_order()
+		_slide_index = _slide_order[0]
 		_slide_time = 0.0
 		_slide_fade = -1.0
-		_slide_back.texture = _native_slides[0]
+		_slide_back.texture = _native_slides[_slide_index]
 		_slide_front.modulate.a = 0.0
-		_slide_caption.text = "Аз дохили бозӣ  ·  " + _slide_names[0]
+		_slide_caption.text = "Арт  ·  " + _slide_names[_slide_index]
 		set_process(_native_slides.size()>1)
 
 func finish_showcase_io() -> void:
@@ -299,23 +308,56 @@ func finish_showcase_io() -> void:
 	while is_inside_tree() and _showcase.has_pending_load():
 		await get_tree().process_frame
 
+# A shuffled bag shows every illustration once per cycle and never repeats
+# the last image across bag boundaries. Randomness is title presentation only.
+func _shuffle_slide_order(previous: int = -1) -> void:
+	_slide_order.clear()
+	for i in _native_slides.size(): _slide_order.append(i)
+	_slide_order.shuffle()
+	if _slide_order.size() > 1 and _slide_order[0] == previous:
+		var next: int = _slide_order[1]
+		_slide_order[1] = previous
+		_slide_order[0] = next
+	_slide_cursor = 0
+
+func _choose_next_slide() -> int:
+	_slide_cursor += 1
+	if _slide_cursor >= _slide_order.size():
+		_shuffle_slide_order(_slide_index)
+	return _slide_order[_slide_cursor]
+
+func _art_camera(layer: TextureRect, progress: float, index: int) -> void:
+	# Overscan is limited to 5%; no SubViewport or camera scene is rendered.
+	if not is_instance_valid(layer): return
+	var t := clampf(progress,0.0,1.0)
+	var z := 1.01 + .044 * t
+	layer.scale = Vector2(z,z)
+	var x := lerpf(.42,.58,t) if index % 2 == 0 else lerpf(.58,.42,t)
+	layer.pivot_offset = Vector2(layer.size.x*x,layer.size.y*.5)
+
 func _process(delta: float) -> void:
 	if _native_slides.size() < 2 or not is_visible_in_tree() or not _music_focused: return
 	if _slide_fade >= 0.0:
 		_slide_fade = minf(1.0, _slide_fade + delta / 1.05)
 		var a := _slide_fade * _slide_fade * (3.0 - 2.0 * _slide_fade)
 		_slide_front.modulate.a = a
+		_art_camera(_slide_front, _slide_fade*.12, _pending_slide_index)
 		if _slide_fade >= 1.0:
-			_slide_index = (_slide_index + 1) % _native_slides.size()
+			_slide_index = _pending_slide_index
 			_slide_back.texture = _native_slides[_slide_index]
+			_art_camera(_slide_back,.12,_slide_index)
 			_slide_front.modulate.a = 0.0
-			_slide_caption.text = "Аз дохили бозӣ  ·  " + _slide_names[_slide_index]
+			_slide_caption.text = "Арт  ·  " + _slide_names[_slide_index]
 			_slide_fade = -1.0
 			_slide_time = 0.0
 		return
 	_slide_time += delta
-	if _slide_time >= (4.8 if page == "loading" else 6.5):
-		_slide_front.texture = _native_slides[(_slide_index + 1) % _native_slides.size()]
+	var interval := 4.8 if page == "loading" else 6.5
+	_art_camera(_slide_back, .12 + .88*minf(1.0,_slide_time/interval), _slide_index)
+	if _slide_time >= interval:
+		_pending_slide_index = _choose_next_slide()
+		_slide_front.texture = _native_slides[_pending_slide_index]
+		_art_camera(_slide_front,0.,_pending_slide_index)
 		_slide_front.modulate.a = 0.0
 		_slide_fade = 0.0
 
@@ -554,13 +596,13 @@ func show_home() -> void:
 	_begin("home", "Оғози бозӣ")
 	if _continue_available:
 		_button("ContinueButton","Идома",func(): continue_requested.emit(),true)
-		_button("NewGameButton","Аз нав оғоз",show_new_game)
+		_button("NewGameButton","Оғози нав",show_new_game)
 	else:
 		# On a fresh installation both explicit destinations are immediately
 		# available; the single start action retains the player's chosen place.
 		_label(_body,"Ҷойи оғоз",17,SOFT)
 		_spawn_choices()
-		_button("SoloButton","Аз нав оғоз",_request_new_game,true)
+		_button("SoloButton","Оғози нав",_request_new_game,true)
 	_button("FriendButton", "Бо дӯст", _friend_pressed)
 	_button("SettingsButton", "Танзимот", _show_settings)
 	_feedback()
@@ -588,7 +630,7 @@ func _spawn_choices() -> void:
 func show_new_game() -> void:
 	_begin("new_game","Ҷойи оғоз")
 	_spawn_choices()
-	_button("SoloButton","Аз нав оғоз",_request_new_game,true)
+	_button("SoloButton","Оғози нав",_request_new_game,true)
 	_button("MenuBack","Бозгашт",_back)
 
 func _request_new_game() -> void:

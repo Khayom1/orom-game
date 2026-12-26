@@ -63,19 +63,26 @@ func run() -> void:
 		if not is_instance_valid(screen._slide_caption):
 			screen._slide_caption = Label.new()
 			screen.add_child(screen._slide_caption)
-	screen._slide_index = 0
+	screen._shuffle_slide_order()
+	screen._slide_index = screen._slide_order[0]
 	screen._slide_time = 0.0
 	screen._slide_fade = -1.0
-	screen._slide_back.texture = screen._native_slides[0]
+	screen._slide_back.texture = screen._native_slides[screen._slide_index]
 	screen._slide_front.modulate.a = 0.0
 	var start_count := screen.get_child_count()
 	var all_continued := true
+	var bag_seen: Dictionary = {screen._slide_index:true}
 	# 4,800 complete transition intervals correspond to over ten hours of
 	# menu time. This is a deterministic state-duration simulation, not a
 	# claim that the app was physically left open for ten hours.
 	for i in range(4800):
-		var expected: int = (i+1)%screen._native_slides.size()
+		var former: int = screen._slide_index
 		screen._process(6.6)
+		var expected: int = screen._pending_slide_index
+		if former == expected: all_continued=false
+		if bag_seen.size() == screen._native_slides.size(): bag_seen.clear()
+		if bag_seen.has(expected): all_continued=false
+		bag_seen[expected]=true
 		screen._process(0.525)
 		if not is_equal_approx(screen._slide_front.modulate.a,0.5):all_continued=false
 		screen._process(0.525)
@@ -86,11 +93,14 @@ func run() -> void:
 	screen.show_loading()
 	var previous: int = screen._slide_index
 	screen._process(4.9)
+	var next: int = screen._pending_slide_index
 	screen._process(1.05)
-	ck(screen._slide_index == (previous+1)%screen._native_slides.size(),"loading continues slideshow")
+	ck(screen._slide_index == next and next != previous,"loading continues slideshow")
 	if audio: ck(screen._menu_music.playing,"slideshow intervals never stop user loop")
-	var showcase: Control = screen._showcase
-	ck(is_instance_valid(showcase) and not showcase.has_live_model(),"headless mode never falsely presents showroom")
+	ck(screen._showcase == null,"title no longer creates a live showroom")
+	var showcase: Control = preload("res://game/yozgand/menu_showcase.gd").new()
+	root.add_child(showcase)
+	ck(not showcase.has_live_model(),"isolated legacy showroom unit starts unloaded")
 	var car_path: String = showcase.CAR_PATH
 	var has_model := ResourceLoader.exists(car_path,"PackedScene")
 	if has_model:
@@ -110,6 +120,7 @@ func run() -> void:
 			ck(not showcase.has_live_model() and showcase.find_children("*","SubViewport",true,false).is_empty(),"game/loading releases studio render nodes")
 	else:
 		print("AUTHORED_CAR_IMPORT_NOT_SUPPLIED")
+	showcase.queue_free()
 	print("VEYLROAD_LIFETIME ",checks," passed, ",failures.size()," failed; 4800 transitions; audio imported=",audio,"; real model imported=",has_model)
 	screen.hide()
 	await frames(4)
