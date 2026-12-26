@@ -546,7 +546,9 @@ func capture_solo_checkpoint(district:StringName)->Dictionary:
 		# An unrelated taxi/animation/transition must not record an invalid
 		# player body in a private car. Keep the previous safe checkpoint.
 		return {}
-	elif not visitor.is_on_floor() and not visitor.swimming:
+	elif visitor.manual_drop_active or (not visitor.is_on_floor() and not visitor.swimming):
+		# A manual recovery can be requested while the prior floor contact is
+		# still cached. Always checkpoint its verified landing, never the air.
 		foot=visitor.last_safe_position
 		movement=Vector3.ZERO
 	if not Resume.position_ok(world,foot):return {}
@@ -554,7 +556,7 @@ func capture_solo_checkpoint(district:StringName)->Dictionary:
 	var seconds:float=life.clock.elapsed if is_instance_valid(life) else 0.
 	return SoloCheckpoint.validate({"district":String(district),"foot":SoloCheckpoint.values(foot),
 		"yaw":wrapf(visitor.yaw,-PI,PI),"pitch":visitor.pitch,"velocity":SoloCheckpoint.values(movement),
-		"sitting":visitor.sitting,"first_person":visitor.first_person,"crouching":visitor.crouch_active(),"clock":seconds,
+		"sitting":visitor.sitting,"first_person":visitor.first_person,"crouching":visitor.crouch_active() and not visitor.manual_drop_active,"clock":seconds,
 		"cars":SoloFleetCheckpoint.capture(fleet,_solo_pending_cars),"occupied":identity,"seat":seat})
 
 func restore_solo_checkpoint(raw:Dictionary)->bool:

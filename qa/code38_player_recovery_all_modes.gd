@@ -91,6 +91,10 @@ func run()->void:
 	await ticks(2)
 	ck(actor.manual_drop_active and absf(actor.global_position.y-actor.last_safe_position.y-10.)<.13 and not s.options_panel.visible,"actual top icon queues ten metre recovery")
 	ck(not hud.action_centers().has(&"recovery_drop"),"repeat icon recovery unavailable while falling")
+	var saved:Dictionary=s.capture_solo_checkpoint(&"panj")
+	var safe:Vector3=preload("res://game/yozgand/district_solo_checkpoint.gd").vector(saved.get("foot",[]))
+	var velocity:Vector3=preload("res://game/yozgand/district_solo_checkpoint.gd").vector(saved.get("velocity",[]))
+	ck(safe.is_finite() and safe.distance_to(actor.last_safe_position)<.02 and velocity==Vector3.ZERO and not saved.get("crouching",true),"save during recovery records checked ground, not airborne pose")
 	var minimum:=0.;var air:=false
 	for i in 180:
 		await physics_frame

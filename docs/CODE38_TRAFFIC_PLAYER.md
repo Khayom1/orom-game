@@ -80,7 +80,7 @@ unsafe. It is unavailable in vehicles, during an active drop or within the
 five-second cooldown. One explicit relocation to the validated overhead
 point is followed by native collision, gravity and ordinary landing, not a
 second teleport. Input cannot steer the rescue fall through an obstruction.
-Existing checkpoint and LAN ownership data are not changed by this action;
+A Solo checkpoint taken during the fall records the verified ground target and zero velocity, not the mid-air body; existing vehicle and LAN ownership data are not changed by this action;
 the real mounted Solo path is tested, a separate remote peer session is not.
 
 The project has explicit 9.81 m/s² 3D gravity. The CharacterBody player reads
@@ -92,8 +92,10 @@ used 9.81 for force calibration; the world default is now explicit as well.
 
 | Additional native QA | Outcome |
 |---|---|
-| Recovery placement and actual mounted Solo top-icon/fall | 20/20 (roof, water, invalid domain, repeat and canceled/dragged touches, real landing) |
+| Recovery placement and actual mounted Solo top-icon/fall | 21/21 (roof, water, invalid domain, repeat/canceled/dragged touches, safe checkpoint while airborne, real landing) |
 | Jump contact and evaluated skeletal pose | 15/15 (0.566 m rise, supported preparation, actual collision/landing) |
 | Independent rigid-body gravity | 3/3 (native 9.80999 m/s², 1.45 s real physics fall) |
 
 No physical Android FPS or rendered motion certification is implied.
+
+Post-gravity regression: all native vehicle suites re-run successfully (33/33 original three, 65/65 Porsche, 33/33 Nexia, 198/198 six utility/rural cars). Exact public source export closure: 806 resources after hydration, with the private optional track excluded.
