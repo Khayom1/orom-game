@@ -4,7 +4,7 @@ extends SceneTree
 const Bank=preload("res://game/yozgand/district_reflection_bank.gd")
 const KEY="rendering/reflections/reflection_atlas/reflection_count"
 const HOUSE="res://assets/panj_housing/H01/house.glb"
-const AID="res://assets/panj_yozgand/first_aid/first_aid.glb"
+const SECOND_HOUSE="res://assets/panj_housing/H03/house.glb"
 class Site extends Node3D:
  var built:=true
 class Land extends Node3D:
@@ -25,13 +25,13 @@ func asset(parent:Node3D,path:String,p:Vector3)->void:
 func ground(parent:Node3D,p:Vector3)->void:
  var n:=MeshInstance3D.new();var m:=PlaneMesh.new();m.size=Vector2(60,60);n.mesh=m
  var mat:=StandardMaterial3D.new();mat.albedo_color=Color(.4,.36,.28);mat.roughness=.7
- n.material_override=mat;parent.add_child(n);n.position=p
+ n.material_override=mat;parent.add_child(n);n.position=p+Vector3(0,-.35,0)
 func witness(parent:Node3D,p:Vector3,rough:float)->void:
  var n:=MeshInstance3D.new();var m:=SphereMesh.new();m.radius=.78;m.height=1.56;m.radial_segments=48;m.rings=24;n.mesh=m
  var mat:=StandardMaterial3D.new();mat.metallic=1.;mat.roughness=rough;mat.albedo_color=Color(.85,.85,.85)
  n.material_override=mat;parent.add_child(n);n.position=p
 func pose(at:Vector3)->void:
- camera.position=at+Vector3(0,2.6,7);camera.look_at(at+Vector3(0,1.3,0),Vector3.UP)
+ camera.transform=Transform3D(Basis.looking_at(Vector3(0,1.3,0)-Vector3(0,2.6,7),Vector3.UP),at+Vector3(0,2.6,7))
 func frames(n:int,at:=Vector3.INF,period:=-1)->void:
  for i in n:
   if at.is_finite():bank.tick(at,period,0.,.1,0.)
@@ -41,6 +41,10 @@ func shot(label:String)->PackedByteArray:
  var im:=v.get_texture().get_image()
  if im==null or im.is_empty():ck(false,label+"_image");return PackedByteArray()
  ck(true,label+"_image")
+ var output:=OS.get_environment("OROM_REFLECTION_OUTPUT")
+ if not output.is_empty():
+  ck(im.save_png(output.path_join(label+".png"))==OK,label+"_png")
+ print("REFLECT_AB_TRANSFORM ",label," camera=",camera.global_transform," probe=",bank.probe.global_transform if is_instance_valid(bank.probe) else "none")
  var raw:=im.get_data();var h:=HashingContext.new();h.start(HashingContext.HASH_SHA256);h.update(raw)
  print("REFLECT_AB_PIXEL ",label," ",h.finish().hex_encode()," TEX_BYTES=",int(Performance.get_monitor(Performance.RENDER_TEXTURE_MEM_USED))," VRAM_BYTES=",int(Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED)))
  return raw
@@ -60,16 +64,16 @@ func run()->void:
  v.add_child(sun)
  var land:=Land.new();v.add_child(land)
  var path:=Node3D.new();path.name="RoadsFieldsAndRills";land.add_child(path)
- ground(path,Vector3.ZERO);asset(path,HOUSE,Vector3(0,0,20));asset(path,AID,Vector3(0,0,-6))
+ ground(path,Vector3.ZERO);asset(path,HOUSE,Vector3(0,0,20));asset(path,SECOND_HOUSE,Vector3(0,0,-25))
  land.panj=Site.new();land.panj.name="PanjCivicArrival";land.panj.position=Vector3(400,0,400);land.add_child(land.panj)
  var realm:=Node3D.new();realm.name="PanjPublicRealm";land.panj.add_child(realm)
  var pp:=Vector3(29.25,0,-86.2);var panj:=land.panj.to_global(pp)
- ground(realm,pp);asset(realm,AID,pp+Vector3(0,0,30));asset(realm,HOUSE,pp+Vector3(0,0,-20))
+ ground(realm,pp);asset(realm,SECOND_HOUSE,pp+Vector3(0,0,25));asset(realm,HOUSE,pp+Vector3(0,0,-20))
  for at:Vector3 in [Vector3.ZERO,panj]:
   witness(land,at+Vector3(-.88,1.3,0),.05);witness(land,at+Vector3(.88,1.3,0),.38)
  bank=Bank.new();land.add_child(bank);bank.setup(land)
  camera=Camera3D.new();v.add_child(camera);camera.current=true;camera.fov=51.
- pose(Vector3.ZERO);await frames(6)
+ pose(Vector3.ZERO);await frames(12)
  var village_base:=shot("village_base")
  await frames(36,Vector3.ZERO,0)
  ck(live(1),"village_probe")
@@ -77,15 +81,25 @@ func run()->void:
  ck(village_active==shot("village_repeat") and village_active!=village_base,"village_stable_and_real_reflection")
  await frames(13,Vector3.ZERO,-1)
  ck(bank.probe==null and bank.get_child_count()==0 and village_base==shot("village_retired"),"retire_restores_village")
- pose(panj);await frames(4)
+ await frames(12)
+ ck(village_base==shot("village_same_site_base"),"same_site_base")
+ await frames(36,Vector3.ZERO,0)
+ ck(live(2) and village_active==shot("village_same_site_recreated"),"same_site_recreate_exact")
+ await frames(13,Vector3.ZERO,-1)
+ ck(bank.probe==null and bank.get_child_count()==0 and village_base==shot("village_same_site_retired"),"same_site_retired")
+ pose(panj);await frames(12)
  var panj_base:=shot("panj_base")
  await frames(36,panj,2)
- ck(live(2),"panj_probe")
+ ck(live(3),"panj_probe")
  var panj_active:=shot("panj_active");await frames(2,panj,2)
  ck(panj_active==shot("panj_repeat") and panj_active!=panj_base,"panj_stable_and_real_reflection")
  await frames(13,panj,-1)
  ck(bank.probe==null and bank.get_child_count()==0 and panj_base==shot("panj_retired"),"retire_restores_panj")
- pose(Vector3.ZERO);await frames(36,Vector3.ZERO,0)
- ck(live(3) and village_active==shot("village_revisit"),"recreated_index_same_pixels")
+ pose(Vector3.ZERO);await frames(12)
+ ck(village_base==shot("village_revisit_base"),"revisit_base_exact")
+ await frames(36,Vector3.ZERO,0)
+ var revisit:=shot("village_revisit")
+ await frames(12,Vector3.ZERO,0)
+ ck(live(4) and revisit==shot("village_revisit_repeat") and village_active==revisit,"recreated_index_same_pixels")
  print("REFLECT_AB_DONE count=",count," failures=",failures," captures=",bank.captures)
- bank.clear();v.queue_free();await process_frame;quit(1 if failures else 0)
+ bank.clear();await frames(12);v.queue_free();await process_frame;await RenderingServer.frame_post_draw;await process_frame;quit(1 if failures else 0)

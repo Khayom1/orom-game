@@ -141,12 +141,24 @@ jobs:
           test -s "$VK_ICD_FILENAMES"
           export LIBGL_ALWAYS_SOFTWARE=1
           mkdir -p build/reflection-ab
-          for sample in 4a 1 4b; do
+          for sample in 4a 4b 1; do
             count="${sample:0:1}"
             export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/reflection.XXXXXXXX")"
+            export OROM_REFLECTION_OUTPUT="$PWD/build/reflection-ab/$sample"
+            mkdir -p "$OROM_REFLECTION_OUTPUT"
             timeout 300 xvfb-run -a -s '-screen 0 640x360x24' godot --path . --rendering-method mobile --rendering-driver vulkan --audio-driver Dummy --resolution 640x360 --script res://qa/a35_reflection_atlas_ab.gd -- "$count" 2>&1 | tee "build/reflection-ab/$sample.log"
-            grep -F "REFLECT_AB_DONE count=$count failures=0 captures=3" "build/reflection-ab/$sample.log"
+            grep -F "REFLECT_AB_DONE count=$count failures=0 captures=4" "build/reflection-ab/$sample.log"
             if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' "build/reflection-ab/$sample.log"; then exit 1; fi
+            if [ "$sample" = 4b ]; then
+              python - <<'PYCHECK'
+          import re
+          from pathlib import Path
+          def hashes(sample):
+              return dict(re.findall(r"REFLECT_AB_PIXEL (\S+) ([0-9a-f]{64})", (Path("build/reflection-ab")/(sample+".log")).read_text()))
+          a,b=hashes("4a"),hashes("4b")
+          assert len(a)==14 and a==b, "baseline repeats differ; candidate not run"
+          PYCHECK
+            fi
           done
           python - <<'PY'
           import re
@@ -156,13 +168,13 @@ jobs:
               rows=re.findall(r"REFLECT_AB_PIXEL (\S+) ([0-9a-f]{64}) TEX_BYTES=(\d+) VRAM_BYTES=(\d+)",text)
               return {k:(h,int(t),int(v)) for k,h,t,v in rows}
           a,b,c=(read(x) for x in ("4a","1","4b"))
-          expected={"village_base","village_active","village_repeat","village_retired","panj_base","panj_active","panj_repeat","panj_retired","village_revisit"}
+          expected={"village_base","village_active","village_repeat","village_retired","panj_base","panj_active","panj_repeat","panj_retired","village_revisit","village_same_site_base","village_same_site_recreated","village_same_site_retired","village_revisit_base","village_revisit_repeat"}
           assert set(a)==set(b)==set(c)==expected
           assert all(a[k][0]==b[k][0]==c[k][0] for k in expected), "not pixel-identical"
           for k in ("village_active","panj_active","village_revisit"):
               assert a[k][1]>b[k][1] and c[k][1]>b[k][1], "no confirmed texture memory savings"
               print("REFLECT_ATLAS_SAVED",k,a[k][1]-b[k][1],c[k][1]-b[k][1])
-          print("REFLECT_ATLAS_EXACT 9/9, real Mobile software renderer allocation only")
+          print("REFLECT_ATLAS_EXACT 14/14, real Mobile software renderer allocation only")
           PY
       - name: Upload reflection evidence only
         if: always()
