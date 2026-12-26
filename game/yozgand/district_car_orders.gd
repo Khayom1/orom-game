@@ -101,6 +101,10 @@ func tick()->void:
 	var delivered:=_materialize(row,chosen,car)
 	if delivered==null:
 		status="Мошин наомад. Ҷои дигарро санҷед.";return
+	if is_instance_valid(fleet.session) and fleet.session.has_method("accept_delivered_checkpoint_vehicle"):
+		# Claim a dormant saved identity only after physical delivery exists.
+		# The session retains its checked condition and discards old location.
+		fleet.session.accept_delivered_checkpoint_vehicle(delivered)
 	var distance:=roundi(foot.distance_to(delivered.global_position))
 	status="%s омад · %d м"%[title(row.model_key),distance]
 
@@ -153,7 +157,7 @@ func _off_road(p:Vector3)->bool:
 func validate(p:Vector3,yaw:float,dims:Vector3,existing:RigidBody3D=null,delivery:=true)->Dictionary:
 	var land:Node3D=fleet.land
 	if not p.is_finite() or not is_finite(yaw) or not land.valid_visit_position(p):return {}
-	if (delivery or fleet.actor.enabled) and p.slide(Vector3.UP).distance_to(fleet.actor.global_position.slide(Vector3.UP))<4.:return {}
+	if delivery and p.slide(Vector3.UP).distance_to(fleet.actor.global_position.slide(Vector3.UP))<4.:return {}
 	var excluded:Array[RID]=[]
 	if is_instance_valid(existing):excluded.append(existing.get_rid())
 	var xz:=Vector2(p.x,p.z)
@@ -165,8 +169,8 @@ func validate(p:Vector3,yaw:float,dims:Vector3,existing:RigidBody3D=null,deliver
 	var basis:=Basis.looking_at((-upright.z).slide(hit.normal).normalized(),hit.normal)
 	var space:=land.get_world_3d().direct_space_state
 	# Check nine points over the padded footprint, actual support plane and
-	# open sky. Roofs, bridges over water, low awnings, steps, and streets
-	# disappear from candidates before any car is constructed.
+	# open sky for delivery. Existing saves under a legitimate high roof
+	# remain restorable only if the actual padded hull is unobstructed.
 	var water_node:=land.get_node_or_null("DocumentedWaterPoints")
 	for x:float in [-1.,0.,1.]:
 		for z:float in [-1.,0.,1.]:
@@ -178,8 +182,9 @@ func validate(p:Vector3,yaw:float,dims:Vector3,existing:RigidBody3D=null,deliver
 			pt=ground.position
 			if is_instance_valid(water_node) and water_node.has_method("solo_surface_at") and is_finite(float(water_node.solo_surface_at(pt.x,pt.z))):return {}
 			if delivery and not _off_road(pt):return {}
-			var ray:=PhysicsRayQueryParameters3D.create(pt+Vector3.UP*.20,pt+Vector3.UP*16.,MASK,excluded)
-			if not space.intersect_ray(ray).is_empty():return {}
+			if delivery:
+				var ray:=PhysicsRayQueryParameters3D.create(pt+Vector3.UP*.20,pt+Vector3.UP*16.,MASK,excluded)
+				if not space.intersect_ray(ray).is_empty():return {}
 	_box.size=Vector3(dims.x+.5,dims.y+.15,dims.z+.7)
 	_query.transform=Transform3D(basis,origin+basis.y*(_box.size.y*.5+.055))
 	_query.exclude=excluded
