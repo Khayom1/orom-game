@@ -29,11 +29,11 @@ school-side arrival 07:12, pickup became eligible 12:26, return departure
 That is a five-hour minimum school-side waiting period, not a promise of
 exactly five hours door-to-door regardless of route or class duration.
 
-The only validated village stop remains the shared lay-by. Actual source
+At the initial clock-policy revision, the only validated village stop was the shared lay-by. Actual source
 walking paths to homes #123/#132/#133/#134/#135 are approximately
 228/119/520/442/76 metres respectively. Direct home-near bus stops require
 additional curb pull-outs and full chassis/ground/collision sweep
-validation; they are not represented as implemented. This van serves the
+validation. See the independently tested southern stop follow-up below. This van serves the
 morning shift only. The afternoon shift is not assigned to it because the
 timetable and capacity overlap.
 
@@ -58,3 +58,26 @@ matching time samples; 59/59 policy checks passed. Re-run of the native
 Yozgand intertown regression: 11/11, 51 dispatches, 50 arrivals, 11 actual
 boardings, seven returns, stable identities and collision-body movement.
 This is a stricter demand policy rather than a count increase.
+
+
+## Near-home southern stop follow-up
+
+An additional **inbound-only** minibus lay-by now serves the three actual
+pupils from homes #133 and #134. The audited pull-out is on the right of
+the existing return lane near base station 13,602m, displaced 3.4m with
+a 28m smooth entry/exit taper. The ordinary sedan routes are unchanged.
+Map changes outside the measured anchor fail closed. Pupils leave the
+same vehicle ledger one at a time and follow measured gate paths while
+the van continues with the other three.
+
+The actual native child capsule paths are 121.12m for both #133 siblings
+(previously about 520m) and 42.65m for #134 (previously about 442m).
+The new route passed 281 full-hull positions, swept collision checks and
+four-wheel support tests, with zero failures; 2,397 sampled pedestrian
+positions across the three actual children were clear. Native separate
+stop/path QA 11/11; native school roundtrip 13/13, six early drop-offs
+across two tested returns, all twelve homecomings and zero late riders.
+The inspected near-gate pull-out for house #123 did not meet hull clearance
+and is not enabled; #123, #132 and #135 still use the northern shared
+lay-by and their individually mapped home walks. These are valid measured
+game-space positions, not an assertion of surveyed roadside infrastructure.

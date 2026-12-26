@@ -17,6 +17,8 @@ var town_curb:=Vector3.ZERO
 var home_curb:=Vector3.ZERO
 var town_origin:=Vector3.ZERO
 var home_origin:=Vector3.ZERO
+var child_drop_station:=-1.
+var child_drop_door:=Vector3.ZERO
 func virtual_time(s:float)->float:
 	var i:int=data._index(s)
 	return lerpf(data.times[i],data.times[i+1],clampf((s-data.dist[i])/maxf(.001,data.dist[i+1]-data.dist[i]),0.,1.))
@@ -92,3 +94,38 @@ func build(road:Node,slot:int,town_slot_override:int=-99)->void:
 	_leg(road.world,approach,bay-forward*4.)
 	_leg(road.world,bay-forward*4.,bay)
 	limit_m=data.limit_m;outbound_time=virtual_time(market)
+
+
+# Dedicated school van only: an independently screened inbound shoulder
+# near the two southern houses. The ordinary taxi routes remain unchanged.
+const CHILD_DROP_BASE:=13602.
+const CHILD_DROP_OFFSET:=3.4
+const CHILD_DROP_TAPER:=28.
+func add_child_dropoff(world:Node3D)->bool:
+	if data.limit_m<CHILD_DROP_BASE+CHILD_DROP_TAPER or market>=CHILD_DROP_BASE-CHILD_DROP_TAPER:return false
+	var anchor:=data.point(CHILD_DROP_BASE)
+	# Fail closed if the map/route has changed since its native audit.
+	if Vector2(anchor.x,anchor.z).distance_to(Vector2(9.,122.))>8.:return false
+	var old:=data
+	var changed:=Regional.Track.new()
+	var new_station:=-1.
+	var lo:=CHILD_DROP_BASE-CHILD_DROP_TAPER
+	var hi:=CHILD_DROP_BASE+CHILD_DROP_TAPER
+	for i in old.pts.size():
+		if old.dist[i]>=lo:break
+		changed.append(old.pts[i],old.speed[i])
+	for j in range(57):
+		var s:=lo+float(j)
+		var p:=old.pose(s)
+		var taper:=1.-smoothstep(6.,CHILD_DROP_TAPER,absf(s-CHILD_DROP_BASE))
+		var v:=p.origin+p.basis.x*CHILD_DROP_OFFSET*taper
+		v.y=world.visit_floor_at(v.x,v.z)+.103
+		if not v.is_finite():return false
+		changed.append(v,minf(3.25,old.cap(s)))
+		if j==28:new_station=changed.limit_m
+	for i in old.pts.size():
+		if old.dist[i]>hi:changed.append(old.pts[i],old.speed[i])
+	if new_station<=market:return false
+	data=changed;limit_m=data.limit_m;child_drop_station=new_station
+	child_drop_door=data.pose(child_drop_station)*Vector3(1.6,0.,.2)
+	return true

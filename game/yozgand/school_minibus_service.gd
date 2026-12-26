@@ -58,6 +58,8 @@ var visibility_holds:=0
 var last_depart:=0.
 var last_arrive:=0.
 var school_ready_at:=0.
+var child_drop_done:=false
+var child_drop_count:=0
 func setup(owner:Node)->void:reg=owner
 func _physics_process(dt:float)->void:
  if not is_instance_valid(reg) or not reg.route.ready or not reg.visit.active() or reg.visit._app_paused or not reg.visit._app_focused or reg.visit.visit_controls.menu_open:return
@@ -65,6 +67,7 @@ func _physics_process(dt:float)->void:
  if not is_instance_valid(d) or d.rows.is_empty():return
  if track==null:
   track=Tracks.new();track.build(reg,HOME_STOP_SLOT,TOWN_STOP_SLOT)
+  track.add_child_dropoff(reg.world)
   for m:Dictionary in FleetCatalog.ROSTER.data.models:
    if m.model=="mercedes_sprinter":profile=m.duplicate(true);break
   if profile.is_empty():return
@@ -133,7 +136,7 @@ func _admit(now:float,minute:float)->void:
  var today:=floori(now/1440.)
  if today==day or minute<START_PICKUP or minute>RETURN_DEADLINE or minute>=LAST_DEPARTURE and minute<465.:return
  if not _lease(DRIVER):return
- day=today;station=0.;school_ready_at=0.
+ day=today;station=0.;school_ready_at=0.;child_drop_done=false
  if is_instance_valid(car):
   # Re-admit the driver to the retained parked shell, not a second bus.
   car.skin.set_detail(false);car.s=0.;car.speed=0.
@@ -236,6 +239,35 @@ func _drop(now:float,home:bool)->void:
   r.start(path);e.state="home_walk" if home else "school_walk"
  boarded.clear();phase="home_walk" if home else "class_wait";last_arrive=now
  if is_instance_valid(car):car.speed=0.
+# The three children at houses 133/134 no longer need to walk the
+# entire distance from the northern rank. Paths follow the measured
+# pedestrian joins and child-sized capsule-cleared final gate approaches.
+static func child_drop_path(row:Dictionary,door:Vector3)->PackedVector3Array:
+ var points:=PackedVector3Array([door])
+ match int(row.address):
+  133:
+   for q:Vector2 in [Vector2(11.16,114.27),Vector2(41.02,65.14),Vector2(72.26,32.36),Vector2(78.,38.5),Vector2(79.13671,38.98513)]:points.append(Vector3(q.x,0.,q.y))
+  134:
+   for q:Vector2 in [Vector2(11.13,114.33),Vector2(25.37,91.36),Vector2(31.,95.),Vector2(31.27507,94.94579)]:points.append(Vector3(q.x,0.,q.y))
+  _:return PackedVector3Array()
+ return points
+func _drop_near_homes(now:float)->void:
+ if now<board_at:return
+ for id:String in boarded.keys():
+  var e:Dictionary=riders[id];var r:RefCounted=e.r
+  var path:=child_drop_path(r.p,track.child_drop_door)
+  if path.size()<2:continue
+  r.unseat();r.start(path);e.state="early_home_walk";boarded.erase(id)
+  child_drop_count+=1;board_at=now+1.2
+  return
+ child_drop_done=true;phase="inbound"
+func _early_home_walks(dt:float,eye:Vector3)->void:
+ for id:String in riders.keys():
+  var e:Dictionary=riders[id]
+  if e.state!="early_home_walk":continue
+  e.r.step(dt,eye)
+  if e.r.arrived:
+   _handoff(e.r,true);riders.erase(id);homecomings+=1
 func _finish_shift()->void:
  phase="idle";_cease(DRIVER)
  # A watched parked bus remains physically present, but the driver has
@@ -288,6 +320,7 @@ func tick(dt:float,now:float,eye:Vector3)->void:
   if phase!="idle":_maybe_car(eye)
   for id:String in boarded:
    if riders.has(id):riders[id].r.seat_on(car)
+ _early_home_walks(dt,eye)
  if phase=="idle":
   # A parked body stays present while the observer can see it. Retire
   # only after streaming out of the actual camera/vehicle neighborhood.
@@ -321,10 +354,18 @@ func tick(dt:float,now:float,eye:Vector3)->void:
      var missed:RefCounted=riders[id].r;_fallback(missed,false);riders.erase(id);late_riders+=1
     _depart(now,false)
  elif phase=="inbound":
-  if _drive(dt,eye,track.limit_m):_drop(now,true)
+  if not child_drop_done and track.child_drop_station>track.market:
+   if _drive(dt,eye,track.child_drop_station):
+    phase="child_drop_wait";board_at=now+1.2
+    if is_instance_valid(car):car.speed=0.
+  elif _drive(dt,eye,track.limit_m):_drop(now,true)
+ elif phase=="child_drop_wait":
+  _drop_near_homes(now)
  elif phase=="home_walk":
   for id:String in riders.keys():
-   var e:Dictionary=riders[id];e.r.step(dt,eye)
+   var e:Dictionary=riders[id]
+   if e.state!="home_walk":continue
+   e.r.step(dt,eye)
    if e.r.arrived:
     _handoff(e.r,true);riders.erase(id);homecomings+=1
   if riders.is_empty():
@@ -347,7 +388,7 @@ func claims_resident(id:String)->bool:
  var m:=fposmod(current_minute,1440.)
  return phase=="idle" and day!=today and is_instance_valid(d) and track!=null and not profile.is_empty() and Calendar.school_open(floori(current_minute)) and m>=340. and m<START_PICKUP and _available(DRIVER) and (id==DRIVER or id in PUPILS)
 func snapshot()->Dictionary:
- return {"day":day,"phase":phase,"station":station,"boarded":boarded.duplicate(),"riders":riders.size(),"dispatched":dispatched,"school_arrivals":school_arrivals,"returned":homecomings,"actual_boardings":actual_boardings,"before_bell":dropped_before_bell,"return_boarded":return_boarded,"return_ready_at":school_ready_at,"late_riders":late_riders,"live":is_instance_valid(car),"mount_attempts":mount_attempts,"mount_rejections":mount_rejections,"visibility_holds":visibility_holds}
+ return {"day":day,"phase":phase,"station":station,"boarded":boarded.duplicate(),"riders":riders.size(),"dispatched":dispatched,"school_arrivals":school_arrivals,"returned":homecomings,"actual_boardings":actual_boardings,"before_bell":dropped_before_bell,"return_boarded":return_boarded,"return_ready_at":school_ready_at,"near_home_drops":child_drop_count,"late_riders":late_riders,"live":is_instance_valid(car),"mount_attempts":mount_attempts,"mount_rejections":mount_rejections,"visibility_holds":visibility_holds}
 func _exit_tree()->void:
  for e:Dictionary in riders.values():e.r.retire()
  if is_instance_valid(d):

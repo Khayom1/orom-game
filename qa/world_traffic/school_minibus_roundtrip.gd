@@ -120,6 +120,7 @@ func run()->void:
  print("FINAL_BUS ",bus.snapshot()," phases=",seen," native metres=",moved)
  check(bus.actual_boardings>=18 and bus.school_arrivals==6 and bus.homecomings>=12 and bus.return_boarded>=12 and bus.late_riders==0,"six pupils actually board/drop/return in same service ledger")
  check(bus.dropped_before_bell==6,"morning drop-offs before class")
+ check(bus.track.child_drop_station>bus.track.market and bus.child_drop_count>=6,"three southern pupils leave the same ride ledger at the southern stop on both runs")
  check(home_moved and return_moved and saw_seats and stable,"actual outbound and inbound physical chassis carry visible children")
  check(block_tested and block_clear and home_moved,"native bus respects actual swept obstruction and resumes after clearance")
  check(bus.phase=="idle" and bus.claimed.is_empty() and bus.boarded.is_empty(),"finished shift releases identities and no indefinite hold")
