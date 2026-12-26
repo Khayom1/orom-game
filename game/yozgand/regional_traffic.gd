@@ -58,8 +58,7 @@ func _drop(id:int,completed:bool)->void:
 	else:
 		# A short return to a queued road must not magic the delayed car
 		# through its blocker. Preserve only the timetable's amount of delay.
-		var idx:int=clampi(car.track.dist.bsearch(car.s),0,car.track.times.size()-1)
-		_delays[id]=maxf(0.,_now-float(car.depart)-float(car.track.times[idx]))
+		_delays[id]=maxf(0.,_now-car.depart-car.track.elapsed_at(car.s))
 	car.release();live.erase(id)
 func refresh_visual_tier()->void:
 	# One near rig across both road systems. A 6m hysteresis band retains a
@@ -144,7 +143,7 @@ func _refresh()->void:
 		if is_instance_valid(local) and not local._space_between(at):continue
 		if _visible(at,preset.get("traffic_profile",{})):rejected_visibility+=1;continue
 		options.append([d,row,tr,preset])
-	options.sort_custom(func(a,b):return a[0]<b[0])
+	options.sort_custom(func(a,b):return a[1].id<b[1].id if a[0]==b[0] else a[0]<b[0])
 	for choice:Array in options:
 		var row:Dictionary=choice[1];var preset:Dictionary=choice[3]
 		preset.driver_id="panj_traffic_"+str(row.id)

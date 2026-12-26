@@ -169,7 +169,7 @@ func _refresh()->void:
   if Sight.observed(visit,world,at,spec.get("traffic_profile",{})):rejected_visibility+=1;continue
   if not _space_between(at):continue
   choices.append([g,id,s,spec])
- choices.sort_custom(func(a:Array,b:Array)->bool:return a[0]<b[0])
+ choices.sort_custom(func(a:Array,b:Array)->bool:return a[1]<b[1] if a[0]==b[0] else a[0]<b[0])
  for candidate:Array in choices:
   var id:int=candidate[1];var t:RefCounted=registry[id].track
   var spec:Dictionary=candidate[3]

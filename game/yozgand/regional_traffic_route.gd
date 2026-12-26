@@ -71,6 +71,12 @@ class Track extends RefCounted:
 			var i:=_index(t);h=pts[i+1]-pts[i]
 		return Transform3D(Basis.looking_at(h.normalized(),Vector3.UP),point(t))
 	func cap(s:float)->float:return speed[_index(s)]
+	# Inverse of estimate(). Saving the next sample's timestamp lets a
+	# stopped vehicle skip up to one full segment when the road streams in.
+	func elapsed_at(station:float)->float:
+		var i:=_index(station)
+		var fraction:=clampf((station-dist[i])/(dist[i+1]-dist[i]),0.,1.)
+		return lerpf(times[i],times[i+1],fraction)
 	func estimate(age_seconds:float)->float:
 		var t:=clampf(age_seconds,0.,seconds)
 		var i:=clampi(times.bsearch(t)-1,0,pts.size()-2)

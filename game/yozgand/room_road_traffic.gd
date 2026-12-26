@@ -108,8 +108,7 @@ func _release(id:int,done:bool)->void:
 	var car:RefCounted=live[id]
 	if done:_completed[id]=true
 	else:
-		var idx:=clampi(car.track.dist.bsearch(car.s),0,car.track.times.size()-1)
-		_delays[id]=maxf(0.,_stamp-car.depart-car.track.times[idx])
+		_delays[id]=maxf(0.,_stamp-car.depart-car.track.elapsed_at(car.s))
 	car.release();live.erase(id)
 func _dispatch()->void:
 	if not is_instance_valid(support) or visit.fleet.visual==null:return
@@ -151,7 +150,7 @@ func _dispatch()->void:
 			at=tr.wide_point(row.station)
 		if not _permit(at,spec.get("traffic_profile",{})):continue
 		options.append([d,row,tr,spec])
-	options.sort_custom(func(a,b):return a[0]<b[0])
+	options.sort_custom(func(a,b):return a[1].id<b[1].id if a[0]==b[0] else a[0]<b[0])
 	for opt:Array in options:
 		var row:Dictionary=opt[1];var car:=Car.new()
 		var spec:Dictionary=opt[3];spec.driver_id="panj_traffic_"+str(row.id)
@@ -163,7 +162,7 @@ func capture_road_frame(observer:Vector3)->Array:
 	for id:int in live:
 		var car:RefCounted=live[id];var d:=observer.distance_squared_to(car.body.global_position)
 		if d<242.*242.:sort_rows.append([d,[id,car.direction,car.s,car.speed]])
-	sort_rows.sort_custom(func(a,b):return a[0]<b[0])
+	sort_rows.sort_custom(func(a,b):return a[1][0]<b[1][0] if a[0]==b[0] else a[0]<b[0])
 	for i in mini(MAX_LOCAL,sort_rows.size()):frame.append(sort_rows[i][1])
 	return frame
 func _scalar(v:Variant)->bool:return (v is float or v is int) and is_finite(float(v))
