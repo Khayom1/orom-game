@@ -1,0 +1,131 @@
+name: VEYLROAD actual playable BMW capture
+# A narrow, free public standard runner. No APK, signing, deployment, credentials, or cache writes.
+on:
+  push:
+    branches: [jarvis/code38-menu]
+    paths:
+      - '.github/workflows/veylroad-bmw-review.yml'
+      - 'qa/veylroad_bmw_slides.gd'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: veylroad-bmw-review-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  native-visual:
+    if: github.ref == 'refs/heads/jarvis/code38-menu' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      GODOT_VERSION: '4.6.3'
+      GODOT_RELEASE: '4.6.3-stable'
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Pinned Godot and local software display
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -q
+          sudo apt-get install -y --no-install-recommends blender xvfb xauth mesa-vulkan-drivers libvulkan1 libgl1-mesa-dri ffmpeg
+          python -m pip install 'numpy==2.2.6' 'scipy==1.15.3' 'Pillow==11.3.0'
+          mkdir -p "$RUNNER_TEMP/godot" build/veylroad
+          touch build/.gdignore
+          cd "$RUNNER_TEMP/godot"
+          base="https://github.com/godotengine/godot-builds/releases/download/$GODOT_RELEASE"
+          engine="Godot_v${GODOT_RELEASE}_linux.x86_64.zip"
+          curl --fail --location --retry 3 --retry-max-time 180 --connect-timeout 20 -o "$engine" "$base/$engine"
+          curl --fail --location --retry 3 --retry-max-time 180 --connect-timeout 20 -o SHA512-SUMS.txt "$base/SHA512-SUMS.txt"
+          grep -F "$engine" SHA512-SUMS.txt > selected-checksum.txt
+          test "$(wc -l < selected-checksum.txt)" -eq 1
+          sha512sum -c selected-checksum.txt
+          unzip -q "$engine"
+          install -m 755 "Godot_v${GODOT_RELEASE}_linux.x86_64" "$RUNNER_TEMP/godot/godot"
+          "$RUNNER_TEMP/godot/godot" --version | grep -E '^4\.6\.3\.stable\.'
+          echo "$RUNNER_TEMP/godot" >> "$GITHUB_PATH"
+      - name: Reuse prepared offline assets
+        id: assets
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            .asset-cache
+            assets/visual
+            assets/audio/lake.ogg
+            assets/audio/ripple.ogg
+            assets/audio/step_*.ogg
+            assets/audio/stone.ogg
+            assets/audio/bird.ogg
+            assets/audio/reflections.ogg
+            assets/audio/foley
+            assets/characters/*.glb
+            assets/characters/textures
+            assets/characters/manifest.json
+            assets/wildlife/sparrow.glb
+            assets/wildlife/source_manifest.json
+          # Authoritative input JSON and license files remain from this checkout.
+          # A cache restore cannot replace those tracked sources with older text.
+          key: orom-assets-v5-${{ runner.os }}-${{ hashFiles('tools/fetch_*.py', 'tools/convert_*.py', 'tools/decode_*.mjs', 'tools/optimize_rock.py', 'tools/tonemap.py', 'tools/generate_audio.py', 'tools/field_audio.py', 'assets/characters/sources.json', 'assets/characters/textures/player_m017_body_color.png.import', 'assets/characters/textures/player_m017_head_color.png.import', 'assets/characters/textures/kamol_m002_body_color.png.import', 'assets/characters/LICENSE-*.md', 'assets/wildlife/LICENSE-*.txt', 'assets/audio/sources.json', 'assets/audio/NATURE-RECORDING-LICENSES.txt') }}
+      - name: Prepare licensed offline assets
+        if: steps.assets.outputs.cache-hit != 'true'
+        run: |
+          python tools/fetch_assets.py
+          python tools/fetch_character.py
+          python tools/fetch_wildlife.py
+          python tools/generate_audio.py
+          python tools/fetch_nature_audio.py
+      - name: Import actual game assets and bake the registered settlement
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD > build/veylroad/SOURCE_COMMIT
+          python tools/prepare_orom_webrtc_native.py
+          godot --headless --path . --editor --import 2>&1 | tee build/veylroad/import.log
+          python tools/configure_imports.py
+          python tools/cabin_quality_assets.py --configure-import
+          godot --headless --path . --editor --import 2>&1 | tee build/veylroad/reimport.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|Failed to load|ERROR:' build/veylroad/import.log build/veylroad/reimport.log; then exit 1; fi
+          python tools/check_texture_cache.py --report build/veylroad/texture-cache.json
+          godot --headless --path . --script res://tools/bake_settlements.gd 2>&1 | tee build/veylroad/settlement.log
+          grep -F OROM_SETTLEMENT_BAKE_OK build/veylroad/settlement.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|ERROR:' build/veylroad/settlement.log; then exit 1; fi
+      - name: Capture actual playable BMW near town, cabin and road drive
+        shell: bash
+        run: |
+          set -euo pipefail
+          export VK_ICD_FILENAMES=$(find /usr/share/vulkan/icd.d -name '*lvp*json' | head -n1)
+          test -n "$VK_ICD_FILENAMES"
+          export LIBGL_ALWAYS_SOFTWARE=1
+          export XDG_DATA_HOME="$RUNNER_TEMP/veylroad-bmw-game-data"
+          export VEYLROAD_GAMEPLAY_CAPTURE="$PWD/build/veylroad"
+          timeout 650 xvfb-run -a -s '-screen 0 1280x720x24' godot --path . --rendering-method mobile --rendering-driver vulkan --audio-driver Dummy --resolution 1280x720 --script res://qa/veylroad_bmw_slides.gd 2>&1 | tee build/veylroad/bmw-capture.log
+          grep -F 'VEYLROAD_BMW_FRAMES_OK 3' build/veylroad/bmw-capture.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/veylroad/bmw-capture.log; then exit 1; fi
+          for loc in park cabin road; do
+            python tools/check_capture.py "build/veylroad/native_slide_bmw_$loc.png"
+          done
+          python - <<'PYBMW'
+          from pathlib import Path
+          import hashlib, json
+          from PIL import Image
+          D=Path("build/veylroad")
+          report=json.loads((D/"native-bmw-capture.json").read_text())
+          report["source_commit"]=(D/"SOURCE_COMMIT").read_text().strip()
+          report["slideshow"]=[]
+          for src in sorted(D.glob("native_slide_bmw_*.png")):
+              dest=D/src.with_suffix(".jpg").name
+              im=Image.open(src).convert("RGB")
+              im.save(dest,quality=95,subsampling=0)
+              report["slideshow"].append({"path":"assets/ui/"+dest.name,"size":im.size,"original_png_sha256":hashlib.sha256(src.read_bytes()).hexdigest(),"jpeg_sha256":hashlib.sha256(dest.read_bytes()).hexdigest(),"resized":False})
+          (D/"native-bmw-capture.json").write_text(json.dumps(report,indent=2)+"\n")
+          PYBMW
+      - name: Keep the small native capture receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: veylroad-bmw-review-${{ github.sha }}
+          path: build/veylroad/
+          retention-days: 1
+          if-no-files-found: error

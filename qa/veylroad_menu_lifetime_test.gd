@@ -101,6 +101,9 @@ func run() -> void:
 	else:
 		print("AUTHORED_CAR_IMPORT_NOT_SUPPLIED")
 	print("VEYLROAD_LIFETIME ",checks," passed, ",failures.size()," failed; 4800 transitions; audio imported=",audio,"; real model imported=",has_model)
+	screen.hide()
+	await frames(4)
+	await create_timer(0.15).timeout
 	screen.queue_free()
-	await frames(3)
+	await frames(4)
 	quit(0 if failures.is_empty() else 1)

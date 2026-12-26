@@ -238,6 +238,8 @@ func _mount(networked:bool)->void:
 	var ticket:=_mount_sequence
 	menu.show_loading()
 	record_mount_stage("title")
+	if menu.has_method("finish_showcase_io"):await menu.finish_showcase_io()
+	if ticket!=_mount_sequence or not _loading:return
 	# Yield long enough for the real title to present before any world work.
 	await get_tree().process_frame
 	await get_tree().process_frame

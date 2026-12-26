@@ -4,6 +4,8 @@ on:
     branches: [jarvis/code38-menu]
     paths:
       - 'assets/ui/native_slide_*.jpg'
+      - 'game/yozgand/menu_showcase.gd'
+      - 'game/yozgand/district_start_menu.gd'
       - '.github/workflows/veylroad-menu-ui-review.yml'
   workflow_dispatch:
 permissions:

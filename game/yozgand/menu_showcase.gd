@@ -49,7 +49,7 @@ func _ready() -> void:
 	row.add_child(_image)
 	_label = Label.new()
 	_label.name = "ActualVehicleCaption"
-	_label.text = "Намоиши зиндаи 3D  ·  BMW M5 CS"
+	_label.text = "BMW M5 CS  ·  3D"
 	_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_label.add_theme_font_size_override("font_size",14)
@@ -68,6 +68,9 @@ func set_active(enabled: bool, release: bool=false) -> void:
 	set_process((_active and not _missing) or _pending)
 	if is_instance_valid(_viewport) and not _active:
 		_viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
+
+func has_pending_load() -> bool:
+	return _pending
 
 func has_live_model() -> bool:
 	return is_instance_valid(_viewport) and is_instance_valid(_camera)
@@ -125,7 +128,7 @@ func _make_view(packed: PackedScene) -> void:
 	viewport.own_world_3d = true
 	viewport.size = VIEW_SIZE
 	viewport.scaling_3d_scale = 1.0
-	viewport.msaa_3d = Viewport.MSAA_DISABLED
+	viewport.msaa_3d = Viewport.MSAA_2X
 	viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	viewport.physics_object_picking = false
 	add_child(viewport)
@@ -148,11 +151,11 @@ func _make_view(packed: PackedScene) -> void:
 		_missing = true
 		return
 	_target = box.get_center()
-	_radius = maxf(5.4,box.size.length()*1.30)
+	_radius = maxf(4.8,box.size.length()*1.02)
 	var env_node := WorldEnvironment.new()
 	var env := Environment.new()
 	env.background_mode = Environment.BG_COLOR
-	env.background_color = Color("#202824")
+	env.background_color = Color("#111915")
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.ambient_light_color = Color("#a9b9c2")
 	env.ambient_light_energy = 0.58
@@ -177,16 +180,18 @@ func _make_view(packed: PackedScene) -> void:
 	var podium := MeshInstance3D.new()
 	podium.name = "NeutralStudioFloor"
 	var plane := PlaneMesh.new()
-	plane.size = Vector2(_radius*4.0,_radius*4.0)
+	plane.size = Vector2(20.0,20.0)
 	podium.mesh = plane
 	var matte := StandardMaterial3D.new()
-	matte.albedo_color = Color("#2b322d")
-	matte.roughness = 0.84
+	matte.albedo_color = Color("#151c18")
+	matte.roughness = 0.89
+	matte.cull_mode = BaseMaterial3D.CULL_DISABLED
 	podium.material_override = matte
 	stage.add_child(podium)
 	podium.position = Vector3(_target.x,box.position.y-0.009,_target.z)
+	_cyclorama(stage,podium.position,matte)
 	_camera = Camera3D.new()
-	_camera.fov = 46.0
+	_camera.fov = 35.0
 	_camera.near = 0.1
 	_camera.far = 55.0
 	stage.add_child(_camera)
@@ -197,6 +202,33 @@ func _make_view(packed: PackedScene) -> void:
 	_position_camera()
 	viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
 	visible = _active
+
+func _cyclorama(stage: Node3D, center: Vector3, material: Material) -> void:
+	# A continuous real circular studio backdrop: the low orbit no longer
+	# sees a cut-off flat plane or artificial polygonal horizon.
+	var builder := SurfaceTool.new()
+	builder.begin(Mesh.PRIMITIVE_TRIANGLES)
+	builder.set_smooth_group(0)
+	var profile := [Vector2(9.0,0.0),Vector2(10.0,0.13),Vector2(11.0,0.49),Vector2(12.0,1.18),Vector2(12.80,2.16),Vector2(13.38,3.46),Vector2(13.66,4.94),Vector2(13.73,6.4),Vector2(13.73,9.5)]
+	for i in range(96):
+		var t0 := TAU*float(i)/96.0
+		var t1 := TAU*float(i+1)/96.0
+		for j in range(profile.size()-1):
+			var lo:Vector2=profile[j]
+			var hi:Vector2=profile[j+1]
+			var a:=Vector3(lo.x*cos(t0),lo.y,lo.x*sin(t0))
+			var b:=Vector3(hi.x*cos(t0),hi.y,hi.x*sin(t0))
+			var c:=Vector3(hi.x*cos(t1),hi.y,hi.x*sin(t1))
+			var d:=Vector3(lo.x*cos(t1),lo.y,lo.x*sin(t1))
+			for vertex:Vector3 in [a,d,c,a,c,b]:builder.add_vertex(vertex)
+	builder.index()
+	builder.generate_normals()
+	var wall := MeshInstance3D.new()
+	wall.name = "ContinuousCurvedStudioCyclorama"
+	wall.mesh = builder.commit()
+	wall.material_override = material
+	stage.add_child(wall)
+	wall.position = center
 
 func _light(stage: Node3D, angles: Vector3, tint: Color, strength: float, shadows: bool) -> void:
 	var light := DirectionalLight3D.new()
@@ -209,7 +241,7 @@ func _light(stage: Node3D, angles: Vector3, tint: Color, strength: float, shadow
 
 func _position_camera() -> void:
 	if not is_instance_valid(_camera): return
-	_camera.position = _target + Vector3(sin(_angle)*_radius,maxf(1.7,_radius*0.27),-cos(_angle)*_radius)
+	_camera.position = _target + Vector3(sin(_angle)*_radius,maxf(0.92,_radius*0.19),-cos(_angle)*_radius)
 	_camera.look_at(_target+Vector3.UP*0.03,Vector3.UP)
 
 func _release_view() -> void:
