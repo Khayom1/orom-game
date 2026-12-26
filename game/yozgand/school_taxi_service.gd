@@ -243,8 +243,7 @@ func _label(u:Dictionary)->void:
 	if not u.car:return
 	var dest: String="Панҷ" if u.phase in ["stand","outbound"] else "Ёзғанд"
 	u.car.body.set_meta("next_rank",dest)
-	for part in u.car.skin_root.get_children() if is_instance_valid(u.car.skin_root) else []:
-		if part is Label3D:part.text="ТАКСӢ · "+dest
+	u.car.skin.set_taxi_destination(dest)
 
 func _eligible(id:String)->bool:
 	var bus:=reg.get_node_or_null("SchoolMinibusService")

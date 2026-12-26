@@ -16,6 +16,33 @@ const DRIVER_GOALS:Dictionary={
 static func fit_driver(chassis:Node3D,rig:Skeleton3D,model:String,service_capture:bool=false)->void:
  if not is_instance_valid(rig) or not DRIVER_GOALS.has(model):return
  var goals:Array=DRIVER_GOALS[model].duplicate()
+ var household_holder:Node3D=null
+ if model=="opel_astra_g" and not service_capture:
+  var parent:Node=rig
+  while parent!=null and parent!=chassis:
+   if parent.has_meta(&"seated_resident"):
+    household_holder=parent as Node3D;break
+   parent=parent.get_parent()
+  if is_instance_valid(household_holder):
+   # Identical source cushion and backrest as the mirrored front passenger.
+   # Move the anatomical hip in FRONT of the backrest, not inside the seat.
+   var hip_idx:int=rig.find_bone("Bip01 Pelvis")
+   if hip_idx>=0:
+    var hip:Vector3=household_holder.to_local(rig.to_global(rig.get_bone_global_pose(hip_idx).origin))
+    household_holder.basis=Basis(Vector3.UP,PI)
+    var hip_target:=Vector3(-.36,.485,-.025 if household_holder.p.art=="F01M02" else -.065)
+    household_holder.position=hip_target-household_holder.basis*hip
+    var spine:int=rig.find_bone("Bip01 Spine")
+    if spine>=0:
+     var torso:Transform3D=rig.get_bone_global_pose(spine)
+     torso.basis=Basis(Vector3.RIGHT,-.12)*torso.basis
+     rig.set_bone_global_pose(spine,torso)
+   # Use the source wheel center, inclination and rim, including the
+   # traffic Astra's -37 mm shell registration.
+   var wheel:=Transform3D(Basis(Vector3.RIGHT,-.36),Vector3(-.36,.812,-.350))
+   for side:int in [0,1]:
+    var radial:=Vector3(-.16 if side==0 else .16,.112,0).normalized()
+    goals[2+side]=wheel*(radial*.215+Vector3.BACK*.070)
  # The two anonymous chair-capture rigs have thicker shoe/ankle extent
  # than the household meshes. Keep their actual soles in the same floor
  # band, instead of raising every household visibly off the carpet.
@@ -27,23 +54,55 @@ static func fit_driver(chassis:Node3D,rig:Skeleton3D,model:String,service_captur
  limb(chassis,rig,"R Thigh","R Calf","R Foot",goals[1],Vector3(.14 if niva else .16,.85,-.75 if niva else -.78))
  limb(chassis,rig,"L UpperArm","L Forearm","L Hand",goals[2],Vector3(-.65,-.72,.19))
  limb(chassis,rig,"R UpperArm","R Forearm","R Hand",goals[3],Vector3(.65,-.72,.19))
+ if is_instance_valid(household_holder):
+  var wheel_basis:=Basis(Vector3.RIGHT,-.36)
+  for side:String in ["L","R"]:
+   var radial:=Vector3(-.16 if side=="L" else .16,.112,0).normalized()
+   var wrist:int=rig.find_bone("Bip01 "+side+" Hand")
+   if wrist>=0:
+    var pose:Transform3D=rig.get_bone_global_pose(wrist)
+    var grip:Basis=wheel_basis*Basis(Vector3.FORWARD,-radial,Vector3.FORWARD.cross(-radial))
+    pose.basis=(rig.global_basis.inverse()*chassis.global_basis*grip).orthonormalized()
+    rig.set_bone_global_pose(wrist,pose)
+   for digit:int in 5:
+    for joint:int in 3:
+     var name_:String="Bip01 %s Finger%d%s"%[side,digit,"" if joint==0 else str(joint)]
+     var index:int=rig.find_bone(name_)
+     if index<0:continue
+     var angle:float=([.36,.55,.42] if digit==0 else [.60,1.10,.72])[joint]*.72
+     var rest:Quaternion=rig.get_bone_rest(index).basis.get_rotation_quaternion()
+     rig.set_bone_pose_rotation(index,rest*Quaternion(Vector3.BACK,angle))
+
 
 static func fit_taxi_passenger(chassis:Node3D,seat:Node3D,slot:int)->void:
  if not is_instance_valid(seat.rig):return
  var x:float=seat.position.x
- var z:float=seat.position.z
- # The authored Astra footwell actually has a 0.23-m top surface. The
- # rear row is behind the front seat back: tuck the shins into its clear
- # floor strip and keep all hands with their own lap, including slot 2.
  var front:=slot==0
- var foot_z:=z-(.470 if front else .225)
+ # The old nominal Book anchors are used for door and queue logic, not
+ # anatomical pelvis depth. Align the rig's actual pelvis to the measured
+ # front cushion or rear bench and recline toward the actual backrest.
+ var hip_index:int=seat.rig.find_bone("Bip01 Pelvis")
+ if hip_index<0:return
+ var hip_local:Vector3=seat.to_local(seat.rig.to_global(seat.rig.get_bone_global_pose(hip_index).origin))
+ var pelvis:=Vector3(x,.465 if front else (.52 if int(seat.p.get("age",18))<18 else .495),-.085 if front else .795)
+ var pitch:=.10 if front else .16
+ seat.basis=Basis(Vector3.UP,PI)
+ seat.position=pelvis-seat.basis*hip_local
+ var spine:int=seat.rig.find_bone("Bip01 Spine")
+ if spine>=0:
+  var pose:Transform3D=seat.rig.get_bone_global_pose(spine)
+  pose.basis=Basis(Vector3.RIGHT,-pitch)*pose.basis
+  seat.rig.set_bone_global_pose(spine,pose)
+ # Keep feet over the original front/rear footwell strip. Moving the
+ # pelvis back must never drag shoes through the front seat or bench.
+ var foot_z:=-.465 if front else .395
  var spread:=.105 if front else .086
  var lift:=.365
  limb(chassis,seat.rig,"L Thigh","L Calf","L Foot",Vector3(x-spread,lift,foot_z),Vector3(-.09,.85,-.78))
  limb(chassis,seat.rig,"R Thigh","R Calf","R Foot",Vector3(x+spread,lift,foot_z),Vector3(.09,.85,-.78))
- var wrist_y:float=seat.position.y+.180
- limb(chassis,seat.rig,"L UpperArm","L Forearm","L Hand",Vector3(x-.095,wrist_y,z-.175),Vector3(-.45,-.8,.1))
- limb(chassis,seat.rig,"R UpperArm","R Forearm","R Hand",Vector3(x+.095,wrist_y,z-.175),Vector3(.45,-.8,.1))
+ var wrist_y:float=pelvis.y+.105
+ limb(chassis,seat.rig,"L UpperArm","L Forearm","L Hand",Vector3(x-.095,wrist_y,pelvis.z-.175),Vector3(-.45,-.8,.1))
+ limb(chassis,seat.rig,"R UpperArm","R Forearm","R Hand",Vector3(x+.095,wrist_y,pelvis.z-.175),Vector3(.45,-.8,.1))
 
 static func limb(chassis:Node3D,rig:Skeleton3D,a_name:String,b_name:String,c_name:String,goal:Vector3,pole_car:Vector3)->void:
  var a:=rig.find_bone("Bip01 "+a_name);var b:=rig.find_bone("Bip01 "+b_name);var c:=rig.find_bone("Bip01 "+c_name)

@@ -1,0 +1,10 @@
+# Code38 regional taxi visual correction
+
+The user's Android screenshot showed a driver intersecting the front seatback, a loose-looking taxi strip and a bright brake block outside the hatch. Native Opel near/far source geometry confirmed the previous hip was about 16 mm in front of the original backrest and the old sign and stop blocks were offset from the painted panels/optics.
+
+- Regional taxi door text is now rendered on source enamel triangles clipped below the existing handles. Two route variants use original compact Tajik lettering; the near/far patches are shared between cars, 136/16 triangles respectively, 1.2 mm normal offset. No freestanding stripe, text plane, or extra shadow.
+- Opel/Toyota traffic use existing authored brake-lens materials instead of box placeholders (dedicated service bodies retain their own existing indicators).
+- The ten named regional taxi drivers are fitted by their anatomical pelvis to the measured original cushion; their torso reclines toward the backrest, feet retain the original floor goals, and their wrists are fitted to the actual steering rim. Passenger hips and rear bench contacts are adjusted independently of queue and door anchors, without resizing actors or moving vehicle geometry.
+- Code38 native SEAT_TAXI_DRIVERS=1 SEAT_MODEL=opel_astra_g audit: 347/347, all ten named drivers, 44 total driver/passenger pose profiles. The sampled torso vertices did not enter the measured backrest cross-sectional envelope; the closest torso clearance was about 16 mm. Original roof and underside checks and wrist targets passed. The test does not certify every triangle-to-triangle contact, finger contact, turning animation, or Android appearance.
+- Native qa/code38_taxi_visuals.gd: 51/51, shared clipped mesh and separate route/stop emission state across far–near–far. The production-world ranks test also verified both waiting cars at both ranks with their proper route destination and bumper separation.
+- This is a source-only correction; no APK, save deletion, or Android performance claim.

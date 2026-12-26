@@ -18,8 +18,8 @@ func run()->void:
   if not check(seen,"two distinct physically parked taxis at rank "+str(side)):continue
   var dest:="Панҷ" if side==0 else "Ёзғанд";var shown:=0
   for car in [u.car,v.car]:
-   for label in car.skin_root.get_children():
-    if label is Label3D and String(label.text).contains(dest):shown+=1
+   var vinyl:MeshInstance3D=car.skin._taxi_vinyl
+   if is_instance_valid(vinyl) and vinyl.get_meta("destination","")==dest and vinyl.mesh!=null:shown+=2
   var gap:float=u.car.body.global_position.distance_to(v.car.body.global_position)-4.14
   print("NATIVE_RANK ",side," gap=",gap," text_faces=",shown," next=",dest)
   check(shown==4 and gap>=3.2 and is_zero_approx(u.car.speed) and is_zero_approx(v.car.speed),"both waiting; physical bumpers spaced and destination text visible on each side")

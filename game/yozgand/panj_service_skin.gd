@@ -2,6 +2,7 @@ extends RefCounted
 ## Shared visible skin only. Works on an authoritative chassis or inert
 ## multiplayer Node3D, and never creates an AI, RPC, seat or collision object.
 const Cabin:=preload("chassis_seat_constraint.gd")
+const TaxiLivery:=preload("taxi_door_livery.gd")
 const CabinFit:=preload("traffic_cabin_fit.gd")
 const RoadVehicles:=preload("road_vehicle_catalog.gd")
 const Finish:=preload("traffic_surface_finish.gd")
@@ -27,6 +28,9 @@ var _wheels:Array[Node3D]=[]
 var _wheel_bases:Array[Basis]=[]
 var _lamps:Array[MeshInstance3D]=[]
 var _lamp_state:=false
+var _source_lamps:Dictionary={}
+var _taxi_vinyl:MeshInstance3D
+var _destination:="Панҷ"
 var _radius:=ROLL_RADIUS
 var _phase:=0.
 var _steer:=0.
@@ -57,6 +61,8 @@ func set_detail(want_near:bool)->bool:
 		if sc!=null:shape=sc.instantiate() as Node3D
 	else:shape=visual._premium(model,"premium_near" if want_near else "premium_far")
 	if shape==null:return false
+	if is_instance_valid(_taxi_vinyl):
+		Retire.detach(_taxi_vinyl);_taxi_vinyl.queue_free();_taxi_vinyl=null
 	if is_instance_valid(shell):
 		Retire.detach(shell);shell.queue_free()
 	shell=shape
@@ -71,6 +77,14 @@ func set_detail(want_near:bool)->bool:
 			mesh.visibility_range_end=173.
 			mesh.visibility_range_end_margin=9.
 			mesh.visibility_range_fade_mode=GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
+	# Source stop-lens binding also works on traffic shells, without
+	# counterfeit glowing boxes. Each LOD has its own bound surfaces.
+	if not dedicated and model in ["opel_astra_g","toyota_corolla_s_2012"]:
+		_source_lamps={"model":model,"beam_level":0,"service_braking":_lamp_state}
+		visual._bind_drive_lamps(_source_lamps,shell,not want_near)
+		if not _source_lamps.get("near_lamps" if want_near else "far_lamps",[]).any(func(row:Array)->bool:return not row[3]):_source_lamps.clear()
+	if role==&"regional_school_taxi" and model=="opel_astra_g":
+		_taxi_vinyl=TaxiLivery.mount(shell,body,want_near,_destination)
 	if want_near:
 		for label:String in ["WheelFL","WheelFR","WheelRL","WheelRR"]:
 			var part:=shell.find_child(label,true,false) as Node3D
@@ -158,7 +172,7 @@ func _decorate()->void:
 	attach_grounding(body,.016 if role==&"western_shared_taxi" or str(role).begins_with("regional_") else .047, String(role) if WORK_SCENES.has(role) else String(spec.get("model","opel_astra_g")))
 	# Original door strip, Cyrillic lettering, four small wheel-safe extents;
 	# never load another car texture or place a real-world emergency emblem.
-	if not str(spec.label).is_empty():
+	if not str(spec.label).is_empty() and role!=&"regional_school_taxi":
 		var ink:=StandardMaterial3D.new();ink.albedo_color=Color(spec.stripe);ink.roughness=.65
 		var stripe:=BoxMesh.new();stripe.size=Vector3(.013,.092,1.48);stripe.material=ink
 		for side:float in [-1.,1.]:
@@ -173,7 +187,8 @@ func _decorate()->void:
 			if role==&"clinic_transport":text.modulate=Color("#153e39");text.pixel_size=.0021
 			text.rotation.y=side*PI*.5
 			text.visibility_range_end=27.;text.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF;body.add_child(text)
-	# Brake indicators are unlit surfaces, not real lights: no new lights or shadows.
+	if not _source_lamps.is_empty():return
+	# Legacy non-Opel/Toyota service indicators.
 	var red:=StandardMaterial3D.new();red.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
 	red.albedo_color=Color("#ff6551");var lens:=BoxMesh.new()
 	lens.size=Vector3(.19,.048,.014);lens.material=red
@@ -192,9 +207,17 @@ func _decorate()->void:
 		m.visible=false;m.visibility_range_end=29.;m.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		body.add_child(m);_lamps.append(m)
 
+func set_taxi_destination(destination:String)->void:
+	if destination not in ["Панҷ","Ёзғанд"]:return
+	_destination=destination
+	TaxiLivery.set_destination(_taxi_vinyl,destination)
+
 func _braking(on:bool)->void:
 	if _lamp_state==on:return
 	_lamp_state=on
+	if not _source_lamps.is_empty():
+		_source_lamps.service_braking=on
+		visual._apply_drive_lamps(_source_lamps,_source_lamps.get("near_lamps" if near_model else "far_lamps",[]))
 	for m in _lamps:m.visible=on
 
 func _roll(step:float,steer:float)->void:
@@ -207,4 +230,4 @@ func retire()->void:
 	# This vehicle is leaving its local or replicated service, not just moving
 	# from the detailed shell to the far shell. Do not wait for _exit_tree.
 	if is_instance_valid(body):Retire.detach(body)
-	shell=null;driver=null;body=null;_wheels.clear();_wheel_bases.clear();_lamps.clear()
+	shell=null;driver=null;body=null;_taxi_vinyl=null;_source_lamps.clear();_wheels.clear();_wheel_bases.clear();_lamps.clear()

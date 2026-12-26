@@ -140,6 +140,28 @@ func poses(car:Node3D,model:String,profile:Dictionary,hull:Surfaces,holders:Arra
   Fit.fit_driver(car,seated.rig,model)
   var final=points(car,seated);var after:=sample(final,hull,model)
   aggregate(model,before,after,p.id)
+  if model=="opel_astra_g":
+   var hip:=car.to_local(seated.rig.to_global(seated.rig.get_bone_global_pose(seated.rig.find_bone("Bip01 Pelvis")).origin)) as Vector3
+   check(hip.distance_to(Vector3(-.36,.485,-.025 if p.art=="F01M02" else -.065))<.002,"driver fitted anatomical hip on cushion "+p.id)
+   var overlap:=0;var deepest:=-INF
+   for q:Vector3 in final:
+    if q.y<.48 or q.y>.94 or absf(q.x+.36)>.155:continue
+    var backrest_front:float=.0372+(q.y-.60)*.25
+    deepest=maxf(deepest,q.z-backrest_front)
+    if q.z>backrest_front+.012 and q.z<.20:overlap+=1
+   print("DRIVER_BACKREST ",p.id," vertices=",overlap," depth=",deepest)
+   check(overlap==0 and deepest>-.065,"driver torso is in front of, near original backrest "+p.id)
+   var head_overlap:=0
+   for q:Vector3 in final:
+    if q.y>=1.002 and q.y<=1.159 and q.x>=-.485 and q.x<=-.235 and q.z>.131 and q.z<.255:head_overlap+=1
+   check(head_overlap==0,"driver head clear of original headrest "+p.id)
+   var wheel:=Transform3D(Basis(Vector3.RIGHT,-.36),Vector3(-.36,.812,-.350))
+   for side:String in ["L","R"]:
+    var wrist:Vector3=car.to_local(seated.rig.to_global(seated.rig.get_bone_global_pose(seated.rig.find_bone("Bip01 "+side+" Hand")).origin))
+    var radial:=Vector3(-.16 if side=="L" else .16,.112,0).normalized()
+    var target:=wheel*(radial*.215+Vector3.BACK*.070)
+    check(wrist.distance_to(target)<.015,"driver wrist near real rim "+p.id+" "+side+" "+str(wrist.distance_to(target)))
+
   # Native authored parent attachment checked for every driver using two
   # transforms, and all vertices after inversion on one representative.
   var rel:=car.global_transform.affine_inverse()*seated.global_transform
@@ -178,6 +200,16 @@ func taxi(car:Node3D,hull:Surfaces):
    n.position=Book.SEATS[slot];var before:=sample(points(car,n),hull,"opel_astra_g")
    Fit.fit_taxi_passenger(car,n,slot)
    var after:=sample(points(car,n),hull,"opel_astra_g")
+   var hip:Vector3=car.to_local(n.rig.to_global(n.rig.get_bone_global_pose(n.rig.find_bone("Bip01 Pelvis")).origin))
+   var target:=Vector3(Book.SEATS[slot].x,.465 if slot==0 else (.52 if int(p.age)<18 else .495),-.085 if slot==0 else .795)
+   check(hip.distance_to(target)<.002,"taxi pelvis fitted to measured cushion "+p.id+"_"+str(slot))
+   var overlap:=0
+   for q:Vector3 in points(car,n):
+    if q.y<1.002 or q.y>1.159 or absf(q.x-Book.SEATS[slot].x)>.125:continue
+    var near_headrest:=.119 if slot==0 else 1.072
+    var far_headrest:=.255 if slot==0 else 1.208
+    if slot!=2 and q.z>near_headrest+.012 and q.z<far_headrest:overlap+=1
+   check(overlap==0,"taxi head clear of measured headrest volume "+p.id+"_"+str(slot)+" "+str(overlap))
    aggregate("opel_astra_g",before,after,"taxi_"+p.id+"_"+str(slot));n.free()
 func run():
  quick=OS.get_environment("SEAT_QUICK")=="1"
@@ -185,7 +217,9 @@ func run():
  for profile:Dictionary in Roster.data.models:models.append({"model":profile.model,"traffic_profile":profile})
  models.append({"model":"clinic_transport","test_role":&"clinic_transport"});models.append({"model":"market_supply","test_role":&"market_supply"})
  var holders:Array=People.data.filter(func(p):return p.age>=18)
- if quick:
+ if OS.get_environment("SEAT_TAXI_DRIVERS")=="1":
+  holders=holders.filter(func(p):return Book.DRIVERS.has(p.id))
+ elif quick:
   var seen:Dictionary={};var few:Array=[]
   for p in holders:
    if not seen.has(p.art):seen[p.art]=true;few.append(p)
