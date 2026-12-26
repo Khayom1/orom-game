@@ -941,7 +941,18 @@ func _physics_process(_delta: float) -> void:
 		_last_focus = at
 		world.call("set_visit_focus", _last_focus)
 	if is_instance_valid(_reflection_bank) and is_instance_valid(_reflection_clock) and not _app_paused and _app_focused and visible and not visit_controls.menu_open and (not _spawn_input_locked or _spawn_probes_allowed):
-		_reflection_bank.tick(at,_reflection_clock.reflection_period(),float(world.get("district_pavement_wetness")) if world.has_method("set_district_weather") else 0.)
+		var travel_speed:=0.
+		if is_instance_valid(fleet) and fleet.aboard and is_instance_valid(fleet.current):
+			travel_speed=Vector2(fleet.current.linear_velocity.x,fleet.current.linear_velocity.z).length()
+		elif is_instance_valid(visit_drive) and visit_drive.aboard and is_instance_valid(visit_drive.car):
+			travel_speed=Vector2(visit_drive.car.linear_velocity.x,visit_drive.car.linear_velocity.z).length()
+		elif is_instance_valid(taxi_ride) and taxi_ride.aboard:
+			# The authoritative shared taxi is an AnimatableBody. Its
+			# world position belongs to the ride, not a local rigid body.
+			var speed_candidate:Variant=taxi_ride._active_unit.get("car")
+			if speed_candidate is RefCounted and is_instance_valid(speed_candidate):travel_speed=float(speed_candidate.speed)
+			else:travel_speed=4. # no capture while riding an unmeasured local loop
+		_reflection_bank.tick(at,_reflection_clock.reflection_period(),float(world.get("district_pavement_wetness")) if world.has_method("set_district_weather") else 0.,_delta,travel_speed)
 
 func _suspend_main_world() -> void:
 	_previous_mode = game.process_mode

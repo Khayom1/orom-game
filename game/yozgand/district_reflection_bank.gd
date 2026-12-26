@@ -2,13 +2,19 @@ extends Node3D
 ## Local reflections from actual stationary geometry at the inhabited hubs,
 ## Dehbaland and the open corridor; not a copy of the camera view.
 ## Only one stationary engine probe is resident.
-## At driving speed use directional regional radiance everywhere; at a slower
+## At driving speed retain the regional radiance and ease out of local captures; at a slower
 ## roadside pace a fixed section samples nearby real terrain, trees and electricity poles.
 ## Culling mask contains only the authored scenery; moving people, wheels,
 ## held phone, traffic and particles never leave ghosts in a captured cube.
 const STATIC_CAPTURE_MASK := 1<<16 # Secondary visibility bit; normal main-camera layer 1 is preserved.
 const WARM_M := 57.0
 const RELEASE_M := 71.0
+const FADE_INNER_M := 42.0
+const FADE_OUTER_M := 67.0
+const FADE_SECONDS := .85
+const CAPTURE_SETTLE_FRAMES := 10
+const MOTION_HOLD_SECONDS := 1.25
+const TRAVEL_SPEED_MPS := 3.0
 const CAPTURE_RANGE_M := 115.0
 const SCAN_BUDGET := 96
 const VILLAGE_ROOTS := ["RoadsFieldsAndRills","ExteriorOnlyBuildings","CivicDestinations","TwentyEnterableFamilyHomes","OrchardsCourtyardsAndTreeLines","WesternNeighborhood","NeighborhoodShadeAndPlanting","YozgandStreetCourts"]
@@ -33,6 +39,9 @@ var captures := 0
 var tagged_count := 0
 var _geometry_count:=0
 var _retry_frame:=0
+var _retiring:=false
+var _capture_process_frame:=0
+var _motion_hold:=0.0
 
 func setup(world:Node3D)->void:
 	land=world
@@ -88,19 +97,37 @@ func _update_road_dwell(at:Vector3,frame:int)->void:
 	else:
 		_freeway_ready=frame-_dwell_from>=ROUTE_DWELL_FRAMES
 
-func tick(at:Vector3,period:int,wetness:=0.0)->void:
+func tick(at:Vector3,period:int,wetness:=0.0,delta:=1./60.,travel_speed:=0.0)->void:
 	if not at.is_finite() or not is_instance_valid(land):return
-	# A transition must not retain bright day reflections in a dark street.
-	# The real live sky handles in-between sun/fog values. At every stable
-	# period reconstruct once (never on frame-time/performance pressure).
-	if period<0:
+	delta=clampf(delta,0.,.1)
+	_motion_hold=MOTION_HOLD_SECONDS if travel_speed>TRAVEL_SPEED_MPS else maxf(0.,_motion_hold-delta)
+	var wet:=1 if wetness>=.72 else 0 if wetness<=.08 else _wet_class
+	var distance:=sqrt(_horizontal_squared(at,_centre)) if _centre.is_finite() else INF
+	if not _region.is_empty() and (period<0 or period!=_period or wet!=_wet_class or distance>RELEASE_M):
+		_retiring=true
+	_wet_class=wet
+	if is_instance_valid(probe):
+		# Do not let a local capture replace the global warm diffuse grade.
+		# Keep a smoothly weighted reflection during travel and ramp to
+		# zero BEFORE dropping the local cubemap. A true distant teleport
+		# cannot see this volume; it can safely retire immediately.
+		if distance>RELEASE_M+CAPTURE_RANGE_M:
+			clear()
+		else:
+			var prepared:=Engine.get_process_frames()-_capture_process_frame>=CAPTURE_SETTLE_FRAMES
+			var weight:=0. if _retiring or not prepared else 1.-smoothstep(FADE_INNER_M,FADE_OUTER_M,distance)
+			var next:=move_toward(probe.intensity,weight,delta/FADE_SECONDS)
+			if not is_equal_approx(probe.intensity,next):probe.intensity=next
+			if _retiring and probe.intensity<=.0001:clear()
+			else:return
+	elif _retiring:
+		clear()
+	if period<0:return
+	# Do not introduce a six-face/shadow capture during a moving drive.
+	# The fixed regional sky radiance remains active at all speeds.
+	if _motion_hold>0.:
 		if not _region.is_empty():clear()
 		return
-	# A single recapture for a sustained wet surface and once after drying,
-	# not for each moving raindrop or gradual uniform update.
-	var wet:=1 if wetness>=.72 else 0 if wetness<=.08 else _wet_class
-	if not _region.is_empty() and (period!=_period or wet!=_wet_class or _horizontal_squared(at,_centre)>RELEASE_M*RELEASE_M):clear()
-	_wet_class=wet
 	if _region.is_empty():
 		var frame:=Engine.get_physics_frames()
 		if frame<_retry_frame:return
@@ -143,7 +170,7 @@ func tick(at:Vector3,period:int,wetness:=0.0)->void:
 	if _geometry_count==0:clear();_retry_frame=Engine.get_physics_frames()+60;return
 	tagged_count=_tagged.size()
 	# Official Mobile probe path, parallax-corrected local volumes.
-	# One update renders six faces over six frames, no UPDATE_ALWAYS loop.
+	# One native capture and subsequent roughness filtering; no UPDATE_ALWAYS loop.
 	probe=ReflectionProbe.new()
 	probe.name="StationaryDistrictReflection"
 	probe.position=to_local(_centre)
@@ -156,7 +183,9 @@ func tick(at:Vector3,period:int,wetness:=0.0)->void:
 	probe.update_mode=ReflectionProbe.UPDATE_ONCE
 	probe.cull_mask=STATIC_CAPTURE_MASK
 	probe.reflection_mask=1
-	probe.ambient_mode=ReflectionProbe.AMBIENT_ENVIRONMENT
+	probe.ambient_mode=ReflectionProbe.AMBIENT_DISABLED
+	probe.intensity=0.
+	_capture_process_frame=Engine.get_process_frames()
 	add_child(probe)
 	captures+=1
 
@@ -177,7 +206,7 @@ func clear()->void:
 	for ref:WeakRef in _tagged:
 		var geometry:=ref.get_ref() as VisualInstance3D
 		if is_instance_valid(geometry):geometry.layers&=~STATIC_CAPTURE_MASK
-	_tagged.clear();_pending.clear();_region="";_period=-1;_centre=Vector3.INF;tagged_count=0;_geometry_count=0
+	_tagged.clear();_pending.clear();_region="";_period=-1;_centre=Vector3.INF;tagged_count=0;_geometry_count=0;_retiring=false
 
 func _exit_tree()->void:
 	# Nodes are already leaving the same world; avoid removing children
