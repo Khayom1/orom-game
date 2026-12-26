@@ -1,6 +1,7 @@
 extends SceneTree
 const TERRAIN=preload("res://assets/panj_yozgand_real/terrain/terrain.tscn")
 const BEFORE=preload("res://qa/fixtures/a35_earth_before.gdshader")
+const SETTLEMENT_CANDIDATE=preload("res://qa/fixtures/a35_settlement_candidate_earth.gdshader")
 const REQUIRED=["ground_contacts","dirt_study","macro_image","detail_image","garden_cover","lane_contact","settlement_cover","frontage_walks","soil_gravel_scan"]
 func _initialize()->void:run.call_deferred()
 func shot()->Image:
@@ -82,41 +83,56 @@ func timing_block(meshes:Array,materials:Array,label:String)->Dictionary:
  var valid:bool=pipeline_count()==start_pipelines and draws.min()==draws.max() and tris.min()==tris.max() and shadows.min()==shadows.max() and draws.min()>0 and tris.min()>0 and gpu.all(func(v:float)->bool:return is_finite(v) and v>0.) and cpu.all(func(v:float)->bool:return is_finite(v) and v>=0.)
  var result:Dictionary={"label":label,"valid":valid,"warm_frames":warmed,"frames":PERF_SAMPLES,"gpu_p50_ms":pctl(gpu,.5),"gpu_p95_ms":pctl(gpu,.95),"render_cpu_p50_ms":pctl(cpu,.5),"render_cpu_p95_ms":pctl(cpu,.95),"wall_p50_ms":pctl(wall,.5),"wall_p95_ms":pctl(wall,.95),"draws":draws[0],"triangles":tris[0],"shadow_draws":shadows[0],"pipeline_delta":pipeline_count()-start_pipelines,"raw_gpu_ms":gpu,"raw_cpu_ms":cpu,"raw_wall_ms":wall}
  print("EARTH_TIMING_BLOCK ",JSON.stringify(result));return result
-func timing(t:Node3D,cam:Camera3D,meshes:Array,all_true:Array,afters:Array,output:String)->bool:
+func timing(t:Node3D,cam:Camera3D,meshes:Array,baseline:Array,candidate:Array,output:String)->bool:
  if RenderingServer.get_current_rendering_method()!="mobile":return false
  Engine.max_fps=0;DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
  var sizes:Array[Vector2i]=[Vector2i(2340,1080)]
  if OS.get_environment("OROM_EARTH_UHD")=="1":sizes.append(Vector2i(3840,2160))
  var records:Array[Dictionary]=[]
+ var match_ultra:bool=OS.get_environment("OROM_EARTH_MATCH_ULTRA")=="1"
+ if match_ultra:
+  RenderingServer.directional_shadow_atlas_set_size(4096,false)
+  RenderingServer.directional_soft_shadow_filter_set_quality(RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM)
+  RenderingServer.material_set_use_debanding(true)
+  root.use_debanding=true
+  root.anisotropic_filtering_level=Viewport.ANISOTROPY_16X
+  root.mesh_lod_threshold=.65
  var views:Array[Dictionary]=[{"name":"outside-chunk-only","at":Vector3(-720.,32.,-720.),"rot":Vector3(-80.,0.,0.)},{"name":"existing-mixed-edge","at":Vector3(-480.,4.5,-120.),"rot":Vector3(-15.,-30.,0.)}]
  if OS.get_environment("OROM_EARTH_INSIDE_CONTROL")=="1":views.append({"name":"inside-garden-control","at":Vector3(-138.,18.,-109.),"rot":Vector3(-90.,0.,0.)})
  var rid:=root.get_viewport_rid();RenderingServer.viewport_set_measure_render_time(rid,true)
  for size:Vector2i in sizes:
-  root.size=size;await render_frames(12)
+  var msaa:Viewport.MSAA=Viewport.MSAA_4X if match_ultra and size==Vector2i(2340,1080) else Viewport.MSAA_DISABLED
+  var spatial:Viewport.ScreenSpaceAA=Viewport.SCREEN_SPACE_AA_SMAA if match_ultra and msaa==Viewport.MSAA_DISABLED else Viewport.SCREEN_SPACE_AA_DISABLED
+  if root.msaa_3d>msaa:root.msaa_3d=msaa
+  root.size=size
+  root.msaa_3d=msaa;root.screen_space_aa=spatial
+  await render_frames(12)
+  if root.msaa_3d!=msaa or root.screen_space_aa!=spatial:printerr("Native AA unavailable");return false
   if root.size!=size or not is_equal_approx(root.scaling_3d_scale,1.):printerr("Native viewport size unavailable ",size);return false
   for view:Dictionary in views:
    var at:Vector3=view.at
    cam.position=Vector3(at.x,t.height_local(at.x,at.z)+at.y,at.z);cam.rotation_degrees=view.rot
    var name:String=view.name+"-"+str(size.x)+"x"+str(size.y)
-   apply_materials(meshes,all_true);var full:Image=await shot()
-   apply_materials(meshes,afters);var opt:Image=await shot()
-   if full.get_size()!=size or opt.get_size()!=size or not compare(full,opt,name+"-native-parity",output):return false
+   apply_materials(meshes,baseline);var full:Image=await shot();var aa:Image=await shot()
+   apply_materials(meshes,candidate);var opt:Image=await shot()
+   apply_materials(meshes,baseline);var tail:Image=await shot()
+   if full.get_size()!=size or opt.get_size()!=size or not compare(full,aa,name+"-native-AA","") or not compare(full,tail,name+"-native-return-AA","") or not compare(full,opt,name+"-native-parity",output):return false
    var pairs:Array[Dictionary]=[];var gpu_delta:Array[float]=[];var gpu_percent:Array[float]=[];var cpu_delta:Array[float]=[];var wins:=0
    for pair_i in PERF_PAIRS:
     var a:Dictionary={};var b:Dictionary={}
     if pair_i%2==0:
-     a=await timing_block(meshes,all_true,name+"-A-"+str(pair_i));b=await timing_block(meshes,afters,name+"-B-"+str(pair_i))
+     a=await timing_block(meshes,baseline,name+"-A-"+str(pair_i));b=await timing_block(meshes,candidate,name+"-B-"+str(pair_i))
     else:
-     b=await timing_block(meshes,afters,name+"-B-"+str(pair_i));a=await timing_block(meshes,all_true,name+"-A-"+str(pair_i))
+     b=await timing_block(meshes,candidate,name+"-B-"+str(pair_i));a=await timing_block(meshes,baseline,name+"-A-"+str(pair_i))
     if not a.get("valid",false) or not b.get("valid",false) or a.draws!=b.draws or a.triangles!=b.triangles or a.shadow_draws!=b.shadow_draws:
      printerr("EARTH_TIMING_INVALID ",name," pair ",pair_i);return false
     var delta:float=float(a.gpu_p50_ms)-float(b.gpu_p50_ms)
     gpu_delta.append(delta);gpu_percent.append(100.*delta/float(a.gpu_p50_ms));cpu_delta.append(float(a.render_cpu_p50_ms)-float(b.render_cpu_p50_ms))
     if delta>0.:wins+=1
-    pairs.append({"order":"AB" if pair_i%2==0 else "BA","all_true":a,"candidate":b,"gpu_gain_ms":delta})
-   var summary:Dictionary={"view":name,"size":[size.x,size.y],"scale":root.scaling_3d_scale,"msaa":int(root.msaa_3d),"screen_aa":int(root.screen_space_aa),"pair_gpu_gain_ms":gpu_delta,"pair_gpu_gain_percent":gpu_percent,"pair_cpu_gain_ms":cpu_delta,"median_gpu_gain_ms":pctl(gpu_delta,.5),"median_gpu_gain_percent":pctl(gpu_percent,.5),"gpu_gain_min_ms":gpu_delta.min(),"gpu_gain_max_ms":gpu_delta.max(),"faster_pairs":wins,"pairs":pairs}
+    pairs.append({"order":"AB" if pair_i%2==0 else "BA","baseline":a,"candidate":b,"gpu_gain_ms":delta})
+   var summary:Dictionary={"view":name,"size":[size.x,size.y],"scale":root.scaling_3d_scale,"msaa":int(root.msaa_3d),"screen_aa":int(root.screen_space_aa),"anisotropy":int(root.anisotropic_filtering_level),"debanding":root.use_debanding,"pair_gpu_gain_ms":gpu_delta,"pair_gpu_gain_percent":gpu_percent,"pair_cpu_gain_ms":cpu_delta,"median_gpu_gain_ms":pctl(gpu_delta,.5),"median_gpu_gain_percent":pctl(gpu_percent,.5),"gpu_gain_min_ms":gpu_delta.min(),"gpu_gain_max_ms":gpu_delta.max(),"faster_pairs":wins,"pairs":pairs}
    records.append(summary);print("EARTH_TIMING_SUMMARY ",JSON.stringify(summary))
- var report:Dictionary={"valid":true,"renderer":RenderingServer.get_current_rendering_method(),"gpu":RenderingServer.get_video_adapter_name(),"driver":RenderingServer.get_current_rendering_driver_name(),"engine":Engine.get_version_info().string,"vsync":int(DisplayServer.window_get_vsync_mode()),"scope":"same-process alternating static terrain viewport samples on reported adapter; not full game FPS or Galaxy A35 hardware","records":records}
+ var report:Dictionary={"valid":true,"renderer":RenderingServer.get_current_rendering_method(),"gpu":RenderingServer.get_video_adapter_name(),"driver":RenderingServer.get_current_rendering_driver_name(),"engine":Engine.get_version_info().string,"vsync":int(DisplayServer.window_get_vsync_mode()),"scope":"same-process alternating settlement-guard static terrain viewport samples on reported adapter; not full game FPS or Galaxy A35 hardware","records":records}
  if not output.is_empty():
   var file:=FileAccess.open(output.path_join("earth-garden-timing.json"),FileAccess.WRITE)
   if file==null:return false
@@ -134,6 +150,7 @@ func run()->void:
  var garden_disabled:=0
  var all_true:Array=[];var all_false:Array=[]
  var map_true:Dictionary={};var map_false:Dictionary={}
+ var settlement:Array=[];var map_settlement:Dictionary={}
  var candidate_variants:=false
  for n:MeshInstance3D in meshes:
   var a:=n.get_active_material(0) as ShaderMaterial
@@ -155,13 +172,17 @@ func run()->void:
    var outside:=end.x< -360. or bounds.position.x>560. or end.z< -505. or bounds.position.z>415.
    if a.get_shader_parameter("garden_enabled")!=(not outside):push_error("wrong chunk garden flag: "+n.name);quit(2);return
    all_true.append(map_true[key]);all_false.append(map_false[key])
+  if not map_settlement.has(key):
+   map_settlement[key]=mat_clone(a,SETTLEMENT_CANDIDATE)
+   if map_settlement[key]==null:quit(2);return
+  settlement.append(map_settlement[key])
   afters.append(a);befores.append(map_a[key]);controls.append(map_b[key])
   if a.get_shader_parameter("garden_enabled")==false:garden_disabled+=1
  print("EARTH_BINDINGS ",meshes.size()," chunks; ",map_a.size()," candidate materials; garden disabled=",garden_disabled)
  if not candidate_variants or garden_disabled!=7 or map_a.size()!=2:push_error("candidate must have 7 outside and 9 full chunks");quit(2);return
  var cam:=Camera3D.new();root.add_child(cam);cam.fov=71.;cam.current=true
  var sun:=DirectionalLight3D.new();root.add_child(sun);sun.rotation_degrees=Vector3(-45.,38.,0.);sun.shadow_enabled=true
- var bad:=0;var controls_bad:=0;var all_true_bad:=0
+ var bad:=0;var controls_bad:=0;var all_true_bad:=0;var settlement_bad:=0
  var output:=OS.get_environment("OROM_UHD_BENCH_DIR")
  if not output.is_empty():DirAccess.make_dir_recursive_absolute(output)
  var points:Array[Vector3]=[Vector3(0.,1.3,0.),Vector3(700.,1.3,0.),Vector3(-375.,4.5,0.),Vector3(500.,180.,100.),Vector3(560.,4.5,300.),Vector3(-480.,4.5,-120.),Vector3(0.,8.,480.)]
@@ -173,6 +194,8 @@ func run()->void:
   apply_materials(meshes,controls);var clone:Image=await shot()
   apply_materials(meshes,all_true);var full:Image=await shot()
   apply_materials(meshes,afters);var b:Image=await shot()
+  apply_materials(meshes,settlement);var settlement_img:Image=await shot()
+  if not compare(b,settlement_img,tag+"-settlement-AB",output):settlement_bad+=1
   apply_materials(meshes,befores);var tail:Image=await shot()
   var stable:=compare(a,aa,tag+"-same-AA","")
   var copied:=compare(a,clone,tag+"-clone-AA","")
@@ -191,6 +214,8 @@ func run()->void:
  print("EARTH_AA_TOTAL ",points.size()-controls_bad,"/",points.size())
  print("EARTH_ALL_TRUE_TOTAL ",points.size()-all_true_bad,"/",points.size())
  print("EARTH_EXACT_TOTAL ",points.size()-bad,"/",points.size())
- if bad==0 and controls_bad==0 and all_true_bad==0 and differs and OS.get_environment("OROM_EARTH_TIMING")=="1":
-  if not await timing(t,cam,meshes,all_true,afters,output):bad+=1
- t.queue_free();await process_frame;quit(1 if bad or controls_bad or all_true_bad or not differs else 0)
+ print("EARTH_SETTLEMENT_TOTAL ",points.size()-settlement_bad,"/",points.size())
+ if bad==0 and controls_bad==0 and all_true_bad==0 and settlement_bad==0 and differs and OS.get_environment("OROM_EARTH_TIMING")=="1":
+  sun.directional_shadow_max_distance=80.;sun.directional_shadow_split_1=.09;sun.directional_shadow_split_2=.22;sun.directional_shadow_split_3=.48;sun.directional_shadow_blend_splits=true
+  if not await timing(t,cam,meshes,afters,settlement,output):bad+=1
+ t.queue_free();await process_frame;quit(1 if bad or controls_bad or all_true_bad or settlement_bad or not differs else 0)
