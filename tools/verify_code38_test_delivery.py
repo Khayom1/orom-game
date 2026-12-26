@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Inspect exact separate package, signer, private-track exclusion and district resources."""
+"""Inspect exact separate package, signer, authorized menu soundtrack inclusion and district resources."""
 from pathlib import Path
 from zipfile import ZipFile
 import hashlib
 import re
 import sys
 
-PACKAGE = "com.orom.stillwaters.optimizedworld.code38test"
-LABEL = "VEYLROAD Code38 TEST"
+PACKAGE = "com.orom.stillwaters.optimizedworld.code38music"
+LABEL = "VEYLROAD Code38 MUSIC"
 def verify_provider_tree(text):
     """Only direct application providers register Android authorities.
 
@@ -104,10 +104,13 @@ assert "340ad30aeded5f27e2b780a9c542f18499d603b7842bf02ea3244697639a1f2a" not in
 assert re.search(r"Verified using v[23] scheme.*:\s*true", s), "modern APK signature not verified"
 with ZipFile(apk) as z:
     names = set(z.namelist())
-    assert not any("menu_theme" in n.lower() or "for-game.mp3" in n.lower() or "keystore" in n.lower() for n in names), "private music or key in APK"
+    assert not any("for-game.mp3" in n.lower() or "keystore" in n.lower() for n in names), "unconverted source or key in APK"
     def actual(resource):
         root = "assets/" + resource
         assert any(x in names for x in (root, root + ".import", root + ".remap", root.removesuffix(".gd") + ".gdc")), f"missing Code38 resource {resource}"
+    actual("assets/audio/menu_theme.ogg")
+    theme_imports = [n for n in names if n.startswith("assets/.godot/imported/menu_theme.ogg-") and n.endswith(".oggvorbisstr")]
+    assert len(theme_imports) == 1 and z.getinfo(theme_imports[0]).file_size > 1000000, "authorized menu stream missing or empty"
     for model in ("astra_lod1.orom", "astra_lod2.orom", "corolla_lod1.orom", "corolla_lod2.orom"):
         actual("assets/yozgand_fleet/" + model)
     for model in ("daewoo_nexia", "vaz_2107", "lada_niva", "mercedes_c_class_w202", "mercedes_sprinter"):
@@ -128,4 +131,4 @@ with ZipFile(apk) as z:
         actual(resource)
     slides = [n for n in names if n.startswith("assets/assets/ui/cinema_art_") and n.endswith(".webp.import")]
     assert len(slides) == 10, f"expected 10 menu image imports, found {len(slides)}"
-print("CODE38_TEST_DELIVERY_OK: separate package, permissions, signer, private menu sound exclusion, native scene and fleet assets")
+print("CODE38_TEST_DELIVERY_OK: separate package, permissions, signer, authorized menu audio included, native scene and fleet assets")

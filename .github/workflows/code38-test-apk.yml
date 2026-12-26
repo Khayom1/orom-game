@@ -88,13 +88,14 @@ jobs:
           python tools/fetch_wildlife.py
           python tools/generate_audio.py
           python tools/fetch_nature_audio.py
-      - name: Separate package and public-only content gate
+      - name: Separate package and authorized menu content gate
         shell: bash
         run: |
           set -euo pipefail
-          test -z "$(git ls-files 'assets/audio/menu_theme*')"
-          test ! -e assets/audio/menu_theme.ogg
-          grep -F 'package/unique_name="com.orom.stillwaters.optimizedworld.code38test"' export_presets.cfg
+          test "$(git ls-files 'assets/audio/menu_theme.ogg')" = assets/audio/menu_theme.ogg
+          echo '7e94f801cd1d5571b863e5a257a36738cbc0cb17cf43adc8d8b57f00330e0832  assets/audio/menu_theme.ogg' | sha256sum -c -
+          test -z "$(git ls-files '*For-game.mp3')"
+          grep -F 'package/unique_name="com.orom.stillwaters.optimizedworld.code38music"' export_presets.cfg
           grep -F 'version/code=38' export_presets.cfg
           python tools/refresh_district_export.py --check
       - name: Import project and compress textures
@@ -154,18 +155,19 @@ jobs:
           gate res://qa/code38_vehicle_order_world.gd 'CODE38_ORDER_WORLD 37/37' order-world.log
           gate res://qa/panj_ultra_mobile_render_policy.gd 'PANJ_ULTRA_NATIVE 22/22' ultra.log
           gate res://qa/code38_perf_copy.gd 'CODE38_PERF_COPY 15/15' perf-copy.log
+          gate res://qa/veylroad_menu_lifetime_test.gd 'VEYLROAD_LIFETIME 37 passed, 0 failed; 4800 transitions; audio imported=true; real model imported=true' menu-music.log
       - name: Export independently signed test APK
         shell: bash
         run: |
           set -euo pipefail
           umask 077
           key="$RUNNER_TEMP/code38-preview.keystore"
-          keytool -genkeypair -keystore "$key" -storepass android -keypass android -alias androiddebugkey -dname 'CN=VEYLROAD Code38 Test' -keyalg RSA -keysize 2048 -validity 3650
+          keytool -genkeypair -keystore "$key" -storepass android -keypass android -alias androiddebugkey -dname 'CN=VEYLROAD Code38 Music' -keyalg RSA -keysize 2048 -validity 3650
           keytool -exportcert -keystore "$key" -storepass android -alias androiddebugkey -file "$RUNNER_TEMP/code38-preview.der"
           export GODOT_ANDROID_KEYSTORE_DEBUG_PATH="$key"
           export GODOT_ANDROID_KEYSTORE_DEBUG_USER=androiddebugkey
           export GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD=android
-          apk="$PWD/build/VEYLROAD-Code38-test-ARM64.apk"
+          apk="$PWD/build/VEYLROAD-Code38-music-ARM64.apk"
           # Godot 4.6.3 prebuilt export rewrites both provider authorities to
           # .fileprovider. Let the matching official Gradle template perform
           # Android manifest merging and applicationId placeholder expansion.
@@ -189,7 +191,7 @@ jobs:
           python tools/check_apk.py "$apk" --require-notices --source-commit "$(git rev-parse HEAD)" --report build/apk.json
           python tools/verify_code38_test_delivery.py --test-provider-parser
           python tools/verify_code38_test_delivery.py "$apk" build/badging.txt build/permissions.txt build/manifest.txt build/signature.txt "$RUNNER_TEMP/code38-preview.der" || { cat build/manifest.txt; exit 1; }
-          (cd build && sha256sum VEYLROAD-Code38-test-ARM64.apk > SHA256SUMS)
+          (cd build && sha256sum VEYLROAD-Code38-music-ARM64.apk > SHA256SUMS)
       - name: Verified test APK and exact provenance
         uses: actions/upload-artifact@v6
         with:
@@ -197,7 +199,7 @@ jobs:
           retention-days: 7
           if-no-files-found: error
           path: |
-            build/VEYLROAD-Code38-test-ARM64.apk
+            build/VEYLROAD-Code38-music-ARM64.apk
             build/SHA256SUMS
             build/SOURCE_COMMIT
             build/badging.txt
@@ -214,6 +216,7 @@ jobs:
             build/order-world.log
             build/ultra.log
             build/perf-copy.log
+            build/menu-music.log
   release:
     needs: build
     if: github.repository == 'Khayom1/orom-game' && github.event.repository.private == false && github.ref == 'refs/heads/jarvis/code38-test-apk'
@@ -235,5 +238,5 @@ jobs:
           cd delivery
           sha256sum -c SHA256SUMS
           test "$(cat SOURCE_COMMIT)" = "$GITHUB_SHA"
-          tag="orom-code38-test-${GITHUB_SHA:0:10}"
-          gh release create "$tag" VEYLROAD-Code38-test-ARM64.apk SHA256SUMS SOURCE_COMMIT signature.txt --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "VEYLROAD Code38 Android test (separate install)" --prerelease --notes "Independent development-signed ARM64 test package. Installs separately from Code36; old saves are not migrated or deleted. Build and native regressions passed; physical Galaxy A35 performance and two-phone multiplayer are not certified. This temporary preview signing identity is not the original upgrade identity. Private menu music excluded."
+          tag="orom-code38-music-${GITHUB_SHA:0:10}"
+          gh release create "$tag" VEYLROAD-Code38-music-ARM64.apk SHA256SUMS SOURCE_COMMIT signature.txt --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "VEYLROAD Code38 with menu music (separate install)" --prerelease --notes "Independent development-signed ARM64 test package. Installs separately from Code36 and the earlier Code38 test; old saves are not migrated or deleted. Build and native regressions passed; physical Galaxy A35 performance and two-phone multiplayer are not certified. This temporary preview signing identity is not the original upgrade identity. Includes the owner-authorized original menu theme, converted from the supplied track."

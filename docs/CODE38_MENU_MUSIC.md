@@ -1,0 +1,3 @@
+# Code38 menu soundtrack
+
+The owner supplied the original track `For-game.mp3` and explicitly authorized its publication and inclusion in OROM's menu on 27 December 2026. The release includes only the converted Ogg Vorbis stereo stream (138.18 s; 2,080,430 bytes), not the source MP3. The menu loops the stream, follows audio settings, plays during loading and fades out at world readiness. No third-party music or online streaming is added. The source stream is verified by SHA-256 and the native menu lifetime gate must pass with audio imported. This independently signed Music preview uses a distinct Android package ID so neither the original Code36 nor the earlier Code38 test is overwritten.

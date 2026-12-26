@@ -3,6 +3,7 @@
 assets/visual/*
 !assets/visual/.gitkeep
 assets/audio/*.ogg
+!assets/audio/menu_theme.ogg
 !assets/audio/water_recorded.ogg
 !assets/audio/wind_recorded.ogg
 !assets/audio/bird_recorded*.ogg
