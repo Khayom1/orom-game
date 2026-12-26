@@ -19,7 +19,8 @@ func run()->void:
 	role=a[0];directory=a[1];root.size=Vector2i(1280,720)
 	game=LocalMain.new();game.name="OROMDistrict";root.add_child(game);current_scene=game
 	await frames(8)
-	if not check(await tap("CodeFriendButton"),"Internet menu entered from actual title"):quit(1);return
+	if not check(await tap("FriendButton") and await wait_for(func()->bool:return game.menu.page=="friends",5.),"Friends opened through actual title"):quit(1);return
+	if not check(await tap("CodeFriendButton") and await wait_for(func()->bool:return game.menu.page=="code",5.),"Internet menu entered from actual Friends screen"):quit(1);return
 	var token:=""
 	if role=="host":
 		if not check(await tap("CodeHostButton"),"create private Internet room touch"):quit(1);return

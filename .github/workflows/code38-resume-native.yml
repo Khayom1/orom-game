@@ -1,7 +1,7 @@
 name: Code38 resume and multiplayer native validation
 on:
   push:
-    branches: [jarvis/code38-resume-multiplayer]
+    branches: [jarvis/code38-overnight-review]
   workflow_dispatch:
 permissions:
   contents: read
@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
-    if: github.repository == 'Khayom1/orom-game' && github.event.repository.private == false && github.ref == 'refs/heads/jarvis/code38-resume-multiplayer'
+    if: github.repository == 'Khayom1/orom-game' && github.event.repository.private == false && github.ref == 'refs/heads/jarvis/code38-overnight-review'
     runs-on: ubuntu-24.04
     timeout-minutes: 65
     env:

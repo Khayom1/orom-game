@@ -21,7 +21,7 @@ import json
 ROOT = Path(__file__).resolve().parents[1]
 SCENARIOS = {
     'lan': 'room_civic_peer', 'contact': 'yozgand_lan_replica_capsule_peer',
-    'internet': 'room_civic_code_peer', 'journey': 'room_civic_journey_peer',
+    'internet': 'room_civic_code_peer', 'visible': 'room_visible_actions', 'journey': 'room_civic_journey_peer',
     'rejoin': 'room_civic_rejoin_peer', 'soak': 'room_civic_soak_peer', 'lan-rejoin': 'room_local_menu_rejoin', 'weather': 'room_civic_weather_peer',
 }
 
@@ -56,7 +56,7 @@ async def run(args, work):
             prev = now
     monitor = asyncio.create_task(observe_scheduler()) if args.flow == 'soak' else None
     try:
-        if args.flow in {'internet','journey','rejoin','weather'}:
+        if args.flow in {'internet','journey','rejoin','weather','visible'}:
             if not args.wrangler: raise ValueError('Supply the preinstalled executable via --wrangler')
             local_certificate(work)
             env['OROM_ROOM_QA_CA']=str(work/'root.pem')
