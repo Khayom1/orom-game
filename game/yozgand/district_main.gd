@@ -351,6 +351,8 @@ func _mount(networked:bool,solo_checkpoint:Dictionary={})->void:
 	scene.viewport.render_target_update_mode=SubViewport.UPDATE_WHEN_VISIBLE
 	await get_tree().process_frame
 	if ticket!=_mount_sequence or not is_instance_valid(scene) or scene!=session or scene.is_queued_for_deletion():return
+	if menu.has_method("fade_menu_music_for_world"):await menu.fade_menu_music_for_world()
+	if ticket!=_mount_sequence or not is_instance_valid(scene) or scene!=session or scene.is_queued_for_deletion():return
 	if not networked:scene.release_spawn_input()
 	menu.set_loading_stage("ready", STAGE_LABELS["ready"])
 	menu.hide()

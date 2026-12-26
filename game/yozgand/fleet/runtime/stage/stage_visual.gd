@@ -7,9 +7,14 @@ const ASTRA_WHEELS := ["WheelFL", "WheelFR", "WheelRL", "WheelRR"]
 const ASTRA := "opel_astra_g"
 const COROLLA := "toyota_corolla_s_2012"
 const BMW := preload("../../../bmw_m5_cs.gd")
+const PORSCHE := preload("../../../porsche_911_gt3_rs.gd")
+const RURAL := preload("../../../district_rural_player.gd")
+const NEXIA := preload("../../../district_nexia_player.gd")
 const INSTRUMENTS := ["Steering", "NeedleSpeed", "NeedleRPM", "NeedleFuel", "GearLever"]
 var models: Dictionary = {}
 var bmw_scene:PackedScene
+var porsche_far_scene:PackedScene
+var porsche_near_scene:PackedScene
 var palette: Dictionary = {}
 var _cache: Dictionary = {}
 var _paint_cache: Dictionary = {}
@@ -111,6 +116,14 @@ func _init() -> void:
 		palette = parsed.palette_hex
 	if ResourceLoader.exists(BMW.ASSET_PATH,"PackedScene"):
 		models[BMW.MODEL]={"radius":.351507,"seat":Array([BMW.SEATS[0].x,BMW.SEATS[0].y,BMW.SEATS[0].z])}
+	if ResourceLoader.exists(PORSCHE.FAR_PATH,"PackedScene") and ResourceLoader.exists(PORSCHE.NEAR_PATH,"PackedScene"):
+		models[PORSCHE.MODEL]={"radius":PORSCHE.LOADED_RADII.y,"seat":Array([PORSCHE.SEATS[0].x,PORSCHE.SEATS[0].y,PORSCHE.SEATS[0].z])}
+	if NEXIA.available():
+		models[NEXIA.MODEL]={"radius":NEXIA.RADIUS,"seat":Array([NEXIA.SEATS[0].x,NEXIA.SEATS[0].y,NEXIA.SEATS[0].z])}
+	for model:String in RURAL.PROFILES:
+		if RURAL.available(model):
+			var p:Dictionary=RURAL.PROFILES[model]
+			models[model]={"radius":p.radius,"seat":[p.seat.x,p.seat.y,p.seat.z]}
 
 func _source(model: String, role: String) -> Node3D:
 	var rec: Dictionary = models.get(model, {}).get("files", {}).get(role, {})
@@ -397,6 +410,7 @@ func _update_bmw_lamps(parts:Dictionary,mode:int,brake:bool)->void:
 func set_drive_lamps(parts:Dictionary,mode:int,brake:bool)->void:
 	parts["beam_level"]=clampi(mode,0,2);parts["service_braking"]=brake
 	if parts.model==BMW.MODEL:_update_bmw_lamps(parts,mode,brake)
+	if parts.model==PORSCHE.MODEL:_update_porsche_lamps(parts,mode,brake)
 	for key in ["far_lamps","near_lamps"]:
 		if parts.has(key):_apply_drive_lamps(parts,parts[key])
 	if parts.model==COROLLA:set_corolla_low_beam(parts,mode!=0)
@@ -530,11 +544,98 @@ func _populate_bmw(parts:Dictionary, target:Array)->bool:
 	_update_bmw_lamps(parts,int(parts.get("beam_level",0)),bool(parts.get("service_braking",false)))
 	return true
 
+# Only actual source-derived lens surfaces are emissive. Per-instance overrides
+# preserve near/far, parked lamps and other cars' materials independently.
+func _update_porsche_lamps(parts:Dictionary,mode:int,brake:bool)->void:
+	for entry:Dictionary in parts.get("porsche_lamps",[]):
+		var material:StandardMaterial3D=entry.material
+		var rear:bool=entry.rear
+		material.emission_enabled=(mode!=0 or brake) if rear else mode!=0
+		material.emission=Color("#ff281a" if rear else "#ecf8ff")
+		material.emission_energy_multiplier=(3.1 if brake else .45) if rear else (3.5 if mode==2 else 1.7)
+
+func _populate_porsche(parts:Dictionary,target:Array,is_far:bool)->bool:
+	var source:PackedScene=porsche_far_scene if is_far else porsche_near_scene
+	var path:String=PORSCHE.FAR_PATH if is_far else PORSCHE.NEAR_PATH
+	if source==null:
+		if ResourceLoader.load_threaded_get_status(path)==ResourceLoader.THREAD_LOAD_LOADED:
+			source=ResourceLoader.load_threaded_get(path) as PackedScene
+		elif ResourceLoader.load_threaded_get_status(path)==ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+			return false
+		else:source=load(path) as PackedScene
+		if is_far:porsche_far_scene=source
+		else:porsche_near_scene=source
+	if source==null:return false
+	var shape:=source.instantiate() as Node3D
+	if shape==null:return false
+	var wheel_pivots:Array[Node3D]=[]
+	var brake_pivots:Array[Node3D]=[]
+	for i in 4:
+		var w:=shape.find_child(PORSCHE.WHEEL_NAMES[i],true,false) as Node3D
+		var b:=shape.find_child(PORSCHE.CALIPER_NAMES[i],true,false) as Node3D
+		if w==null or b==null:shape.free();return false
+		wheel_pivots.append(w);brake_pivots.append(b)
+	var steering:=shape.find_child("Porsche_Steering",true,false) as Node3D
+	if steering==null:shape.free();return false
+	var body:=shape.find_child("Porsche_Body",true,false) as MeshInstance3D
+	if body==null:shape.free();return false
+	var visual:Node3D=parts.root
+	visual.add_child(shape);target.append(shape)
+	# Wheel pivots are measured from each genuine donor rim; staggered solver
+	# centres are synchronized with their matching radius. Fixed calipers follow
+	# suspension/steer hubs but never the rotating tyre node.
+	for i in 4:
+		var wheel:Node3D=wheel_pivots[i];var brake:Node3D=brake_pivots[i]
+		wheel.owner=null;wheel.get_parent().remove_child(wheel)
+		(parts.rolls[i] as Node3D).add_child(wheel);wheel.transform=Transform3D.IDENTITY
+		brake.owner=null;brake.get_parent().remove_child(brake)
+		(parts.hubs[i] as Node3D).add_child(brake);brake.transform=Transform3D.IDENTITY
+		target.append(wheel);target.append(brake)
+	parts["porsche_wheels"]=wheel_pivots
+	parts["porsche_calipers"]=brake_pivots
+	parts["porsche_body"]=shape
+	parts["porsche_steering"]=steering
+	update_porsche_steering(parts,float(parts.get("porsche_steering_angle",0.0)))
+	var lamps:Array[Dictionary]=[]
+	for m:MeshInstance3D in _meshes(shape):
+		m.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		if m.mesh==null:continue
+		for i in m.mesh.get_surface_count():
+			var original:=m.mesh.surface_get_material(i) as StandardMaterial3D
+			if original==null or original.resource_name not in ["Porsche_front_optic","Porsche_rear_optic"]:continue
+			var copy:=original.duplicate() as StandardMaterial3D
+			m.set_surface_override_material(i,copy)
+			lamps.append({"material":copy,"rear":original.resource_name=="Porsche_rear_optic"})
+	for pivot:Node3D in wheel_pivots+brake_pivots:
+		for m:MeshInstance3D in _meshes(pivot):m.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	parts["porsche_lamps"]=lamps
+	_update_porsche_lamps(parts,int(parts.get("beam_level",0)),bool(parts.get("service_braking",false)))
+	return true
+
+# Godot auto-renames children when the valid old tier still occupies the same
+# hub during atomic replacement. Normalize only after the old tier retires;
+# never leave a stale wheel or lose its source identity on a tier transition.
+func _normalize_porsche_pivots(parts:Dictionary)->void:
+	for i in 4:
+		var wheel:Node3D=parts.porsche_wheels[i]
+		var caliper:Node3D=parts.porsche_calipers[i]
+		wheel.name=PORSCHE.WHEEL_NAMES[i]
+		caliper.name=PORSCHE.CALIPER_NAMES[i]
+	(parts.porsche_body as Node3D).name="Porsche_GT3_RS_992_1"
+
+func update_porsche_steering(parts:Dictionary,angle:float)->void:
+	parts["porsche_steering_angle"]=angle
+	var pivot:Node3D=parts.get("porsche_steering")
+	if is_instance_valid(pivot):pivot.basis=Basis(PORSCHE.STEERING_AXIS.normalized(),-angle*PORSCHE.STEERING_RATIO)
+
 func _populate(parts: Dictionary, is_far: bool) -> bool:
 	var target: Array = parts.far if is_far else parts.near
 	var parent: Node3D = parts.root
 	var model: String = parts.model
 	if model==BMW.MODEL:return _populate_bmw(parts,target)
+	if model==PORSCHE.MODEL:return _populate_porsche(parts,target,is_far)
+	if model==NEXIA.MODEL:return NEXIA.populate(parts,target,is_far)
+	if RURAL.PROFILES.has(model):return RURAL.populate(parts,target,is_far)
 	if model in [ASTRA, COROLLA]:
 		var shape := _premium(model, "premium_far" if is_far else "premium_near")
 		if shape == null:
@@ -629,7 +730,7 @@ func attach(car: RigidBody3D, row: Dictionary) -> Dictionary:
 	for i in 4:
 		var hub := Node3D.new()
 		hub.name = HUB_NAMES[i]
-		hub.position = Vector3(mounts[i].x, radius - car.get_spawn_origin_height_m(), mounts[i].z)
+		hub.position = Vector3(mounts[i].x, car.get_wheel_radius_m(i) - car.get_spawn_origin_height_m(), mounts[i].z)
 		car.add_child(hub)
 		var roll := Node3D.new()
 		roll.name = "Roll"
@@ -656,12 +757,13 @@ func set_far(parts: Dictionary, far: bool) -> bool:
 		return not requested.is_empty()
 	if not _populate(parts, far):
 		_release(requested)
-		push_error("District vehicle LOD unavailable: " + str(parts.model))
+		if parts.model!=PORSCHE.MODEL:push_error("District vehicle LOD unavailable: " + str(parts.model))
 		return false
 	if far:
 		parts.erase("instruments")
 	parts.erase("near_lamps" if far else "far_lamps")
 	_release(parts.near if far else parts.far)
+	if parts.model==PORSCHE.MODEL:_normalize_porsche_pivots(parts)
 	return true
 
 func discard_premium_detail_cache(model: String) -> void:

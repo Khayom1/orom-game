@@ -13,6 +13,8 @@ static func frame(model:String,seat:int,cushion:Vector3)->Transform3D:
 	var pitch:=deg_to_rad(20. if seat<2 else -22.)
 	if model=="opel_astra_g" and seat==0:pitch=deg_to_rad(25.)
 	if model=="bmw_m5_cs":pitch=deg_to_rad(14. if seat<2 else -12.)
+	if model=="porsche_911_gt3_rs":pitch=deg_to_rad(31.)
+	if model in ["uaz_452","izh_2715"]:pitch=0.
 	if model=="toyota_corolla_s_2012":pitch=deg_to_rad(22. if seat<2 else -24.)
 	var posture:=Basis(Vector3.RIGHT,pitch)
 	var pivot:=Vector3(0,.591,.460)
@@ -35,6 +37,11 @@ static func frame(model:String,seat:int,cushion:Vector3)->Transform3D:
 static func foot_points(car:Node3D,seat:int,cushion:Vector3)->Array[Vector3]:
 	if not car.has_method("get_visual_datum_local_m"):return []
 	var model:String=str(car.model_key)
+	var rural=preload("res://game/yozgand/district_rural_player.gd")
+	if rural.PROFILES.has(model):
+		var origin:Vector3=car.get_visual_datum_local_m()
+		var f:Array=rural.PROFILES[model].feet
+		return [origin+Vector3(f[0]),origin+Vector3(f[1])]
 	var fore:=seat<2
 	var floor_y:=0.
 	var z:=0.
@@ -42,6 +49,11 @@ static func foot_points(car:Node3D,seat:int,cushion:Vector3)->Array[Vector3]:
 		"opel_astra_g":floor_y=.255 if fore else .248;z=-.45 if seat==0 else -.48 if fore else .40
 		"toyota_corolla_s_2012":floor_y=.365 if fore else .360;z=-.40 if seat==0 else -.48 if fore else .58
 		"bmw_m5_cs":floor_y=.289 if fore else .225;z=-.53 if fore else .43
+		"porsche_911_gt3_rs":floor_y=.29;z=-.52
+		"daewoo_nexia":
+			var datum:Vector3=car.get_visual_datum_local_m()
+			var profile=preload("res://game/yozgand/district_nexia_player.gd")
+			return [datum+profile.FEET[0],datum+profile.FEET[1]]
 		_:return []
 	var datum:Vector3=car.get_visual_datum_local_m()
 	var side_shift:=signf(cushion.x)*.050 if model=="bmw_m5_cs" and not fore else 0.
@@ -62,6 +74,7 @@ static func foot_pitch(car:Node3D,seat:int)->float:
 		"opel_astra_g":return .12 if seat==0 else .14 if seat==1 else .10
 		"toyota_corolla_s_2012":return .12 if seat==0 else .15 if seat==1 else .12
 		"bmw_m5_cs":return .12 if seat<2 else .09
+		"porsche_911_gt3_rs":return .20
 	return 0.
 
 static func foot_knee_bias(car:Node3D,seat:int)->Vector2:

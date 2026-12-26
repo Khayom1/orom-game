@@ -49,7 +49,7 @@ func run()->void:
 		_end("relaunch")
 		return
 	DirAccess.make_dir_recursive_absolute(FIXTURE.get_base_dir().path_join("solo-archives"))
-	for name:String in DirAccess.get_files_at(FIXTURE.get_base_dir().path_join("solo-archives")):
+	for name:String in DirAccess.get_files_at(ProjectSettings.globalize_path(FIXTURE.get_base_dir().path_join("solo-archives"))):
 		DirAccess.remove_absolute(FIXTURE.get_base_dir().path_join("solo-archives").path_join(name))
 	for path:String in [FIXTURE,FIXTURE+".new"]:
 		if FileAccess.file_exists(path):DirAccess.remove_absolute(path)
@@ -62,9 +62,9 @@ func run()->void:
 	check(Save.preserve_previous(FIXTURE)==OK,"archive before new mount")
 	check(FileAccess.get_file_as_bytes(FIXTURE)==first_bytes,"prior state intact at New confirmation")
 	var archive_dir:=FIXTURE.get_base_dir().path_join("solo-archives")
-	var leaves:=DirAccess.get_files_at(archive_dir)
+	var leaves:=DirAccess.get_files_at(ProjectSettings.globalize_path(archive_dir))
 	check(leaves.size()==1 and FileAccess.get_file_as_bytes(archive_dir.path_join(leaves[0]))==first_bytes,"archived bytes exact")
-	check(Save.preserve_previous(FIXTURE)==OK and DirAccess.get_files_at(archive_dir).size()==1,"same prior snapshot archived once")
+	check(Save.preserve_previous(FIXTURE)==OK and DirAccess.get_files_at(ProjectSettings.globalize_path(archive_dir)).size()==1,"same prior snapshot archived once")
 	var next:=first.duplicate(true)
 	next.district="yozgand";next.foot=[432.5,4.3,-29.6];next.seat=3
 	check(Save.save(next,FIXTURE)==OK and _matches(Save.read_save(FIXTURE),Save.validate(next)),"atomic replacement uses new selected district")
@@ -96,6 +96,16 @@ func run()->void:
 	temp.store_string("interrupted");temp.close()
 	check(not Save.valid_save(FIXTURE),"incomplete temporary write never becomes Continue")
 	check(Save.save(next,FIXTURE)==OK and Save.valid_save(FIXTURE),"valid snapshot after corruption")
+	var roster:=sample()
+	roster.occupied="";roster.seat=-1;roster.cars=[]
+	for id:String in ["yozgand_parked_01","yozgand_corolla_01","panj_bmw_m5_cs","panj_porsche_911_gt3_rs","panj_daewoo_nexia","panj_vaz_2107","panj_lada_niva","panj_mercedes_w202","panj_sprinter","panj_uaz_452","panj_izh_2715"]:
+		var row:Dictionary=sample().cars[0];row.id=id;row.condition="ab".repeat(2048);roster.cars.append(row)
+	var full_path:=FIXTURE.get_base_dir().path_join("eleven-cars.json")
+	check(Save.save(roster,full_path)==OK and Save.read_save(full_path).cars.size()==11,"all eleven distinct identity slots persist without trimming")
+	var excess:=roster.duplicate(true)
+	for i:int in range(6):
+		var row:Dictionary=sample().cars[0];row.id="too_many_"+str(i);excess.cars.append(row)
+	check(Save.validate(excess).is_empty(),"bounded fleet cap still rejects oversized snapshots")
 	_end("initial")
 
 func _end(phase:String)->void:

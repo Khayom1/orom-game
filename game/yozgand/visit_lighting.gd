@@ -152,6 +152,9 @@ func _apply_fixed_afternoon() -> void:
 	_sun.shadow_enabled = true
 	_sun.directional_shadow_max_distance = _fixed_shadow_distance
 	_sun.directional_shadow_mode = _fixed_shadow_mode
+	# Blend parallel shadow-cascade boundaries even below Ultra. Abrupt
+	# bands are not natural 17:00 shadows; this retains the same atlas/range.
+	_sun.directional_shadow_blend_splits = true
 	_sun.shadow_opacity = .87
 	# Diffuse skylight keeps faces, shaded sides and cabin trim legible. The
 	# shadow stays directional rather than darkening everything with exposure.

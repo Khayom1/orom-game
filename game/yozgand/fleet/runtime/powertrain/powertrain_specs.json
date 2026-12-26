@@ -1140,6 +1140,427 @@
         "lockup_min_kmh",
         "net_torque_curve_nm"
       ]
+    },
+    "porsche_911_gt3_rs": {
+      "trim": "2023 Porsche 911 GT3 RS 992.1 7PDK",
+      "engine": [
+        "MA1 naturally aspirated flat six",
+        3996,
+        6,
+        "naturally aspirated gasoline"
+      ],
+      "gearbox": "automatic",
+      "drive_layout": "RWD",
+      "transmission_code": "PDK seven-speed (existing automatic coupling abstraction)",
+      "gear_ratios": [
+        3.75,
+        2.38,
+        1.72,
+        1.34,
+        1.11,
+        0.96,
+        0.84
+      ],
+      "reverse_ratio": 3.42,
+      "final_drive": 4.27,
+      "transfer_high": 1.0,
+      "power_kw": 386,
+      "power_rpm": 8500,
+      "peak_torque_nm": 465,
+      "peak_torque_rpm": 6300,
+      "idle_rpm": 850,
+      "stall_rpm": 470,
+      "limiter_rpm": 9000,
+      "inertia_kgm2": 0.31,
+      "drag_idle_nm": 25,
+      "drag_slope": 0.0055,
+      "clutch_capacity_nm": 690,
+      "clutch_damping": 90,
+      "efficiency": 0.91,
+      "converter_stall_rpm": 2200,
+      "converter_ratio": 1.08,
+      "shift_duration_s": 0.13,
+      "shift_dwell_s": 0.28,
+      "lockup_min_gear": 1,
+      "lockup_min_kmh": 9,
+      "net_torque_curve_nm": [
+        [
+          0,
+          0
+        ],
+        [
+          850,
+          115
+        ],
+        [
+          1300,
+          205
+        ],
+        [
+          2500,
+          285
+        ],
+        [
+          4000,
+          375
+        ],
+        [
+          5000,
+          425
+        ],
+        [
+          6300,
+          465
+        ],
+        [
+          7100,
+          459
+        ],
+        [
+          8500,
+          433.65
+        ],
+        [
+          9000,
+          386
+        ]
+      ],
+      "source_keys": [
+        "PORSCHE_GT3_RS_MY2022_TECHNICAL_DATA"
+      ],
+      "ratio_evidence": "Porsche official MY2022 EU technical data, exact PDK ratios and final drive. LR127 automatic coupling abstraction is not a factory dual-clutch simulation; calibration values estimated.",
+      "model_id": "porsche_911_gt3_rs",
+      "trim_id": "porsche_992_1_gt3_rs_2023_pdk7",
+      "fuel_type": "petrol",
+      "cylinder_count": 6,
+      "estimate_fields": [
+        "idle_rpm",
+        "stall_rpm",
+        "inertia_kgm2",
+        "drag_idle_nm",
+        "drag_slope",
+        "clutch_capacity_nm",
+        "clutch_damping",
+        "efficiency",
+        "converter_stall_rpm",
+        "converter_ratio",
+        "shift_duration_s",
+        "shift_dwell_s",
+        "lockup_min_gear",
+        "lockup_min_kmh",
+        "net_torque_curve_nm between official anchor points"
+      ]
+    },
+    "mercedes_c_class_w202": {
+      "trim": "W202 C180-inspired",
+      "engine": [
+        "M111-family",
+        1799,
+        4,
+        "petrol EFI"
+      ],
+      "gearbox": "manual",
+      "drive_layout": "RWD",
+      "transmission_code": "Solo game-calibrated",
+      "gear_ratios": [
+        3.91,
+        2.31,
+        1.42,
+        1.0,
+        0.81
+      ],
+      "reverse_ratio": 3.71,
+      "final_drive": 3.92,
+      "transfer_high": 1.0,
+      "power_kw": 90,
+      "power_rpm": 5500,
+      "peak_torque_nm": 170,
+      "peak_torque_rpm": 4200,
+      "idle_rpm": 800,
+      "stall_rpm": 456,
+      "limiter_rpm": 6500,
+      "inertia_kgm2": 0.24,
+      "drag_idle_nm": 17.0,
+      "drag_slope": 0.0045,
+      "clutch_capacity_nm": 306,
+      "clutch_damping": 44,
+      "efficiency": 0.88,
+      "converter_stall_rpm": 1800,
+      "converter_ratio": 1.8,
+      "shift_duration_s": 0.38,
+      "shift_dwell_s": 0.45,
+      "lockup_min_gear": 3,
+      "lockup_min_kmh": 35,
+      "net_torque_curve_nm": [
+        [
+          0,
+          0.0
+        ],
+        [
+          800,
+          81.6
+        ],
+        [
+          2500,
+          136.0
+        ],
+        [
+          4200,
+          170
+        ],
+        [
+          5500,
+          156.261217
+        ],
+        [
+          6500,
+          120.32
+        ]
+      ],
+      "source_keys": [
+        "CODE38_GAME_CALIBRATION"
+      ],
+      "ratio_evidence": "Explicit in-game estimated ratios, not a measured OEM ratio or dyno trace",
+      "model_id": "mercedes_c_class_w202",
+      "trim_id": "w202_c180_game_5mt",
+      "fuel_type": "petrol",
+      "cylinder_count": 4,
+      "estimate_fields": [
+        "game-tuned gear ratios, mass and drivetrain curve except manufacturer headline anchors where cited in CODE38_TRAFFIC_PLAYER.md"
+      ]
+    },
+    "mercedes_sprinter": {
+      "trim": "Sprinter 312D-inspired van",
+      "engine": [
+        "OM602-family",
+        2874,
+        5,
+        "turbo diesel"
+      ],
+      "gearbox": "manual",
+      "drive_layout": "RWD",
+      "transmission_code": "Solo game-calibrated",
+      "gear_ratios": [
+        4.69,
+        2.43,
+        1.47,
+        1.0,
+        0.79
+      ],
+      "reverse_ratio": 4.6,
+      "final_drive": 4.375,
+      "transfer_high": 1.0,
+      "power_kw": 90,
+      "power_rpm": 3800,
+      "peak_torque_nm": 280,
+      "peak_torque_rpm": 2000,
+      "idle_rpm": 770,
+      "stall_rpm": 439,
+      "limiter_rpm": 4400,
+      "inertia_kgm2": 0.38,
+      "drag_idle_nm": 28.0,
+      "drag_slope": 0.0045,
+      "clutch_capacity_nm": 504,
+      "clutch_damping": 44,
+      "efficiency": 0.88,
+      "converter_stall_rpm": 1800,
+      "converter_ratio": 1.8,
+      "shift_duration_s": 0.38,
+      "shift_dwell_s": 0.45,
+      "lockup_min_gear": 3,
+      "lockup_min_kmh": 35,
+      "net_torque_curve_nm": [
+        [
+          0,
+          0.0
+        ],
+        [
+          770,
+          134.4
+        ],
+        [
+          1385,
+          224.0
+        ],
+        [
+          2000,
+          280
+        ],
+        [
+          3800,
+          226.167551
+        ],
+        [
+          4400,
+          174.15
+        ]
+      ],
+      "source_keys": [
+        "CODE38_GAME_CALIBRATION"
+      ],
+      "ratio_evidence": "Explicit in-game estimated ratios, not a measured OEM ratio or dyno trace",
+      "model_id": "mercedes_sprinter",
+      "trim_id": "sprinter_312d_game_5mt",
+      "fuel_type": "diesel",
+      "cylinder_count": 5,
+      "estimate_fields": [
+        "game-tuned gear ratios, mass and drivetrain curve except manufacturer headline anchors where cited in CODE38_TRAFFIC_PLAYER.md"
+      ]
+    },
+    "uaz_452": {
+      "trim": "UAZ SGR-inspired",
+      "engine": [
+        "ZMZ-409-family",
+        2693,
+        4,
+        "petrol EFI"
+      ],
+      "gearbox": "manual",
+      "drive_layout": "AWD",
+      "transmission_code": "Solo game-calibrated",
+      "gear_ratios": [
+        4.0,
+        2.25,
+        1.39,
+        1.0,
+        0.82
+      ],
+      "reverse_ratio": 3.8,
+      "final_drive": 4.625,
+      "transfer_high": 1.0,
+      "power_kw": 82.5,
+      "power_rpm": 4250,
+      "peak_torque_nm": 198,
+      "peak_torque_rpm": 2500,
+      "idle_rpm": 830,
+      "stall_rpm": 473,
+      "limiter_rpm": 5000,
+      "inertia_kgm2": 0.3,
+      "drag_idle_nm": 19.8,
+      "drag_slope": 0.0045,
+      "clutch_capacity_nm": 356,
+      "clutch_damping": 44,
+      "efficiency": 0.88,
+      "converter_stall_rpm": 1800,
+      "converter_ratio": 1.8,
+      "shift_duration_s": 0.38,
+      "shift_dwell_s": 0.45,
+      "lockup_min_gear": 3,
+      "lockup_min_kmh": 35,
+      "net_torque_curve_nm": [
+        [
+          0,
+          0.0
+        ],
+        [
+          830,
+          95.04
+        ],
+        [
+          1665,
+          158.4
+        ],
+        [
+          2500,
+          198
+        ],
+        [
+          4250,
+          185.368698
+        ],
+        [
+          5000,
+          142.73
+        ]
+      ],
+      "source_keys": [
+        "CODE38_GAME_CALIBRATION"
+      ],
+      "ratio_evidence": "Explicit in-game estimated ratios, not a measured OEM ratio or dyno trace",
+      "model_id": "uaz_452",
+      "trim_id": "uaz_sgr_game_5mt",
+      "fuel_type": "petrol",
+      "cylinder_count": 4,
+      "estimate_fields": [
+        "game-tuned gear ratios, mass and drivetrain curve except manufacturer headline anchors where cited in CODE38_TRAFFIC_PLAYER.md"
+      ]
+    },
+    "izh_2715": {
+      "trim": "IZH-2715-inspired",
+      "engine": [
+        "UZAM-412-family",
+        1478,
+        4,
+        "petrol carbureted"
+      ],
+      "gearbox": "manual",
+      "drive_layout": "RWD",
+      "transmission_code": "Solo game-calibrated",
+      "gear_ratios": [
+        3.49,
+        2.04,
+        1.33,
+        1.0
+      ],
+      "reverse_ratio": 3.5,
+      "final_drive": 4.22,
+      "transfer_high": 1.0,
+      "power_kw": 55,
+      "power_rpm": 5800,
+      "peak_torque_nm": 108,
+      "peak_torque_rpm": 3500,
+      "idle_rpm": 850,
+      "stall_rpm": 484,
+      "limiter_rpm": 6300,
+      "inertia_kgm2": 0.21,
+      "drag_idle_nm": 10.8,
+      "drag_slope": 0.0045,
+      "clutch_capacity_nm": 194,
+      "clutch_damping": 44,
+      "efficiency": 0.88,
+      "converter_stall_rpm": 1800,
+      "converter_ratio": 1.8,
+      "shift_duration_s": 0.38,
+      "shift_dwell_s": 0.45,
+      "lockup_min_gear": 3,
+      "lockup_min_kmh": 35,
+      "net_torque_curve_nm": [
+        [
+          0,
+          0.0
+        ],
+        [
+          850,
+          51.84
+        ],
+        [
+          2175,
+          86.4
+        ],
+        [
+          3500,
+          108
+        ],
+        [
+          5800,
+          90.553675
+        ],
+        [
+          6300,
+          69.73
+        ]
+      ],
+      "source_keys": [
+        "CODE38_GAME_CALIBRATION"
+      ],
+      "ratio_evidence": "Explicit in-game estimated ratios, not a measured OEM ratio or dyno trace",
+      "model_id": "izh_2715",
+      "trim_id": "izh_2715_game_4mt",
+      "fuel_type": "petrol",
+      "cylinder_count": 4,
+      "estimate_fields": [
+        "game-tuned gear ratios, mass and drivetrain curve except manufacturer headline anchors where cited in CODE38_TRAFFIC_PLAYER.md"
+      ]
     }
   }
 }

@@ -38,6 +38,16 @@ func run() -> void:
 		ck(not screen._menu_music.playing,"actual visibility release stops menu audio")
 		screen.show_home()
 		ck(screen._menu_music.playing,"new menu visit starts one playback")
+		screen.show_loading()
+		await create_timer(.55).timeout
+		var before:float = screen._menu_music.volume_db
+		var started := Time.get_ticks_msec()
+		await screen.fade_menu_music_for_world()
+		ck(Time.get_ticks_msec()-started >= 300 and screen._menu_music.volume_db < before-20.,"native readiness fade gradually attenuates the actual authorized stream")
+		ck(not screen._menu_music.playing,"world handoff stops the actual track before input release")
+		screen.hide()
+		screen.show_home()
+		ck(screen._menu_music.playing and screen._menu_music.stream == stream,"fresh title visit restores one looping stream after handoff")
 	else:
 		print("PRIVATE_AUDIO_NOT_SUPPLIED")
 	if screen._native_slides.size() < 2:
@@ -101,6 +111,9 @@ func run() -> void:
 	else:
 		print("AUTHORED_CAR_IMPORT_NOT_SUPPLIED")
 	print("VEYLROAD_LIFETIME ",checks," passed, ",failures.size()," failed; 4800 transitions; audio imported=",audio,"; real model imported=",has_model)
+	screen.hide()
+	await frames(4)
+	await create_timer(0.15).timeout
 	screen.queue_free()
-	await frames(3)
+	await frames(4)
 	quit(0 if failures.is_empty() else 1)

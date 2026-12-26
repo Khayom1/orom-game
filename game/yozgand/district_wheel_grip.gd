@@ -9,10 +9,22 @@ const COLUMN := {
 	"opel_astra_g":[Vector3(-.36,.812,-.35),.36,.167,.018],
 	"toyota_corolla_s_2012":[Vector3(-.36197,.86285,-.28908),.359,.16968,.016],
 	"bmw_m5_cs":[Vector3(-.39513,.82019,-.28566),.3967,.16875,.021],
+	"porsche_911_gt3_rs":[Vector3(-.351,.802,-.106),.3154,.157,.018],
 }
 
 static func apply(avatar:Node3D,car:RigidBody3D,steering:float) -> void:
-	if not COLUMN.has(car.model_key):return
+	if not COLUMN.has(car.model_key):
+		# The source traffic steering wheel is baked into its cabin, so retain
+		# the original measured neutral grip rather than invent a spinning rim.
+		var hands:Array=[]
+		var n=preload("res://game/yozgand/district_nexia_player.gd")
+		var r=preload("res://game/yozgand/district_rural_player.gd")
+		if car.model_key==n.MODEL:hands=n.HANDS
+		elif r.PROFILES.has(car.model_key):hands=r.PROFILES[car.model_key].hands
+		if hands.size()==2:
+			var datum:Vector3=car.get_visual_datum_local_m()
+			avatar.set_driving_pose(car.to_global(datum+Vector3(hands[1])),car.to_global(datum+Vector3(hands[0])),1.,.72)
+		return
 	var profile:Array=COLUMN[car.model_key]
 	var radius:float=profile[2];var leather:float=profile[3]
 	# The steering linkage may rotate >360 degrees. Hands feed the circular

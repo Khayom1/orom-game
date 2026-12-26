@@ -3,7 +3,7 @@ extends RefCounted
 
 const IDS := [
 	"opel_astra_g", "toyota_corolla_s_2012", "mercedes_s_class_1999", "lada_niva_4x4", "toyota_prado_120",
-	"vaz_2107", "vaz_2110", "vaz_2106", "daewoo_nexia", "bmw_m5_cs",
+	"vaz_2107", "vaz_2110", "vaz_2106", "daewoo_nexia", "bmw_m5_cs", "porsche_911_gt3_rs", "mercedes_c_class_w202", "mercedes_sprinter", "uaz_452", "izh_2715",
 ]
 
 # dry grip / wet grip / dry rolling resistance / wet rolling resistance.
@@ -22,6 +22,21 @@ const SURFACES := {
 # axle front static mass split, CG height, spring, corner & tire values are calibrated
 # estimates unless explicitly enumerated in SOURCES.md.
 const ROWS := {
+	# Porsche official MY2022 EU anchor values, actual staggered loaded mesh tire radii.
+	# Suspension/grip/CG/axle mass split are explicit game calibration estimates.
+	"porsche_911_gt3_rs": {
+		"trim_id":"porsche_992_1_gt3_rs_2023_pdk7","trim":"2023 992.1 Porsche 911 GT3 RS 7PDK","drive":"rwd",
+		"mass":1450.0,"dims":Vector3(1.900,1.322,4.572),"wb":2.457,
+		"track":Vector2(1.630,1.582),"radius":0.353,"axle_radii_m":Vector2(.339,.353),"clearance":.099,
+		"front_overhang":1.0845,"front_share":.39,"cg":.475,
+		"freq":Vector2(2.0,2.12),"damp":Vector2(.52,.49),
+		"droop":Vector2(.065,.072),"bump":Vector2(.058,.066),
+		"antiroll":Vector2(12000.,15700.),"steer_deg":31.5,"steer_rate":2.65,
+		"max_service_brake":8200.,"front_brake_share":.60,"max_handbrake":2650.,
+		"mu_factor":1.23,"loose_bonus":0.,"corner_front":74000.,"corner_rear":92500.,
+		"slip_stiffness":54800.,"wheel_inertia":1.95,"cda":.862,"rolling_factor":1.06,"yaw_factor":.78,
+	},
+
 	# BMW Group M5 CS factory anchors; suspension/damping/contact estimates.
 	"bmw_m5_cs": {
 		"trim_id":"bmw_m5_cs_f90_2021_8at","trim":"2021 F90 BMW M5 CS M xDrive 8AT","drive":"awd",
@@ -163,6 +178,12 @@ const ROWS := {
 		"corner_rear": 25800.0, "slip_stiffness": 24800.0, "wheel_inertia": 0.98,
 		"cda": 0.67, "rolling_factor": 1.04, "yaw_factor": 0.83,
 	},
+	# Measured original game shells; masses, suspension, brakes, tyres and CG
+	# are bounded in-game estimates, explicitly not certified factory dynamics.
+	"mercedes_c_class_w202": {"trim_id":"w202_c180_game_5mt","trim":"W202 C180-inspired Solo calibration","drive":"rwd","mass":1360.,"dims":Vector3(1.97,1.427,4.605338),"wb":2.690,"track":Vector2(1.499,1.464),"radius":.307,"clearance":.1785,"front_overhang":.876544,"front_share":.53,"cg":.55,"freq":Vector2(1.43,1.53),"damp":Vector2(.39,.42),"droop":Vector2(.095,.10),"bump":Vector2(.10,.105),"antiroll":Vector2(8900.,5600.),"steer_deg":35.,"steer_rate":2.2,"max_service_brake":5900.,"front_brake_share":.65,"max_handbrake":2190.,"mu_factor":1.0,"loose_bonus":.015,"corner_front":43500.,"corner_rear":41800.,"slip_stiffness":39000.,"wheel_inertia":1.45,"cda":.66,"rolling_factor":1.02,"yaw_factor":.87},
+	"mercedes_sprinter": {"trim_id":"sprinter_312d_game_5mt","trim":"Sprinter 3.5t-family Solo calibration","drive":"rwd","mass":2380.,"dims":Vector3(2.426767,2.539085,5.91),"wb":3.656467,"track":Vector2(1.714714,1.714714),"radius":.364311,"clearance":.220574,"front_overhang":1.012868,"front_share":.54,"cg":.95,"freq":Vector2(1.37,1.55),"damp":Vector2(.45,.45),"droop":Vector2(.13,.14),"bump":Vector2(.135,.14),"antiroll":Vector2(14500.,9200.),"steer_deg":32.,"steer_rate":1.7,"max_service_brake":9300.,"front_brake_share":.62,"max_handbrake":3250.,"mu_factor":.91,"loose_bonus":.01,"corner_front":56500.,"corner_rear":60000.,"slip_stiffness":52500.,"wheel_inertia":2.9,"cda":1.55,"rolling_factor":1.12,"yaw_factor":.93},
+	"uaz_452": {"trim_id":"uaz_sgr_game_5mt","trim":"UAZ SGR-inspired high-range 4WD Solo calibration","drive":"awd","mass":1920.,"dims":Vector3(1.8179,2.02,4.2),"wb":2.24681,"track":Vector2(1.129814,1.129814),"radius":.306,"clearance":.270325,"front_overhang":.88938,"front_share":.53,"cg":.77,"freq":Vector2(1.40,1.55),"damp":Vector2(.4,.4),"droop":Vector2(.13,.15),"bump":Vector2(.14,.155),"antiroll":Vector2(6500.,4200.),"steer_deg":33.,"steer_rate":1.7,"max_service_brake":7000.,"front_brake_share":.64,"max_handbrake":2600.,"mu_factor":.91,"loose_bonus":.09,"corner_front":37500.,"corner_rear":36000.,"slip_stiffness":36500.,"wheel_inertia":1.8,"cda":1.35,"rolling_factor":1.18,"yaw_factor":.90},
+	"izh_2715": {"trim_id":"izh_2715_game_4mt","trim":"IZH-2715-inspired cargo Solo calibration","drive":"rwd","mass":1100.,"dims":Vector3(1.823,1.8164,4.089),"wb":2.3617055,"track":Vector2(1.189405,1.137904),"radius":.306,"clearance":.14,"front_overhang":.7263955,"front_share":.54,"cg":.61,"freq":Vector2(1.48,1.65),"damp":Vector2(.34,.36),"droop":Vector2(.10,.12),"bump":Vector2(.10,.13),"antiroll":Vector2(4300.,2000.),"steer_deg":34.,"steer_rate":1.85,"max_service_brake":4000.,"front_brake_share":.67,"max_handbrake":1700.,"mu_factor":.87,"loose_bonus":.025,"corner_front":26500.,"corner_rear":25000.,"slip_stiffness":24500.,"wheel_inertia":1.13,"cda":1.04,"rolling_factor":1.10,"yaw_factor":.90},
 }
 
 static func ids() -> Array:
@@ -180,6 +201,13 @@ static func get_spec(id: String) -> Dictionary:
 	row["tire_radius_m"] = row["radius"]
 	row["cg_height_m"] = row["cg"]
 	return row
+
+# Keep the detached named-trim catalogue untouched for education and existing
+# physics fixtures; only the Solo stage adapts this measured source geometry.
+static func get_stage_spec(id: String) -> Dictionary:
+	var row := get_spec(id)
+	if id=="daewoo_nexia":return preload("res://game/yozgand/district_nexia_player.gd").fit_geometry(row)
+	return preload("res://game/yozgand/district_rural_player.gd").fit_geometry(id,row)
 
 static func drive_shares(drive: String) -> PackedFloat64Array:
 	match drive:

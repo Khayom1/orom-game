@@ -225,3 +225,7 @@ Original author and vehicle manufacturer do not sponsor OROM. See
 `tools/transport/market_art/README.md` for provenance and reproduction.
 
 - Corolla S near-seat woven insert: [Fabric 012 by ambientCG](https://ambientcg.com/view?id=Fabric012), [CC0](https://docs.ambientcg.com/license/); neutral charcoal albedo adaptation. See [source and evidence](docs/COROLLA_MODEL_HANDOFF.md).
+
+### Porsche 911 GT3 RS mobile derivative (Code38 source lane)
+- WillItBlender, [Porsche 911 GT3 RS 992.1](https://willitblender.dev/assets/c73a3662-1acb-4fbb-81e8-8ca647920917), CC0 1.0. Exact approved Carrera white/carbon source used; mobile decimation, PBR material compatibility, source-measured moving pivots and actual separate LODs added. The original cinematic Blender scene and actor models are not in the game asset pack.
+- Poly Haven CC0 [Leather White](https://polyhaven.com/a/leather_white) (Rob Tuytel) and [Velour Velvet](https://polyhaven.com/a/velour_velvet) (colormass / Rico Cilliers). Source scan patterns converted to bounded 1024px normal/color maps. Synthetic source-consistent carbon twill tile is newly authored, not a copied third-party brand image. Porsche marks belong to their respective owners; unofficial asset is not manufacturer CAD or endorsement.

@@ -1,0 +1,5 @@
+PANJ LIFE / OROM native Porsche 911 GT3 RS 992.1 game derivative
+Model: WillItBlender, CC0 1.0, https://willitblender.dev/assets/c73a3662-1acb-4fbb-81e8-8ca647920917
+Leather White: Rob Tuytel, Poly Haven CC0, https://polyhaven.com/a/leather_white
+Velour Velvet: colormass / Rico Cilliers, Poly Haven CC0, https://polyhaven.com/a/velour_velvet
+Derivative: original Carrera white/carbon source preserved, mesh decimation, native material-compatible packing, mobile LOD, physically measured wheel and cabin anchors. Original movie/actor data not redistributed. This unofficial model is not Porsche CAD or endorsement. Porsche and its marks belong to their respective owners.

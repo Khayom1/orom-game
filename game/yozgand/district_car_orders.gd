@@ -3,6 +3,8 @@ extends RefCounted
 ## the real physics world to validate a bounded, off-road delivery space.
 const Catalog=preload("res://game/yozgand/fleet/runtime/chassis/chassis_catalog.gd")
 const Roster=preload("res://game/yozgand/district_fleet_roster.json")
+const RURAL=preload("res://game/yozgand/district_rural_player.gd")
+const NEXIA=preload("res://game/yozgand/district_nexia_player.gd")
 const BMW=preload("res://game/yozgand/bmw_m5_cs.gd")
 const PORSCHE_PATH="res://game/yozgand/porsche_911_gt3_rs.gd"
 const COOLDOWN_MS:=5000
@@ -39,6 +41,9 @@ func rows()->Array[Dictionary]:
 			if constants.get("ROW") is Dictionary:
 				var row:Dictionary=constants.ROW.duplicate(true)
 				if Catalog.IDS.has(str(row.get("model_key",""))):options.append(row)
+	if NEXIA.available():options.append(NEXIA.ROW.duplicate(true))
+	for model:String in RURAL.PROFILES:
+		if RURAL.available(model):options.append(RURAL.row(model))
 	return options
 
 func _row_for(key:String,by_id:=false)->Dictionary:
@@ -52,6 +57,13 @@ func title(model:String)->String:
 		"toyota_corolla_s_2012":return "Toyota Corolla S"
 		"bmw_m5_cs":return "BMW M5 CS"
 		"porsche_911_gt3_rs":return "Porsche 911 GT3 RS"
+		"daewoo_nexia":return "Daewoo Nexia"
+		"vaz_2107":return "VAZ 2107"
+		"lada_niva_4x4":return "Lada Niva 1600"
+		"mercedes_c_class_w202":return "Mercedes C-Class W202"
+		"mercedes_sprinter":return "Mercedes Sprinter"
+		"uaz_452":return "UAZ 452"
+		"izh_2715":return "IZH 2715"
 	return model
 
 func available(row:Dictionary)->bool:
@@ -60,7 +72,11 @@ func available(row:Dictionary)->bool:
 func unavailable_rows()->Array[String]:
 	# Current traffic art is visible but not interchangeable with a calibrated
 	# player chassis, full cabin, camera and handle/seat registry.
-	return ["VAZ 2107","Lada Niva 1600","Daewoo Nexia","Mercedes Sprinter","Mercedes W202"]
+	var names:Array[String]=[]
+	for model:String in RURAL.PROFILES:
+		if not available(RURAL.row(model)):names.append(str(RURAL.PROFILES[model].title))
+	if not available(NEXIA.ROW):names.append("Daewoo Nexia")
+	return names
 
 func owned(id:String)->RigidBody3D:
 	for car:RigidBody3D in fleet.cars:
@@ -92,7 +108,7 @@ func tick()->void:
 	if not _can_move(car) or bool(fleet.aboard) or not fleet.actor.enabled or bool(fleet.actor.in_water):
 		status="Аввал дар берун ба замини бехатар бароед.";return
 	next_request=Time.get_ticks_msec()+COOLDOWN_MS
-	var dims:Vector3=Catalog.get_spec(row.model_key).dims
+	var dims:Vector3=Catalog.get_stage_spec(row.model_key).dims
 	var foot:Vector3=fleet.actor.global_position
 	var yaw:float=fleet.actor.yaw
 	var chosen:=find_delivery(foot,yaw,dims,car)
@@ -211,5 +227,5 @@ func restore(id:String,at:Vector3,yaw:float)->RigidBody3D:
 	if row.is_empty() or not available(row):return null
 	var old:=owned(id)
 	if is_instance_valid(old):return old
-	var slot:=validate(at,yaw,Catalog.get_spec(row.model_key).dims,null,false)
+	var slot:=validate(at,yaw,Catalog.get_stage_spec(row.model_key).dims,null,false)
 	return _materialize(row,slot) if not slot.is_empty() else null

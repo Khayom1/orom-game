@@ -28,12 +28,13 @@ func run():
  ck(grade_ok(e),"fixed 17:00 has calibrated highlight shoulder")
  ck(d.v.scaling_3d_scale==1. and d.v.size==Vector2i(1280,720),"native pixels untouched")
  ck(sun.shadow_enabled and is_equal_approx(range,64.) and absf(rad_to_deg(asin(dir.y))-24.)<.001 and dir.x<-.8,"sun and existing shadow settings unchanged")
+ ck(sun.directional_shadow_blend_splits,"fixed 17:00 smooths cascade boundaries without extending range")
  ck(not e.glow_enabled and not e.ssr_enabled and not e.ssil_enabled and not e.sdfgi_enabled,"no new desktop effects or glow")
  for i in 20:light._apply_fixed_afternoon()
  ck(grade_ok(e) and e.sky==sky and sky.sky_material==mat,"idempotent fixed grade leaves IBL resource intact")
- e.tonemap_mode=Environment.TONE_MAPPER_LINEAR;e.tonemap_exposure=1.;e.tonemap_white=1.
+ e.tonemap_mode=Environment.TONE_MAPPER_LINEAR;e.tonemap_exposure=1.;e.tonemap_white=1.;sun.directional_shadow_blend_splits=false
  light.notification(Node.NOTIFICATION_APPLICATION_RESUMED)
- ck(grade_ok(e) and e.sky==sky and sky.sky_material==mat and sun.directional_shadow_mode==mode and is_equal_approx(sun.shadow_opacity,opacity),"resume restores grade without changing sky or shadow profile")
+ ck(grade_ok(e) and e.sky==sky and sky.sky_material==mat and sun.directional_shadow_mode==mode and is_equal_approx(sun.shadow_opacity,opacity) and sun.directional_shadow_blend_splits,"resume restores grade without changing sky or shadow profile")
  light.set_mode(2)
  ck(light.mode==0 and sun.global_basis.z.normalized().distance_to(dir)<.00001 and grade_ok(e),"fixed session still refuses contrary night switch")
  var m:=create(false)

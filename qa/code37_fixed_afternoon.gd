@@ -17,9 +17,13 @@ func _initialize()->void:run.call_deferred()
 func run()->void:
 	root.content_scale_mode=Window.CONTENT_SCALE_MODE_DISABLED
 	root.size=Vector2i(1280,720)
-	change_scene_to_file(ProjectSettings.get_setting("application/run/main_scene"))
-	for _i in 6:await physics_frame
+	if change_scene_to_file(ProjectSettings.get_setting("application/run/main_scene"))!=OK:
+		ck(false,"main scene loads");quit(1);return
+	for _i in 120:
+		await process_frame
+		if is_instance_valid(current_scene):break
 	var g:=current_scene
+	if not is_instance_valid(g):ck(false,"actual main scene available");quit(1);return
 	var yz:= "--test-village" in OS.get_cmdline_user_args()
 	if yz:await tap(g.find_child("SpawnYozgand",true,false))
 	ck(g.menu.solo_start==(&"yozgand" if yz else &"panj"),"requested spawn via stock menu")

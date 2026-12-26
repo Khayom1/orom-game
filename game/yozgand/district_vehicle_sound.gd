@@ -98,7 +98,8 @@ func _make_player(label:String,doppler:=true)->AudioStreamPlayer3D:
 	player.doppler_tracking=AudioStreamPlayer3D.DOPPLER_TRACKING_IDLE_STEP if doppler else AudioStreamPlayer3D.DOPPLER_TRACKING_DISABLED
 	player.panning_strength=.63
 	add_child(player)
-	if label.begins_with("engine"):player.position=Vector3(0.,.42,-1.45)
+	if label.begins_with("engine"):
+		player.position=Vector3(0.,.42,1.45) if is_instance_valid(vehicle) and vehicle.model_key=="porsche_911_gt3_rs" else Vector3(0.,.42,-1.45)
 	return player
 
 # Keep each existing source; an acoustic view change never restarts a loop or

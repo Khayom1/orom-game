@@ -49,7 +49,7 @@ var _continue_available := false
 var last_perf_sample := ""
 var mobile_startup_profile := false
 var recovering_startup := false
-var _values := {"audio_enabled": true, "master_volume": 1.0, "quality": 2, "solo_handbrake": false, "external_music": false}
+var _values := {"audio_enabled": true, "master_volume": 1.0, "quality": 2, "solo_handbrake": false}
 var _card: PanelContainer
 var _hero: VBoxContainer
 var _body: VBoxContainer
@@ -60,6 +60,7 @@ var _menu_wide := false
 var _menu_music: AudioStreamPlayer
 var _music_fade: Tween
 var _music_focused := true
+var _music_handoff := false
 var _native_slides: Array[Texture2D] = []
 var _slide_names: Array[String] = []
 var _slide_back: TextureRect
@@ -102,7 +103,6 @@ func _ready() -> void:
 			"master_volume": saved.get_value("menu", "master_volume", 1.0),
 			"quality": persisted_quality,
 			"solo_handbrake": saved.get_value("menu", "solo_handbrake", false),
-			"external_music": saved.get_value("menu", "external_music", false),
 		})
 	# A cancelled/killed cold start does not imply unsupported graphics.
 	# Keep the saved profile; the existing Settings screen remains available.
@@ -163,6 +163,16 @@ func _ready() -> void:
 	_apply_audio()
 	settings_changed.emit(get_settings())
 
+func _exit_tree() -> void:
+	if is_instance_valid(_music_fade): _music_fade.kill()
+	if is_instance_valid(_menu_music):
+		_menu_music.stop()
+		_menu_music.stream = null
+	if is_instance_valid(_slide_back): _slide_back.texture = null
+	if is_instance_valid(_slide_front): _slide_front.texture = null
+	_native_slides.clear()
+	_slide_names.clear()
+
 func _notification(what: int) -> void:
 	if what in [NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_APPLICATION_FOCUS_OUT]:
 		_music_focused = false
@@ -174,12 +184,16 @@ func _notification(what: int) -> void:
 		_sync_menu_audio()
 		_sync_showcase()
 	elif what == NOTIFICATION_VISIBILITY_CHANGED:
+		if is_visible_in_tree(): _music_handoff = false
 		_sync_menu_audio()
 		_sync_showcase()
+		_sync_slide_memory()
 	if what == NOTIFICATION_RESIZED and is_instance_valid(_card):
 		_fit()
 
-func _build_art() -> void:
+func _load_native_slides() -> void:
+	_native_slides.clear()
+	_slide_names.clear()
 	# Only same-project native gameplay captures may occupy this slideshow.
 	# Missing or unimported resources leave the neutral graphic background;
 	# marketing artwork is never a fallback for a gameplay image.
@@ -189,6 +203,8 @@ func _build_art() -> void:
 			if tex != null:
 				_native_slides.append(tex)
 				_slide_names.append(str(spec[1]))
+func _build_art() -> void:
+	_load_native_slides()
 	if _native_slides.is_empty():
 		set_process(false)
 		return
@@ -237,6 +253,34 @@ func _art_layer(key: String) -> TextureRect:
 	art.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	return art
 
+func _sync_slide_memory() -> void:
+	if not is_instance_valid(_slide_back) or not is_instance_valid(_slide_front): return
+	if not is_visible_in_tree():
+		_slide_back.texture = null
+		_slide_front.texture = null
+		_native_slides.clear()
+		_slide_names.clear()
+		set_process(false)
+		return
+	if _native_slides.is_empty():
+		_load_native_slides()
+		if _native_slides.is_empty():return
+		_slide_index = 0
+		_slide_time = 0.0
+		_slide_fade = -1.0
+		_slide_back.texture = _native_slides[0]
+		_slide_front.modulate.a = 0.0
+		_slide_caption.text = "Аз дохили бозӣ  ·  " + _slide_names[0]
+		set_process(_native_slides.size()>1)
+
+func finish_showcase_io() -> void:
+	# World startup must not issue a competing threaded request for the same
+	# BMW resource while the optional studio is finishing its first load.
+	if not is_instance_valid(_showcase): return
+	_showcase.set_active(false,true)
+	while is_inside_tree() and _showcase.has_pending_load():
+		await get_tree().process_frame
+
 func _process(delta: float) -> void:
 	if _native_slides.size() < 2 or not is_visible_in_tree() or not _music_focused: return
 	if _slide_fade >= 0.0:
@@ -266,13 +310,16 @@ func _build_menu_music() -> void:
 	_menu_music = AudioStreamPlayer.new()
 	_menu_music.name = "OptionalNativeMenuTheme"
 	_menu_music.stream = music
+	if AudioServer.get_bus_index("Music") < 0:
+		AudioServer.add_bus()
+		AudioServer.set_bus_name(AudioServer.bus_count-1,&"Music")
 	_menu_music.bus = &"Music"
 	_menu_music.volume_db = -12.0
 	add_child(_menu_music)
 
 func _sync_menu_audio() -> void:
 	if not is_instance_valid(_menu_music): return
-	var should_play := is_visible_in_tree() and not bool(_values.external_music) and bool(_values.audio_enabled) and float(_values.master_volume) > 0.0
+	var should_play := is_visible_in_tree() and not _music_handoff and bool(_values.audio_enabled) and float(_values.master_volume) > 0.0
 	if not should_play:
 		if is_instance_valid(_music_fade): _music_fade.kill()
 		if _menu_music.playing: _menu_music.stop()
@@ -286,6 +333,24 @@ func _sync_menu_audio() -> void:
 		_menu_music.play()
 		_music_fade = create_tween()
 		_music_fade.tween_property(_menu_music,"volume_db",-12.0,0.48).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+
+# At actual playable readiness only. Keep the user track running during loading.
+# Use a bounded process-frame wait rather than a Tween.finished signal, because
+# Focus loss or cancel can interrupt the tween.
+func fade_menu_music_for_world() -> void:
+	if not is_instance_valid(_menu_music) or not _menu_music.playing: return
+	_music_handoff = true
+	if is_instance_valid(_music_fade): _music_fade.kill()
+	var start := _menu_music.volume_db
+	var elapsed := 0.0
+	while elapsed < 0.45 and is_visible_in_tree() and page == "loading" and _music_focused and _menu_music.playing:
+		await get_tree().process_frame
+		elapsed += get_process_delta_time()
+		_menu_music.volume_db = lerpf(start,-48.0,clampf(elapsed/0.45,0.0,1.0))
+	_menu_music.stop()
+	if page != "loading":
+		_music_handoff = false
+		_sync_menu_audio()
 
 func _sync_showcase() -> void:
 	if not is_instance_valid(_showcase): return
@@ -708,7 +773,6 @@ func _show_settings() -> void:
 	)
 	slider.drag_ended.connect(func(_changed: bool): _save())
 	_body.add_child(slider)
-	_button("ExternalMusicButton", _external_music_caption(), _toggle_external_music)
 	_button("QualityButton", _quality_caption(), _cycle_quality)
 	_button("HandbrakeButton", _handbrake_caption(), _toggle_handbrake)
 	if mobile_startup_profile:
@@ -724,16 +788,6 @@ func _show_settings() -> void:
 func _toggle_audio() -> void:
 	_values.audio_enabled = not bool(_values.audio_enabled)
 	(_body.get_node("AudioButton") as Button).text = _audio_caption()
-	_apply_audio()
-	_save()
-	settings_changed.emit(get_settings())
-
-func _external_music_caption() -> String:
-	return "Мусиқии беруна: фаъол" if bool(_values.external_music) else "Мусиқии беруна: хомӯш"
-
-func _toggle_external_music() -> void:
-	_values.external_music = not bool(_values.external_music)
-	(_body.get_node("ExternalMusicButton") as Button).text = _external_music_caption()
 	_apply_audio()
 	_save()
 	settings_changed.emit(get_settings())
@@ -775,19 +829,9 @@ func set_settings(values: Dictionary) -> void:
 	_values.quality = clampi(int(values.get("quality", _values.quality)), 0, 3 if mobile_startup_profile else 2)
 	var handbrake: Variant = values.get("solo_handbrake", _values.solo_handbrake)
 	_values.solo_handbrake = handbrake is bool and handbrake
-	var external: Variant = values.get("external_music", _values.external_music)
-	_values.external_music = external is bool and external
 	_apply_audio()
 
 func _apply_audio() -> void:
-	# Generic external-music mode only silences the game's own Music bus
-	# (menu + offline handset). It never accesses or controls an external app.
-	var music_index := AudioServer.get_bus_index("Music")
-	if music_index < 0:
-		AudioServer.add_bus()
-		music_index = AudioServer.bus_count - 1
-		AudioServer.set_bus_name(music_index,&"Music")
-	AudioServer.set_bus_mute(music_index,bool(_values.external_music))
 	var index := AudioServer.get_bus_index("Master")
 	if index >= 0:
 		AudioServer.set_bus_mute(index, not bool(_values.audio_enabled) or float(_values.master_volume) <= 0.0)

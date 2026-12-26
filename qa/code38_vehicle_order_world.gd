@@ -1,0 +1,85 @@
+extends SceneTree
+## Full mounted map smoke (not an Android FPS test). Use the actual phone
+## app button and actual native fleet delivery, not the fixture factory.
+var checks:=0
+var failed:=0
+func ck(ok:bool,label:String)->bool:
+	checks+=1;if not ok:failed+=1
+	print("PASS " if ok else "FAIL ",label);return ok
+func ticks(n:int):
+	for i in n:await physics_frame
+func stop()->void:
+	print("CODE38_ORDER_WORLD ",checks-failed,"/",checks);quit(1 if failed else 0)
+func _initialize()->void:run.call_deferred()
+func run()->void:
+	root.size=Vector2i(720,480)
+	if change_scene_to_file(ProjectSettings.get_setting("application/run/main_scene"))!=OK:quit(2);return
+	for i in 120:
+		await process_frame
+		if is_instance_valid(current_scene):break
+	var main:=current_scene
+	if not is_instance_valid(main):ck(false,"actual main scene available");quit(1);return
+	var solo:=main.find_child("SoloButton",true,false) as Button
+	if solo==null:quit(2);return
+	solo.pressed.emit()
+	for i in 4200:
+		await physics_frame
+		if is_instance_valid(main.session) and not main._loading and main.mount_stage=="ready":break
+	if not ck(is_instance_valid(main.session) and main.mount_stage=="ready","actual title mounts settled Solo world"):stop();return
+	var session:CanvasLayer=main.session
+	var actor:CharacterBody3D=session.visitor
+	var fleet:Node3D=session.fleet
+	var orders:RefCounted=fleet.orders
+	if not ck(fleet.orders_enabled() and fleet.parking_ready and fleet.cars.is_empty(),"new Solo private fleet starts empty with real map alive"):stop();return
+	var spawn:Vector3=actor.global_position
+	session.handset.toggle()
+	await ticks(12)
+	var phone:Node3D=session.handset.phone
+	if not ck(is_instance_valid(phone) and phone.district_order_fleet==fleet,"actual physical handset bound to active fleet"):stop();return
+	var ui:Control=phone.ui
+	ui.open_app("cars")
+	if not ck(ui.current_app=="cars" and is_instance_valid(ui._car_order_status),"actual in-world handset opens Мошинҳо"):stop();return
+	var request_button:Button
+	for button:Button in ui.content.find_children("*","Button",true,false):
+		if button.text=="Фармоиш" and not button.disabled:request_button=button;break
+	if not ck(is_instance_valid(request_button),"actual available car has a working button"):stop();return
+	request_button.pressed.emit()
+	await ticks(4)
+	var delivered:RigidBody3D=orders.owned("yozgand_parked_01")
+	if not is_instance_valid(delivered):
+		# A crowded spawn is a legitimate refusal. Try a nearby known
+		# map position with streamed support, only for this QA scenario.
+		ck("Ҷойи бехатар нест" in orders.status or "Мошин наомад" in orders.status,"busy real spawn honestly reports blocked delivery")
+		for ring:float in [7.,14.,22.,35.]:
+			for angle:float in [0.,45.,90.,135.,180.,225.,270.,315.]:
+				var p:=spawn+Basis(Vector3.UP,deg_to_rad(angle)).z*ring
+				p.y=session.world.visit_floor_at(p.x,p.z)+.07
+				if not session.world.valid_visit_position(p):continue
+				actor.global_position=p;actor.last_safe_position=p;actor.reset_motion();session.world.set_visit_focus(p)
+				await ticks(6)
+				if orders.find_delivery(actor.global_position,actor.yaw,preload("res://game/yozgand/fleet/runtime/chassis/chassis_catalog.gd").get_spec("opel_astra_g").dims).is_empty():continue
+				orders.next_request=0;request_button.pressed.emit();await ticks(4)
+				delivered=orders.owned("yozgand_parked_01")
+				if is_instance_valid(delivered):break
+			if is_instance_valid(delivered):break
+	if not ck(is_instance_valid(delivered) and fleet.cars.size()==1 and "омад" in orders.status,"native road geography and actual factory deliver a single real Opel"):stop();return
+	ck(session.world.valid_visit_position(delivered.global_position) and delivered.global_position.distance_to(actor.global_position)>=4.0,"real world position remains allowed and separated from player")
+	delivered.far_visual(false)
+	ck(delivered.has_near_visual() and delivered.get_node_or_null("FleetVisual")!=null and delivered.get_meta("district_seat_markers",[]).size()==4,"actual factory registers the high detail art and all four native seats")
+	request_button.pressed.emit();await ticks(3)
+	ck(fleet.cars.size()==1 and fleet.cars[0]==delivered,"second phone tap cannot duplicate world car")
+	session.handset.pocket();await ticks(18)
+	var door:Vector3=fleet.door_position(delivered,0)
+	actor.global_position=Vector3(door.x,session.world.visit_floor_at(door.x,door.z)+.07,door.z)
+	actor.last_safe_position=actor.global_position;actor.reset_motion();await ticks(12)
+	fleet._update_near(false)
+	ck(fleet.selected==delivered and fleet.selected_seat==0 and session.visit_controls.context_action==&"district_vehicle_enter","ordinary native driver door is reachable")
+	session.visit_controls._activate(&"context")
+	await ticks(5)
+	if ck(fleet.is_driver() and fleet.current==delivered,"ordered car boards through ordinary context and real cabin socket"):
+		ck(delivered.driver_range==0,"ordered driver starts in Park")
+		ck(delivered.select_driver_range(1),"ordered real car selects Drive")
+		session.visit_controls.keyboard_keys[KEY_W]=true
+		await ticks(70);session.visit_controls.keyboard_keys.erase(KEY_W)
+		ck(delivered.get_longitudinal_speed_mps()>.2 and delivered.driver_engine_running(),"ordered world car drives through actual HUD input")
+	stop()

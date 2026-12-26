@@ -1,8 +1,8 @@
 extends RefCounted
 ## Local solo continuation only. Never loads saved resources or Object variants.
 const PATH := "user://orom-district-solo-v1.json"
-const MAX_BYTES := 49152
-const MAX_CARS := 8
+const MAX_BYTES := 98304 # up to 16 bounded condition records, no unbounded reads
+const MAX_CARS := 16 # bounded per-model ordered roster; old snapshots stay valid
 const FORMAT := 1
 const _ZERO := [0.0, 0.0, 0.0]
 
@@ -35,7 +35,7 @@ static func preserve_previous(path:String=PATH)->Error:
 	var folder:=path.get_base_dir().path_join("solo-archives")
 	var mkdir:=DirAccess.make_dir_recursive_absolute(folder)
 	if mkdir!=OK and mkdir!=ERR_ALREADY_EXISTS:return mkdir
-	var base:=folder.path_join("solo-%d-%s"%[int(Time.get_unix_time_from_system()),data.hex_encode().sha256_text().left(20)])
+	var base:=folder.path_join("solo-"+data.hex_encode().sha256_text()) # stable identity, even across seconds
 	var archive:=base+".json"
 	if FileAccess.file_exists(archive) and _read_bytes(archive)==data:return OK
 	var suffix:=0
