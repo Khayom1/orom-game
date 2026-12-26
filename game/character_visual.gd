@@ -1121,6 +1121,8 @@ func _apply_additive(rig: Skeleton3D, bones: Dictionary, delta: float,
 
 
 func _phone_relaxed_contacts(rig: Skeleton3D, bones: Dictionary, weight: float) -> void:
+	var rig_pose:=rig.global_transform
+	var rig_inverse:=rig_pose.affine_inverse()
 	var grip := Transform3D(_phone_basis,_phone_target-_phone_basis*PhoneModel.GRIP_OFFSET)
 	var case_frame := grip*PhoneModel.player_grip_frame(true).affine_inverse()
 	var inverse := case_frame.affine_inverse()
@@ -1134,31 +1136,33 @@ func _phone_relaxed_contacts(rig: Skeleton3D, bones: Dictionary, weight: float) 
 		var id := rig.find_bone("Bip01 R Finger%d"%digit)
 		if id<0:continue
 		var axis := little_direction if digit==4 else direction
-		var joint:Vector3 = inverse*(rig.global_transform*rig.get_bone_global_pose(id)).origin
+		var joint:Vector3 = inverse*(rig_pose*rig.get_bone_global_pose(id)).origin
 		var goal:Vector3 = joint+axis*[0.,.059,.067,.062,.047][digit]
 		goal.z=[0.,-.011,-.010,-.010,-.009][digit]
-		_place_digit(rig,bones,"R",digit,case_frame*goal,-case_frame.basis.z,case_frame.basis*axis,weight)
+		_place_digit(rig,bones,"R",digit,case_frame*goal,-case_frame.basis.z,case_frame.basis*axis,weight,rig_inverse)
 	# Thumb opposes the back pads from the side, outside the touch surface.
-	_place_digit(rig,bones,"R",0,case_frame*Vector3(.046,-.063,-.007),_phone_thumb_pole(rig,bones),case_frame.basis*Vector3(-.18,1.,0.).normalized(),weight)
+	_place_digit(rig,bones,"R",0,case_frame*Vector3(.046,-.063,-.007),_phone_thumb_pole(rig,bones),case_frame.basis*Vector3(-.18,1.,0.).normalized(),weight,rig_inverse)
 
 
 func _phone_finger_contacts(rig: Skeleton3D, bones: Dictionary, weight: float) -> void:
+	var rig_pose:=rig.global_transform
+	var rig_inverse:=rig_pose.affine_inverse()
 	var handset:=Transform3D(_phone_basis,_phone_target-_phone_basis*PhoneModel.GRIP_OFFSET)
 	var inverse:=handset.affine_inverse()
 	for digit in range(1,5):
 		var base:int=rig.find_bone("Bip01 R Finger%d"%digit)
 		if base<0:continue
-		var at:Vector3=inverse*(rig.global_transform*rig.get_bone_global_pose(base)).origin
+		var at:Vector3=inverse*(rig_pose*rig.get_bone_global_pose(base)).origin
 		# Distal finger pads rest on the real back/left edge; their joints never
 		# get stretched. The pole arches the knuckle away from the glass.
 		var target:=handset*Vector3(-.027,clampf(at.y,-.066,.056),-.011)
-		_place_digit(rig,bones,"R",digit,target,-_phone_basis.z,-_phone_basis.x,weight)
+		_place_digit(rig,bones,"R",digit,target,-_phone_basis.z,-_phone_basis.x,weight,rig_inverse)
 	# Opposing thumb pad contacts the side frame outside the touch rectangle.
 	# The player's short thumb chain folded sharply above its palm at y=.010.
 	# A lower point on the same real side frame preserves contact and relaxes
 	# that joint without changing the wrist, mesh or other four finger targets.
 	var thumb_y:float=-.018 if model_index==0 else .010
-	_place_digit(rig,bones,"R",0,handset*Vector3(.044,thumb_y,-.012),_phone_thumb_pole(rig,bones),-_phone_basis.y,weight)
+	_place_digit(rig,bones,"R",0,handset*Vector3(.044,thumb_y,-.012),_phone_thumb_pole(rig,bones),-_phone_basis.y,weight,rig_inverse)
 
 func _phone_thumb_pole(rig: Skeleton3D, bones: Dictionary) -> Vector3:
 	var fallback:Vector3=_phone_basis.x-_phone_basis.z*.45
@@ -1176,7 +1180,7 @@ func _phone_thumb_pole(rig: Skeleton3D, bones: Dictionary) -> Vector3:
 	return (rig.global_basis*first).normalized()
 
 func _place_digit(rig: Skeleton3D, bones: Dictionary, side: String, digit: int,
-		target_world: Vector3, pole_world: Vector3, tip_direction: Vector3, weight: float) -> void:
+		target_world: Vector3, pole_world: Vector3, tip_direction: Vector3, weight: float, rig_inverse:Transform3D) -> void:
 	if weight<=.001:return
 	var key:="digit_%s_%d"%[side,digit]
 	if not bones.has(key):
@@ -1184,13 +1188,13 @@ func _place_digit(rig: Skeleton3D, bones: Dictionary, side: String, digit: int,
 		for joint in 3:found.append(rig.find_bone("Bip01 %s Finger%d%s"%[side,digit,"" if joint==0 else str(joint)]))
 		bones[key]=found
 	var ids:Array=bones[key]
-	if ids.any(func(index):return index<0):return
+	if ids[0]<0 or ids[1]<0 or ids[2]<0:return
 	var base:=rig.get_bone_global_pose(ids[0]);var middle:=rig.get_bone_global_pose(ids[1]);var tip:=rig.get_bone_global_pose(ids[2])
-	var target:=rig.to_local(target_world);var offset:=target-base.origin
+	var target:=rig_inverse*target_world;var offset:=target-base.origin
 	var first:=base.origin.distance_to(middle.origin);var second:=middle.origin.distance_to(tip.origin)
 	if first<.001 or second<.001 or offset.length_squared()<.000001:return
 	var distance:=clampf(offset.length(),absf(first-second)+.0005,first+second-.0005)
-	var direction:=offset.normalized();var pole:=rig.global_basis.inverse()*pole_world
+	var direction:=offset.normalized();var pole:=rig_inverse.basis*pole_world
 	var perpendicular:=pole-direction*pole.dot(direction)
 	if perpendicular.length_squared()<.000001:perpendicular=direction.cross(Vector3.RIGHT if absf(direction.x)<.9 else Vector3.UP)
 	perpendicular=perpendicular.normalized()
@@ -1202,7 +1206,7 @@ func _place_digit(rig: Skeleton3D, bones: Dictionary, side: String, digit: int,
 	turn=Quaternion((tip.origin-middle.origin).normalized(),(target-middle.origin).normalized())
 	middle.basis=Basis(Quaternion.IDENTITY.slerp(turn,weight))*middle.basis;rig.set_bone_global_pose(ids[1],middle)
 	tip=rig.get_bone_global_pose(ids[2])
-	var desired:Vector3=(rig.global_basis.inverse()*tip_direction).normalized()
+	var desired:Vector3=(rig_inverse.basis*tip_direction).normalized()
 	turn=Quaternion(tip.basis.x.normalized(),desired)
 	tip.basis=Basis(Quaternion.IDENTITY.slerp(turn,weight))*tip.basis;rig.set_bone_global_pose(ids[2],tip)
 
@@ -1331,15 +1335,22 @@ func _grip_fingers(rig: Skeleton3D, bones: Dictionary, side: String, strength: f
 					var base_angle:float=([0.36,0.55,0.42] if finger==0 else [0.60,1.10,0.72])[joint]
 					fingers.append({"index":index,"thumb":finger==0,"joint":joint,"base_angle":base_angle,"rest_q":rig.get_bone_rest(index).basis.get_rotation_quaternion()})
 		bones[key]=fingers
+	var strength_key:=key+"_strength"
+	if not bones.has(strength_key) or float(bones[strength_key])!=strength:
+		bones[strength_key]=strength
+		for finger:Dictionary in bones[key]:
+			var angle:float=float(finger.base_angle)*strength
+			var rest:Quaternion=finger.rest_q
+			finger.goal=rest*Quaternion(Vector3.BACK,angle)
 	var blend:=clampf(weight,0.0,1.0)
-	for finger: Dictionary in bones[key]:
-		var angle:float=float(finger.base_angle)*strength
-		var rest:Quaternion=finger.rest_q
-		var goal:=rest*Quaternion(Vector3.BACK,angle)
+	for finger:Dictionary in bones[key]:
+		var goal:Quaternion=finger.goal
 		var before:=rig.get_bone_pose_rotation(int(finger.index))
 		rig.set_bone_pose_rotation(int(finger.index),before.slerp(goal,blend))
 
 func _steering_finger_contacts(rig:Skeleton3D,bones:Dictionary,side:String,weight:float) -> void:
+	var rig_pose:=rig.global_transform
+	var rig_inverse:=rig_pose.affine_inverse()
 	# Only a wheel pose with explicit bases uses this solve. Fishing, sacks,
 	# phones, stones and the generic two-hand API retain their existing poses.
 	var key:="steering_digit_bases_"+side
@@ -1351,7 +1362,7 @@ func _steering_finger_contacts(rig:Skeleton3D,bones:Dictionary,side:String,weigh
 	for digit:int in 5:
 		var base:int=bones[key][digit]
 		if base<0:continue
-		var at:Vector3=inverse*(rig.global_transform*rig.get_bone_global_pose(base)).origin
+		var at:Vector3=inverse*(rig_pose*rig.get_bone_global_pose(base)).origin
 		var radial:=Vector3(at.x,at.y,0)
 		if radial.length_squared()<.000001:continue
 		radial=radial.normalized()
@@ -1362,7 +1373,7 @@ func _steering_finger_contacts(rig:Skeleton3D,bones:Dictionary,side:String,weigh
 		if _drive_wrap_outer:
 			local_target=radial*(_drive_rim.x+.014 if digit==0 else _drive_rim.x)+Vector3(0,0,_drive_rim.y+.005 if digit==0 else -_drive_rim.y-.008)
 		var pole:Vector3=_drive_wheel_frame.basis.z*(1.0 if digit==0 else -1.0)
-		_place_digit(rig,bones,side,digit,_drive_wheel_frame*local_target,pole,(_drive_wheel_frame.basis*radial)*(1. if _drive_wrap_outer else -1.),weight)
+		_place_digit(rig,bones,side,digit,_drive_wheel_frame*local_target,pole,(_drive_wheel_frame.basis*radial)*(1. if _drive_wrap_outer else -1.),weight,rig_inverse)
 
 func _steering_reach_fits(angle:float,pivot:Vector3,shoulders:Array[Vector3],targets:Array[Vector3],reach_squared:Array[float]) -> bool:
 	var turn:=Basis(Vector3.RIGHT,angle)

@@ -164,6 +164,7 @@ jobs:
           gate res://qa/veylroad_menu_lifetime_test.gd 'VEYLROAD_LIFETIME 37 passed, 0 failed; 4800 transitions; audio imported=true; real model imported=true' menu-music.log
           gate res://qa/code38_cpu_lossless.gd 'CPU_PARITY 25417/25417' cpu-lossless.log
           gate res://qa/npc_swimming_test.gd 'OROM_NPC_SWIMMING_OK' npc-swim.log
+          gate res://qa/a35_avatar_pose_ab.gd 'AVATAR_AB_PARITY 1456/1456 failures=0' avatar-ab.log
           gate res://qa/hand_quality_test.gd 'OROM_HAND_QUALITY_OK' hand.log
           gate res://qa/steering_grip_quality_test.gd 'OROM_STEERING_GRIP_QUALITY_OK' steering.log
       - name: Exact continuation across separate processes
