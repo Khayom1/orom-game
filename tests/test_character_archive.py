@@ -85,6 +85,25 @@ class CharacterArchiveTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             builder.download('https://api.github.com/repos/unrelated/contents/sample.fbx', 'sample.fbx', '0' * 64)
 
+    def test_model_release_must_supply_every_exact_model_before_caching(self):
+        fake_models = self.rows
+        staged = self.release(self.bytes)
+        with patch.dict(builder.SOURCES, models=fake_models), patch.object(builder, 'CACHE', self.cache), patch.object(builder, 'model_archive', return_value=staged):
+            paths = builder.model_archive_members(fake_models)
+            self.assertEqual({name: p.read_bytes() for name, p in paths.items()}, self.bytes)
+
+    def test_rejected_model_release_writes_no_subset(self):
+        staged = self.release({**self.bytes, self.names[1]: b'bogus'})
+        with patch.dict(builder.SOURCES, models=self.rows), patch.object(builder, 'CACHE', self.cache), patch.object(builder, 'model_archive', return_value=staged):
+            with self.assertRaises(builder.AssetMismatch):
+                builder.model_archive_members(self.rows)
+        self.assertFalse(any(self.cache.glob('*.glb')))
+
+    def test_model_pages_mismatch_uses_original_release_members(self):
+        with patch.object(builder, 'download', side_effect=builder.AssetMismatch('truncated')), patch.object(builder, 'model_archive_members') as fallback:
+            self.assertIs(builder.model_inputs(self.rows), fallback.return_value)
+        fallback.assert_called_once_with(self.rows)
+
     def test_catalog_is_explicit_in_selective_export(self):
         selection=(builder.ROOT/'export_presets.cfg').read_text().splitlines()
         roots=[line for line in selection if line.startswith('export_files=')]

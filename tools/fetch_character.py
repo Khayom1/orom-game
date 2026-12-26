@@ -42,6 +42,10 @@ CLIPS = {'idle', 'idle_breathe', 'idle_look_around', 'yawn', 'walk', 'stroll', '
 LOOPS = {'idle', 'idle_breathe', 'idle_look_around', 'walk', 'stroll', 'run', 'sit_chair_idle', 'talk', 'listen', 'phone_text', 'phone_talk'}
 ARCHIVE_URL = 'https://github.com/ch-bas/rocketbox-threejs/releases/download/v0.1.3/rocketbox-threejs-animations.zip'
 ANIMATION_FILES = {'rocketbox-anims-female.glb', 'rocketbox-anims-male.glb'}
+MODEL_ARCHIVE_URL = 'https://github.com/ch-bas/rocketbox-threejs/releases/download/v0.1.3/rocketbox-threejs-mid.zip'
+MODEL_ARCHIVE_NAME = 'rocketbox-threejs-mid.zip'
+MODEL_ARCHIVE_BYTES = 107_382_880
+MODEL_ARCHIVE_SHA256 = '6b212909b4dc295462f95c3d6dd925f50e13116224373fec84e5a43d35b8ada7'
 
 
 class AssetMismatch(ValueError):
@@ -135,6 +139,72 @@ def animation_inputs(entries: list[dict]) -> dict[str, Path]:
     except (OSError, AssetMismatch) as reason:
         print(f'OROM character animations: Pages input unavailable ({reason}); checking pinned v0.1.3 archive')
         return animation_archive_members(active)
+
+
+def model_archive() -> Path:
+    # Bound download size and disk/memory use; this official archive is too
+    # large for the small single-model downloader and never ships in the APK.
+    target = CACHE / MODEL_ARCHIVE_NAME
+    CACHE.mkdir(parents=True, exist_ok=True)
+
+    def exact(path: Path) -> bool:
+        if not path.is_file() or path.stat().st_size != MODEL_ARCHIVE_BYTES:
+            return False
+        with path.open('rb') as source:
+            return hashlib.file_digest(source, 'sha256').hexdigest() == MODEL_ARCHIVE_SHA256
+
+    if exact(target):
+        return target
+    temporary = target.with_suffix('.zip.part')
+    try:
+        with urlopen(Request(MODEL_ARCHIVE_URL, headers={'User-Agent': 'OROM-Asset-Builder/0.2'}), timeout=60) as source:
+            with temporary.open('wb') as output:
+                remaining = MODEL_ARCHIVE_BYTES + 1
+                while remaining and (chunk := source.read(min(remaining, 1 << 20))):
+                    output.write(chunk)
+                    remaining -= len(chunk)
+        if not exact(temporary):
+            raise AssetMismatch('Pinned Rocketbox mid-model archive size or SHA256 mismatch')
+        temporary.replace(target)
+    finally:
+        temporary.unlink(missing_ok=True)
+    return target
+
+
+def model_archive_members(entries: list[dict]) -> dict[str, Path]:
+    pins = {e['file']: e for e in SOURCES['models']}
+    if len(entries) != len(pins) or set(e['file'] for e in entries) != set(pins) or any(
+            e['bytes'] != pins[e['file']]['bytes'] or e['sha256'] != pins[e['file']]['sha256'] for e in entries):
+        raise ValueError('Unexpected model archive member pins')
+    checked = {}
+    with ZipFile(model_archive()) as archive:
+        for entry in entries:
+            name = entry['file']
+            matches = [m for m in archive.infolist() if not m.is_dir() and Path(m.filename).name == name]
+            if len(matches) != 1 or matches[0].file_size != entry['bytes']:
+                raise AssetMismatch('Missing, duplicate or wrong-sized Rocketbox model: ' + name)
+            with archive.open(matches[0]) as source:
+                data = source.read(entry['bytes'] + 1)
+            if len(data) != entry['bytes'] or hashlib.sha256(data).hexdigest() != entry['sha256']:
+                raise AssetMismatch('Pinned Rocketbox model size or SHA256 mismatch: ' + name)
+            checked[name] = data
+    paths = {}
+    for name, data in checked.items():
+        output = CACHE / name
+        temporary = output.with_suffix('.glb.part')
+        temporary.write_bytes(data)
+        temporary.replace(output)
+        paths[name] = output
+    return paths
+
+
+def model_inputs(entries: list[dict]) -> dict[str, Path]:
+    try:
+        return {e['file']: download(SOURCES['page_base'] + e['file'], e['file'], e['sha256'], e['bytes'])
+                for e in entries}
+    except (OSError, AssetMismatch) as reason:
+        print(f'OROM character meshes: Pages input unavailable ({reason}); checking pinned v0.1.3 mid-model archive')
+        return model_archive_members(entries)
 
 
 def load_glb(path: Path) -> tuple[dict, bytearray]:
@@ -444,9 +514,9 @@ def build() -> None:
                     '--input', str(run_source), '--rig', str(run_rig), '--name', 'run', '--output', str(run)], check=True)
     run_animation = load_glb(run)
     manifest = {'license': 'MIT', 'source': SOURCES['upstream'], 'models': []}
+    meshes = model_inputs(SOURCES['models'])
     for entry in SOURCES['models']:
-        path = download(SOURCES['page_base'] + entry['file'], entry['file'], entry['sha256'], entry['bytes'])
-        doc, binary = decoded(path)
+        doc, binary = decoded(meshes[entry['file']])
         dequantize(doc, binary)
         extract_textures(doc, binary, entry['name'])
         reduce_expressions(doc)

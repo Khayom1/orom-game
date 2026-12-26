@@ -4,6 +4,7 @@ from pathlib import Path
 import hashlib
 import json
 import subprocess
+from urllib.parse import quote
 import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -24,6 +25,27 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def fetch_source(source: str, expected: str) -> bytes:
+    if (source, expected) not in SOURCES:
+        raise ValueError('Unexpected wildlife source pin')
+    api = ('https://api.github.com/repos/microsoft/Microsoft-Rocketbox/contents/'
+           + quote(source, safe='/') + '?ref=' + REVISION)
+    for url in (BASE + source, api):
+        headers = {'User-Agent': 'OROM-asset-build/0.2'}
+        if url == api:
+            headers['Accept'] = 'application/vnd.github.raw+json'
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=45) as response:
+                content = response.read(16 * 1024 * 1024 + 1)
+        except OSError:
+            if url == api:
+                raise
+            continue
+        if len(content) <= 16 * 1024 * 1024 and hashlib.sha256(content).hexdigest() == expected:
+            return content
+    raise RuntimeError(f'Pinned wildlife SHA256 mismatch: {source}')
+
+
 def main():
     CACHE.mkdir(parents=True, exist_ok=True)
     OUT.mkdir(parents=True, exist_ok=True)
@@ -31,12 +53,10 @@ def main():
     for source, expected in SOURCES:
         target = CACHE / Path(source).name
         if not target.is_file() or digest(target) != expected:
-            request = urllib.request.Request(BASE + source, headers={'User-Agent': 'OROM-asset-build/0.2'})
-            with urllib.request.urlopen(request, timeout=90) as response:
-                content = response.read(16 * 1024 * 1024 + 1)
-            if hashlib.sha256(content).hexdigest() != expected:
-                raise RuntimeError(f'Pinned wildlife SHA256 mismatch: {source}')
-            target.write_bytes(content)
+            content = fetch_source(source, expected)
+            temporary = target.with_suffix(target.suffix + '.part')
+            temporary.write_bytes(content)
+            temporary.replace(target)
         records.append({'url': BASE + source, 'sha256': expected, 'bytes': target.stat().st_size})
     (OUT / 'LICENSE-Microsoft-Rocketbox.txt').write_bytes((CACHE / 'LICENSE.md').read_bytes())
     subprocess.run([
