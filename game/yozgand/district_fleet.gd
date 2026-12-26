@@ -64,6 +64,9 @@ const SEAT_NAMES:=["ронанда","мусофири пеш","мусофири 
 const SEATED_VISUAL_OFFSET:=Vector3(0.,-.51,-.46)
 const CABIN_EYE:=Vector3(0.,.80,-.11)
 const MAX_DOOR_REACH:=1.55
+# Palm attachment versus model-specific authored handle anchor. This is
+# a bounded animation tolerance, not a collision-free door swing.
+const ENTRY_CONTACT_TOLERANCE:=.25
 var cars:Array[RigidBody3D]=[]
 var failures:Array[String]=[]
 var parking_ready:=false
@@ -81,6 +84,7 @@ var _entry_car:RigidBody3D
 var _entry_seat:=-1
 var _entry_elapsed:=0.0
 var _entry_finished:=false
+var _entry_contact_gap:=INF
 var seat_index:=-1
 var current:RigidBody3D
 var actor:CharacterBody3D
@@ -974,13 +978,17 @@ func _begin_solo_entry(car:RigidBody3D,seat:int)->void:
 	if not actor.avatar.ready_for_animation or not actor.avatar.action_name.is_empty():return
 	# No cinematic camera takeover, movement lock, or fake door movement.
 	var datum:Vector3=car.get_visual_datum_local_m()
-	actor.avatar.set_interaction_target(car.to_global(datum+_handle_local(seat,car)))
+	actor.avatar.set_interaction_target(car.to_global(datum+_handle_local(seat,car)),true)
 	actor.avatar.play_action("door")
-	_entry_car=car;_entry_seat=seat;_entry_elapsed=0.;_entry_finished=false
+	_entry_car=car;_entry_seat=seat;_entry_elapsed=0.;_entry_finished=false;_entry_contact_gap=INF
 	_context(&"","")
 
 func _on_solo_entry_action(action:String,phase:String)->void:
-	if _entry_seat>=0 and action=="door" and phase=="finished":_entry_finished=true
+	if _entry_seat<0 or action!="door":return
+	if phase=="contact" and is_instance_valid(_entry_car):
+		var target:Vector3=_entry_car.to_global(_entry_car.get_visual_datum_local_m()+_handle_local(_entry_seat,_entry_car))
+		_entry_contact_gap=actor.avatar.get_hand_transform().origin.distance_to(target)
+	if phase=="finished":_entry_finished=true
 
 func _cancel_solo_entry()->void:
 	_entry_car=null;_entry_seat=-1;_entry_elapsed=0.;_entry_finished=false
@@ -996,6 +1004,8 @@ func _tick_solo_entry(delta:float)->void:
 		return
 	if not actor.avatar.action_name.is_empty():
 		_cancel_solo_entry();return
+	if not is_finite(_entry_contact_gap) or _entry_contact_gap>ENTRY_CONTACT_TOLERANCE:
+		_cancel_solo_entry();_message("Ба дастаи дар наздиктар шавед.");return
 	var car:=_entry_car
 	var seat:=_entry_seat
 	_cancel_solo_entry()

@@ -70,6 +70,16 @@ func run()->void:
 	ck(fleet.cars.size()==1 and fleet.cars[0]==delivered,"second phone tap cannot duplicate world car")
 	session.handset.pocket();await ticks(18)
 	var door:Vector3=fleet.door_position(delivered,0)
+	# Old foot-distance gate allowed reaching through thin air. The skin
+	# must now reach the actual handle before an ordinary context boards.
+	var away:Vector3=-delivered.global_basis.x.normalized()
+	var distant:Vector3=door+away*.65
+	actor.global_position=Vector3(distant.x,session.world.visit_floor_at(distant.x,distant.z)+.07,distant.z)
+	actor.last_safe_position=actor.global_position;actor.reset_motion();await ticks(12)
+	fleet._update_near(false)
+	if ck(fleet.selected==delivered and fleet.selected_seat==0,"far handle remains in the original exterior interaction envelope"):
+		session.visit_controls._activate(&"context");await ticks(65)
+		ck(not fleet.aboard and fleet._entry_contact_gap>fleet.ENTRY_CONTACT_TOLERANCE,"out-of-reach animation cannot teleport player to car")
 	actor.global_position=Vector3(door.x,session.world.visit_floor_at(door.x,door.z)+.07,door.z)
 	actor.last_safe_position=actor.global_position;actor.reset_motion();await ticks(12)
 	fleet._update_near(false)
@@ -86,6 +96,8 @@ func run()->void:
 	if not ck(fleet.selected==delivered and fleet.selected_seat==0,"driver handle remains reachable after interruption"):stop();return
 	session.visit_controls._activate(&"context")
 	await ticks(65)
+	print("CODE38_ENTRY_HAND_GAP ",fleet._entry_contact_gap)
+	ck(fleet._entry_contact_gap<=fleet.ENTRY_CONTACT_TOLERANCE,"normal actual hand reach passes measured tolerance")
 	if ck(fleet.is_driver() and fleet.current==delivered,"ordered car boards through ordinary context and real cabin socket"):
 		ck(delivered.driver_range==0,"ordered driver starts in Park")
 		var driving_camera:Camera3D=session.viewport.get_camera_3d()

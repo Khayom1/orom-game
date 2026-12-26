@@ -61,7 +61,7 @@ func _queues(s:CanvasLayer)->Dictionary:
 		var taxi:=region.get_node_or_null("SchoolMarketTaxis")
 		# Only wait for initialized logical ranks, never for blocked
 		# collision bodies. The bounded grace cannot strand startup.
-		if traffic==0 and is_instance_valid(taxi) and not taxi.ranks_ready and taxi_ready_checks<TAXI_READY_CHECK_LIMIT:
+		if traffic==0 and is_instance_valid(taxi) and taxi.service_window(float(region.clock.START)+region.clock.elapsed) and not taxi.ranks_ready and taxi_ready_checks<TAXI_READY_CHECK_LIMIT:
 			taxi_ready_checks+=1;traffic+=1
 	if is_instance_valid(people):
 		rigs=int(people.stamp<0)

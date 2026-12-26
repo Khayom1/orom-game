@@ -232,7 +232,8 @@ func run():
  var initial_time:=now
  var recent:=0.;var dispatch_by_side:Dictionary={"home":0,"panj":0}
  var rolls:=0;var samples:=0;var max_station_jump:=0.
- for n in 2500:
+ # The active-day flow metric excludes the explicitly closed night shift.
+ for n in range(maxi(1,ceili((1150.-initial_time)/.5))):
   var prev:Dictionary={}
   for u:Dictionary in svc.units:prev[u.n]=[u.phase,u.s]
   svc._update(.5,now,actor.global_position,n%2==0);now+=.5
@@ -274,6 +275,16 @@ func run():
   for key:String in ["home","panj"]:
    var result:Dictionary=native.get(key,{})
    check(result.get("mounted",false) and result.get("delta_m",0.)>4. and result.get("same_body",false) and result.get("peak_step_m",99.)<.25,"actual native collision-body departure and bounded wheel movement "+key)
+ # Close via the same controller only after real evening errands return.
+ # Do not discard assigned riders to make the assertion pass.
+ place(Vector3(far.x,world.visit_floor_at(far.x,far.z)+.08,far.z));await ticks(5)
+ for i in 880:
+  if not svc.ranks_ready:break
+  svc._update(.5,now,actor.global_position,i%2==0);now+=.5
+ check(not svc.ranks_ready and svc.units.is_empty() and svc.owned_claims.is_empty() and svc.offboard.is_empty() and svc.assigned.is_empty(),"actual evening return journeys finish before offscreen shift closes")
+ var dawn:float=(floorf(now/1440.)+1.)*1440.+340. if fposmod(now,1440.)>=340. else floorf(now/1440.)*1440.+340.
+ svc._open(dawn)
+ check(svc.ranks_ready and svc.units.size()==10,"actual ten taxi identities return at next dawn")
  svc.set_physics_process(true)
  game.return_to_menu();await ticks(8)
  print("TAXI_NATIVE_FINAL ",checks-failures,"/",checks)

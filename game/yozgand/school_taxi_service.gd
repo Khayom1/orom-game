@@ -37,6 +37,9 @@ const MAX_DWELL:=22.0
 const LOADED_HEADWAY:=32.0
 const RANK_CLEAR_M:=8.5
 const MAX_WAIT_DOOR:=6.0
+const SHIFT_START:=340.
+const SHIFT_END:=1150.
+const OFF_DUTY_CLEARANCE:=250.
 # Existing residents from both villages; only genuine, mapped addresses.
 # No fake worker or phantom passenger gets created when demand is low.
 # The daily household calendar supplies optional market journeys. A
@@ -70,6 +73,12 @@ func _scheduled_ids(now:float,outbound:bool,shopping_only:bool=false)->Array[Str
 	result.sort_custom(func(a:String,b:String)->bool:
 		return deadlines[a]<deadlines[b] or deadlines[a]==deadlines[b] and a<b)
 	return result
+# No new service is reconstructed outside the same calendar window used
+# to book ordinary passengers. An existing late ride is allowed to finish.
+static func service_window(now:float)->bool:
+	var minute:=fposmod(now,1440.)
+	return minute>=SHIFT_START and minute<=SHIFT_END
+
 func setup(owner:Node)->void:reg=owner
 func _physics_process(dt:float)->void:
 	if not reg or not reg.route.ready or not reg.visit.active() or reg.visit._app_paused or not reg.visit._app_focused or reg.visit.visit_controls.menu_open:return
@@ -78,15 +87,38 @@ func _physics_process(dt:float)->void:
 	var now:float=float(reg.clock.START)+reg.clock.elapsed
 	if tracks.size()<2:
 		var tr:=Track.new();tr.build(reg,tracks.size());tracks.append(tr);return
-	if not ranks_ready:_open(now)
+	if not ranks_ready:
+		if not service_window(now):return
+		_open(now)
 	var eye:Vector3=d.player.global_position
 	poll-=dt;var scan:=poll<=0.
 	if scan:poll=.22
 	_update(dt,now,eye,scan)
 func _update(dt:float,now:float,eye:Vector3,scan:bool)->void:
+	if not ranks_ready:return
+	if scan and not service_window(now) and _try_close_shift(eye):return
 	if scan:_demand(now);_exchange(now)
 	_walks(dt,now,eye,scan)
 	for u:Dictionary in units:_run(u,dt,now,eye,scan)
+# Park the service logically only after its last customer reaches the
+# destination and all bodies are outside the player's streaming envelope.
+# No depot geometry or visible disappearance is implied. If a customer,
+# driver-car interaction, or observed cab remains, keep the existing
+# transport operation intact until the safe closure condition is met.
+func _try_close_shift(eye:Vector3)->bool:
+	if not offboard.is_empty() or not assigned.is_empty():return false
+	for u:Dictionary in units:
+		if not u.riders.is_empty() or _player_slot(u)>=0:return false
+		if eye.distance_to(u.track.point(u.s))<=OFF_DUTY_CLEARANCE:return false
+		if u.car and is_instance_valid(u.car.body):
+			if eye.distance_to(u.car.body.global_position)<=OFF_DUTY_CLEARANCE or reg._visible(u.car.body.global_position):return false
+			if bool(u.car.body.get_meta("player_taxi_boarding",false)):return false
+	for u:Dictionary in units:
+		if u.car:u.car.release()
+		_cease(Book.DRIVERS[u.n])
+	units.clear();reservations.clear();ranks_ready=false
+	return true
+
 func _ensure_lease(id:String)->bool:
 	if d.taxi_claims.has(id):return owned_claims.has(id)
 	if is_instance_valid(d.room_for(id)) or d.passage.trip.has(id):return false
@@ -234,13 +266,12 @@ func _new(id:String,track:RefCounted,home:bool,bay:int,slot:int)->Variant:
 func _go_rank(r:RefCounted,home:bool,bay:int,now:float)->void:
 	offboard.append({"r":r,"state":"to_rank","home":home,"bay":bay,"due":now})
 func _open(now:float)->void:
+	if not service_window(now):return
 	# A saved world opens mid-service: these are six trips already in
 	# progress, not six cars teleporting away from the newly watched rank.
 	var fractions:=[.82,.51,.22,.82,.51,.22]
-	var minute:=fposmod(now,1440.)
-	var service_open:=minute>=340. and minute<=1150.
-	var startup_out:=_scheduled_ids(now,true) if service_open else []
-	var startup_back:=_scheduled_ids(now,false) if service_open else []
+	var startup_out:=_scheduled_ids(now,true)
+	var startup_back:=_scheduled_ids(now,false)
 	for i in 10:
 		var bay:=i%2;var t:RefCounted=tracks[bay];var phase:="stand";var s:=0.
 		if i in [2,3]:phase="panj_stand";s=t.market
@@ -248,8 +279,8 @@ func _open(now:float)->void:
 			phase="outbound" if i<7 else "inbound"
 			s=t.service_station(i<7,fractions[i-4])
 		var u:Dictionary={"n":i,"bay":bay,"track":t,"s":s,"phase":phase,"car":null,"riders":[],"board_at":now,"stand_since":now,"cycles":0,"player_arrival_hold":false}
-		units.append(u);_ensure_lease(Book.DRIVERS[i])
-		if i>=4 and service_open:
+		units.append(u);var has_driver:=_ensure_lease(Book.DRIVERS[i])
+		if i>=4 and has_driver:
 			var ready:Array=startup_out if phase=="outbound" else startup_back
 			while not ready.is_empty():
 				var id:String=ready.pop_front()
@@ -308,7 +339,7 @@ func _demand(now:float)->void:
 					pending_manifest[bay].erase(id)
 	# Additional errands follow the existing family calendar, never a
 	# rotating pool of unrelated people. Cache one calculation per game minute.
-	if minute<340. or minute>1150.:return
+	if not service_window(now):return
 	var stamp:=floori(now)
 	if shopper_minute!=stamp:
 		shopper_minute=stamp;due_shoppers=_scheduled_ids(now,true,true)
@@ -426,6 +457,7 @@ func _depart(u:Dictionary,now:float)->void:
 	if u.car:u.car.s=u.s;u.car.hold_time=0.;u.car.speed=0.
 	u.phase="outbound" if home else "inbound";dispatches+=1;_label(u)
 func _departure_ready(u:Dictionary,now:float,needed:bool)->bool:
+	if not owned_claims.has(Book.DRIVERS[u.n]):return false
 	# A player who has just arrived cannot be swept away on a new trip
 	# while the exit controller is waiting for a safe curb.
 	if u.player_arrival_hold:
@@ -497,6 +529,8 @@ func _dock(u:Dictionary,home:bool,now:float)->void:
 	if u.car:u.car.s=u.s
 	_label(u);arrivals+=1
 func _run(u:Dictionary,dt:float,now:float,eye:Vector3,scan:bool)->void:
+	if not owned_claims.has(Book.DRIVERS[u.n]):
+		if not scan or not _ensure_lease(Book.DRIVERS[u.n]):return
 	if scan:
 		_car(u,eye)
 		if u.car:
@@ -533,7 +567,8 @@ func _run(u:Dictionary,dt:float,now:float,eye:Vector3,scan:bool)->void:
 func snapshot()->Dictionary:
 	var out:Dictionary={"stand":0,"panj_stand":0,"outbound":0,"inbound":0,"live":0,"drivers":{},"seated":{},"occupied_transit":0}
 	for u in units:
-		out[u.phase]+=1;out.drivers[Book.DRIVERS[u.n]]=true
+		out[u.phase]+=1
+		if owned_claims.has(Book.DRIVERS[u.n]):out.drivers[Book.DRIVERS[u.n]]=true
 		if u.car:out.live+=1
 		if u.phase in ["outbound","inbound"] and not u.riders.is_empty():out.occupied_transit+=1
 		for r in u.riders:out.seated[r.id]=u.n

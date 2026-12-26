@@ -54,6 +54,7 @@ var _gaze_target: Vector3
 var _has_gaze: bool = false
 var _interaction_target: Vector3
 var _has_interaction_target: bool = false
+var _face_vehicle_handle: bool = false
 var _idle_age: float = 0.0
 var _idle_change: float = 6.4
 var _idle_index: int = 0
@@ -477,9 +478,10 @@ func clear_gaze_target() -> void:
 	_has_gaze = false
 
 
-func set_interaction_target(world_position: Vector3) -> void:
+func set_interaction_target(world_position: Vector3, face_vehicle_handle:=false) -> void:
 	_interaction_target = world_position
 	_has_interaction_target = true
+	_face_vehicle_handle = face_vehicle_handle
 
 
 func cancel_door_reach() -> void:
@@ -491,6 +493,7 @@ func cancel_door_reach() -> void:
 	action_progress = 0.0
 	_event_sent = false
 	_has_interaction_target = false
+	_face_vehicle_handle = false
 
 
 func play_action(action: String) -> void:
@@ -786,6 +789,7 @@ func set_instant_vehicle_pose(seated: bool, hold_pose := false) -> void:
 	action_progress = 0.0
 	_event_sent = false
 	_has_interaction_target = false
+	_face_vehicle_handle = false
 	_drive_weight = 0.0
 	_drive_desired = 0.0
 	if not ready_for_animation:
@@ -851,7 +855,12 @@ func update_motion(delta: float, velocity: Vector3, sitting: bool, in_water: boo
 			if _pivot_active or not _turn_corrections.is_empty():_release_pivot()
 		else:_turn_skin(delta,yaw+PI,allow_pivot and delta<=.044)
 	else:
-		_turn_skin(delta,yaw+PI,allow_pivot and delta<=.044)
+		var desired_yaw:=yaw+PI
+		if _face_vehicle_handle and _has_interaction_target and action_name=="door":
+			var handle_direction:=_interaction_target-global_position
+			if Vector2(handle_direction.x,handle_direction.z).length_squared()>.001:
+				desired_yaw=atan2(handle_direction.x,handle_direction.z)
+		_turn_skin(delta,desired_yaw,allow_pivot and delta<=.044)
 	if market_overlay or not _market_plants.is_empty():
 		_market_turn_step(delta,market_turn,market_eligible and delta<=.045 and Vector2(velocity.x,velocity.z).length()<.12)
 	# The player's handset uses this already evaluated body heading and updates
@@ -901,6 +910,7 @@ func update_motion(delta: float, velocity: Vector3, sitting: bool, in_water: boo
 			finished_action = action_name
 			action_name = ""
 			_has_interaction_target = false
+			_face_vehicle_handle = false
 	if action_name == "" or action_name in ["pickup", "throw", "place", "touch"]:
 		if sitting:
 			_play("sit_chair_idle", 0.32)
@@ -1075,7 +1085,14 @@ func _apply_additive(rig: Skeleton3D, bones: Dictionary, delta: float,
 			_pose_hand_basis(rig,bones,"R",mount.basis,1.0)
 			_grip_fingers(rig,bones,"R",.72,1.0)
 	elif action_name == "door" and _has_interaction_target:
-		_reach_right_hand(rig, bones, _interaction_target, sin(PI*action_progress))
+		var reach:float=sin(PI*action_progress)
+		# Vehicle latches can sit well below the standing shoulder. Reuse the
+		# planted-leg reach solve at a restrained depth instead of stretching
+		# the arms or moving the player's physics body.
+		if _face_vehicle_handle and not sitting:
+			var depth:=clampf(.35+(.76-(_interaction_target.y-global_position.y))*1.65,.18,.60)
+			_crouch_for_reach(rig,bones,depth*reach)
+		_reach_right_hand(rig, bones, _interaction_target, reach)
 	elif action_name in ["pickup", "place"]:
 		_stone_action_pose(rig,bones,sitting or _swim_weight>.1)
 	elif action_name == "touch":
