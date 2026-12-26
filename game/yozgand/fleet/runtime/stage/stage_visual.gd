@@ -550,6 +550,13 @@ func _populate_bmw(parts:Dictionary, target:Array)->bool:
 	shape.add_child(cluster)
 	parts["bmw_cluster"]=cluster
 	parts["bmw_body"]=shape
+	# Source glTF carries the original, separately indexed steering geometry.
+	# Importer rebuilds its own LODs and shadow mesh, without duplicating
+	# the original vertex buffers or moving the stationary dashboard.
+	var steering:=shape.find_child("BMW_OriginalSteeringPivot",true,false) as Node3D
+	if steering!=null:
+		steering.set_meta("axis",Vector3(.00013,.392586,.919715).normalized())
+		parts["source_steering"]=steering
 	var cabin:=preload("res://game/yozgand/bmw_cabin.gd").new()
 	cabin.setup(shape,parent.get_parent() as RigidBody3D)
 	parts["cabin_courtesy"]=cabin
@@ -652,6 +659,8 @@ func _populate(parts: Dictionary, is_far: bool) -> bool:
 	if model==NEXIA.MODEL or RURAL.PROFILES.has(model):
 		var mounted:bool=NEXIA.populate(parts,target,is_far) if model==NEXIA.MODEL else RURAL.populate(parts,target,is_far)
 		if mounted:
+			if not is_far and model=="vaz_2107":
+				if not SourceSteering.attach_vaz(target[0],parts):push_warning("Authored VAZ steering unavailable")
 			if not is_far and SourceSteering.SPECS.has(model):
 				var path:String=NEXIA.NEAR_PATH if model==NEXIA.MODEL else RURAL.asset(model,false)
 				var source_sha:String=String(_steering_cache.get(model,{}).get("sha",""))

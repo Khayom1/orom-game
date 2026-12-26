@@ -70,7 +70,7 @@
   "textures": 14,
   "source": "BMW M5 CS (F90), fvrenbld, owner supplied archive, CC Attribution; https://sketchfab.com/3d-models/bmw-m5-cs-f90-8f74fb3420e24213aaeea33dc99450a3",
   "badge": "https://commons.wikimedia.org/wiki/File:BMW.svg",
-  "adaptations": "PBR deep-green clearcoat paint, tiled microflake/carbon/rubber/tread normals, transparent restored original laserlight optics, gold bronze, preserved roundels and TAJIKISTAN plates. No flag or cinematic lights in normal gameplay model. Geometry not decimated.",
+  "adaptations": "PBR deep-green clearcoat paint, tiled microflake/carbon/rubber/tread normals, transparent restored original laserlight optics, gold bronze, preserved roundels and TAJIKISTAN plates. No flag or cinematic lights in normal gameplay model. Geometry not decimated. Original steering assembly separated from the stationary dashboard; vertex buffers remain byte-identical, 7337 original triangles, compact re-indexed wheel.",
   "source_glb_sha256": "6d673122a8d3c9a1e1c5c4f801023e8d9981daa4cc39c025d8dc943644e799fb",
   "source_glb_size_bytes": 19363324,
   "byte_identical_buffer_views": 314,
@@ -92,8 +92,22 @@
     },
     {
       "name": "BMW-M5-CS.gltf",
-      "bytes": 72750,
-      "sha256": "2dc2741d1b82d902d6c35470ce9d00e56cd93722bf69587b00f63b44cb9cb1e3"
+      "bytes": 76713,
+      "sha256": "0fd7b3496fb71cd64cc743f9270098c4f4b019955ca901f4b361b28df7dca7df"
+    },
+    {
+      "name": "BMW-M5-CS-steering-indices.bin",
+      "bytes": 44024,
+      "sha256": "df58fa869d8f3a2fb9697bed46c643302eaa8f54ea2503b9ddcc0836b2a1fbc9"
     }
-  ]
+  ],
+  "steering": {
+    "pivot": "BMW_OriginalSteeringPivot",
+    "axis": [
+      0.00013,
+      0.392586,
+      0.919715
+    ],
+    "triangles": 7337
+  }
 }

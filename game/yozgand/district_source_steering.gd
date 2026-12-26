@@ -112,6 +112,29 @@ static func prepare(root:Node3D,model:String,cache:Dictionary,verified_sha:Strin
  pivot.add_child(art);art.owner=root
  return true
 
+# The supplied VAZ shell has no wheel at the validated driver grip.
+# A new compact, original VAZ-style assembly is registered at the measured
+# grip datum. Its geometry is independent of the immutable static shell.
+const VAZ_ART:="res://assets/traffic_fleet/vaz_2107_steering.glb"
+static func attach_vaz(root:Node3D,parts:Dictionary)->bool:
+ var packed:=load(VAZ_ART) as PackedScene
+ if packed==null:return false
+ var visual:=packed.instantiate() as Node3D
+ if visual==null:return false
+ var pivot:=Node3D.new()
+ pivot.name=NAME
+ var rural=preload("res://game/yozgand/district_rural_player.gd")
+ pivot.position=Vector3(-.349,.875,-.356+float(rural.PROFILES["vaz_2107"].mid_z))
+ var axis:=Vector3(0.,sin(.35),cos(.35))
+ pivot.set_meta("axis",axis)
+ root.add_child(pivot)
+ visual.name="AuthoredVAZSteeringAssembly";visual.basis=Basis(Vector3.RIGHT,-.35)
+ pivot.add_child(visual)
+ for m:MeshInstance3D in visual.find_children("*","MeshInstance3D",true,false):
+  m.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+ parts["source_steering"]=pivot
+ return true
+
 static func bind(parts:Dictionary,root:Node3D)->void:
  var pivot:=root.find_child(String(NAME),true,false) as Node3D
  if pivot!=null:parts["source_steering"]=pivot

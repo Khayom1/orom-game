@@ -103,19 +103,20 @@ func _lens(z:float,y:float)->MeshInstance3D:
 
 func _finish_materials(shape:Node3D)->void:
 	# Restrict changes to cockpit material slots. Original maps, normals, trim, exterior optics and paint stay intact.
-	var shell:=shape.find_child("BMW_Chassis",true,false) as MeshInstance3D
-	if shell==null or shell.mesh==null:return
-	shell.layers |= CABIN_LIGHT_LAYER
-	for i in shell.mesh.get_surface_count():
-		var old:=shell.get_active_material(i) as StandardMaterial3D
-		if old==null:continue
-		var material_name:=old.resource_name
-		if not material_name.begins_with("Cabin"):continue
-		if not ("Padded dashboard" in material_name or "Black chrome" in material_name):continue
-		var finish:=old.duplicate() as StandardMaterial3D
-		finish.albedo_color=old.albedo_color.lightened(.065 if "Padded dashboard" in material_name else .085)
-		finish.roughness=clampf(old.roughness+.06,0,1)
-		shell.set_surface_override_material(i,finish)
+	for key:String in ["BMW_Chassis","BMW_OriginalSteeringAssembly"]:
+		var shell:=shape.find_child(key,true,false) as MeshInstance3D
+		if shell==null or shell.mesh==null:continue
+		shell.layers |= CABIN_LIGHT_LAYER
+		for i in shell.mesh.get_surface_count():
+			var old:=shell.get_active_material(i) as StandardMaterial3D
+			if old==null:continue
+			var material_name:=old.resource_name
+			if not material_name.begins_with("Cabin"):continue
+			if not ("Padded dashboard" in material_name or "Black chrome" in material_name):continue
+			var finish:=old.duplicate() as StandardMaterial3D
+			finish.albedo_color=old.albedo_color.lightened(.065 if "Padded dashboard" in material_name else .085)
+			finish.roughness=clampf(old.roughness+.06,0,1)
+			shell.set_surface_override_material(i,finish)
 
 func door_passage(onboard:bool,phone_controller:Node)->void:
 	occupied=onboard

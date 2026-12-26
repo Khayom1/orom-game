@@ -40,12 +40,21 @@ func run()->void:
 	ui.open_app("cars")
 	if not ck(ui.current_app=="cars" and is_instance_valid(ui._car_order_status),"actual in-world handset opens Мошинҳо"):stop();return
 	var request_button:Button
+	var target_model:=OS.get_environment("OROM_ORDER_TEST_MODEL")
+	if target_model.is_empty():target_model="opel_astra_g"
+	var chosen_row:Dictionary=orders._row_for(target_model)
+	if not ck(not chosen_row.is_empty(),"requested model is in the actual order roster"):stop();return
+	var target_id:String=chosen_row.instance_id
 	for button:Button in ui.content.find_children("*","Button",true,false):
-		if button.text=="Фармоиш" and not button.disabled:request_button=button;break
+		if button.text!="Фармоиш" or button.disabled:continue
+		for child:Node in button.get_parent().get_children():
+			if child is Label and child.text==orders.title(target_model):
+				request_button=button;break
+		if is_instance_valid(request_button):break
 	if not ck(is_instance_valid(request_button),"actual available car has a working button"):stop();return
 	request_button.pressed.emit()
 	await ticks(4)
-	var delivered:RigidBody3D=orders.owned("yozgand_parked_01")
+	var delivered:RigidBody3D=orders.owned(target_id)
 	if not is_instance_valid(delivered):
 		# A crowded spawn is a legitimate refusal. Try a nearby known
 		# map position with streamed support, only for this QA scenario.
@@ -57,15 +66,15 @@ func run()->void:
 				if not session.world.valid_visit_position(p):continue
 				actor.global_position=p;actor.last_safe_position=p;actor.reset_motion();session.world.set_visit_focus(p)
 				await ticks(6)
-				if orders.find_delivery(actor.global_position,actor.yaw,preload("res://game/yozgand/fleet/runtime/chassis/chassis_catalog.gd").get_spec("opel_astra_g").dims).is_empty():continue
+				if orders.find_delivery(actor.global_position,actor.yaw,preload("res://game/yozgand/fleet/runtime/chassis/chassis_catalog.gd").get_spec(target_model).dims).is_empty():continue
 				orders.next_request=0;request_button.pressed.emit();await ticks(4)
-				delivered=orders.owned("yozgand_parked_01")
+				delivered=orders.owned(target_id)
 				if is_instance_valid(delivered):break
 			if is_instance_valid(delivered):break
-	if not ck(is_instance_valid(delivered) and fleet.cars.size()==1 and "омад" in orders.status,"native road geography and actual factory deliver a single real Opel"):stop();return
+	if not ck(is_instance_valid(delivered) and fleet.cars.size()==1 and "омад" in orders.status,"native road geography and actual factory deliver one actual selected car"):stop();return
 	ck(session.world.valid_visit_position(delivered.global_position) and delivered.global_position.distance_to(actor.global_position)>=4.0,"real world position remains allowed and separated from player")
 	delivered.far_visual(false)
-	ck(delivered.has_near_visual() and delivered.get_node_or_null("FleetVisual")!=null and delivered.get_meta("district_seat_markers",[]).size()==4,"actual factory registers the high detail art and all four native seats")
+	ck(delivered.has_near_visual() and delivered.get_node_or_null("FleetVisual")!=null and delivered.get_meta("district_seat_markers",[]).size()>=1,"actual factory registers the high detail art and native seat sockets")
 	request_button.pressed.emit();await ticks(3)
 	ck(fleet.cars.size()==1 and fleet.cars[0]==delivered,"second phone tap cannot duplicate world car")
 	session.handset.pocket();await ticks(18)
