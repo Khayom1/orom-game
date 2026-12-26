@@ -84,6 +84,13 @@ func run()->void:
 	ck(orders.enabled() and fleet.cars.is_empty(),"Solo begins without a private parking car")
 	ck(orders.rows().size()>=3 and not orders.available(orders._row_for("bmw_m5_cs")),"unavailable imported model never claimed executable")
 	ck(not orders.validate(Vector3(8,0,0),0.,dims).is_empty(),"flat dry free footprint accepted")
+	var driver_slot:=orders.validate(Vector3(8,0,0),0.,dims)
+	var passenger_slot:=orders.validate(Vector3(-8,0,0),0.,dims)
+	ck(orders._walkup(Vector3.ZERO,driver_slot,dims,null) and not orders._walkup(Vector3.ZERO,passenger_slot,dims,null),"only direct route outside future driver-side shell is eligible")
+	var foot_barrier:=box(world,Vector3(.3,1.5,12),Vector3(3,.75,0),16);await frames(2)
+	ck(not orders._walkup(Vector3.ZERO,driver_slot,dims,null),"physical pedestrian obstruction blocks otherwise-empty delivery")
+	foot_barrier.queue_free();await frames(3)
+
 	var barrier:=box(world,Vector3(4,2,5),Vector3(8,1,0),16);await frames(2)
 	ck(orders.validate(Vector3(8,0,0),0.,dims).is_empty(),"occupied footprint rejected")
 	barrier.queue_free();await frames(3)

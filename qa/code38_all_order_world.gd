@@ -52,7 +52,7 @@ func run()->void:
 					if not session.world.valid_visit_position(p):continue
 					actor.global_position=p;actor.last_safe_position=p;actor.reset_motion();session.world.set_visit_focus(p)
 					await ticks(6)
-					if orders.find_delivery(actor.global_position,actor.yaw,dims).is_empty():continue
+					if orders.find_delivery(actor.global_position,actor.yaw,dims,null,model).is_empty():continue
 					orders.next_request=0;button.pressed.emit();await ticks(4)
 					car=orders.owned(row.instance_id)
 					if is_instance_valid(car):break

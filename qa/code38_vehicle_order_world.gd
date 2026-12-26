@@ -88,6 +88,16 @@ func run()->void:
 	await ticks(65)
 	if ck(fleet.is_driver() and fleet.current==delivered,"ordered car boards through ordinary context and real cabin socket"):
 		ck(delivered.driver_range==0,"ordered driver starts in Park")
+		var driving_camera:Camera3D=session.viewport.get_camera_3d()
+		var hud:Control=session.visit_controls
+		hud._activate(&"phone");await ticks(65)
+		var seated_phone:Node3D=session.handset.phone
+		ck(is_instance_valid(seated_phone) and seated_phone.is_open and seated_phone.model.visible and session.viewport.get_camera_3d()==driving_camera and not hud.phone_focus,"driver draws actual handset without camera takeover")
+		hud._activate(&"camera");await ticks(18)
+		ck(is_instance_valid(seated_phone) and hud.phone_focus and session.viewport.get_camera_3d()==seated_phone.focus_camera,"explicit camera control opens phone view")
+		hud._activate(&"phone");await ticks(55)
+		ck(not hud.phone_focus and session.viewport.get_camera_3d()==driving_camera and fleet.is_driver(),"pocketing handset restores actual driver viewpoint")
+
 		session.visit_controls._activate(&"reverse")
 		session.visit_controls._activate(&"range_d")
 		ck(delivered.driver_range==1 and session.visit_controls.selected_range==1,"actual HUD range selector engages Drive")

@@ -96,17 +96,22 @@ func _action_at(at: Vector2) -> StringName:
 	if not hud_visible:
 		return &""
 	var centers := action_centers()
+	var nearest:=INF
+	var hit:StringName=&""
+	# Touch targets are deliberately generous. If they overlap, resolve by
+	# proximity rather than dictionary order; a tap nearer the phone must
+	# not switch the camera merely because its entry was listed first.
 	for name: StringName in centers:
-		if not hud_visible and name != &"settings":
-			continue
 		if name == &"context" and context_action.is_empty():
 			continue
 		if name == &"secondary" and not secondary_visible:
 			continue
 		var radius: float = (38.0 if name in [&"settings", &"camera", &"phone"] else 45.0) * control_scale()
-		if at.distance_to(centers[name]) <= radius:
-			return name
-	return &""
+		var distance:=at.distance_squared_to(centers[name])
+		if distance<=radius*radius and distance<nearest:
+			nearest=distance
+			hit=name
+	return hit
 
 func _in_move_region(at: Vector2) -> bool:
 	var s := viewport_size()

@@ -34,7 +34,7 @@ Porsche is the already licensed CC0 derivative in `docs/PANJ_PORSCHE_GT3_RS.md`.
   remains instantaneous; no invisible door or clipping fix is claimed. No
   claim of photorealistic cabin animation or new passenger
   behavior. Solo-only orders; the existing LAN ownership protocol is unchanged.
-- Existing safe placement, cooldown, distinct IDs and no-respawn-on-spam remain.
+- Delivery now verifies the actual driver-side approach, outside the future car hull, with sampled support, water clearance and a swept walking capsule. It refuses unreachable delivery pads instead of putting the car behind an obstacle. Cooldown, distinct IDs and no-respawn-on-spam remain.
   Checkpoint cap 16 and 96 KiB permit all eleven ordered identities plus bounded
   state. Archives are content-addressed and retain prior snapshots.
 - Menu retains integration's production Continue / confirmed New Game for Panj
@@ -54,15 +54,17 @@ Porsche is the already licensed CC0 derivative in `docs/PANJ_PORSCHE_GT3_RS.md`.
 | Porsche native physics | 65/65, actual near/far assets, forward/reverse/brake |
 | Nexia native physics | 33/33, actual native assets, calibrated forward/reverse/brake |
 | Six additional rural/utility families | 198/198, actual native assets and solver |
-| All-order full-world headless fixture | 49/49, 11 actual handset rows create distinct physical cars safely |
+| All-order full-world headless fixture | 49/49 after driver-path fix, 11 actual handset rows create distinct physical cars safely |
 | Solo checkpoint / new-game archives | 25/25, plus 2/2 fresh-process reads |
-| Order safety | 21/21 fixture cases, native solver plus real delivery policy |
+| Order safety | 23/23 fixture cases, including future-hull and pedestrian-obstruction rejection |
 | Fixed afternoon controller | 12/12, actual state/grade and split blending, not optical comparison |
 | Mounted world fixed afternoon | 18/18, actual world phase/focus restoration |
-| Mounted world phone-to-driver round trip | 18/18, actual Opel order, on-foot skeletal reach, interruption, fresh reach, HUD range selection, driving (4.34 m/s), braking and safe exit |
+| Mounted world phone-to-driver round trip | 21/21, actual Opel order, skeletal reach, interruption, seated phone/camera/pocket, real HUD range selection, driving (4.66 m/s), braking and safe exit |
+| Original three native vehicle families | 33/33, original Astra, Corolla and BMW actual detailed art, genuine solver propulsion, steering, brake and reverse |
+| HUD layout | 60/60, 720×480, 1280×720 and 2340×1080 control geometry and nearest-touch resolver; not a physical phone test |
+| Original Opel source door sweep | 286/286 Blender BVH geometry checks against wheels and other doors; not an integrated animated body or optical gameplay approval |
 
-The actual motion capture dry run observed idle, ordinary walk/run, a 0.95 m ground-to-ground jump and the punch overlay. It did not reach the driver door, so it failed closed and no complete optical or entry/exit animation proof is claimed. Full-world all-order test used QA-only position changes between delivery trials.
-The mounted driver test used a QA-only relocation to the actual door standing point, then exercised the ordinary context button, interrupted and repeated the actual gesture, selected Drive in the real HUD and drove and exited. It does not prove natural pedestrian pathfinding to the door or a continuous body/door animation. Individual native driving fixtures used a flat collision test strip.
+Actual dry-motion Panj QA ran 420 frames using ordinary walking/running, a 0.950 m ground-to-ground jump, gesture, actual handset, a safe refused order, then ordinary walking to a different location, a fulfilled order six metres away, ordinary walking to its driver door, and the real entry and exit buttons. No QA relocation was used in that run. The strict natural-motion gate **rejects** the result: pelvis jumps 1.842 m on entry and 1.185 m on exit in one frame (threshold 0.35 m/frame). This is a failure of the animation gate despite a completed interaction route, not quality acceptance. No true optical capture was available in the headless environment. The separate mounted driver test does use a QA relocation to the actual door standing point; it proves controls and physics rather than natural approach or continuous animation. Individual driving fixtures used a flat collision test strip.
 Android, real-time physical device FPS, optical render-quality certification,
 new driving passenger identities in LAN, complete body-door articulation and
 all movement animation reviews are not claimed by this checkpoint.

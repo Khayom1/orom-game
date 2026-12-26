@@ -111,7 +111,7 @@ func tick()->void:
 	var dims:Vector3=Catalog.get_stage_spec(row.model_key).dims
 	var foot:Vector3=fleet.actor.global_position
 	var yaw:float=fleet.actor.yaw
-	var chosen:=find_delivery(foot,yaw,dims,car)
+	var chosen:=find_delivery(foot,yaw,dims,car,row.model_key)
 	if chosen.is_empty():
 		status="Ҷойи бехатар нест. Ба майдони холӣ равед.";return
 	var delivered:=_materialize(row,chosen,car)
@@ -120,7 +120,7 @@ func tick()->void:
 	var distance:=roundi(foot.distance_to(delivered.global_position))
 	status="%s омад · %d м"%[title(row.model_key),distance]
 
-func find_delivery(foot:Vector3,yaw:float,dims:Vector3,existing:RigidBody3D=null)->Dictionary:
+func find_delivery(foot:Vector3,yaw:float,dims:Vector3,existing:RigidBody3D=null,model:="opel_astra_g")->Dictionary:
 	if not foot.is_finite() or not is_finite(yaw):return {}
 	for ring:float in RINGS:
 		# Look beside and behind first, away from the direction of walking.
@@ -128,25 +128,61 @@ func find_delivery(foot:Vector3,yaw:float,dims:Vector3,existing:RigidBody3D=null
 			var heading:=Basis(Vector3.UP,yaw+deg_to_rad(angle)).z
 			var p:=foot+heading*ring
 			var result:=validate(p,yaw,dims,existing,true)
-			if not result.is_empty() and _walkup(foot,result,dims,existing):return result
+			if not result.is_empty() and _walkup(foot,result,dims,existing,model):return result
 	return {}
 
-func _walkup(foot:Vector3,slot:Dictionary,dims:Vector3,existing:RigidBody3D)->bool:
+func _driver_handle_z(model:String)->float:
+	match model:
+		"opel_astra_g":return .061
+		"toyota_corolla_s_2012":return -.009
+		"bmw_m5_cs":return float(BMW.HANDLE_Z[0])
+		"daewoo_nexia":return NEXIA.HANDLE.z
+		"porsche_911_gt3_rs":
+			var script:=load(PORSCHE_PATH) as Script
+			if script:return float(script.get_script_constant_map().HANDLE.z)
+	if RURAL.PROFILES.has(model):return float(RURAL.PROFILES[model].handle.z)
+	return 0.
+
+func _walkup(foot:Vector3,slot:Dictionary,dims:Vector3,existing:RigidBody3D,model:="opel_astra_g")->bool:
 	var origin:Vector3=slot.anchor
 	var basis:Basis=slot.basis
+	# A free passenger side is not an accessible driver door. The original
+	# test ignored the not-yet-spawned shell; its proposed walk could cross
+	# the future vehicle. Keep the entire approach outside its driver side.
+	var local_start:Vector3=basis.inverse()*(foot-origin)
+	if local_start.x>-(dims.x*.5+.32):return false
+	var p:Vector3=origin+basis*Vector3(-(dims.x*.5+.63),0.,_driver_handle_z(model))
 	var excluded:Array[RID]=[fleet.actor.get_rid()]
 	if is_instance_valid(existing):excluded.append(existing.get_rid())
 	var space:PhysicsDirectSpaceState3D=fleet.land.get_world_3d().direct_space_state
 	_walk_query.exclude=excluded
-	_walk_query.transform=Transform3D(Basis.IDENTITY,foot+Vector3.UP*.92)
-	for side:float in [-1.,1.]:
-		var p:=origin+basis.x*side*(dims.x*.5+.90)
-		var support:Dictionary=fleet._ground(Vector2(p.x,p.z),excluded)
-		if support.is_empty():continue
-		_walk_query.motion=Vector3(p.x,support.position.y,p.z)-foot
+	var length:=Vector2(p.x-foot.x,p.z-foot.z).length()
+	var count:=clampi(ceili(length/.65),1,40)
+	var last:=foot
+	# Follow authored actual support, not a straight 3D ray that can pass
+	# above a ditch/step. Bounded tests only run on explicit order requests.
+	for i in range(count+1):
+		var at:=foot.lerp(p,float(i)/float(count))
+		if not fleet.land.valid_visit_position(at):return false
+		var ground:Dictionary=fleet._ground(Vector2(at.x,at.z),excluded)
+		if ground.is_empty():return false
+		at.y=ground.position.y
+		if i==0:
+			if absf(at.y-foot.y)>.24:return false
+			last=at
+			continue
+		if absf(at.y-last.y)>.24:return false
+		var wet:Node=fleet.land.get_node_or_null("DocumentedWaterPoints")
+		if is_instance_valid(wet) and wet.has_method("solo_surface_at") and is_finite(float(wet.solo_surface_at(at.x,at.z))):return false
+		_walk_query.transform=Transform3D(Basis.IDENTITY,last+Vector3.UP*.92)
+		_walk_query.motion=at-last
 		var moved:=space.cast_motion(_walk_query)
-		if moved.size()==2 and moved[0]>=.995:return true
-	return false
+		if moved.size()!=2 or moved[0]<.995:return false
+		_walk_query.transform=Transform3D(Basis.IDENTITY,at+Vector3.UP*.92)
+		_walk_query.motion=Vector3.ZERO
+		if not space.intersect_shape(_walk_query,1).is_empty():return false
+		last=at
+	return true
 
 func _off_road(p:Vector3)->bool:
 	var ctx=fleet.delivery_map_contact()
