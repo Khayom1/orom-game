@@ -6,6 +6,12 @@ const Session = preload("res://game/yozgand/visit.gd")
 const StartMenu = preload("res://game/yozgand/district_start_menu.gd")
 const SpawnPreparation:=preload("res://game/yozgand/solo_spawn_preparation.gd")
 var last_spawn_preparation:Dictionary={}
+const SoloCheckpoint:=preload("res://game/yozgand/district_solo_checkpoint.gd")
+const SOLO_SAVE_INTERVAL_MS:=6000
+var _solo_mounted:=false
+var _solo_district:=&"panj"
+var _solo_due_ms:=0
+var _solo_save_warned:=false
 const ANDROID_MIC := "android.permission.RECORD_AUDIO"
 const LAN_PATH := "res://game/yozgand/district_lan.gd"
 var session: CanvasLayer
@@ -69,6 +75,7 @@ func _ready()->void:
 	menu.mobile_startup_profile=mobile_startup_profile
 	menu.recovering_startup=not recovered_from.is_empty()
 	menu.solo_requested.connect(_solo)
+	if menu.has_signal("continue_requested"):menu.connect("continue_requested",_continue_solo)
 	menu.friends_requested.connect(_friends_selected)
 	get_tree().on_request_permissions_result.connect(_mic_result)
 	menu.host_requested.connect(_host)
@@ -81,6 +88,7 @@ func _ready()->void:
 	overlay.add_child(menu)
 	_settings_changed(menu.get_settings())
 	menu.show_home()
+	_refresh_solo_continue()
 	if not recovered_from.is_empty():menu.show_status("Оғози пешина қатъ шуд (%s). Танзимоти графикаат нигоҳ дошта шуд."%recovered_from)
 
 # Last three seconds of real playable frames only. No network or persistent ID.
@@ -89,6 +97,8 @@ var _sample_frames:=0
 var _sample_largest_gap:=0
 var _sample_last:=-1
 func _process(_delta:float)->void:
+	if _solo_mounted and is_instance_valid(session) and Time.get_ticks_msec()>=_solo_due_ms and not session._app_paused and session._app_focused:
+		_save_solo()
 	if mount_stage!="ready" or _loading or not is_instance_valid(session) or not session.visible or session._app_paused or not session._app_focused or session.visit_controls.menu_open:
 		_sample_start=-1
 		return
@@ -114,6 +124,7 @@ func _process(_delta:float)->void:
 	_sample_largest_gap=0
 
 func _notification(what:int)->void:
+	if what in [NOTIFICATION_APPLICATION_PAUSED,NOTIFICATION_WM_CLOSE_REQUEST]:_save_solo()
 	if what!=NOTIFICATION_WM_GO_BACK_REQUEST or not mobile_startup_profile or not is_instance_valid(menu):return
 	# WM_GO_BACK_REQUEST is not a key event on Android. Back through the
 	# current layer, never terminate a live world/lobby from an incidental tap.
@@ -158,8 +169,41 @@ func _mic_result(permission:String,granted:bool)->void:
 
 func _solo()->void:
 	if _loading or is_instance_valid(session):return
+	# Called after New Game confirmation, never by Continue.
+	var preserved:=SoloCheckpoint.preserve_previous()
+	if preserved!=OK:
+		menu.show_status("Захираи пешина нигоҳ дошта нашуд. Бозии нав оғоз нашуд.",true)
+		return
 	_cancel_lobby()
+	_solo_district=menu.solo_start
 	_mount(false)
+
+func _continue_solo()->void:
+	if _loading or is_instance_valid(session):return
+	var checkpoint:=SoloCheckpoint.read_save()
+	if checkpoint.is_empty():
+		_refresh_solo_continue()
+		menu.show_status("Захираи бозии якнафара дастрас нест.",true)
+		return
+	_cancel_lobby()
+	_solo_district=StringName(checkpoint.district)
+	menu.solo_start=_solo_district
+	_mount(false,checkpoint)
+
+func _refresh_solo_continue()->void:
+	if is_instance_valid(menu) and menu.has_method("set_continue_available"):
+		menu.set_continue_available(SoloCheckpoint.valid_save())
+
+func _save_solo()->void:
+	if not _solo_mounted or _loading or not is_instance_valid(session):return
+	_solo_due_ms=Time.get_ticks_msec()+SOLO_SAVE_INTERVAL_MS
+	var value:Dictionary=session.capture_solo_checkpoint(_solo_district)
+	# Refuse an unsafe transient state instead of overwriting a valid save.
+	if value.is_empty():return
+	var result:=SoloCheckpoint.save(value)
+	if result!=OK and not _solo_save_warned:
+		_solo_save_warned=true
+		push_warning("Could not save the Solo session: "+error_string(result))
 
 func _host()->void:
 	if _loading or is_instance_valid(session):return
@@ -231,7 +275,7 @@ func _network_game()->void:
 	if _loading or is_instance_valid(session) or not is_instance_valid(lan):return
 	_mount(true)
 
-func _mount(networked:bool)->void:
+func _mount(networked:bool,solo_checkpoint:Dictionary={})->void:
 	last_spawn_preparation={}
 	_loading=true
 	_mount_sequence+=1
@@ -272,6 +316,13 @@ func _mount(networked:bool)->void:
 		return_to_menu("Кушодани ноҳияи Ёзғанд–Панҷ муяссар нашуд.")
 		return
 	if not networked:
+		if not solo_checkpoint.is_empty():
+			var resumed:bool=await scene.restore_solo_checkpoint(solo_checkpoint)
+			if ticket!=_mount_sequence or not is_instance_valid(scene) or scene!=session or scene.is_queued_for_deletion():return
+			if not resumed:
+				_exit_to_title()
+				menu.show_status("Мавқеи захирашуда ҳоло бехатар нест. Захираи шумо тағйир наёфт.",true)
+				return
 		var fence:=SpawnPreparation.new()
 		var prepared:bool=await fence.run(self,scene,ticket)
 		if ticket!=_mount_sequence or not is_instance_valid(scene) or scene!=session or scene.is_queued_for_deletion():return
@@ -301,6 +352,9 @@ func _mount(networked:bool)->void:
 	menu.hide()
 	_loading=false
 	mount_stage="ready"
+	_solo_mounted=not networked
+	_solo_save_warned=false
+	_save_solo()
 	print("OROM_STARTUP ready")
 	if mobile_startup_profile:_clear_after_presented(ticket)
 
@@ -359,6 +413,8 @@ func return_to_menu(reason:String="")->void:
 	_exit_to_title(reason)
 
 func _exit_to_title(reason:String="")->void:
+	_save_solo()
+	_solo_mounted=false
 	_mount_sequence+=1
 	_clear_startup_journal()
 	mount_stage=""
@@ -372,6 +428,7 @@ func _exit_to_title(reason:String="")->void:
 	menu.show()
 	if reason.is_empty():
 		menu.show_home()
+		_refresh_solo_continue()
 	else:
 		if _last_code_room:menu.show_code_room()
 		else:menu.show_friends()

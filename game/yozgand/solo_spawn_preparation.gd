@@ -118,7 +118,8 @@ func run(shell:Node,s:CanvasLayer,ticket:int)->bool:
 		# A height/road lookup is not physics. Let the real locked player
 		# settle against streamed collision in several distinct physics
 		# observations; the renderer may call this twice in one physics tick.
-		var support:=_observe_support(s.visitor.is_on_floor(),s.visitor.global_position,Engine.get_physics_frames())
+		var grounded:bool=s.solo_start_supported() if s.has_method("solo_start_supported") else s.visitor.is_on_floor()
+		var support:=_observe_support(grounded,s.visitor.global_position,Engine.get_physics_frames())
 		peek.collision=int(support<SUPPORT_SAMPLES)
 		# Do not bake a stationary reflection from a half-loaded neighbourhood.
 		# Let the same original bounded probe scan see all initial static pages.

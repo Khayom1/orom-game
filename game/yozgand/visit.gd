@@ -11,6 +11,14 @@ const DistrictHUDMap = preload("res://game/yozgand/district_minimap.gd")
 const DistrictFleet = preload("res://game/yozgand/district_fleet.gd")
 const Resume = preload("res://game/yozgand/district_resume.gd")
 const Spawn = preload("res://game/yozgand/district_spawn.gd")
+const SoloCheckpoint:=preload("res://game/yozgand/district_solo_checkpoint.gd")
+const SoloFleetCheckpoint:=preload("res://game/yozgand/district_solo_fleet_checkpoint.gd")
+const SoloWarmup:=preload("res://game/yozgand/solo_spawn_preparation.gd")
+var _solo_pending_cars:Array[Dictionary]=[]
+var _solo_occupied_restore:Dictionary={}
+var _solo_resume_motion:=Vector3.ZERO
+var _solo_resume_crouch:=false
+var _solo_next_car_restore_ms:=0
 var fleet: Node3D
 var solo_openings:Node
 var district_sound: Node
@@ -97,6 +105,14 @@ func release_spawn_input()->void:
 	visitor.controls=visit_controls
 	visit_controls.enabled=true
 	viewport.gui_disable_input=false
+	if not _solo_occupied_restore.is_empty():
+		SoloFleetCheckpoint.activate(fleet,_solo_occupied_restore)
+		_solo_occupied_restore.clear()
+	else:
+		if _solo_resume_crouch:visitor.toggle_crouch_walk()
+		if _solo_resume_motion.length_squared()>0.:visitor.velocity=_solo_resume_motion
+	_solo_resume_motion=Vector3.ZERO
+	_solo_resume_crouch=false
 
 func _quality()->int:
 	return clampi(int(game.quality if primary else game.settings.quality),0,3 if primary and game.mobile_startup_profile else 2)
@@ -511,6 +527,105 @@ func _frame_guard_sun() -> DirectionalLight3D:
 		if child is DirectionalLight3D: return child
 	return null
 
+func capture_solo_checkpoint(district:StringName)->Dictionary:
+	if not primary or not lan_role.is_empty() or _spawn_input_locked or not active():return {}
+	var foot:=visitor.global_position
+	var boarded:bool=is_instance_valid(fleet) and fleet.aboard and is_instance_valid(fleet.current)
+	var identity:String=fleet.current.instance_id if boarded else ""
+	var seat:int=fleet.seat_index if boarded else -1
+	var movement:=visitor.velocity
+	if boarded:
+		# Capture a real walkable staging point beside the saved car.
+		var exit:Dictionary=fleet._safe_exit(fleet.current,seat)
+		if exit.is_empty():return {}
+		foot=exit.at
+		movement=Vector3.ZERO
+	elif not visitor.enabled:
+		# An unrelated taxi/animation/transition must not record an invalid
+		# player body in a private car. Keep the previous safe checkpoint.
+		return {}
+	elif not visitor.is_on_floor() and not visitor.swimming:
+		foot=visitor.last_safe_position
+		movement=Vector3.ZERO
+	if not Resume.position_ok(world,foot):return {}
+	var life:Node=world.get_node_or_null("DistrictMarketLife")
+	var seconds:float=life.clock.elapsed if is_instance_valid(life) else 0.
+	return SoloCheckpoint.validate({"district":String(district),"foot":SoloCheckpoint.values(foot),
+		"yaw":wrapf(visitor.yaw,-PI,PI),"pitch":visitor.pitch,"velocity":SoloCheckpoint.values(movement),
+		"sitting":visitor.sitting,"first_person":visitor.first_person,"crouching":visitor.crouch_active(),"clock":seconds,
+		"cars":SoloFleetCheckpoint.capture(fleet,_solo_pending_cars),"occupied":identity,"seat":seat})
+
+func restore_solo_checkpoint(raw:Dictionary)->bool:
+	if not primary or not lan_role.is_empty() or not _spawn_input_locked or not active():return false
+	var save:=SoloCheckpoint.validate(raw)
+	if save.is_empty():return false
+	var foot:=SoloCheckpoint.vector(save.foot)
+	if not Resume.position_ok(world,foot):return false
+	# Keep the title completely opaque. Move only the local streaming focus;
+	# no input, captures, or provisional spawn may be published.
+	visitor.enabled=false
+	visitor.global_position=foot
+	_last_focus=foot
+	world.set_visit_focus(foot)
+	game.record_mount_stage("spawn_area")
+	var warm:=SoloWarmup.new()
+	var ready_ticks:=0
+	var active_ms:=0
+	var previous:=Time.get_ticks_msec()
+	while ready_ticks<3 and active_ms<SoloWarmup.TIMEOUT_MS:
+		await get_tree().physics_frame
+		if not is_inside_tree() or is_queued_for_deletion() or not active():return false
+		var now:=Time.get_ticks_msec()
+		if _app_paused or not _app_focused:
+			ready_ticks=0
+			previous=now
+			continue
+		active_ms+=mini(10000,now-previous)
+		previous=now
+		var queues:=warm._queues(self)
+		if not warm.error.is_empty():return false
+		ready_ticks=ready_ticks+1 if int(queues.sites)==0 and int(queues.parking)==0 else 0
+	if ready_ticks<3 or not _resume_foot_clear(foot):return false
+	var life:Node=world.get_node_or_null("DistrictMarketLife")
+	if is_instance_valid(life):life.clock.elapsed=float(save.clock)
+	visitor.reset_motion()
+	visitor.yaw=float(save.yaw)
+	visitor.pitch=float(save.pitch)
+	visitor.first_person=bool(save.first_person)
+	visitor.avatar.set_first_person(visitor.first_person)
+	visitor.last_safe_position=foot
+	visitor.reset_physics_interpolation()
+	_solo_pending_cars.assign(save.cars)
+	if not String(save.occupied).is_empty():
+		for row:Dictionary in save.cars:
+			if row.id!=save.occupied:continue
+			if not is_instance_valid(SoloFleetCheckpoint.restore(fleet,row,int(save.seat))):return false
+			_solo_occupied_restore=row
+			_solo_pending_cars.erase(row)
+			return true
+		return false
+	visitor.enabled=true
+	if bool(save.sitting):
+		visitor.sitting=true
+		visitor.seated_facing=visitor.yaw
+		visitor.posture_changed.emit(true)
+	_solo_resume_crouch=bool(save.crouching)
+	_solo_resume_motion=SoloCheckpoint.vector(save.velocity)
+	return true
+
+func solo_start_supported()->bool:
+	return SoloFleetCheckpoint.supported(fleet) if is_instance_valid(fleet) and fleet.aboard else (visitor.is_on_floor() or visitor.swimming)
+
+func _restore_nearby_checkpoint_car(now:int,at:Vector3)->void:
+	# Ordered/parked cars outside the current neighbourhood keep their
+	# original saved data. They materialize only after we stream nearby.
+	if _solo_pending_cars.is_empty() or now<_solo_next_car_restore_ms:return
+	_solo_next_car_restore_ms=now+900
+	for row:Dictionary in _solo_pending_cars:
+		if at.distance_squared_to(SoloCheckpoint.vector(row.at))>85.*85.:continue
+		if is_instance_valid(SoloFleetCheckpoint.restore(fleet,row,-1)):_solo_pending_cars.erase(row)
+		return
+
 func restore_guest_checkpoint(receipt:Array,condition:=PackedByteArray())->void:
 	if lan_role!="guest" or not is_instance_valid(visitor) or not is_instance_valid(world):return
 	var restored:=Resume.read(world,receipt)
@@ -770,6 +885,8 @@ func _physics_process(_delta: float) -> void:
 		var swimmer=visitor.swim_motion
 		visit_controls.set_solo_swim_hud(visitor.swimming,swimmer.dive_action(),swimmer.dive_air/swimmer.DIVE_AIR_SECONDS)
 	var at: Vector3 = (visit_drive.focus_position() if is_instance_valid(visit_drive) and (visit_drive.aboard or visit_drive._phase==1) else visitor.global_position)
+	if primary and not _spawn_input_locked and lan_role.is_empty() and at.is_finite():
+		_restore_nearby_checkpoint_car(Time.get_ticks_msec(),at)
 	if at.is_finite() and at.distance_squared_to(_last_focus) >= 64.0:
 		_last_focus = at
 		world.call("set_visit_focus", _last_focus)
