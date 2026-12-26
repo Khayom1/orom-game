@@ -93,6 +93,12 @@ func run()->void:
 	ck(not fleet.aboard and fleet._entry_seat==-1 and actor.avatar.action_name!="door","ordinary movement cancels pending boarding")
 	await ticks(18)
 	fleet._update_near(false)
+	if ck(fleet.selected==delivered and fleet.selected_seat==0,"standing handle remains available before crouch test"):
+		session.visit_controls._activate(&"context");await ticks(4)
+		session.visit_controls._activate(&"crouch_walk");await ticks(4)
+		ck(not fleet.aboard and fleet._entry_seat==-1 and actor.crouch_active(),"crouching interrupts pending entry immediately")
+		session.visit_controls._activate(&"crouch_walk");await ticks(32)
+	fleet._update_near(false)
 	if not ck(fleet.selected==delivered and fleet.selected_seat==0,"driver handle remains reachable after interruption"):stop();return
 	session.visit_controls._activate(&"context")
 	await ticks(65)
@@ -124,7 +130,27 @@ func run()->void:
 		session.visit_controls.keyboard_keys.erase(KEY_SPACE)
 		session.visit_controls._activate(&"reverse")
 		session.visit_controls._activate(&"range_p")
+		# Simulate the old on-foot pivot preserving a pre-drive bearing:
+		# placing the new camera must not show that stale bearing for a frame.
+		var retained_pitch:float=actor.pitch
+		actor.pivot.rotation.y=actor.yaw+PI
 		session.visit_controls._activate(&"exit_vehicle")
+		ck(not fleet.aboard and absf(angle_difference(actor.pivot.rotation.y,actor.yaw))<deg_to_rad(1.) and absf(actor.pivot.rotation.x-retained_pitch)<.001,"exit camera matches intended facing and pitch in the event tick")
 		await ticks(15)
 		ck(not fleet.aboard and actor.enabled and session.world.valid_visit_position(actor.global_position),"normal HUD exit returns actor to valid ground")
+		# Standing capsule must include full head clearance, not 6 cm less.
+		var ground:Vector3=actor.global_position
+		ground.y=session.world.visit_floor_at(ground.x,ground.z)
+		if ck(fleet._standing_check(ground),"real standing position has clearance before adding test lintel"):
+			var ceiling:=StaticBody3D.new()
+			var shape:=CollisionShape3D.new()
+			var box:=BoxShape3D.new();box.size=Vector3(.8,.14,.8);shape.shape=box
+			ceiling.add_child(shape);session.world.add_child(ceiling)
+			ceiling.global_position=ground+Vector3.UP*1.82
+			await ticks(3)
+			ck(not fleet._standing_check(ground),"low 1.75 m lintel rejects full-height standing capsule")
+			ceiling.global_position=ground+Vector3.UP*1.95
+			await ticks(3)
+			ck(fleet._standing_check(ground),"higher lintel leaves safe standing clearance")
+			ceiling.queue_free()
 	stop()

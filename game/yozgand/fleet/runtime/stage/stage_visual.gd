@@ -14,6 +14,8 @@ const TrafficLamps:=preload("../../../district_traffic_lamps.gd")
 var _traffic_lamp_cache:Dictionary={}
 const LiveInstruments:=preload("../../../district_live_instruments.gd")
 var _instrument_cache:Dictionary={}
+const SourceSteering:=preload("../../../district_source_steering.gd")
+var _steering_cache:Dictionary={}
 const INSTRUMENTS := ["Steering", "NeedleSpeed", "NeedleRPM", "NeedleFuel", "GearLever"]
 var models: Dictionary = {}
 var bmw_scene:PackedScene
@@ -182,6 +184,8 @@ func _premium(model: String, role: String) -> Node3D:
 		if model==COROLLA and role=="premium_near":
 			if not LiveInstruments.prepare_corolla(root):
 				push_warning("Corolla source needle separation failed; leave original art")
+			if not SourceSteering.prepare(root,model,_steering_cache,String(models[model].files[role].sha256)):
+				push_warning("Corolla original steering split unavailable; retain source cabin")
 		if preload("./urban_finish_batch.gd").VERIFIED.has(models.get(model,{}).get("files",{}).get(role,{}).get("sha256","")):
 			preload("./urban_finish_batch.gd").apply(root)
 		if model==ASTRA and role=="premium_near":
@@ -648,6 +652,14 @@ func _populate(parts: Dictionary, is_far: bool) -> bool:
 	if model==NEXIA.MODEL or RURAL.PROFILES.has(model):
 		var mounted:bool=NEXIA.populate(parts,target,is_far) if model==NEXIA.MODEL else RURAL.populate(parts,target,is_far)
 		if mounted:
+			if not is_far and SourceSteering.SPECS.has(model):
+				var path:String=NEXIA.NEAR_PATH if model==NEXIA.MODEL else RURAL.asset(model,false)
+				var source_sha:String=String(_steering_cache.get(model,{}).get("sha",""))
+				if source_sha.is_empty():source_sha=FileAccess.get_sha256(path)
+				if SourceSteering.prepare(target[0],model,_steering_cache,source_sha):
+					_steering_cache[model]["sha"]=source_sha
+					SourceSteering.bind(parts,target[0])
+				else:push_warning("Original steering split unavailable for "+model)
 			TrafficLamps.bind(parts,target[0],is_far,_traffic_lamp_cache)
 			if not is_far:LiveInstruments.bind(parts,target[0],_instrument_cache)
 		return mounted
@@ -709,7 +721,9 @@ func _populate(parts: Dictionary, is_far: bool) -> bool:
 			var tire := _mesh_child(roll, wheel, role + "_wheel")
 			tire.scale = Vector3(1.0, scale_yz, scale_yz)
 			target.append(tire)
-	if not is_far and model==COROLLA:LiveInstruments.bind(parts,target[0],_instrument_cache)
+	if not is_far and model==COROLLA:
+		LiveInstruments.bind(parts,target[0],_instrument_cache)
+		SourceSteering.bind(parts,target[0])
 	if parts.has("impacts") and model in [ASTRA, COROLLA]:
 		_apply_finish_impacts(parts,target[0])
 	if model in [ASTRA,COROLLA]:_bind_drive_lamps(parts,target[0],is_far)
@@ -779,6 +793,7 @@ func set_far(parts: Dictionary, far: bool) -> bool:
 		parts.erase("instruments")
 		parts.erase("live_panels")
 		parts.erase("corolla_needles")
+		parts.erase("source_steering")
 	parts.erase("near_lamps" if far else "far_lamps")
 	parts.erase("traffic_near_lamps" if far else "traffic_far_lamps")
 	_release(parts.near if far else parts.far)

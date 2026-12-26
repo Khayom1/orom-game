@@ -971,7 +971,7 @@ func _message(s:String)->void:
 	_alert.text=s;_notice=3.
 
 func _entry_eligible(car:RigidBody3D,seat:int)->bool:
-	return orders_enabled() and is_instance_valid(car) and car.freeze and not aboard and not _paused and controls.enabled and not controls.menu_open and not controls.phone_focus and actor.enabled and actor.is_on_floor() and not actor.sitting and not actor.in_water and controls.movement().length_squared()<.01 and not _seat_reserved(seat) and _can_reach_handle(car,seat,actor.global_position) and (not is_instance_valid(session.handset) or not session.handset.is_out()) and (not is_instance_valid(session.district_map) or not session.district_map.is_large_open())
+	return orders_enabled() and is_instance_valid(car) and car.freeze and not aboard and not _paused and controls.enabled and not controls.menu_open and not controls.phone_focus and actor.enabled and actor.is_on_floor() and not actor.sitting and not actor.in_water and not actor.crouch_active() and controls.movement().length_squared()<.01 and not _seat_reserved(seat) and _can_reach_handle(car,seat,actor.global_position) and (not is_instance_valid(session.handset) or not session.handset.is_out()) and (not is_instance_valid(session.district_map) or not session.district_map.is_large_open())
 
 func _begin_solo_entry(car:RigidBody3D,seat:int)->void:
 	if _entry_seat>=0 or not _entry_eligible(car,seat):return
@@ -1079,17 +1079,27 @@ func _leave()->void:
 		_message("Барои фаромадан ҷои бехатар нест.");return
 	_complete_leave(place.at,place.door)
 
+# A prospective standing exit must fit the entire actual player capsule,
+# including the existing 4 cm safe-foot offset. A shorter test can accept
+# a ceiling that the real standing body immediately overlaps.
+func _standing_capsule()->CapsuleShape3D:
+	var capsule:=CapsuleShape3D.new()
+	var actual:=actor.collision_shape.shape as CapsuleShape3D
+	capsule.radius=actual.radius
+	capsule.height=actor._standing_height
+	return capsule
+
 func _standing_check(floor:Vector3)->bool:
 	if not land.valid_visit_position(floor):return false
-	var capsule:=CapsuleShape3D.new();capsule.radius=.28;capsule.height=1.68
+	var capsule:=_standing_capsule()
 	var q:=PhysicsShapeQueryParameters3D.new();q.shape=capsule;q.collision_mask=WORLD_MASK;q.exclude=[actor.get_rid()]
-	q.transform.origin=floor+Vector3.UP*.88
+	q.transform.origin=floor+Vector3.UP*(.04+capsule.height*.5)
 	return get_world_3d().direct_space_state.intersect_shape(q,1).is_empty()
 
 func _safe_exit(car:RigidBody3D,seat:int)->Dictionary:
 	var at:=Vector3.INF
 	var chosen:=-1
-	var capsule:=CapsuleShape3D.new();capsule.radius=.28;capsule.height=1.68
+	var capsule:=_standing_capsule()
 	var q:=PhysicsShapeQueryParameters3D.new();q.shape=capsule;q.collision_mask=WORLD_MASK;q.exclude=[actor.get_rid()]
 	var space:=get_world_3d().direct_space_state
 	var peer:=_proxy_slot(car)>=0
@@ -1105,7 +1115,7 @@ func _safe_exit(car:RigidBody3D,seat:int)->Dictionary:
 			var point:=anchor+car.global_basis*Vector3(_side(door)*offset.x,0.,offset.y)
 			var hit:=_ground(Vector2(point.x,point.z),[actor.get_rid(),car.get_rid()])
 			if hit.is_empty() or not land.valid_visit_position(hit.position):continue
-			q.transform.origin=hit.position+Vector3.UP*.88
+			q.transform.origin=hit.position+Vector3.UP*(.04+capsule.height*.5)
 			if not space.intersect_shape(q,1).is_empty():continue
 			var path:=PhysicsRayQueryParameters3D.create(handle,q.transform.origin,WORLD_MASK,[actor.get_rid(),car.get_rid()])
 			if not space.intersect_ray(path).is_empty():continue
@@ -1130,14 +1140,20 @@ func _complete_leave(at:Vector3,chosen:int,notify_owner:=true)->void:
 	_passenger_ticket=0;_passenger_owner_slot=-1;_boarding_foot=Vector3.INF;_last_passenger_foot=Vector3.INF
 	_seat_link.release(actor)
 	actor.global_position=at;actor.last_safe_position=at
-	actor.reset_physics_interpolation()
 	actor.yaw=current.global_rotation.y
 	actor.enabled=true;actor.first_person=_first_person
 	actor.avatar.set_instant_vehicle_pose(false)
 	actor.avatar.set_first_person(_first_person)
 	actor.avatar.position=Vector3.ZERO
 	actor.collision_shape.set_deferred("disabled",false)
-	actor.reset_motion();actor.camera.make_current()
+	actor.reset_motion()
+	# On-foot view was paused during the drive. Align its pivot before
+	# activating the camera, without changing the retained up/down look.
+	actor.pivot.rotation=Vector3(actor.pitch,actor.yaw,0.)
+	actor.avatar.rotation=Vector3(0.,actor.yaw+PI,0.)
+	actor.pivot.reset_physics_interpolation()
+	actor.reset_physics_interpolation()
+	actor.camera.make_current()
 	if is_instance_valid(camera) and camera.get_parent()!=self:camera.reparent(self,false)
 	controls.vehicle_mode=false;controls.driver_controls=false
 	controls.range_selector_active=false;controls.show_drive_range(0)

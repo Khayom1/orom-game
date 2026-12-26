@@ -17,7 +17,7 @@ func run()->void:
  check(bench.market>6200. and bench.limit_m>13000.,"outbound and return span actual district trunk")
  check(bench.pose(bench.limit_m).origin.distance_to(bench.home_origin)<.12,"continuous driveable return to same Yozgand stand")
  var groups=Register.manifest(service.d.rows,0);var union=groups[0]+groups[1]
- check(groups[0].size()==4 and groups[1].size()==3 and union.size()==7,"overflow uses second sedan; four passenger seats plus one driver")
+ check(groups[0].size()==4 and groups[1].size()==1 and union.size()==5,"weekday fixed workers and pupils use only real scheduled names")
  var all_real:=true
  for id in union:all_real=all_real and service.d.rows.has(id) and not Register.Ownership.owns_car(id) and (Register.PURPOSES[id]!="school" or service.d.rows[id].school=="panj_town_existing")
  check(all_real,"real existing non-car-owning workers, buyers and genuine Panj pupils")

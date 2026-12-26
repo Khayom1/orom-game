@@ -23,10 +23,8 @@ static func manifest(rows:Dictionary,day:int)->Array:
 	var out:Array=[[],[]]
 	var workday:=posmod(day,7)<5
 	var list:=["p019_n03","p016_n05","p016_n02","bog_rustam","p019_n01"] if workday else []
-	if posmod(day,3)==0 or not workday:
-		# A shopper taxi comes home after the market visit, not at the end
-		# of someone else's full work shift. A family may travel together.
-		list.erase("p019_n01");list.append_array(["family_02_n01","p021_n02","p021_n01"])
+	# Market errands come only from the actual household calendar in
+	# SchoolTaxiService.scheduled_trip, never an invented dawn booking.
 	for id:String in list:
 		if Ownership.owns_car(id) or id in DRIVERS or not rows.has(id):continue
 		var p:Dictionary=rows[id]

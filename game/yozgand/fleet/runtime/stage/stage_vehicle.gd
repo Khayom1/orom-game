@@ -333,6 +333,7 @@ func sync_visual_wheels(delta: float) -> void:
   var fuel := clampf(float(_view.get("fuel_gauge_bp",0))/10000.,0.,1.)
   _visual_cache.update_astra(_art,linear_velocity,telemetry.get("steering_center_rad",0.0),rpm,fuel,gear)
  if model_key=="porsche_911_gt3_rs":_visual_cache.update_porsche_steering(_art,float(telemetry.get("steering_center_rad",0.0)))
+ preload("res://game/yozgand/district_source_steering.gd").update(_art,float(telemetry.get("steering_center_rad",0.0)))
  var native: Array = telemetry.get("wheels",[])
  if native.size()!=4:
   return

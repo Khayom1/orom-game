@@ -45,14 +45,14 @@ func door(p:Transform3D,i:int)->Dictionary:
 	var side:float=fleet._side(i)
 	var handle:Vector3=p*(datum+h)
 	var anchor:Vector3=p*(datum+Vector3(side*(dims.x*.5+.63),0.,h.z))
-	var capsule:=CapsuleShape3D.new();capsule.radius=.28;capsule.height=1.68
+	var capsule:=CapsuleShape3D.new();capsule.radius=(actor.collision_shape.shape as CapsuleShape3D).radius;capsule.height=actor._standing_height
 	var q:=PhysicsShapeQueryParameters3D.new();q.shape=capsule;q.collision_mask=MASK
 	q.exclude=[actor.get_rid(),car.get_rid()]
 	for offset:Vector2 in [Vector2.ZERO,Vector2(.25,0.),Vector2(.15,-.27),Vector2(.15,.27)]:
 		var candidate:=anchor+p.basis*Vector3(side*offset.x,0.,offset.y)
 		var hit:=ground(candidate)
 		if hit.is_empty() or not world.valid_visit_position(hit.position):continue
-		q.transform.origin=hit.position+Vector3.UP*.88
+		q.transform.origin=hit.position+Vector3.UP*(.04+capsule.height*.5)
 		if not scene_space.intersect_shape(q,1).is_empty():continue
 		var path:=PhysicsRayQueryParameters3D.create(handle,q.transform.origin,MASK,[actor.get_rid(),car.get_rid()])
 		if not scene_space.intersect_ray(path).is_empty():continue

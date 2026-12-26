@@ -14,8 +14,9 @@ const COLUMN := {
 
 static func apply(avatar:Node3D,car:RigidBody3D,steering:float) -> void:
 	if not COLUMN.has(car.model_key):
-		# The source traffic steering wheel is baked into its cabin, so retain
-		# the original measured neutral grip rather than invent a spinning rim.
+		# Measured neutral grips are original to each traffic-derived cabin.
+		# Where the original moving rim has been verified, feed it through
+		# the hands in the actual direction of vehicle steering.
 		var hands:Array=[]
 		var n=preload("res://game/yozgand/district_nexia_player.gd")
 		var r=preload("res://game/yozgand/district_rural_player.gd")
@@ -23,13 +24,21 @@ static func apply(avatar:Node3D,car:RigidBody3D,steering:float) -> void:
 		elif r.PROFILES.has(car.model_key):hands=r.PROFILES[car.model_key].hands
 		if hands.size()==2:
 			var datum:Vector3=car.get_visual_datum_local_m()
-			avatar.set_driving_pose(car.to_global(datum+Vector3(hands[1])),car.to_global(datum+Vector3(hands[0])),1.,.72)
+			var right:Vector3=car.to_global(datum+Vector3(hands[1]))
+			var left:Vector3=car.to_global(datum+Vector3(hands[0]))
+			var pivot:Node3D=car._art.get("source_steering")
+			if is_instance_valid(pivot):
+				var axis:Vector3=(pivot.get_parent_node_3d().global_basis*Vector3(pivot.get_meta("axis"))).normalized()
+				var turn:=Basis(axis,clampf(-steering*3.,-.31,.31))
+				right=pivot.global_position+turn*(right-pivot.global_position)
+				left=pivot.global_position+turn*(left-pivot.global_position)
+			avatar.set_driving_pose(right,left,1.,.72)
 		return
 	var profile:Array=COLUMN[car.model_key]
 	var radius:float=profile[2];var leather:float=profile[3]
 	# The steering linkage may rotate >360 degrees. Hands feed the circular
 	# rim through, rather than crossing over and distorting shoulders.
-	var roll:=clampf(steering*3.0,-.31,.31)
+	var roll:=clampf(-steering*3.0,-.31,.31)
 	var basis:=Basis(Vector3.RIGHT,-float(profile[1]))*Basis(Vector3.BACK,roll)
 	var frame:=car.global_transform*Transform3D(basis,car.get_visual_datum_local_m()+Vector3(profile[0]))
 	var wrists:Array[Vector3]=[];var bases:Array[Basis]=[]

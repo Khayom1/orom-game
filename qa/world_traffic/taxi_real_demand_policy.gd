@@ -68,6 +68,12 @@ func run()->void:
  var p:=TaxiProbe.new();root.add_child(p);p.set_physics_process(false);p.d=d
  p.tracks=[RefCounted.new(),RefCounted.new()]
  var day_manifest:Array=Book.manifest(d.rows,0)
+ for day in 7:
+  var scheduled:Array=Book.manifest(d.rows,day)
+  var named:Array=scheduled[0]+scheduled[1]
+  ck(not "family_02_n01" in named and not "p021_n02" in named and not "p021_n01" in named,"shopper only boards at real calendar time")
+  if day<5:ck("p019_n01" in named,"scheduled marketplace worker kept in weekday manifest")
+  else:ck(named.is_empty(),"weekend does not fabricate a fixed dawn rider")
  var blocked_id:String=day_manifest[0][0]
  p.blocked[blocked_id]=true
  p._demand(350.)
