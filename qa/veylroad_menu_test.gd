@@ -68,6 +68,13 @@ func run() -> void:
 	check(screen.solo_start == &"panj", "Panj chosen by touch")
 	await tap("SettingsButton")
 	check(screen.page == "settings", "settings screen")
+	var master_before := AudioServer.is_bus_mute(AudioServer.get_bus_index("Master"))
+	var original_external := bool(screen.get_settings().external_music)
+	await tap("ExternalMusicButton")
+	check(AudioServer.is_bus_mute(AudioServer.get_bus_index("Music")) == not original_external,"generic external option mutes only in-game Music")
+	check(AudioServer.is_bus_mute(AudioServer.get_bus_index("Master"))==master_before,"external mode never mutes Master/SFX")
+	await tap("ExternalMusicButton")
+
 	await tap("MenuBack")
 	await tap("FriendButton")
 	check(screen.page == "friends" and requested == 0, "friends only opens options")

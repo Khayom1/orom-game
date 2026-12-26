@@ -1,0 +1,91 @@
+name: VEYLROAD latest native menu review
+on:
+  push:
+    branches: [jarvis/code38-menu]
+    paths:
+      - 'assets/ui/native_slide_*.jpg'
+      - '.github/workflows/veylroad-menu-ui-review.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: veylroad-menu-ui-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  actual-menu:
+    if: github.ref == 'refs/heads/jarvis/code38-menu' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      GODOT_VERSION: '4.6.3'
+      GODOT_RELEASE: '4.6.3-stable'
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Pinned Godot and local software display
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -q
+          sudo apt-get install -y --no-install-recommends xvfb xauth mesa-vulkan-drivers libvulkan1 libgl1-mesa-dri
+          python -m pip install 'Pillow==11.3.0'
+          mkdir -p "$RUNNER_TEMP/godot" build/veylroad
+          touch build/.gdignore
+          cd "$RUNNER_TEMP/godot"
+          base="https://github.com/godotengine/godot-builds/releases/download/$GODOT_RELEASE"
+          engine="Godot_v${GODOT_RELEASE}_linux.x86_64.zip"
+          curl --fail --location --retry 3 --retry-max-time 180 --connect-timeout 20 -o "$engine" "$base/$engine"
+          curl --fail --location --retry 3 --retry-max-time 180 --connect-timeout 20 -o SHA512-SUMS.txt "$base/SHA512-SUMS.txt"
+          grep -F "$engine" SHA512-SUMS.txt > selected-checksum.txt
+          test "$(wc -l < selected-checksum.txt)" -eq 1
+          sha512sum -c selected-checksum.txt
+          unzip -q "$engine"
+          install -m 755 "Godot_v${GODOT_RELEASE}_linux.x86_64" "$RUNNER_TEMP/godot/godot"
+          "$RUNNER_TEMP/godot/godot" --version | grep -E '^4\.6\.3\.stable\.'
+          echo "$RUNNER_TEMP/godot" >> "$GITHUB_PATH"
+      - name: Import exact real game menu and authored car only
+        shell: bash
+        run: |
+          set -euo pipefail
+          f="$RUNNER_TEMP/veyl-ui"
+          mkdir -p "$f/game/yozgand" "$f/qa" "$f/assets/ui" "$f/assets/panj_bmw" build/veylroad-menu
+          # The actual production UI code and assets, not a mock screenshot or a loaded world.
+          cp game/yozgand/{district_start_menu.gd,district_room_protocol.gd,menu_showcase.gd} "$f/game/yozgand/"
+          cp qa/{veylroad_menu_test.gd,veylroad_menu_lifetime_test.gd,district_start_menu_test.gd} "$f/qa/"
+          cp assets/ui/menu_*.svg assets/ui/veylroad_icon.png assets/ui/native_slide_*.jpg "$f/assets/ui/"
+          cp assets/panj_bmw/BMW-M5-CS.{gltf,manifest.json} assets/panj_bmw/BMW-M5-CS-*.bin "$f/assets/panj_bmw/"
+          sed '/^run\/main_scene=/d' project.godot > "$f/project.godot"
+          export XDG_DATA_HOME="$RUNNER_TEMP/veyl-ui-import-data"
+          godot --headless --path "$f" --editor --import 2>&1 | tee build/veylroad-menu/import.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|Failed to load' build/veylroad-menu/import.log; then exit 1; fi
+          git rev-parse HEAD > build/veylroad-menu/SOURCE_COMMIT
+          for t in veylroad_menu_lifetime_test district_start_menu_test; do
+            export XDG_DATA_HOME="$RUNNER_TEMP/$t-data"
+            godot --headless --path "$f" --script "qa/$t.gd" 2>&1 | tee "build/veylroad-menu/$t.log"
+            if grep -Ei 'SCRIPT ERROR|Parse Error|ERROR:' "build/veylroad-menu/$t.log"; then exit 1; fi
+          done
+      - name: Render the actual native controls, showroom and slide system
+        shell: bash
+        run: |
+          set -euo pipefail
+          export VK_ICD_FILENAMES=$(find /usr/share/vulkan/icd.d -name '*lvp*json' | head -n1)
+          test -n "$VK_ICD_FILENAMES"
+          export LIBGL_ALWAYS_SOFTWARE=1
+          export XDG_DATA_HOME="$RUNNER_TEMP/veyl-ui-graphic-data"
+          export VEYLROAD_MENU_CAPTURE="$PWD/build/veylroad-menu"
+          timeout 240 xvfb-run -a -s '-screen 0 1560x760x24' godot --path "$RUNNER_TEMP/veyl-ui" --rendering-method mobile --rendering-driver vulkan --audio-driver Dummy --script res://qa/veylroad_menu_test.gd 2>&1 | tee build/veylroad-menu/native-ui.log
+          grep -F '0 failed. Native gameplay slides loaded: 4.' build/veylroad-menu/native-ui.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/veylroad-menu/native-ui.log; then exit 1; fi
+          for shot in 01-home 02-friends 03-loading-native-stage-qa; do
+            python tools/check_capture.py "build/veylroad-menu/$shot.png"
+          done
+      - name: Retain small native UI review artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: veylroad-latest-ui-${{ github.sha }}
+          path: build/veylroad-menu/
+          retention-days: 1
+          if-no-files-found: error

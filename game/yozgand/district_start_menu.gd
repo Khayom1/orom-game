@@ -14,10 +14,10 @@ signal settings_changed(values: Dictionary)
 ## Display brand is independent of the legacy application identity and user:// paths.
 const DISPLAY_TITLE := "VEYLROAD"
 const SLIDE_CANDIDATES := [
+	["res://assets/ui/native_slide_market.jpg", "Бозори Панҷ"],
 	["res://assets/ui/native_slide_panj.jpg", "Панҷ"],
 	["res://assets/ui/native_slide_yozgand.jpg", "Ёзғанд"],
 	["res://assets/ui/native_slide_highway.jpg", "Роҳи Панҷ — Ёзғанд"],
-	["res://assets/ui/native_slide_market.jpg", "Бозори Панҷ"],
 ]
 const LOAD_PHASES := {
 	"title": 0, "resources": 0, "world": 1, "terrain": 1, "route": 1,
@@ -49,11 +49,10 @@ var _continue_available := false
 var last_perf_sample := ""
 var mobile_startup_profile := false
 var recovering_startup := false
-var _values := {"audio_enabled": true, "master_volume": 1.0, "quality": 2, "solo_handbrake": false}
+var _values := {"audio_enabled": true, "master_volume": 1.0, "quality": 2, "solo_handbrake": false, "external_music": false}
 var _card: PanelContainer
 var _hero: VBoxContainer
 var _body: VBoxContainer
-var _brand: Label
 var _hero_title: Label
 var _compact_brand: Label
 var _showcase: Control
@@ -103,6 +102,7 @@ func _ready() -> void:
 			"master_volume": saved.get_value("menu", "master_volume", 1.0),
 			"quality": persisted_quality,
 			"solo_handbrake": saved.get_value("menu", "solo_handbrake", false),
+			"external_music": saved.get_value("menu", "external_music", false),
 		})
 	# A cancelled/killed cold start does not imply unsupported graphics.
 	# Keep the saved profile; the existing Settings screen remains available.
@@ -128,15 +128,12 @@ func _ready() -> void:
 		square.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		square.mouse_filter = MOUSE_FILTER_IGNORE
 		brand_row.add_child(square)
-	_brand = _label(brand_row, "ТОҶИКИСТОН  /  ҶАҲОНИ КУШОДА", 14, GOLD)
-	_brand.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	_hero_title = _label(_hero, DISPLAY_TITLE, 79, INK)
+	_hero_title = _label(brand_row, DISPLAY_TITLE, 74, INK)
+	_hero_title.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_hero_title.name = "VisibleGameTitle"
 	_hero_title.add_theme_color_override("font_shadow_color", Color(0,0,0,0.42))
 	_hero_title.add_theme_constant_override("shadow_offset_x", 2)
 	_hero_title.add_theme_constant_override("shadow_offset_y", 4)
-	var strap := _label(_hero, "Панҷ   ·   Ёзғанд", 21, SOFT)
-	strap.name = "BrandLocation"
 	_card = PanelContainer.new()
 	_card.name = "MenuCard"
 	var panel := _style(Color("#101513e8"), Color("#7c796a85"), 14)
@@ -269,12 +266,13 @@ func _build_menu_music() -> void:
 	_menu_music = AudioStreamPlayer.new()
 	_menu_music.name = "OptionalNativeMenuTheme"
 	_menu_music.stream = music
+	_menu_music.bus = &"Music"
 	_menu_music.volume_db = -12.0
 	add_child(_menu_music)
 
 func _sync_menu_audio() -> void:
 	if not is_instance_valid(_menu_music): return
-	var should_play := is_visible_in_tree() and bool(_values.audio_enabled) and float(_values.master_volume) > 0.0
+	var should_play := is_visible_in_tree() and not bool(_values.external_music) and bool(_values.audio_enabled) and float(_values.master_volume) > 0.0
 	if not should_play:
 		if is_instance_valid(_music_fade): _music_fade.kill()
 		if _menu_music.playing: _menu_music.stop()
@@ -330,10 +328,10 @@ func _fit() -> void:
 		"confirm_new": page_height = 340.0
 	var frame_h := minf(page_height, maxf(100.0, size.y - 2.0 * v_edge))
 	if show_brand:
-		var title_px := clampi(roundi(minf(82.0, frame_w * 0.175)), 45, 82)
+		var title_px := clampi(roundi(minf(76.0, (frame_w - 51.0) * 0.165)), 45, 76)
 		_hero_title.add_theme_font_size_override("font_size", title_px)
 		_hero.position = Vector2(left + 4.0, v_edge + 5.0)
-		var top := minf(size.y * 0.30, v_edge + 42.0 + title_px + 72.0)
+		var top := minf(size.y * 0.27, v_edge + title_px + 62.0)
 		frame_h = minf(frame_h, maxf(100.0, size.y - top - v_edge))
 		_card.position = Vector2(left, top)
 	else:
@@ -710,6 +708,7 @@ func _show_settings() -> void:
 	)
 	slider.drag_ended.connect(func(_changed: bool): _save())
 	_body.add_child(slider)
+	_button("ExternalMusicButton", _external_music_caption(), _toggle_external_music)
 	_button("QualityButton", _quality_caption(), _cycle_quality)
 	_button("HandbrakeButton", _handbrake_caption(), _toggle_handbrake)
 	if mobile_startup_profile:
@@ -725,6 +724,16 @@ func _show_settings() -> void:
 func _toggle_audio() -> void:
 	_values.audio_enabled = not bool(_values.audio_enabled)
 	(_body.get_node("AudioButton") as Button).text = _audio_caption()
+	_apply_audio()
+	_save()
+	settings_changed.emit(get_settings())
+
+func _external_music_caption() -> String:
+	return "Мусиқии беруна: фаъол" if bool(_values.external_music) else "Мусиқии беруна: хомӯш"
+
+func _toggle_external_music() -> void:
+	_values.external_music = not bool(_values.external_music)
+	(_body.get_node("ExternalMusicButton") as Button).text = _external_music_caption()
 	_apply_audio()
 	_save()
 	settings_changed.emit(get_settings())
@@ -766,9 +775,19 @@ func set_settings(values: Dictionary) -> void:
 	_values.quality = clampi(int(values.get("quality", _values.quality)), 0, 3 if mobile_startup_profile else 2)
 	var handbrake: Variant = values.get("solo_handbrake", _values.solo_handbrake)
 	_values.solo_handbrake = handbrake is bool and handbrake
+	var external: Variant = values.get("external_music", _values.external_music)
+	_values.external_music = external is bool and external
 	_apply_audio()
 
 func _apply_audio() -> void:
+	# Generic external-music mode only silences the game's own Music bus
+	# (menu + offline handset). It never accesses or controls an external app.
+	var music_index := AudioServer.get_bus_index("Music")
+	if music_index < 0:
+		AudioServer.add_bus()
+		music_index = AudioServer.bus_count - 1
+		AudioServer.set_bus_name(music_index,&"Music")
+	AudioServer.set_bus_mute(music_index,bool(_values.external_music))
 	var index := AudioServer.get_bus_index("Master")
 	if index >= 0:
 		AudioServer.set_bus_mute(index, not bool(_values.audio_enabled) or float(_values.master_volume) <= 0.0)
