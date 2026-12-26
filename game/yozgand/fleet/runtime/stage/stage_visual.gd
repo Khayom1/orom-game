@@ -91,7 +91,7 @@ void fragment(){
  EMISSION=vec3(1.,.91,.69)*emitted;
 }
 """
-# The parked-lane texture is only opened for High near Astra enamel.
+# The parked-lane texture is only opened for High/Ultra Astra enamel; both LODs share it.
 var allow_lane_coat := false
 var lane_coat_day := true
 var _coat_atlas: Texture2D
@@ -686,7 +686,7 @@ func _populate(parts: Dictionary, is_far: bool) -> bool:
 			if not is_far:
 				_finish_cabin_mesh(m, model)
 			if model == ASTRA:
-				_paint(m, "Enamel", parts.rgb, not is_far)
+				_paint(m, "Enamel", parts.rgb, true)
 		if not is_far:
 			var instruments := {}
 			for id: String in (INSTRUMENTS if model == ASTRA else []):

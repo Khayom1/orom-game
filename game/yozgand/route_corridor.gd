@@ -53,6 +53,8 @@ var _near_keys:Array[Vector2i]=[]
 var _near_cursor:=0
 var roads := {}
 var fields := {}
+# Monotonic membership revision; collision-only updates do not dirty the visual mask.
+var field_revision:=0
 # Keep a tiny visit-local LRU of *detached* recently generated meshes. This
 # avoids rebuilding the exact road, meadow and ground on a U-turn or revisit.
 # Detached nodes have no viewport, collision objects or per-frame work.
@@ -612,9 +614,9 @@ func set_focus(at:Vector3)->void:
 			if d<=RENDER_RANGE:visited[key]=d
 	for key in fields.keys():
 		if not visited.has(key):
-			_stash(key,fields[key],_field_reuse,FIELD_REUSE_LIMIT);fields.erase(key)
+			_stash(key,fields[key],_field_reuse,FIELD_REUSE_LIMIT);fields.erase(key);field_revision+=1
 	for key:Vector2i in visited:
 		if not fields.has(key):
 			var ground:=_reuse(key,_field_reuse,"field_reused")
-			fields[key]=ground if ground!=null else _make_ground(key)
+			fields[key]=ground if ground!=null else _make_ground(key);field_revision+=1
 		_solid(fields[key],float(visited[key])<=SOLID_RANGE)

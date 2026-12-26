@@ -107,6 +107,9 @@ var _interior:=false
 var _alert:Label
 var _notice:=0.
 const DETAIL_M:=26.0
+# Existing near cars stay detailed farther while watched. No wider admission
+# radius, no extra near requests, and current/close bodies remain unchanged.
+const DETAIL_VISIBLE_RELEASE_M:=44.0
 const VIEW_PADDING_M:=4.0
 const WALKUP_M:=4.5
 const DETAIL_HOLD_S:=1.1
@@ -370,7 +373,12 @@ func _update_visible_detail()->void:
 				if sphere_may_be_seen(views[i],frusta[i],center,VIEW_PADDING_M,DETAIL_M):
 					direct=true
 					break
-		if direct or (views.is_empty() and dist<=DETAIL_M*DETAIL_M):
+		var retained_visible:=false
+		if not direct and car.has_near_visual():
+			for i in views.size():
+				if sphere_may_be_seen(views[i],frusta[i],center,VIEW_PADDING_M,DETAIL_VISIBLE_RELEASE_M):
+					retained_visible=true;break
+		if direct or retained_visible or (views.is_empty() and dist<=DETAIL_M*DETAIL_M):
 			_detail_until[car]=_visual_clock+DETAIL_HOLD_S
 			if not car.has_near_visual() and dist<best_distance:
 				best=car;best_distance=dist

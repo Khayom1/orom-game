@@ -34,7 +34,7 @@ func run()->void:
     check(st.active.size()<=6 and not st.active.is_empty() and physics_match and lod_active and near_count>0,"real nearby collision, remote hulls sleep independent of art "+str(pos))
   enter(Vector2.ZERO);await ticks(160)
   if expect:
-   check(st.active.is_empty() and st.pending.is_empty() and st.requested.is_empty() and st.bodies.is_empty() and st.dormant.is_empty() and st.get_child_count()==0 and st.loads==st.drops and st.peak<=6 and st.errors.is_empty(),"zero rural art, collision and outstanding resources on departure")
+   check(st.active.is_empty() and st.pending.is_empty() and st.requested.is_empty() and st.bodies.is_empty() and st.dormant.is_empty() and st.get_child_count()==6 and st.distant.size()==6 and st.find_children("*","CollisionObject3D",true,false).is_empty() and st.loads==st.drops and st.peak<=6 and st.errors.is_empty(),"only six visual-only silhouettes; no detailed lot, collision or pending resources on departure")
    retired+=st.drops
   var sid:int=game.session.get_instance_id();var wid:int=world.get_instance_id();var hid:int=st.get_instance_id() if is_instance_valid(st) else 0
   game.return_to_menu();await ticks(90)

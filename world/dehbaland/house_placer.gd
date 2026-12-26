@@ -13,6 +13,9 @@ const PHYS_IN_M:=60.0
 const PHYS_OUT_M:=76.0
 var land:Node3D
 var active:Dictionary={}
+var distant:Dictionary={}
+const EXTERIOR_MESHES:Dictionary={141:["shell","yard"],142:["H06_ExteriorProxy"],143:["FarSilhouette"],144:["shell","yard"],145:["far"],146:["Far"]}
+const H06_FAR=preload("res://assets/panj_housing/H06/far.glb")
 var dormant:Dictionary={}
 var bodies:Dictionary={}
 var errors:Dictionary={}
@@ -38,6 +41,34 @@ func setup(t:Node3D,shared_surface:Material)->void:
   # Use canonical ID; an overnight route change does not create another inhabitant.
   var residents:PackedStringArray=_members_by_address[address]
   residents.append(str(person.id));_members_by_address[address]=residents
+ for row:Dictionary in SITES.data.sites:_install_distant(row)
+# Keep the same authored distant silhouette (or exact exterior shell/yard).
+# No rooms, collision shapes, callbacks, resident nodes or duplicated physics.
+func _install_distant(row:Dictionary)->void:
+ var id:=int(row.address)
+ var packed:PackedScene=H06_FAR if id==142 else load(String(row.scene)) as PackedScene
+ if packed==null:return
+ var source:=packed.instantiate() as Node3D
+ var exterior:=Node3D.new();exterior.name="DistantAddress%d"%id
+ var p:=pair(row.origin_xz)
+ exterior.transform=Transform3D(Basis(Vector3.UP,deg_to_rad(float(row.yaw_deg))),Vector3(p.x,land.height_local(p.x,p.y),p.y))
+ for mesh:MeshInstance3D in source.find_children("*","MeshInstance3D",true,false):
+  if not String(mesh.name) in EXTERIOR_MESHES[id] or mesh.mesh==null:continue
+  var part:=MeshInstance3D.new();part.name=mesh.name;part.mesh=mesh.mesh
+  var local:=mesh.transform;var ancestor:Node=mesh.get_parent()
+  while ancestor!=null and ancestor!=source:
+   if ancestor is Node3D:local=(ancestor as Node3D).transform*local
+   ancestor=ancestor.get_parent()
+  part.transform=local
+  part.cast_shadow=mesh.cast_shadow;part.material_override=mesh.material_override
+  for k in mesh.get_surface_override_material_count():
+   part.set_surface_override_material(k,mesh.get_surface_override_material(k))
+  exterior.add_child(part)
+ source.free()
+ if exterior.get_child_count()==0:exterior.free();return
+ preload("res://assets/yozgand_real/materials/native_house_plaster.gd").apply(exterior)
+ preload("res://assets/yozgand_real/materials/regional_exterior_finish.gd").apply(exterior)
+ add_child(exterior);distant[id]=exterior
 func _outside_distance(row:Dictionary,p:Vector2)->float:
  return p.distance_to(pair(row.pad_center_xz))
 func update_focus(at:Vector3)->void:
@@ -49,6 +80,7 @@ func update_focus(at:Vector3)->void:
   if active.has(id):
    var lot:Node3D=active[id]
    if d>LEAVE_M:
+    if distant.has(id):distant[id].show()
     active.erase(id);dormant.erase(id);bodies.erase(id);remove_child(lot);lot.queue_free();drops+=1
    elif d>PHYS_OUT_M and not dormant.has(id):
     _physics_focus(id,false)
@@ -98,6 +130,10 @@ func _install(row:Dictionary,scene:PackedScene)->void:
  add_child(lot);active[id]=lot;loads+=1;peak=maxi(peak,active.size())
  preload("res://assets/yozgand_real/materials/native_house_plaster.gd").apply(house)
  preload("res://assets/yozgand_real/materials/regional_exterior_finish.gd").apply(house)
+ if house.has_method("update_camera"):
+  var cam:=get_viewport().get_camera_3d()
+  if is_instance_valid(cam):house.update_camera(cam.global_position)
+ if distant.has(id):distant[id].hide()
  _apron(lot,house.get_node(row.anchors.gate).global_position,pair(row.road_edge_xz))
  var original:Dictionary={}
  for obj:CollisionObject3D in lot.find_children("*","CollisionObject3D",true,false):original[obj]=obj.process_mode

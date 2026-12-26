@@ -33,6 +33,7 @@ var corridor: Node3D
 var panj: Node3D
 var terrain: Node3D
 var visual_valley: Node3D
+var _valley_field_revision:=-1
 var family_layer: Node3D
 ## Off by default for the historical visit and resource/physics QA.
 ## Primary scene callers opt in before attaching this world to the tree.
@@ -341,7 +342,9 @@ func set_visit_focus(at: Vector3) -> void:
 	if is_instance_valid(solo_route_signs):solo_route_signs.update_solo_contacts(at)
 	if is_instance_valid(corridor):
 		corridor.set_focus(at)
-		if is_instance_valid(visual_valley):visual_valley.sync_native_ground(corridor.fields)
+		if is_instance_valid(visual_valley) and _valley_field_revision!=corridor.field_revision:
+			visual_valley.sync_native_ground(corridor.fields)
+			_valley_field_revision=corridor.field_revision
 	if is_instance_valid(route_context):
 		route_context.update_focus(at)
 	if is_instance_valid(panj):
