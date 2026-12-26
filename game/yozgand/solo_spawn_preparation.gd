@@ -7,11 +7,27 @@ const TIMEOUT_MS:=180000
 const PROBE_PRESENTS:=8 # six reflection faces, then the initial view
 const VIEW_PRESENTS:=3 # no stationary probe in this quality profile
 const QUIET:=3
+const SUPPORT_SAMPLES:=3
 var presented:=0
 var error:=""
 var report:Dictionary={}
 var taxi_ready_checks:=0
 const TAXI_READY_CHECK_LIMIT:=30
+var _support_tick:=-1
+var _support_streak:=0
+
+func _reset_support()->void:
+	_support_tick=-1
+	_support_streak=0
+
+func _observe_support(grounded:bool,at:Vector3,tick:int)->int:
+	if not grounded or not at.is_finite():
+		_support_tick=tick
+		_support_streak=0
+	elif tick!=_support_tick:
+		_support_tick=tick
+		_support_streak=mini(_support_streak+1,SUPPORT_SAMPLES)
+	return _support_streak
 func _post_draw()->void:presented+=1
 func _valid(shell,scene,ticket:int)->bool:
 	return is_instance_valid(shell) and shell.is_inside_tree() and ticket==shell._mount_sequence and shell._loading and is_instance_valid(scene) and not scene.is_queued_for_deletion() and shell.session==scene
@@ -73,7 +89,9 @@ func run(shell:Node,s:CanvasLayer,ticket:int)->bool:
 	var desktop_simulation:=OS.get_name()!="Android" and OS.has_feature("editor") and not RenderingServer.is_render_loop_enabled()
 	var dummy:=headless or desktop_simulation
 	var active_ms:=0
-	var prev_ms:=Time.get_ticks_msec()
+	var wall_started:=Time.get_ticks_msec()
+	var prev_ms:=wall_started
+	var max_frame_gap:=0
 	var last_label:=""
 	var near_clear:=false
 	var base:=0
@@ -91,12 +109,20 @@ func run(shell:Node,s:CanvasLayer,ticket:int)->bool:
 		var now:=Time.get_ticks_msec()
 		if s._app_paused or not s._app_focused:
 			prev_ms=now
+			_reset_support()
 			continue
-		active_ms+=mini(10000,now-prev_ms);prev_ms=now
+		var frame_gap:=now-prev_ms
+		max_frame_gap=maxi(max_frame_gap,frame_gap)
+		active_ms+=mini(10000,frame_gap);prev_ms=now
 		peek=_queues(s)
+		# A height/road lookup is not physics. Let the real locked player
+		# settle against streamed collision in several distinct physics
+		# observations; the renderer may call this twice in one physics tick.
+		var support:=_observe_support(s.visitor.is_on_floor(),s.visitor.global_position,Engine.get_physics_frames())
+		peek.collision=int(support<SUPPORT_SAMPLES)
 		# Do not bake a stationary reflection from a half-loaded neighbourhood.
 		# Let the same original bounded probe scan see all initial static pages.
-		if is_instance_valid(s._reflection_bank) and not s._spawn_probes_allowed and peek.sites==0 and peek.plants==0 and peek.parking==0 and peek.traffic==0 and peek.people==0:
+		if is_instance_valid(s._reflection_bank) and not s._spawn_probes_allowed and peek.sites==0 and peek.plants==0 and peek.parking==0 and peek.traffic==0 and peek.people==0 and peek.collision==0:
 			s._spawn_probes_allowed=true
 			peek.reflections=1 # Give the next physics tick a chance to start capture.
 		report.geometry_checks+=1
@@ -105,7 +131,7 @@ func run(shell:Node,s:CanvasLayer,ticket:int)->bool:
 			report.peak_pending[k]=maxi(int(report.peak_pending.get(k,0)),int(peek[k]))
 			if int(peek[k])>0:waiting=true
 		var phase:="spawn_view"
-		if peek.sites or peek.plants:phase="spawn_area"
+		if peek.sites or peek.plants or peek.collision:phase="spawn_area"
 		elif peek.parking or peek.traffic or peek.people:phase="spawn_life"
 		elif peek.reflections:phase="spawn_light"
 		if phase!=last_label:
@@ -147,9 +173,16 @@ func run(shell:Node,s:CanvasLayer,ticket:int)->bool:
 		report.final_pending=peek
 		if is_instance_valid(s._reflection_bank):report.initial_reflection_tags=s._reflection_bank.tagged_count
 		report.elapsed_ms=active_ms
+		report.wall_elapsed_ms=Time.get_ticks_msec()-wall_started
+		report.max_observed_foreground_frame_gap_ms=max_frame_gap
+		report.grounded_physics_observations=_support_streak
 		if not dummy:RenderingServer.frame_post_draw.disconnect(_post_draw)
 		return true
 	if not dummy and RenderingServer.frame_post_draw.is_connected(_post_draw):RenderingServer.frame_post_draw.disconnect(_post_draw)
+	report.elapsed_ms=active_ms
+	report.wall_elapsed_ms=Time.get_ticks_msec()-wall_started
+	report.max_observed_foreground_frame_gap_ms=max_frame_gap
+	report.grounded_physics_observations=_support_streak
 	report.error=error
 	report.final_pending=peek
 	return false

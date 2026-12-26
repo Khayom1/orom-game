@@ -67,7 +67,8 @@ func run()->void:
 	for v:int in data.final_pending.values():
 		if v!=0:cleared=false
 	ck(cleared and int(data.geometry_checks)>0,"all required local queues and traffic paths ready")
-	ck(s.visitor.is_on_floor(),"playable start is physically grounded")
+	ck(s.visitor.is_on_floor() and int(data.get("grounded_physics_observations",0))>=3,"real collision settles for three distinct native physics observations before control")
+	ck(data.final_pending.has("collision") and int(data.get("wall_elapsed_ms",-1))>=int(data.elapsed_ms),"collision gate and monotonic wall time explicitly reported")
 	var regional:Node=s.world.get_node("PanjMarketTaxi/RegionalRoadTraffic")
 	ck(regional.route.ready and regional.get_node("LocalRoadTraffic").routes_ready(),"traffic road registry actually populated before control")
 	ck(is_equal_approx(s.viewport.scaling_3d_scale,1.) and s.viewport.size==root.size,"unchanged native render dimensions")
