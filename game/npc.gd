@@ -110,10 +110,9 @@ func _water_bed_at(x: float, z: float) -> float:
 
 func _sample_water() -> void:
 	water_level=water_surface_at(global_position.x,global_position.z)
-	var ground_y:=_water_bed_at(global_position.x,global_position.z)
-	# An upright, physically supported actor may be standing on a rock or deck.
+	# Upright supported actors use their actual feet; avoid a discarded bed lookup.
 	# A prone capsule's origin is not its floor contact, so retain the true bed.
-	if is_on_floor() and swim_motion.weight<.01:ground_y=global_position.y
+	var ground_y:=global_position.y if is_on_floor() and swim_motion.weight<.01 else _water_bed_at(global_position.x,global_position.z)
 	swim_motion.sample(water_level,ground_y,global_position.y)
 	swimming=swim_motion.active
 	in_water=swim_motion.in_water

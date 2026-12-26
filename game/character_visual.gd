@@ -1327,14 +1327,17 @@ func _grip_fingers(rig: Skeleton3D, bones: Dictionary, side: String, strength: f
 			for joint in 3:
 				var title := "Bip01 %s Finger%d%s"%[side,finger,"" if joint==0 else str(joint)]
 				var index := rig.find_bone(title)
-				if index>=0: fingers.append({"index":index,"thumb":finger==0,"joint":joint})
+				if index>=0:
+					var base_angle:float=([0.36,0.55,0.42] if finger==0 else [0.60,1.10,0.72])[joint]
+					fingers.append({"index":index,"thumb":finger==0,"joint":joint,"base_angle":base_angle,"rest_q":rig.get_bone_rest(index).basis.get_rotation_quaternion()})
 		bones[key]=fingers
+	var blend:=clampf(weight,0.0,1.0)
 	for finger: Dictionary in bones[key]:
-		var angle: float = ([0.36,0.55,0.42] if finger.thumb else [0.60,1.10,0.72])[int(finger.joint)]*strength
-		var rest := rig.get_bone_rest(int(finger.index)).basis.get_rotation_quaternion()
-		var goal := rest*Quaternion(Vector3.BACK,angle)
-		var before := rig.get_bone_pose_rotation(int(finger.index))
-		rig.set_bone_pose_rotation(int(finger.index),before.slerp(goal,clampf(weight,0.0,1.0)))
+		var angle:float=float(finger.base_angle)*strength
+		var rest:Quaternion=finger.rest_q
+		var goal:=rest*Quaternion(Vector3.BACK,angle)
+		var before:=rig.get_bone_pose_rotation(int(finger.index))
+		rig.set_bone_pose_rotation(int(finger.index),before.slerp(goal,blend))
 
 func _steering_finger_contacts(rig:Skeleton3D,bones:Dictionary,side:String,weight:float) -> void:
 	# Only a wheel pose with explicit bases uses this solve. Fishing, sacks,

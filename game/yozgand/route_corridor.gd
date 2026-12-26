@@ -51,6 +51,12 @@ const NEAR_CACHE_LIMIT:=512
 var _near_cache:Dictionary={}
 var _near_keys:Array[Vector2i]=[]
 var _near_cursor:=0
+# Immutable route geometry after setup; two exact query positions cover
+# repeated center/ahead/center tests without quantization or changed boundaries.
+var _near_p0:=Vector2.INF
+var _near_p1:=Vector2.INF
+var _near_r0:=Vector3.INF
+var _near_r1:=Vector3.INF
 var roads := {}
 var fields := {}
 # Monotonic membership revision; collision-only updates do not dirty the visual mask.
@@ -314,6 +320,9 @@ func _local_segments(p:Vector2)->PackedInt32Array:
 
 func nearest(p:Vector2)->Vector3:
 	# x=distance along, y=height, z=absolute lateral distance.
+	if _ready_to_stream and p.is_finite():
+		if p==_near_p0:return _near_r0
+		if p==_near_p1:return _near_r1
 	var best:=INF;var nearest_q:=-1;var nearest_t:=0.0
 	for q in _local_segments(p):
 		var a:=_segment_origins[q];var d:=_segment_steps[q]
@@ -321,9 +330,13 @@ func nearest(p:Vector2)->Vector3:
 		var ds:=p.distance_squared_to(a+d*t)
 		if ds<best:
 			best=ds;nearest_q=q;nearest_t=t
-	if nearest_q<0:return Vector3(INF,INF,INF)
-	var q:=nearest_q
-	return Vector3(lerpf(station[q],station[q+1],nearest_t),lerpf(frames[q].y,frames[q+1].y,nearest_t),sqrt(best))
+	var result:=Vector3.INF
+	if nearest_q>=0:
+		var q:=nearest_q
+		result=Vector3(lerpf(station[q],station[q+1],nearest_t),lerpf(frames[q].y,frames[q+1].y,nearest_t),sqrt(best))
+	if _ready_to_stream and p.is_finite():
+		_near_p1=_near_p0;_near_r1=_near_r0;_near_p0=p;_near_r0=result
+	return result
 
 func contains_position(p:Vector3)->bool:
 	return p.is_finite() and _ready_to_stream and nearest(_xz(p)).z<=39.
