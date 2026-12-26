@@ -49,6 +49,11 @@ class RenderWorkTests(unittest.TestCase):
                     "        color += vec3(0.65, 0.79, 1.0) * smoothstep(0.898, 0.999, dots)\n")
         new_star = "        color += night_star_light(ray, star_pixel_angle)\n"
         revised = body(current, "lit_sky_filtered")
+        # The reviewed weather pass moved the haze calculation into a uniform.
+        old_haze = 'return mix(color, horizon * 0.8, mist * (1.0 - smoothstep(0.0, 0.63, y)));'
+        new_haze = 'return mix(color, weather_haze.rgb, weather_haze.a);'
+        self.assertEqual(revised.count(new_haze), 1)
+        revised = revised.replace(new_haze, old_haze)
         self.assertEqual(old_body.count(old_star), 1)
         self.assertEqual(revised.count(new_star), 1)
         self.assertEqual(old_body.replace(old_star, ""), revised.replace(new_star, ""))
@@ -79,7 +84,27 @@ class RenderWorkTests(unittest.TestCase):
         previous = (ROOT / "qa/fixtures/water_5ca9795.gdshader").read_text()
         current = (ROOT / "shaders/water.gdshader").read_text()
         marker = "    // Blend to the same geometric horizon"
-        self.assertEqual(previous.split(marker)[0], current.split(marker)[0])
+        # Pin the entire weather branch added by 7130145, then compare the
+        # original clear-air path and every surrounding operation bytewise.
+        weather = """    // Clear weather retains the original operation order and skips all
+    // weather blending. Both controls are constant across the water draw.
+    if (mist == 0.0 && rain == 0.0) {
+        float air = 1.0 - exp(-distance_to_eye * (0.0018 + mist * 0.061 + rain * 0.011));
+        color = mix(color, lake_horizon() * 0.79, air);
+    } else {
+        float clear_air = 1.0 - exp(-distance_to_eye * 0.0018);
+        color = mix(color, lake_horizon() * 0.79, clear_air);
+        if (weather_haze.a > 0.0) {
+            float weather_extinction = max(0.0, mist * 0.071 + rain * 0.012);
+            float weather_air = 1.0 - exp(-distance_to_eye * weather_extinction);
+            color = mix(color, weather_haze.rgb, weather_air);
+        }
+    }
+"""
+        self.assertEqual(current.count(weather), 1)
+        clear = weather.split('rain == 0.0) {\n')[1].split('    } else {')[0]
+        clear = ''.join(line[4:] for line in clear.splitlines(keepends=True))
+        self.assertEqual(previous.split(marker)[0], current.replace(weather, clear).split(marker)[0])
 
 
 if __name__ == "__main__":

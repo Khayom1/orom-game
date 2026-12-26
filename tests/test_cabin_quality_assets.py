@@ -8,6 +8,7 @@ import unittest
 import xml.etree.ElementTree as ET
 from tools import cabin_quality_assets as assets
 from tools import cabin_quality_model_patch as models
+from tools import steering_quality_rim_patch as rim
 
 
 class CabinArtwork(unittest.TestCase):
@@ -55,10 +56,15 @@ class CabinModelScope(unittest.TestCase):
 
     def test_both_source16_models_reconstruct_exactly_and_only_dial_indices_change(self):
         self.assertEqual({r['path'] for r in self.records},set(models.MODELS))
+        successors = {row['path']: row for row in rim.check_all()}
         for r in self.records:
             with self.subTest(path=r['path']):
                 raw=(models.ROOT/r['path']).read_bytes()
-                doc,blob,_=models.unpack(raw)
+                # Compare each phase against its own input. The current GLB
+                # must first reproduce the exact, independently pinned rim patch.
+                current,_,_=models.unpack(raw)
+                prior = rim.restore_prior(successors[r['path']], raw)
+                doc,blob,_=models.unpack(prior)
                 original=models.pack(base64.b64decode(r['original_json_base64']),blob[:r['original_binary_prefix_bytes']])
                 source,old_blob,_=models.unpack(original)
                 self.assertEqual(models.sha(original),models.MODELS[r['path']][0])
@@ -77,7 +83,7 @@ class CabinModelScope(unittest.TestCase):
                             self.assertEqual(doc['meshes'][mesh_id]['primitives'][primitive_id],p)
                 manifest=json.loads((models.ROOT/r['path']).with_name('manifest.json').read_text())
                 self.assertEqual((manifest['bytes'],manifest['sha256'],manifest['triangles']),
-                                 (len(raw),models.sha(raw),models.triangles(doc)))
+                                 (len(raw),models.sha(raw),models.triangles(current)))
 
     def test_model_scope_rejects_unrelated_hinge_material_or_position_change(self):
         r=self.records[0]

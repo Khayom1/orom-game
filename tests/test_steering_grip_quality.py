@@ -13,7 +13,15 @@ class SteeringGripScope(unittest.TestCase):
         for key,expected in PROTECTED.items():
             path,name=key.split("::")
             with self.subTest(path=path,method=name):
-                self.assertEqual(hashlib.sha256(function_body((ROOT/path).read_text(),name).encode()).hexdigest(),expected)
+                source = function_body((ROOT/path).read_text(), name)
+                if name == '_update_car_camera':
+                    # The later view switch snaps on the first exterior frame.
+                    # Require that exact change and keep the old whole-body pin.
+                    for revised, original in [('focus: bool, snap:=false)', 'focus: bool)'),
+                                              ('if interior or snap else', 'if interior else')]:
+                        self.assertEqual(source.count(revised), 1)
+                        source = source.replace(revised, original)
+                self.assertEqual(hashlib.sha256(source.encode()).hexdigest(),expected)
     def test_all_three_driver_roles_pass_real_frame_and_bases(self):
         product=(ROOT/'game/product_world.gd').read_text()
         driver=(ROOT/'game/rural_driver.gd').read_text()
