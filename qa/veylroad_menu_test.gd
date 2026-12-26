@@ -91,13 +91,19 @@ func run() -> void:
 		screen._slide_fade = -1.0
 		screen._slide_time = 8.0
 		screen._process(0.1)
-		check(screen._slide_fade == 0.0, "start native crossfade")
+		check(screen._slide_fade == 0.0, "start single-image dip to black")
 		var next: int = screen._pending_slide_index
 		check(next != before, "shuffle never immediately repeats")
-		screen._process(0.525)
-		check(is_equal_approx(screen._slide_front.modulate.a, 0.5), "smooth half blend")
-		screen._process(0.525)
-		check(screen._slide_index == next and screen._slide_front.modulate.a == 0.0,"next actual source image")
+		check(screen.find_child("CinematicArtworkNext",true,false)==null,"no second artwork layer")
+		screen._process(.2625)
+		check(screen._slide_back.texture==screen._native_slides[before] and is_equal_approx(screen._slide_back.modulate.r,.5) and screen._slide_back.modulate.a==1.,"only outgoing illustration darkens")
+		screen._process(.2625)
+		check(screen._slide_index == next and screen._slide_back.texture==screen._native_slides[next] and screen._slide_back.modulate==Color.BLACK,"source changes at black midpoint")
+		check(screen._slide_caption.text.ends_with(screen._slide_names[next]),"caption changes with one source")
+		screen._process(.2625)
+		check(screen._slide_back.texture==screen._native_slides[next] and is_equal_approx(screen._slide_back.modulate.r,.5) and screen._slide_back.modulate.a==1.,"only incoming illustration brightens")
+		screen._process(.2625)
+		check(screen._slide_index == next and screen._slide_back.modulate==Color.WHITE,"next actual source image at full brightness")
 	elif n == 0:
 		check(screen.find_child("CinematicArtworkCurrent",true,false)==null,"honest no-image fallback")
 	else:

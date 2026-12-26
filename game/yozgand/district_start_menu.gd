@@ -75,7 +75,6 @@ var _music_handoff := false
 var _native_slides: Array[Texture2D] = []
 var _slide_names: Array[String] = []
 var _slide_back: TextureRect
-var _slide_front: TextureRect
 var _slide_caption: Label
 var _slide_index := 0
 var _slide_order: Array[int] = []
@@ -184,7 +183,6 @@ func _exit_tree() -> void:
 		_menu_music.stop()
 		_menu_music.stream = null
 	if is_instance_valid(_slide_back): _slide_back.texture = null
-	if is_instance_valid(_slide_front): _slide_front.texture = null
 	_native_slides.clear()
 	_slide_names.clear()
 
@@ -226,8 +224,6 @@ func _build_art() -> void:
 	_slide_index = _slide_order[0]
 	_slide_back = _art_layer("CinematicArtworkCurrent")
 	_slide_back.texture = _native_slides[_slide_index]
-	_slide_front = _art_layer("CinematicArtworkNext")
-	_slide_front.modulate.a = 0.0
 	# A fixed contrast gradient keeps actual images visible without changing their content.
 	var g := Gradient.new()
 	g.offsets = PackedFloat32Array([0.0, 0.29, 0.56, 1.0])
@@ -280,10 +276,9 @@ func _art_layer(key: String) -> TextureRect:
 	return art
 
 func _sync_slide_memory() -> void:
-	if not is_instance_valid(_slide_back) or not is_instance_valid(_slide_front): return
+	if not is_instance_valid(_slide_back): return
 	if not is_visible_in_tree():
 		_slide_back.texture = null
-		_slide_front.texture = null
 		_native_slides.clear()
 		_slide_names.clear()
 		set_process(false)
@@ -295,8 +290,9 @@ func _sync_slide_memory() -> void:
 		_slide_index = _slide_order[0]
 		_slide_time = 0.0
 		_slide_fade = -1.0
+		_pending_slide_index = -1
 		_slide_back.texture = _native_slides[_slide_index]
-		_slide_front.modulate.a = 0.0
+		_slide_back.modulate = Color.WHITE
 		_slide_caption.text = "Арт  ·  " + _slide_names[_slide_index]
 		set_process(_native_slides.size()>1)
 
@@ -337,17 +333,25 @@ func _art_camera(layer: TextureRect, progress: float, index: int) -> void:
 
 func _process(delta: float) -> void:
 	if _native_slides.size() < 2 or not is_visible_in_tree() or not _music_focused: return
+	# A dip to black with one opaque TextureRect: outgoing and incoming
+	# illustrations can never be composited together. Change the source
+	# exactly once at the midpoint, even when a long frame crosses it.
 	if _slide_fade >= 0.0:
 		_slide_fade = minf(1.0, _slide_fade + delta / 1.05)
-		var a := _slide_fade * _slide_fade * (3.0 - 2.0 * _slide_fade)
-		_slide_front.modulate.a = a
-		_art_camera(_slide_front, _slide_fade*.12, _pending_slide_index)
-		if _slide_fade >= 1.0:
+		if _slide_fade >= .5 and _slide_index != _pending_slide_index:
 			_slide_index = _pending_slide_index
 			_slide_back.texture = _native_slides[_slide_index]
-			_art_camera(_slide_back,.12,_slide_index)
-			_slide_front.modulate.a = 0.0
 			_slide_caption.text = "Арт  ·  " + _slide_names[_slide_index]
+		var side:=absf(2.0*_slide_fade-1.0)
+		var value:=side*side*(3.0-2.0*side)
+		# Modulate colour, never alpha. Keep the screen fully covered and
+		# the independent menu controls readable through the transition.
+		_slide_back.modulate = Color(value,value,value,1.0)
+		if _slide_fade >= .5:
+			_art_camera(_slide_back,(_slide_fade-.5)*.24,_slide_index)
+		if _slide_fade >= 1.0:
+			_slide_back.modulate = Color.WHITE
+			_pending_slide_index = -1
 			_slide_fade = -1.0
 			_slide_time = 0.0
 		return
@@ -356,9 +360,6 @@ func _process(delta: float) -> void:
 	_art_camera(_slide_back, .12 + .88*minf(1.0,_slide_time/interval), _slide_index)
 	if _slide_time >= interval:
 		_pending_slide_index = _choose_next_slide()
-		_slide_front.texture = _native_slides[_pending_slide_index]
-		_art_camera(_slide_front,0.,_pending_slide_index)
-		_slide_front.modulate.a = 0.0
 		_slide_fade = 0.0
 
 func _build_menu_music() -> void:

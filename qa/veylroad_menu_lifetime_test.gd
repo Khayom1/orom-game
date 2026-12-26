@@ -59,7 +59,6 @@ func run() -> void:
 			screen._native_slides.append(ImageTexture.create_from_image(im))
 			screen._slide_names.append("TEST SENTINEL "+str(i))
 		if not is_instance_valid(screen._slide_back):screen._slide_back = screen._art_layer("TestOnlyCurrent")
-		if not is_instance_valid(screen._slide_front):screen._slide_front = screen._art_layer("TestOnlyNext")
 		if not is_instance_valid(screen._slide_caption):
 			screen._slide_caption = Label.new()
 			screen.add_child(screen._slide_caption)
@@ -68,7 +67,7 @@ func run() -> void:
 	screen._slide_time = 0.0
 	screen._slide_fade = -1.0
 	screen._slide_back.texture = screen._native_slides[screen._slide_index]
-	screen._slide_front.modulate.a = 0.0
+	screen._slide_back.modulate = Color.WHITE
 	var start_count := screen.get_child_count()
 	var all_continued := true
 	var bag_seen: Dictionary = {screen._slide_index:true}
@@ -83,13 +82,17 @@ func run() -> void:
 		if bag_seen.size() == screen._native_slides.size(): bag_seen.clear()
 		if bag_seen.has(expected): all_continued=false
 		bag_seen[expected]=true
-		screen._process(0.525)
-		if not is_equal_approx(screen._slide_front.modulate.a,0.5):all_continued=false
-		screen._process(0.525)
-		if screen._slide_index != expected or screen._slide_back.texture != screen._native_slides[expected] or screen._slide_front.modulate.a != 0.0:
+		screen._process(.2625)
+		if screen._slide_back.texture != screen._native_slides[former] or not is_equal_approx(screen._slide_back.modulate.r,.5) or screen._slide_back.modulate.a!=1.:all_continued=false
+		screen._process(.2625)
+		if screen._slide_index != expected or screen._slide_back.texture != screen._native_slides[expected] or screen._slide_back.modulate!=Color.BLACK:all_continued=false
+		screen._process(.2625)
+		if screen._slide_back.texture != screen._native_slides[expected] or not is_equal_approx(screen._slide_back.modulate.r,.5) or screen._slide_back.modulate.a!=1.:all_continued=false
+		screen._process(.2625)
+		if screen._slide_index != expected or screen._slide_back.texture != screen._native_slides[expected] or screen._slide_back.modulate != Color.WHITE:
 			all_continued=false
 	ck(all_continued,"4800 native slideshow transition intervals wrap forever")
-	ck(screen.get_child_count()==start_count,"slideshow doesn't create additional layers over simulated hours")
+	ck(screen.get_child_count()==start_count and screen.find_child("CinematicArtworkNext",true,false)==null,"single artwork layer remains stable over simulated hours")
 	screen.show_loading()
 	var previous: int = screen._slide_index
 	screen._process(4.9)
