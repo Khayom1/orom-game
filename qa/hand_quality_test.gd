@@ -116,6 +116,24 @@ func run()->void:
 	check("original assets and source remain unchanged during the gate",unchanged)
 	var passed:=checks.all(func(row):return row.passed)
 	FileAccess.open("res://build/hand-quality-native.json",FileAccess.WRITE).store_string(JSON.stringify({"passed":passed,"checks":checks,"observations":observations,"source_hashes":sources,"asset_hashes":assets,"source_unchanged":unchanged,"engine":Engine.get_version_info().string,"scope":"Actual imported skin compared with source16 original pole, same tip targets and original assets. A mathematical native gate does not approve close-view realism."},"\t"))
-	world.queue_free();await process_frame;await process_frame
+	# Renderer instances must release their override RIDs before the last
+	# Resource references are released. Preserve all imported-skin checks.
+	var retained:Array[Material]=[]
+	for mesh:MeshInstance3D in world.find_children("*","MeshInstance3D",true,false):
+		if mesh.material_override!=null:retained.append(mesh.material_override)
+		if mesh.material_overlay!=null:retained.append(mesh.material_overlay)
+		if mesh.mesh!=null:
+			for slot:int in mesh.mesh.get_surface_count():
+				var override:=mesh.get_surface_override_material(slot)
+				if override!=null:
+					retained.append(override)
+					print("HAND_TEARDOWN retained=",mesh.get_path()," slot=",slot," material=",override.resource_name)
+					mesh.set_surface_override_material(slot,null)
+		mesh.material_override=null;mesh.material_overlay=null
+	for i in 4:await process_frame
+	world.queue_free()
+	for i in 4:await process_frame
+	retained.clear()
+	for i in 2:await process_frame
 	print("OROM_HAND_QUALITY_OK" if passed else "OROM_HAND_QUALITY_FAILED")
 	quit(0 if passed else 1)

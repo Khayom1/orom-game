@@ -181,6 +181,18 @@ jobs:
           run_save bad-car 3
           run_save bad-foot 3
           run_save bad-route 4
+          healthy="$(mktemp -d "$RUNNER_TEMP/healthy.XXXXXXXX")"
+          XDG_DATA_HOME="$healthy" timeout 300 godot --headless --path . --script qa/code38_solo_continue_world.gd -- --write-world 2>&1 | tee build/continue-healthy-write.log
+          grep -F 'SOLO_WORLD RESULT 4/4' build/continue-healthy-write.log
+          XDG_DATA_HOME="$healthy" timeout 300 godot --headless --path . --script qa/code38_solo_continue_world.gd -- --continue-world 2>&1 | tee build/continue-healthy-read.log
+          grep -F 'SOLO_WORLD RESULT 6/6' build/continue-healthy-read.log
+          XDG_DATA_HOME="$healthy" timeout 300 godot --headless --path . --script qa/code38_solo_continue_world.gd -- --new-world 2>&1 | tee build/continue-healthy-new.log
+          grep -F 'SOLO_WORLD RESULT 4/4' build/continue-healthy-new.log
+          occupied="$(mktemp -d "$RUNNER_TEMP/occupied.XXXXXXXX")"
+          XDG_DATA_HOME="$occupied" timeout 300 godot --headless --path . --script qa/code38_occupied_continue.gd -- --write-bmw 2>&1 | tee build/continue-occupied-write.log
+          grep -F 'SOLO_WORLD RESULT 5/5' build/continue-occupied-write.log
+          XDG_DATA_HOME="$occupied" timeout 300 godot --headless --path . --script qa/code38_occupied_continue.gd -- --read-bmw 2>&1 | tee build/continue-occupied-read.log
+          grep -F 'SOLO_WORLD RESULT 8/8' build/continue-occupied-read.log
           if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/continue-*.log; then exit 1; fi
       - name: Real two and three process gameplay
         shell: bash
