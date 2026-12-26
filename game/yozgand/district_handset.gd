@@ -44,6 +44,7 @@ func toggle()->void:
 		phone=Phone.new()
 		phone.save_directory=directory
 		phone.district_world=district
+		phone.district_order_fleet=session.fleet
 		phone.district_voice=_voice
 		phone.district_voice_status=_call_note
 		add_child(phone)
