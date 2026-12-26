@@ -6,6 +6,8 @@ signal occupant_changed(aboard:bool)
 const Vehicle=preload("res://game/yozgand/fleet/runtime/stage/stage_vehicle.gd")
 const Condition=preload("res://game/yozgand/fleet/runtime/condition/vehicle_condition.gd")
 const Catalog=preload("res://game/yozgand/fleet/runtime/chassis/chassis_catalog.gd")
+const Orders=preload("res://game/yozgand/district_car_orders.gd")
+var orders:RefCounted
 const BMW=preload("res://game/yozgand/bmw_m5_cs.gd")
 const Roster=preload("res://game/yozgand/district_fleet_roster.json")
 const CarSound=preload("res://game/yozgand/district_vehicle_sound.gd")
@@ -144,6 +146,22 @@ func setup(owner:CanvasLayer,world:Node3D,player:CharacterBody3D,hud:Control,lay
 		lighting.lighting_mode_changed.connect(func(mode:int):visual.set_lane_day(mode==0))
 	else:
 		visual.allow_lane_coat=false
+	orders=Orders.new()
+	orders.setup(self)
+	if orders.enabled():
+		# A new Solo world has no private pre-spawn cars. LAN's established
+		# owner-slot topology remains untouched.
+		_panj_start=false
+		parking_ready=true
+
+func orders_enabled()->bool:return orders!=null and orders.enabled()
+
+func delivery_map_contact()->RefCounted:
+	if _world_contact==null:_world_contact=WorldContact.for_world(land)
+	return _world_contact
+
+func restore_ordered_vehicle(instance_id:String,at:Vector3,yaw:float)->RigidBody3D:
+	return orders.restore(instance_id,at,yaw) if orders_enabled() else null
 
 func tick(delta:float,legacy:Node)->void:
 	if not parking_ready:
@@ -153,12 +171,13 @@ func tick(delta:float,legacy:Node)->void:
 		else:parking_ready=true
 	# BMW lives in the marked Panj visitor parking, outside the lane. Keep
 	# original four private parking identities and network wire untouched.
-	if parking_ready and lan_role.is_empty() and (not is_instance_valid(panj_bmw) or (not _panj_start and _panj_extra<2)):
+	if parking_ready and lan_role.is_empty() and not orders_enabled() and (not is_instance_valid(panj_bmw) or (not _panj_start and _panj_extra<2)):
 		_bmw_scan-=delta
 		if _bmw_scan<=0.:
 			_bmw_scan=.8
 			if not is_instance_valid(panj_bmw):_try_panj_bmw()
 			else:_try_panj_from_village()
+	if orders!=null:orders.tick()
 	_visual_clock+=minf(delta,.15)
 	_lod_elapsed+=delta
 	if _lod_elapsed>=.075:
@@ -356,13 +375,13 @@ func _ground(xz:Vector2,excluded:Array[RID]=[])->Dictionary:
 func _place(i:int)->void:
 	_place_row(i,_slots[i],Roster.data.vehicles[i],true)
 
-func _place_row(i:int,slot:Dictionary,row:Dictionary,report_failure:bool)->bool:
+func _place_row(i:int,slot:Dictionary,row:Dictionary,report_failure:bool,restoring:=false)->bool:
 	var p:=Vector2(float(slot.x),float(slot.z))
 	var yaw:=deg_to_rad(float(slot.yaw_deg))
 	var upright:=Basis(Vector3.UP,yaw)
 	var spec:=Catalog.get_spec(row.model_key)
 	var dims:Vector3=spec.dims
-	if not p.is_finite() or not land.valid_visit_position(Vector3(p.x,0,p.y)) or p.distance_to(Vector2(actor.global_position.x,actor.global_position.z))<4.:
+	if not p.is_finite() or not land.valid_visit_position(Vector3(p.x,0,p.y)) or ((not restoring or actor.enabled) and p.distance_to(Vector2(actor.global_position.x,actor.global_position.z))<4.):
 		if report_failure:failures.append(row.instance_id+": position")
 		return false
 	var centre:=_ground(p)
@@ -388,7 +407,7 @@ func _place_row(i:int,slot:Dictionary,row:Dictionary,report_failure:bool)->bool:
 	var seat_origin:Vector3=centre.position
 	q.transform=Transform3D(basis,seat_origin+basis.y*(dims.y*.5+.14))
 	q.collision_mask=WORLD_MASK
-	q.exclude=[actor.get_rid()]
+	q.exclude=[] if restoring else [actor.get_rid()]
 	if not get_world_3d().direct_space_state.intersect_shape(q,1).is_empty():
 		if report_failure:failures.append(row.instance_id+": blocked parking stall")
 		return false

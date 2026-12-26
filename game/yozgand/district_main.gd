@@ -286,6 +286,9 @@ func _mount(networked:bool,solo_checkpoint:Dictionary={})->void:
 	await get_tree().process_frame
 	await get_tree().process_frame
 	if ticket!=_mount_sequence or not _loading:return
+	# Stop an in-flight title preview from claiming the same native GLTF load.
+	if menu.has_method("finish_showcase_io"):await menu.call("finish_showcase_io")
+	if ticket!=_mount_sequence or not _loading:return
 	record_mount_stage("resources")
 	var source:PackedScene
 	if DisplayServer.get_name()=="headless":
@@ -349,6 +352,7 @@ func _mount(networked:bool,solo_checkpoint:Dictionary={})->void:
 	await get_tree().process_frame
 	if ticket!=_mount_sequence or not is_instance_valid(scene) or scene!=session or scene.is_queued_for_deletion():return
 	if not networked:scene.release_spawn_input()
+	menu.set_loading_stage("ready", STAGE_LABELS["ready"])
 	menu.hide()
 	_loading=false
 	mount_stage="ready"
@@ -364,7 +368,7 @@ func record_mount_stage(stage:String)->void:
 	mount_stage=stage
 	print("OROM_STARTUP ",stage)
 	if is_instance_valid(menu) and menu.page=="loading":
-		menu.show_status(str(STAGE_LABELS.get(stage,"Омодасозии манзара"))+"…")
+		menu.set_loading_stage(stage,str(STAGE_LABELS.get(stage,"Омодасозии манзара"))+"…")
 	if mobile_startup_profile:
 		var mark:=FileAccess.open(STARTUP_JOURNAL,FileAccess.WRITE)
 		if mark!=null:mark.store_line(stage)

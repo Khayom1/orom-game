@@ -1,0 +1,120 @@
+{
+  "capture_backend": "native Godot desktop software render; not Android performance",
+  "records": [
+    {
+      "adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+      "draws": 289,
+      "eye": "[X: (0.088437, 0.0, 0.996082), Y: (0.002745, 0.999996, -0.000244), Z: (-0.996078, 0.002756, 0.088437), O: (-147.0, 0.8892, -16.8)]",
+      "location": "native_slide_yozgand",
+      "pixels": [
+        1280,
+        720
+      ],
+      "player_anchor": "(-150.1377, -0.679904, -16.52142)",
+      "quality": 2,
+      "renderer": "mobile",
+      "scale": 1.0,
+      "source": "genuine Godot SubViewport, QA lens only; no replacement assets",
+      "triangles": 452856,
+      "world": "Yozgand"
+    },
+    {
+      "adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+      "draws": 133,
+      "eye": "[X: (-0.909747, 0.0, 0.415163), Y: (0.003771, 0.999959, 0.008264), Z: (-0.415146, 0.009084, -0.90971), O: (731.0437, 9.923208, 2928.449)]",
+      "location": "native_slide_highway",
+      "pixels": [
+        1280,
+        720
+      ],
+      "player_anchor": "(729.736, 8.200502, 2925.583)",
+      "quality": 2,
+      "renderer": "mobile",
+      "scale": 1.0,
+      "source": "genuine Godot SubViewport, QA lens only; no replacement assets",
+      "triangles": 207477,
+      "world": "Yozgand"
+    },
+    {
+      "adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+      "draws": 114,
+      "eye": "[X: (0.62686, 0.0, 0.779132), Y: (0.037207, 0.998859, -0.029935), Z: (-0.778243, 0.047755, 0.626145), O: (2875.19, 15.30667, 5560.896)]",
+      "location": "native_slide_panj",
+      "pixels": [
+        1280,
+        720
+      ],
+      "player_anchor": "(2872.735, 13.72167, 5562.87)",
+      "quality": 2,
+      "renderer": "mobile",
+      "scale": 1.0,
+      "source": "genuine Godot SubViewport, QA lens only; no replacement assets",
+      "triangles": 397253,
+      "world": "Yozgand"
+    },
+    {
+      "adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+      "draws": 117,
+      "eye": "[X: (-0.824036, 0.0, 0.566537), Y: (0.003907, 0.999976, 0.005683), Z: (-0.566524, 0.006897, -0.824016), O: (2861.493, 15.30667, 5563.213)]",
+      "location": "native_slide_market",
+      "pixels": [
+        1280,
+        720
+      ],
+      "player_anchor": "(2859.708, 13.72167, 5560.618)",
+      "quality": 2,
+      "renderer": "mobile",
+      "scale": 1.0,
+      "source": "genuine Godot SubViewport, QA lens only; no replacement assets",
+      "triangles": 279257,
+      "world": "Yozgand"
+    }
+  ],
+  "source_commit": "320699bb7f1233a77ca69df6dd6695f125666be2",
+  "slideshow": [
+    {
+      "path": "assets/ui/native_slide_highway.jpg",
+      "size": [
+        1280,
+        720
+      ],
+      "original_png_sha256": "087b1c2ee35827c5c3616f4302268fc9b1d57d2316e10ba687253050f56ee236",
+      "jpeg_sha256": "98ba66f0bcf0d3e6a4f466e81cf59fde11400705e79eb5355767d04df6db3e1a",
+      "resized": false
+    },
+    {
+      "path": "assets/ui/native_slide_market.jpg",
+      "size": [
+        1280,
+        720
+      ],
+      "original_png_sha256": "196d266de5e62b2f3342c75b3d4ba6d75efe523f34631ad55ebc3db59e7bc743",
+      "jpeg_sha256": "6be2233a32eee5e6860812fe0fc4aadd241374c1f55b028acc5003f54094578e",
+      "resized": false
+    },
+    {
+      "path": "assets/ui/native_slide_panj.jpg",
+      "size": [
+        1280,
+        720
+      ],
+      "original_png_sha256": "705aa69a0500ceb76ee5c78b054057af08333a46a535cd87d4bb561c65f64bff",
+      "jpeg_sha256": "a580a9ef44150544f065357af8768efd610b51f554517758488acc8585dc9fe9",
+      "resized": false
+    },
+    {
+      "path": "assets/ui/native_slide_yozgand.jpg",
+      "size": [
+        1280,
+        720
+      ],
+      "original_png_sha256": "404f48123a6f31f5ed40fd02cd843cf857be8f7880089738442a30c3d1ae2bb5",
+      "jpeg_sha256": "e60f6a2782eb4e97f4325967273978687ddcad217e0016285631276824fda2d9",
+      "resized": false
+    }
+  ],
+  "workflow_run": 51928900817,
+  "artifact_id": 17904373110,
+  "artifact_sha256": "86f4839ca1e54561bbe3b39375b5db4cf8c0c91a0caccde70a7c33e28f0e01b3",
+  "review": "All four PNG frames visually inspected. Current gameplay visuals, not photo realism or Android measurement. Market first because it has clear authentic Tajik in-game signage and composition."
+}

@@ -55,7 +55,7 @@ var footing_kind: StringName = &"ground"
 var _footing_at := Vector3.INF
 var _footing_wait := 0.0
 var landing_recovery := 0.0
-# After automatic Solo recovery, the solver's previous floor belongs to the old
+# After automatic recovery, the solver's previous floor belongs to the old
 # pose. Wait for fresh contact before arming jump grace or reporting footsteps.
 var _await_recovery_floor := false
 var water_level := -INF
@@ -331,23 +331,26 @@ func _physics_process(delta: float) -> void:
 		if is_finite(floor_at):
 			bottom = floor_at - 14.0
 	var invalid_pose := global_position.y < bottom or not in_bounds
-	if is_on_floor() and not in_water and (in_bounds or not restricted_visit) and (not district_ground_motion or not invalid_pose):
+	# Contacts may exist on collision outside the playable bounds or on a
+	# retained slab beneath the playable floor. Never promote such a pose
+	# to a checkpoint, in Solo, LAN, or the original free-walk world.
+	if is_on_floor() and not in_water and not invalid_pose:
 		last_safe_position = global_position
 	if invalid_pose:
 		_reset_pinch()
 		global_position = last_safe_position + Vector3.UP * 0.1
+		reset_physics_interpolation()
 		velocity = Vector3.ZERO
-		if district_ground_motion:
-			# This correction is not a stride, jump or landing. Keep held input
-			# and the original recovery destination; only discard transient state.
-			coyote_time=0.;jump_buffer=0.;_jump_prepare_time=-1.;jump_preparation=0.
-			locomotion_speed=0.;distance_since_step=0.
-			_clear_land_state()
-			if swim_motion.dive_enabled:swim_motion.reset_dive()
-			if _crouch!=null:_crouch.wants_low=false
-			_await_recovery_floor=true
-			_update_camera(delta)
-			return
+		# This correction is not a stride, jump or landing. Keep held input
+		# and the original recovery destination; only discard transient state.
+		coyote_time=0.;jump_buffer=0.;_jump_prepare_time=-1.;jump_preparation=0.
+		locomotion_speed=0.;distance_since_step=0.
+		_clear_land_state()
+		if swim_motion.dive_enabled:swim_motion.reset_dive()
+		if _crouch!=null:_crouch.wants_low=false
+		_await_recovery_floor=true
+		_update_camera(delta)
+		return
 	var reacquiring := _await_recovery_floor
 	if reacquiring and is_on_floor():_await_recovery_floor=false
 	# Releasing a run lowers the stride threshold. A partially completed
