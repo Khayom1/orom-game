@@ -255,6 +255,8 @@ func _bridge(state: PhysicsDirectBodyState3D) -> void:
  # BMW factory electronic forward governor; no forced velocity or teleport.
  if model_key=="bmw_m5_cs" and speed>0.:
   _power_input.throttle *= 1.0-smoothstep(300./3.6,305./3.6,speed)
+ if model_key=="porsche_911_gt3_rs" and speed>0.:
+  _power_input.throttle *= 1.0-smoothstep(292./3.6,296./3.6,speed)
  _power_input.combustion_derate = clampf(float(_view.get("torque_bp",0))/10000.0,0.0,1.0)
  _readback = _power.tick(_power_input)
  if not _readback.ok:
@@ -322,6 +324,7 @@ func sync_visual_wheels(delta: float) -> void:
   var gear: int = _readback.gear if _readback else 0
   var fuel := float(_view.get("condition",{}).get("fuel_ml",0)) / 52000.0
   _visual_cache.update_astra(_art,linear_velocity,telemetry.get("steering_center_rad",0.0),rpm,fuel,gear)
+ if model_key=="porsche_911_gt3_rs":_visual_cache.update_porsche_steering(_art,float(telemetry.get("steering_center_rad",0.0)))
  var native: Array = telemetry.get("wheels",[])
  if native.size()!=4:
   return

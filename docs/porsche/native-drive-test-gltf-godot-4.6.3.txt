@@ -1,0 +1,68 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PORSCHE_PASS native actual imported Porsche, condition, chassis and powertrain all attachable
+PORSCHE_PASS official 992.1 mass/axles/power and seven exact PDK ratios
+PORSCHE_PASS actual RWD only, no AWD substitution
+PORSCHE_PASS real staggered loaded tyre radii
+PORSCHE_PASS actual separate far triangle/draw budget (36292, 24)
+PORSCHE_PASS true centered tyre/rim pivot Porsche_Wheel_FL
+PORSCHE_PASS caliper fixed to steer/suspension hub, not roll Porsche_Caliper_FL
+PORSCHE_PASS true centered tyre/rim pivot Porsche_Wheel_FR
+PORSCHE_PASS caliper fixed to steer/suspension hub, not roll Porsche_Caliper_FR
+PORSCHE_PASS true centered tyre/rim pivot Porsche_Wheel_RL
+PORSCHE_PASS caliper fixed to steer/suspension hub, not roll Porsche_Caliper_RL
+PORSCHE_PASS true centered tyre/rim pivot Porsche_Wheel_RR
+PORSCHE_PASS caliper fixed to steer/suspension hub, not roll Porsche_Caliper_RR
+PORSCHE_PASS actual near source geometry/material budgets (201847, 73)
+PORSCHE_PASS true centered tyre/rim pivot Porsche_Wheel_FL
+PORSCHE_PASS caliper fixed to steer/suspension hub, not roll Porsche_Caliper_FL
+PORSCHE_PASS true centered tyre/rim pivot Porsche_Wheel_FR
+PORSCHE_PASS caliper fixed to steer/suspension hub, not roll Porsche_Caliper_FR
+PORSCHE_PASS true centered tyre/rim pivot Porsche_Wheel_RL
+PORSCHE_PASS caliper fixed to steer/suspension hub, not roll Porsche_Caliper_RL
+PORSCHE_PASS true centered tyre/rim pivot Porsche_Wheel_RR
+PORSCHE_PASS caliper fixed to steer/suspension hub, not roll Porsche_Caliper_RR
+PORSCHE_PASS single far tier (no duplicate LOD)
+PORSCHE_PASS single near tier (no duplicate LOD)
+PORSCHE_PASS single far tier (no duplicate LOD)
+PORSCHE_PASS single near tier (no duplicate LOD)
+PORSCHE_PASS single far tier (no duplicate LOD)
+PORSCHE_PASS single near tier (no duplicate LOD)
+PORSCHE_PASS true centered tyre/rim pivot Porsche_Wheel_FL
+PORSCHE_PASS caliper fixed to steer/suspension hub, not roll Porsche_Caliper_FL
+PORSCHE_PASS true centered tyre/rim pivot Porsche_Wheel_FR
+PORSCHE_PASS caliper fixed to steer/suspension hub, not roll Porsche_Caliper_FR
+PORSCHE_PASS true centered tyre/rim pivot Porsche_Wheel_RL
+PORSCHE_PASS caliper fixed to steer/suspension hub, not roll Porsche_Caliper_RL
+PORSCHE_PASS true centered tyre/rim pivot Porsche_Wheel_RR
+PORSCHE_PASS caliper fixed to steer/suspension hub, not roll Porsche_Caliper_RR
+PORSCHE_PASS moving original GT wheel at measured exact center
+PORSCHE_PASS actual visible GT steering rotates at factory centre ratio
+PORSCHE_PASS actual optic low/running visible
+PORSCHE_PASS actual optic low/running visible
+PORSCHE_PASS actual native front and rear lamp surfaces
+PORSCHE_PASS brake only illuminates real rear optic
+PORSCHE_PASS brake only illuminates real rear optic
+PORSCHE_PASS parked lamp state can turn off
+PORSCHE_PASS parked lamp state can turn off
+PORSCHE_PASS exact two native registered bucket-seat markers
+PORSCHE_PASS native registry rejects fictitious rear seat
+PORSCHE_PASS Solo blocked-door fallback uses only two actual Porsche doors
+PORSCHE_PASS peer passenger exit and invalid rear seat fail safely
+PORSCHE_PASS both native seat foot anchors inside assigned side/front footwell
+PORSCHE_PASS both native seat foot anchors inside assigned side/front footwell
+PORSCHE_PASS four grounded wheels in real native collision environment
+PORSCHE_PASS actual selector starts in Park
+PORSCHE_PASS select Drive with stationary interlock
+PORSCHE_PASS no unintended creep in Drive with no accelerator
+PORSCHE_PASS real acceleration without forced velocity/solver safety hold 41.5747299194336
+PORSCHE_PASS actual seven-ratio transmission shifts while driving
+PORSCHE_PASS moving vehicle refuses reverse engagement
+PORSCHE_PASS native road telemetry moves rear rotating tyre
+PORSCHE_PASS native service brake stops without engine stall
+PORSCHE_PASS stationary reverse selection
+PORSCHE_PASS reverse with no accelerator does not creep
+PORSCHE_PASS actual reverse motion through original drivetrain
+PORSCHE_PASS stationary Park range available after reverse
+PORSCHE_PASS Park resists accelerator; no fake movement
+PANJ_PORSCHE_NATIVE 65/65 peak_kmh=149.669027709961 gears=[1, 2, 3, 4] near=(201847, 73) far=(36292, 24) engine=4.6.3-stable (official)

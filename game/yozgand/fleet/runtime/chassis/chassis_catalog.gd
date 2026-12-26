@@ -3,7 +3,7 @@ extends RefCounted
 
 const IDS := [
 	"opel_astra_g", "toyota_corolla_s_2012", "mercedes_s_class_1999", "lada_niva_4x4", "toyota_prado_120",
-	"vaz_2107", "vaz_2110", "vaz_2106", "daewoo_nexia", "bmw_m5_cs",
+	"vaz_2107", "vaz_2110", "vaz_2106", "daewoo_nexia", "bmw_m5_cs", "porsche_911_gt3_rs",
 ]
 
 # dry grip / wet grip / dry rolling resistance / wet rolling resistance.
@@ -22,6 +22,21 @@ const SURFACES := {
 # axle front static mass split, CG height, spring, corner & tire values are calibrated
 # estimates unless explicitly enumerated in SOURCES.md.
 const ROWS := {
+	# Porsche official MY2022 EU anchor values, actual staggered loaded mesh tire radii.
+	# Suspension/grip/CG/axle mass split are explicit game calibration estimates.
+	"porsche_911_gt3_rs": {
+		"trim_id":"porsche_992_1_gt3_rs_2023_pdk7","trim":"2023 992.1 Porsche 911 GT3 RS 7PDK","drive":"rwd",
+		"mass":1450.0,"dims":Vector3(1.900,1.322,4.572),"wb":2.457,
+		"track":Vector2(1.630,1.582),"radius":0.353,"axle_radii_m":Vector2(.339,.353),"clearance":.099,
+		"front_overhang":1.0845,"front_share":.39,"cg":.475,
+		"freq":Vector2(2.0,2.12),"damp":Vector2(.52,.49),
+		"droop":Vector2(.065,.072),"bump":Vector2(.058,.066),
+		"antiroll":Vector2(12000.,15700.),"steer_deg":31.5,"steer_rate":2.65,
+		"max_service_brake":8200.,"front_brake_share":.60,"max_handbrake":2650.,
+		"mu_factor":1.23,"loose_bonus":0.,"corner_front":74000.,"corner_rear":92500.,
+		"slip_stiffness":54800.,"wheel_inertia":1.95,"cda":.862,"rolling_factor":1.06,"yaw_factor":.78,
+	},
+
 	# BMW Group M5 CS factory anchors; suspension/damping/contact estimates.
 	"bmw_m5_cs": {
 		"trim_id":"bmw_m5_cs_f90_2021_8at","trim":"2021 F90 BMW M5 CS M xDrive 8AT","drive":"awd",

@@ -9,6 +9,7 @@ const COLUMN := {
 	"opel_astra_g":[Vector3(-.36,.812,-.35),.36,.167,.018],
 	"toyota_corolla_s_2012":[Vector3(-.36197,.86285,-.28908),.359,.16968,.016],
 	"bmw_m5_cs":[Vector3(-.39513,.82019,-.28566),.3967,.16875,.021],
+	"porsche_911_gt3_rs":[Vector3(-.351,.802,-.106),.3154,.157,.018],
 }
 
 static func apply(avatar:Node3D,car:RigidBody3D,steering:float) -> void:

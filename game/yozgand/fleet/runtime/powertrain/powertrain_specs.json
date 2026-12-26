@@ -1140,6 +1140,116 @@
         "lockup_min_kmh",
         "net_torque_curve_nm"
       ]
+    },
+    "porsche_911_gt3_rs": {
+      "trim": "2023 Porsche 911 GT3 RS 992.1 7PDK",
+      "engine": [
+        "MA1 naturally aspirated flat six",
+        3996,
+        6,
+        "naturally aspirated gasoline"
+      ],
+      "gearbox": "automatic",
+      "drive_layout": "RWD",
+      "transmission_code": "PDK seven-speed (existing automatic coupling abstraction)",
+      "gear_ratios": [
+        3.75,
+        2.38,
+        1.72,
+        1.34,
+        1.11,
+        0.96,
+        0.84
+      ],
+      "reverse_ratio": 3.42,
+      "final_drive": 4.27,
+      "transfer_high": 1.0,
+      "power_kw": 386,
+      "power_rpm": 8500,
+      "peak_torque_nm": 465,
+      "peak_torque_rpm": 6300,
+      "idle_rpm": 850,
+      "stall_rpm": 470,
+      "limiter_rpm": 9000,
+      "inertia_kgm2": 0.31,
+      "drag_idle_nm": 25,
+      "drag_slope": 0.0055,
+      "clutch_capacity_nm": 690,
+      "clutch_damping": 90,
+      "efficiency": 0.91,
+      "converter_stall_rpm": 2200,
+      "converter_ratio": 1.08,
+      "shift_duration_s": 0.13,
+      "shift_dwell_s": 0.28,
+      "lockup_min_gear": 1,
+      "lockup_min_kmh": 9,
+      "net_torque_curve_nm": [
+        [
+          0,
+          0
+        ],
+        [
+          850,
+          115
+        ],
+        [
+          1300,
+          205
+        ],
+        [
+          2500,
+          285
+        ],
+        [
+          4000,
+          375
+        ],
+        [
+          5000,
+          425
+        ],
+        [
+          6300,
+          465
+        ],
+        [
+          7100,
+          459
+        ],
+        [
+          8500,
+          433.65
+        ],
+        [
+          9000,
+          386
+        ]
+      ],
+      "source_keys": [
+        "PORSCHE_GT3_RS_MY2022_TECHNICAL_DATA"
+      ],
+      "ratio_evidence": "Porsche official MY2022 EU technical data, exact PDK ratios and final drive. LR127 automatic coupling abstraction is not a factory dual-clutch simulation; calibration values estimated.",
+      "model_id": "porsche_911_gt3_rs",
+      "trim_id": "porsche_992_1_gt3_rs_2023_pdk7",
+      "fuel_type": "petrol",
+      "cylinder_count": 6,
+      "estimate_fields": [
+        "idle_rpm",
+        "stall_rpm",
+        "inertia_kgm2",
+        "drag_idle_nm",
+        "drag_slope",
+        "clutch_capacity_nm",
+        "clutch_damping",
+        "efficiency",
+        "converter_stall_rpm",
+        "converter_ratio",
+        "shift_duration_s",
+        "shift_dwell_s",
+        "lockup_min_gear",
+        "lockup_min_kmh",
+        "net_torque_curve_nm between official anchor points"
+      ]
     }
   }
 }

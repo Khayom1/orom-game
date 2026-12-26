@@ -1,0 +1,1704 @@
+{
+  "source_file": "porsche-premium-trim-optics-mirror-camera-2K.blend",
+  "source_sha256": "15bd19b5f168cd7d26bfa470858e41bfdbc992fff52cdf6d58c0e99dcc1a6964",
+  "source_root": "992.1   /   GT3 RS",
+  "source_objects": 59,
+  "source_bounds": {
+    "01  •  Coachwork": [
+      [
+        -1.819000005722046,
+        -0.9588066935539246,
+        0.10199999809265137
+      ],
+      [
+        1.7170000076293945,
+        0.9587584137916565,
+        0.7549999952316284
+      ]
+    ],
+    "02  /  Glasshouse": [
+      [
+        -1.6330000162124634,
+        -0.7539805769920349,
+        0.8415563702583313
+      ],
+      [
+        0.7970000505447388,
+        0.7539805769920349,
+        1.2836053371429443
+      ]
+    ],
+    "02  •  Greenhouse": [
+      [
+        -1.6330000162124634,
+        -0.7799805402755737,
+        0.787247896194458
+      ],
+      [
+        0.7970000505447388,
+        0.7799805402755737,
+        1.2583647966384888
+      ]
+    ],
+    "03  •  Nose  |  aero": [
+      [
+        1.619357943534851,
+        -0.971869170665741,
+        0.08400778472423553
+      ],
+      [
+        2.312999963760376,
+        0.971869170665741,
+        0.5472865104675293
+      ]
+    ],
+    "05  •  Tail  |  aero": [
+      [
+        -2.2187408208847046,
+        -0.9736918210983276,
+        0.08799999952316284
+      ],
+      [
+        -1.638860821723938,
+        0.9736918210983276,
+        0.747999370098114
+      ]
+    ],
+    "06  •  DRS  |  swan neck": [
+      [
+        -2.259227156639099,
+        -0.9495000252500176,
+        0.7556425333023071
+      ],
+      [
+        -1.4628726243972778,
+        0.9495000233873725,
+        1.3206216096878052
+      ]
+    ],
+    "07  /  Lenses": [
+      [
+        1.6524847745895386,
+        -0.8278258452191949,
+        0.582467257976532
+      ],
+      [
+        1.9375733137130737,
+        0.8267599930986762,
+        0.8010568022727966
+      ]
+    ],
+    "07  •  Matrix LED": [
+      [
+        1.6145410537719727,
+        -0.831358015537262,
+        0.5292701721191406
+      ],
+      [
+        1.941741943359375,
+        0.831358015537262,
+        0.8028253316879272
+      ]
+    ],
+    "08  •  Ram air": [
+      [
+        -0.7435685396194458,
+        -0.9479790930636227,
+        0.4321604073047638
+      ],
+      [
+        2.155512809753418,
+        0.9479790921323001,
+        0.8557718396186829
+      ]
+    ],
+    "09  /  Sills & doors": [
+      [
+        -0.8360000555403531,
+        -0.9577121734619141,
+        0.10136771202087402
+      ],
+      [
+        0.847000032197684,
+        0.9577121734619141,
+        0.8695499897003174
+      ]
+    ],
+    "09  •  Wing mirrors & casings": [
+      [
+        0.17725719511508942,
+        -1.0135884284973145,
+        0.7821958065032959
+      ],
+      [
+        0.3817811608314514,
+        1.0135884284973145,
+        0.9991464614868164
+      ]
+    ],
+    "10  •  Exclusive Manufaktur": [
+      [
+        -2.211999773979187,
+        -0.7350000143051147,
+        0.3659999966621399
+      ],
+      [
+        2.065179944038391,
+        0.7350000143051147,
+        1.280874490737915
+      ]
+    ],
+    "11  •  Clubsport": [
+      [
+        -1.5723828971385956,
+        -0.8329415917396545,
+        0.26199275255203247
+      ],
+      [
+        0.6199093163013458,
+        0.8329415917396545,
+        1.2083094120025635
+      ]
+    ],
+    "12  /  GT wheel & instruments": [
+      [
+        0.0360485315322876,
+        0.1401987373828888,
+        0.628974974155426
+      ],
+      [
+        0.40450000762939453,
+        0.5698012709617615,
+        0.9758987426757812
+      ]
+    ],
+    "12  •  Cockpit": [
+      [
+        -0.44449999928474426,
+        -0.6909999847412109,
+        0.2720000445842743
+      ],
+      [
+        0.74651238322258,
+        0.6909999847412109,
+        1.2381170094013214
+      ]
+    ],
+    "Brake  /  Front • L": [
+      [
+        1.0006161034107208,
+        0.6876345500349998,
+        0.2151097133755684
+      ],
+      [
+        1.1983305625617504,
+        0.8839999139308929,
+        0.49584586918354034
+      ]
+    ],
+    "Brake  /  Front • R": [
+      [
+        1.0006162226200104,
+        -0.8839999139308929,
+        0.215109720826149
+      ],
+      [
+        1.1985276881605387,
+        -0.6876855716109276,
+        0.49584586918354034
+      ]
+    ],
+    "Brake  /  Rear • L": [
+      [
+        -1.1985799986869097,
+        0.6846281513571739,
+        0.24614250659942627
+      ],
+      [
+        -1.0136281698942184,
+        0.8809999972581863,
+        0.5080192536115646
+      ]
+    ],
+    "Brake  /  Rear • R": [
+      [
+        -1.198870100080967,
+        -0.8809999972581863,
+        0.24614250659942627
+      ],
+      [
+        -1.0136281698942184,
+        -0.6847033426165581,
+        0.5080192536115646
+      ]
+    ],
+    "Cup 2  /  Front • L": [
+      [
+        0.8781398832798004,
+        0.6509999185800552,
+        0.0
+      ],
+      [
+        1.5788598954677582,
+        0.9281599223613739,
+        0.6893599927425385
+      ]
+    ],
+    "Cup 2  /  Front • R": [
+      [
+        0.87814000248909,
+        -0.9281599223613739,
+        0.0
+      ],
+      [
+        1.5788600146770477,
+        -0.6509999185800552,
+        0.6893599927425385
+      ]
+    ],
+    "Cup 2  /  Rear • L": [
+      [
+        -1.5958600044250488,
+        0.6050000041723251,
+        0.0
+      ],
+      [
+        -0.8611400127410889,
+        0.9421599954366684,
+        0.7203599810600281
+      ]
+    ],
+    "Cup 2  /  Rear • R": [
+      [
+        -1.5958600044250488,
+        -0.9421599954366684,
+        0.0
+      ],
+      [
+        -0.8611400127410889,
+        -0.6050000041723251,
+        0.7203599810600281
+      ]
+    ],
+    "Full-grain black leather — measured conformal Porsche steerin": [
+      [
+        0.03453526273369789,
+        0.16454091668128967,
+        0.6274940371513367
+      ],
+      [
+        0.17814746499061584,
+        0.5373513102531433,
+        0.9774450063705444
+      ]
+    ],
+    "GT3 RS   |   Monocoque": [
+      [
+        -2.149981022812426,
+        -0.9576836228370667,
+        0.1468525230884552
+      ],
+      [
+        2.1699805250391364,
+        0.9576836228370667,
+        0.924694299697876
+      ]
+    ],
+    "GT3 RS  /  script": [
+      [
+        -2.225562810897827,
+        -0.11420487053692341,
+        0.5502499938011169
+      ],
+      [
+        -2.208174228668213,
+        0.1142538022249937,
+        0.5817499756813049
+      ]
+    ],
+    "GT3 RS  /  silk-screen • L": [
+      [
+        -0.7046120464801788,
+        0.8252415657043457,
+        0.2740139663219452
+      ],
+      [
+        0.684242457151413,
+        0.9147157073020935,
+        0.4328365921974182
+      ]
+    ],
+    "GT3 RS  /  silk-screen • R": [
+      [
+        -0.684242457151413,
+        -0.910248875617981,
+        0.2740139663219452
+      ],
+      [
+        0.7046120464801788,
+        -0.8252378702163696,
+        0.4328365921974182
+      ]
+    ],
+    "Porsche actual vent 5337 soft-touch directional thumb tab": [
+      [
+        0.22280000150203705,
+        -0.10679999738931656,
+        0.6358000040054321
+      ],
+      [
+        0.2298000007867813,
+        -0.09120000153779984,
+        0.6421999931335449
+      ]
+    ],
+    "Porsche actual vent 6089 soft-touch directional thumb tab": [
+      [
+        0.22280000150203705,
+        -0.007799999788403511,
+        0.6358000040054321
+      ],
+      [
+        0.2298000007867813,
+        0.007799999788403511,
+        0.6421999931335449
+      ]
+    ],
+    "Porsche actual vent 6841 soft-touch directional thumb tab": [
+      [
+        0.22280000150203705,
+        0.09120000153779984,
+        0.6358000040054321
+      ],
+      [
+        0.2298000007867813,
+        0.10679999738931656,
+        0.6421999931335449
+      ]
+    ],
+    "Porsche left real microsuede A-pillar liner • measured surfac": [
+      [
+        -0.21537089347839355,
+        0.5240270495414734,
+        0.8506251573562622
+      ],
+      [
+        0.5668683052062988,
+        0.7522523403167725,
+        1.239870309829712
+      ]
+    ],
+    "porsche precision molded HVAC vane 4961": [
+      [
+        0.22749999165534973,
+        -0.13937999308109283,
+        0.613094687461853
+      ],
+      [
+        0.23649999499320984,
+        -0.05861999839544296,
+        0.6169053912162781
+      ]
+    ],
+    "porsche precision molded HVAC vane 5149": [
+      [
+        0.22749999165534973,
+        -0.13937999308109283,
+        0.6250946521759033
+      ],
+      [
+        0.23649999499320984,
+        -0.05861999839544296,
+        0.6289053559303284
+      ]
+    ],
+    "porsche precision molded HVAC vane 5337": [
+      [
+        0.22749999165534973,
+        -0.13937999308109283,
+        0.6371000409126282
+      ],
+      [
+        0.23649999499320984,
+        -0.05861999839544296,
+        0.6409000158309937
+      ]
+    ],
+    "porsche precision molded HVAC vane 5525": [
+      [
+        0.22749999165534973,
+        -0.13937999308109283,
+        0.6491000652313232
+      ],
+      [
+        0.23649999499320984,
+        -0.05861999839544296,
+        0.6529000401496887
+      ]
+    ],
+    "porsche precision molded HVAC vane 5713": [
+      [
+        0.22749999165534973,
+        -0.040380001068115234,
+        0.613094687461853
+      ],
+      [
+        0.23649999499320984,
+        0.040380001068115234,
+        0.6169053912162781
+      ]
+    ],
+    "porsche precision molded HVAC vane 5901": [
+      [
+        0.22749999165534973,
+        -0.040380001068115234,
+        0.6250946521759033
+      ],
+      [
+        0.23649999499320984,
+        0.040380001068115234,
+        0.6289053559303284
+      ]
+    ],
+    "porsche precision molded HVAC vane 6089": [
+      [
+        0.22749999165534973,
+        -0.040380001068115234,
+        0.6371000409126282
+      ],
+      [
+        0.23649999499320984,
+        0.040380001068115234,
+        0.6409000158309937
+      ]
+    ],
+    "porsche precision molded HVAC vane 6277": [
+      [
+        0.22749999165534973,
+        -0.040380001068115234,
+        0.6491000652313232
+      ],
+      [
+        0.23649999499320984,
+        0.040380001068115234,
+        0.6529000401496887
+      ]
+    ],
+    "porsche precision molded HVAC vane 6465": [
+      [
+        0.22749999165534973,
+        0.05861999839544296,
+        0.613094687461853
+      ],
+      [
+        0.23649999499320984,
+        0.13937999308109283,
+        0.6169053912162781
+      ]
+    ],
+    "porsche precision molded HVAC vane 6653": [
+      [
+        0.22749999165534973,
+        0.05861999839544296,
+        0.6250946521759033
+      ],
+      [
+        0.23649999499320984,
+        0.13937999308109283,
+        0.6289053559303284
+      ]
+    ],
+    "porsche precision molded HVAC vane 6841": [
+      [
+        0.22749999165534973,
+        0.05861999839544296,
+        0.6371000409126282
+      ],
+      [
+        0.23649999499320984,
+        0.13937999308109283,
+        0.6409000158309937
+      ]
+    ],
+    "porsche precision molded HVAC vane 7029": [
+      [
+        0.22749999165534973,
+        0.05861999839544296,
+        0.6491000652313232
+      ],
+      [
+        0.23649999499320984,
+        0.13937999308109283,
+        0.6529000401496887
+      ]
+    ],
+    "Porsche right real microsuede A-pillar liner • measured surfa": [
+      [
+        -0.21537092328071594,
+        -0.7522523403167725,
+        0.8506248593330383
+      ],
+      [
+        0.5668683052062988,
+        -0.5240270495414734,
+        1.239870309829712
+      ]
+    ],
+    "Wheel  /  Front • L": [
+      [
+        0.9093998968601227,
+        0.6504999101161957,
+        0.019899994134902954
+      ],
+      [
+        1.547599881887436,
+        0.9285999089479446,
+        0.6580999791622162
+      ]
+    ],
+    "Wheel  /  Front • R": [
+      [
+        0.9094000160694122,
+        -0.9285999089479446,
+        0.019899994134902954
+      ],
+      [
+        1.5476000010967255,
+        -0.6504999101161957,
+        0.6580999791622162
+      ]
+    ],
+    "Wheel  /  Rear • L": [
+      [
+        -1.564600020647049,
+        0.6219249963760376,
+        0.016899973154067993
+      ],
+      [
+        -0.8923999965190887,
+        0.9425999969244003,
+        0.6890999972820282
+      ]
+    ],
+    "Wheel  /  Rear • R": [
+      [
+        -1.564600020647049,
+        -0.9425999969244003,
+        0.016899973154067993
+      ],
+      [
+        -0.8923999965190887,
+        -0.6219249963760376,
+        0.6890999972820282
+      ]
+    ]
+  },
+  "wheel_centres_source_m": {
+    "FL": [
+      1.2284998893737793,
+      0.7895499095320702,
+      0.33899998664855957
+    ],
+    "FR": [
+      1.2285000085830688,
+      -0.7895499095320702,
+      0.33899998664855957
+    ],
+    "RL": [
+      -1.2285000085830688,
+      0.782262496650219,
+      0.3529999852180481
+    ],
+    "RR": [
+      -1.2285000085830688,
+      -0.782262496650219,
+      0.3529999852180481
+    ]
+  },
+  "wheel_eff_radius_m": {
+    "FL": 0.33899998664855957,
+    "FR": 0.33899998664855957,
+    "RL": 0.3529999852180481,
+    "RR": 0.3529999852180481
+  },
+  "seat_native_grid_source_coordinates": {
+    "-0.80,0.25": 0.83,
+    "-0.80,0.30": 0.83,
+    "-0.80,0.35": 0.83,
+    "-0.80,0.40": 0.83,
+    "-0.80,0.45": 0.83,
+    "-0.80,0.50": 0.9733,
+    "-0.80,0.55": 0.83,
+    "-0.70,0.25": 0.9433,
+    "-0.70,0.30": 0.966,
+    "-0.70,0.35": 0.6965,
+    "-0.70,0.40": 0.6965,
+    "-0.70,0.45": 0.6965,
+    "-0.70,0.50": 0.6965,
+    "-0.70,0.55": 0.6965,
+    "-0.60,0.25": 0.6732,
+    "-0.60,0.30": 0.6732,
+    "-0.60,0.35": 0.6732,
+    "-0.60,0.40": 0.6732,
+    "-0.60,0.45": 0.6732,
+    "-0.60,0.50": 0.6732,
+    "-0.60,0.55": 0.6732,
+    "-0.50,0.30": 0.9685,
+    "-0.50,0.35": 0.964,
+    "-0.50,0.40": 0.9705,
+    "-0.40,0.25": 0.9644,
+    "-0.40,0.30": 0.978,
+    "-0.40,0.35": 0.9053,
+    "-0.40,0.40": 0.9704,
+    "-0.40,0.45": 0.9614,
+    "-0.40,0.50": 0.9545,
+    "-0.40,0.55": 0.9569,
+    "-0.30,0.25": 0.8969,
+    "-0.30,0.30": 0.8969,
+    "-0.30,0.35": 0.8969,
+    "-0.30,0.40": 0.8969,
+    "-0.30,0.45": 0.8969,
+    "-0.30,0.50": 0.9041,
+    "-0.30,0.55": 0.8335,
+    "-0.20,0.25": 0.5884,
+    "-0.20,0.30": 0.5189,
+    "-0.20,0.35": 0.5189,
+    "-0.20,0.40": 0.5189,
+    "-0.20,0.45": 0.5831,
+    "-0.20,0.50": 0.602,
+    "-0.20,0.55": 0.7062,
+    "-0.10,0.25": 0.4322,
+    "-0.10,0.30": 0.4583,
+    "-0.10,0.35": 0.4322,
+    "-0.10,0.40": 0.4568,
+    "-0.10,0.45": 0.4322,
+    "-0.10,0.50": 0.5129,
+    "-0.10,0.55": 0.55,
+    "0.00,0.25": 0.4443,
+    "0.00,0.30": 0.4443,
+    "0.00,0.35": 0.4443,
+    "0.00,0.40": 0.4443,
+    "0.00,0.45": 0.4443,
+    "0.00,0.50": 0.511,
+    "0.00,0.55": 0.548
+  },
+  "foot_native_grid_source_coordinates": {
+    "0.23,0.20": 0.4294,
+    "0.23,0.26": 0.4294,
+    "0.23,0.31": 0.4294,
+    "0.23,0.36": 0.4294,
+    "0.23,0.41": 0.4294,
+    "0.23,0.46": 0.4294,
+    "0.23,0.51": 0.4259
+  },
+  "steering_centre_godot_m": [
+    -0.351,
+    0.802,
+    -0.106
+  ],
+  "steering_axis_godot": [
+    0.0,
+    0.31021723,
+    0.95066565
+  ],
+  "steering_leather_centerline_radius_m": 0.157,
+  "steering_leather_section_radius_m": 0.018,
+  "tiers": {
+    "near": {
+      "triangles": 201847,
+      "surface_draws": 73,
+      "materials": 20,
+      "textures": 6,
+      "bytes": 13096756,
+      "sha256": "89143c382a5ed2bfa3c6f6704b3445d46a32686d579b00d0aecd34665d2f7b80",
+      "nodes": {
+        "Porsche_Body": {
+          "triangles": 140002,
+          "surfaces": 19,
+          "local_bounds": [
+            [
+              -1.0144129991531372,
+              0.08320900052785873,
+              -2.313426971435547
+            ],
+            [
+              1.0144129991531372,
+              1.3210790157318115,
+              2.259690046310425
+            ]
+          ]
+        },
+        "Porsche_Caliper_FL": {
+          "triangles": 1199,
+          "surfaces": 5,
+          "local_bounds": [
+            [
+              -0.09444999694824219,
+              -0.12355700135231018,
+              0.03016900084912777
+            ],
+            [
+              0.10191500186920166,
+              0.15656599402427673,
+              0.22972699999809265
+            ]
+          ]
+        },
+        "Porsche_Caliper_FR": {
+          "triangles": 1200,
+          "surfaces": 5,
+          "local_bounds": [
+            [
+              -0.10186400264501572,
+              -0.12355600297451019,
+              0.029972000047564507
+            ],
+            [
+              0.09444999694824219,
+              0.15656599402427673,
+              0.22972699999809265
+            ]
+          ]
+        },
+        "Porsche_Caliper_RL": {
+          "triangles": 1200,
+          "surfaces": 5,
+          "local_bounds": [
+            [
+              -0.09873799979686737,
+              -0.10658299922943115,
+              -0.21623599529266357
+            ],
+            [
+              0.09763400256633759,
+              0.15547800064086914,
+              -0.02921699918806553
+            ]
+          ]
+        },
+        "Porsche_Caliper_RR": {
+          "triangles": 1200,
+          "surfaces": 5,
+          "local_bounds": [
+            [
+              -0.09755899757146835,
+              -0.10658299922943115,
+              -0.2153940051794052
+            ],
+            [
+              0.09873799979686737,
+              0.15547800064086914,
+              -0.02962999977171421
+            ]
+          ]
+        },
+        "Porsche_Steering": {
+          "triangles": 19451,
+          "surfaces": 10,
+          "local_bounds": [
+            [
+              -0.18647600710391998,
+              -0.17493200302124023,
+              -0.07410699874162674
+            ],
+            [
+              0.18649500608444214,
+              0.17546600103378296,
+              0.0718419998884201
+            ]
+          ]
+        },
+        "Porsche_Wheel_FL": {
+          "triangles": 9399,
+          "surfaces": 6,
+          "local_bounds": [
+            [
+              -0.13861000537872314,
+              -0.34170201420783997,
+              -0.3505370020866394
+            ],
+            [
+              0.13931100070476532,
+              0.3505370020866394,
+              0.3505370020866394
+            ]
+          ]
+        },
+        "Porsche_Wheel_FR": {
+          "triangles": 9398,
+          "surfaces": 6,
+          "local_bounds": [
+            [
+              -0.13905000686645508,
+              -0.3424859941005707,
+              -0.3505679965019226
+            ],
+            [
+              0.13861000537872314,
+              0.3505679965019226,
+              0.3505679965019226
+            ]
+          ]
+        },
+        "Porsche_Wheel_RL": {
+          "triangles": 9399,
+          "surfaces": 6,
+          "local_bounds": [
+            [
+              -0.15989799797534943,
+              -0.3550640046596527,
+              -0.36777400970458984
+            ],
+            [
+              0.17793600261211395,
+              0.36777400970458984,
+              0.36777400970458984
+            ]
+          ]
+        },
+        "Porsche_Wheel_RR": {
+          "triangles": 9399,
+          "surfaces": 6,
+          "local_bounds": [
+            [
+              -0.17810499668121338,
+              -0.3550640046596527,
+              -0.36759600043296814
+            ],
+            [
+              0.15989799797534943,
+              0.36759600043296814,
+              0.36759600043296814
+            ]
+          ]
+        }
+      },
+      "source_mesh_triangle_counts": [
+        [
+          "01  •  Coachwork",
+          12999
+        ],
+        [
+          "02  /  Glasshouse",
+          4500
+        ],
+        [
+          "02  •  Greenhouse",
+          6499
+        ],
+        [
+          "03  •  Nose  |  aero",
+          12500
+        ],
+        [
+          "05  •  Tail  |  aero",
+          11999
+        ],
+        [
+          "06  •  DRS  |  swan neck",
+          7500
+        ],
+        [
+          "07  /  Lenses",
+          2600
+        ],
+        [
+          "07  •  Matrix LED",
+          5499
+        ],
+        [
+          "08  •  Ram air",
+          10500
+        ],
+        [
+          "09  /  Sills & doors",
+          6500
+        ],
+        [
+          "09  •  Wing mirrors & casings",
+          3000
+        ],
+        [
+          "10  •  Exclusive Manufaktur",
+          2200
+        ],
+        [
+          "11  •  Clubsport",
+          12000
+        ],
+        [
+          "12  /  GT wheel & instruments",
+          10000
+        ],
+        [
+          "12  •  Cockpit",
+          10500
+        ],
+        [
+          "Brake  /  Front • L",
+          1199
+        ],
+        [
+          "Brake  /  Front • R",
+          1200
+        ],
+        [
+          "Brake  /  Rear • L",
+          1200
+        ],
+        [
+          "Brake  /  Rear • R",
+          1200
+        ],
+        [
+          "Carmine 12 o’clock marker saddle stitch",
+          450
+        ],
+        [
+          "Cup 2  /  Front • L",
+          3800
+        ],
+        [
+          "Cup 2  /  Front • R",
+          3799
+        ],
+        [
+          "Cup 2  /  Rear • L",
+          3800
+        ],
+        [
+          "Cup 2  /  Rear • R",
+          3800
+        ],
+        [
+          "Dashboard physical saddle stitch — measured upper panel",
+          3800
+        ],
+        [
+          "Dashboard restrained stitched join piping",
+          650
+        ],
+        [
+          "Full-grain black leather — measured conformal Porsche steerin",
+          6600
+        ],
+        [
+          "GT3 RS   |   Monocoque",
+          8500
+        ],
+        [
+          "GT3 RS  /  script",
+          904
+        ],
+        [
+          "GT3 RS  /  silk-screen • L",
+          1900
+        ],
+        [
+          "GT3 RS  /  silk-screen • R",
+          1900
+        ],
+        [
+          "Hand sewn crossing stitches along inner leather seam",
+          6200
+        ],
+        [
+          "Panel join saddle stitching",
+          899
+        ],
+        [
+          "Porsche actual vent 5337 soft-touch directional thumb tab",
+          300
+        ],
+        [
+          "Porsche actual vent 6089 soft-touch directional thumb tab",
+          300
+        ],
+        [
+          "Porsche actual vent 6841 soft-touch directional thumb tab",
+          300
+        ],
+        [
+          "Porsche left narrow woven trim edge bead",
+          430
+        ],
+        [
+          "Porsche left real microsuede A-pillar liner • measured surfac",
+          894
+        ],
+        [
+          "porsche precision molded HVAC vane 4961",
+          380
+        ],
+        [
+          "porsche precision molded HVAC vane 5149",
+          380
+        ],
+        [
+          "porsche precision molded HVAC vane 5337",
+          380
+        ],
+        [
+          "porsche precision molded HVAC vane 5525",
+          380
+        ],
+        [
+          "porsche precision molded HVAC vane 5713",
+          380
+        ],
+        [
+          "porsche precision molded HVAC vane 5901",
+          380
+        ],
+        [
+          "porsche precision molded HVAC vane 6089",
+          380
+        ],
+        [
+          "porsche precision molded HVAC vane 6277",
+          380
+        ],
+        [
+          "porsche precision molded HVAC vane 6465",
+          380
+        ],
+        [
+          "porsche precision molded HVAC vane 6653",
+          380
+        ],
+        [
+          "porsche precision molded HVAC vane 6841",
+          380
+        ],
+        [
+          "porsche precision molded HVAC vane 7029",
+          380
+        ],
+        [
+          "Porsche right narrow woven trim edge bead",
+          430
+        ],
+        [
+          "Porsche right real microsuede A-pillar liner • measured surfa",
+          896
+        ],
+        [
+          "Porsche vent 5337 five microgrip bars",
+          248
+        ],
+        [
+          "Porsche vent 6089 five microgrip bars",
+          248
+        ],
+        [
+          "Porsche vent 6841 five microgrip bars",
+          248
+        ],
+        [
+          "Wheel  /  Front • L",
+          5599
+        ],
+        [
+          "Wheel  /  Front • R",
+          5599
+        ],
+        [
+          "Wheel  /  Rear • L",
+          5599
+        ],
+        [
+          "Wheel  /  Rear • R",
+          5599
+        ]
+      ],
+      "elapsed_s": 22.96358323097229
+    },
+    "far": {
+      "triangles": 36292,
+      "surface_draws": 24,
+      "materials": 6,
+      "textures": 0,
+      "bytes": 2898144,
+      "sha256": "99bf51708dbaf736fb2d4fe5fba67379ddd20961071566526f351ce107c7734f",
+      "nodes": {
+        "Porsche_Body": {
+          "triangles": 25630,
+          "surfaces": 6,
+          "local_bounds": [
+            [
+              -1.0141609907150269,
+              0.08041000366210938,
+              -2.314518928527832
+            ],
+            [
+              1.0141609907150269,
+              1.3199410438537598,
+              2.259147882461548
+            ]
+          ]
+        },
+        "Porsche_Caliper_FL": {
+          "triangles": 280,
+          "surfaces": 2,
+          "local_bounds": [
+            [
+              -0.09408800303936005,
+              -0.1248989999294281,
+              0.03016900084912777
+            ],
+            [
+              0.10164199769496918,
+              0.1572909951210022,
+              0.23102499544620514
+            ]
+          ]
+        },
+        "Porsche_Caliper_FR": {
+          "triangles": 279,
+          "surfaces": 2,
+          "local_bounds": [
+            [
+              -0.101951003074646,
+              -0.1248989999294281,
+              0.030716000124812126
+            ],
+            [
+              0.09408800303936005,
+              0.1572909951210022,
+              0.23065200448036194
+            ]
+          ]
+        },
+        "Porsche_Caliper_RL": {
+          "triangles": 280,
+          "surfaces": 2,
+          "local_bounds": [
+            [
+              -0.09837500005960464,
+              -0.10738100111484528,
+              -0.2180050015449524
+            ],
+            [
+              0.09724199771881104,
+              0.15518400073051453,
+              -0.030212000012397766
+            ]
+          ]
+        },
+        "Porsche_Caliper_RR": {
+          "triangles": 280,
+          "surfaces": 2,
+          "local_bounds": [
+            [
+              -0.09772499650716782,
+              -0.10738100111484528,
+              -0.2165910005569458
+            ],
+            [
+              0.09837500005960464,
+              0.15516899526119232,
+              -0.030765999108552933
+            ]
+          ]
+        },
+        "Porsche_Steering": {
+          "triangles": 807,
+          "surfaces": 2,
+          "local_bounds": [
+            [
+              -0.18791599571704865,
+              -0.1745160073041916,
+              -0.07233499735593796
+            ],
+            [
+              0.18669700622558594,
+              0.17573800683021545,
+              0.072503000497818
+            ]
+          ]
+        },
+        "Porsche_Wheel_FL": {
+          "triangles": 2164,
+          "surfaces": 2,
+          "local_bounds": [
+            [
+              -0.15394100546836853,
+              -0.34886300563812256,
+              -0.3547849953174591
+            ],
+            [
+              0.13908299803733826,
+              0.3547849953174591,
+              0.3547849953174591
+            ]
+          ]
+        },
+        "Porsche_Wheel_FR": {
+          "triangles": 2169,
+          "surfaces": 2,
+          "local_bounds": [
+            [
+              -0.1390170007944107,
+              -0.34781399369239807,
+              -0.3526670038700104
+            ],
+            [
+              0.14714400470256805,
+              0.3526670038700104,
+              0.3526670038700104
+            ]
+          ]
+        },
+        "Porsche_Wheel_RL": {
+          "triangles": 2215,
+          "surfaces": 2,
+          "local_bounds": [
+            [
+              -0.15989799797534943,
+              -0.3619939982891083,
+              -0.36838701367378235
+            ],
+            [
+              0.17798499763011932,
+              0.36838701367378235,
+              0.36838701367378235
+            ]
+          ]
+        },
+        "Porsche_Wheel_RR": {
+          "triangles": 2188,
+          "surfaces": 2,
+          "local_bounds": [
+            [
+              -0.17752200365066528,
+              -0.35968899726867676,
+              -0.36838701367378235
+            ],
+            [
+              0.15989799797534943,
+              0.36838701367378235,
+              0.36838701367378235
+            ]
+          ]
+        }
+      },
+      "source_mesh_triangle_counts": [
+        [
+          "01  •  Coachwork",
+          4200
+        ],
+        [
+          "02  /  Glasshouse",
+          1000
+        ],
+        [
+          "02  •  Greenhouse",
+          1799
+        ],
+        [
+          "03  •  Nose  |  aero",
+          2399
+        ],
+        [
+          "05  •  Tail  |  aero",
+          2300
+        ],
+        [
+          "06  •  DRS  |  swan neck",
+          1800
+        ],
+        [
+          "07  /  Lenses",
+          600
+        ],
+        [
+          "07  •  Matrix LED",
+          1000
+        ],
+        [
+          "08  •  Ram air",
+          1699
+        ],
+        [
+          "09  /  Sills & doors",
+          1200
+        ],
+        [
+          "09  •  Wing mirrors & casings",
+          600
+        ],
+        [
+          "10  •  Exclusive Manufaktur",
+          300
+        ],
+        [
+          "11  •  Clubsport",
+          1100
+        ],
+        [
+          "12  /  GT wheel & instruments",
+          300
+        ],
+        [
+          "12  •  Cockpit",
+          650
+        ],
+        [
+          "Brake  /  Front • L",
+          280
+        ],
+        [
+          "Brake  /  Front • R",
+          279
+        ],
+        [
+          "Brake  /  Rear • L",
+          280
+        ],
+        [
+          "Brake  /  Rear • R",
+          280
+        ],
+        [
+          "Cup 2  /  Front • L",
+          650
+        ],
+        [
+          "Cup 2  /  Front • R",
+          650
+        ],
+        [
+          "Cup 2  /  Rear • L",
+          650
+        ],
+        [
+          "Cup 2  /  Rear • R",
+          650
+        ],
+        [
+          "Full-grain black leather — measured conformal Porsche steerin",
+          600
+        ],
+        [
+          "GT3 RS   |   Monocoque",
+          2000
+        ],
+        [
+          "GT3 RS  /  script",
+          250
+        ],
+        [
+          "GT3 RS  /  silk-screen • L",
+          250
+        ],
+        [
+          "GT3 RS  /  silk-screen • R",
+          250
+        ],
+        [
+          "Porsche actual vent 5337 soft-touch directional thumb tab",
+          300
+        ],
+        [
+          "Porsche actual vent 6089 soft-touch directional thumb tab",
+          300
+        ],
+        [
+          "Porsche actual vent 6841 soft-touch directional thumb tab",
+          300
+        ],
+        [
+          "Porsche left real microsuede A-pillar liner • measured surfac",
+          176
+        ],
+        [
+          "porsche precision molded HVAC vane 4961",
+          74
+        ],
+        [
+          "porsche precision molded HVAC vane 5149",
+          74
+        ],
+        [
+          "porsche precision molded HVAC vane 5337",
+          74
+        ],
+        [
+          "porsche precision molded HVAC vane 5525",
+          74
+        ],
+        [
+          "porsche precision molded HVAC vane 5713",
+          74
+        ],
+        [
+          "porsche precision molded HVAC vane 5901",
+          74
+        ],
+        [
+          "porsche precision molded HVAC vane 6089",
+          74
+        ],
+        [
+          "porsche precision molded HVAC vane 6277",
+          74
+        ],
+        [
+          "porsche precision molded HVAC vane 6465",
+          74
+        ],
+        [
+          "porsche precision molded HVAC vane 6653",
+          74
+        ],
+        [
+          "porsche precision molded HVAC vane 6841",
+          74
+        ],
+        [
+          "porsche precision molded HVAC vane 7029",
+          74
+        ],
+        [
+          "Porsche right real microsuede A-pillar liner • measured surfa",
+          176
+        ],
+        [
+          "Wheel  /  Front • L",
+          1514
+        ],
+        [
+          "Wheel  /  Front • R",
+          1519
+        ],
+        [
+          "Wheel  /  Rear • L",
+          1565
+        ],
+        [
+          "Wheel  /  Rear • R",
+          1538
+        ]
+      ],
+      "elapsed_s": 123.99622321128845
+    }
+  },
+  "license": {
+    "vehicle_geometry": "CC0 1.0 by WillItBlender, Porsche 911 GT3 RS 992.1 unofficial model, https://willitblender.dev/assets/c73a3662-1acb-4fbb-81e8-8ca647920917",
+    "real_leather_source": "CC0 Poly Haven Leather White, Rob Tuytel, https://polyhaven.com/a/leather_white",
+    "real_velour_source": "CC0 Poly Haven Velour Velvet, colormass/Rico Cilliers, https://polyhaven.com/a/velour_velvet",
+    "scope": "derived mobile GLBs, not factory CAD, no endorsement implied; original source color and geometry retained with explicit exported LOD simplification and compatible PBR shading"
+  },
+  "factory_spec_source": "https://download.newsroom.porsche.com/dam/jcr%3A1d390f77-93c3-49c0-89c7-634f5f02b26a/S22_3515_en.pdf",
+  "game_integration_scope": "order-ready source registry, no mandatory player car spawn; LAN order identity needs negotiated actual registry before enabling, no physical A35 test",
+  "native_import_texture_companions": [
+    {
+      "file": "Porsche-GT3-RS-near_carbon_color.jpg",
+      "bytes": 20886,
+      "sha256": "c614d9a0b3ae0d771e203a92bfec9d89f702983012362abd3f5532428df3ccfb"
+    },
+    {
+      "file": "Porsche-GT3-RS-near_carbon_normal.png",
+      "bytes": 14219,
+      "sha256": "ba6298efb4f61ba87a26ceb7a257a537d6057e4ac31e5ee92e4607726a12fb70"
+    },
+    {
+      "file": "Porsche-GT3-RS-near_leather_color.jpg",
+      "bytes": 274600,
+      "sha256": "438cc05f85ac4a0ac3c2446467d666245b5c7412d13a4c09a0ca04b7ceaf0f28"
+    },
+    {
+      "file": "Porsche-GT3-RS-near_leather_normal.png",
+      "bytes": 1597904,
+      "sha256": "120cb49a8f88425a0b95f933ad8fdb9b2909fbe37e0b4076d13dca822f3d4d7a"
+    },
+    {
+      "file": "Porsche-GT3-RS-near_velour_color.jpg",
+      "bytes": 316706,
+      "sha256": "c1aa2cd936e0a3ea78a3ff504900715ac8f4339e6e6e4c32770dcaeb26670364"
+    },
+    {
+      "file": "Porsche-GT3-RS-near_velour_normal.png",
+      "bytes": 1561136,
+      "sha256": "a290826786ffb44c4fa942152e6cfe12eb6c7e7f4ce256a23d7d20c10bbf7b76"
+    }
+  ],
+  "native_godot_qa": {
+    "engine": "Godot 4.6.3-stable official native headless fixture",
+    "passed": 63,
+    "total": 63,
+    "first_failure": "native LOD transition temporary Godot child names; repaired exact pivot identities and reran 63/63",
+    "peak_kmh_after_7s_game_fixture": 149.669027709961,
+    "gears_observed": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "actual_two_native_seat_markers": true,
+    "rear_seat_rejected": true,
+    "actual_player_avatar_fit_or_live_Friends_world": false,
+    "android_apk_or_physical_A35_test": false,
+    "standard_gltf_reimport": {
+      "passed": 65,
+      "total": 65,
+      "identical_previous_checks": 63,
+      "new_actual_exit_capacity_checks": 2,
+      "peak_kmh_after_7s_game_fixture": 149.669027709961,
+      "gears_observed": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "near_native_triangles_and_draws": [
+        201847,
+        73
+      ],
+      "far_native_triangles_and_draws": [
+        36292,
+        24
+      ],
+      "native_asset_imported": true,
+      "no_android_or_live_friends_full_world_test": true
+    }
+  },
+  "standard_gltf_runtime_source": {
+    "near": {
+      "original_glb_sha256": "89143c382a5ed2bfa3c6f6704b3445d46a32686d579b00d0aecd34665d2f7b80",
+      "verified_bufferviews": 292,
+      "verified_images": 6,
+      "files": [
+        {
+          "file": "Porsche-GT3-RS-near.gltf",
+          "bytes": 70686,
+          "sha256": "bee4fb7a2082802ee48afe486f9649f427e0a1d27c63a2f84f139ccaec956979"
+        },
+        {
+          "file": "Porsche-GT3-RS-near-buffer-00.bin",
+          "bytes": 765240,
+          "sha256": "901b4bea2f7f7b58a37cd7db6566eb84ba1707658b30ab3b7e06205b7e3858f3"
+        },
+        {
+          "file": "Porsche-GT3-RS-near-buffer-01.bin",
+          "bytes": 765240,
+          "sha256": "690944aef7c79e1b89e1fed7eb1417c01f612c2b69a6b1fcafe8b60a355d0488"
+        },
+        {
+          "file": "Porsche-GT3-RS-near-buffer-02.bin",
+          "bytes": 891920,
+          "sha256": "685c9616f5c659969ad972026fa3cfbc6f2d9be3e81e4aab3dc38961aa3465eb"
+        },
+        {
+          "file": "Porsche-GT3-RS-near-buffer-03.bin",
+          "bytes": 629494,
+          "sha256": "e38b2772c9a1c300f7c39ee67d53789435c0e69b33639279331e70eb2058877a"
+        },
+        {
+          "file": "Porsche-GT3-RS-near-buffer-04.bin",
+          "bytes": 730728,
+          "sha256": "190b42f36b0740d901a4c5d77a6b4d92133052816d02be44df98bb739fe796fd"
+        },
+        {
+          "file": "Porsche-GT3-RS-near-buffer-05.bin",
+          "bytes": 899224,
+          "sha256": "58bf145f3b006e8747c75b8919b407b20f0201e525c41e282d1398c491ac7c8e"
+        },
+        {
+          "file": "Porsche-GT3-RS-near-buffer-06.bin",
+          "bytes": 847900,
+          "sha256": "d93ee3199aa20cdf50476d08bd7325043a6f605924f1faaafa82f17fab8f0074"
+        },
+        {
+          "file": "Porsche-GT3-RS-near-buffer-07.bin",
+          "bytes": 896328,
+          "sha256": "e395560ee5a406bbb1fafbcc947d4e7534b13874da331d8cc7b8941ae77c7d4e"
+        },
+        {
+          "file": "Porsche-GT3-RS-near-buffer-08.bin",
+          "bytes": 899820,
+          "sha256": "f6dfe23f9004399f6c6ffab626b9715223f149f237626fb40603929ea68a1d9c"
+        },
+        {
+          "file": "Porsche-GT3-RS-near-buffer-09.bin",
+          "bytes": 898816,
+          "sha256": "45022bea77bc9f2d219e945922f14c4f69c66eede8e5f4e62ab350c62a0f8fce"
+        },
+        {
+          "file": "Porsche-GT3-RS-near-buffer-10.bin",
+          "bytes": 881548,
+          "sha256": "8991240b0907c4243bc163d6a5b3b11d820cc9a0c9e50fb39a7dc3667473b508"
+        },
+        {
+          "file": "Porsche-GT3-RS-near-buffer-11.bin",
+          "bytes": 134352,
+          "sha256": "ff1c38bd033278e6bd7ae0855c88f445eab94f61b26437bfe3240ceb6fa74d84"
+        },
+        {
+          "file": "Porsche-GT3-RS-near_carbon_color.jpg",
+          "bytes": 20886,
+          "sha256": "c614d9a0b3ae0d771e203a92bfec9d89f702983012362abd3f5532428df3ccfb"
+        },
+        {
+          "file": "Porsche-GT3-RS-near_carbon_normal.png",
+          "bytes": 14219,
+          "sha256": "ba6298efb4f61ba87a26ceb7a257a537d6057e4ac31e5ee92e4607726a12fb70"
+        },
+        {
+          "file": "Porsche-GT3-RS-near_leather_color.jpg",
+          "bytes": 274600,
+          "sha256": "438cc05f85ac4a0ac3c2446467d666245b5c7412d13a4c09a0ca04b7ceaf0f28"
+        },
+        {
+          "file": "Porsche-GT3-RS-near_leather_normal.png",
+          "bytes": 1597904,
+          "sha256": "120cb49a8f88425a0b95f933ad8fdb9b2909fbe37e0b4076d13dca822f3d4d7a"
+        },
+        {
+          "file": "Porsche-GT3-RS-near_velour_color.jpg",
+          "bytes": 316706,
+          "sha256": "c1aa2cd936e0a3ea78a3ff504900715ac8f4339e6e6e4c32770dcaeb26670364"
+        },
+        {
+          "file": "Porsche-GT3-RS-near_velour_normal.png",
+          "bytes": 1561136,
+          "sha256": "a290826786ffb44c4fa942152e6cfe12eb6c7e7f4ce256a23d7d20c10bbf7b76"
+        }
+      ],
+      "total_bytes": 13096747
+    },
+    "far": {
+      "original_glb_sha256": "99bf51708dbaf736fb2d4fe5fba67379ddd20961071566526f351ce107c7734f",
+      "verified_bufferviews": 116,
+      "verified_images": 0,
+      "files": [
+        {
+          "file": "Porsche-GT3-RS-far.gltf",
+          "bytes": 26883,
+          "sha256": "77f479244597c2a6ca534e3e06974d2a4e8a4826b3bf5c3af03cfff71cae123d"
+        },
+        {
+          "file": "Porsche-GT3-RS-far-buffer-00.bin",
+          "bytes": 878676,
+          "sha256": "67ce7706f0a7d0935fa3ce24281826bfe878bd61105c39906633abb2c4e4e16c"
+        },
+        {
+          "file": "Porsche-GT3-RS-far-buffer-01.bin",
+          "bytes": 408928,
+          "sha256": "d0295b08123c0a4f508bf58f3f58f380498cab2b222dd80d2950b0cb3754b226"
+        },
+        {
+          "file": "Porsche-GT3-RS-far-buffer-02.bin",
+          "bytes": 889572,
+          "sha256": "8f3bb663a67ef3a5b0de954eab0a20e6d009bca8b3df770be43044a92130f57d"
+        },
+        {
+          "file": "Porsche-GT3-RS-far-buffer-03.bin",
+          "bytes": 694156,
+          "sha256": "540d1cd015ac00714e43f259901333db0775bda57e7d4671e9d9ac11f26b1a34"
+        }
+      ],
+      "total_bytes": 2898215
+    }
+  }
+}

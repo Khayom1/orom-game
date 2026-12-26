@@ -7,6 +7,7 @@ const Vehicle=preload("res://game/yozgand/fleet/runtime/stage/stage_vehicle.gd")
 const Condition=preload("res://game/yozgand/fleet/runtime/condition/vehicle_condition.gd")
 const Catalog=preload("res://game/yozgand/fleet/runtime/chassis/chassis_catalog.gd")
 const BMW=preload("res://game/yozgand/bmw_m5_cs.gd")
+const PORSCHE=preload("res://game/yozgand/porsche_911_gt3_rs.gd")
 const Roster=preload("res://game/yozgand/district_fleet_roster.json")
 const CarSound=preload("res://game/yozgand/district_vehicle_sound.gd")
 const WorldContact=preload("res://game/yozgand/world_contact.gd")
@@ -35,7 +36,7 @@ var _passenger_owner_slot:=-1
 var _boarding_foot:=Vector3.INF
 var _last_passenger_foot:=Vector3.INF
 var _next_passenger_foot:=0
-const MODELS:={"opel_astra_g":"Opel Astra G Classic II","toyota_corolla_s_2012":"Toyota Corolla S 2012","bmw_m5_cs":"BMW M5 CS"}
+const MODELS:={"opel_astra_g":"Opel Astra G Classic II","toyota_corolla_s_2012":"Toyota Corolla S 2012","bmw_m5_cs":"BMW M5 CS","porsche_911_gt3_rs":"Porsche 911 GT3 RS"}
 const WORLD_MASK:=1|2|4|8|16
 const LAND_MASK:=1
 # Premium Astra authoring in prototypes/astra_studio/body.py: Lever centres
@@ -424,7 +425,7 @@ func _place_row(i:int,slot:Dictionary,row:Dictionary,report_failure:bool)->bool:
 	# All cars share models/recordings but keep independent spatial emitters.
 	# Their sources and mixing tick are stopped until they are actually used.
 	var sound := CarSound.new()
-	sound.name="BMWVehicleSound" if car.model_key=="bmw_m5_cs" else ("AstraVehicleSound" if car.model_key=="opel_astra_g" else "CorollaVehicleSound")
+	sound.name="PorscheVehicleSound" if car.model_key==PORSCHE.MODEL else ("BMWVehicleSound" if car.model_key=="bmw_m5_cs" else ("AstraVehicleSound" if car.model_key=="opel_astra_g" else "CorollaVehicleSound"))
 	car.add_child(sound)
 	sound.setup(car,_road_under_car)
 	if is_instance_valid(session.district_sound):sound.set_exterior_bus(session.district_sound.exterior_bus)
@@ -710,23 +711,16 @@ func is_driver()->bool:
 	return aboard and seat_index==0
 
 func _register_cabin(car:RigidBody3D)->void:
-	var visual_root:Node3D=car.get_node("FleetVisual")
-	var points:Array[Marker3D]=[]
 	var sockets:Array=COROLLA_SEATS if car.model_key=="toyota_corolla_s_2012" else ASTRA_SEATS
 	if car.model_key==BMW.MODEL:sockets=BMW.SEATS
-	for i:int in sockets.size():
-		var marker:=visual_root.get_node("DriverSeat") as Marker3D if i==0 else Marker3D.new()
-		if i>0:
-			marker.name=["DriverSeat","FrontPassengerSeat","RearLeftSeat","RearRightSeat"][i]
-			visual_root.add_child(marker)
-		marker.position=sockets[i]
-		points.append(marker)
-	car.set_meta("district_seat_markers",points)
+	if car.model_key==PORSCHE.MODEL:sockets=PORSCHE.SEATS
+	preload("res://game/yozgand/district_seat_registry.gd").register(car,sockets)
+
+func _seat_capacity(car:RigidBody3D)->int:
+	return preload("res://game/yozgand/district_seat_registry.gd").capacity(car)
 
 func _seat_local(car:RigidBody3D,seat:int)->Vector3:
-	var points:Array=car.get_meta("district_seat_markers")
-	var marker:Marker3D=points[seat]
-	return car.get_visual_datum_local_m()+marker.position
+	return preload("res://game/yozgand/district_seat_registry.gd").local(car,seat)
 
 ## Shared with guest rendering: visual root, not pelvis. The art faces +Z.
 func seat_local_visual_frame(car:RigidBody3D,seat:int)->Transform3D:
@@ -739,6 +733,8 @@ func _handle_local(seat:int,car:RigidBody3D=null)->Vector3:
 	var row:=0 if seat<2 else 1
 	if is_instance_valid(car) and car.model_key==BMW.MODEL:
 		return Vector3(_side(seat)*BMW.HANDLE_X[row],BMW.HANDLE_Y[row],BMW.HANDLE_Z[row])
+	if is_instance_valid(car) and car.model_key==PORSCHE.MODEL:
+		return Vector3(_side(seat)*PORSCHE.HANDLE.x,PORSCHE.HANDLE.y,PORSCHE.HANDLE.z)
 	if is_instance_valid(car) and car.model_key=="toyota_corolla_s_2012":
 		return Vector3(_side(seat)*float(COROLLA_HANDLE_X[row]),float(COROLLA_HANDLE_Y[row]),float(COROLLA_HANDLE_Z[row]))
 	return Vector3(_side(seat)*float(ASTRA_HANDLE_X[row]),float(ASTRA_HANDLE_Y[row]),float(ASTRA_HANDLE_Z[row]))
@@ -751,14 +747,14 @@ func _door_point(car:RigidBody3D,seat:int)->Vector3:
 
 # Exterior interaction standing point in world space; indexed FL, FR, RL, RR.
 func door_position(car:RigidBody3D,seat:int)->Vector3:
-	return _door_point(car,seat) if seat>=0 and seat<4 else Vector3.INF
+	return _door_point(car,seat) if seat>=0 and seat<_seat_capacity(car) else Vector3.INF
 
 # Existing callers requesting a side without a row use the front door.
 func _exit_point(car:RigidBody3D,side:float)->Vector3:
 	return _door_point(car,0 if side<0. else 1)
 
 func _can_reach_handle(car:RigidBody3D,seat:int,foot:Vector3,leeway:=0.0)->bool:
-	if not foot.is_finite() or seat<0 or seat>3 or not car.visible:return false
+	if not foot.is_finite() or seat<0 or seat>=_seat_capacity(car) or not car.visible:return false
 	var datum:Vector3=car.get_visual_datum_local_m()
 	var at:Vector3=car.to_local(foot)-datum
 	var dims:Vector3=car.get_meta("hull_dims")
@@ -787,6 +783,7 @@ func _find_near()->void:
 		var at:Vector3=car.to_local(actor.global_position)-datum
 		var front:=0 if at.x<0. else 1
 		for seat:int in [front,front+2]:
+			if seat>=_seat_capacity(car):continue
 			if (peer and seat==0) or (not peer and _seat_reserved(seat)):continue
 			var h:=_handle_local(seat,car)
 			var reach:=Vector2(at.x-h.x,at.z-h.z).length_squared()
@@ -818,6 +815,7 @@ func _set_beam_mode(car:RigidBody3D,mode:int)->void:
 	car.set_meta(&"beam_mode",mode)
 	var toyota:bool=car.model_key=="toyota_corolla_s_2012"
 	var bmw:bool=car.model_key==BMW.MODEL
+	var porsche:bool=car.model_key==PORSCHE.MODEL
 	var high:=mode==2
 	var datum:Vector3=car.get_visual_datum_local_m()
 	for side:int in [-1,1]:
@@ -838,6 +836,7 @@ func _set_beam_mode(car:RigidBody3D,mode:int)->void:
 			var half_width:=((.633 if high else .716) if toyota else (.49 if high else .63))
 			spot.position=datum+Vector3(side*half_width,.683 if toyota else .65,-2.12 if toyota else -2.05)
 			if bmw:spot.position=datum+Vector3(side*(.61 if high else .756),.635,-2.24)
+			if porsche:spot.position=datum+Vector3(side*.72,.690,-1.82)
 			# Low axis pitches downward; the cone's top just grazes the horizon.
 			# High axis is near-level and its energy reaches farther along road.
 			spot.rotation=Vector3(deg_to_rad(-1.8 if high else -14.),deg_to_rad(-float(side)*(.35 if high else 1.1)),0.)
@@ -928,7 +927,11 @@ func _message(s:String)->void:
 	_alert.text=s;_notice=3.
 
 func _board(car:RigidBody3D,seat:int,ticket:=0)->void:
-	if controls.menu_open or controls.phone_focus or aboard or seat<0 or seat>3 or _is_lan_spare(car):return
+	if controls.menu_open or controls.phone_focus or aboard or seat<0 or seat>=_seat_capacity(car) or _is_lan_spare(car):return
+	if car.model_key==PORSCHE.MODEL:
+		car.far_visual(false)
+		if not car.has_near_visual():
+			_message("Мошин омода мешавад.");return
 	var owner_slot:=_proxy_slot(car)
 	var peer:=owner_slot>=0
 	if peer and (ticket<=0 or seat==0):return
@@ -1005,13 +1008,7 @@ func _safe_exit(car:RigidBody3D,seat:int)->Dictionary:
 	var q:=PhysicsShapeQueryParameters3D.new();q.shape=capsule;q.collision_mask=WORLD_MASK;q.exclude=[actor.get_rid()]
 	var space:=get_world_3d().direct_space_state
 	var peer:=_proxy_slot(car)>=0
-	var doors:=[seat] if peer else [seat,seat^1]
-	# A Solo occupant may have pulled between two obstacles. Only after
-	# both doors on the occupied row fail, try the real door on the same
-	# side of the other row, then its opposite. LAN rules stay unchanged.
-	if not peer and lan_role.is_empty():
-		doors.append(seat^2)
-		doors.append(seat^3)
+	var doors:=preload("res://game/yozgand/district_seat_registry.gd").exit_candidates(car,seat,peer,lan_role.is_empty())
 	for door:int in doors:
 		# Each authored door must still have support, a full standing space
 		# and a clear path from the handle. Do not exit through a wall.
@@ -1129,6 +1126,9 @@ func _update_camera(delta:float)->void:
 		elif current.model_key==BMW.MODEL:
 			eye=BMW.DRIVER_EYE if is_driver() else BMW.CABIN_EYE
 			pitch+=BMW.DRIVER_PITCH if is_driver() else -.12
+		elif current.model_key==PORSCHE.MODEL:
+			eye=PORSCHE.DRIVER_EYE if is_driver() else PORSCHE.PASSENGER_EYE
+			pitch-=.105
 		elif is_driver() and current.model_key=="toyota_corolla_s_2012":
 			eye=Vector3(0.,.664,-.075)
 			pitch-=.16

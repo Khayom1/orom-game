@@ -135,6 +135,14 @@ func _add_hull(label: String, size: Vector3, local_position: Vector3) -> void:
 func get_vehicle_spec() -> Dictionary:
 	return _spec.duplicate(true)
 
+# Only explicitly staggered cars opt in; existing scalar-radius vehicles unchanged.
+func get_wheel_radius_m(slot:int) -> float:
+	var uniform_radius:float=float(_spec.get("radius",0.0))
+	if _spec.has("axle_radii_m"):
+		var radii:Vector2=_spec["axle_radii_m"]
+		return radii.x if slot<2 else radii.y
+	return uniform_radius
+
 func get_spawn_origin_height_m() -> float:
 	return _spec.get("cg", 0.0)
 
@@ -287,7 +295,7 @@ func _integrate_wheel(slot: int, long_speed: float, f_limit: float, normal_force
 		resistance_coefficient: float, dt: float) -> float:
 	# Monotonic implicit slip/omega step on the (bounded) longitudinal tire spring.
 	# A brake may statically lock a wheel, but can never add energy by crossing zero.
-	var radius: float = _spec["radius"]
+	var radius: float = get_wheel_radius_m(slot)
 	var inertia_wheel: float = _spec["wheel_inertia"]
 	var stiffness := float(_spec["slip_stiffness"]) / maxf(absf(long_speed), 1.65)
 	var brake_share: float = _spec["front_brake_share"]
@@ -355,7 +363,7 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 	for i in range(4):
 		var h := contacts[i]
 		var offset := _mount[i]
-		offset.y = float(_spec["radius"]) - float(_spec["cg"])
+		offset.y = get_wheel_radius_m(i) - float(_spec["cg"])
 		if h.is_empty():
 			_integrate_wheel(i, 0.0, 0.0, 0.0, 0.0, dt)
 			offset.y -= _droop[i]
@@ -416,6 +424,6 @@ func _wheel_report(slot: int, grounded: bool, center_local: Vector3, steer_angle
 		"steer_rad": steer_angle, "surface_id": surface_id, "load_n": load_n, "mu": mu,
 		"compression_m": deflection, "longitudinal_force_n": f_long,
 		"lateral_force_n": f_lat, "omega_rad_s": _omega[slot],
-		"slip_ratio": (_omega[slot] * float(_spec["radius"]) - speed) / maxf(absf(speed), 1.65)
+		"slip_ratio": (_omega[slot] * get_wheel_radius_m(slot) - speed) / maxf(absf(speed), 1.65)
 			if grounded else 0.0,
 	}
