@@ -132,6 +132,30 @@ func run() -> void:
 	screen.set_continue_available(false)
 	screen.show_home()
 	check(screen.find_child("ContinueButton",true,false)==null,"invalid save hides Continue")
+	for dims:Vector2i in [Vector2i(1560,720),Vector2i(1280,720),Vector2i(960,480),Vector2i(390,700)]:
+		root.size=dims;screen.show_home();await frames()
+		for exists:bool in [false,true]:
+			screen.set_continue_available(exists);await frames()
+			var keys:=["ContinueButton","NewGameButton","FriendButton","SettingsButton"] if exists else ["SpawnPanj","SpawnYozgand","SoloButton","FriendButton","SettingsButton"]
+			var rects:Array[Rect2]=[]
+			var bounds:=screen.get_viewport_rect()
+			for key:String in keys:
+				var control:=screen.find_child(key,true,false) as Button
+				if control==null:check(false,str(dims)+" missing "+key);continue
+				# Scroll the actual home panel to each row when the screen is short.
+				screen._scroller.ensure_control_visible(control);await frames()
+				var box:=control.get_global_rect()
+				check(bounds.encloses(box) and box.size.y>=48.,str(dims)+" full touch bounds "+key)
+			screen._scroller.scroll_vertical=0;await frames()
+			for key:String in keys:
+				var control:=screen.find_child(key,true,false) as Button
+				if control!=null:rects.append(control.get_global_rect())
+			for i in rects.size():
+				for j in range(i+1,rects.size()):
+					check(not rects[i].intersects(rects[j]),str(dims)+" non-overlapping action rows")
+	screen.set_continue_available(false)
 
+
+	screen.queue_free();await frames()
 	print("VEYLROAD native UI: %d passed; %d failed. Native gameplay slides loaded: %d." % [passed, failed.size(), n])
 	quit(0 if failed.is_empty() else 1)

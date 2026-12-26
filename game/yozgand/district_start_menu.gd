@@ -28,11 +28,14 @@ const LOAD_PHASES := {
 }
 const ICON_PATH := "res://assets/ui/veylroad_icon.png"
 const MUSIC_PATH := "res://assets/audio/menu_theme.ogg"
-const INK := Color("#faf3e7")
-const SOFT := Color("#c4c4bd")
-const GOLD := Color("#efc67c")
-const TEAL := Color("#202722")
-const DARK := Color("#101513")
+# Original VEYLROAD identity: warm sunset accent against deep cinema blue.
+# No other game's logo, artwork, typeface, audio or UI assets are embedded.
+const INK := Color("#fff6ec")
+const SOFT := Color("#d6cedb")
+const GOLD := Color("#ffc18f")
+const TEAL := Color("#211d30")
+const DARK := Color("#100e1b")
+const ACCENT := Color("#ff947d")
 const ICONS := {
  "SoloButton":"res://assets/ui/menu_play.svg", "ContinueButton":"res://assets/ui/menu_play.svg", "ConfirmNewGame":"res://assets/ui/menu_play.svg", "FriendButton":"res://assets/ui/menu_friends.svg", "SettingsButton":"res://assets/ui/menu_settings.svg",
  "MenuBack":"res://assets/ui/menu_back.svg", "SpawnPanj":"res://assets/ui/menu_pin.svg", "SpawnYozgand":"res://assets/ui/menu_pin.svg",
@@ -54,6 +57,8 @@ var _card: PanelContainer
 var _hero: VBoxContainer
 var _body: VBoxContainer
 var _hero_title: Label
+var _hero_subtitle:Label
+var _hero_rule:ColorRect
 var _compact_brand: Label
 var _showcase: Control
 var _menu_wide := false
@@ -119,21 +124,24 @@ func _ready() -> void:
 	brand_row.mouse_filter = MOUSE_FILTER_IGNORE
 	brand_row.add_theme_constant_override("separation", 12)
 	_hero.add_child(brand_row)
-	if ResourceLoader.exists(ICON_PATH, "Texture2D"):
-		var square := TextureRect.new()
-		square.name = "BrandIcon"
-		square.texture = load(ICON_PATH) as Texture2D
-		square.custom_minimum_size = Vector2(44, 44)
-		square.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		square.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		square.mouse_filter = MOUSE_FILTER_IGNORE
-		brand_row.add_child(square)
+	# The original square icon remains Android/desktop launch art. A clean
+	# native wordmark avoids printing its tiny second logo inside the title.
 	_hero_title = _label(brand_row, DISPLAY_TITLE, 74, INK)
 	_hero_title.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_hero_title.name = "VisibleGameTitle"
 	_hero_title.add_theme_color_override("font_shadow_color", Color(0,0,0,0.42))
 	_hero_title.add_theme_constant_override("shadow_offset_x", 2)
 	_hero_title.add_theme_constant_override("shadow_offset_y", 4)
+	_hero_subtitle=_label(_hero,"ПАНҶ     •     ЁЗҒАНД",14,GOLD)
+	_hero_subtitle.add_theme_constant_override("outline_size",1)
+	_hero_rule=ColorRect.new()
+	_hero_rule.name="TitleAccentRule"
+	_hero_rule.color=ACCENT
+	_hero_rule.custom_minimum_size=Vector2(56,3)
+	_hero_rule.size_flags_horizontal=Control.SIZE_SHRINK_BEGIN
+	_hero_rule.mouse_filter=MOUSE_FILTER_IGNORE
+	_hero.add_child(_hero_rule)
+
 	_card = PanelContainer.new()
 	_card.name = "MenuCard"
 	var panel := _style(Color("#101513e8"), Color("#7c796a85"), 14)
@@ -214,8 +222,8 @@ func _build_art() -> void:
 	_slide_front.modulate.a = 0.0
 	# A fixed contrast gradient keeps actual images visible without changing their content.
 	var g := Gradient.new()
-	g.offsets = PackedFloat32Array([0.0, 0.32, 0.68, 1.0])
-	g.colors = PackedColorArray([Color(0.025,0.035,0.028,0.88), Color(0.025,0.035,0.028,0.70), Color(0.025,0.035,0.028,0.11),Color(0.025,0.035,0.028,0.0)])
+	g.offsets = PackedFloat32Array([0.0, 0.29, 0.56, 1.0])
+	g.colors = PackedColorArray([Color(0.042,0.031,0.081,0.96), Color(0.045,0.035,0.081,0.76), Color(0.060,0.036,0.088,0.11),Color(0.08,0.03,0.055,0.03)])
 	var wash := GradientTexture2D.new()
 	wash.gradient = g
 	wash.width = 256
@@ -225,6 +233,16 @@ func _build_art() -> void:
 	var curtain := _art_layer("InterfaceContrast")
 	curtain.stretch_mode = TextureRect.STRETCH_SCALE
 	curtain.texture = wash
+	# A single low-cost static sweep shades the bottom caption and car stage.
+	var bottom_gradient:=Gradient.new()
+	bottom_gradient.offsets=PackedFloat32Array([0.,.61,1.])
+	bottom_gradient.colors=PackedColorArray([Color(0.04,0.025,0.065,0.),Color(0.04,0.025,0.065,0.),Color(0.04,0.025,0.065,.73)])
+	var bottom:=GradientTexture2D.new()
+	bottom.gradient=bottom_gradient;bottom.width=4;bottom.height=256
+	bottom.fill_from=Vector2(0,0);bottom.fill_to=Vector2(0,1)
+	var shade:=_art_layer("CinematicLowerShade")
+	shade.stretch_mode=TextureRect.STRETCH_SCALE;shade.texture=bottom
+
 	_slide_caption = Label.new()
 	_slide_caption.name = "NativeGameplayCaption"
 	_slide_caption.mouse_filter = MOUSE_FILTER_IGNORE
@@ -371,18 +389,25 @@ func _fit() -> void:
 	var wide := size.x >= 880.0 and size.x / maxf(size.y, 1.0) >= 1.28
 	_menu_wide = wide and size.y >= 510.0
 	if is_instance_valid(_showcase):
-		var width := minf(540.0, size.x*0.385)
+		var width := minf(465.0, size.x*.325)
 		var height := width*0.585+25.0
 		_showcase.size = Vector2(width,height)
 		_showcase.position = Vector2(size.x-edge-width,size.y-v_edge-height-25.0)
 	var show_brand := _menu_wide and page == "home"
+	var style:=_style(Color(0,0,0,0) if show_brand else Color("#14101eea"),Color(0,0,0,0) if show_brand else Color("#b89ab24d"),12)
+	if show_brand:
+		style.set_border_width_all(0)
+		style.set_content_margin_all(0.)
+	else:
+		style.content_margin_left=10.;style.content_margin_right=10.;style.content_margin_top=10.;style.content_margin_bottom=10.
+	_card.add_theme_stylebox_override("panel",style)
 	_hero.visible = show_brand
 	if is_instance_valid(_slide_caption): _slide_caption.visible = wide
 	if is_instance_valid(_compact_brand): _compact_brand.visible = not show_brand
 	var frame_w := minf(540.0, size.x - 2.0 * edge)
-	if wide: frame_w = minf(frame_w, maxf(390.0, size.x * 0.355))
+	if wide: frame_w = minf(frame_w, maxf(355.0, size.x * 0.295))
 	var left := edge if wide else (size.x - frame_w) * 0.5
-	var page_height := 452.0 if show_brand else 486.0
+	var page_height := 438.0 if show_brand else 486.0
 	match page:
 		"friends": page_height = 620.0
 		"settings": page_height = 560.0 if last_perf_sample.is_empty() else 688.0
@@ -393,10 +418,10 @@ func _fit() -> void:
 		"confirm_new": page_height = 340.0
 	var frame_h := minf(page_height, maxf(100.0, size.y - 2.0 * v_edge))
 	if show_brand:
-		var title_px := clampi(roundi(minf(76.0, (frame_w - 51.0) * 0.165)), 45, 76)
+		var title_px := clampi(roundi(minf(82.0, frame_w*.20)), 47, 82)
 		_hero_title.add_theme_font_size_override("font_size", title_px)
 		_hero.position = Vector2(left + 4.0, v_edge + 5.0)
-		var top := minf(size.y * 0.27, v_edge + title_px + 62.0)
+		var top := minf(size.y * 0.34, v_edge + title_px + 99.0)
 		frame_h = minf(frame_h, maxf(100.0, size.y - top - v_edge))
 		_card.position = Vector2(left, top)
 	else:
@@ -458,12 +483,22 @@ func _button(key: String, caption: String, action: Callable, primary := false, r
 		var icon_path := str(ICONS[key])
 		if ResourceLoader.exists(icon_path,"Texture2D"):
 			button.icon = load(icon_path) as Texture2D
-	button.add_theme_font_size_override("font_size", 19)
+	button.add_theme_font_size_override("font_size", 23 if page=="home" and row==null else 19)
 	var bg := GOLD if primary else TEAL
 	var fg := Color("#20241b") if primary else INK
 	for state in ["normal", "hover", "pressed"]:
 		var fill := bg if state == "normal" else (bg.lightened(0.10) if state == "hover" else bg.darkened(0.11))
-		button.add_theme_stylebox_override(state, _style(fill, fill.lightened(0.24 if primary else 0.10), 7))
+		var tile:=_style(fill, fill.lightened(0.24 if primary else 0.10), 7)
+		if page=="home" and row==null:
+			tile.bg_color=Color("#f7ae95f0") if primary and state=="normal" else Color("#2d233fdd") if state=="hover" else Color("#2c233ec9") if state=="pressed" else Color("#17122126")
+			if primary and state=="hover":tile.bg_color=Color("#ffd0a8")
+			if primary and state=="pressed":tile.bg_color=Color("#e88f79")
+			tile.set_border_width_all(0)
+			tile.border_width_left=4 if primary else 1
+			tile.border_color=Color("#ff947d") if primary else Color("#e1a7bb42")
+			tile.set_corner_radius_all(3)
+			tile.content_margin_left=20.
+		button.add_theme_stylebox_override(state,tile)
 		var color_key := "font_color" if state == "normal" else "font_" + str(state) + "_color"
 		button.add_theme_color_override(color_key, fg)
 	button.add_theme_color_override("font_focus_color", fg)
@@ -496,7 +531,8 @@ func _begin(next: String, title: String) -> void:
 	_scroller.scroll_vertical = 0
 	_compact_brand = _label(_body, DISPLAY_TITLE, 19, GOLD)
 	_compact_brand.name = "CompactGameTitle"
-	_label(_body, title, 27, INK)
+	var heading:=_label(_body,title,20 if next=="home" else 27,SOFT if next=="home" else INK)
+	heading.name="MenuPageTitle"
 	_fit()
 	show()
 	_sync_menu_audio()

@@ -24,9 +24,9 @@ func _ready() -> void:
 	var panel := PanelContainer.new()
 	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var style := StyleBoxFlat.new()
-	style.bg_color = Color("#111511e9")
-	style.border_color = Color("#baad8988")
-	style.set_border_width_all(1)
+	style.bg_color = Color.TRANSPARENT
+	style.border_color = Color.TRANSPARENT
+	style.set_border_width_all(0)
 	style.set_corner_radius_all(12)
 	style.content_margin_left = 5.0
 	style.content_margin_right = 5.0
@@ -47,13 +47,25 @@ func _ready() -> void:
 	_image.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_image.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	row.add_child(_image)
+	# Fade the real isolated render at its edges instead of placing a
+	# rectangular showroom screenshot over the full-screen scenery.
+	var dissolve:=Shader.new()
+	dissolve.code="""shader_type canvas_item;
+	void fragment() {
+		vec4 frame=texture(TEXTURE,UV);
+		float mask=smoothstep(0.0,0.13,UV.x)*smoothstep(0.0,0.13,1.0-UV.x)*smoothstep(0.0,0.19,UV.y)*smoothstep(0.0,0.14,1.0-UV.y);
+		COLOR=vec4(frame.rgb,frame.a*mask);
+	}"""
+	var mask:=ShaderMaterial.new();mask.shader=dissolve;_image.material=mask
 	_label = Label.new()
 	_label.name = "ActualVehicleCaption"
 	_label.text = "BMW M5 CS  ·  3D"
 	_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_label.add_theme_font_size_override("font_size",14)
-	_label.add_theme_color_override("font_color",Color("#e9d8b5"))
+	_label.add_theme_color_override("font_color",Color("#ffe5d2"))
+	_label.add_theme_color_override("font_shadow_color",Color("#18101bcc"))
+	_label.add_theme_constant_override("shadow_offset_y",2)
 	row.add_child(_label)
 	set_process(false)
 
@@ -155,7 +167,7 @@ func _make_view(packed: PackedScene) -> void:
 	var env_node := WorldEnvironment.new()
 	var env := Environment.new()
 	env.background_mode = Environment.BG_COLOR
-	env.background_color = Color("#111915")
+	env.background_color = Color("#171226")
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.ambient_light_color = Color("#a9b9c2")
 	env.ambient_light_energy = 0.58
@@ -175,15 +187,15 @@ func _make_view(packed: PackedScene) -> void:
 	env_node.environment = env
 	stage.add_child(env_node)
 	_light(stage,Vector3(-42,-52,0),Color("#fff0d4"),1.45,true)
-	_light(stage,Vector3(-22,118,0),Color("#bfd8f2"),0.62,false)
-	_light(stage,Vector3(-58,170,0),Color("#ffe0ad"),0.80,false)
+	_light(stage,Vector3(-22,118,0),Color("#c1b5fb"),0.68,false)
+	_light(stage,Vector3(-58,170,0),Color("#ffac8d"),0.86,false)
 	var podium := MeshInstance3D.new()
 	podium.name = "NeutralStudioFloor"
 	var plane := PlaneMesh.new()
 	plane.size = Vector2(20.0,20.0)
 	podium.mesh = plane
 	var matte := StandardMaterial3D.new()
-	matte.albedo_color = Color("#151c18")
+	matte.albedo_color = Color("#211b2b")
 	matte.roughness = 0.89
 	matte.cull_mode = BaseMaterial3D.CULL_DISABLED
 	podium.material_override = matte
