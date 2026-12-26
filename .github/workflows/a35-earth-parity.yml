@@ -133,7 +133,7 @@ jobs:
               'engine': '4.6.3', 'target': 'native Android ARM64; x86_64 export is QA only'}, indent=2) + '\n')
           Path('build/SOURCE_COMMIT').write_text(commit + '\n')
           PYBUILD
-      - name: Before and after terrain shader pixel equality
+      - name: Pixel equality and paired terrain timing
         if: matrix.scene == 'panj'
         shell: bash
         run: |
@@ -144,11 +144,13 @@ jobs:
           export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/a35-earth.XXXXXXXX")"
           export OROM_UHD_BENCH_DIR="$PWD/build/earth-ab"
           mkdir -p "$OROM_UHD_BENCH_DIR"
-          timeout 600 xvfb-run -a -s '-screen 0 1280x720x24' godot --path . --rendering-method mobile --rendering-driver vulkan --audio-driver Dummy --resolution 1280x720 --script res://qa/a35_earth_exact_zero_render.gd 2>&1 | tee build/earth-ab.log
+          export OROM_EARTH_TIMING=1 OROM_EARTH_INSIDE_CONTROL=1
+          timeout 1800 xvfb-run -a -s '-screen 0 4096x2304x24' godot --path . --rendering-method mobile --rendering-driver vulkan --audio-driver Dummy --resolution 1280x720 --script res://qa/a35_earth_exact_zero_render.gd 2>&1 | tee build/earth-ab.log
           grep -F 'EARTH_AA_TOTAL 7/7' build/earth-ab.log
           grep -F 'EARTH_EXACT_TOTAL 7/7' build/earth-ab.log
           grep -F 'EARTH_ALL_TRUE_TOTAL 7/7' build/earth-ab.log
           grep -F 'EARTH_GARDEN_POSITIVE true' build/earth-ab.log
+          grep -F 'EARTH_TIMING_VALID 3' build/earth-ab.log
           if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/earth-ab.log; then exit 1; fi
       - name: Upload exact control evidence only
         if: always()

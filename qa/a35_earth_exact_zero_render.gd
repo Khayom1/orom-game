@@ -44,6 +44,84 @@ func compare(a:Image,b:Image,label:String,output:String)->bool:
  if not output.is_empty():
   a.save_png(output.path_join(label+"-a.png"));b.save_png(output.path_join(label+"-b.png"))
  return changed==0
+const PERF_WARM_MIN:=12
+const PERF_WARM_MAX:=50
+const PERF_SAMPLES:=15
+const PERF_PAIRS:=4
+func render_frames(n:int)->void:
+ for i in n:
+  await process_frame
+  await RenderingServer.frame_post_draw
+func pipeline_count()->int:
+ return int(Performance.get_monitor(Performance.PIPELINE_COMPILATIONS_CANVAS))+int(Performance.get_monitor(Performance.PIPELINE_COMPILATIONS_MESH))+int(Performance.get_monitor(Performance.PIPELINE_COMPILATIONS_SURFACE))+int(Performance.get_monitor(Performance.PIPELINE_COMPILATIONS_DRAW))+int(Performance.get_monitor(Performance.PIPELINE_COMPILATIONS_SPECIALIZATION))
+func pctl(a:Array[float],p:float)->float:
+ var sorted:=a.duplicate();sorted.sort()
+ return sorted[clampi(ceili(sorted.size()*p)-1,0,sorted.size()-1)]
+func timing_block(meshes:Array,materials:Array,label:String)->Dictionary:
+ apply_materials(meshes,materials)
+ var stamp:=pipeline_count();var quiet:=0;var warmed:=0
+ for i in PERF_WARM_MAX:
+  await render_frames(1)
+  var now:=pipeline_count()
+  quiet=quiet+1 if now==stamp else 0;stamp=now;warmed+=1
+  if warmed>=PERF_WARM_MIN and quiet>=4:break
+ if quiet<4:return {"label":label,"valid":false,"reason":"pipelines still compiling"}
+ var rid:=root.get_viewport_rid()
+ var gpu:Array[float]=[];var cpu:Array[float]=[];var wall:Array[float]=[]
+ var draws:Array[int]=[];var tris:Array[int]=[];var shadows:Array[int]=[]
+ var last:=Time.get_ticks_usec();var start_pipelines:=pipeline_count()
+ for i in PERF_SAMPLES:
+  await render_frames(1)
+  var tick:=Time.get_ticks_usec()
+  wall.append((tick-last)*.001);last=tick
+  gpu.append(RenderingServer.viewport_get_measured_render_time_gpu(rid))
+  cpu.append(RenderingServer.viewport_get_measured_render_time_cpu(rid))
+  draws.append(root.get_render_info(Viewport.RENDER_INFO_TYPE_VISIBLE,Viewport.RENDER_INFO_DRAW_CALLS_IN_FRAME))
+  tris.append(root.get_render_info(Viewport.RENDER_INFO_TYPE_VISIBLE,Viewport.RENDER_INFO_PRIMITIVES_IN_FRAME))
+  shadows.append(root.get_render_info(Viewport.RENDER_INFO_TYPE_SHADOW,Viewport.RENDER_INFO_DRAW_CALLS_IN_FRAME))
+ var valid:bool=pipeline_count()==start_pipelines and draws.min()==draws.max() and tris.min()==tris.max() and shadows.min()==shadows.max() and draws.min()>0 and tris.min()>0 and gpu.all(func(v:float)->bool:return is_finite(v) and v>0.) and cpu.all(func(v:float)->bool:return is_finite(v) and v>=0.)
+ var result:Dictionary={"label":label,"valid":valid,"warm_frames":warmed,"frames":PERF_SAMPLES,"gpu_p50_ms":pctl(gpu,.5),"gpu_p95_ms":pctl(gpu,.95),"render_cpu_p50_ms":pctl(cpu,.5),"render_cpu_p95_ms":pctl(cpu,.95),"wall_p50_ms":pctl(wall,.5),"wall_p95_ms":pctl(wall,.95),"draws":draws[0],"triangles":tris[0],"shadow_draws":shadows[0],"pipeline_delta":pipeline_count()-start_pipelines,"raw_gpu_ms":gpu,"raw_cpu_ms":cpu,"raw_wall_ms":wall}
+ print("EARTH_TIMING_BLOCK ",JSON.stringify(result));return result
+func timing(t:Node3D,cam:Camera3D,meshes:Array,all_true:Array,afters:Array,output:String)->bool:
+ if RenderingServer.get_current_rendering_method()!="mobile":return false
+ Engine.max_fps=0;DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+ var sizes:Array[Vector2i]=[Vector2i(2340,1080)]
+ if OS.get_environment("OROM_EARTH_UHD")=="1":sizes.append(Vector2i(3840,2160))
+ var records:Array[Dictionary]=[]
+ var views:Array[Dictionary]=[{"name":"outside-chunk-only","at":Vector3(-720.,32.,-720.),"rot":Vector3(-80.,0.,0.)},{"name":"existing-mixed-edge","at":Vector3(-480.,4.5,-120.),"rot":Vector3(-15.,-30.,0.)}]
+ if OS.get_environment("OROM_EARTH_INSIDE_CONTROL")=="1":views.append({"name":"inside-garden-control","at":Vector3(-138.,18.,-109.),"rot":Vector3(-90.,0.,0.)})
+ var rid:=root.get_viewport_rid();RenderingServer.viewport_set_measure_render_time(rid,true)
+ for size:Vector2i in sizes:
+  root.size=size;await render_frames(12)
+  if root.size!=size or not is_equal_approx(root.scaling_3d_scale,1.):printerr("Native viewport size unavailable ",size);return false
+  for view:Dictionary in views:
+   var at:Vector3=view.at
+   cam.position=Vector3(at.x,t.height_local(at.x,at.z)+at.y,at.z);cam.rotation_degrees=view.rot
+   var name:String=view.name+"-"+str(size.x)+"x"+str(size.y)
+   apply_materials(meshes,all_true);var full:Image=await shot()
+   apply_materials(meshes,afters);var opt:Image=await shot()
+   if full.get_size()!=size or opt.get_size()!=size or not compare(full,opt,name+"-native-parity",output):return false
+   var pairs:Array[Dictionary]=[];var gpu_delta:Array[float]=[];var gpu_percent:Array[float]=[];var cpu_delta:Array[float]=[];var wins:=0
+   for pair_i in PERF_PAIRS:
+    var a:Dictionary={};var b:Dictionary={}
+    if pair_i%2==0:
+     a=await timing_block(meshes,all_true,name+"-A-"+str(pair_i));b=await timing_block(meshes,afters,name+"-B-"+str(pair_i))
+    else:
+     b=await timing_block(meshes,afters,name+"-B-"+str(pair_i));a=await timing_block(meshes,all_true,name+"-A-"+str(pair_i))
+    if not a.get("valid",false) or not b.get("valid",false) or a.draws!=b.draws or a.triangles!=b.triangles or a.shadow_draws!=b.shadow_draws:
+     printerr("EARTH_TIMING_INVALID ",name," pair ",pair_i);return false
+    var delta:float=float(a.gpu_p50_ms)-float(b.gpu_p50_ms)
+    gpu_delta.append(delta);gpu_percent.append(100.*delta/float(a.gpu_p50_ms));cpu_delta.append(float(a.render_cpu_p50_ms)-float(b.render_cpu_p50_ms))
+    if delta>0.:wins+=1
+    pairs.append({"order":"AB" if pair_i%2==0 else "BA","all_true":a,"candidate":b,"gpu_gain_ms":delta})
+   var summary:Dictionary={"view":name,"size":[size.x,size.y],"scale":root.scaling_3d_scale,"msaa":int(root.msaa_3d),"screen_aa":int(root.screen_space_aa),"pair_gpu_gain_ms":gpu_delta,"pair_gpu_gain_percent":gpu_percent,"pair_cpu_gain_ms":cpu_delta,"median_gpu_gain_ms":pctl(gpu_delta,.5),"median_gpu_gain_percent":pctl(gpu_percent,.5),"gpu_gain_min_ms":gpu_delta.min(),"gpu_gain_max_ms":gpu_delta.max(),"faster_pairs":wins,"pairs":pairs}
+   records.append(summary);print("EARTH_TIMING_SUMMARY ",JSON.stringify(summary))
+ var report:Dictionary={"valid":true,"renderer":RenderingServer.get_current_rendering_method(),"gpu":RenderingServer.get_video_adapter_name(),"driver":RenderingServer.get_current_rendering_driver_name(),"engine":Engine.get_version_info().string,"vsync":int(DisplayServer.window_get_vsync_mode()),"scope":"same-process alternating static terrain viewport samples on reported adapter; not full game FPS or Galaxy A35 hardware","records":records}
+ if not output.is_empty():
+  var file:=FileAccess.open(output.path_join("earth-garden-timing.json"),FileAccess.WRITE)
+  if file==null:return false
+  file.store_string(JSON.stringify(report,"\t"));file.close()
+ print("EARTH_TIMING_VALID ",records.size());return true
 func run()->void:
  if DisplayServer.get_name()=="headless":quit(2);return
  root.size=Vector2i(1280,720);root.scaling_3d_scale=1.;root.set_meta(&"orom_ultra",true)
@@ -113,4 +191,6 @@ func run()->void:
  print("EARTH_AA_TOTAL ",points.size()-controls_bad,"/",points.size())
  print("EARTH_ALL_TRUE_TOTAL ",points.size()-all_true_bad,"/",points.size())
  print("EARTH_EXACT_TOTAL ",points.size()-bad,"/",points.size())
+ if bad==0 and controls_bad==0 and all_true_bad==0 and differs and OS.get_environment("OROM_EARTH_TIMING")=="1":
+  if not await timing(t,cam,meshes,all_true,afters,output):bad+=1
  t.queue_free();await process_frame;quit(1 if bad or controls_bad or all_true_bad or not differs else 0)
