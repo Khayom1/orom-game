@@ -874,6 +874,8 @@ func _set_beam_mode(car:RigidBody3D,mode:int)->void:
 			spot.position=datum+Vector3(side*half_width,.683 if toyota else .65,-2.12 if toyota else -2.05)
 			if bmw:spot.position=datum+Vector3(side*(.61 if high else .756),.635,-2.24)
 			if porsche:spot.position=datum+Vector3(side*.72,.690,-1.82)
+			var measured:Vector3=preload("res://game/yozgand/district_traffic_lamps.gd").optic(car.model_key)
+			if measured.is_finite():spot.position=datum+Vector3(side*measured.x,measured.y,measured.z)
 			# Low axis pitches downward; the cone's top just grazes the horizon.
 			# High axis is near-level and its energy reaches farther along road.
 			spot.rotation=Vector3(deg_to_rad(-1.8 if high else -14.),deg_to_rad(-float(side)*(.35 if high else 1.1)),0.)

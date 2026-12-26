@@ -102,6 +102,7 @@ func set_driver_ignition(on:bool)->bool:
  if not driver_selector_active or not _selector_stationary():return false
  if on and driver_range not in [0,2]:return false
  ignition_requested=on
+ _refresh_bmw_cluster()
  return true
 
 func driver_engine_running()->bool:
@@ -123,12 +124,15 @@ func request_control(throttle: float, brake: float, steer: float, park: bool, ra
 func far_visual(far: bool) -> void:
  if not _art.is_empty() and far!=_far_visual and _visual_cache.set_far(_art,far):
   _far_visual=far
+  if not far:_refresh_bmw_cluster()
 
 func service_brake_applied() -> bool:
  return _brake > .04 and (not _auto_hold or _driver.y > .04)
 
 func set_drive_lamps(mode: int, brake: bool) -> void:
- if not _art.is_empty():_visual_cache.set_drive_lamps(_art,mode,brake)
+ if not _art.is_empty():
+  _visual_cache.set_drive_lamps(_art,mode,brake)
+  _refresh_bmw_cluster()
 
 func set_corolla_low_beam(enabled: bool) -> void:
  if not _art.is_empty():
@@ -298,16 +302,20 @@ func _bridge(state: PhysicsDirectBodyState3D) -> void:
 
 var _dash_timer:=0.0
 func _refresh_bmw_cluster() -> void:
- if not _art.has("bmw_cluster"):return
- var running:bool=not freeze and _readback!=null and _readback.engine_running
+ if _art.is_empty():return
+ var running:bool=driver_engine_running()
  var vel:=Vector2(linear_velocity.x,linear_velocity.z).length()
  var shown:int=int(_readback.gear) if running else 0
  if driver_selector_active and running:
   shown=-2 if driver_range==0 else (-1 if driver_range<0 else (0 if driver_range==2 else maxi(1,shown)))
- _art.bmw_cluster.set_readings(vel, float(_readback.engine_rpm) if running else 0.,shown,running,int(_art.get("beam_level",0)),service_brake_applied())
+ var rpm:float=float(_readback.engine_rpm) if running else 0.
+ var fuel:=clampf(float(_view.get("fuel_gauge_bp",0))/10000.,0.,1.)
+ var beam:int=int(_art.get("beam_level",0))
+ preload("res://game/yozgand/district_live_instruments.gd").update(_art,vel*3.6,rpm,float(_drivetrain.get("limiter_rpm",6000.)),fuel,ignition_requested and not freeze,running,shown,beam,service_brake_applied(),bool(_view.get("fuel_low",false)))
+ if _art.has("bmw_cluster"):_art.bmw_cluster.set_readings(vel,rpm,shown,running,beam,service_brake_applied())
 
 func _process(delta: float) -> void:
- if not freeze and _art.has("bmw_cluster"):
+ if not freeze and (_art.has("bmw_cluster") or _art.has("live_panels") or _art.has("corolla_needles")):
   _dash_timer+=delta
   if _dash_timer>=.05:
    _dash_timer=fmod(_dash_timer,.05)
@@ -322,7 +330,7 @@ func sync_visual_wheels(delta: float) -> void:
  if _art.has("instruments"):
   var rpm: float = _readback.engine_rpm if _readback else 0.0
   var gear: int = _readback.gear if _readback else 0
-  var fuel := float(_view.get("condition",{}).get("fuel_ml",0)) / 52000.0
+  var fuel := clampf(float(_view.get("fuel_gauge_bp",0))/10000.,0.,1.)
   _visual_cache.update_astra(_art,linear_velocity,telemetry.get("steering_center_rad",0.0),rpm,fuel,gear)
  if model_key=="porsche_911_gt3_rs":_visual_cache.update_porsche_steering(_art,float(telemetry.get("steering_center_rad",0.0)))
  var native: Array = telemetry.get("wheels",[])

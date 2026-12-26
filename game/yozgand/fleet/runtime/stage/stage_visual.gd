@@ -10,6 +10,10 @@ const BMW := preload("../../../bmw_m5_cs.gd")
 const PORSCHE := preload("../../../porsche_911_gt3_rs.gd")
 const RURAL := preload("../../../district_rural_player.gd")
 const NEXIA := preload("../../../district_nexia_player.gd")
+const TrafficLamps:=preload("../../../district_traffic_lamps.gd")
+var _traffic_lamp_cache:Dictionary={}
+const LiveInstruments:=preload("../../../district_live_instruments.gd")
+var _instrument_cache:Dictionary={}
 const INSTRUMENTS := ["Steering", "NeedleSpeed", "NeedleRPM", "NeedleFuel", "GearLever"]
 var models: Dictionary = {}
 var bmw_scene:PackedScene
@@ -175,6 +179,9 @@ func _premium(model: String, role: String) -> Node3D:
 		var root := _source(model, role)
 		if root == null:
 			return null
+		if model==COROLLA and role=="premium_near":
+			if not LiveInstruments.prepare_corolla(root):
+				push_warning("Corolla source needle separation failed; leave original art")
 		if preload("./urban_finish_batch.gd").VERIFIED.has(models.get(model,{}).get("files",{}).get(role,{}).get("sha256","")):
 			preload("./urban_finish_batch.gd").apply(root)
 		if model==ASTRA and role=="premium_near":
@@ -414,6 +421,7 @@ func set_drive_lamps(parts:Dictionary,mode:int,brake:bool)->void:
 	for key in ["far_lamps","near_lamps"]:
 		if parts.has(key):_apply_drive_lamps(parts,parts[key])
 	if parts.model==COROLLA:set_corolla_low_beam(parts,mode!=0)
+	TrafficLamps.apply_state(parts,mode,brake)
 
 # The clear outer cover remains transparent; only the two actual low-beam
 # optics glow. The mesh bank is shared but switch state remains per instance.
@@ -633,9 +641,16 @@ func _populate(parts: Dictionary, is_far: bool) -> bool:
 	var parent: Node3D = parts.root
 	var model: String = parts.model
 	if model==BMW.MODEL:return _populate_bmw(parts,target)
-	if model==PORSCHE.MODEL:return _populate_porsche(parts,target,is_far)
-	if model==NEXIA.MODEL:return NEXIA.populate(parts,target,is_far)
-	if RURAL.PROFILES.has(model):return RURAL.populate(parts,target,is_far)
+	if model==PORSCHE.MODEL:
+		var mounted_porsche:=_populate_porsche(parts,target,is_far)
+		if mounted_porsche and not is_far:LiveInstruments.bind(parts,target[0],_instrument_cache)
+		return mounted_porsche
+	if model==NEXIA.MODEL or RURAL.PROFILES.has(model):
+		var mounted:bool=NEXIA.populate(parts,target,is_far) if model==NEXIA.MODEL else RURAL.populate(parts,target,is_far)
+		if mounted:
+			TrafficLamps.bind(parts,target[0],is_far,_traffic_lamp_cache)
+			if not is_far:LiveInstruments.bind(parts,target[0],_instrument_cache)
+		return mounted
 	if model in [ASTRA, COROLLA]:
 		var shape := _premium(model, "premium_far" if is_far else "premium_near")
 		if shape == null:
@@ -694,6 +709,7 @@ func _populate(parts: Dictionary, is_far: bool) -> bool:
 			var tire := _mesh_child(roll, wheel, role + "_wheel")
 			tire.scale = Vector3(1.0, scale_yz, scale_yz)
 			target.append(tire)
+	if not is_far and model==COROLLA:LiveInstruments.bind(parts,target[0],_instrument_cache)
 	if parts.has("impacts") and model in [ASTRA, COROLLA]:
 		_apply_finish_impacts(parts,target[0])
 	if model in [ASTRA,COROLLA]:_bind_drive_lamps(parts,target[0],is_far)
@@ -761,7 +777,10 @@ func set_far(parts: Dictionary, far: bool) -> bool:
 		return false
 	if far:
 		parts.erase("instruments")
+		parts.erase("live_panels")
+		parts.erase("corolla_needles")
 	parts.erase("near_lamps" if far else "far_lamps")
+	parts.erase("traffic_near_lamps" if far else "traffic_far_lamps")
 	_release(parts.near if far else parts.far)
 	if parts.model==PORSCHE.MODEL:_normalize_porsche_pivots(parts)
 	return true
