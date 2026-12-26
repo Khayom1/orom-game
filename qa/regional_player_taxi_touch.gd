@@ -71,6 +71,17 @@ func run()->void:
  check(actor.global_position.distance_to(body.to_global(ride.seat_point))<.005,"immediate actual chassis seat attachment")
  await tap(&"camera")
  check(ride.inside and ride.camera.current,"existing camera icon switches to real passenger view")
+ # A real camera consumes raw drag pixels, not radians. Test both settings.
+ var original_invert:bool=actor.invert_y
+ var original_sensitivity:float=actor.sensitivity
+ actor.sensitivity=1.
+ ride._look=Vector2.ZERO;actor.invert_y=false;controls.look_delta=Vector2(50.,10.)
+ ride._camera_tick(0.)
+ check(absf(ride._look.x+.11)<.0001 and absf(ride._look.y+.022)<.0001,"taxi cabin applies pixels-to-radians input scale")
+ ride._look=Vector2.ZERO;actor.invert_y=true;controls.look_delta=Vector2(50.,10.)
+ ride._camera_tick(0.)
+ check(absf(ride._look.x+.11)<.0001 and absf(ride._look.y-.022)<.0001,"taxi cabin honours inverted vertical preference")
+ actor.invert_y=original_invert;actor.sensitivity=original_sensitivity;ride._look=Vector2.ZERO
  await tap(&"camera")
  # Existing stationary exit at the same mapped rank.
  if u.phase in ["stand","panj_stand"]:

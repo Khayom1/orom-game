@@ -19,6 +19,7 @@ var _solo_occupied_restore:Dictionary={}
 var _solo_resume_motion:=Vector3.ZERO
 var _solo_resume_crouch:=false
 var _solo_next_car_restore_ms:=0
+var _solo_car_restore_cursor:=0
 var fleet: Node3D
 var solo_openings:Node
 var district_sound: Node
@@ -600,6 +601,7 @@ func restore_solo_checkpoint(raw:Dictionary)->bool:
 	visitor.last_safe_position=foot
 	visitor.reset_physics_interpolation()
 	_solo_pending_cars.assign(save.cars)
+	_solo_car_restore_cursor=0
 	if not String(save.occupied).is_empty():
 		for row:Dictionary in save.cars:
 			if row.id!=save.occupied:continue
@@ -620,14 +622,33 @@ func restore_solo_checkpoint(raw:Dictionary)->bool:
 func solo_start_supported()->bool:
 	return SoloFleetCheckpoint.supported(fleet) if is_instance_valid(fleet) and fleet.aboard else (visitor.is_on_floor() or visitor.swimming)
 
+# A deferred parked vehicle still belongs to the player. The handset must
+# reconcile that identity before treating a new order as a new car.
+func pending_solo_car(identity:String)->Dictionary:
+	for row:Dictionary in _solo_pending_cars:
+		if row.id==identity:return row.duplicate(true)
+	return {}
+
+func consume_pending_solo_car(identity:String)->void:
+	for i in range(_solo_pending_cars.size()-1,-1,-1):
+		if _solo_pending_cars[i].id==identity:_solo_pending_cars.remove_at(i)
+	if not _solo_pending_cars.is_empty():_solo_car_restore_cursor=posmod(_solo_car_restore_cursor,_solo_pending_cars.size())
+	else:_solo_car_restore_cursor=0
+
 func _restore_nearby_checkpoint_car(now:int,at:Vector3)->void:
-	# Ordered/parked cars outside the current neighbourhood keep their
-	# original saved data. They materialize only after we stream nearby.
+	# A blocked parking slot must not monopolize the one restoration
+	# solver attempt per interval. Rotate fairly through nearby saved IDs.
 	if _solo_pending_cars.is_empty() or now<_solo_next_car_restore_ms:return
 	_solo_next_car_restore_ms=now+900
-	for row:Dictionary in _solo_pending_cars:
+	var size:=_solo_pending_cars.size()
+	for offset in size:
+		var i:=posmod(_solo_car_restore_cursor+offset,size)
+		var row:Dictionary=_solo_pending_cars[i]
 		if at.distance_squared_to(SoloCheckpoint.vector(row.at))>85.*85.:continue
-		if is_instance_valid(SoloFleetCheckpoint.restore(fleet,row,-1)):_solo_pending_cars.erase(row)
+		if is_instance_valid(SoloFleetCheckpoint.restore(fleet,row,-1)):
+			_solo_pending_cars.remove_at(i)
+			_solo_car_restore_cursor=posmod(i,_solo_pending_cars.size()) if not _solo_pending_cars.is_empty() else 0
+		else:_solo_car_restore_cursor=posmod(i+1,size)
 		return
 
 func restore_guest_checkpoint(receipt:Array,condition:=PackedByteArray())->void:
@@ -909,6 +930,7 @@ func _physics_process(_delta: float) -> void:
 	if visit_controls.solo_crouch_enabled:
 		var posture=visitor._crouch
 		visit_controls.set_solo_crouch_hud(visitor.in_water or visitor.sitting or not visitor.enabled or (is_instance_valid(handset) and handset.is_out()),visitor.crouch_active(),posture!=null and posture.stand_blocked)
+	if visitor.swimming and lan_role.is_empty() and is_instance_valid(handset) and handset.is_out():handset.pocket()
 	if visitor.swim_motion.dive_enabled:
 		var swimmer=visitor.swim_motion
 		visit_controls.set_solo_swim_hud(visitor.swimming,swimmer.dive_action(),swimmer.dive_air/swimmer.DIVE_AIR_SECONDS)

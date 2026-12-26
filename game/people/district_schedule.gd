@@ -173,7 +173,7 @@ static func at(p:Dictionary,stamp:int)->Dictionary:
 	var lane:=int(p.seat) if p.category=="student" else int(p.rank)
 	var v:=result("","sleep" if m<385 or m>=1210 else "indoors",lane)
 	if pid=="farhod":return result("","existing_verge",0)
-	if pid in Drivers.DRIVERS:return result("","taxi_service",0)
+	if pid in Drivers.DRIVERS:return result("","taxi_service",0) if Drivers.service_window(float(stamp)) else v
 	var private_duty:=Cars.scheduled_duty(pid,stamp)
 	if not private_duty.is_empty():return private_duty
 	if pid==RECEPTION.id:

@@ -43,6 +43,9 @@ var _telemetry: Dictionary = {}
 var ground_trace_capture := false
 var _no_trace_wheels:Array[Dictionary]=[]
 var _physics_sample := 0
+# A synchronous native ray is reused by all four wheel contacts.
+var _wheel_ray:=PhysicsRayQueryParameters3D.new()
+var _wheel_ray_rid:=RID()
 
 func _init() -> void:
 	_no_trace_wheels.make_read_only()
@@ -250,8 +253,11 @@ func _find_contact(state: PhysicsDirectBodyState3D, slot: int, up: Vector3) -> D
 	var ground_distance := get_spawn_origin_height_m() + MOUNT_Y
 	var mount_pos: Vector3 = state.transform * _mount[slot]
 	var to := mount_pos - up * (ground_distance + _droop[slot])
-	var query := PhysicsRayQueryParameters3D.create(mount_pos, to, road_query_mask, [get_rid()])
-	var hit := state.get_space_state().intersect_ray(query)
+	var rid:=get_rid()
+	if _wheel_ray_rid!=rid:
+		_wheel_ray_rid=rid;_wheel_ray.exclude=[rid]
+	_wheel_ray.from=mount_pos;_wheel_ray.to=to;_wheel_ray.collision_mask=road_query_mask
+	var hit := state.get_space_state().intersect_ray(_wheel_ray)
 	if hit.is_empty():
 		return {}
 	var wpos: Vector3 = hit["position"]

@@ -2,6 +2,7 @@ extends RefCounted
 ## Private Solo fleet. No per-frame search: only a queued handset order asks
 ## the real physics world to validate a bounded, off-road delivery space.
 const Catalog=preload("res://game/yozgand/fleet/runtime/chassis/chassis_catalog.gd")
+const Condition=preload("res://game/yozgand/fleet/runtime/condition/vehicle_condition.gd")
 const Roster=preload("res://game/yozgand/district_fleet_roster.json")
 const RURAL=preload("res://game/yozgand/district_rural_player.gd")
 const NEXIA=preload("res://game/yozgand/district_nexia_player.gd")
@@ -46,8 +47,19 @@ func rows()->Array[Dictionary]:
 		if RURAL.available(model):options.append(RURAL.row(model))
 	return options
 
+func _restore_rows()->Array[Dictionary]:
+	var options:=rows()
+	# Old v1 checkpoints may contain the original second parking vehicles or
+	# the previous Panj visitor identities; retain them only for Continue.
+	for i:int in [1,3]:options.append(Roster.data.vehicles[i].duplicate(true))
+	for i:int in [0,2]:
+		var legacy:Dictionary=Roster.data.vehicles[i].duplicate(true)
+		legacy.instance_id="panj_visitor_opel" if i==0 else "panj_visitor_corolla"
+		options.append(legacy)
+	return options
+
 func _row_for(key:String,by_id:=false)->Dictionary:
-	for row in rows():
+	for row in (_restore_rows() if by_id else rows()):
 		if str(row.instance_id if by_id else row.model_key)==key:return row
 	return {}
 
@@ -114,11 +126,34 @@ func tick()->void:
 	var chosen:=find_delivery(foot,yaw,dims,car,row.model_key)
 	if chosen.is_empty():
 		status="Ҷойи бехатар нест. Ба майдони холӣ равед.";return
+	var deferred:Dictionary=fleet.session.pending_solo_car(row.instance_id) if fleet.session.has_method("pending_solo_car") else {}
+	# Validate the detached checkpoint before creating a new authoritative
+	# car; a failed order must leave the old checkpoint unmodified.
+	if not is_instance_valid(car) and not deferred.is_empty() and not _condition_valid(row,deferred):
+		status="Сабти мошинро нигоҳ доштам; фармоиш имкон надорад.";return
+	var was_live:=is_instance_valid(car)
 	var delivered:=_materialize(row,chosen,car)
 	if delivered==null:
 		status="Мошин наомад. Ҷои дигарро санҷед.";return
+	if not deferred.is_empty():
+		if not was_live:
+			var saved:String=deferred.get("condition","")
+			if not saved.is_empty() and not delivered.restore_condition_checkpoint(saved.hex_decode()):
+				# This should only occur if the backing condition store
+				# changed unexpectedly after the detached validation.
+				fleet.discard_unpublished_order(delivered)
+				status="Сабти мошин нигоҳ дошта шуд.";return
+			fleet._set_beam_mode(delivered,int(deferred.get("beam",0)))
+		fleet.session.consume_pending_solo_car(row.instance_id)
 	var distance:=roundi(foot.distance_to(delivered.global_position))
 	status="%s омад · %d м"%[title(row.model_key),distance]
+
+static func _condition_valid(row:Dictionary,saved:Dictionary)->bool:
+	var raw:String=saved.get("condition","")
+	if raw.is_empty():return true
+	var temporary:=Condition.new(true)
+	var initial:=temporary.create_vehicle_for_trim(row.instance_id,row.model_key,row.trim_id)
+	return initial.get("ok",false) and temporary.validate_checkpoint_one(row.instance_id,raw.hex_decode())
 
 func find_delivery(foot:Vector3,yaw:float,dims:Vector3,existing:RigidBody3D=null,model:="opel_astra_g")->Dictionary:
 	if not foot.is_finite() or not is_finite(yaw):return {}
@@ -250,8 +285,9 @@ func _materialize(row:Dictionary,slot:Dictionary,car:RigidBody3D=null)->RigidBod
 		car.set_meta("parked_transform",car.global_transform)
 		return car
 	var idx:=20
-	for i:int in rows().size():
-		if rows()[i].instance_id==row.instance_id:idx+=i;break
+	var options:=_restore_rows() if bool(slot.get("restore",false)) else rows()
+	for i:int in options.size():
+		if options[i].instance_id==row.instance_id:idx+=i;break
 	if not fleet._place_row(idx,{"x":anchor.x,"z":anchor.z,"yaw_deg":rad_to_deg(slot.yaw)},row,false,bool(slot.get("restore",false))):return null
 	car=fleet.cars.back()
 	if car.model_key==BMW.MODEL:fleet.panj_bmw=car

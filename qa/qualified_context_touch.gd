@@ -12,6 +12,8 @@ func check(v:bool,label:String)->void:
 	if not v:failed+=1;print("FAIL ",label," observed=",actions)
 func offer(kind:StringName,label:String,id:String)->void:
 	c.context_action=kind;c.context_label=label
+	if kind==&"district_vehicle_enter":c.set_meta("qualified_vehicle_identity",id)
+	elif c.has_meta("qualified_vehicle_identity"):c.remove_meta("qualified_vehicle_identity")
 	if id.is_empty():
 		if c.has_meta("qualified_context_identity"):c.remove_meta("qualified_context_identity")
 	else:c.set_meta("qualified_context_identity",id)
@@ -27,7 +29,7 @@ func run()->void:
 	c.action_requested.connect(func(a:StringName)->void:actions.append(a))
 	var at:Vector2=c.action_centers()[&"context"]
 	var away:=Vector2(650,36)
-	for offer_row:Array in [[&"solo_shared_taxi_board","","taxi:101","taxi:102"],[&"solo_shared_taxi_board","","taxi:101:0:1","taxi:101:3:1"],[&"solo_shared_taxi_board","","taxi:101:2:1","taxi:101:2:-1"],[&"district_people_talk","Шаҳрванд","person:17","person:18"],[&"talk","Духтур","room-person:clinic","room-person:hospital"]]:
+	for offer_row:Array in [[&"district_vehicle_enter","Савор","vehicle:101:0","vehicle:101:2"],[&"district_vehicle_enter","Савор","vehicle:101:0","vehicle:202:0"],[&"solo_shared_taxi_board","","taxi:101","taxi:102"],[&"solo_shared_taxi_board","","taxi:101:0:1","taxi:101:3:1"],[&"solo_shared_taxi_board","","taxi:101:2:1","taxi:101:2:-1"],[&"district_people_talk","Шаҳрванд","person:17","person:18"],[&"talk","Духтур","room-person:clinic","room-person:hospital"]]:
 		var kind:StringName=offer_row[0];var label:String=offer_row[1];var one:String=offer_row[2];var two:String=offer_row[3]
 		offer(kind,label,one);touch(at,true);expect(0,"no action on "+str(kind)+" finger down")
 		touch(at,false);check(actions==[kind],"commit single original "+str(kind));actions.clear()

@@ -5,6 +5,9 @@ var bounds:Array[Rect2]=[]
 var triangles:Array[PackedVector3Array]=[]
 var _route:Node3D
 var _town:Node3D
+const SUPPORT_CELL:=8.
+var _support_bins:Dictionary={}
+var _support_index_ready:=false
 func as2(p:Vector3)->Vector2:return Vector2(p.x,p.z)
 func at3(p:Vector2,y:float)->Vector3:return Vector3(p.x,y,p.y)
 func _deck(p:Vector2)->float:
@@ -56,6 +59,7 @@ func _row(t:SurfaceTool,a:Vector3,b:Vector3,c:Vector3,color:Color,uvs:PackedVect
   t.set_normal(norm);t.set_color(color);t.set_uv(uvs[k]);t.set_uv2(Vector2(.12,2.5));t.add_vertex(v[k]+Vector3.UP*.089)
 func setup(town:Node3D,route:Node3D,st:Material,roads:Array)->void:
  _town=town;_route=route
+ _support_index_ready=false;_support_bins.clear();bounds.clear();triangles.clear()
  var t:=SurfaceTool.new();t.begin(Mesh.PRIMITIVE_TRIANGLES)
  for row:Dictionary in district_roads(roads):
   var cs:=PackedVector2Array()
@@ -88,16 +92,49 @@ func setup(town:Node3D,route:Node3D,st:Material,roads:Array)->void:
     # here formerly left two competing wheel normals at the strip edges.
    start=false;old_l=l;old_r=r;prior=far
   bounds.append(box.grow(.015));triangles.append(tris)
+ _build_support_index()
  t.index();var mesh:=MeshInstance3D.new();mesh.name="StreetAdapters";mesh.mesh=t.commit();mesh.material_override=st
  mesh.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF;add_child(mesh);preload("res://game/people/shoe_support.gd").install(mesh)
-func support_y(p:Vector2)->float:
+# Index only the horizontal coverage of the already-authored triangles.
+# Every candidate is still tested with precisely the old barycentric rules
+# and original insertion order; no mesh, support height, collider or LOD
+# changes. Conservative padding covers the +/-0.0001 edge tolerance.
+func _build_support_index()->void:
+ _support_bins.clear()
+ for i in triangles.size():
+  var faces:=triangles[i]
+  for j in range(0,faces.size(),3):
+   var box:=Rect2(as2(faces[j]),Vector2.ZERO).expand(as2(faces[j+1])).expand(as2(faces[j+2]))
+   box=box.grow(.005+.0003*maxf(box.size.x,box.size.y))
+   var low:=Vector2i((box.position/SUPPORT_CELL).floor())
+   var high:=Vector2i((box.end/SUPPORT_CELL).floor())
+   for z in range(low.y,high.y+1):
+    for x in range(low.x,high.x+1):
+     var key:=Vector2i(x,z)
+     if not _support_bins.has(key):_support_bins[key]=[]
+     _support_bins[key].append(Vector2i(i,j))
+ _support_index_ready=true
+
+func _contains(faces:PackedVector3Array,j:int,p:Vector2)->bool:
+ var a:=faces[j];var b:=faces[j+1];var c:=faces[j+2]
+ var ab:=as2(b-a);var ac:=as2(c-a);var ap:=p-as2(a);var den:=ab.cross(ac)
+ if absf(den)<.00001:return false
+ var u:=ap.cross(ac)/den;var v:=ab.cross(ap)/den
+ return u>=-.0001 and v>=-.0001 and u+v<=1.0001
+
+func _support_unindexed(p:Vector2)->float:
  for i in bounds.size():
   if not bounds[i].has_point(p):continue
   var faces:=triangles[i]
   for j in range(0,faces.size(),3):
-   var a:=faces[j];var b:=faces[j+1];var c:=faces[j+2]
-   var ab:=as2(b-a);var ac:=as2(c-a);var ap:=p-as2(a);var den:=ab.cross(ac)
-   if absf(den)<.00001:continue
-   var u:=ap.cross(ac)/den;var v:=ab.cross(ap)/den
-   if u>=-.0001 and v>=-.0001 and u+v<=1.0001:return _deck(p)
+   if _contains(faces,j,p):return _deck(p)
+ return NAN
+
+func support_y(p:Vector2)->float:
+ if not p.is_finite():return NAN
+ if not _support_index_ready:return _support_unindexed(p)
+ var key:=Vector2i((p/SUPPORT_CELL).floor())
+ if not _support_bins.has(key):return NAN
+ for pair:Vector2i in _support_bins[key]:
+  if bounds[pair.x].has_point(p) and _contains(triangles[pair.x],pair.y,p):return _deck(p)
  return NAN

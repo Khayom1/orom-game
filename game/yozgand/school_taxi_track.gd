@@ -54,8 +54,9 @@ func _driver_limit(s:float,driver:int)->float:
 	var allowed:=lerpf(local,cruise,trunk)
 	# Use the actual horizontal tangent on each side of this station.
 	# This remains safe on the tight loops even if a driver wants 90.
-	var a:=data.point(s)-data.point(s-5.)
-	var b:=data.point(s+5.)-data.point(s)
+	var center:=data.point(s)
+	var a:=center-data.point(s-5.)
+	var b:=data.point(s+5.)-center
 	a.y=0.;b.y=0.
 	if a.length_squared()>.04 and b.length_squared()>.04:
 		var bend:=absf(a.normalized().signed_angle_to(b.normalized(),Vector3.UP))/maxf(1.,(a.length()+b.length())*.5)

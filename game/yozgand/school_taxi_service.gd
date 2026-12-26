@@ -39,8 +39,8 @@ const RANK_CLEAR_M:=8.5
 const MAX_WAIT_DOOR:=6.0
 const ADJACENT_BAY_WAIT:=12.0
 const ADJACENT_BAY_HOLD:=16.0
-const SHIFT_START:=340.
-const SHIFT_END:=1150.
+const SHIFT_START:=Book.SHIFT_START
+const SHIFT_END:=Book.SHIFT_END
 const OFF_DUTY_CLEARANCE:=250.
 # Existing residents from both villages; only genuine, mapped addresses.
 # No fake worker or phantom passenger gets created when demand is low.
@@ -78,8 +78,7 @@ func _scheduled_ids(now:float,outbound:bool,shopping_only:bool=false)->Array[Str
 # No new service is reconstructed outside the same calendar window used
 # to book ordinary passengers. An existing late ride is allowed to finish.
 static func service_window(now:float)->bool:
-	var minute:=fposmod(now,1440.)
-	return minute>=SHIFT_START and minute<=SHIFT_END
+	return Book.service_window(now)
 
 func setup(owner:Node)->void:reg=owner
 func _physics_process(dt:float)->void:

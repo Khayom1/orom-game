@@ -8,6 +8,9 @@ const Condition=preload("res://game/yozgand/fleet/runtime/condition/vehicle_cond
 
 class Visit extends CanvasLayer:
 	var primary:=true
+	var deferred:Dictionary={}
+	func pending_solo_car(id:String)->Dictionary:return deferred.get(id,{}).duplicate(true)
+	func consume_pending_solo_car(id:String)->void:deferred.erase(id)
 class Walker extends CharacterBody3D:
 	var enabled:=true
 	var in_water:=false
@@ -27,7 +30,7 @@ class Map extends RefCounted:
 	func outdoor_material_at(_p:Vector3)->StringName:return &"paving" if road else &"earth"
 class Art extends RefCounted:
 	var models={"opel_astra_g":{},"toyota_corolla_s_2012":{}}
-	func attach(car:Node3D,_row:Dictionary)->Dictionary:return {"shim":car}
+	func attach(car:Node3D,row:Dictionary)->Dictionary:return {"shim":car,"model":row.model_key}
 class FleetFixture extends Node3D:
 	var lan_role:=""
 	var session:Node
@@ -41,6 +44,7 @@ class FleetFixture extends Node3D:
 	var panj_bmw:RigidBody3D
 	var aboard:=false
 	func delivery_map_contact()->RefCounted:return map
+	func _set_beam_mode(car:RigidBody3D,mode:int)->void:car.set_meta("beam_mode",mode)
 	func _ground(xz:Vector2,exclude:Array[RID]=[])->Dictionary:
 		var q:=PhysicsRayQueryParameters3D.create(Vector3(xz.x,1.8,xz.y),Vector3(xz.x,-1.8,xz.y),1,exclude)
 		var hit:=land.get_world_3d().direct_space_state.intersect_ray(q)
@@ -109,10 +113,22 @@ func run()->void:
 	ck(orders.find_delivery(Vector3.ZERO,0.,dims).is_empty(),"outside authored playable domain rejected")
 	world.allowed=true
 	ck(orders.validate(Vector3(0,0,0),0.,dims).is_empty(),"no summon onto player")
+	# Same valid ID and condition as a deferred checkpoint from another area.
+	var row:=orders._row_for(model)
+	var donor:=Condition.new(true)
+	donor.create_vehicle_for_trim(row.instance_id,row.model_key,row.trim_id)
+	for f in range(1,7):donor.tick_vehicle(row.instance_id,{"frame":f,"distance_mm":1000,"ignition":true,"powered":true,"hard_brake":false,"load_bp":5000,"roughness_bp":1000,"coolant_deci_c":900,"overrev":false,"towed":false,"impact_id":0,"impact_delta_v_mm_s":0,"impact_zone":"none"})
+	var old_raw:=donor.checkpoint_one(row.instance_id)
+	ck(donor.validate_checkpoint_one(row.instance_id,old_raw),"detached prior condition has a valid native checkpoint")
+	session.deferred[row.instance_id]={"id":row.instance_id,"condition":old_raw.hex_encode(),"beam":2}
+	fleet.map.road=true;orders.request(model);orders.tick()
+	ck(fleet.cars.is_empty() and session.deferred.has(row.instance_id),"failed order preserves deferred checkpoint unchanged")
+	fleet.map.road=false;orders.next_request=0
 	orders.request(model);orders.tick();await frames(2)
 	ck(fleet.cars.size()==1 and orders.owned("yozgand_parked_01")!=null and "омад" in orders.status,"one native calibrated Opel is created, stable ID")
 	if fleet.cars.is_empty():quit(1);return
 	var original:=fleet.cars[0];var before:=original.global_position
+	ck(session.deferred.is_empty() and int(original.get_meta("beam_mode",0))==2 and original.observed().odometer_mm==6000,"successful deferred order keeps odometer and beam, consumes only old row")
 	orders.request(model);orders.tick()
 	ck(fleet.cars.size()==1 and "интизор" in orders.status,"cooldown and second request no duplicate")
 	actor.global_position=Vector3(-9,0.,0.);await frames(2);orders.next_request=0
@@ -130,6 +146,7 @@ func run()->void:
 	var restored:=orders.restore("yozgand_corolla_01",Vector3(-6,0.,0.),0.)
 	ck(restored!=null and restored.instance_id=="yozgand_corolla_01","nearby validated parked save ID can rehydrate without user-order spacing")
 	ck(orders.restore("unknown-id",Vector3(18,0.,0.),0.)==null,"unknown save model blocked")
+	ck(orders._row_for("yozgand_parked_02",true).instance_id=="yozgand_parked_02" and orders._row_for("yozgand_corolla_02",true).instance_id=="yozgand_corolla_02" and orders._row_for("panj_visitor_opel",true).instance_id=="panj_visitor_opel","old checkpoint identities recoverable without adding order-menu entries")
 	if restored:
 		ck(orders.restore("yozgand_corolla_01",Vector3(17,0.,0.),0.)==restored and fleet.cars.size()==2,"duplicate save ID not respawned")
 	var bad:=orders.restore("panj_bmw_m5_cs",Vector3(10.,-30.,0.),0.)

@@ -3,6 +3,7 @@ extends SceneTree
 const Service=preload("res://game/yozgand/school_taxi_service.gd")
 const Bus=preload("res://game/yozgand/school_minibus_service.gd")
 const Book=preload("res://game/yozgand/school_taxi_register.gd")
+const Calendar=preload("res://game/people/district_schedule.gd")
 const Data=preload("res://game/people/roster.json")
 class Empty extends RefCounted:
  var trip:Dictionary={}
@@ -68,6 +69,11 @@ func run()->void:
  var p:=TaxiProbe.new();root.add_child(p);p.set_physics_process(false);p.d=d
  p.tracks=[RefCounted.new(),RefCounted.new()]
  var day_manifest:Array=Book.manifest(d.rows,0)
+ for day in 2:
+  for driver:String in Book.DRIVERS:
+   for minute:int in [0,339,340,1150,1151,1210]:
+    var expected:="taxi_service" if minute>=340 and minute<=1150 else ("sleep" if minute<385 or minute>=1210 else "indoors")
+    ck(Calendar.at(d.rows[driver],day*1440+minute).activity==expected,"named driver follows shared work/rest window")
  for day in 7:
   var scheduled:Array=Book.manifest(d.rows,day)
   var named:Array=scheduled[0]+scheduled[1]

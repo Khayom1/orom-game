@@ -1,6 +1,7 @@
 extends SceneTree
 ## Tests network-time injection, not a network transport test. Two independent
 ## component instances, physical copies of the same stock school and no Solo NPCs.
+const Calendar:=preload("res://game/people/district_schedule.gd")
 const Component:=preload("res://game/people/friends_classroom.gd")
 const School:=preload("res://assets/school/school_site.gd")
 class Town extends Node3D:
@@ -57,7 +58,7 @@ func run()->void:
 			for c:Node3D in copies:c._physics_process(.4)
 			await process_frame
 			var now:int=copies[0].occupied_seats().size()
-			var want:=24 if t<730 or t>=750 else 0
+			var want:=24 if (t<730 or t>=750) and Calendar.school_open(int(minute)) else 0
 			expect(copies[0].occupied_seats()==copies[1].occupied_seats() and now==want,"cohorts after "+str(minute)+": "+str(now))
 			for c:Node3D in copies:
 				var total:=0

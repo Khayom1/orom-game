@@ -31,6 +31,11 @@ func _prepare_fuel(s: Dictionary) -> void:
   s.fuel_sub = 0
   if s.last_stop == "fuel": s.last_stop = "none"
 
+# Internal rollback for a never-accepted, newly created Solo body.
+# The caller retains the original detached checkpoint before invoking this.
+func discard_unpublished(vehicle_id:String)->void:
+ if _records.has(vehicle_id):_records.erase(vehicle_id)
+
 func store_revision() -> int:
  return _store_revision
 

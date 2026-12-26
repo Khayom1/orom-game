@@ -162,10 +162,14 @@ func _clear_market_touch()->void:
 
 func _context_identity(kind:StringName)->String:
 	if kind==MARKET_CONTEXT:return "" # Existing docket identifies the operation by its caption.
+	if kind==&"district_vehicle_enter":return str(get_meta("qualified_vehicle_identity",""))
 	return str(get_meta("qualified_context_identity",""))
 
 func _qualified_context(kind:StringName,label_text:String,identity:String)->bool:
 	match kind:
+		&"district_vehicle_enter":
+			var vehicle:=identity.split(":")
+			return not label_text.is_empty() and vehicle.size()==3 and vehicle[0]=="vehicle" and vehicle[1].is_valid_int() and vehicle[1].to_int()>0 and vehicle[2].is_valid_int() and vehicle[2].to_int() in [0,1,2,3]
 		&"district_people_talk":return not label_text.is_empty() and identity.begins_with("person:") and identity.length()>7
 		&"talk":return not label_text.is_empty() and identity.begins_with("room-person:") and identity.length()>12
 		&"solo_shared_taxi_board":
@@ -176,7 +180,7 @@ func _qualified_context(kind:StringName,label_text:String,identity:String)->bool
 	return false
 
 func _begin_action(action: StringName, owner: int) -> void:
-	if action==&"context" and context_action in [MARKET_CONTEXT,&"talk",&"district_people_talk",&"solo_shared_taxi_board"] and owner>=0:
+	if action==&"context" and context_action in [MARKET_CONTEXT,&"talk",&"district_people_talk",&"solo_shared_taxi_board",&"district_vehicle_enter"] and owner>=0:
 		# Capture the shown action, never transact on Android finger-down.
 		var identity:=_context_identity(context_action)
 		if _market_touch_owner<0 and _qualified_context(context_action,context_label,identity):

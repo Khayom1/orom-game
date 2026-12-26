@@ -24,6 +24,7 @@ var mode:StringName=&"appearing"
 var body:AnimatableBody3D
 var _shape:=BoxShape3D.new()
 var _probe:=PhysicsShapeQueryParameters3D.new()
+var _support_ray:=PhysicsRayQueryParameters3D.new()
 var _up:=Vector3(0,.83,0)
 var tread_half:=.66
 var front_axle:=-1.25
@@ -58,13 +59,15 @@ func supported(p:Transform3D)->bool:
 	var space:PhysicsDirectSpaceState3D=host.road_space()
 	# New bodies use their actual axle positions, not a point at the
 	# chassis middle. Baseline stock cars retain their original two probes.
-	var axles:Array=[front_axle,rear_axle] if spec.has("traffic_profile") else [0.]
-	for axle:float in axles:
+	var actual_axles:=spec.has("traffic_profile")
+	_support_ray.collision_mask=support_mask
+	for i in (2 if actual_axles else 1):
+		var axle:float=(front_axle if i==0 else rear_axle) if actual_axles else 0.
 		var half:float=rear_tread_half if axle==rear_axle else _track_half
-		for wheel:float in [-half,half]:
-			var foot:=p*Vector3(wheel,0,axle)
-			var ray:=PhysicsRayQueryParameters3D.create(foot+Vector3.UP*.7,foot-Vector3.UP*.56,support_mask)
-			var g:=space.intersect_ray(ray)
+		for side in 2:
+			var foot:=p*Vector3(-half if side==0 else half,0,axle)
+			_support_ray.from=foot+Vector3.UP*.7;_support_ray.to=foot-Vector3.UP*.56
+			var g:=space.intersect_ray(_support_ray)
 			if g.is_empty() or g.normal.y<.76 or absf(g.position.y-foot.y)>.41:return false
 	return true
 

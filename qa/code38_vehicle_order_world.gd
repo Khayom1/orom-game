@@ -117,6 +117,14 @@ func run()->void:
 		ck(delivered.driver_range==0,"ordered driver starts in Park")
 		var driving_camera:Camera3D=session.viewport.get_camera_3d()
 		var hud:Control=session.visit_controls
+		var old_invert:bool=actor.invert_y;var old_sensitivity:float=actor.sensitivity
+		actor.sensitivity=1.;fleet._look=Vector2.ZERO;actor.invert_y=false;hud.look_delta=Vector2(0,50)
+		fleet._update_camera(0.)
+		ck(absf(fleet._look.y+.11)<.0001,"driver camera consumes scaled vertical drag")
+		fleet._look=Vector2.ZERO;actor.invert_y=true;hud.look_delta=Vector2(0,50)
+		fleet._update_camera(0.)
+		ck(absf(fleet._look.y-.11)<.0001,"driver camera respects inverted vertical preference")
+		actor.invert_y=old_invert;actor.sensitivity=old_sensitivity;fleet._look=Vector2.ZERO
 		hud._activate(&"phone");await ticks(65)
 		var seated_phone:Node3D=session.handset.phone
 		ck(is_instance_valid(seated_phone) and seated_phone.is_open and seated_phone.model.visible and session.viewport.get_camera_3d()==driving_camera and not hud.phone_focus,"driver draws actual handset without camera takeover")

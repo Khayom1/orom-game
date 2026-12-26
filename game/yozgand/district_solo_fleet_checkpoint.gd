@@ -6,24 +6,27 @@ const WORLD_MASK:=1|2|4|8|16
 const LAND_MASK:=1
 
 static func capture(fleet:Node3D,pending:Array)->Array:
-	var out:=pending.duplicate(true)
-	var deferred:Dictionary={}
-	for row:Dictionary in pending:deferred[row.id]=true
-	if not is_instance_valid(fleet):return out
+	var out:Array=[]
+	var live_ids:Dictionary={}
+	if not is_instance_valid(fleet):return pending.duplicate(true)
 	for car:RigidBody3D in fleet.cars:
-		if not is_instance_valid(car) or out.size()>=Save.MAX_CARS or deferred.has(car.instance_id):continue
+		if not is_instance_valid(car) or out.size()>=Save.MAX_CARS or live_ids.has(car.instance_id):continue
 		var t:=car.global_transform
 		if not Resume.transform_ok(fleet.land,t):continue
 		var basis:=t.basis.orthonormalized()
 		var anchor:Vector3=t*car.get_visual_datum_local_m()-basis.y*.016
 		var raw:PackedByteArray=fleet.condition.checkpoint_one(car.instance_id)
 		var driving:bool=fleet.is_driver() and fleet.current==car
+		live_ids[car.instance_id]=true
 		out.append({"id":car.instance_id,"at":Save.values(anchor),"origin":Save.values(t.origin),
 			"basis":[Save.values(basis.x),Save.values(basis.y),Save.values(basis.z)],"yaw":wrapf(car.global_rotation.y,-PI,PI),
 			"linear":Save.values(car.linear_velocity),"angular":Save.values(car.angular_velocity),
 			"beam":int(car.get_meta(&"beam_mode",0)),"condition":raw.hex_encode(),
 			"interior":fleet.aboard and fleet.current==car and fleet._interior,"engine":driving and car.ignition_requested,
 			"gear":int(car.driver_range) if driving else 0})
+	for row:Dictionary in pending:
+		if out.size()>=Save.MAX_CARS:break
+		if not live_ids.has(row.id):out.append(row.duplicate(true));live_ids[row.id]=true
 	return out
 
 static func restore(fleet:Node3D,row:Dictionary,seat:int)->RigidBody3D:
@@ -34,6 +37,7 @@ static func restore(fleet:Node3D,row:Dictionary,seat:int)->RigidBody3D:
 		if is_instance_valid(existing) and existing.instance_id==identity:
 			car=existing
 			break
+	if seat<0 and is_instance_valid(car) and (car==fleet.current or not car.freeze):return null
 	var anchor:=Save.vector(row.at)
 	# Do not publish raw transforms outside the known geography or restore a
 	# far parked car by streaming the whole world around it.
@@ -41,15 +45,21 @@ static func restore(fleet:Node3D,row:Dictionary,seat:int)->RigidBody3D:
 	var basis:=Basis(Save.vector(row.basis[0]),Save.vector(row.basis[1]),Save.vector(row.basis[2]))
 	var t:=Transform3D(basis,Save.vector(row.origin))
 	if not Resume.transform_ok(fleet.land,t):return null
-	if not is_instance_valid(car) and fleet.has_method("restore_ordered_vehicle"):
+	var created:=not is_instance_valid(car)
+	if created and fleet.has_method("restore_ordered_vehicle"):
 		car=fleet.call("restore_ordered_vehicle",identity,anchor,float(row.yaw)) as RigidBody3D
-	if not is_instance_valid(car) or not car.freeze or not _clear(fleet,car,t):return null
+	if not is_instance_valid(car):return null
+	if not car.freeze or not _clear(fleet,car,t):
+		if created and fleet.has_method("discard_unpublished_order"):fleet.discard_unpublished_order(car)
+		return null
 	car.global_transform=t
 	car.reset_physics_interpolation()
 	car.resume_after_recovery(t.origin)
 	fleet._set_beam_mode(car,int(row.beam))
 	var condition:String=row.condition
-	if not condition.is_empty():car.restore_condition_checkpoint(condition.hex_decode())
+	if not condition.is_empty() and not car.restore_condition_checkpoint(condition.hex_decode()):
+		if created and fleet.has_method("discard_unpublished_order"):fleet.discard_unpublished_order(car)
+		return null
 	if seat>=0:
 		fleet._board(car,seat)
 		if not fleet.aboard or fleet.current!=car:return null

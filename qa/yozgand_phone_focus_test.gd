@@ -48,11 +48,12 @@ func run()->void:
 	await process_frame
 	await process_frame
 	var s:CanvasLayer
-	for _i in 420:
+	var deadline:=Time.get_ticks_msec()+240000
+	while Time.get_ticks_msec()<deadline:
 		await process_frame
 		s=current_scene.get("session")
-		if is_instance_valid(s) and is_instance_valid(s.visitor) and s.active():break
-	if not is_instance_valid(s) or not is_instance_valid(s.visitor):quit(2);return
+		if is_instance_valid(s) and is_instance_valid(s.visitor) and is_instance_valid(s.visitor.avatar) and s.active() and current_scene.mount_stage=="ready" and not current_scene._loading:break
+	if not is_instance_valid(s) or not is_instance_valid(s.visitor) or not is_instance_valid(s.visitor.avatar) or current_scene.mount_stage!="ready":quit(2);return
 	await tick(4)
 	var actor:CharacterBody3D=s.visitor
 	var a:Node3D=actor.avatar
@@ -85,6 +86,18 @@ func run()->void:
 		if first_person:capture(s.viewport,"phone-lower")
 		await tick(45)
 		expect(not p.model.visible and a._first_person==first_person and a.arms.visible==first_person,prefix+" no extra display arms after pocketing")
+	# Swim-state transition fixture: exercise the actual session/handset
+	# ownership state with the game mounted; not a claim about water physics.
+	s.handset.toggle();await tick(55)
+	var held:Node3D=s.handset.phone
+	expect(held.is_open and s.viewport.get_camera_3d()==actor.camera,"unfocused phone open before swim state")
+	actor.swimming=true
+	s._physics_process(0.)
+	expect(not held.is_open and not held.focus_mode and not s.visit_controls.phone_focus and s.viewport.get_camera_3d()==actor.camera,"swimming pockets held phone without taking the camera")
+	actor.swimming=false;await tick(45)
+	s.handset.toggle();await tick(55)
+	expect(held.is_open,"phone can reopen after returning to dry state")
+	s.handset.pocket();await tick(45)
 	var opponent:=Visual.new()
 	opponent.position=actor.position+Vector3(30,0,0)
 	s.world.add_child(opponent)

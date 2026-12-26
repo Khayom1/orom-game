@@ -96,7 +96,7 @@ func _at_stop(source:Node,boarding:bool)->bool:
 	return false
 
 func _idle()->bool:
-	return session.active() and not session._app_paused and session._app_focused and controls.enabled and controls.hud_visible and not controls.menu_open and not controls.phone_focus and not controls.vehicle_mode and actor.enabled and not actor.in_water and not actor.swimming and not session.fleet.aboard and (not is_instance_valid(session.handset) or not session.handset.is_out()) and (not is_instance_valid(session.district_map) or not session.district_map.is_large_open())
+	return session.active() and not session._app_paused and session._app_focused and controls.enabled and controls.hud_visible and not controls.menu_open and not controls.phone_focus and not controls.vehicle_mode and actor.enabled and actor.is_on_floor() and not actor.sitting and not actor.crouch_active() and not actor.manual_drop_active and not actor.in_water and not actor.swimming and not session.fleet.aboard and (not is_instance_valid(session.handset) or not session.handset.is_out()) and (not is_instance_valid(session.district_map) or not session.district_map.is_large_open())
 
 func _can_reach(car:AnimatableBody3D)->bool:
 	return _reach_door(car,HANDLE,1.,1.14)
@@ -297,8 +297,8 @@ func _sync(dt:float,_snap:=false)->void:
 func _camera_tick(_dt:float)->void:
 	if not is_instance_valid(camera) or not is_instance_valid(current):return
 	if controls.phone_focus:return
-	var delta:Vector2=controls.consume_look()*actor.sensitivity
-	_look.x=wrapf(_look.x-delta.x,-PI,PI);_look.y=clampf(_look.y-delta.y,-.65,.62)
+	var delta:Vector2=controls.consume_look()*actor.sensitivity*.0022
+	_look.x=wrapf(_look.x-delta.x,-PI,PI);_look.y=clampf(_look.y-delta.y*(-1.0 if actor.invert_y else 1.0),-.65,.62)
 	var basis:=current.global_basis.orthonormalized()
 	if inside:
 		camera.global_transform=Transform3D(basis*Basis(Vector3.UP,_look.x)*Basis(Vector3.RIGHT,_look.y),current.to_global(seat_point+Vector3(0,.68,-.085)))
@@ -369,7 +369,9 @@ func _leave(at:Vector3)->void:
 			actor.avatar.set_instant_vehicle_pose(false);actor.avatar.set_first_person(_previous_fp);actor.avatar.position=Vector3.ZERO
 		if is_instance_valid(actor.collision_shape):actor.collision_shape.set_deferred("disabled",false)
 		actor.reset_motion()
-		if actor.is_inside_tree() and is_instance_valid(actor.camera):actor.camera.make_current()
+		if actor.is_inside_tree() and is_instance_valid(actor.camera):
+			actor.pivot.rotation.y=actor.yaw;actor.pivot.rotation.x=actor.pitch
+			actor.camera.reset_physics_interpolation();actor.camera.make_current()
 	if is_instance_valid(controls) and controls.is_inside_tree():
 		controls.vehicle_mode=false;controls.driver_controls=false;controls.reverse_selected=false;controls.reset_input();controls.queue_redraw()
 	current=null;line=null;inside=false;_shown=0;seat_slot=-1;seat_point=SEAT;_active_unit={}

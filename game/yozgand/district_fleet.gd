@@ -174,6 +174,18 @@ func delivery_map_contact()->RefCounted:
 	if _world_contact==null:_world_contact=WorldContact.for_world(land)
 	return _world_contact
 
+# Only a newly materialized private delivery that was never accepted
+# may roll back. Its saved source row is still owned by the Solo session.
+func discard_unpublished_order(car:RigidBody3D)->void:
+	if not orders_enabled() or not is_instance_valid(car) or car==current or car==_entry_car:return
+	var identity:String=car.instance_id
+	if car_sound==_sound_by_car.get(car):car_sound=null
+	_sound_by_car.erase(car)
+	if panj_bmw==car:panj_bmw=null
+	cars.erase(car)
+	condition.discard_unpublished(identity)
+	car.collision_layer=0;car.collision_mask=0;car.hide();car.queue_free()
+
 func restore_ordered_vehicle(instance_id:String,at:Vector3,yaw:float)->RigidBody3D:
 	return orders.restore(instance_id,at,yaw) if orders_enabled() else null
 
@@ -838,11 +850,13 @@ func _update_near(legacy_exists:bool)->void:
 		return
 	_find_near()
 	if selected!=null:
+		controls.set_meta(&"qualified_vehicle_identity","vehicle:%d:%d"%[selected.get_instance_id(),selected_seat])
 		_context(&"district_vehicle_enter","Савор: %s · %s"%[selected.get_meta("map_name"),SEAT_NAMES[selected_seat]])
 	elif controls.context_action==&"district_vehicle_enter":
 		_context(&"","")
 
 func _context(action:StringName,label:String)->void:
+	if action!=&"district_vehicle_enter" and controls.has_meta(&"qualified_vehicle_identity"):controls.remove_meta(&"qualified_vehicle_identity")
 	if controls.context_action==action and controls.context_label==label:return
 	controls.context_action=action;controls.context_label=label
 	controls.context_icon="vehicle_door" if action==&"district_vehicle_enter" else "hand"
@@ -1214,7 +1228,7 @@ func _drive(delta:float)->void:
 func _update_camera(delta:float)->void:
 	var look:Vector2=controls.consume_look()*actor.sensitivity
 	_look.x=clampf(_look.x-look.x*.0022,-1.18,1.18)
-	_look.y=clampf(_look.y-look.y*.0022,-.48,.48)
+	_look.y=clampf(_look.y-look.y*.0022*(-1.0 if actor.invert_y else 1.0),-.48,.48)
 	var basis:=Basis(Vector3.UP,current.global_rotation.y)
 	if _interior:
 		basis=current.global_basis.orthonormalized()
