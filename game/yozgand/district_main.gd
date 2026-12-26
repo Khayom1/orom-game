@@ -4,6 +4,7 @@ extends Node3D
 const DISTRICT_PATH := "res://game/yozgand/yozgand_real.tscn"
 const Session = preload("res://game/yozgand/visit.gd")
 const StartMenu = preload("res://game/yozgand/district_start_menu.gd")
+const PerfReport:=preload("res://game/yozgand/district_perf_report.gd")
 const SpawnPreparation:=preload("res://game/yozgand/solo_spawn_preparation.gd")
 var last_spawn_preparation:Dictionary={}
 const SoloCheckpoint:=preload("res://game/yozgand/district_solo_checkpoint.gd")
@@ -96,20 +97,34 @@ var _sample_start:=-1
 var _sample_frames:=0
 var _sample_largest_gap:=0
 var _sample_last:=-1
+var _sample_intervals:=PackedFloat32Array()
+var _fps_last_update:=-1
+var _perf_view:RID
+var _build_identity:=""
 func _process(_delta:float)->void:
 	if _solo_mounted and is_instance_valid(session) and Time.get_ticks_msec()>=_solo_due_ms and not session._app_paused and session._app_focused:
 		_save_solo()
 	if mount_stage!="ready" or _loading or not is_instance_valid(session) or not session.visible or session._app_paused or not session._app_focused or session.visit_controls.menu_open:
 		_sample_start=-1
+		_sample_intervals.clear()
 		return
 	var now:=Time.get_ticks_usec()
+	var rid:RID=session.viewport.get_viewport_rid()
+	if _perf_view!=rid:
+		_perf_view=rid;menu.last_perf_sample="";_sample_start=-1;_fps_last_update=-1
+		if DisplayServer.get_name()!="headless":RenderingServer.viewport_set_measure_render_time(rid,true)
+	if _fps_last_update<0 or now-_fps_last_update>=500_000:
+		_fps_last_update=now
+		session.set_live_fps(Engine.get_frames_per_second())
 	if _sample_start<0:
 		_sample_start=now
 		_sample_last=now
 		_sample_frames=0
 		_sample_largest_gap=0
+		_sample_intervals.clear()
 		return
 	_sample_frames+=1
+	_sample_intervals.append(float(now-_sample_last)*.001)
 	_sample_largest_gap=maxi(_sample_largest_gap,now-_sample_last)
 	_sample_last=now
 	var elapsed:=now-_sample_start
@@ -118,7 +133,37 @@ func _process(_delta:float)->void:
 	var calls:int=session.viewport.get_render_info(Viewport.RENDER_INFO_TYPE_VISIBLE,Viewport.RENDER_INFO_DRAW_CALLS_IN_FRAME)
 	var triangles:int=session.viewport.get_render_info(Viewport.RENDER_INFO_TYPE_VISIBLE,Viewport.RENDER_INFO_PRIMITIVES_IN_FRAME)
 	var shadow_calls:int=session.viewport.get_render_info(Viewport.RENDER_INFO_TYPE_SHADOW,Viewport.RENDER_INFO_DRAW_CALLS_IN_FRAME)
-	menu.last_perf_sample="%.1f FPS · %.1f мс/кадр · сусттарин %.1f мс\n%d × %d · %d фармони тасвир · %d секунҷа\nсоя: %d · physics: %.1f мс · process: %.1f мс\n%s · quality %d · scale %.2f" % [1e6*_sample_frames/elapsed,.001*elapsed/_sample_frames,.001*_sample_largest_gap,size_px.x,size_px.y,calls,triangles,shadow_calls,1000.*Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS),1000.*Performance.get_monitor(Performance.TIME_PROCESS),RenderingServer.get_current_rendering_method(),quality,session.viewport.scaling_3d_scale]
+	_sample_intervals.sort()
+	var p95:=_sample_intervals[clampi(ceili(float(_sample_intervals.size())*.95)-1,0,_sample_intervals.size()-1)]
+	var memory:=OS.get_memory_info()
+	if _build_identity.is_empty() and FileAccess.file_exists("res://assets/build_info.json"):
+		var identity:Variant=JSON.parse_string(FileAccess.get_file_as_string("res://assets/build_info.json"))
+		if identity is Dictionary:_build_identity=str(identity.get("version",""))+" / "+str(identity.get("source_commit","")).left(12)
+	var mode:="якнафара" if session.lan_role.is_empty() else "бо дӯст"
+	if is_instance_valid(session.fleet) and session.fleet.aboard:mode+="; мошин"
+	elif is_instance_valid(session.taxi_ride) and session.taxi_ride.aboard:mode+="; мусофири таксӣ"
+	else:mode+="; пиёда"
+	var gpu:=0.;var render_cpu:=0.
+	if DisplayServer.get_name()!="headless":
+		gpu=RenderingServer.viewport_get_measured_render_time_gpu(rid)
+		render_cpu=RenderingServer.viewport_get_measured_render_time_cpu(rid)
+	menu.last_perf_sample=PerfReport.format_report({
+		"model":OS.get_model_name(),"platform":OS.get_name(),"os":OS.get_version(),
+		"cpu":OS.get_processor_name(),"cores":OS.get_processor_count(),"adapter":RenderingServer.get_video_adapter_name(),
+		"driver":RenderingServer.get_current_rendering_driver_name(),"renderer":RenderingServer.get_current_rendering_method(),
+		"engine":Engine.get_version_info().string,"build":_build_identity if not _build_identity.is_empty() else str(ProjectSettings.get_setting("application/config/version","номаълум")),
+		"mode":mode,"quality":quality,"resolution":size_px,"scale":session.viewport.scaling_3d_scale,
+		"refresh":DisplayServer.screen_get_refresh_rate(),"cap":Engine.max_fps,
+		"msaa":["хомӯш","2×","4×","8×"][clampi(int(session.viewport.msaa_3d),0,3)],
+		"shadow_atlas":"4096×4096 (Ultra)" if quality==3 else str(ProjectSettings.get_setting_with_override("rendering/lights_and_shadows/directional_shadow/size")),
+		"seconds":float(elapsed)/1e6,"frames":_sample_frames,"fps":1e6*_sample_frames/elapsed,
+		"mean_ms":.001*elapsed/_sample_frames,"p95_ms":p95,"max_ms":.001*_sample_largest_gap,
+		"draws":calls,"triangles":triangles,"shadow_draws":shadow_calls,
+		"process_ms":1000.*Performance.get_monitor(Performance.TIME_PROCESS),
+		"physics_ms":1000.*Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS),"render_cpu_ms":render_cpu,"gpu_ms":gpu,
+		"engine_bytes":Performance.get_monitor(Performance.MEMORY_STATIC),"video_bytes":Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED),
+		"ram_total":float(memory.get("physical",0)),"ram_available":float(memory.get("available",0))})
+	_sample_intervals.clear()
 	_sample_start=now
 	_sample_frames=0
 	_sample_largest_gap=0
@@ -424,6 +469,7 @@ func _exit_to_title(reason:String="")->void:
 	_mount_sequence+=1
 	_clear_startup_journal()
 	mount_stage=""
+	_perf_view=RID();_sample_start=-1;_sample_intervals.clear()
 	_cancel_lobby()
 	if is_instance_valid(session):
 		session.hide()

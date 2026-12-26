@@ -453,7 +453,7 @@ func _fit() -> void:
 	var page_height := 438.0 if show_brand else 486.0
 	match page:
 		"friends": page_height = 620.0
-		"settings": page_height = 560.0 if last_perf_sample.is_empty() else 688.0
+		"settings": page_height = 560.0
 		"code", "code_lobby": page_height = 590.0
 		"lobby": page_height = 540.0
 		"loading": page_height = 250.0
@@ -857,11 +857,7 @@ func _show_settings() -> void:
 	if mobile_startup_profile:
 		_feedback()
 		_ultra_hint()
-	if not last_perf_sample.is_empty():
-		_label(_body,"Санҷиши охирини бозӣ",17,SOFT)
-		_label(_body,last_perf_sample,17,INK).name="LastGameplaySample"
-		if DisplayServer.has_feature(DisplayServer.FEATURE_CLIPBOARD):
-			_button("CopyPerf","Нусхаи натиҷа",func():DisplayServer.clipboard_set(last_perf_sample))
+
 	_button("MenuBack", "Бозгашт", _back)
 
 func _toggle_audio() -> void:
