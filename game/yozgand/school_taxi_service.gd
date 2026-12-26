@@ -3,6 +3,7 @@ const Track=preload("school_taxi_track.gd")
 const Book=preload("school_taxi_register.gd")
 const Person=preload("school_taxi_rider.gd")
 const Car=preload("regional_traffic_car.gd")
+const Calendar=preload("res://game/people/district_schedule.gd")
 var reg:Node
 var d:Node3D
 var units:Array=[]
@@ -23,7 +24,8 @@ var boardings:=0
 var homecomings:=0
 var rank_swaps:=0
 var reservations:Dictionary={}
-var pool_cursor:=0
+var shopper_minute:=-1
+var due_shoppers:Array[String]=[]
 var school_day:=-1
 var pending_manifest:Array=[[],[]]
 const NEAR_CAP:=4
@@ -37,8 +39,37 @@ const RANK_CLEAR_M:=8.5
 const MAX_WAIT_DOOR:=6.0
 # Existing residents from both villages; only genuine, mapped addresses.
 # No fake worker or phantom passenger gets created when demand is low.
-const SHOPPERS:=["p022_n01","p018_n03","cha_firuza","cha_jamshed","p015_n01","p039_n03","bog_family_02_n01","cha_family_02_n01","p011_n01","p010_n03","p020_n01","p032_n02","bog_madina","cha_sitora","p022_n02","p018_n01","p013_n01","p039_n01","p012_n02","p022_n03","p020_n02","cha_yusuf","p017_n01","p035_n02"]
-const SEED_CARGO:=["p022_n01","p018_n03","cha_firuza","cha_jamshed","p015_n01","p039_n03","bog_family_02_n01","cha_family_02_n01","p011_n01","p010_n03"]
+# The daily household calendar supplies optional market journeys. A
+# warm start may reconstruct an existing trip, never pick arbitrary names.
+static func _trip_destination(id:String)->String:
+	return {"school":"panj_school","pharmacy":"panj_pharmacy","seller":"panj_bazaar"}.get(Book.purpose(id),"panj_bazaar")
+static func scheduled_trip(row:Dictionary,stamp:int,outbound:bool)->Dictionary:
+	var id:=String(row.id)
+	if Book.Ownership.owns_car(id) or id in Book.DRIVERS or not Book.FOOTWAYS.data.has(str(int(row.address))):return {}
+	var duty:=Calendar.at(row,stamp)
+	if duty.get("activity","")!="journey" or duty.get("phase","")!=("outbound" if outbound else "return"):return {}
+	if duty.get("mode","")!="regional":return {}
+	var purpose:=Book.purpose(id)
+	var expected_purpose: String="work" if purpose in ["pharmacy","seller"] else purpose
+	if duty.get("purpose","")!=expected_purpose:return {}
+	var site:=_trip_destination(id)
+	if String(duty.get("destination_site" if outbound else "origin_site",""))!=site:return {}
+	return duty
+func _scheduled_ids(now:float,outbound:bool,shopping_only:bool=false)->Array[String]:
+	var result: Array[String]=[]
+	var deadlines:Dictionary={}
+	for id:String in d.rows:
+		if shopping_only and Book.purpose(id)!="shopping":continue
+		if not _eligible(id):continue
+		var duty:=scheduled_trip(d.rows[id],floori(now),outbound)
+		if duty.is_empty():continue
+		# Optional taxi trips only cover the actual market shopping
+		# journey, not a worker whose job happens to be at the bazaar.
+		if shopping_only and duty.get("purpose","")!="shopping":continue
+		result.append(id);deadlines[id]=int(duty.get("arrive_abs",0))
+	result.sort_custom(func(a:String,b:String)->bool:
+		return deadlines[a]<deadlines[b] or deadlines[a]==deadlines[b] and a<b)
+	return result
 func setup(owner:Node)->void:reg=owner
 func _physics_process(dt:float)->void:
 	if not reg or not reg.route.ready or not reg.visit.active() or reg.visit._app_paused or not reg.visit._app_focused or reg.visit.visit_controls.menu_open:return
@@ -208,6 +239,8 @@ func _open(now:float)->void:
 	var fractions:=[.82,.51,.22,.82,.51,.22]
 	var minute:=fposmod(now,1440.)
 	var service_open:=minute>=340. and minute<=1150.
+	var startup_out:=_scheduled_ids(now,true) if service_open else []
+	var startup_back:=_scheduled_ids(now,false) if service_open else []
 	for i in 10:
 		var bay:=i%2;var t:RefCounted=tracks[bay];var phase:="stand";var s:=0.
 		if i in [2,3]:phase="panj_stand";s=t.market
@@ -217,14 +250,21 @@ func _open(now:float)->void:
 		var u:Dictionary={"n":i,"bay":bay,"track":t,"s":s,"phase":phase,"car":null,"riders":[],"board_at":now,"stand_since":now,"cycles":0,"player_arrival_hold":false}
 		units.append(u);_ensure_lease(Book.DRIVERS[i])
 		if i>=4 and service_open:
-			var r=_new(SEED_CARGO[i-4],t,phase=="outbound",bay,0)
-			if r:
+			var ready:Array=startup_out if phase=="outbound" else startup_back
+			while not ready.is_empty():
+				var id:String=ready.pop_front()
+				var r=_new(id,t,phase=="outbound",bay,0)
+				if not r:continue
 				r.slot=_free_slot(u,r)
-				if r.slot>=0:r.board();u.riders.append(r);used_on[r.id]=floori(now/1440.)
-				else:r.retire();assigned.erase(r.id);_cease(r.id)
-	# Two original Panj visitors per rank, finishing real market errands.
-	for n in (4 if service_open else 0):
-		var bay:=n%2;var r=_new(SEED_CARGO[6+n],tracks[bay],false,bay,n/2)
+				if r.slot>=0:
+					r.board();u.riders.append(r);used_on[r.id]=floori(now/1440.);break
+				r.retire();assigned.erase(r.id);_cease(r.id)
+	# Queue only actual calendar returns that could not occupy a
+	# reconstructed in-progress ride. No fabricated market visitors.
+	for n in startup_back.size():
+		var bay:=n%2;var place:=_free_queue_place(false,bay)
+		if place<0:continue
+		var r=_new(startup_back[n],tracks[bay],false,bay,place)
 		if r:_go_rank(r,false,bay,now);used_on[r.id]=floori(now/1440.)
 	ranks_ready=true
 func _free_queue_place(home:bool,bay:int)->int:
@@ -266,19 +306,21 @@ func _demand(now:float)->void:
 				if r:
 					used_on[id]=day;_go_rank(r,true,bay,now)
 					pending_manifest[bay].erase(id)
-	# Extra ordinary errands are staggered and at most once per resident
-	# per day. A school passenger must already attend the real Panj shift.
+	# Additional errands follow the existing family calendar, never a
+	# rotating pool of unrelated people. Cache one calculation per game minute.
 	if minute<340. or minute>1150.:return
+	var stamp:=floori(now)
+	if shopper_minute!=stamp:
+		shopper_minute=stamp;due_shoppers=_scheduled_ids(now,true,true)
 	for bay in 2:
 		if _queue_size(true,bay)>=1:continue
-		for j in SHOPPERS.size():
-			var idx: int=posmod(pool_cursor+j+day*7,SHOPPERS.size());var id: String=SHOPPERS[idx]
+		var place:=_free_queue_place(true,bay)
+		if place<0:continue
+		for id:String in due_shoppers:
 			if used_on.get(id,-1)==day or not _eligible(id):continue
-			var place:=_free_queue_place(true,bay)
-			if place<0:break
 			var r=_new(id,tracks[bay],true,bay,place)
 			if r:
-				_go_rank(r,true,bay,now);used_on[id]=day;pool_cursor+=j+1;break
+				_go_rank(r,true,bay,now);used_on[id]=day;break
 func _reclaim(r:RefCounted,path:PackedVector3Array)->bool:
 	if d.taxi_claims.has(r.id) and not owned_claims.has(r.id):return false
 	if is_instance_valid(r.body):

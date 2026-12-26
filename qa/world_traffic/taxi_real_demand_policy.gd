@@ -66,5 +66,17 @@ func run()->void:
  ck(is_equal_approx(Bus._return_ready_time(0,465.),765.),"five game hours from 07:45 is 12:45")
  ck(is_equal_approx(Bus._return_ready_time(1,1440.+480.),2220.),"next day uses absolute shared game clock")
  ck(is_equal_approx(Bus._return_ready_time(0,410.),746.),"never collects before school dismissal")
+ var planned:=0
+ var people:Dictionary={}
+ for day in 7:
+  for m in range(340,1151,15):
+   for row:Dictionary in Data.data:
+    var duty:=Service.scheduled_trip(row,day*1440+m,true)
+    if duty.is_empty():continue
+    if Book.purpose(row.id)=="shopping":
+     ck(duty.purpose=="shopping" and duty.destination_site=="panj_bazaar" and duty.phase=="outbound","market admission comes from mapped family calendar")
+     planned+=1;people[row.id]=true
+ ck(planned>0 and people.size()>1,"week of actual family schedules supplies non-fabricated taxi demand")
+ print("CALENDAR_TAXI_SHOPPERS ",people.size()," observed due time samples=",planned)
  print("TAXI_REAL_DEMAND_POLICY ",checks-failures,"/",checks)
  quit(int(failures>0))

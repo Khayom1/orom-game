@@ -43,3 +43,18 @@ unique drivers, no duplicate passenger seat IDs. Actual moving collision
 bodies at both ranks and the separate local taxi services were exercised.
 Isolated reservation policy 51/51; new demand/clock policy 19/19. These
 are native simulation and policy tests, not visual handset acceptance.
+
+## Calendar-led demand follow-up
+
+Optional shopping demand now derives from the actual household calendar's
+outbound Panj bazaar journeys, ordered by arrival time and stable resident
+identity rather than a rotating list of arbitrary shoppers. Warm start
+reconstructs only matching active regional journeys and no fictional early
+market visitors. This intentionally reduces traffic passengers where the
+household timetable does not have a legitimate trip.
+
+A seven-day policy sample produced nine real scheduled shoppers and 39
+matching time samples; 59/59 policy checks passed. Re-run of the native
+Yozgand intertown regression: 11/11, 51 dispatches, 50 arrivals, 11 actual
+boardings, seven returns, stable identities and collision-body movement.
+This is a stricter demand policy rather than a count increase.
