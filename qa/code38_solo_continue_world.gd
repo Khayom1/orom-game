@@ -19,7 +19,30 @@ func wait_ready(game:Node)->bool:
 	while game._loading and Time.get_ticks_msec()<deadline:await process_frame
 	return not game._loading and game.mount_stage=="ready" and is_instance_valid(game.session) and not game.menu.visible
 
+var _ending:=false
 func end()->void:
+	if _ending:return
+	_ending=true
+	_finish_after_scene_release.call_deferred()
+
+func _finish_after_scene_release()->void:
+	# Let the derived run() coroutine return before releasing the real world;
+	# keep the deliberately saved checkpoint byte-exact during teardown.
+	var prior:=FileAccess.get_file_as_bytes(Checkpoint.PATH)
+	if is_instance_valid(current_scene):
+		var scene:=current_scene
+		current_scene=null
+		scene.queue_free()
+		await process_frame
+		if is_instance_valid(scene):
+			push_error("Continuation fixture scene did not release")
+			failures+=1
+	# Drain queued deletions and background resource references normally, not by
+	# filtering the strict native ERROR gate or altering the saved test state.
+	for i in 12:await process_frame
+	if FileAccess.get_file_as_bytes(Checkpoint.PATH)!=prior:
+		push_error("Continuation fixture teardown changed saved checkpoint")
+		failures+=1
 	print("SOLO_WORLD RESULT ",checks-failures,"/",checks)
 	quit(failures)
 
