@@ -6,8 +6,8 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: a35-render-benchmark-${{ github.ref }}
-  cancel-in-progress: true
+  group: a35-render-benchmark-candidate-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   build:
     if: github.repository == 'Khayom1/orom-game' && github.event.repository.private == false && github.ref == 'refs/heads/jarvis/a35-stable-performance'
