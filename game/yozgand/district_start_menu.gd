@@ -10,10 +10,33 @@ signal back_requested
 signal lobby_start_requested
 signal settings_changed(values: Dictionary)
 
-const INK := Color("#f1eee4")
-const SOFT := Color("#b6cbbf")
-const GOLD := Color("#edd199")
-const TEAL := Color("#223e38")
+## Display brand is independent of the legacy application identity and user:// paths.
+const DISPLAY_TITLE := "VEYLROAD"
+const SLIDE_CANDIDATES := [
+	["res://assets/ui/native_slide_panj.jpg", "Панҷ"],
+	["res://assets/ui/native_slide_yozgand.jpg", "Ёзғанд"],
+	["res://assets/ui/native_slide_highway.jpg", "Роҳи Панҷ — Ёзғанд"],
+	["res://assets/ui/native_slide_market.jpg", "Бозори Панҷ"],
+]
+const LOAD_PHASES := {
+	"title": 0, "resources": 0, "world": 1, "terrain": 1, "route": 1,
+	"homes": 2, "public_sites": 2, "exteriors": 2, "foliage": 2, "courtyards": 2,
+	"valley": 2, "streets": 2, "approaches": 2, "undergrowth": 2, "village_details": 2,
+	"orchard": 2, "world_built": 2, "spawn_area": 2, "spawn_life": 3,
+	"spawn_light": 3, "spawn_view": 4, "view": 4, "ready": 4
+}
+const ICON_PATH := "res://assets/ui/veylroad_icon.png"
+const MUSIC_PATH := "res://assets/audio/menu_theme.ogg"
+const INK := Color("#faf3e7")
+const SOFT := Color("#c4c4bd")
+const GOLD := Color("#efc67c")
+const TEAL := Color("#202722")
+const DARK := Color("#101513")
+const ICONS := {
+ "SoloButton":"res://assets/ui/menu_play.svg", "FriendButton":"res://assets/ui/menu_friends.svg", "SettingsButton":"res://assets/ui/menu_settings.svg",
+ "MenuBack":"res://assets/ui/menu_back.svg", "SpawnPanj":"res://assets/ui/menu_pin.svg", "SpawnYozgand":"res://assets/ui/menu_pin.svg",
+ "LobbyStartButton":"res://assets/ui/menu_play.svg", "CodeFriendButton":"res://assets/ui/menu_friends.svg"
+}
 const CONFIG := "user://district-start.cfg"
 const RoomProtocol=preload("res://game/yozgand/district_room_protocol.gd")
 
@@ -27,6 +50,24 @@ var _values := {"audio_enabled": true, "master_volume": 1.0, "quality": 2, "solo
 var _card: PanelContainer
 var _hero: VBoxContainer
 var _body: VBoxContainer
+var _brand: Label
+var _hero_title: Label
+var _compact_brand: Label
+var _menu_music: AudioStreamPlayer
+var _music_fade: Tween
+var _music_focused := true
+var _native_slides: Array[Texture2D] = []
+var _slide_names: Array[String] = []
+var _slide_back: TextureRect
+var _slide_front: TextureRect
+var _slide_caption: Label
+var _slide_index := 0
+var _slide_time := 0.0
+var _slide_fade := -1.0
+var _loading_segments: HBoxContainer
+var _loading_phase_label: Label
+var loading_phase := ""
+
 var _scroller: ScrollContainer
 var _status: Label
 var _address: LineEdit
@@ -60,78 +101,234 @@ func _ready() -> void:
 		})
 	# A cancelled/killed cold start does not imply unsupported graphics.
 	# Keep the saved profile; the existing Settings screen remains available.
+	_build_art()
 	_hero = VBoxContainer.new()
+	_hero.name = "VeylroadBrand"
 	_hero.mouse_filter = MOUSE_FILTER_IGNORE
-	_hero.add_theme_constant_override("separation", 1)
+	_hero.add_theme_constant_override("separation", 0)
 	add_child(_hero)
-	_label(_hero, "ОРОМ", 82, INK)
-	_label(_hero, "Панҷ  ·  Ёзғанд", 22, SOFT)
+	var brand_row := HBoxContainer.new()
+	brand_row.mouse_filter = MOUSE_FILTER_IGNORE
+	brand_row.add_theme_constant_override("separation", 12)
+	_hero.add_child(brand_row)
+	if ResourceLoader.exists(ICON_PATH, "Texture2D"):
+		var square := TextureRect.new()
+		square.name = "BrandIcon"
+		square.texture = load(ICON_PATH) as Texture2D
+		square.custom_minimum_size = Vector2(44, 44)
+		square.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		square.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		square.mouse_filter = MOUSE_FILTER_IGNORE
+		brand_row.add_child(square)
+	_brand = _label(brand_row, "ТОҶИКИСТОН  /  ҶАҲОНИ КУШОДА", 14, GOLD)
+	_brand.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_hero_title = _label(_hero, DISPLAY_TITLE, 79, INK)
+	_hero_title.name = "VisibleGameTitle"
+	_hero_title.add_theme_color_override("font_shadow_color", Color(0,0,0,0.42))
+	_hero_title.add_theme_constant_override("shadow_offset_x", 2)
+	_hero_title.add_theme_constant_override("shadow_offset_y", 4)
+	var strap := _label(_hero, "Панҷ   ·   Ёзғанд", 21, SOFT)
+	strap.name = "BrandLocation"
 	_card = PanelContainer.new()
 	_card.name = "MenuCard"
-	_card.add_theme_stylebox_override("panel", _style(Color("#152a27"), Color("#577062"), 20))
+	var panel := _style(Color("#101513e8"), Color("#7c796a85"), 14)
+	panel.shadow_color = Color(0, 0, 0, 0.28)
+	panel.shadow_size = 12
+	panel.shadow_offset = Vector2(0, 5)
+	_card.add_theme_stylebox_override("panel", panel)
 	add_child(_card)
 	var pad := MarginContainer.new()
 	for side in ["left", "right", "top", "bottom"]:
-		pad.add_theme_constant_override("margin_" + side, 20)
+		pad.add_theme_constant_override("margin_" + side, 18 if side in ["left","right"] else 14)
 	_card.add_child(pad)
 	_scroller = ScrollContainer.new()
+	_scroller.name = "MobileMenuScroll"
 	_scroller.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_scroller.scroll_deadzone = 14
 	_scroller.follow_focus = true
 	pad.add_child(_scroller)
 	_body = VBoxContainer.new()
 	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_body.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	_body.add_theme_constant_override("separation", 10)
+	_body.add_theme_constant_override("separation", 9)
 	_scroller.add_child(_body)
+	_build_menu_music()
 	show_home()
 	_fit()
 	_apply_audio()
 	settings_changed.emit(get_settings())
 
 func _notification(what: int) -> void:
-	if what in [NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_APPLICATION_FOCUS_OUT] and _volume_dirty:
-		_save()
+	if what in [NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_APPLICATION_FOCUS_OUT]:
+		_music_focused = false
+		_sync_menu_audio()
+		if _volume_dirty: _save()
+	elif what in [NOTIFICATION_APPLICATION_RESUMED, NOTIFICATION_APPLICATION_FOCUS_IN]:
+		_music_focused = true
+		_sync_menu_audio()
+	elif what == NOTIFICATION_VISIBILITY_CHANGED:
+		_sync_menu_audio()
 	if what == NOTIFICATION_RESIZED and is_instance_valid(_card):
 		_fit()
 
+func _build_art() -> void:
+	# Only same-project native gameplay captures may occupy this slideshow.
+	# Missing or unimported resources leave the neutral graphic background;
+	# marketing artwork is never a fallback for a gameplay image.
+	for spec: Array in SLIDE_CANDIDATES:
+		if ResourceLoader.exists(str(spec[0]), "Texture2D"):
+			var tex := load(str(spec[0])) as Texture2D
+			if tex != null:
+				_native_slides.append(tex)
+				_slide_names.append(str(spec[1]))
+	if _native_slides.is_empty():
+		set_process(false)
+		return
+	_slide_back = _art_layer("NativeGameplayCurrent")
+	_slide_back.texture = _native_slides[0]
+	_slide_front = _art_layer("NativeGameplayNext")
+	_slide_front.modulate.a = 0.0
+	# A fixed contrast gradient keeps actual images visible without changing their content.
+	var g := Gradient.new()
+	g.offsets = PackedFloat32Array([0.0, 0.32, 0.68, 1.0])
+	g.colors = PackedColorArray([Color(0.025,0.035,0.028,0.88), Color(0.025,0.035,0.028,0.70), Color(0.025,0.035,0.028,0.11),Color(0.025,0.035,0.028,0.0)])
+	var wash := GradientTexture2D.new()
+	wash.gradient = g
+	wash.width = 256
+	wash.height = 4
+	wash.fill_from = Vector2(0,0)
+	wash.fill_to = Vector2(1,0)
+	var curtain := _art_layer("InterfaceContrast")
+	curtain.stretch_mode = TextureRect.STRETCH_SCALE
+	curtain.texture = wash
+	_slide_caption = Label.new()
+	_slide_caption.name = "NativeGameplayCaption"
+	_slide_caption.mouse_filter = MOUSE_FILTER_IGNORE
+	_slide_caption.add_theme_font_size_override("font_size", 16)
+	_slide_caption.add_theme_color_override("font_color", Color("#f7f4ee"))
+	_slide_caption.add_theme_color_override("font_shadow_color", Color(0,0,0,0.85))
+	_slide_caption.add_theme_constant_override("shadow_offset_x",1)
+	_slide_caption.add_theme_constant_override("shadow_offset_y",2)
+	_slide_caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	add_child(_slide_caption)
+	_slide_caption.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
+	_slide_caption.offset_left = -350
+	_slide_caption.offset_right = -26
+	_slide_caption.offset_top = -42
+	_slide_caption.offset_bottom = -15
+	_slide_caption.text = "Аз дохили бозӣ  ·  " + _slide_names[0]
+	set_process(_native_slides.size() > 1)
+
+func _art_layer(key: String) -> TextureRect:
+	var art := TextureRect.new()
+	art.name = key
+	art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	art.mouse_filter = MOUSE_FILTER_IGNORE
+	add_child(art)
+	art.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	return art
+
+func _process(delta: float) -> void:
+	if _native_slides.size() < 2 or not is_visible_in_tree() or not _music_focused: return
+	if _slide_fade >= 0.0:
+		_slide_fade = minf(1.0, _slide_fade + delta / 1.05)
+		var a := _slide_fade * _slide_fade * (3.0 - 2.0 * _slide_fade)
+		_slide_front.modulate.a = a
+		if _slide_fade >= 1.0:
+			_slide_index = (_slide_index + 1) % _native_slides.size()
+			_slide_back.texture = _native_slides[_slide_index]
+			_slide_front.modulate.a = 0.0
+			_slide_caption.text = "Аз дохили бозӣ  ·  " + _slide_names[_slide_index]
+			_slide_fade = -1.0
+			_slide_time = 0.0
+		return
+	_slide_time += delta
+	if _slide_time >= (4.8 if page == "loading" else 6.5):
+		_slide_front.texture = _native_slides[(_slide_index + 1) % _native_slides.size()]
+		_slide_front.modulate.a = 0.0
+		_slide_fade = 0.0
+
+func _build_menu_music() -> void:
+	if not ResourceLoader.exists(MUSIC_PATH, "AudioStream"): return
+	var music := load(MUSIC_PATH) as AudioStream
+	if music == null: return
+	if music is AudioStreamOggVorbis:
+		(music as AudioStreamOggVorbis).loop = true
+	_menu_music = AudioStreamPlayer.new()
+	_menu_music.name = "OptionalNativeMenuTheme"
+	_menu_music.stream = music
+	_menu_music.volume_db = -12.0
+	add_child(_menu_music)
+
+func _sync_menu_audio() -> void:
+	if not is_instance_valid(_menu_music): return
+	var should_play := is_visible_in_tree() and bool(_values.audio_enabled) and float(_values.master_volume) > 0.0
+	if not should_play:
+		if is_instance_valid(_music_fade): _music_fade.kill()
+		if _menu_music.playing: _menu_music.stop()
+		return
+	if not _music_focused:
+		if _menu_music.playing: _menu_music.stream_paused = true
+		return
+	_menu_music.stream_paused = false
+	if not _menu_music.playing:
+		_menu_music.volume_db = -48.0
+		_menu_music.play()
+		_music_fade = create_tween()
+		_music_fade.tween_property(_menu_music,"volume_db",-12.0,0.48).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+
 func _fit() -> void:
-	var wide := size.x >= 860.0
-	_hero.visible = wide
-	var edge := minf(42.0, size.x * 0.045)
-	var frame_w := minf(494.0, (size.x * 0.48 if wide else size.x - 2.0 * edge))
-	var left := size.x - edge - frame_w if wide else (size.x - frame_w) * 0.5
-	var page_height := 418.0
+	var edge := clampf(size.x * 0.035, 16.0, 54.0)
+	var v_edge := clampf(size.y * 0.038, 13.0, 28.0)
+	# Android cutouts/navigation areas receive space when display and window
+	# use the same physical orientation. Logical canvas can still expand.
+	if OS.get_name() == "Android":
+		var screen_px := DisplayServer.screen_get_size()
+		var safe_px := DisplayServer.get_display_safe_area()
+		if screen_px.x > 0 and screen_px.y > 0 and safe_px.size.x > 0 and safe_px.size.y > 0 and (screen_px.x > screen_px.y) == (size.x > size.y):
+			edge = maxf(edge, size.x * maxf(safe_px.position.x, screen_px.x - safe_px.end.x) / float(screen_px.x) + 8.0)
+			v_edge = maxf(v_edge, size.y * maxf(safe_px.position.y, screen_px.y - safe_px.end.y) / float(screen_px.y) + 8.0)
+	var wide := size.x >= 880.0 and size.x / maxf(size.y, 1.0) >= 1.28
+	var show_brand := wide and page == "home" and size.y >= 510.0
+	_hero.visible = show_brand
+	if is_instance_valid(_slide_caption): _slide_caption.visible = wide
+	if is_instance_valid(_compact_brand): _compact_brand.visible = not show_brand
+	var frame_w := minf(540.0, size.x - 2.0 * edge)
+	if wide: frame_w = minf(frame_w, maxf(390.0, size.x * 0.355))
+	var left := edge if wide else (size.x - frame_w) * 0.5
+	var page_height := 452.0 if show_brand else 486.0
 	match page:
-		"friends": page_height = 590.0 if wide else 650.0
-		"settings": page_height = 440.0
-		"code", "code_lobby": page_height = 540.0
-		"lobby": page_height = 510.0 if wide else 550.0
-	var frame_h := minf(page_height, maxf(100.0, size.y - 2.0 * minf(edge, size.y * 0.04)))
-	_card.position = Vector2(left, (size.y - frame_h) * 0.5)
+		"friends": page_height = 620.0
+		"settings": page_height = 560.0 if last_perf_sample.is_empty() else 688.0
+		"code", "code_lobby": page_height = 590.0
+		"lobby": page_height = 540.0
+		"loading": page_height = 250.0
+	var frame_h := minf(page_height, maxf(100.0, size.y - 2.0 * v_edge))
+	if show_brand:
+		var title_px := clampi(roundi(minf(82.0, frame_w * 0.175)), 45, 82)
+		_hero_title.add_theme_font_size_override("font_size", title_px)
+		_hero.position = Vector2(left + 4.0, v_edge + 5.0)
+		var top := minf(size.y * 0.30, v_edge + 42.0 + title_px + 72.0)
+		frame_h = minf(frame_h, maxf(100.0, size.y - top - v_edge))
+		_card.position = Vector2(left, top)
+	else:
+		_card.position = Vector2(left, maxf(v_edge, (size.y - frame_h) * 0.5))
 	_card.size = Vector2(frame_w, frame_h)
-	_hero.position = Vector2(edge * 1.55, size.y * 0.32)
 	queue_redraw()
 
 func _draw() -> void:
-	# A vector landscape, not a splash texture; drawn only on resize/repaint.
-	draw_rect(Rect2(Vector2.ZERO, size), Color("#183532"))
-	var sun := Vector2(size.x * 0.20, size.y * 0.235)
-	draw_circle(sun, minf(size.x, size.y) * 0.065, Color("#c6ad79"))
-	_ridge([0.56, 0.43, 0.50, 0.34, 0.48, 0.38, 0.53, 0.42, 0.50], Color("#36564b"))
-	_ridge([0.65, 0.56, 0.62, 0.52, 0.61, 0.47, 0.55, 0.52, 0.61], Color("#2b473e"))
-	_ridge([0.73, 0.68, 0.77, 0.70, 0.65, 0.72, 0.66, 0.74, 0.66], Color("#1f3934"))
-	var road := PackedVector2Array()
-	for point in [Vector2(0.02,1.0),Vector2(0.19,0.88),Vector2(0.24,0.85),Vector2(0.18,0.82),Vector2(0.20,0.81),Vector2(0.30,0.775)]:
-		road.append(point * size)
-	draw_polyline(road, Color("#80907b"), 2.0, true)
-
-func _ridge(levels: Array, tint: Color) -> void:
-	var points := PackedVector2Array()
-	for i in levels.size():
-		points.append(Vector2(size.x * i / float(levels.size() - 1), size.y * float(levels[i])))
-	points.append(Vector2(size.x, size.y))
-	points.append(Vector2(0.0, size.y))
-	draw_colored_polygon(points, tint)
+	# Low-cost, intentionally abstract fallback, never described as live scenery.
+	draw_rect(Rect2(Vector2.ZERO, size), Color("#101713"))
+	if not _native_slides.is_empty(): return
+	var accent := Color("#2a382b")
+	for i in range(8):
+		var pts := PackedVector2Array()
+		for j in range(54):
+			var x := size.x * j / 53.0
+			var y := size.y * (0.50 + i * 0.051 + 0.061 * sin(j * 0.18 + i * 0.39)) + size.y * 0.028 * sin(j * 0.41)
+			pts.append(Vector2(x, y))
+		draw_polyline(pts, accent, 1.4, true)
 
 func _style(fill: Color, outline: Color, radius: int) -> StyleBoxFlat:
 	var box := StyleBoxFlat.new()
@@ -139,8 +336,10 @@ func _style(fill: Color, outline: Color, radius: int) -> StyleBoxFlat:
 	box.border_color = outline
 	box.set_border_width_all(1)
 	box.set_corner_radius_all(radius)
-	box.content_margin_left = 10.0
-	box.content_margin_right = 10.0
+	box.content_margin_left = 15.0
+	box.content_margin_right = 15.0
+	box.content_margin_top = 5.0
+	box.content_margin_bottom = 5.0
 	return box
 
 func _label(parent: Control, caption: String, font_size: int, tint: Color) -> Label:
@@ -150,6 +349,11 @@ func _label(parent: Control, caption: String, font_size: int, tint: Color) -> La
 	label.add_theme_font_size_override("font_size", font_size)
 	label.add_theme_color_override("font_color", tint)
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART if parent == _body else TextServer.AUTOWRAP_OFF
+	if caption == DISPLAY_TITLE:
+		var weight := FontVariation.new()
+		weight.base_font = ThemeDB.fallback_font
+		weight.variation_embolden = 0.90
+		label.add_theme_font_override("font", weight)
 	parent.add_child(label)
 	return label
 
@@ -157,17 +361,27 @@ func _button(key: String, caption: String, action: Callable, primary := false, r
 	var button := Button.new()
 	button.name = key
 	button.text = caption
-	button.custom_minimum_size.y = 55
+	button.custom_minimum_size.y = 58
+	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	button.alignment = HORIZONTAL_ALIGNMENT_CENTER if row != null or key == "MenuBack" else HORIZONTAL_ALIGNMENT_LEFT
+	button.add_theme_constant_override("h_separation", 11)
+	button.add_theme_constant_override("icon_max_width", 24)
+	if ICONS.has(key):
+		var icon_path := str(ICONS[key])
+		if ResourceLoader.exists(icon_path,"Texture2D"):
+			button.icon = load(icon_path) as Texture2D
 	button.add_theme_font_size_override("font_size", 19)
 	var bg := GOLD if primary else TEAL
-	var fg := Color("#182b23") if primary else INK
+	var fg := Color("#20241b") if primary else INK
 	for state in ["normal", "hover", "pressed"]:
 		var fill := bg if state == "normal" else (bg.lightened(0.10) if state == "hover" else bg.darkened(0.11))
-		button.add_theme_stylebox_override(state, _style(fill, fill.lightened(0.18), 10))
+		button.add_theme_stylebox_override(state, _style(fill, fill.lightened(0.24 if primary else 0.10), 7))
 		var color_key := "font_color" if state == "normal" else "font_" + str(state) + "_color"
 		button.add_theme_color_override(color_key, fg)
 	button.add_theme_color_override("font_focus_color", fg)
-	button.add_theme_stylebox_override("disabled", _style(Color("#243531"), Color("#394a42"), 10))
+	for state in ["normal","hover","pressed","hover_pressed","focus"]:
+		button.add_theme_color_override("icon_"+state+"_color", fg)
+	button.add_theme_stylebox_override("disabled", _style(Color("#1b201e"), Color("#383f38"), 10))
 	button.add_theme_color_override("font_disabled_color", Color("#9caaa0"))
 	var focus := _style(Color.TRANSPARENT, Color("#f1ebd4"), 10)
 	focus.set_border_width_all(2)
@@ -186,13 +400,18 @@ func _begin(next: String, title: String) -> void:
 	_join = null
 	_start = null
 	_status = null
+	_loading_phase_label = null
+	_loading_segments = null
 	for child in _body.get_children():
 		_body.remove_child(child)
 		child.queue_free()
 	_scroller.scroll_vertical = 0
+	_compact_brand = _label(_body, DISPLAY_TITLE, 19, GOLD)
+	_compact_brand.name = "CompactGameTitle"
+	_label(_body, title, 27, INK)
 	_fit()
-	_label(_body, title, 30, INK)
 	show()
+	_sync_menu_audio()
 
 func _feedback() -> void:
 	_status = _label(_body, "", 17, SOFT)
@@ -201,7 +420,7 @@ func _feedback() -> void:
 
 func show_home() -> void:
 	_begin("home", "Оғози бозӣ")
-	_label(_body,"Ҷойи оғози бозии танҳо",17,SOFT)
+	_label(_body,"Ҷойи оғоз",17,SOFT)
 	var row:=HBoxContainer.new()
 	row.add_theme_constant_override("separation",8)
 	_body.add_child(row)
@@ -216,6 +435,8 @@ func show_home() -> void:
 		b.add_theme_stylebox_override("hover_pressed",_style(GOLD,GOLD.lightened(.12),10))
 		b.add_theme_color_override("font_pressed_color",Color("#182b23"))
 		b.add_theme_color_override("font_hover_pressed_color",Color("#182b23"))
+		b.add_theme_color_override("icon_pressed_color",Color("#182b23"))
+		b.add_theme_color_override("icon_hover_pressed_color",Color("#182b23"))
 		b.set_pressed_no_signal(choice==solo_start)
 		b.toggled.connect(func(on:bool):if on:solo_start=choice)
 	_button("SoloButton", "Танҳо бозӣ кардан", func(): solo_requested.emit(), true)
@@ -225,8 +446,33 @@ func show_home() -> void:
 
 func show_loading() -> void:
 	_begin("loading", "Бозӣ кушода мешавад")
+	_loading_phase_label = _label(_body, "", 16, GOLD)
+	_loading_phase_label.name = "ActualLoadingPhase"
+	_loading_segments = HBoxContainer.new()
+	_loading_segments.name = "ActualLoadingStages"
+	_loading_segments.add_theme_constant_override("separation", 8)
+	_loading_segments.mouse_filter = MOUSE_FILTER_IGNORE
+	_body.add_child(_loading_segments)
+	for i in range(5):
+		var segment := ColorRect.new()
+		segment.name = "Stage%d" % (i + 1)
+		segment.custom_minimum_size.y = 5
+		segment.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		segment.mouse_filter = MOUSE_FILTER_IGNORE
+		_loading_segments.add_child(segment)
 	_feedback()
-	show_status("Омодасозии бозӣ…")
+	set_loading_stage("title", "Омодасозии бозӣ…")
+
+func set_loading_stage(stage: String, description: String) -> void:
+	if page != "loading" or not is_instance_valid(_loading_segments): return
+	loading_phase = stage
+	var phase := int(LOAD_PHASES.get(stage, -1))
+	_loading_phase_label.text = ("Марҳила %d аз 5" % (phase + 1)) if phase >= 0 else "Омодасозӣ"
+	# These markers are the reported startup phase, not a fabricated %.
+	for i in range(_loading_segments.get_child_count()):
+		var segment := _loading_segments.get_child(i) as ColorRect
+		segment.color = GOLD if i == phase else (Color("#93815b") if i < phase else Color("#343c32"))
+	show_status(description)
 
 func _friend_pressed() -> void:
 	show_friends()
@@ -234,9 +480,11 @@ func _friend_pressed() -> void:
 
 func show_friends() -> void:
 	_begin("friends", "Бо дӯст бозӣ кардан")
-	_label(_body, "Ҳар ду дастгоҳро ба як Wi-Fi пайваст кунед. Интернет лозим нест.", 18, SOFT)
-	_host = _button("HostButton", "Барои дӯст бозӣ сохтан", _host_pressed, true)
-	_label(_body, "Ё IP-и дӯстро ворид кунед:", 17, SOFT)
+	if RoomProtocol.valid_wss_endpoint(RoomProtocol.signaling_endpoint()):
+		_button("CodeFriendButton","Аз интернет бо рамз",show_code_room,true)
+	_label(_body,"Дар як Wi-Fi: бозӣ бе интернет.",17,SOFT)
+	_host = _button("HostButton", "Ҳуҷраи Wi-Fi сохтан", _host_pressed, not RoomProtocol.valid_wss_endpoint(RoomProtocol.signaling_endpoint()))
+	_label(_body, "IP-и дӯстро ворид кунед", 17, SOFT)
 	_address = LineEdit.new()
 	_address.name = "HostAddress"
 	_address.placeholder_text = "192.168.1.24"
@@ -249,8 +497,6 @@ func show_friends() -> void:
 	_address.text_submitted.connect(func(_text: String): _join_pressed())
 	_body.add_child(_address)
 	_join = _button("JoinButton", "Ба бозии дӯст пайвастан", _join_pressed)
-	if RoomProtocol.valid_wss_endpoint(RoomProtocol.signaling_endpoint()):
-		_button("CodeFriendButton","Бо рамз аз интернет",show_code_room)
 	_feedback()
 	_button("MenuBack", "Бозгашт", _back)
 
@@ -258,7 +504,7 @@ func show_code_room()->void:
 	_begin("code","Бо дӯст аз интернет")
 	var endpoint:=RoomProtocol.signaling_endpoint()
 	if RoomProtocol.valid_wss_endpoint(endpoint):
-		_label(_body,"Бо рамзи хусусӣ пайваст шавед. Рамзро танҳо ба дӯстатон диҳед. VPN ё барномаи дигар лозим нест.",17,SOFT)
+		_label(_body,"Бо рамзи хусусӣ пайваст шавед. Рамзро танҳо ба дӯстатон диҳед. Агар интернет пайваст нашавад, Wi-Fi-ро санҷед.",17,SOFT)
 	else:
 		_label(_body,"Пайвастшавӣ аз интернет дар ин версия ҳанӯз фаъол нест. Бозии Wi‑Fi ҳамон тавр кор мекунад.",17,SOFT)
 	_host=_button("CodeHostButton","Ҳуҷра сохтан",func():
@@ -469,6 +715,7 @@ func _apply_audio() -> void:
 	if index >= 0:
 		AudioServer.set_bus_mute(index, not bool(_values.audio_enabled) or float(_values.master_volume) <= 0.0)
 		AudioServer.set_bus_volume_db(index, linear_to_db(maxf(0.001, float(_values.master_volume))))
+	_sync_menu_audio()
 
 func _save() -> void:
 	var saved := ConfigFile.new()
