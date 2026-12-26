@@ -381,7 +381,7 @@ func _place_row(i:int,slot:Dictionary,row:Dictionary,report_failure:bool,restori
 	var upright:=Basis(Vector3.UP,yaw)
 	var spec:=Catalog.get_spec(row.model_key)
 	var dims:Vector3=spec.dims
-	if not p.is_finite() or not land.valid_visit_position(Vector3(p.x,0,p.y)) or ((not restoring or actor.enabled) and p.distance_to(Vector2(actor.global_position.x,actor.global_position.z))<4.):
+	if not p.is_finite() or not land.valid_visit_position(Vector3(p.x,0,p.y)) or (not restoring and p.distance_to(Vector2(actor.global_position.x,actor.global_position.z))<4.):
 		if report_failure:failures.append(row.instance_id+": position")
 		return false
 	var centre:=_ground(p)
@@ -389,7 +389,7 @@ func _place_row(i:int,slot:Dictionary,row:Dictionary,report_failure:bool,restori
 		if report_failure:failures.append(row.instance_id+": ground")
 		return false
 	for car in cars:
-		if car.global_position.distance_to(Vector3(p.x,centre.position.y,p.y))<3.0:
+		if not restoring and car.global_position.distance_to(Vector3(p.x,centre.position.y,p.y))<3.0:
 			if report_failure:failures.append(row.instance_id+": spacing")
 			return false
 	var basis:=Basis.looking_at((-upright.z).slide(centre.normal).normalized(),centre.normal)
