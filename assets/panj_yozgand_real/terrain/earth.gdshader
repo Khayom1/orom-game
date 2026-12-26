@@ -23,13 +23,9 @@ void fragment() {
 	vec3 loam = vec3(0.505, 0.440, 0.345);
 	vec3 soil = mix(loam, clamp(source_display, loam * 0.74, loam * 1.22), 0.72);
 	vec2 guv = (ground_m - vec2(-360.0,-505.0)) / 920.0;
-	// Exact original inclusive mask; never fetch the garden outside it.
-	// Capture the original UV gradients before the non-uniform branch.
-	vec2 gux=dFdx(guv),guy=dFdy(guv);
-	float grass=0.;
-	if(min(guv.x,guv.y)>=0. && max(guv.x,guv.y)<=1.){
-		grass=textureGrad(garden_cover,guv,gux,guy).r;
-	}
+	float grass = texture(garden_cover, guv).r;
+	// Satellite-derived loam remains underneath; this tint adds the authored garden mosaic.
+	grass *= step(0.0,guv.x)*step(0.0,guv.y)*step(guv.x,1.0)*step(guv.y,1.0);
 	float spread = texture(detail_image, ground_m * 0.09).r;
 	vec3 leaf = mix(vec3(0.335,0.360,0.188),vec3(0.430,0.458,0.282),spread);
 	soil = mix(soil, leaf, clamp(grass * 1.42, 0.0, 0.84));
@@ -95,33 +91,15 @@ void fragment() {
 	}
 	// Photographic contact and stone facets inform the dry-earth finish, not its colour.
 	vec2 dirt_uv=rotated/2.8+vec2(body,lens)*.038;
-	vec2 dirt_dx=dFdx(dirt_uv),dirt_dy=dFdy(dirt_uv);
+	vec4 dirt=texture(dirt_study,dirt_uv);
 	float dirt_read=guard*(1.-smoothstep(.028,.42,foot));
-	vec2 contact_uv=(ground_m-vec2(-412.,-462.))/1024.;
-	vec2 contact_dx=dFdx(contact_uv),contact_dy=dFdy(contact_uv);
-	bool in_contact=min(contact_uv.x,contact_uv.y)>0. && max(contact_uv.x,contact_uv.y)<1.;
-	vec3 scene_edges=vec3(0.);
-	if(in_contact){scene_edges=textureGrad(ground_contacts,contact_uv,contact_dx,contact_dy).rgb;}
-	vec4 dirt=vec4(.5,.5,.5,1.);
-	if(dirt_read>0. || scene_edges.g>0.){
-		dirt=textureGrad(dirt_study,dirt_uv,dirt_dx,dirt_dy);
-	}
+	float grit_band=smoothstep(.25,.66,dirt.r);
+	soil=mix(soil,soil*mix(.77,1.20,grit_band),dirt_read*.78);
+	AO=mix(1.,max(.53,dirt.a),dirt_read*.60);
 	AO_LIGHT_AFFECT=.16;
-	if(dirt_read>0.){
-		float grit_band=smoothstep(.25,.66,dirt.r);
-		soil=mix(soil,soil*mix(.77,1.20,grit_band),dirt_read*.78);
-		AO=mix(1.,max(.53,dirt.a),dirt_read*.60);
-		vec3 cross_y=cross(dy,NORMAL),cross_x=cross(NORMAL,dx);
-		vec3 tangent=cross_y*dirt_dx.x+cross_x*dirt_dy.x;
-		vec3 bitangent=cross_y*dirt_dx.y+cross_x*dirt_dy.y;
-		float scale=inversesqrt(max(max(dot(tangent,tangent),dot(bitangent,bitangent)),1e-12));
-		vec2 slope=(dirt.gb*2.-1.)*(dirt_read*.67);
-		NORMAL=normalize(NORMAL+tangent*slope.x*scale+bitangent*slope.y*scale);
-	}else{
-		AO=1.;
-		NORMAL=normalize(NORMAL);
-	}
-	// Same mineral layer and exposure logic: no mip, world scale, or tint change.
+	NORMAL=layered_normal(VERTEX,NORMAL,dirt_uv,dirt.gb*2.-1.,dirt_read*.67);
+	// Real, occasional exposed gravel on unplanted, dry soil. Never tile
+	// through a garden; subsequent authored lane-contact/bed masks still win.
 	vec2 gx_m=dFdx(ground_m),gy_m=dFdy(ground_m);
 	vec2 gravel_uv=mineral_layer_uv(ground_m,body,lens);
 	vec2 gravel_dx=dFdx(gravel_uv),gravel_dy=dFdy(gravel_uv);
@@ -135,7 +113,9 @@ void fragment() {
 		NORMAL=mineral_layer_normal(NORMAL,dx,dy,gravel_dx,gravel_dy,gravel_sample.gb,mineral_exposure);
 		soil_roughness=mineral_layer_roughness(soil_roughness,gravel_sample,mineral_exposure);
 	}
-	if(in_contact){
+	vec2 contact_uv=(ground_m-vec2(-412.,-462.))/1024.;
+	if(min(contact_uv.x,contact_uv.y)>0.0 && max(contact_uv.x,contact_uv.y)<1.0){
+		vec3 scene_edges=texture(ground_contacts,contact_uv).rgb;
 		float plant_fragment=smoothstep(.32,.66,.64*body+.36*lens);
 		float shade=scene_edges.r;
 		vec3 silt=vec3(.555,.478,.356)*mix(.84,1.16,dirt.r);
