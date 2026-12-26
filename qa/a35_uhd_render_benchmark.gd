@@ -75,20 +75,34 @@ func run()->void:
   await tap("QualityButton")
  if not check(g.quality==3,"explicit Ultra, no quality reduction"):quit(2);return
  await tap("MenuBack")
- if OS.get_environment("OROM_UHD_SCENE")=="yozgand":await tap("SpawnYozgand")
- else:await tap("SpawnPanj")
+ var scene:="yozgand" if OS.get_environment("OROM_UHD_SCENE")=="yozgand" else "panj"
+ var spawn_button:=g.find_child("SpawnYozgand" if scene=="yozgand" else "SpawnPanj",true,false) as Button
+ if not check(is_instance_valid(spawn_button) and spawn_button.is_visible_in_tree() and spawn_button.toggle_mode,"actual start-location control"):quit(2);return
+ # Setting the actual toggle emits toggled; emitting pressed alone never
+ # invokes the production solo_start callback.
+ spawn_button.button_pressed=true
+ await process_frame
+ if not check(str(g.menu.solo_start)==scene,"actual selected location "+scene):quit(2);return
  if not await tap("SoloButton"):quit(2);return
- var deadline:=Time.get_ticks_msec()+180000
+ var deadline:=Time.get_ticks_msec()+360000
+ var heartbeat:=0
  while Time.get_ticks_msec()<deadline:
   await process_frame
   if is_instance_valid(g.session) and not g._loading and g.mount_stage=="ready":break
+  var now:=Time.get_ticks_msec()
+  if now>=heartbeat:
+   heartbeat=now+5000
+   print("UHD_WAIT ms=",now," stage=",g.mount_stage," process=",Engine.get_process_frames()," physics=",Engine.get_physics_frames()," drawn=",Engine.get_frames_drawn()," session=",is_instance_valid(g.session))
  s=g.session
- if not check(is_instance_valid(s) and g.mount_stage=="ready","actual district mounted"):quit(2);return
- var scene:="yozgand" if OS.get_environment("OROM_UHD_SCENE")=="yozgand" else "panj"
+ if not check(is_instance_valid(s) and not g._loading and g.mount_stage=="ready","actual district mounted"):quit(2);return
+ var intended:Vector3=s.world.get_node("VisitSpawn").global_position if scene=="yozgand" else s.world.panj.to_global(preload("res://game/yozgand/bmw_m5_cs.gd").PLAYER_START)
+ var actual:Vector3=s.visitor.global_position
+ var distance:=Vector2(actual.x-intended.x,actual.z-intended.z).length()
+ if not check(distance<=30.,"verified actual "+scene+" spawn at "+str(actual)+" distance="+str(distance)):quit(2);return
  s._set_clean_view(true)
  for size:Vector2i in SIZES:
   await sample(scene,size)
- var result:Dictionary={"os":OS.get_name(),"model":OS.get_model_name(),"adapter":RenderingServer.get_video_adapter_name(),"driver":RenderingServer.get_current_rendering_driver_name(),"renderer":RenderingServer.get_current_rendering_method(),"engine":Engine.get_version_info().string,"source_commit":OS.get_environment("GITHUB_SHA"),"scope":"Desktop or cloud real Vulkan render comparison, not physical A35 certification; no 60 FPS acceptance inferred","samples":samples,"failures":failures}
+ var result:Dictionary={"os":OS.get_name(),"model":OS.get_model_name(),"adapter":RenderingServer.get_video_adapter_name(),"driver":RenderingServer.get_current_rendering_driver_name(),"renderer":RenderingServer.get_current_rendering_method(),"engine":Engine.get_version_info().string,"source_commit":OS.get_environment("GITHUB_SHA"),"scope":"Desktop or cloud real Vulkan render comparison, not physical A35 certification; no 60 FPS acceptance inferred","verified_spawn":scene,"spawn_actual_xyz":[actual.x,actual.y,actual.z],"spawn_distance_m":distance,"samples":samples,"failures":failures}
  var file:=FileAccess.open(output.path_join(scene+"-render.json"),FileAccess.WRITE)
  if file!=null:file.store_string(JSON.stringify(result,"\t")+"\n");file.close()
  g.return_to_menu();await process_frame;g.queue_free();for i in 12:await process_frame

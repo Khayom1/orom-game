@@ -94,6 +94,11 @@ func setup(owner_game: Node3D) -> void:
 	rows.move_child(notice, 2)
 	start_button.pressed.connect(_begin)
 
+# QA benchmark diagnostics only; no quality, rendering, physics or input changes.
+func _bench_mount_trace(stage:String)->void:
+	if OS.get_name()!="Android" and OS.get_environment("OROM_UHD_DIAG")=="1":
+		print("UHD_MOUNT ",stage," ms=",Time.get_ticks_msec()," process_frames=",Engine.get_process_frames()," physics_frames=",Engine.get_physics_frames())
+
 func open_primary(owner_game:Node3D,source:PackedScene)->void:
 	primary=true
 	_spawn_input_locked=lan_role.is_empty()
@@ -317,7 +322,16 @@ func _open(source: PackedScene) -> void:
 	viewport.add_child(world)
 	if staged:
 		var success:bool=await world.initial_build_finished
+		_bench_mount_trace("world_signal_returned")
 		if not success or is_queued_for_deletion() or not is_instance_valid(world):return
+		# Optional single-frame diagnostic bisection, off by default. Compare
+		# only on real desktop Vulkan; never affect an Android session.
+		if OS.get_name()!="Android" and OS.get_environment("OROM_UHD_DIAG")=="1" and OS.get_environment("OROM_UHD_DIAG_POST_BUILD_YIELD")=="1":
+			_bench_mount_trace("post_build_yield_begin")
+			await get_tree().process_frame
+			if not is_inside_tree() or is_queued_for_deletion() or not is_instance_valid(world):return
+			_bench_mount_trace("post_build_yield_end")
+	_bench_mount_trace("lighting_policy_begin")
 	# Fixture and small scene variants can omit lighting; don't add another
 	# light/environment when the built village already provides its own.
 	if not _has_type(world, &"WorldEnvironment"): _add_environment()
@@ -326,10 +340,14 @@ func _open(source: PackedScene) -> void:
 		_ultra_visual_policy=preload("res://game/yozgand/ultra_visual_policy.gd").new()
 		_ultra_visual_policy.setup(viewport,_frame_guard_sun())
 
+	_bench_mount_trace("lighting_policy_end")
+	_bench_mount_trace("trunk_contacts_begin")
 	# All fresh/rejoining primary players see the same lower bark contact
 	# before any native ground/capsule spawn probe. No branch or grass shape.
 	if primary and world.has_method("install_trunk_contacts"):
 		world.install_trunk_contacts(lan_role.is_empty())
+	_bench_mount_trace("trunk_contacts_end")
+	_bench_mount_trace("spawn_player_begin")
 	var spawn := world.get_node("VisitSpawn") as Marker3D
 	var hud := CanvasLayer.new()
 	viewport.add_child(hud)
@@ -357,7 +375,9 @@ func _open(source: PackedScene) -> void:
 		# exposing a character or the first visible game frame.
 		var site:Node3D=world.panj
 		spawn_position=site.to_global(preload("res://game/yozgand/bmw_m5_cs.gd").PLAYER_START)
+		_bench_mount_trace("panj_focus_begin")
 		world.set_visit_focus(spawn_position)
+		_bench_mount_trace("panj_focus_end")
 		while not site.built:
 			await get_tree().process_frame
 			if not is_inside_tree() or is_queued_for_deletion() or not is_instance_valid(world):return
@@ -426,10 +446,14 @@ func _open(source: PackedScene) -> void:
 	if not primary:
 		visitor.sensitivity = game.player.sensitivity
 		visitor.invert_y = game.player.invert_y
+	_bench_mount_trace("player_attached")
+	_bench_mount_trace("avatar_begin")
 	var avatar := Avatar.new()
 	avatar.model_index = 0
 	visitor.add_child(avatar)
 	visitor.avatar = avatar
+	_bench_mount_trace("avatar_end")
+	_bench_mount_trace("options_lighting_begin")
 	visit_controls.action_requested.connect(_action)
 
 	_build_options()
@@ -450,8 +474,10 @@ func _open(source: PackedScene) -> void:
 		if not light_preview.setup(viewport, layer_ui, visitor, options_rows, primary):
 			light_preview.queue_free()
 			light_preview = null
+	_bench_mount_trace("options_lighting_end")
 	if _queued_drive: _start_drive()
 	if primary:
+		_bench_mount_trace("handset_map_begin")
 		viewport.audio_listener_enable_3d=true
 		handset=DistrictPhone.new()
 		handset.name="DistrictHandset"
@@ -462,26 +488,33 @@ func _open(source: PackedScene) -> void:
 		layer_ui.add_child(district_map)
 		district_map.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		district_map.setup(world,visitor)
+		_bench_mount_trace("handset_map_end")
+		_bench_mount_trace("fleet_begin")
 		district_map.map_open_changed.connect(_map_focus_changed)
 		fleet=DistrictFleet.new()
 		fleet.name="YozgandParkingFleet"
 		world.add_child(fleet)
 		fleet.setup(self,world,visitor,visit_controls,layer_ui)
+		_bench_mount_trace("fleet_end")
 		fleet.occupant_changed.connect(_fleet_phone_mount)
 		if is_instance_valid(light_preview):fleet.occupant_changed.connect(light_preview.set_vehicle_aboard)
 		if lan_role.is_empty():
+			_bench_mount_trace("verge_begin")
 			var verge_walk=preload("res://game/yozgand/solo_verge_walk.gd").new()
 			verge_walk.name="SoloVergeWalk"
 			world.add_child(verge_walk)
 			verge_walk.setup(self)
+			_bench_mount_trace("verge_end_market_people_begin")
 			var market_life := preload("res://game/yozgand/district_market_life.gd").new()
 			market_life.name = "DistrictMarketLife"
 			world.add_child(market_life)
 			market_life.setup(self)
+			_bench_mount_trace("market_people_end_taxi_begin")
 			var taxi:=preload("res://game/yozgand/panj_market_taxi.gd").new()
 			taxi.name="PanjMarketTaxi"
 			world.add_child(taxi)
 			taxi.setup(self,market_life.clock)
+			_bench_mount_trace("taxi_end_checkpoint_begin")
 			var market_checkpoint=preload("res://game/yozgand/market_checkpoint.gd").new()
 			market_checkpoint.name="MarketCheckpoint"
 			world.add_child(market_checkpoint)
@@ -489,6 +522,7 @@ func _open(source: PackedScene) -> void:
 			district_map.bind_market_invoice(market_life.clock)
 			if is_instance_valid(light_preview): light_preview.bind_district_clock(market_life.clock)
 			market_life.market_docket_changed.connect(market_checkpoint.flush)
+		_bench_mount_trace("checkpoint_end_landscape_begin")
 		if lan_role.is_empty():
 			if world.has_method("install_solo_landscape"):world.install_solo_landscape()
 			if is_instance_valid(world.get("family_layer")):
@@ -504,12 +538,15 @@ func _open(source: PackedScene) -> void:
 			trails.name="SoloGroundTraces"
 			world.add_child(trails)
 			trails.setup(self)
+		_bench_mount_trace("landscape_openings_props_end_weather_begin")
 		if lan_role.is_empty() and world.has_method("set_district_weather"):
 			_local_weather = preload("res://game/yozgand/district_weather.gd").new()
 			_local_weather.name = "DistrictLocalWeather"
 			world.add_child(_local_weather)
 			_local_weather.setup(world, viewport, light_preview, _quality())
+		_bench_mount_trace("weather_end_sound_begin")
 		_setup_district_sound(light_preview)
+		_bench_mount_trace("sound_end_reflection_begin")
 		if _quality()==3 and is_instance_valid(light_preview) and world.has_method("arrival_marker"):
 			_reflection_bank=preload("res://game/yozgand/district_reflection_bank.gd").new()
 			_reflection_bank.name="DistrictReflectionBank"
@@ -521,15 +558,19 @@ func _open(source: PackedScene) -> void:
 			_frame_guard.setup(viewport, _frame_guard_sun())
 			# The fixed presentation has no per-frame quality hysteresis to sample.
 			set_process(not bool(viewport.get_meta(&"district_fixed_presentation",false)))
+	_bench_mount_trace("reflection_guard_end")
 	_queued_drive = false
 	if is_instance_valid(visit_drive) and (_app_paused or not _app_focused):
 		visit_drive.pause_inputs()
 	if not primary: _suspend_main_world()
 	if world.has_method("set_visit_focus"):
 		_last_focus = visitor.global_position
+		_bench_mount_trace("initial_focus_begin")
 		world.call("set_visit_focus", _last_focus)
+		_bench_mount_trace("initial_focus_end")
 		set_physics_process(true)
 	_report("")
+	_bench_mount_trace("open_complete")
 
 func _frame_guard_sun() -> DirectionalLight3D:
 	for child in viewport.get_children():

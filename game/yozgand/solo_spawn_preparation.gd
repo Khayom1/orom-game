@@ -102,11 +102,17 @@ func run(shell:Node,s:CanvasLayer,ticket:int)->bool:
 	var last_diagnostic:=0
 	var required_presentations:=VIEW_PRESENTS
 	report={"renderer":RenderingServer.get_current_rendering_method(),"dummy":dummy,"simulation_reason":"headless" if headless else "desktop render loop deliberately disabled" if desktop_simulation else "","peak_pending":{},"geometry_checks":0,"presented":0,"quiet":0,"required_presented":required_presentations}
+	var bench_diag:=OS.get_name()!="Android" and OS.get_environment("OROM_UHD_DIAG")=="1"
+	var bench_next:=0
+	if bench_diag:print("UHD_FENCE enter ms=",Time.get_ticks_msec()," dummy=",dummy)
 	if not dummy:RenderingServer.frame_post_draw.connect(_post_draw)
 	while _valid(shell,s,ticket):
 		await shell.get_tree().process_frame
 		if not _valid(shell,s,ticket):break
 		var now:=Time.get_ticks_msec()
+		if bench_diag and now>=bench_next:
+			bench_next=now+5000
+			print("UHD_FENCE tick ms=",now," focus=",s._app_focused," pause=",s._app_paused," previous_pending=",peek," presented=",presented," pipeline_total=",_pipelines())
 		if s._app_paused or not s._app_focused:
 			prev_ms=now
 			_reset_support()

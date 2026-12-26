@@ -384,7 +384,9 @@ func _mount(networked:bool,solo_checkpoint:Dictionary={})->void:
 		scene.lan_role=lan.role
 		scene.lan_car_slot=lan.local_slot
 	add_child(scene)
+	if OS.get_name()!="Android" and OS.get_environment("OROM_UHD_DIAG")=="1":print("UHD_MOUNT open_primary_begin ms=",Time.get_ticks_msec())
 	await scene.open_primary(self,source)
+	if OS.get_name()!="Android" and OS.get_environment("OROM_UHD_DIAG")=="1":print("UHD_MOUNT open_primary_return ms=",Time.get_ticks_msec())
 	if ticket!=_mount_sequence or not is_instance_valid(scene) or scene!=session or scene.is_queued_for_deletion():return
 	if not scene.active():
 		return_to_menu("Кушодани ноҳияи Ёзғанд–Панҷ муяссар нашуд.")
@@ -398,7 +400,9 @@ func _mount(networked:bool,solo_checkpoint:Dictionary={})->void:
 				menu.show_status("Мавқеи захирашуда ҳоло бехатар нест. Захираи шумо тағйир наёфт.",true)
 				return
 		var fence:=SpawnPreparation.new()
+		if OS.get_name()!="Android" and OS.get_environment("OROM_UHD_DIAG")=="1":print("UHD_MOUNT fence_begin ms=",Time.get_ticks_msec())
 		var prepared:bool=await fence.run(self,scene,ticket)
+		if OS.get_name()!="Android" and OS.get_environment("OROM_UHD_DIAG")=="1":print("UHD_MOUNT fence_return ok=",prepared," ms=",Time.get_ticks_msec())
 		if ticket!=_mount_sequence or not is_instance_valid(scene) or scene!=session or scene.is_queued_for_deletion():return
 		last_spawn_preparation=fence.report
 		if not prepared:
