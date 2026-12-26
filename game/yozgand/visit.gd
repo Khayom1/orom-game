@@ -37,6 +37,8 @@ var visitor: CharacterBody3D
 var world: Node3D
 var back_button: Button
 var menu_button: Button
+var live_fps_label:Label
+var copy_diagnostics_button:Button
 var options_panel: PanelContainer
 var options_rows: VBoxContainer
 var _recovery_pending:=false
@@ -794,6 +796,20 @@ func _build_options() -> void:
 		_set_clean_view(true))
 	rows.add_child(photo)
 	if primary:
+		copy_diagnostics_button=_button("Нусхаи ташхис")
+		copy_diagnostics_button.name="CopyGameplayDiagnostics"
+		copy_diagnostics_button.pressed.connect(_copy_gameplay_diagnostics)
+		rows.add_child(copy_diagnostics_button)
+		live_fps_label=Label.new();live_fps_label.name="GameplayFPS";live_fps_label.text="FPS --"
+		live_fps_label.mouse_filter=Control.MOUSE_FILTER_IGNORE
+		live_fps_label.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+		live_fps_label.add_theme_font_size_override("font_size",16)
+		live_fps_label.add_theme_color_override("font_color",Color("#ffffff"))
+		live_fps_label.add_theme_color_override("font_outline_color",Color("#141b22"))
+		live_fps_label.add_theme_constant_override("outline_size",5)
+		layer_ui.add_child(live_fps_label);live_fps_label.set_anchors_preset(Control.PRESET_CENTER_TOP)
+		live_fps_label.offset_left=-55.;live_fps_label.offset_right=55.
+		live_fps_label.offset_top=5.;live_fps_label.offset_bottom=27.
 		var title_button:=_button("Ба менюи асосӣ")
 		title_button.name="ReturnDistrictTitle"
 		title_button.pressed.connect(func():game.return_to_menu())
@@ -805,6 +821,22 @@ func _build_options() -> void:
 	rows.add_child(back_button)
 	back_button.pressed.connect(close_visit)
 	options_panel.hide()
+
+func set_live_fps(value:int)->void:
+	if is_instance_valid(live_fps_label):
+		var next:="FPS %d"%maxi(0,value)
+		if live_fps_label.text!=next:live_fps_label.text=next
+
+func gameplay_diagnostics_text()->String:
+	var sample:String=game.menu.last_perf_sample
+	return sample if not sample.is_empty() else "VEYLROAD: ҳанӯз намунаи бозии фаъол нест. Камаш 3 сония бозӣ карда, боз нусха гиред."
+
+func _copy_gameplay_diagnostics()->void:
+	if not is_instance_valid(copy_diagnostics_button):return
+	if not DisplayServer.has_feature(DisplayServer.FEATURE_CLIPBOARD):
+		copy_diagnostics_button.text="Нусха дастрас нест";return
+	DisplayServer.clipboard_set(gameplay_diagnostics_text())
+	copy_diagnostics_button.text="Нусха шуд"
 
 func _size_options() -> void:
 	if not is_instance_valid(options_panel) or not is_instance_valid(options_rows): return
@@ -830,7 +862,9 @@ func _show_options(value: bool) -> void:
 	if value and is_instance_valid(handset):handset.pocket()
 	if value and is_instance_valid(district_map) and district_map.is_large_open():district_map.close_map()
 	options_panel.visible = value
-	if value: _size_options()
+	if value:
+		if is_instance_valid(copy_diagnostics_button):copy_diagnostics_button.text="Нусхаи ташхис"
+		_size_options()
 	visit_controls.menu_open = value
 	visit_controls.reset_input()
 	visit_controls.queue_redraw()
@@ -872,6 +906,7 @@ func _refresh_visit_hud() -> void:
 	menu_button.text = "×" if options_panel.visible else "⋯"
 	var map_open:bool=is_instance_valid(district_map) and district_map.is_large_open()
 	menu_button.visible=menu_button.visible and not map_open
+	if is_instance_valid(live_fps_label):live_fps_label.visible=visit_controls.hud_visible and not map_open and not options_panel.visible
 	if is_instance_valid(district_map):
 		district_map.visible=visit_controls.hud_visible
 	_update_map_render_occlusion(map_open)
@@ -1019,6 +1054,8 @@ func close_visit() -> void:
 	menu_button = null
 	options_panel = null
 	options_rows = null
+	live_fps_label=null
+	copy_diagnostics_button=null
 	waypoint_panel = null
 	navigation_button = null
 	visit_controls = null

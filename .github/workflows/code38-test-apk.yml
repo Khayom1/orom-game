@@ -7,7 +7,7 @@ permissions:
   contents: read
 concurrency:
   group: code38-test-apk
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   build:
     if: github.repository == 'Khayom1/orom-game' && github.event.repository.private == false && github.ref == 'refs/heads/jarvis/code38-test-apk'
@@ -18,8 +18,11 @@ jobs:
       GODOT_RELEASE: '4.6.3-stable'
     steps:
       - uses: actions/checkout@v6
+        timeout-minutes: 12
         with:
           ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
@@ -145,6 +148,7 @@ jobs:
           gate res://qa/code38_private_lod_retention.gd 'CODE38_PRIVATE_LOD 6/6' private-lod.log
           gate res://qa/code38_vehicle_order_world.gd 'CODE38_ORDER_WORLD 37/37' order-world.log
           gate res://qa/panj_ultra_mobile_render_policy.gd 'PANJ_ULTRA_NATIVE 22/22' ultra.log
+          gate res://qa/code38_perf_copy.gd 'CODE38_PERF_COPY 15/15' perf-copy.log
       - name: Export independently signed test APK
         shell: bash
         run: |
@@ -190,6 +194,7 @@ jobs:
             build/private-lod.log
             build/order-world.log
             build/ultra.log
+            build/perf-copy.log
   release:
     needs: build
     if: github.repository == 'Khayom1/orom-game' && github.event.repository.private == false && github.ref == 'refs/heads/jarvis/code38-test-apk'
