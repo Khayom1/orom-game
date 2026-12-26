@@ -111,7 +111,15 @@ func _process(_dt:float)->void:
    var d:=_outside_distance(row,focus)
    if d<distance:distance=d;nearest=row
   if not nearest.is_empty():
-   if ResourceLoader.load_threaded_request(nearest.scene,"PackedScene",false)==OK:pending=nearest
+   # The DummyRenderer has no thread-safe mesh storage. Match the other site
+   # streamers' serial QA path; normal Android still uses background loading.
+   if DisplayServer.get_name()=="headless":
+    var id:=int(nearest.address)
+    requested.erase(id)
+    var packed:=ResourceLoader.load(String(nearest.scene),"PackedScene") as PackedScene
+    if packed==null:errors[id]="missing scene"
+    elif not active.has(id) and _outside_distance(nearest,focus)<=NEAR_M:_install(nearest,packed)
+   elif ResourceLoader.load_threaded_request(nearest.scene,"PackedScene",false)==OK:pending=nearest
    else:errors[int(nearest.address)]="request";requested.erase(int(nearest.address))
  set_process(not requested.is_empty() or not pending.is_empty())
 func _install(row:Dictionary,scene:PackedScene)->void:

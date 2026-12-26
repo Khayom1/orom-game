@@ -62,7 +62,9 @@ static func restore(fleet:Node3D,row:Dictionary,seat:int)->RigidBody3D:
 		return null
 	if seat>=0:
 		fleet._board(car,seat)
-		if not fleet.aboard or fleet.current!=car:return null
+		if not fleet.aboard or fleet.current!=car:
+			if created and fleet.has_method("discard_unpublished_order"):fleet.discard_unpublished_order(car)
+			return null
 		# No vehicle movement or input while the covered viewport is still
 		# compiling shaders. Continue executes the saved gear on release.
 		car.freeze=true

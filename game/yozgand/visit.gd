@@ -16,6 +16,7 @@ const SoloFleetCheckpoint:=preload("res://game/yozgand/district_solo_fleet_check
 const SoloWarmup:=preload("res://game/yozgand/solo_spawn_preparation.gd")
 var _solo_pending_cars:Array[Dictionary]=[]
 var _solo_occupied_restore:Dictionary={}
+var solo_resume_recovered:=false
 var _solo_resume_motion:=Vector3.ZERO
 var _solo_resume_crouch:=false
 var _solo_next_car_restore_ms:=0
@@ -565,12 +566,17 @@ func capture_solo_checkpoint(district:StringName)->Dictionary:
 		"sitting":visitor.sitting,"first_person":visitor.first_person,"crouching":visitor.crouch_active() and not visitor.manual_drop_active,"clock":seconds,
 		"cars":SoloFleetCheckpoint.capture(fleet,_solo_pending_cars),"occupied":identity,"seat":seat})
 
-func restore_solo_checkpoint(raw:Dictionary)->bool:
-	if not primary or not lan_role.is_empty() or not _spawn_input_locked or not active():return false
-	var save:=SoloCheckpoint.validate(raw)
-	if save.is_empty():return false
-	var foot:=SoloCheckpoint.vector(save.foot)
-	if not Resume.position_ok(world,foot):return false
+func _nearby_resume_geography(at:Vector3)->Vector3:
+	for radius:float in [2.8,5.5,8.,12.,17.,24.]:
+		for d:Vector2i in Spawn.DIRS:
+			var offset:=Vector2(d).normalized()*radius
+			var p:=at+Vector3(offset.x,0.,offset.y)
+			if not Resume.position_ok(world,p):continue
+			p.y=float(world.visit_floor_at(p.x,p.z))+.10
+			if Resume.position_ok(world,p):return p
+	return Vector3.INF
+
+func _warm_solo_resume_focus(foot:Vector3)->bool:
 	# Keep the title completely opaque. Move only the local streaming focus;
 	# no input, captures, or provisional spawn may be published.
 	visitor.enabled=false
@@ -595,7 +601,31 @@ func restore_solo_checkpoint(raw:Dictionary)->bool:
 		var queues:=warm._queues(self)
 		if not warm.error.is_empty():return false
 		ready_ticks=ready_ticks+1 if int(queues.sites)==0 and int(queues.parking)==0 else 0
-	if ready_ticks<3 or not _resume_foot_clear(foot):return false
+	return ready_ticks>=3
+
+func restore_solo_checkpoint(raw:Dictionary)->bool:
+	if not primary or not lan_role.is_empty() or not _spawn_input_locked or not active():return false
+	var save:=SoloCheckpoint.validate(raw)
+	if save.is_empty():return false
+	var initial:Vector3=visitor.last_safe_position
+	var foot:=SoloCheckpoint.vector(save.foot)
+	if not Resume.position_ok(world,foot):
+		solo_resume_recovered=true
+		foot=_nearby_resume_geography(foot)
+		if not foot.is_finite():foot=initial
+	if not Resume.position_ok(world,foot):return false
+	if not await _warm_solo_resume_focus(foot):return false
+	if not _resume_foot_clear(foot):
+		solo_resume_recovered=true
+		var probe:=Spawn.new()
+		probe.setup(world,[visitor.get_rid()])
+		var nearby:=probe.recovery_floor(foot,foot,visitor.water_surface_at)
+		if nearby.is_finite() and _resume_foot_clear(nearby):
+			foot=nearby
+		else:foot=initial
+		if not Resume.position_ok(world,foot):return false
+		if not await _warm_solo_resume_focus(foot):return false
+		if not _resume_foot_clear(foot):return false
 	var life:Node=world.get_node_or_null("DistrictMarketLife")
 	if is_instance_valid(life):life.clock.elapsed=float(save.clock)
 	visitor.reset_motion()
@@ -608,14 +638,21 @@ func restore_solo_checkpoint(raw:Dictionary)->bool:
 	_solo_pending_cars.assign(save.cars)
 	_solo_car_restore_cursor=0
 	if not String(save.occupied).is_empty():
-		for row:Dictionary in save.cars:
-			if row.id!=save.occupied:continue
-			if not is_instance_valid(SoloFleetCheckpoint.restore(fleet,row,int(save.seat))):return false
-			_solo_occupied_restore=row
-			_solo_pending_cars.erase(row)
-			return true
-		return false
+		if not solo_resume_recovered:
+			for row:Dictionary in save.cars:
+				if row.id!=save.occupied:continue
+				if is_instance_valid(SoloFleetCheckpoint.restore(fleet,row,int(save.seat))):
+					_solo_occupied_restore=row
+					_solo_pending_cars.erase(row)
+					return true
+				break
+		# Keep the original owned car as a deferred row; resume on safe foot.
+		solo_resume_recovered=true
 	visitor.enabled=true
+	if solo_resume_recovered:
+		_solo_resume_motion=Vector3.ZERO
+		_solo_resume_crouch=false
+		return true
 	if bool(save.sitting):
 		visitor.sitting=true
 		visitor.seated_facing=visitor.yaw

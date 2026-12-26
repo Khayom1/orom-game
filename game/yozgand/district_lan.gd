@@ -80,6 +80,11 @@ var remote_visual:Node3D
 var remote_ear_phone:Node3D
 var _remote_ear_mix:=0.0
 var _public_handset_reader:Callable
+var _public_torch_reader:Callable
+const PUBLIC_TORCH:=256
+var _torch_host:=false
+var _torch_probe_ms:=-1000
+var _torch_probe_count:=0
 var received_snapshots := 0
 var voice:Node
 var call_state := "idle"
@@ -303,7 +308,7 @@ func leave() -> void:
 	local_slot=-1;_group_epoch=0;_next_roster_repair=0;_roster_repairs=0
 	_guest_condition.clear();_resume_condition.clear()
 	_guest_endpoint="";_departing=false;_departure_max=0
-	_handset_answer_gate=Callable();_public_handset_reader=Callable()
+	_handset_answer_gate=Callable();_public_handset_reader=Callable();_public_torch_reader=Callable()
 	role=""; phase="idle"; _bound_address=""
 	_mounted=false
 	_world=null; _actor=null; _fleet=null
@@ -328,6 +333,7 @@ func _drop_peer() -> void:
 	_checkpoint_seq=-1;_checkpoint_ms=-1;_condition_rx_at=-1;_condition_tx_due=0
 	_rx_time=-1; _rx_seq=-1; _tx_seq=0; _tx_time=0.0; received_snapshots=0
 	_seat_wire_host=false;_seat_probe_due=0;_seat_probe_count=0
+	_torch_host=false;_torch_probe_ms=-1000;_torch_probe_count=0
 	_lamp_wire_host=false;_lamp_probe_due=0;_lamp_probe_count=0;_last_car_flags=-1
 	_car_tx_ms=-1; _car_rx_ms=-1; _car_rx_seq=-1; _last_parked=false; received_car_snapshots=0
 	_goal=Vector3.ZERO; _speed=Vector3.ZERO; _facing=0.0; _flags=0
@@ -649,12 +655,15 @@ func _present_avatar(slot:int,row:Dictionary,alpha:float,delta:float,now:int)->v
 func set_public_handset_reader(reader:Callable)->void:
 	_public_handset_reader=reader
 
+func set_public_torch_reader(reader:Callable)->void:
+	_public_torch_reader=reader
+
 func _remote_phone_frame(slot:int)->void:
 	# All slots, including non-primary guests. Only a generic prop is replicated.
 	if not _avatars.has(slot):return
 	var row:Dictionary=_avatars[slot]
 	var now:=Time.get_ticks_msec()
-	var mode:int=(int(row.flags)>>5) if row.seq>=0 and now-int(row.ms)<1200 else PhonePose.PUBLIC_POCKET
+	var mode:int=((int(row.flags)>>5)&7) if row.seq>=0 else PhonePose.PUBLIC_POCKET
 	if mode==PhonePose.PUBLIC_SHUTTER and now-int(row.ms)>350:mode=PhonePose.PUBLIC_AIM
 	if mode==PhonePose.PUBLIC_POCKET and float(row.draw)<=0.:return
 	var vis:Node3D=row.visual
@@ -676,6 +685,10 @@ func _remote_phone_frame(slot:int)->void:
 		disc.material=material;cue.mesh=disc;cue.rotation.y=PI
 		cue.position=Vector3(-.008,.043,-.0049);cue.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		prop.add_child(cue);row.shutter=cue
+		var torch:=SpotLight3D.new();torch.name="PeerTorch";torch.visible=false
+		torch.position=Vector3(-.008,.043,-.007);torch.spot_range=12.;torch.spot_angle=31.
+		torch.light_energy=.9;torch.light_color=Color("e3efff");torch.shadow_enabled=false
+		prop.add_child(torch);row.torch=torch
 	var model:Node3D=row.handset
 	var facing:=vis.global_basis.orthonormalized()*Basis(Vector3.UP,-PI) if bool(row.get("attached",false)) else Basis(Vector3.UP,vis.global_rotation.y-PI)
 	var ease:=smoothstep(.35,1.,float(row.draw))
@@ -696,6 +709,7 @@ func _remote_phone_frame(slot:int)->void:
 		world.origin-=ear.basis.z*.077*sin(t*PI)
 	model.global_transform=world;model.visible=ease>.006
 	row.shutter.visible=mode==PhonePose.PUBLIC_SHUTTER and model.visible
+	row.torch.visible=now-int(row.ms)<2500 and (int(row.flags)&PUBLIC_TORCH)!=0 and mode in [PhonePose.PUBLIC_HAND,PhonePose.PUBLIC_AIM,PhonePose.PUBLIC_SHUTTER] and model.visible
 	var grip:=world*PhoneModel.player_grip_frame(true)
 	vis.set_phone_ear_blend(float(row.ear))
 	vis.set_phone_pose(grip*PhoneModel.GRIP_OFFSET,smoothstep(0.,.40,float(row.draw)),grip.basis,true)
@@ -721,7 +735,9 @@ func _send_state() -> void:
 		facing=float(_actor.get("yaw"))
 	var passenger:bool=in_car and is_instance_valid(_fleet) and _fleet.is_friend_passenger()
 	var flags:=int(sitting or in_car) | (int(water)<<1) | (int(_actor.is_on_floor() or in_car)<<2) | (int(in_car)<<3) | (int(passenger)<<4)
-	if _public_handset_reader.is_valid():flags|=clampi(int(_public_handset_reader.call()),0,PhonePose.PUBLIC_SHUTTER)<<5
+	var handset:=clampi(int(_public_handset_reader.call()),0,PhonePose.PUBLIC_SHUTTER) if _public_handset_reader.is_valid() else 0
+	flags|=handset<<5
+	if handset in [PhonePose.PUBLIC_HAND,PhonePose.PUBLIC_AIM,PhonePose.PUBLIC_SHUTTER] and _public_torch_reader.is_valid() and bool(_public_torch_reader.call()):flags|=PUBLIC_TORCH
 	_tx_seq+=1
 	var seat_code:=-1
 	if in_car and is_instance_valid(_fleet) and "seat_index" in _fleet and int(_fleet.seat_index) in [0,1,2,3]:
@@ -729,6 +745,11 @@ func _send_state() -> void:
 		if owner>=0 and owner<=2:seat_code=owner*4+int(_fleet.seat_index)
 	if role=="host":_relay_pose(0,_tx_seq,p,facing,v,flags,seat_code)
 	else:
+		if not _torch_host:
+			flags &= ~PUBLIC_TORCH
+			var now:=Time.get_ticks_msec()
+			if _torch_probe_count<8 and now-_torch_probe_ms>=1000:
+				_torch_probe_count+=1;_torch_probe_ms=now;_seat_wire_packet(1,5)
 		if _seat_wire_host:_guest_pose.rpc_id(1,_tx_seq,p,facing,v,flags,seat_code)
 		else:
 			_guest_pose.rpc_id(1,_tx_seq,p,facing,v,flags)
@@ -742,7 +763,7 @@ func _send_state() -> void:
 func _guest_pose(seq:int,p:Vector3,yaw:float,v:Vector3,flags:int,seat_code:int=-1)->void:
 	var id:=_api.get_remote_sender_id()
 	var slot:=_active_source(id)
-	if slot<1 or not _pose_valid(p,yaw,v,flags):return
+	if slot<1 or not _pose_valid(p,yaw,v,flags,bool(_links[id].get("torch_wire",false))):return
 	var link:Dictionary=_links[id]
 	var now:=Time.get_ticks_msec()
 	if seq<=int(link.pose_seq) or seq<=0 or (link.pose_ms>=0 and now-link.pose_ms<20):return
@@ -762,16 +783,20 @@ func _relay_pose(slot:int,seq:int,p:Vector3,yaw:float,v:Vector3,flags:int,seat_c
 	for id:int in _links:
 		var row:Dictionary=_links[id]
 		if row.state!="live" or row.slot==slot:continue
-		if row.get("seat_wire",false):_host_pose.rpc_id(id,slot,int(_groups[slot]),seq,p,yaw,v,flags,seat_code)
-		else:_host_pose.rpc_id(id,slot,int(_groups[slot]),seq,p,yaw,v,flags)
+		var wire_flags:=flags if bool(row.get("torch_wire",false)) else flags & ~PUBLIC_TORCH
+		if row.get("seat_wire",false):_host_pose.rpc_id(id,slot,int(_groups[slot]),seq,p,yaw,v,wire_flags,seat_code)
+		else:_host_pose.rpc_id(id,slot,int(_groups[slot]),seq,p,yaw,v,wire_flags)
 
 @rpc("authority","call_remote","unreliable_ordered",1)
 func _host_pose(slot:int,epoch:int,seq:int,p:Vector3,yaw:float,v:Vector3,flags:int,seat_code:int=-1)->void:
-	if role!="guest" or int(_groups.get(slot,0))!=epoch or not _pose_valid(p,yaw,v,flags) or seat_code < -1 or seat_code>11:return
+	if role!="guest" or int(_groups.get(slot,0))!=epoch or not _pose_valid(p,yaw,v,flags,_torch_host) or seat_code < -1 or seat_code>11:return
 	_until=Time.get_ticks_msec()+IDLE_MS
 	_accept_pose_slot(slot,seq,p,yaw,v,flags,seat_code)
 
-func _pose_valid(p:Vector3,yaw:float,v:Vector3,flags:int)->bool:
+func _pose_valid(p:Vector3,yaw:float,v:Vector3,flags:int,torch_wire:=false)->bool:
+	if (flags&PUBLIC_TORCH)!=0:
+		if not torch_wire or ((flags>>5)&7) not in [PhonePose.PUBLIC_HAND,PhonePose.PUBLIC_AIM,PhonePose.PUBLIC_SHUTTER]:return false
+		flags &= ~PUBLIC_TORCH
 	if not p.is_finite() or not v.is_finite() or not is_finite(yaw) or not is_instance_valid(_world):return false
 	if absf(p.x)>20000.0 or absf(p.z)>20000.0 or absf(p.y)>4000.0 or v.length_squared()>22500.0 or flags<0 or (flags>>5)>PhonePose.PUBLIC_SHUTTER or ((flags&16)!=0 and (flags&8)==0):return false
 	return not _world.has_method("valid_visit_position") or _world.valid_visit_position(p)
@@ -978,6 +1003,14 @@ func _seat_capability(id:int,data:PackedByteArray)->void:
 	elif role=="guest" and id==1 and data[4]==4 and _lamp_probe_count>0 and _has_host_link():
 		_lamp_wire_host=true
 		_car_tx_ms=-1
+
+	elif role=="host" and data[4]==5 and _active_source(id)>0:
+		var row:Dictionary=_links[id]
+		var now:=Time.get_ticks_msec()
+		if now-int(row.get("torch_offer_at",-1000))<500:return
+		row.torch_wire=true;row.torch_offer_at=now;_seat_wire_packet(id,6)
+	elif role=="guest" and id==1 and data[4]==6 and _torch_probe_count>0 and _has_host_link():
+		_torch_host=true
 
 func _orientation_valid(q:Variant)->bool:
 	return q==null or (q is Quaternion and q.is_finite() and absf(q.length_squared()-1.)<=.015)

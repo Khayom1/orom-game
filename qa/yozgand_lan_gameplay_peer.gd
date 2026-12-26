@@ -72,7 +72,7 @@ func scenario()->void:
 	var actor:CharacterBody3D=s.visitor
 	var rem:Node3D=game.lan.remote_actor
 	var remote_visual:Node3D=game.lan.remote_visual
-	verify(not game.menu.visible and rem.visible and actor.avatar!=remote_visual and actor.avatar.model_index==0 and remote_visual.model_index==0,"both independent players visibly use the original player rig")
+	verify(await wait(func():return not game.menu.visible and rem.visible and actor.avatar!=remote_visual and actor.avatar.model_index==0 and remote_visual.model_index==0,8.),"both independent players visibly use the original player rig")
 	verify(actor.global_position.distance_to(rem.global_position)>1.35,"different spawn positions")
 	var local_begin:=actor.global_position
 	var remote_begin:=rem.global_position
@@ -112,18 +112,26 @@ func scenario()->void:
 			return is_instance_valid(left) and is_instance_valid(right) and left.visible and right.visible,10.),"peer driver turns on actual forward beam")
 		mark(role+"-lamps-on",true)
 		await wait(func()->bool:return has_mark(friend+"-lamps-on"),10.)
-		s.visit_controls._activate(&"lights") # Low to high remains ON on legacy wire.
+		s.visit_controls._activate(&"lights")
+		verify(await wait(func()->bool:return int(other_car.get_meta(&"beam_mode",0))==2,10.),"peer high beam mode synchronized")
+		mark(role+"-high",true)
+		await wait(func()->bool:return has_mark(friend+"-high"),10.)
 		s.visit_controls._activate(&"lights")
 		verify(await wait(func()->bool:
 			var left:=other_car.get_node_or_null("DistrictBeamLeft") as SpotLight3D
 			var right:=other_car.get_node_or_null("DistrictBeamRight") as SpotLight3D
 			return is_instance_valid(left) and is_instance_valid(right) and not left.visible and not right.visible,10.),"peer driver turns off forward beam")
+		if not car.ignition_requested:s.visit_controls._activate(&"engine_power")
+		s.visit_controls._activate(&"reverse")
+		s.visit_controls._activate(&"range_d")
+		verify(car.ignition_requested and car.driver_range==1,"actual engine and D selected")
 		var before_car:=car.global_position
 		var before_remote:=other_car.global_position
 		s.visit_controls.keyboard_keys[KEY_W]=true
 		await sleep_real(1.65)
 		s.visit_controls.keyboard_keys.erase(KEY_W)
 		s.visit_controls.keyboard_keys[KEY_SPACE]=true
+		verify(await wait(func():return bool(other_car.get_meta(&"service_stops_lit",false)),8.),"peer brake lamps illuminate while braking")
 		await sleep_real(1.10)
 		var after_car:=car.global_position
 		mark(role+"-car.json",{"at":[after_car.x,after_car.y,after_car.z]})

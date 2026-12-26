@@ -28,6 +28,8 @@ func scenario()->void:
 		s._action(&"phone");var ph:Node3D=s.handset.phone
 		verify(is_instance_valid(ph) and ph.is_open,"local handset drawn")
 		mark("hand",true);if not await wait(func():return observers_done("hand"),20.):verify(false,"hand acknowledged");return
+		ph.toggle_flashlight()
+		mark("torch",true);if not await wait(func():return observers_done("torch"),20.):verify(false,"torch acknowledged");return
 		ph.set_call_to_ear(true)
 		mark("ear",true);if not await wait(func():return observers_done("ear"),20.):verify(false,"ear acknowledged");return
 		ph.set_call_to_ear(false);ph.open_app("camera")
@@ -40,10 +42,11 @@ func scenario()->void:
 		var row:Dictionary=game.lan._avatars[2]
 		await observe("hand",func():return has_mark("hand"),func():return is_instance_valid(row.handset) and row.handset.visible and row.draw>.98 and row.ear<.02)
 		verify(row.handset.find_children("*","Viewport",true,false).is_empty() and row.handset.find_children("*","Camera3D",true,false).is_empty() and row.handset.get_node("Screen").material_override.albedo_texture==null,"no remote private screen, image or camera")
-		await observe("ear",func():return has_mark("ear"),func():return row.ear>=.99 and row.handset.to_global(Vector3(0,.0776,.0041)).distance_to(row.visual.phone_head_frame()*Vector3(.094,-.029,-.115))<.025)
+		await observe("torch",func():return has_mark("torch"),func():return is_instance_valid(row.get("torch")) and row.torch.is_visible_in_tree() and not row.torch.shadow_enabled)
+		await observe("ear",func():return has_mark("ear"),func():return not row.torch.visible and row.ear>=.99 and row.handset.to_global(Vector3(0,.0776,.0041)).distance_to(row.visual.phone_head_frame()*Vector3(.094,-.029,-.115))<.025)
 		await observe("aim",func():return has_mark("aim"),func():return row.ear<.03 and row.aim>.96 and row.handset.visible)
 		await observe("shutter",func():return has_mark("shutter"),func():return is_instance_valid(row.shutter) and row.shutter.visible and row.handset.visible)
-		await observe("pocket",func():return has_mark("pocket"),func():return not row.handset.visible and not row.shutter.visible)
+		await observe("pocket",func():return has_mark("pocket"),func():return not row.handset.visible and not row.shutter.visible and not row.torch.visible)
 	mark(role+"done",true)
 	verify(await wait(func():return has_mark("hostdone") and has_mark("guest1done") and has_mark("guest2done"),10.),"three peers finished")
 	await sleep_real(.30)

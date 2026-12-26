@@ -449,7 +449,7 @@ func _place_row(i:int,slot:Dictionary,row:Dictionary,report_failure:bool,restori
 	var seat_origin:Vector3=centre.position
 	q.transform=Transform3D(basis,seat_origin+basis.y*(dims.y*.5+.14))
 	q.collision_mask=WORLD_MASK
-	q.exclude=[] if restoring else [actor.get_rid()]
+	q.exclude=[] if restoring and actor.enabled else [actor.get_rid()]
 	if not get_world_3d().direct_space_state.intersect_shape(q,1).is_empty():
 		if report_failure:failures.append(row.instance_id+": blocked parking stall")
 		return false
