@@ -37,6 +37,8 @@ const MAX_DWELL:=22.0
 const LOADED_HEADWAY:=32.0
 const RANK_CLEAR_M:=8.5
 const MAX_WAIT_DOOR:=6.0
+const ADJACENT_BAY_WAIT:=12.0
+const ADJACENT_BAY_HOLD:=16.0
 const SHIFT_START:=340.
 const SHIFT_END:=1150.
 const OFF_DUTY_CLEARANCE:=250.
@@ -99,6 +101,7 @@ func _update(dt:float,now:float,eye:Vector3,scan:bool)->void:
 	if scan and not service_window(now) and _try_close_shift(eye):return
 	if scan:_demand(now);_exchange(now)
 	_walks(dt,now,eye,scan)
+	if scan:_offer_adjacent_home_bay(now)
 	for u:Dictionary in units:_run(u,dt,now,eye,scan)
 # Park the service logically only after its last customer reaches the
 # destination and all bodies are outside the player's streaming envelope.
@@ -398,6 +401,41 @@ func _walks(dt:float,now:float,eye:Vector3,scan:bool)->void:
 				var until:=int({"p019_n03":730,"p016_n05":730,"p016_n02":790,"bog_rustam":857,"p019_n01":920}.get(r.id,0))
 				e.due=maxf(now+42.,floorf(now/1440.)*1440.+until);e.state="visit"
 		elif e.state=="to_rank":r.step(dt,eye)
+# The village rank is one kerb with two neighbouring bays. A real resident
+# already waiting at an empty bay must not ignore a usable taxi eight metres
+# away. Only transfer on the same mapped roadside, as a collision-aware walk;
+# never teleport, invent a rider, or change the actual destination.
+func _offer_adjacent_home_bay(now:float)->void:
+	for e:Dictionary in offboard:
+		if e.state!="to_rank" or not e.home or e.r.at_door or not e.r.arrived:continue
+		var r:RefCounted=e.r
+		var own:=_occupant(true,e.bay)
+		if not own.is_empty() and own.car and _free_slot(own,r)>=0:
+			e.erase("rank_wait_since");continue
+		if not is_instance_valid(r.body):continue
+		if not e.has("rank_wait_since"):e.rank_wait_since=now
+		if now-float(e.rank_wait_since)<ADJACENT_BAY_WAIT:continue
+		var other:=1-int(e.bay)
+		var available:=_occupant(true,other)
+		if available.is_empty() or not available.car or _free_slot(available,r)<0:continue
+		var place:=_free_queue_place(true,other)
+		if place<0:continue
+		var foot:Vector3=r.body.global_position
+		var queue:=_curb(available,true,place)
+		# Both Yozgand taxi bays lie along the same straight outer kerb.
+		# A short bound prevents future map changes from authorising a
+		# new crossing instead of this neighbouring-bay transfer.
+		if foot.slide(Vector3.UP).distance_to(queue.slide(Vector3.UP))>13.0:continue
+		r.start(PackedVector3Array([foot,queue]));r.slot=place
+		r.body.follow_once(PackedVector3Array([queue]))
+		e.bay=other;e.transfer_until=now+ADJACENT_BAY_HOLD
+		e.erase("rank_wait_since")
+func _waiting_for_adjacent_transfer(u:Dictionary,now:float)->bool:
+	if u.phase!="stand":return false
+	for e:Dictionary in offboard:
+		if e.state=="to_rank" and e.home and e.bay==u.bay and now<float(e.get("transfer_until",0.)) and _free_slot(u,e.r)>=0:
+			return true
+	return false
 func _occupant(home:bool,bay:int)->Dictionary:
 	var ph:="stand" if home else "panj_stand"
 	for u in units:
@@ -467,6 +505,7 @@ func _departure_ready(u:Dictionary,now:float,needed:bool)->bool:
 	if dwell<MIN_DWELL or now<u.board_at:return false
 	if u.car and bool(u.car.body.get_meta("player_taxi_boarding",false)):return false
 	if not u.car and d.player.global_position.distance_to(u.track.point(u.s))<180.:return false
+	if _waiting_for_adjacent_transfer(u,now):return false
 	if dwell<MAX_DWELL and _waiting_for_door(u,now):return false
 	# Empty reposition is essential to release a bay when its incoming
 	# counterpart is physically near. A loaded/player cab also has a
