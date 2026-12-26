@@ -1,6 +1,7 @@
 extends Control
 ## Offline district title screen. Only the owner creates peers or loads the world.
 signal solo_requested
+signal continue_requested
 signal friends_requested
 signal code_host_requested
 signal code_join_requested(code:String)
@@ -33,16 +34,18 @@ const GOLD := Color("#efc67c")
 const TEAL := Color("#202722")
 const DARK := Color("#101513")
 const ICONS := {
- "SoloButton":"res://assets/ui/menu_play.svg", "FriendButton":"res://assets/ui/menu_friends.svg", "SettingsButton":"res://assets/ui/menu_settings.svg",
+ "SoloButton":"res://assets/ui/menu_play.svg", "ContinueButton":"res://assets/ui/menu_play.svg", "ConfirmNewGame":"res://assets/ui/menu_play.svg", "FriendButton":"res://assets/ui/menu_friends.svg", "SettingsButton":"res://assets/ui/menu_settings.svg",
  "MenuBack":"res://assets/ui/menu_back.svg", "SpawnPanj":"res://assets/ui/menu_pin.svg", "SpawnYozgand":"res://assets/ui/menu_pin.svg",
  "LobbyStartButton":"res://assets/ui/menu_play.svg", "CodeFriendButton":"res://assets/ui/menu_friends.svg"
 }
 const CONFIG := "user://district-start.cfg"
+const Showcase = preload("res://game/yozgand/menu_showcase.gd")
 const RoomProtocol=preload("res://game/yozgand/district_room_protocol.gd")
 
 var page := "home"
 # Each new installation starts at Panj; changing this selects a new Solo start, not a teleport.
 var solo_start := &"panj"
+var _continue_available := false
 var last_perf_sample := ""
 var mobile_startup_profile := false
 var recovering_startup := false
@@ -53,6 +56,8 @@ var _body: VBoxContainer
 var _brand: Label
 var _hero_title: Label
 var _compact_brand: Label
+var _showcase: Control
+var _menu_wide := false
 var _menu_music: AudioStreamPlayer
 var _music_fade: Tween
 var _music_focused := true
@@ -102,6 +107,9 @@ func _ready() -> void:
 	# A cancelled/killed cold start does not imply unsupported graphics.
 	# Keep the saved profile; the existing Settings screen remains available.
 	_build_art()
+	_showcase = Showcase.new()
+	_showcase.name = "NativeMenuShowcase"
+	add_child(_showcase)
 	_hero = VBoxContainer.new()
 	_hero.name = "VeylroadBrand"
 	_hero.mouse_filter = MOUSE_FILTER_IGNORE
@@ -162,12 +170,15 @@ func _notification(what: int) -> void:
 	if what in [NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_APPLICATION_FOCUS_OUT]:
 		_music_focused = false
 		_sync_menu_audio()
+		_sync_showcase()
 		if _volume_dirty: _save()
 	elif what in [NOTIFICATION_APPLICATION_RESUMED, NOTIFICATION_APPLICATION_FOCUS_IN]:
 		_music_focused = true
 		_sync_menu_audio()
+		_sync_showcase()
 	elif what == NOTIFICATION_VISIBILITY_CHANGED:
 		_sync_menu_audio()
+		_sync_showcase()
 	if what == NOTIFICATION_RESIZED and is_instance_valid(_card):
 		_fit()
 
@@ -278,6 +289,11 @@ func _sync_menu_audio() -> void:
 		_music_fade = create_tween()
 		_music_fade.tween_property(_menu_music,"volume_db",-12.0,0.48).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 
+func _sync_showcase() -> void:
+	if not is_instance_valid(_showcase): return
+	var release := page == "loading" or not is_visible_in_tree()
+	_showcase.set_active(_menu_wide and page=="home" and is_visible_in_tree() and _music_focused,release)
+
 func _fit() -> void:
 	var edge := clampf(size.x * 0.035, 16.0, 54.0)
 	var v_edge := clampf(size.y * 0.038, 13.0, 28.0)
@@ -290,7 +306,13 @@ func _fit() -> void:
 			edge = maxf(edge, size.x * maxf(safe_px.position.x, screen_px.x - safe_px.end.x) / float(screen_px.x) + 8.0)
 			v_edge = maxf(v_edge, size.y * maxf(safe_px.position.y, screen_px.y - safe_px.end.y) / float(screen_px.y) + 8.0)
 	var wide := size.x >= 880.0 and size.x / maxf(size.y, 1.0) >= 1.28
-	var show_brand := wide and page == "home" and size.y >= 510.0
+	_menu_wide = wide and size.y >= 510.0
+	if is_instance_valid(_showcase):
+		var width := minf(540.0, size.x*0.385)
+		var height := width*0.585+25.0
+		_showcase.size = Vector2(width,height)
+		_showcase.position = Vector2(size.x-edge-width,size.y-v_edge-height-25.0)
+	var show_brand := _menu_wide and page == "home"
 	_hero.visible = show_brand
 	if is_instance_valid(_slide_caption): _slide_caption.visible = wide
 	if is_instance_valid(_compact_brand): _compact_brand.visible = not show_brand
@@ -304,6 +326,8 @@ func _fit() -> void:
 		"code", "code_lobby": page_height = 590.0
 		"lobby": page_height = 540.0
 		"loading": page_height = 250.0
+		"new_game": page_height = 382.0
+		"confirm_new": page_height = 340.0
 	var frame_h := minf(page_height, maxf(100.0, size.y - 2.0 * v_edge))
 	if show_brand:
 		var title_px := clampi(roundi(minf(82.0, frame_w * 0.175)), 45, 82)
@@ -315,6 +339,7 @@ func _fit() -> void:
 	else:
 		_card.position = Vector2(left, maxf(v_edge, (size.y - frame_h) * 0.5))
 	_card.size = Vector2(frame_w, frame_h)
+	_sync_showcase()
 	queue_redraw()
 
 func _draw() -> void:
@@ -412,15 +437,36 @@ func _begin(next: String, title: String) -> void:
 	_fit()
 	show()
 	_sync_menu_audio()
+	_sync_showcase()
 
 func _feedback() -> void:
 	_status = _label(_body, "", 17, SOFT)
 	_status.name = "MenuStatus"
 	_status.hide()
 
+func set_continue_available(available: bool) -> void:
+	# The production owner validates actual Solo save bytes before enabling
+	# this. A LAN receipt or archived coastal save is never a Continue.
+	if _continue_available == available: return
+	_continue_available = available
+	if page == "home" and is_instance_valid(_body): show_home()
+
 func show_home() -> void:
 	_begin("home", "Оғози бозӣ")
-	_label(_body,"Ҷойи оғоз",17,SOFT)
+	if _continue_available:
+		_button("ContinueButton","Идома",func(): continue_requested.emit(),true)
+		_button("NewGameButton","Аз нав оғоз",show_new_game)
+	else:
+		# On a fresh installation both explicit destinations are immediately
+		# available; the single start action retains the player's chosen place.
+		_label(_body,"Ҷойи оғоз",17,SOFT)
+		_spawn_choices()
+		_button("SoloButton","Аз нав оғоз",_request_new_game,true)
+	_button("FriendButton", "Бо дӯст", _friend_pressed)
+	_button("SettingsButton", "Танзимот", _show_settings)
+	_feedback()
+
+func _spawn_choices() -> void:
 	var row:=HBoxContainer.new()
 	row.add_theme_constant_override("separation",8)
 	_body.add_child(row)
@@ -439,10 +485,22 @@ func show_home() -> void:
 		b.add_theme_color_override("icon_hover_pressed_color",Color("#182b23"))
 		b.set_pressed_no_signal(choice==solo_start)
 		b.toggled.connect(func(on:bool):if on:solo_start=choice)
-	_button("SoloButton", "Танҳо бозӣ кардан", func(): solo_requested.emit(), true)
-	_button("FriendButton", "Бо дӯст бозӣ кардан", _friend_pressed)
-	_button("SettingsButton", "Танзимот", _show_settings)
-	_feedback()
+
+func show_new_game() -> void:
+	_begin("new_game","Ҷойи оғоз")
+	_spawn_choices()
+	_button("SoloButton","Аз нав оғоз",_request_new_game,true)
+	_button("MenuBack","Бозгашт",_back)
+
+func _request_new_game() -> void:
+	if _continue_available:
+		_begin("confirm_new","Бозии нав оғоз шавад?")
+		_label(_body,"Ҷойи интихобшуда: "+("Панҷ" if solo_start==&"panj" else "Ёзғанд"),19,INK)
+		_label(_body,"Нусхаи бозии пешина нигоҳ дошта мешавад.",17,SOFT)
+		_button("ConfirmNewGame","Оғози навро тасдиқ кун",func():solo_requested.emit(),true)
+		_button("MenuBack","Бекор кардан",_back)
+	else:
+		solo_requested.emit()
 
 func show_loading() -> void:
 	_begin("loading", "Бозӣ кушода мешавад")
@@ -725,6 +783,12 @@ func _save() -> void:
 	if saved.save(CONFIG)==OK:_volume_dirty=false
 
 func _back() -> void:
+	if page == "confirm_new":
+		show_new_game()
+		return
+	if page == "new_game":
+		show_home()
+		return
 	if page == "settings":
 		_save()
 		show_home()

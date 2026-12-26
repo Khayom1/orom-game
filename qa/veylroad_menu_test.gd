@@ -6,6 +6,7 @@ var screen: Control
 var passed := 0
 var failed: Array[String] = []
 var requested := 0
+var continued := 0
 
 func _initialize() -> void:
 	call_deferred("run")
@@ -47,11 +48,19 @@ func run() -> void:
 	root.size = Vector2i(1560,720)
 	screen = Menu.new()
 	screen.solo_requested.connect(func(): requested += 1)
+	screen.continue_requested.connect(func(): continued += 1)
 	root.add_child(screen)
 	await frames()
 	check((screen.find_child("VisibleGameTitle", true, false) as Label).text == "VEYLROAD", "native display title")
 	check(str(ProjectSettings.get_setting("application/config/name")) == "ОРОМ", "legacy save/application identity unchanged")
 	check(screen.solo_start == &"panj", "Panj default")
+	if DisplayServer.get_name() != "headless" and ResourceLoader.exists(screen._showcase.CAR_PATH,"PackedScene"):
+		var deadline := Time.get_ticks_msec()+18000
+		while not screen._showcase.has_live_model() and Time.get_ticks_msec() < deadline: await process_frame
+		check(screen._showcase.has_live_model(),"native authored 3D preview loaded in home")
+		if screen._showcase.has_live_model():
+			await RenderingServer.frame_post_draw
+			await RenderingServer.frame_post_draw
 	await capture("01-home")
 	await tap("SpawnYozgand")
 	check(screen.solo_start == &"yozgand", "Yozgand chosen by touch")
@@ -102,5 +111,27 @@ func run() -> void:
 	check((screen.find_child("CompactGameTitle", true, false) as Label).is_visible_in_tree(),"compact title")
 	await tap("FriendButton")
 	check(screen.page=="friends","narrow phone navigation")
+	screen.show_home()
+	root.size = Vector2i(1560,720)
+	await frames()
+	screen.set_continue_available(true)
+	await frames()
+	check(screen.find_child("ContinueButton",true,false)!=null and screen.find_child("SpawnPanj",true,false)==null,"valid save home has Continue and no inline start destination")
+	await tap("ContinueButton")
+	check(continued==1 and requested==1,"Continue signal separate from New")
+	await tap("NewGameButton")
+	check(screen.page=="new_game","New opens explicit destinations")
+	await tap("SpawnYozgand")
+	await tap("SoloButton")
+	check(screen.page=="confirm_new" and requested==1,"new game confirmation before any owner signal")
+	await tap("MenuBack")
+	check(screen.page=="new_game" and requested==1,"cancel preserves old save contract")
+	await tap("SoloButton")
+	await tap("ConfirmNewGame")
+	check(requested==2 and screen.solo_start==&"yozgand","confirmed New gets selected new destination")
+	screen.set_continue_available(false)
+	screen.show_home()
+	check(screen.find_child("ContinueButton",true,false)==null,"invalid save hides Continue")
+
 	print("VEYLROAD native UI: %d passed; %d failed. Native gameplay slides loaded: %d." % [passed, failed.size(), n])
 	quit(0 if failed.is_empty() else 1)
