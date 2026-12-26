@@ -19,6 +19,7 @@ import numpy as np
 
 from fetch_character import load_glb, read_accessor
 
+SOURCE16_PLAYER = Path(__file__).resolve().parents[1] / "qa/fixtures/source16/player.glb"
 PLAYER_SHA256 = "9164a3a41b60a4abbf3f8777f07b953f721d250a26ff1de95cba00f5b4b8cb76"
 ARMS_SHA256 = "7027587b9eb0dbf989b21aab5ae101ce45455adafd2341ac07d62af33ff721b8"
 BASE_COMMIT = "1cefb799ad4b6519b02ead0aded31d546c5cdf31"
@@ -278,7 +279,7 @@ def compare_original_ci(path, measured):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--asset", type=Path, default=Path(__file__).resolve().parents[1]/"assets/characters/player.glb")
+    parser.add_argument("--asset", type=Path, default=SOURCE16_PLAYER)
     parser.add_argument("--output", type=Path)
     parser.add_argument("--ci-report", type=Path, help="Optional untouched original phone-close-after.json")
     args = parser.parse_args()

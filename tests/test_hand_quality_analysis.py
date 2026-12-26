@@ -39,7 +39,7 @@ class HandMathFixtures(unittest.TestCase):
 class OriginalHandSkinRegression(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.player = hq.HandAsset(ROOT/"assets/characters/player.glb")
+        cls.player = hq.HandAsset(hq.SOURCE16_PLAYER)
         cls.arms = hq.HandAsset(ROOT/"assets/characters/player_arms.glb", hq.ARMS_SHA256)
         cls.before = cls.player.phone_pose()
         cls.after = cls.player.phone_pose(minimal_thumb=True)
@@ -123,6 +123,24 @@ class OriginalHandSkinRegression(unittest.TestCase):
             change = matrix[:3, :3] @ np.linalg.inv(original)
             np.testing.assert_allclose(change.T @ change, np.eye(3), atol=1e-10)
             self.assertAlmostEqual(np.linalg.det(change), 1.0, places=10)
+
+    def test_current_player_preserves_source16_mesh_and_skin(self):
+        current, binary = hq.load_glb(ROOT/"assets/characters/player.glb")
+        original = self.player.doc
+        for key in ("nodes", "meshes", "skins", "materials"):
+            self.assertEqual(current[key], original[key])
+        # Compare all referenced streams, including morphs and inverse binds.
+        streams = {skin["inverseBindMatrices"] for skin in original["skins"]}
+        for mesh in original["meshes"]:
+            for primitive in mesh["primitives"]:
+                streams.add(primitive["indices"])
+                streams.update(primitive["attributes"].values())
+                for target in primitive.get("targets", []):
+                    streams.update(target.values())
+        for index in sorted(streams):
+            with self.subTest(accessor=index):
+                np.testing.assert_array_equal(hq.read_accessor(current, binary, index),
+                                              hq.read_accessor(original, self.player.binary, index))
 
     def test_asset_and_original_license_are_unmodified(self):
         self.assertEqual(hashlib.sha256(self.player.path.read_bytes()).hexdigest(), hq.PLAYER_SHA256)
