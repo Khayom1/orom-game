@@ -5,7 +5,7 @@ import sys
 import unittest
 from zipfile import ZipFile
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / 'tools'))
+sys.path.append(str(ROOT / 'tools'))
 from check_apk import inspect_district_fleet
 
 

@@ -154,6 +154,9 @@ func run()->void:
 	if c.context_action!=&"district_vehicle_enter":print("EXIT_STOCK_GAP no exterior door");quit(2);return
 	await tap(c.action_centers()[&"context"])
 	if not fleet.is_driver() or fleet.current!=car:print("EXIT_STOCK_GAP did not board check");quit(2);return
+	await tap(c.action_centers()[&"reverse"])
+	await tap(c.action_centers()[&"range_d"])
+	if car.driver_range!=1:print("EXIT_STOCK_GAP Drive selection failed");quit(2);return
 	var initial:=car.global_position
 	var last:=initial
 	var peak_step:=0.;var supports:=0;var measure:=0

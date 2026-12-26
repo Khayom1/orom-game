@@ -66,7 +66,7 @@ func run()->void:
 	var hud:Control=s.visit_controls
 	if f==null or f.cars.is_empty():quit(2);return
 	var car:RigidBody3D=f.cars[0]
-	check(f.parking_ready and f.failures.is_empty() and f.cars.size()==4 and car.model_key=="opel_astra_g" and f.Roster.data.vehicles[0].paint=="gray","four parked cars; front fixture is the revised gray Astra")
+	check(f.parking_ready and f.failures.is_empty() and f.original_roster_intact() and car.model_key=="opel_astra_g" and f.Roster.data.vehicles[0].paint=="gray","original four parking slots intact, front fixture is the revised gray Astra")
 	var datum:Vector3=car.get_visual_datum_local_m()
 	var original:Transform3D=car.global_transform
 	# Reuse existing touch button; a stale prompt must not board another door.
@@ -125,12 +125,18 @@ func run()->void:
 			check(actor.avatar.action_name!="sit_transition" and actor.avatar.animation_clock==clock_before and not actor.avatar.animator.is_playing(),"passenger static pose does not tick the skeleton or start an entry transition")
 		else:
 			check(not car.freeze,"driver starts real chassis")
+			check(car.driver_range==0,"driver boards in Park")
+			hud._activate(&"reverse")
+			hud._activate(&"range_d")
+			await ticks(2)
+			check(car.driver_range==1,"driver selects Drive")
 			hud.keyboard_keys[KEY_W]=true
 			await ticks(145)
 			hud.keyboard_keys.erase(KEY_W);hud.keyboard_keys[KEY_SPACE]=true
 			await ticks(120)
 			hud.keyboard_keys.erase(KEY_SPACE)
 			check(original.origin.distance_to(car.global_position)>.35,"driver actually moves the native chassis")
+			check(car.driver_engine_running(),"service braking keeps engine running")
 		hud.reset_input()
 		var wall:StaticBody3D
 		if seat==3:
