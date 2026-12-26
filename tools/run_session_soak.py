@@ -79,6 +79,11 @@ def source_inventory(repo: Path, commit: str) -> dict:
         if relative in tracked:
             continue
         prepared[relative] = {"sha256": sha256(path), "bytes": path.stat().st_size}
+    # Include the pinned native binaries alongside the generated assets.
+    for path in sorted((repo / "addons/webrtc_native/lib").glob("*.so")):
+        if path.is_symlink() or not path.is_file():
+            raise ValueError("Invalid WebRTC library: " + path.name)
+        prepared[path.relative_to(repo).as_posix()] = {"sha256": sha256(path), "bytes": path.stat().st_size}
     return {"source_commit": commit, "tracked": tracked, "prepared_assets": prepared}
 
 

@@ -188,8 +188,8 @@
     },
     {
       "file": "game/phone_model.gd",
-      "bytes": 4595,
-      "sha256": "4f183c5fdaff20d1ed468462407914ad12feba4e71d7576e5f6813c3ecb06268",
+      "bytes": 5361,
+      "sha256": "e9c47dec1b48940dd9b4c50436eb6ceaf7b242732a1ebbaea5893f36889f940b",
       "source": "Original OROM procedural handset mesh",
       "kind": "original unbranded 3D geometry",
       "license": "CC0-1.0"

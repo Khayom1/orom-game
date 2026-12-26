@@ -7,6 +7,14 @@ for file in root.rglob('*.import'):
         continue
     if not any(folder in file.parts for folder in ('visual', 'characters', 'wildlife', 'surfaces')):
         continue
+    # These authored imports deliberately keep the character colour maps
+    # lossless. Changing them also invalidates exact-source soak evidence.
+    if file.relative_to(root).as_posix() in {
+        'characters/textures/kamol_m002_body_color.png.import',
+        'characters/textures/player_m017_body_color.png.import',
+        'characters/textures/player_m017_head_color.png.import',
+    }:
+        continue
     text = file.read_text()
     # Sky gradients suffer visibly from ETC2 blocks. Keep panoramic skies lossless
     # (4K default is ~32 MiB before mipmaps); normal/surface maps use GPU compression.
