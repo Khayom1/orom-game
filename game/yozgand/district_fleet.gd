@@ -7,6 +7,8 @@ const Vehicle=preload("res://game/yozgand/fleet/runtime/stage/stage_vehicle.gd")
 const Condition=preload("res://game/yozgand/fleet/runtime/condition/vehicle_condition.gd")
 const Catalog=preload("res://game/yozgand/fleet/runtime/chassis/chassis_catalog.gd")
 const Orders=preload("res://game/yozgand/district_car_orders.gd")
+const RecoveryCheckpoint=preload("res://game/yozgand/district_solo_fleet_checkpoint.gd")
+const RecoveryResume=preload("res://game/yozgand/district_resume.gd")
 var orders:RefCounted
 const BMW=preload("res://game/yozgand/bmw_m5_cs.gd")
 const RURAL=preload("res://game/yozgand/district_rural_player.gd")
@@ -102,6 +104,10 @@ var _facing_snapshot:=0.
 var _first_person:=false
 var _paused:=false
 var _saved:Transform3D
+var _recovery_trail:Array[Transform3D]=[]
+var _recovery_failed:=false
+var _edge_check_ticks:=0
+var _edge_blocked:=false
 var _bad_ticks:=0
 var _interior:=false
 var _alert:Label
@@ -1064,6 +1070,8 @@ func _board(car:RigidBody3D,seat:int,ticket:=0)->void:
 		current.request_control(0.,1.,0.,true,0.)
 	# Remote passengers never write inputs or toggle the owner's chassis.
 	_saved=current.global_transform
+	_recovery_trail.clear();_recovery_failed=false;_edge_check_ticks=0;_edge_blocked=false
+	if is_driver() and _recovery_footprint_ok(_saved):_recovery_trail.append(_saved)
 	_bad_ticks=0;_look=Vector2.ZERO;_interior=false
 	_first_person=actor.first_person
 	_facing_snapshot=actor.yaw
@@ -1195,12 +1203,64 @@ func _sync_seat(delta:float,_snap:=false)->void:
 	# Azimuth is world-relative for gameplay, but local for the skin. The
 	# socket owns all three axes; animation may articulate bones, not detach.
 	if is_driver():
-		if controls.phone_focus or actor.avatar._phone_desired>.01:
+		var docked:bool=controls.phone_focus and is_instance_valid(session.handset) and is_instance_valid(session.handset.phone) and bool(session.handset.phone.mounted())
+		if (controls.phone_focus and not docked) or actor.avatar._phone_desired>.01:
 			actor.avatar.set_driving_pose(Vector3.ZERO,Vector3.ZERO,0.)
 		else:
 			preload("res://game/yozgand/district_wheel_grip.gd").apply(actor.avatar,current,current.get_steering_center_rad())
 	if is_driver() or actor.avatar.held_pose_update.is_valid():
 		actor.avatar.update_motion(delta,Vector3.ZERO,true,false,true,0.,_interior)
+
+# Only save legal, upright, complete car footprints. This avoids poisoning
+# the recovery point when a car is just outside the route, heading inward.
+func _recovery_footprint_ok(t:Transform3D)->bool:
+	if not is_instance_valid(current) or not RecoveryResume.transform_ok(land,t):return false
+	var dims:Vector3=current.get_meta("hull_dims",Vector3.ZERO)
+	if dims==Vector3.ZERO:return false
+	for x:float in [-1.,1.]:
+		for z:float in [-1.,1.]:
+			if not land.valid_visit_position(t.origin+t.basis*Vector3(x*(dims.x*.5+.4),0.,z*(dims.z*.5+.4))):return false
+	return true
+
+func _remember_drive_recovery(here_ok:bool,ahead_ok:bool,fallen:bool,grounded:int)->void:
+	if not here_ok or not ahead_ok or fallen or grounded<3:return
+	var t:=current.global_transform
+	if not _recovery_trail.is_empty() and _recovery_trail.back().origin.distance_squared_to(t.origin)<16.:return
+	if not _recovery_footprint_ok(t):return
+	_saved=t;_recovery_trail.append(t)
+	if _recovery_trail.size()>4:_recovery_trail.pop_front()
+
+func _find_drive_recovery(at:Vector3)->Variant:
+	var candidates:Array[Transform3D]=_recovery_trail.duplicate()
+	var parked:Variant=current.get_meta("parked_transform") if current.has_meta("parked_transform") else null
+	if parked is Transform3D:candidates.push_front(parked)
+	for i:int in range(candidates.size()-1,-1,-1):
+		var t:Transform3D=candidates[i]
+		if not _recovery_footprint_ok(t):continue
+		if at.is_finite() and t.origin.distance_squared_to(at)>175.*175.:continue
+		if at.is_finite() and t.origin.distance_squared_to(at)<1. and current.global_basis.y.dot(Vector3.UP)>=.35 and land.valid_visit_position(at):continue
+		if RecoveryCheckpoint.clear_supported(self,current,t):return t
+	# History may be stale or blocked by traffic. Search a bounded nearby
+	# roadside footprint using the existing authoritative ground/overlap gate.
+	var route:Node3D=land.get("corridor")
+	if not at.is_finite() or not is_instance_valid(route) or not is_instance_valid(orders):return null
+	var trace:Vector3=route.nearest(Vector2(at.x,at.z))
+	if not trace.is_finite() or trace.z>150.:return null
+	var dims:Vector3=current.get_meta("hull_dims",Vector3.ZERO)
+	for ahead:float in [0.,8.,-8.,16.,-16.]:
+		var centre:Vector3=route.point_at(trace.x+ahead)
+		var forward:Vector3=(route.point_at(trace.x+ahead+1.)-route.point_at(trace.x+ahead-1.)).slide(Vector3.UP).normalized()
+		var right:=forward.cross(Vector3.UP)
+		for side:float in [-8.,8.,-11.,11.,-2.0,2.0,0.]:
+			var pos:=centre+right*side
+			pos.y=land.visit_floor_at(pos.x,pos.z)
+			if not pos.is_finite():continue
+			var slot:Dictionary=orders.validate(pos,atan2(-forward.x,-forward.z),dims,current,false)
+			if slot.is_empty():continue
+			var basis:Basis=slot.basis
+			var t:=Transform3D(basis,slot.anchor-basis*current.get_visual_datum_local_m()+basis.y*.016)
+			if _recovery_footprint_ok(t) and RecoveryCheckpoint.clear_supported(self,current,t):return t
+	return null
 
 func _drive(delta:float)->void:
 	if not is_driver():return
@@ -1211,26 +1271,45 @@ func _drive(delta:float)->void:
 	var at:=current.global_position
 	var speed:Vector3=current.linear_velocity
 	var ahead:=at+Vector3(speed.x,0,speed.z)*.46
+	var here_ok:bool=land.valid_visit_position(at)
 	var valid:bool=land.valid_visit_position(ahead)
 	var floor_y:float=land.visit_floor_at(at.x,at.z)
 	var fallen:bool=(is_finite(floor_y) and at.y<floor_y-3.) or current.global_basis.y.dot(Vector3.UP)<.35
 	var axes:Vector3=controls.drive_input()
-	var brake:bool=_paused or controls.menu_open or controls.phone_focus or not valid or fallen
+	var wants_motion:bool=absf(axes.x)>.1 and not _paused and not controls.menu_open and not controls.phone_focus
+	# A center just inside the 39 m boundary can still leave the entire
+	# hull outside it. Check at 6 Hz only during a near-stopped drive input.
+	if wants_motion and speed.length_squared()<4.:
+		_edge_check_ticks-=1
+		if _edge_check_ticks<=0:
+			_edge_check_ticks=10
+			_edge_blocked=not _recovery_footprint_ok(current.global_transform)
+	else:
+		_edge_check_ticks=0;_edge_blocked=false
+	var brake:bool=_paused or controls.menu_open or controls.phone_focus or not here_ok or not valid or fallen
 	if brake:axes=Vector3(0,0,1)
 	var handbrake:float=controls.rear_brake_input() if lan_role.is_empty() and not brake else 0.0
 	current.request_control(axes.x,axes.z,axes.y,brake,0.,handbrake)
 	_set_stop_lamps(current,axes.z>.04 or current.service_brake_applied())
-	var grounded:int=0
-	for row:Dictionary in current.get_telemetry().get("wheels",[]):
-		if row.get("grounded",false):grounded+=1
-	if grounded>=3 and valid and not fallen:_saved=current.global_transform
-	_bad_ticks=_bad_ticks+1 if fallen or not land.valid_visit_position(at) else 0
+	var grounded:int=current.get_grounded_wheel_count()
+	_remember_drive_recovery(here_ok,valid,fallen,grounded)
+	_bad_ticks=_bad_ticks+1 if fallen or not here_ok or _edge_blocked else 0
 	if _bad_ticks>=120:
-		current.global_transform=_saved
-		current.linear_velocity=Vector3.ZERO;current.angular_velocity=Vector3.ZERO
-		current.resume_after_recovery(_saved.origin)
+		var target:Variant=_find_drive_recovery(at)
 		_bad_ticks=0
-		_message("Мошин ба ҷои бехатар баргашт.")
+		if target is Transform3D:
+			current.global_transform=target
+			current.reset_physics_interpolation()
+			current.linear_velocity=Vector3.ZERO;current.angular_velocity=Vector3.ZERO
+			current.sleeping=false
+			current.resume_after_recovery(target.origin)
+			_saved=target;_recovery_trail.clear();_recovery_trail.append(target)
+			_recovery_failed=false;_edge_check_ticks=0;_edge_blocked=false
+			_message("Мошин ба ҷои бехатар баргашт.")
+		elif not _recovery_failed:
+			_recovery_failed=true
+			_message("Ҷойи бехатар ёфт нашуд. Мошин боздошта шуд.")
+	elif here_ok and not fallen:_recovery_failed=false
 	_update_camera(delta)
 
 func _update_camera(delta:float)->void:
@@ -1250,8 +1329,8 @@ func _update_camera(delta:float)->void:
 			eye=BMW.DRIVER_EYE if is_driver() else BMW.CABIN_EYE
 			pitch+=BMW.DRIVER_PITCH if is_driver() else -.12
 		elif current.model_key==PORSCHE.MODEL:
-			eye=PORSCHE.DRIVER_EYE if is_driver() else PORSCHE.PASSENGER_EYE
-			pitch-=.105
+			eye=(PORSCHE.DRIVER_VIEW if is_driver() else PORSCHE.PASSENGER_VIEW)-Vector3(PORSCHE.SEATS[seat_index])
+			pitch+=PORSCHE.DRIVER_PITCH if is_driver() else PORSCHE.PASSENGER_PITCH
 		elif current.model_key==NEXIA.MODEL:
 			eye=NEXIA.EYE
 			pitch-=.10

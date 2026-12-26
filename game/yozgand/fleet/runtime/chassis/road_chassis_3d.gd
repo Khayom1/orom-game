@@ -182,6 +182,12 @@ func ground_trace_wheels() -> Array[Dictionary]:
 func get_telemetry() -> Dictionary:
 	return _telemetry.duplicate(true)
 
+func get_grounded_wheel_count()->int:
+	var count:=0
+	for wheel:Dictionary in _telemetry.get("wheels",[]):
+		if bool(wheel.get("grounded",false)):count+=1
+	return count
+
 func get_steering_center_rad()->float:
 	return _steer_now
 

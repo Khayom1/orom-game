@@ -243,6 +243,8 @@ func _fit_native_surface(container: SubViewportContainer) -> void:
 	var ultra: bool = viewport.get_meta(&"orom_ultra", false)
 	var wants_samples: bool = ultra if game.mobile_startup_profile else _quality() >= 2
 	var aa := _native_surface_samples(target.x * target.y) if wants_samples else Viewport.MSAA_DISABLED
+	if ultra and game.mobile_startup_profile and game.get("ultra_smaa")==true and RenderingServer.get_current_rendering_method()!="gl_compatibility":
+		aa=Viewport.MSAA_DISABLED
 	if ultra: viewport.set_meta(&"orom_ultra_target_aa", aa)
 	# Reduce samples before growing, but never transiently allocate samples
 	# using the previous larger size while shrinking.
@@ -464,6 +466,7 @@ func _open(source: PackedScene) -> void:
 		fleet.name="YozgandParkingFleet"
 		world.add_child(fleet)
 		fleet.setup(self,world,visitor,visit_controls,layer_ui)
+		fleet.occupant_changed.connect(_fleet_phone_mount)
 		if is_instance_valid(light_preview):fleet.occupant_changed.connect(light_preview.set_vehicle_aboard)
 		if lan_role.is_empty():
 			var verge_walk=preload("res://game/yozgand/solo_verge_walk.gd").new()
@@ -997,6 +1000,14 @@ func _suspend_main_world() -> void:
 	# space. Suspend the main branch while this ALWAYS branch keeps moving.
 	game.process_mode = Node.PROCESS_MODE_DISABLED
 	game.visible = false
+
+func _fleet_phone_mount(aboard:bool)->void:
+	if not is_instance_valid(handset):return
+	var glass:MeshInstance3D
+	if aboard and fleet.is_driver() and is_instance_valid(fleet.current):
+		var cabin:Node=fleet.current._art.get("cabin_courtesy")
+		if is_instance_valid(cabin):glass=cabin.handset.get_node_or_null("Screen") as MeshInstance3D
+	handset.set_vehicle_mount(glass)
 
 func _action(action: StringName) -> void:
 	if _spawn_input_locked:return

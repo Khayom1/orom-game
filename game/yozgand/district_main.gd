@@ -21,6 +21,7 @@ var lan:Node
 var proximity:Node
 var three_proximity:Node
 var quality:=2
+var ultra_smaa:=false
 var mobile_startup_profile:=false
 var mount_stage:=""
 var _mount_sequence:=0
@@ -97,32 +98,52 @@ var _sample_start:=-1
 var _sample_frames:=0
 var _sample_largest_gap:=0
 var _sample_last:=-1
+# Abnormally long wall-clock gaps do not describe active frame cadence.
+# Preserve them separately rather than silently making a real stall disappear.
+var _sample_interruption_count:=0
+var _sample_interruption_max_usec:=0
 var _sample_intervals:=PackedFloat32Array()
 var _fps_last_update:=-1
 var _perf_view:RID
 var _build_identity:=""
-func _process(_delta:float)->void:
-	if _solo_mounted and is_instance_valid(session) and Time.get_ticks_msec()>=_solo_due_ms and not session._app_paused and session._app_focused:
-		_save_solo()
-	if mount_stage!="ready" or _loading or not is_instance_valid(session) or not session.visible or session._app_paused or not session._app_focused or session.visit_controls.menu_open:
-		_sample_start=-1
-		_sample_intervals.clear()
-		return
-	var now:=Time.get_ticks_usec()
-	var rid:RID=session.viewport.get_viewport_rid()
-	if _perf_view!=rid:
-		_perf_view=rid;menu.last_perf_sample="";_sample_start=-1;_fps_last_update=-1
-		if DisplayServer.get_name()!="headless":RenderingServer.viewport_set_measure_render_time(rid,true)
-	if _fps_last_update<0 or now-_fps_last_update>=500_000:
-		_fps_last_update=now
-		session.set_live_fps(Engine.get_frames_per_second())
+func _reset_perf_window()->void:
+	_sample_start=-1
+	_sample_last=-1
+	_sample_frames=0
+	_sample_largest_gap=0
+	_sample_intervals.clear()
+func _start_or_interrupt_perf_window(now:int)->bool:
+	# Android may suspend between ticks without a delivered focus event.
+	# This is not proof of a 112-second rendered frame: report that gap as
+	# an interruption, discard the incomplete window, and start a fresh one.
+	if _sample_last>=0 and PerfReport.is_long_interruption(now-_sample_last):
+		_sample_interruption_count+=1
+		_sample_interruption_max_usec=maxi(_sample_interruption_max_usec,now-_sample_last)
+		_reset_perf_window()
 	if _sample_start<0:
 		_sample_start=now
 		_sample_last=now
 		_sample_frames=0
 		_sample_largest_gap=0
 		_sample_intervals.clear()
+		return true
+	return false
+func _process(_delta:float)->void:
+	if _solo_mounted and is_instance_valid(session) and Time.get_ticks_msec()>=_solo_due_ms and not session._app_paused and session._app_focused:
+		_save_solo()
+	if mount_stage!="ready" or _loading or not is_instance_valid(session) or not session.visible or session._app_paused or not session._app_focused or session.visit_controls.menu_open:
+		_reset_perf_window()
 		return
+	var now:=Time.get_ticks_usec()
+	var rid:RID=session.viewport.get_viewport_rid()
+	if _perf_view!=rid:
+		_perf_view=rid;menu.last_perf_sample="";_reset_perf_window();_fps_last_update=-1
+		_sample_interruption_count=0;_sample_interruption_max_usec=0
+		if DisplayServer.get_name()!="headless":RenderingServer.viewport_set_measure_render_time(rid,true)
+	if _fps_last_update<0 or now-_fps_last_update>=500_000:
+		_fps_last_update=now
+		session.set_live_fps(Engine.get_frames_per_second())
+	if _start_or_interrupt_perf_window(now):return
 	_sample_frames+=1
 	_sample_intervals.append(float(now-_sample_last)*.001)
 	_sample_largest_gap=maxi(_sample_largest_gap,now-_sample_last)
@@ -155,9 +176,11 @@ func _process(_delta:float)->void:
 		"mode":mode,"quality":quality,"resolution":size_px,"scale":session.viewport.scaling_3d_scale,
 		"refresh":DisplayServer.screen_get_refresh_rate(),"cap":Engine.max_fps,
 		"msaa":["хомӯш","2×","4×","8×"][clampi(int(session.viewport.msaa_3d),0,3)],
+		"smaa":session.viewport.screen_space_aa==Viewport.SCREEN_SPACE_AA_SMAA,
 		"shadow_atlas":"4096×4096 (Ultra)" if quality==3 else str(ProjectSettings.get_setting_with_override("rendering/lights_and_shadows/directional_shadow/size")),
 		"seconds":float(elapsed)/1e6,"frames":_sample_frames,"fps":1e6*_sample_frames/elapsed,
 		"mean_ms":.001*elapsed/_sample_frames,"p95_ms":p95,"max_ms":.001*_sample_largest_gap,
+		"interruption_count":_sample_interruption_count,"interruption_max_ms":.001*_sample_interruption_max_usec,
 		"draws":calls,"triangles":triangles,"shadow_draws":shadow_calls,
 		"process_ms":1000.*Performance.get_monitor(Performance.TIME_PROCESS),
 		"physics_ms":1000.*Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS),"render_cpu_ms":render_cpu,"gpu_ms":gpu,
@@ -169,6 +192,8 @@ func _process(_delta:float)->void:
 	_sample_largest_gap=0
 
 func _notification(what:int)->void:
+	if what in [NOTIFICATION_APPLICATION_PAUSED,NOTIFICATION_APPLICATION_RESUMED,NOTIFICATION_APPLICATION_FOCUS_OUT,NOTIFICATION_APPLICATION_FOCUS_IN]:
+		_reset_perf_window()
 	if what in [NOTIFICATION_APPLICATION_PAUSED,NOTIFICATION_WM_CLOSE_REQUEST]:_save_solo()
 	if what!=NOTIFICATION_WM_GO_BACK_REQUEST or not mobile_startup_profile or not is_instance_valid(menu):return
 	# WM_GO_BACK_REQUEST is not a key event on Android. Back through the
@@ -188,6 +213,7 @@ func _make_network_node()->Node:
 
 func _settings_changed(values:Dictionary)->void:
 	quality=clampi(int(values.get("quality",2)),0,3 if mobile_startup_profile else 2)
+	ultra_smaa=values.get("ultra_smaa",false)==true
 	get_viewport().scaling_3d_scale = 1.0
 
 func _has_mic_permission()->bool:
@@ -469,7 +495,7 @@ func _exit_to_title(reason:String="")->void:
 	_mount_sequence+=1
 	_clear_startup_journal()
 	mount_stage=""
-	_perf_view=RID();_sample_start=-1;_sample_intervals.clear()
+	_perf_view=RID();_reset_perf_window();_sample_interruption_count=0;_sample_interruption_max_usec=0
 	_cancel_lobby()
 	if is_instance_valid(session):
 		session.hide()

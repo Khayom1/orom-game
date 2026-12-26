@@ -17,6 +17,8 @@ func run():
  ck("дастрас нест" in report and "Ҳарорат" in report,"unknown metrics explicitly unavailable")
  ck("CPU" in Report.reason(20.,0.,0.,42.,2.),"CPU-bound candidate")
  ck("исботшуда" in Report.reason(20.,0.,0.,0.,0.),"unknown bottleneck does not fabricate")
+ data["smaa"]=true;data["msaa"]="хомӯш"
+ ck("MSAA: хомӯш | SMAA: фаъол" in Report.format_report(data),"sample reports actual spatial AA mode")
  root.size=Vector2i(1280,720)
  if change_scene_to_file(ProjectSettings.get_setting("application/run/main_scene"))!=OK:quit(1);return
  for i in 360:
@@ -36,6 +38,24 @@ func run():
  ck(is_instance_valid(fps) and fps.mouse_filter==Control.MOUSE_FILTER_IGNORE and fps.anchor_top==0. and fps.offset_top==5.,"small top overlay not intercepting input")
  await ticks(300)
  ck(fps.text.begins_with("FPS ") and fps.text!="FPS --","live FPS displayed")
+ # Reproduce the actual A35 report's 112.547-second wall-clock interruption.
+ var previous_sample:String=g.menu.last_perf_sample
+ var now:=120_000_000
+ g._sample_start=now-114_880_000
+ g._sample_last=now-112_547_330
+ g._sample_frames=36
+ g._sample_intervals=PackedFloat32Array([63.0,129.64])
+ g._start_or_interrupt_perf_window(now)
+ ck(g._sample_frames==0 and g._sample_interruption_count==1,"112-second interruption restarts active sample")
+ ck(g.menu.last_perf_sample==previous_sample and g._sample_interruption_max_usec>=112_547_330,"previous complete sample retained and gap recorded")
+ ck(not Report.is_long_interruption(129640) and Report.is_long_interruption(112547330),"ordinary slow frames remain in FPS statistics")
+ g._reset_perf_window()
+ await ticks(300)
+ var after_gap:String=g.menu.last_perf_sample
+ ck("Қатъшавии дарози ченкунӣ аз оғози саҳна (>3 с): 1" in after_gap and not "114.88 сония" in after_gap,"fresh active-only measurement explicitly reports interruption")
+ g._notification(NOTIFICATION_APPLICATION_FOCUS_OUT)
+ ck(g._sample_start==-1 and g._sample_last==-1 and g.menu.last_perf_sample==after_gap,"focus change invalidates only incomplete sample")
+ g._notification(NOTIFICATION_APPLICATION_FOCUS_IN)
  var menu:Button=s.menu_button
  ck(is_instance_valid(menu) and menu.text=="⋯","actual three-dot entry")
  menu.pressed.emit();await ticks(3)
@@ -57,5 +77,7 @@ func run():
  s._set_clean_view(false)
  g.return_to_menu();await ticks(12)
  ck(not is_instance_valid(fps),"FPS overlay freed with session")
+ g.queue_free()
+ for i in 12:await process_frame
  print("CODE38_PERF_COPY ",n-failures,"/",n)
  quit(int(failures>0))

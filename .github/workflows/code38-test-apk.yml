@@ -135,12 +135,13 @@ jobs:
           set -euo pipefail
           gate() {
             local script="$1" marker="$2" logfile="$3"
+            shift 3
             # Each native scenario starts with a fresh isolated save/settings directory.
             # In particular, the vehicle-order test must not turn the following
             # FPS test's fresh SoloButton into Continue/NewGameButton.
             local qa_data
             qa_data="$(mktemp -d "$RUNNER_TEMP/code38-qa.XXXXXXXX")"
-            XDG_DATA_HOME="$qa_data" timeout 300 godot --headless --path . --script "$script" 2>&1 | tee "build/$logfile"
+            XDG_DATA_HOME="$qa_data" timeout 300 godot --headless --path . --script "$script" "$@" 2>&1 | tee "build/$logfile"
             grep -F "$marker" "build/$logfile"
             if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' "build/$logfile"; then exit 1; fi
           }
@@ -154,7 +155,12 @@ jobs:
           gate res://qa/code38_private_lod_retention.gd 'CODE38_PRIVATE_LOD 6/6' private-lod.log
           gate res://qa/code38_vehicle_order_world.gd 'CODE38_ORDER_WORLD 37/37' order-world.log
           gate res://qa/panj_ultra_mobile_render_policy.gd 'PANJ_ULTRA_NATIVE 22/22' ultra.log
-          gate res://qa/code38_perf_copy.gd 'CODE38_PERF_COPY 15/15' perf-copy.log
+          gate res://qa/code38_perf_copy.gd 'CODE38_PERF_COPY 21/21' perf-copy.log
+          gate res://qa/code38_porsche_cockpit.gd 'PORSCHE_COCKPIT 10/10' porsche-cockpit.log
+          gate res://qa/panj_porsche_native_drive.gd 'PANJ_PORSCHE_NATIVE 66/66' porsche-drive.log
+          gate res://qa/code37_bmw_cabin.gd 'CABIN37_TOTAL 28/28' bmw-dock-drive.log
+          gate res://qa/yozgand_district_route_test.gd 'DISTRICT_ROUTE 1133/1133' route-edge.log
+          gate res://qa/yozgand_ultra_profile_test.gd 'ULTRA_PROFILE 45/45' ultra-aa.log -- --android-safe-profile
           gate res://qa/veylroad_menu_lifetime_test.gd 'VEYLROAD_LIFETIME 37 passed, 0 failed; 4800 transitions; audio imported=true; real model imported=true' menu-music.log
       - name: Export independently signed test APK
         shell: bash
@@ -217,6 +223,11 @@ jobs:
             build/ultra.log
             build/perf-copy.log
             build/menu-music.log
+            build/porsche-cockpit.log
+            build/porsche-drive.log
+            build/bmw-dock-drive.log
+            build/route-edge.log
+            build/ultra-aa.log
   release:
     needs: build
     if: github.repository == 'Khayom1/orom-game' && github.event.repository.private == false && github.ref == 'refs/heads/jarvis/code38-test-apk'

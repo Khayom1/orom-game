@@ -51,7 +51,13 @@ func run()->void:
 	var far_count:=mesh_count(c._art.far)
 	ck(c._art.far.size()==9 and c._art.near.is_empty() and far_count.x<=37000 and far_count.y<=25,"actual separate far triangle/draw budget "+str(far_count));check_pivots(c)
 	c.far_visual(false);var near_count:=mesh_count(c._art.near)
-	ck(c.has_near_visual() and c._art.near.size()==9 and c._art.far.is_empty() and near_count.x>190000 and near_count.x<210000 and near_count.y<=74,"actual near source geometry/material budgets "+str(near_count));check_pivots(c)
+	# The shipped live speed/RPM/fuel dials are three original dashboard
+	# overlays. Audit their cost separately; do not silently raise the art budget.
+	var gauges:Array=c._art.get("live_panels",[])
+	var gauge_count:=mesh_count(gauges)
+	ck(gauges.size()==3 and gauge_count==Vector2i(6,3),"three working gauge quads, six triangles in total")
+	var authored:=near_count-gauge_count
+	ck(c.has_near_visual() and c._art.near.size()==9 and c._art.far.is_empty() and authored==Vector2i(201847,73),"exact original near mesh cost "+str(authored)+" plus live gauge cost "+str(gauge_count));check_pivots(c)
 	for i in 3:
 		c.far_visual(true);ck(c._art.near.is_empty() and c._art.far.size()==9,"single far tier (no duplicate LOD)");c.far_visual(false);ck(c._art.far.is_empty() and c._art.near.size()==9,"single near tier (no duplicate LOD)")
 	check_pivots(c)

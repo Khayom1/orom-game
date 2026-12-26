@@ -11,8 +11,13 @@ const CALIPER_NAMES := ["Porsche_Caliper_FL","Porsche_Caliper_FR","Porsche_Calip
 const SEATS := [Vector3(-.346,.400,.14),Vector3(.346,.400,.14)]
 # Actual flush door release components measured at source .315 / .837 / .685m.
 const HANDLE := Vector3(.842,.689,.315)
-const DRIVER_EYE := Vector3(0.,.760,-.16)
-const PASSENGER_EYE := Vector3(0.,.745,-.14)
+# Absolute visual-datum positions, independent of the cushion and its rail.
+# -Z is forward. The former driver camera sat only 86 mm behind the rim
+# centre, so the entire steering wheel was below the screen on a phone.
+const DRIVER_VIEW := Vector3(-.346,1.095,.316)
+const PASSENGER_VIEW := Vector3(.346,1.095,.316)
+const DRIVER_PITCH := -.32
+const PASSENGER_PITCH := -.12
 const STEERING_CENTRE := Vector3(-.351,.802,-.106)
 const STEERING_AXIS := Vector3(0.,.31021723,.95066565)
 const STEERING_RATIO := 14.1

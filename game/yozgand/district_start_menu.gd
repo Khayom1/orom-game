@@ -58,7 +58,7 @@ var _continue_available := false
 var last_perf_sample := ""
 var mobile_startup_profile := false
 var recovering_startup := false
-var _values := {"audio_enabled": true, "master_volume": 1.0, "quality": 2, "solo_handbrake": false}
+var _values := {"audio_enabled": true, "master_volume": 1.0, "quality": 2, "solo_handbrake": false, "ultra_smaa": false}
 var _card: PanelContainer
 var _hero: VBoxContainer
 var _body: VBoxContainer
@@ -116,6 +116,7 @@ func _ready() -> void:
 			"master_volume": saved.get_value("menu", "master_volume", 1.0),
 			"quality": persisted_quality,
 			"solo_handbrake": saved.get_value("menu", "solo_handbrake", false),
+			"ultra_smaa": saved.get_value("menu", "ultra_smaa", false),
 		})
 	# A cancelled/killed cold start does not imply unsupported graphics.
 	# Keep the saved profile; the existing Settings screen remains available.
@@ -853,6 +854,8 @@ func _show_settings() -> void:
 	slider.drag_ended.connect(func(_changed: bool): _save())
 	_body.add_child(slider)
 	_button("QualityButton", _quality_caption(), _cycle_quality)
+	if mobile_startup_profile and RenderingServer.get_current_rendering_method()!="gl_compatibility":
+		_button("UltraAaButton", _aa_caption(), _cycle_aa).visible=int(_values.quality)==3
 	_button("HandbrakeButton", _handbrake_caption(), _toggle_handbrake)
 	if mobile_startup_profile:
 		_feedback()
@@ -870,7 +873,19 @@ func _toggle_audio() -> void:
 func _cycle_quality() -> void:
 	_values.quality = (int(_values.quality) + 1) % (4 if mobile_startup_profile else 3)
 	(_body.get_node("QualityButton") as Button).text = _quality_caption()
+	var aa:=_body.get_node_or_null("UltraAaButton") as Button
+	if aa!=null:aa.visible=int(_values.quality)==3
 	_ultra_hint()
+	_save()
+	settings_changed.emit(get_settings())
+
+func _aa_caption()->String:
+	return "Ҳамворкунии канорҳо: SMAA (сабуктар)" if _values.ultra_smaa else "Ҳамворкунии канорҳо: MSAA (то 4×)"
+
+func _cycle_aa()->void:
+	if not mobile_startup_profile or int(_values.quality)!=3:return
+	_values.ultra_smaa=not bool(_values.ultra_smaa)
+	(_body.get_node("UltraAaButton") as Button).text=_aa_caption()
 	_save()
 	settings_changed.emit(get_settings())
 
@@ -904,6 +919,8 @@ func set_settings(values: Dictionary) -> void:
 	_values.quality = clampi(int(values.get("quality", _values.quality)), 0, 3 if mobile_startup_profile else 2)
 	var handbrake: Variant = values.get("solo_handbrake", _values.solo_handbrake)
 	_values.solo_handbrake = handbrake is bool and handbrake
+	var spatial:Variant=values.get("ultra_smaa",_values.ultra_smaa)
+	_values.ultra_smaa=spatial is bool and spatial
 	_apply_audio()
 
 func _apply_audio() -> void:

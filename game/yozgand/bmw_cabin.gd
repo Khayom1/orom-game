@@ -22,6 +22,11 @@ var _original_phone: Node
 var _last_speed := -1
 var _last_bearing := -1
 
+func _ready()->void:
+	# If setup attached this cabin before the car entered the scene tree,
+	# Godot can auto-enable its process callback on entry. Parked means idle.
+	set_process(occupied or door_left>0.)
+
 func setup(shape: Node3D, chassis: RigidBody3D) -> void:
 	name = "BMWHabitableCabin"
 	_body = chassis

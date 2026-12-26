@@ -70,5 +70,16 @@ func _run() -> void:
 		_test(area.valid_visit_position(e) and absf(panj.height_at(e.x,e.z)-e.y)<.025, "seam datum to town")
 		for gate in panj.gates.values():
 			_test(area.valid_visit_position(gate),"access to Panj landmark")
+	# A physically streamed shoulder beyond the legal 39m corridor can
+	# predict an inward legal point. It must never become a saved pose.
+	var edge:=Vector3(740.333,0.,2852.604)
+	area.set_visit_focus(edge)
+	await physics_frame;await physics_frame
+	var edge_y:float=area.visit_floor_at(edge.x,edge.z)
+	edge.y=edge_y
+	var edge_ray:=PhysicsRayQueryParameters3D.create(edge+Vector3.UP*2.,edge-Vector3.UP*2.,1)
+	var edge_hit:=space.intersect_ray(edge_ray)
+	_test(is_finite(edge_y) and not edge_hit.is_empty(),"physically streamed shoulder support")
+	_test(not area.valid_visit_position(edge) and area.valid_visit_position(edge+Vector3(-3.6373,0.,1.6644)*.46),"actual invalid shoulder with valid inward prediction")
 	print("DISTRICT_ROUTE ",checks-failures,"/",checks," last_station_m=",visited_m, " playable_m=",c.length_m, " grade=",c.max_grade)
 	quit(1 if failures > 0 else 0)

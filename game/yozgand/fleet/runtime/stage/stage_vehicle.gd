@@ -326,7 +326,7 @@ func _process(delta: float) -> void:
 func sync_visual_wheels(delta: float) -> void:
  if _art.is_empty() or not is_finite(delta) or delta<0.0:
   return
- var telemetry := get_telemetry()
+ var telemetry := _telemetry
  if _art.has("instruments"):
   var rpm: float = _readback.engine_rpm if _readback else 0.0
   var gear: int = _readback.gear if _readback else 0
@@ -544,7 +544,7 @@ func take_vehicle_audio_hit()->Dictionary:
  return event
 
 func get_vehicle_audio_state()->Dictionary:
- var state:=get_telemetry()
+ var state:=_telemetry
  var grounded:=0
  var slip:=0.0
  for wheel:Dictionary in state.get("wheels",[]):

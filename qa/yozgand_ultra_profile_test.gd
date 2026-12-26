@@ -50,11 +50,18 @@ func run()->void:
 	var sun:DirectionalLight3D=s._frame_guard_sun()
 	var guard:RefCounted=s._frame_guard
 	need(v.get_meta(&"orom_ultra",false),"art receives actual Ultra flag")
-	need(s.world.build_ok and s.fleet.original_roster_intact() and s.world.family_layer.houses.size()==20,"whole district active")
+	need(s.world.build_ok and s.fleet.orders_enabled() and s.fleet.cars.is_empty() and s.fleet.orders.rows().size()==11 and s.world.family_layer.houses.size()==20,"whole district active")
 	need(s.fleet.visual.allow_lane_coat,"Ultra preserves existing High parking radiance")
 	s.set_process(false)
 	need(v.size==Vector2i(2340,1080) and is_equal_approx(v.scaling_3d_scale,1.),"1080p native, no supersampling")
 	need(v.msaa_3d==Viewport.MSAA_4X and v.anisotropic_filtering_level==Viewport.ANISOTROPY_16X,"4x MSAA at 1080p, 16x filtering")
+	# Explicit alternate AA only: use same live viewport and exactly same world.
+	if RenderingServer.get_current_rendering_method()!="gl_compatibility":
+		g.ultra_smaa=true;s._fit_native_surface(v.get_parent())
+		need(v.msaa_3d==Viewport.MSAA_DISABLED and v.screen_space_aa==Viewport.SCREEN_SPACE_AA_SMAA and v.size==Vector2i(2340,1080) and is_equal_approx(v.scaling_3d_scale,1.),"explicit spatial AA preserves native render target")
+		need(v.anisotropic_filtering_level==Viewport.ANISOTROPY_16X and is_equal_approx(v.mesh_lod_threshold,.65) and is_equal_approx(sun.directional_shadow_max_distance,80.),"AA option leaves world detail and shadow distance unchanged")
+		g.ultra_smaa=false;s._fit_native_surface(v.get_parent())
+		need(v.msaa_3d==Viewport.MSAA_4X and v.screen_space_aa==Viewport.SCREEN_SPACE_AA_DISABLED,"original 4x option restored without resolution change")
 	need(is_equal_approx(v.mesh_lod_threshold,.65),"closer silhouette error tolerance")
 	need(sun.shadow_enabled and is_equal_approx(sun.directional_shadow_max_distance,80.),"80 m directional shadows")
 	for size in [Vector2i(3120,1440), Vector2i(2560,1440), Vector2i(960,540), Vector2i(2340,1080)]:
@@ -100,6 +107,17 @@ func run()->void:
 	need(not hint.visible,"warning not shown on Low")
 	for i in 3:await tap("QualityButton")
 	need(g.quality==3,"explicit Ultra can be reselected")
+	if RenderingServer.get_current_rendering_method()!="gl_compatibility":
+		var aa:Button=g.find_child("UltraAaButton",true,false)
+		need(is_instance_valid(aa) and aa.visible and "MSAA" in aa.text and not g.ultra_smaa,"default is explicitly original MSAA")
+		await tap("UltraAaButton")
+		need(g.ultra_smaa and "SMAA" in aa.text,"explicit title AA toggle")
+		await tap("MenuBack")
+		reload_current_scene();await frames(5);g=current_scene
+		need(g.quality==3 and g.ultra_smaa,"opt-in persisted through relaunch")
+		await tap("SettingsButton")
+		await tap("UltraAaButton")
+		need(not g.ultra_smaa,"original AA can be restored")
 	await tap("MenuBack")
 	g.queue_free();await frames(4)
 	print("ULTRA_PROFILE ",count-errors,"/",count)

@@ -92,6 +92,9 @@ static func _grounded(fleet:Node3D,car:RigidBody3D,at:Vector3)->bool:
 	var hit:Dictionary=fleet.land.get_world_3d().direct_space_state.intersect_ray(support)
 	return not hit.is_empty() and hit.normal.y>.58
 
+static func clear_supported(fleet:Node3D,car:RigidBody3D,t:Transform3D)->bool:
+	return Resume.transform_ok(fleet.land,t) and _clear(fleet,car,t)
+
 static func _clear(fleet:Node3D,car:RigidBody3D,t:Transform3D)->bool:
 	var hull:Vector3=car.get_meta("hull_dims")
 	var box:=BoxShape3D.new()

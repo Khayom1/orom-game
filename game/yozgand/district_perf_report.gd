@@ -1,6 +1,10 @@
 extends RefCounted
 ## Local diagnostic, no collection, network, device ID or location. The copy
 ## text describes measured whole-frame rhythm and last-frame engine counters.
+# A gap longer than the measurement window cannot form a fresh 3 s sample.
+# Keep it visible as an interruption; shorter hitches remain in frame stats.
+static func is_long_interruption(gap_usec:int)->bool:
+ return gap_usec>3_000_000
 static func ms(v:float,measured:=true)->String:
  return "%.2f мс"%v if measured and is_finite(v) and v>0. else "дастрас нест"
 static func mib(v:float)->String:
@@ -28,9 +32,10 @@ static func format_report(s:Dictionary)->String:
   "Сохт: "+str(s.get("build","номаълум"))+" | ҳолат: "+str(s.get("mode","номаълум")),
   "Сифат: "+labels[clampi(int(s.get("quality",0)),0,3)]+" | тасвир: %d × %d | масштаб: %.0f%%"%[size_px.x,size_px.y,float(s.get("scale",1.))*100.],
   "Суръати экран: %.1f Hz | ҳадди FPS: %s"%[float(s.get("refresh",0.)),str(s.get("cap","номаълум"))],
-  "MSAA: "+str(s.get("msaa","номаълум"))+" | соя: "+str(s.get("shadow_atlas","номаълум")),
+  "MSAA: "+str(s.get("msaa","номаълум"))+(" | SMAA: фаъол" if s.get("smaa",false) else "")+" | соя: "+str(s.get("shadow_atlas","номаълум")),
   "Намунаи бозии фаъол: %.2f сония, %d кадр"%[float(s.get("seconds",0.)),int(s.get("frames",0))],
   "FPS-и миёна: %.1f | миёнаи кадр: %s | P95: %s | дарозтарин кадр: %s"%[fps,ms(float(s.get("mean_ms",0.))),ms(float(s.get("p95_ms",0.))),ms(float(s.get("max_ms",0.)))],
+  "Қатъшавии дарози ченкунӣ аз оғози саҳна (>3 с): %d | дарозтарин: %s. Сабаб (таваққуф ё яхбандӣ) тасдиқ нашудааст; аз FPS-и фаъол ҷудо аст."%[int(s.get("interruption_count",0)),ms(float(s.get("interruption_max_ms",0.)))],
   "CPU: process (скрипт/муҳаррик): "+ms(process)+" | physics: "+ms(physics),
   "Вақти тасвири кадри охир (танҳо viewport-и бозӣ): CPU "+ms(cpu_render)+" | GPU "+ms(gpu),
   "Фармонҳои тасвир: %d | секунҷаҳо: %d | фармонҳои соя: %d"%[int(s.get("draws",0)),int(s.get("triangles",0)),int(s.get("shadow_draws",0))],

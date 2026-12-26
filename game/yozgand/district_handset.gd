@@ -1,7 +1,8 @@
 extends Node
 ## The native 3D handset is lazy: a walk or drive with it pocketed never renders
 ## the app screen or lens. Settings/media are separate from the coastal save.
-const Phone = preload("res://game/phone.gd")
+const Phone = preload("res://game/yozgand/district_mountable_phone.gd")
+var _vehicle_glass:MeshInstance3D
 var phone:Node3D
 var actor:CharacterBody3D
 var district:Node3D
@@ -39,7 +40,7 @@ func setup(owner:CanvasLayer,player:CharacterBody3D,land:Node3D,input:Control,pa
 		_voice.ping_changed.connect(_voice_latency)
 		_poll_voice()
 
-func toggle()->void:
+func _ensure_phone()->void:
 	if not is_instance_valid(phone):
 		phone=Phone.new()
 		phone.save_directory=directory
@@ -53,6 +54,31 @@ func toggle()->void:
 		phone.state_changed.connect(_changed)
 		phone.app_changed.connect(func(_app:String):_poll_voice())
 		phone.screen_changed.connect(func(_enabled:bool):_poll_voice())
+
+func set_vehicle_mount(glass:MeshInstance3D)->void:
+	_vehicle_glass=glass
+	if is_instance_valid(glass):_ensure_phone()
+	if not is_instance_valid(phone):return
+	if _voice_is_active() or phone.call_to_ear or phone.call_ear_weight>.001:return
+	if glass!=null:
+		if is_out():pocket()
+		actor.avatar.held_pose_update=Callable()
+		actor.avatar.set_phone_pose(Vector3.ZERO,0.)
+	phone.set_mount(glass)
+
+func toggle()->void:
+	_ensure_phone()
+	if phone.mounted():
+		if is_out():
+			pocket()
+			return
+		_pocket_after_call=false
+		_focus_requested=false
+		phone.toggle()
+		phone.set_focus(true)
+		set_physics_process(true)
+		if _incoming():_present_incoming.call_deferred()
+		return
 	if phone.is_open:
 		pocket()
 		return
@@ -67,6 +93,9 @@ func toggle()->void:
 
 func toggle_view()->void:
 	if not is_out() or bool(phone.call_to_ear):return
+	if phone.mounted():
+		pocket()
+		return
 	if phone.focus_mode:
 		_focus_requested=false
 		phone.set_focus(false)
@@ -118,8 +147,13 @@ func _sync_grip(delta:float)->void:
 
 func _physics_process(_delta:float)->void:
 	if not is_instance_valid(phone):return
+	if phone.mounted() and is_out():
+		if phone.focus_mode:phone._update_pose(_delta)
+		else:pocket()
 	if _pocket_after_call and not _voice_is_active() and float(phone.call_ear_weight)<=.001:
 		pocket()
+	if not is_out() and is_instance_valid(_vehicle_glass) and not phone.mounted() and not _voice_is_active() and phone.call_ear_weight<=.001:
+		phone.set_mount(_vehicle_glass)
 	if _focus_requested and phone.is_open and not bool(phone.call_to_ear) and phone.hold_weight>=.999:
 		if actor.avatar.phone_contact_ready(phone.hand_target(),phone.model.global_transform):
 			phone.set_focus(true)
@@ -211,6 +245,9 @@ func _voice_changed(state:String)->void:
 	if state=="active" and previous!="active":
 		# The caller may have lowered the phone while waiting. A connected
 		# call always raises it for both players, never switching to speaker.
+		if is_instance_valid(phone) and phone.mounted():
+			phone.set_mount(null)
+			actor.avatar.held_pose_update=_sync_grip
 		if not is_out():toggle()
 		if is_instance_valid(phone):
 			_focus_requested=false
