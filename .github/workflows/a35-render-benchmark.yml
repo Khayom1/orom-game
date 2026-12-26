@@ -133,6 +133,20 @@ jobs:
               'engine': '4.6.3', 'target': 'native Android ARM64; x86_64 export is QA only'}, indent=2) + '\n')
           Path('build/SOURCE_COMMIT').write_text(commit + '\n')
           PYBUILD
+      - name: Before and after terrain shader pixel equality
+        if: matrix.scene == 'panj'
+        shell: bash
+        run: |
+          set -euo pipefail
+          export VK_ICD_FILENAMES="$(find /usr/share/vulkan/icd.d -name 'lvp_icd*.json' | head -1)"
+          test -s "$VK_ICD_FILENAMES"
+          export LIBGL_ALWAYS_SOFTWARE=1
+          export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/a35-earth.XXXXXXXX")"
+          export OROM_UHD_BENCH_DIR="$PWD/build/earth-ab"
+          mkdir -p "$OROM_UHD_BENCH_DIR"
+          timeout 600 xvfb-run -a -s '-screen 0 1280x720x24' godot --path . --rendering-method mobile --rendering-driver vulkan --audio-driver Dummy --resolution 1280x720 --script res://qa/a35_earth_exact_zero_render.gd 2>&1 | tee build/earth-ab.log
+          grep -F 'EARTH_EXACT_TOTAL 5/5' build/earth-ab.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/earth-ab.log; then exit 1; fi
       - name: Actual native-resolution and UHD Vulkan frame samples
         env:
           OROM_UHD_SCENE: ${{ matrix.scene }}
@@ -166,6 +180,8 @@ jobs:
           retention-days: 7
           if-no-files-found: warn
           path: |
+            build/earth-ab/
+            build/earth-ab.log
             build/uhd-benchmark/
             build/uhd-benchmark.log
             build/SOURCE_COMMIT

@@ -63,11 +63,11 @@ static func _id(c: Variant) -> bool:
 static func _fail(code: String) -> Dictionary:
  return {"ok":false,"code":code}
 
-func _save(value: Dictionary, code: String, delta: Dictionary = {}) -> Dictionary:
+func _save(value: Dictionary, code: String, delta: Dictionary = {}, gate:Dictionary = {}) -> Dictionary:
  _store_revision += 1
  value.revision = _store_revision
  _records[value.vehicle_id] = value
- return {"ok":true,"code":code,"revision":_store_revision,"view":_view(value),"delta":delta}
+ return {"ok":true,"code":code,"revision":_store_revision,"view":_view(value,gate),"delta":delta}
 
 func _pack(value: Dictionary) -> Array:
  return Math.PROFILE[value.profile] if value.trim_ref=="" else Trim.profile(value.trim_ref)
@@ -105,8 +105,8 @@ func create_vehicle_for_trim(vehicle_id: Variant, model_id: Variant, trim_id: Va
   return _fail("TRIM_UNSUPPORTED")
  return _create(vehicle_id,"calibrated_trim",ref,fuel_ml)
 
-func _view(s: Dictionary) -> Dictionary:
- var gate := Math.allowed(s.components,s.fuel_ml)
+func _view(s: Dictionary, known_gate:Dictionary={}) -> Dictionary:
+ var gate := Math.allowed(s.components,s.fuel_ml) if known_gate.is_empty() else known_gate
  var variant := Math.damage_variant(s.components.body)
  var cap := Math.handling(s.components)
  var trim_labels := Trim.labels(s.trim_ref)
@@ -137,7 +137,7 @@ func project_vehicle(vehicle_id: Variant) -> Dictionary:
   return {}
  return _view(_records[vehicle_id])
 
-func _validate_tick(s: Dictionary, r: Variant) -> String:
+func _validate_tick(s: Dictionary, r: Variant, gate:Dictionary) -> String:
  if not _keys(r,TICK_KEYS):
   return "SHAPE"
  for k in BOOL_KEYS:
@@ -162,7 +162,6 @@ func _validate_tick(s: Dictionary, r: Variant) -> String:
   return "TOW_SIGNAL"
  if s.mode in ["bay","repair"] and (r.ignition or r.distance_mm>0 or r.impact_id>0 or r.hard_brake):
   return "SERVICE_LOCK"
- var gate := Math.allowed(s.components,s.fuel_ml)
  if gate.drive_permission=="tow_only" and r.distance_mm>0 and not r.towed:
   return "TOW_REQUIRED"
  return ""
@@ -174,11 +173,11 @@ func tick_vehicle(vehicle_id: Variant, telemetry: Variant) -> Dictionary:
   return _fail("CAPACITY")
  var before: Dictionary = _records[vehicle_id]
  var r: Variant = telemetry
- var error := _validate_tick(before,r)
+ var gate:=Math.allowed(before.components,before.fuel_ml)
+ var error := _validate_tick(before,r,gate)
  if not error.is_empty():
   return _fail(error)
  var s := before.duplicate(true)
- var gate := Math.allowed(s.components,s.fuel_ml)
  var start := false
  var live: bool = s.combustion
  var stop := "none"
@@ -209,7 +208,8 @@ func tick_vehicle(vehicle_id: Variant, telemetry: Variant) -> Dictionary:
   s.impact_serial = r.impact_id
   if effects.impact_severity_bp>0:
    s.damage_zone = r.impact_zone
- var after_gate := Math.allowed(s.components,s.fuel_ml)
+ # Free-drive without impact leaves both fuel and components exactly unchanged.
+ var after_gate := gate if _free_drive and r.impact_id==0 else Math.allowed(s.components,s.fuel_ml)
  if after_gate.drive_permission=="tow_only":
   live = false
   stop = "tow"
@@ -224,7 +224,7 @@ func tick_vehicle(vehicle_id: Variant, telemetry: Variant) -> Dictionary:
  s.last_start = start
  s.last_stop = stop
  s.last_move_mm = r.distance_mm
- return _save(s,"TICKED",effects)
+ return _save(s,"TICKED",effects,after_gate)
 
 func service_vehicle(vehicle_id: Variant, expected_revision: Variant, request: Variant) -> Dictionary:
  if not _id(vehicle_id) or not _records.has(vehicle_id):

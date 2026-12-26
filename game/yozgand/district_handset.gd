@@ -33,6 +33,8 @@ func setup(owner:CanvasLayer,player:CharacterBody3D,land:Node3D,input:Control,pa
 		_voice.set_handset_answer_gate(focused_call_recipient)
 		if _voice.has_method("set_public_handset_reader"):
 			_voice.set_public_handset_reader(public_handset_pose)
+		if _voice.has_method("set_public_torch_reader"):
+			_voice.set_public_torch_reader(public_torch_on)
 		_build_voice_hud()
 		_voice.peer_presence_changed.connect(_voice_presence_changed)
 		_voice.call_state_changed.connect(_voice_changed)
@@ -108,6 +110,9 @@ func pocket()->void:
 	_focus_requested=false
 	_pocket_after_call=false
 	if is_out():phone.put_away()
+
+func public_torch_on()->bool:
+	return _app_focused and not _app_paused and is_instance_valid(phone) and is_instance_valid(phone.flashlight) and phone.flashlight.is_visible_in_tree() and not phone.mounted()
 
 func public_handset_pose()->int:
 	return phone.public_handset_pose() if _app_focused and not _app_paused and is_instance_valid(phone) else Phone.PUBLIC_POCKET

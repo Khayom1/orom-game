@@ -406,6 +406,10 @@ func _mount(networked:bool,solo_checkpoint:Dictionary={})->void:
 			_exit_to_title()
 			menu.show_status("Маҳалли оғоз пурра бор нашуд. Аз нав кӯшиш кунед.",true)
 			return
+		if scene.solo_resume_recovered and SoloCheckpoint.preserve_previous()!=OK:
+			_exit_to_title()
+			menu.show_status("Захираи аслӣ нигоҳ дошта нашуд. Маълумот тағйир наёфт.",true)
+			return
 	if networked:
 		var resume:Array=lan.take_resume_checkpoint()
 		var condition:PackedByteArray=lan.take_resume_condition()
@@ -432,6 +436,8 @@ func _mount(networked:bool,solo_checkpoint:Dictionary={})->void:
 	_solo_mounted=not networked
 	_solo_save_warned=false
 	_save_solo()
+	if not networked and scene.solo_resume_recovered:
+		scene.fleet._message("Бозӣ аз ҷои бехатар идома ёфт. Захираи пешина нигоҳ дошта шуд.")
 	print("OROM_STARTUP ready")
 	if mobile_startup_profile:_clear_after_presented(ticket)
 

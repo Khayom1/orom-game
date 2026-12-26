@@ -241,7 +241,7 @@ func validate(p:Vector3,yaw:float,dims:Vector3,existing:RigidBody3D=null,deliver
 	var land:Node3D=fleet.land
 	if not p.is_finite() or not is_finite(yaw) or not land.valid_visit_position(p):return {}
 	if (delivery or fleet.actor.enabled) and p.slide(Vector3.UP).distance_to(fleet.actor.global_position.slide(Vector3.UP))<4.:return {}
-	var excluded:Array[RID]=[]
+	var excluded:Array[RID]=[fleet.actor.get_rid()] if not delivery and not fleet.actor.enabled else []
 	if is_instance_valid(existing):excluded.append(existing.get_rid())
 	var xz:=Vector2(p.x,p.z)
 	var hit:Dictionary=fleet._ground(xz,excluded)
