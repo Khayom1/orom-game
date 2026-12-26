@@ -164,7 +164,8 @@ jobs:
           "$ANDROID_HOME/build-tools/35.0.1/aapt2" dump permissions "$apk" | tee build/permissions.txt
           "$ANDROID_HOME/build-tools/35.0.1/aapt2" dump xmltree "$apk" --file AndroidManifest.xml > build/manifest.txt
           python tools/check_apk.py "$apk" --require-notices --source-commit "$(git rev-parse HEAD)" --report build/apk.json
-          python tools/verify_code38_test_delivery.py "$apk" build/badging.txt build/permissions.txt build/manifest.txt build/signature.txt "$RUNNER_TEMP/code38-preview.der"
+          python tools/verify_code38_test_delivery.py --test-provider-parser
+          python tools/verify_code38_test_delivery.py "$apk" build/badging.txt build/permissions.txt build/manifest.txt build/signature.txt "$RUNNER_TEMP/code38-preview.der" || { cat build/manifest.txt; exit 1; }
           (cd build && sha256sum VEYLROAD-Code38-test-ARM64.apk > SHA256SUMS)
       - name: Verified test APK and exact provenance
         uses: actions/upload-artifact@v6

@@ -8,6 +8,85 @@ import sys
 
 PACKAGE = "com.orom.stillwaters.optimizedworld.code38test"
 LABEL = "VEYLROAD Code38 TEST"
+def verify_provider_tree(text):
+    """Only direct application providers register Android authorities.
+
+    AAPT also reports provider-shaped package visibility queries, which do
+    not register providers. Preserve strict checks for the actual application.
+    """
+    elements = []
+    records = []
+    packages = []
+    attr = re.compile(r'^A: (?:http://schemas\.android\.com/apk/res/android:|android:)?'
+                      r'(package|name|authorities)(?:\(0x[0-9a-fA-F]+\))?="([^"]*)"')
+    for line in text.splitlines():
+        value = line.lstrip()
+        indent = len(line) - len(value)
+        if value.startswith("E: "):
+            while elements and elements[-1][0] >= indent:
+                elements.pop()
+            kind = value.split()[1]
+            row = None
+            if kind == "provider" and [e[1] for e in elements] == ["manifest", "application"]:
+                row = {}
+                records.append(row)
+            elements.append((indent, kind, row))
+        elif elements and (match := attr.match(value)):
+            key, val = match.groups()
+            _, kind, row = elements[-1]
+            if kind == "manifest" and key == "package":
+                packages.append(val)
+            if row is not None and key in ("name", "authorities"):
+                assert key not in row, f"duplicate provider attribute: {key}"
+                row[key] = val
+    assert packages == [PACKAGE], "manifest package mismatch"
+    assert records, "manifest has no application provider records"
+    authorities = {}
+    for row in records:
+        owner = row.get("name")
+        names = row.get("authorities", "").split(";")
+        assert owner and all(names), f"incomplete provider {row}"
+        for authority in names:
+            assert authority not in authorities, f"duplicate registered content provider {authority}: {authorities.get(authority)} and {owner}"
+            assert authority.startswith(PACKAGE + "."), f"content provider not isolated: {authority}"
+            authorities[authority] = owner
+    required = {"androidx.core.content.FileProvider", "androidx.startup.InitializationProvider"}
+    assert required.issubset(set(authorities.values())), f"expected file/initialization providers missing: {authorities}"
+    print("Registered application providers:", authorities)
+    return authorities
+
+
+def test_provider_tree():
+    def fixture(second):
+        return f'''E: manifest (line=1)
+  A: package="{PACKAGE}"
+  E: queries (line=2)
+    E: provider (line=3)
+      A: android:authorities(0x01010018)="{PACKAGE}.fileprovider"
+    E: provider (line=4)
+      A: android:authorities(0x01010018)="com.example.external"
+  E: application (line=5)
+    E: provider (line=6)
+      A: android:name(0x01010003)="androidx.core.content.FileProvider"
+      A: android:authorities(0x01010018)="{PACKAGE}.fileprovider"
+    E: provider (line=7)
+      A: http://schemas.android.com/apk/res/android:name(0x01010003)="androidx.startup.InitializationProvider"
+      A: http://schemas.android.com/apk/res/android:authorities(0x01010018)="{second}"'''
+    assert len(verify_provider_tree(fixture(PACKAGE + ".androidx-startup"))) == 2
+    for invalid in [PACKAGE + ".fileprovider", "com.orom.stillwaters.optimizedworld.androidx-startup"]:
+        try:
+            verify_provider_tree(fixture(invalid))
+        except AssertionError:
+            pass
+        else:
+            raise AssertionError("invalid registered provider was accepted")
+    print("PROVIDER_PARSER_OK: query-only authorities ignored, duplicate/foreign registrations rejected")
+
+
+if sys.argv[1:] == ["--test-provider-parser"]:
+    test_provider_tree()
+    raise SystemExit(0)
+
 apk, badging, perms, manifest, signature, cert = map(Path, sys.argv[1:])
 b = badging.read_text()
 assert re.search(r"^package: name='" + re.escape(PACKAGE) + r"' versionCode='38' versionName='0\.5\.8'", b, re.M), "wrong package/version"
@@ -17,13 +96,7 @@ p = perms.read_text()
 assert re.findall(r"^package:\s+([^\s]+)\s*$", p, re.M) == [PACKAGE], "permission package mismatch"
 declared = set(re.findall(r"^uses-permission(?:-sdk-\d+)?:\s+name='([^']+)'", p, re.M))
 assert declared == {"android.permission.INTERNET", "android.permission.RECORD_AUDIO"}, f"unexpected permission set {declared}"
-m = manifest.read_text()
-assert re.search(r'\bpackage(?:\(0x[0-9a-fA-F]+\))?="' + re.escape(PACKAGE) + '"', m), "manifest package mismatch"
-authorities = []
-for group in re.findall(r'authorities(?:\(0x[0-9a-fA-F]+\))?="([^"]+)"', m):
-    authorities.extend(group.split(";"))
-assert len(set(authorities)) == len(authorities), "duplicate content provider"
-assert all(a.startswith(PACKAGE + ".") for a in authorities), f"content provider not isolated: {authorities}"
+verify_provider_tree(manifest.read_text())
 s = signature.read_text()
 digests = re.findall(r"Signer #\d+ certificate SHA-256 digest: ([0-9a-fA-F]+)", s)
 assert digests == [hashlib.sha256(cert.read_bytes()).hexdigest()], "APK signer differs from separate preview signer"
