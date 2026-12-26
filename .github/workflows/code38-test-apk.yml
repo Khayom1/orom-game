@@ -169,9 +169,15 @@ jobs:
           # Godot 4.6.3 prebuilt export rewrites both provider authorities to
           # .fileprovider. Let the matching official Gradle template perform
           # Android manifest merging and applicationId placeholder expansion.
-          godot --headless --path . --editor --install-android-build-template --quit 2>&1 | tee build/install-android-template.log
-          test -f android/build/build.gradle
-          test -f android/.build_version
+          # Mirror the official 4.6.3 template installer: the standalone
+          # headless --quit process exited before installing the archive.
+          mkdir -p android/build
+          unzip -q "$HOME/.local/share/godot/export_templates/$GODOT_VERSION.stable/android_source.zip" -d android/build
+          printf '%s.stable\n' "$GODOT_VERSION" > android/.build_version
+          touch android/build/.gdignore
+          chmod +x android/build/gradlew
+          test -s android/build/build.gradle
+          test -s android/.build_version
           sed -i 's/^gradle_build\/use_gradle_build=false$/gradle_build\/use_gradle_build=true/' export_presets.cfg
           grep -Fx 'gradle_build/use_gradle_build=true' export_presets.cfg
           godot --headless --path . --export-debug Android "$apk" 2>&1 | tee build/export.log
