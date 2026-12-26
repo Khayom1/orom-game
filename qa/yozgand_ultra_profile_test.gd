@@ -119,6 +119,20 @@ func run()->void:
 		await tap("UltraAaButton")
 		need(not g.ultra_smaa,"original AA can be restored")
 	await tap("MenuBack")
-	g.queue_free();await frames(4)
+	# The local guard holds a RefCounted script resource. Release it before
+	# quitting, after the finished scenario has returned from its coroutine.
+	guard=null;marker=null
+	_finish_after_release.call_deferred()
+
+func _finish_after_release()->void:
+	if is_instance_valid(current_scene):
+		var scene:=current_scene
+		current_scene=null
+		scene.queue_free()
+		await process_frame
+		if is_instance_valid(scene):
+			push_error("Ultra fixture scene did not release")
+			errors+=1
+	await frames(12)
 	print("ULTRA_PROFILE ",count-errors,"/",count)
 	quit(1 if errors else 0)
