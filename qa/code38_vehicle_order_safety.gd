@@ -8,6 +8,8 @@ const Condition=preload("res://game/yozgand/fleet/runtime/condition/vehicle_cond
 
 class Visit extends CanvasLayer:
 	var primary:=true
+	var deliveries:Array[String]=[]
+	func accept_delivered_checkpoint_vehicle(car:RigidBody3D)->void:deliveries.append(car.instance_id)
 class Walker extends CharacterBody3D:
 	var enabled:=true
 	var in_water:=false
@@ -94,6 +96,10 @@ func run()->void:
 	barrier.queue_free();await frames(3)
 	var roof:=box(world,Vector3(8,.3,8),Vector3(8,5,0));await frames(2)
 	ck(orders.validate(Vector3(8,0,0),0.,dims).is_empty(),"building roof rejected even when vehicle fits underneath")
+	ck(not orders.validate(Vector3(8,0,0),0.,dims,null,false).is_empty(),"legitimate saved car under high roof remains restorable")
+	var low_roof:=box(world,Vector3(8,.3,8),Vector3(8,1.2,0));await frames(2)
+	ck(orders.validate(Vector3(8,0,0),0.,dims,null,false).is_empty(),"saved car still cannot intersect a low awning")
+	low_roof.queue_free();await frames(2)
 	roof.queue_free();await frames(3)
 	wet.all_wet=true
 	ck(orders.validate(Vector3(8,0,0),0.,dims).is_empty(),"water anywhere in footprint rejected")
@@ -109,10 +115,12 @@ func run()->void:
 	ck(orders.validate(Vector3(0,0,0),0.,dims).is_empty(),"no summon onto player")
 	orders.request(model);orders.tick();await frames(2)
 	ck(fleet.cars.size()==1 and orders.owned("yozgand_parked_01")!=null and "омад" in orders.status,"one native calibrated Opel is created, stable ID")
+	ck(session.deliveries==["yozgand_parked_01"],"save backend gets successful stable ID only after native materialization")
 	if fleet.cars.is_empty():quit(1);return
 	var original:=fleet.cars[0];var before:=original.global_position
 	orders.request(model);orders.tick()
 	ck(fleet.cars.size()==1 and "интизор" in orders.status,"cooldown and second request no duplicate")
+	ck(session.deliveries.size()==1,"rejected request cannot consume dormant checkpoint")
 	actor.global_position=Vector3(-9,0.,0.);await frames(2);orders.next_request=0
 	orders.request(model);orders.tick();await frames(2)
 	ck(fleet.cars.size()==1 and fleet.cars[0]==original and original.global_position.distance_to(before)>3.,"same instance relocates preserving unique identity")
@@ -124,9 +132,9 @@ func run()->void:
 	orders.request(model);orders.tick()
 	ck(original.global_position==before and orders.pending.is_empty() and "LAN" in orders.status,"unnegotiated LAN summon fails closed")
 	fleet.lan_role=""
-	actor.enabled=false
+	actor.enabled=true
 	var restored:=orders.restore("yozgand_corolla_01",Vector3(-6,0.,0.),0.)
-	ck(restored!=null and restored.instance_id=="yozgand_corolla_01","nearby validated parked save ID can rehydrate without user-order spacing")
+	ck(restored!=null and restored.instance_id=="yozgand_corolla_01","nearby validated parked save ID can rehydrate during walking without user-order spacing")
 	ck(orders.restore("unknown-id",Vector3(18,0.,0.),0.)==null,"unknown save model blocked")
 	if restored:
 		ck(orders.restore("yozgand_corolla_01",Vector3(17,0.,0.),0.)==restored and fleet.cars.size()==2,"duplicate save ID not respawned")
