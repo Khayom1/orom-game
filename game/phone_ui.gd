@@ -12,9 +12,9 @@ const APPS := {
 	"contacts":{"name":"Тамосҳо","color":"e7a05f"}, "clock":{"name":"Соат","color":"8a83aa"},
 	"store":{"name":"Барномаҳо","color":"9872d6"}, "calculator":{"name":"Ҳисобкунак","color":"73ac7e"},
 	"notes":{"name":"Ёддоштҳо","color":"d7a958"}, "flashlight":{"name":"Чароғак","color":"5d98af"},
-	"companion":{"name":"Ҳамроҳ","color":"528a79"},
+	"cars":{"name":"Мошинҳо","color":"314c64"}, "companion":{"name":"Ҳамроҳ","color":"528a79"},
 	"memory":{"name":"Ҷуфтҳо","color":"af71c5"}, "breathing":{"name":"Нафас","color":"62b8a9"}}
-const CORE := ["phone","messages","gallery","camera","maps","weather","music","settings","contacts","clock","store","companion"]
+const CORE := ["phone","messages","gallery","camera","maps","weather","music","settings","contacts","clock","store","companion","cars"]
 const PAPER := Color("f5f6fa")
 const INK := Color("243446")
 var phone: Node
@@ -37,6 +37,7 @@ var _icons := {}
 var _swipe_origin := Vector2.ZERO
 var _swipe_pointer := -99
 var _fleet_page: Control
+var _car_order_status:Label
 var _map: Control
 var _map_distance: Label
 var _district_map: Control
@@ -80,7 +81,12 @@ func setup(owner_phone: Node) -> void:
 	phone = owner_phone
 	size = Vector2(480,1000)
 	mouse_filter = Control.MOUSE_FILTER_STOP
-	for id in APPS: _icons[id] = load("res://assets/phone/icons/"+id+".svg")
+	for id in APPS:
+		if id=="cars":
+			var icon:=Image.new()
+			icon.load_svg_from_string('<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96"><rect x="4" y="4" width="88" height="88" rx="24" fill="#314c64"/><path d="M23 48L31 31H65L73 48L78 53V66H68V60H28V66H18V53Z" fill="#fff"/><path d="M33 35L27 46H69L63 35Z" fill="#314c64"/><circle cx="28" cy="53" r="4" fill="#314c64"/><circle cx="68" cy="53" r="4" fill="#314c64"/></svg>')
+			_icons[id]=ImageTexture.create_from_image(icon)
+		else:_icons[id] = load("res://assets/phone/icons/"+id+".svg")
 	_icons.folder = load("res://assets/phone/icons/folder.svg")
 	gui_input.connect(_shell_input)
 	show_home()
@@ -161,6 +167,7 @@ func _clear() -> void:
 	chrome=Control.new(); chrome.size=size; chrome.mouse_filter=Control.MOUSE_FILTER_IGNORE; add_child(chrome)
 	_weather_fields.clear(); _district_weather_label=null; _battery_fields.clear(); _clock_fields.clear()
 	_fleet_page=null
+	_car_order_status=null
 	_map=null; _camera_preview=null; _music_play=null; _media_picture=null; _calc_display=null
 	_video_play=null;_video_progress=null
 	_stopwatch_label=null; _breath_label=null; _breath_orb=null; _note_editor=null
@@ -219,11 +226,12 @@ func show_home(page := -1) -> void:
 		var ids := ["maps","weather","music","store","contacts","settings"]
 		for i in ids.size(): _icon(content,ids[i],Vector2(30+(i%4)*114,367+(i/4)*140))
 		_icon(content,"folder",Vector2(258,507),true,_folder)
-		_icon(content,"clock",Vector2(372,507))
+		_icon(content,"cars" if is_instance_valid(phone.district_order_fleet) else "clock",Vector2(372,507))
 	else:
 		_battery_widget(Rect2(27,94,210,128))
 		_clock_widget(Rect2(255,94,198,128))
 		var ids := ["companion","contacts","settings","store"]
+		if is_instance_valid(phone.district_order_fleet):ids.append("clock")
 		for id in ["calculator","notes","flashlight","memory","breathing"]:
 			if phone.store.installed(id): ids.append(id)
 		for i in ids.size(): _icon(content,ids[i],Vector2(30+(i%4)*114,277+(i/4)*140))
@@ -293,6 +301,7 @@ func back() -> void:
 
 func open_app(id: String) -> void:
 	if not APPS.has(id): return
+	if id=="cars" and not is_instance_valid(phone.district_order_fleet):return
 	if id not in CORE and not phone.store.installed(id): notify("Ин барнома насб нашудааст."); return
 	_app_base(id,id=="camera" or id=="gallery")
 	match id:
@@ -313,7 +322,41 @@ func open_app(id: String) -> void:
 		"flashlight": _flashlight()
 		"memory": _memory()
 		"breathing": _breathing_app()
+		"cars": _car_order_app()
 	_refresh_live()
+
+func _car_order_app()->void:
+	var fleet:Node=phone.district_order_fleet
+	_label(content,"Мошинҳо",Rect2(23,113,434,48),32)
+	_car_order_status=_label(content,"",Rect2(23,166,434,110),22)
+	_car_order_status.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	if fleet.orders==null:
+		_car_order_status.text="Хидмат ҳоло дастрас нест.";return
+	var order=fleet.orders
+	_car_order_status.text=order.status
+	var list:=ScrollContainer.new()
+	list.position=Vector2(20,284);list.size=Vector2(440,625)
+	list.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
+	content.add_child(list)
+	var stack:=VBoxContainer.new()
+	stack.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	stack.add_theme_constant_override("separation",10)
+	list.add_child(stack)
+	for row:Dictionary in order.rows():
+		var model:String=row.model_key
+		var card:=Panel.new();card.custom_minimum_size=Vector2(424,136)
+		card.add_theme_stylebox_override("panel",_style(Color.WHITE,20))
+		stack.add_child(card)
+		_label(card,order.title(model),Rect2(14,5,400,42),24)
+		var b:=_button(card,"Фармоиш",Rect2(14,62,396,58),func():order.request(model);_car_order_status.text=order.status,Color("d9efe7"),22)
+		b.disabled=not order.enabled() or not order.available(row)
+		if not order.available(row):b.text="Ҳоло дастрас нест"
+	for name:String in order.unavailable_rows():
+		var card:=Panel.new();card.custom_minimum_size=Vector2(424,88)
+		card.add_theme_stylebox_override("panel",_style(Color("e6e9ed"),15))
+		stack.add_child(card)
+		_label(card,name,Rect2(14,5,396,34),23)
+		_label(card,"Танҳо нақлиёти NPC",Rect2(14,45,396,32),18,Color("536071"))
 
 func _finder() -> void:
 	_app_base("search")
@@ -329,6 +372,7 @@ func _finder() -> void:
 	var refresh := func(query: String):
 		for child in results.get_children(): results.remove_child(child); child.queue_free()
 		for id in APPS:
+			if id=="cars" and not is_instance_valid(phone.district_order_fleet):continue
 			if id not in CORE and not phone.store.installed(id): continue
 			if not query.is_empty() and not str(APPS[id].name).to_lower().contains(query.to_lower()): continue
 			var button := _button(results,str(APPS[id].name),Rect2(0,0,430,54),func(): open_app(id))
@@ -940,6 +984,8 @@ func _refresh_live() -> void:
 		var status: String = phone.district_weather_text()
 		if _district_weather_label.text != status: _district_weather_label.text = status
 	if is_instance_valid(_fleet_page): _fleet_page.refresh()
+	if is_instance_valid(_car_order_status) and is_instance_valid(phone.district_order_fleet) and phone.district_order_fleet.orders!=null:
+		_car_order_status.text=phone.district_order_fleet.orders.status
 	if is_instance_valid(status_time):status_time.text=phone.world_time()
 	if is_instance_valid(status_battery):status_battery.text=phone.battery_text()
 	if is_instance_valid(status_connection):status_connection.text=_connection_caption()
