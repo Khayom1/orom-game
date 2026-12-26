@@ -134,7 +134,12 @@ jobs:
           set -euo pipefail
           gate() {
             local script="$1" marker="$2" logfile="$3"
-            timeout 300 godot --headless --path . --script "$script" 2>&1 | tee "build/$logfile"
+            # Each native scenario starts with a fresh isolated save/settings directory.
+            # In particular, the vehicle-order test must not turn the following
+            # FPS test's fresh SoloButton into Continue/NewGameButton.
+            local qa_data
+            qa_data="$(mktemp -d "$RUNNER_TEMP/code38-qa.XXXXXXXX")"
+            XDG_DATA_HOME="$qa_data" timeout 300 godot --headless --path . --script "$script" 2>&1 | tee "build/$logfile"
             grep -F "$marker" "build/$logfile"
             if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' "build/$logfile"; then exit 1; fi
           }
