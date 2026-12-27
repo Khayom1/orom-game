@@ -42,6 +42,7 @@ func phase(label:String)->void:
  set_mat(old);var a:=await hash_img();var base:=metrics();var aa:=await hash_img()
  set_mat(candidate);var b:=await hash_img();var bb:=await hash_img();var cand:=metrics()
  set_mat(old);var returned:=await hash_img()
+ print("STREET_DEPTH_TRACE ",label," aa=",a," ",aa," return=",returned," b=",b," bb=",bb," metrics=",base," ",cand)
  ck(not a.is_empty() and a==aa and a==returned,label+" A/A restored")
  ck(a==b and b==bb and base==cand,label+" exact pixel SHA + draws/tris/shadows")
  if a.is_empty() or a!=b or a!=aa or a!=returned or b!=bb or base!=cand:return
@@ -56,6 +57,7 @@ func run()->void:
  if not ck(Engine.get_version_info().string.begins_with("4.6.3") and RenderingServer.get_current_rendering_method()=="mobile" and DisplayServer.get_name()!="headless","pinned Mobile Vulkan"):quit(2);return
  vp=SubViewport.new();vp.size=SIZE;vp.own_world_3d=true;vp.msaa_3d=Viewport.MSAA_4X;vp.anisotropic_filtering_level=Viewport.ANISOTROPY_16X;vp.scaling_3d_scale=1.;vp.render_target_update_mode=SubViewport.UPDATE_DISABLED;root.add_child(vp)
  vp.set_meta(&"orom_ultra",true)
+ RenderingServer.set_render_loop_enabled(false)
  route=AREA.instantiate();vp.add_child(route)
  if not ck(route.build_ok,"real village built"):quit(2);return
  var src:=route.get_node_or_null("RoadsFieldsAndRills/RoadFieldSurface") as MeshInstance3D
@@ -63,7 +65,9 @@ func run()->void:
  var copy:=src.duplicate(0) as MeshInstance3D
  vp.add_child(copy);copy.global_transform=src.global_transform;copy.process_mode=Node.PROCESS_MODE_DISABLED;road.append(copy)
  old=src.get_active_material(0) as ShaderMaterial
- if not ck(old!=null and old.shader!=null and old.get_shader_parameter("north_verge_finish")==true,"actual enabled verge uniform"):quit(2);return
+ if not ck(old!=null and old.shader!=null,"actual source material"):quit(2);return
+ var configured:Variant=old.get_shader_parameter("north_verge_finish")
+ if not ck(configured==null or configured==true,"verge default true, no explicit false override"):quit(2);return
  var code:=old.shader.code
  var anchor:="uniform bool north_verge_finish = true;"
  var discard_line:="\t\tif(!north_verge_finish){discard;}"
@@ -86,7 +90,7 @@ func run()->void:
  cam=Camera3D.new();vp.add_child(cam);cam.current=true;cam.fov=62.;cam.position=p+Vector3.UP*1.62;cam.look_at(ahead+Vector3.UP*.15)
  spot=SpotLight3D.new();spot.light_energy=8.;spot.spot_range=45.;spot.spot_angle=40.;spot.position=p+Vector3.UP*.7+direction*1.5;spot.shadow_enabled=true;vp.add_child(spot);spot.look_at(ahead+Vector3.UP*.15)
  shadow_wall=MeshInstance3D.new();var box:=BoxMesh.new();box.size=Vector3(1.6,2.7,1.6);shadow_wall.mesh=box;shadow_wall.position=p+direction*6.+Vector3.UP*1.35;vp.add_child(shadow_wall)
- route.process_mode=Node.PROCESS_MODE_DISABLED;spot.hide();shadow_wall.hide();vp.render_target_update_mode=SubViewport.UPDATE_ALWAYS;RenderingServer.directional_shadow_atlas_set_size(4096,false);RenderingServer.viewport_set_measure_render_time(vp.get_viewport_rid(),true)
+ route.process_mode=Node.PROCESS_MODE_DISABLED;spot.hide();shadow_wall.hide();vp.render_target_update_mode=SubViewport.UPDATE_ALWAYS;RenderingServer.set_render_loop_enabled(true);RenderingServer.directional_shadow_atlas_set_size(4096,false);RenderingServer.viewport_set_measure_render_time(vp.get_viewport_rid(),true)
  set_mat(old);var visible:=await hash_img()
  for m in road:m.hide()
  var hidden:=await hash_img()

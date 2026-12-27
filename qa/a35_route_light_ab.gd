@@ -44,6 +44,7 @@ func phase(label:String)->void:
  set_mat(old);var a:=await hash_img();var base:=metrics();var aa:=await hash_img()
  set_mat(candidate);var b:=await hash_img();var bb:=await hash_img();var cand:=metrics()
  set_mat(old);var returned:=await hash_img()
+ print("ROUTE_LIGHT_TRACE ",label," aa=",a," ",aa," return=",returned," b=",b," bb=",bb," metrics=",base," ",cand)
  ck(not a.is_empty() and a==aa and a==returned,label+" A/A restored")
  ck(a==b and b==bb and base==cand,label+" exact pixel SHA + draws/tris/shadows")
  if a.is_empty() or a!=b or a!=aa or a!=returned or b!=bb or base!=cand:return
@@ -57,6 +58,7 @@ func phase(label:String)->void:
 func run()->void:
  if not ck(Engine.get_version_info().string.begins_with("4.6.3") and RenderingServer.get_current_rendering_method()=="mobile" and DisplayServer.get_name()!="headless","pinned Mobile Vulkan"):quit(2);return
  vp=SubViewport.new();vp.size=SIZE;vp.own_world_3d=true;vp.msaa_3d=Viewport.MSAA_4X;vp.anisotropic_filtering_level=Viewport.ANISOTROPY_16X;vp.scaling_3d_scale=1.;vp.render_target_update_mode=SubViewport.UPDATE_DISABLED;root.add_child(vp)
+ RenderingServer.set_render_loop_enabled(false)
  route=Route.new();vp.add_child(route)
  if not ck(route.setup(DATA.data,Callable(),[],DEM.data),"real route samples and authored materials"):quit(2);return
  var p:Vector3=route.point_at(3300.);var ahead:Vector3=route.point_at(3315.);var direction:Vector3=(ahead-p).normalized()
@@ -64,7 +66,12 @@ func run()->void:
   var range:Vector2i=route.cell_ranges[i]
   if route.station[range.y]<3180. or route.station[range.x]>3500.:continue
   var piece:MeshInstance3D=route._make_road(i)
-  if piece!=null:road.append(piece)
+  if piece!=null:
+   var copy:=MeshInstance3D.new()
+   copy.mesh=piece.mesh;copy.cast_shadow=piece.cast_shadow
+   copy.visibility_range_begin=piece.visibility_range_begin;copy.visibility_range_end=piece.visibility_range_end
+   vp.add_child(copy);copy.global_transform=piece.global_transform
+   copy.process_mode=Node.PROCESS_MODE_DISABLED;road.append(copy)
  if not ck(road.size()>=2,"actual authored route cells"):quit(2);return
  old=route.road_mat
  var code:=old.shader.code
@@ -84,7 +91,7 @@ func run()->void:
  cam=Camera3D.new();vp.add_child(cam);cam.current=true;cam.fov=62.;cam.position=p+Vector3.UP*1.62;cam.look_at(ahead+Vector3.UP*.15)
  spot=SpotLight3D.new();spot.light_energy=8.;spot.spot_range=45.;spot.spot_angle=40.;spot.position=p+Vector3.UP*.7+direction*1.5;spot.shadow_enabled=true;vp.add_child(spot);spot.look_at(ahead+Vector3.UP*.15)
  shadow_wall=MeshInstance3D.new();var box:=BoxMesh.new();box.size=Vector3(1.6,2.7,1.6);shadow_wall.mesh=box;shadow_wall.position=p+direction*6.+Vector3.UP*1.35;vp.add_child(shadow_wall)
- route.process_mode=Node.PROCESS_MODE_DISABLED;spot.hide();shadow_wall.hide();vp.render_target_update_mode=SubViewport.UPDATE_ALWAYS;RenderingServer.directional_shadow_atlas_set_size(4096,false);RenderingServer.viewport_set_measure_render_time(vp.get_viewport_rid(),true)
+ route.process_mode=Node.PROCESS_MODE_DISABLED;route.hide();spot.hide();shadow_wall.hide();vp.render_target_update_mode=SubViewport.UPDATE_ALWAYS;RenderingServer.set_render_loop_enabled(true);RenderingServer.directional_shadow_atlas_set_size(4096,false);RenderingServer.viewport_set_measure_render_time(vp.get_viewport_rid(),true)
  set_mat(old);var visible:=await hash_img()
  for m in road:m.hide()
  var hidden:=await hash_img()
