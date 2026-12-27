@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        fixture: [route_light, street_depth]
+        fixture: [taxi_headway, market_partition]
     env:
       GODOT_VERSION: '4.6.3'
       GODOT_RELEASE: '4.6.3-stable'
@@ -133,22 +133,33 @@ jobs:
               'engine': '4.6.3', 'target': 'native Android ARM64; x86_64 export is QA only'}, indent=2) + '\n')
           Path('build/SOURCE_COMMIT').write_text(commit + '\n')
           PYBUILD
-      - name: Offline mathematical budget and exact shader parity
+      - name: Exact taxi headway control
+        if: matrix.fixture == 'taxi_headway'
         shell: bash
-        env:
-          FIXTURE: ${{ matrix.fixture }}
         run: |
           set -euo pipefail
           python -B qa/test_a35_gpu_budget.py
           python -B tools/a35_gpu_budget.py --native-gpu-ms 62.14 --process-ms 44.27 --physics-ms 41.61 | tee build/a35-budget.json
+          export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/a35-taxi.XXXXXXXX")"
+          timeout 600 godot --headless --path . --audio-driver Dummy --script res://qa/a35_taxi_headway_ab.gd 2>&1 | tee build/a35-control.log
+          grep -F 'HEADWAY_FINAL 7851/7851' build/a35-control.log
+          grep -F 'HEADWAY_AB cases=440' build/a35-control.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|ERROR:|HEADWAY_FAIL' build/a35-control.log; then exit 1; fi
+      - name: Market raw structure and exact native rendering
+        if: matrix.fixture == 'market_partition'
+        shell: bash
+        run: |
+          set -euo pipefail
+          export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/a35-market.XXXXXXXX")"
+          timeout 180 godot --headless --path . --audio-driver Dummy --script res://qa/a35_market_partition_ab.gd -- --raw-only 2>&1 | tee build/a35-market-raw.log
+          grep -F 'MARKET_RAW_ONLY ' build/a35-market-raw.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|ERROR:|MARKET_PART FAIL' build/a35-market-raw.log; then exit 1; fi
           export VK_ICD_FILENAMES="$(find /usr/share/vulkan/icd.d -name 'lvp_icd*.json' | head -1)"
           test -s "$VK_ICD_FILENAMES"
           export LIBGL_ALWAYS_SOFTWARE=1
-          export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/a35-cost.XXXXXXXX")"
-          timeout 1800 xvfb-run -a -s '-screen 0 1024x768x24' godot --path . --rendering-method mobile --rendering-driver vulkan --audio-driver Dummy --resolution 640x360 --script "res://qa/a35_${FIXTURE}_ab.gd" 2>&1 | tee build/a35-control.log
-          prefix="$(printf '%s' "$FIXTURE" | tr '[:lower:]' '[:upper:]')"
-          grep -E "${prefix}_TOTAL [0-9]+/[0-9]+ failures=0" build/a35-control.log
-          test "$(grep -c "^${prefix}_TIMING " build/a35-control.log)" -eq 3
+          timeout 1800 xvfb-run -a -s '-screen 0 1024x768x24' godot --path . --rendering-method mobile --rendering-driver vulkan --audio-driver Dummy --resolution 640x360 --script res://qa/a35_market_partition_ab.gd 2>&1 | tee build/a35-control.log
+          grep -E 'MARKET_PART_RESULT [0-9]+/[0-9]+ failures=0' build/a35-control.log
+          test "$(grep -c '^MARKET_TIMING ' build/a35-control.log)" -eq 4
           if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/a35-control.log; then exit 1; fi
       - name: Upload exact test evidence
         if: always()
@@ -159,5 +170,6 @@ jobs:
           if-no-files-found: warn
           path: |
             build/a35-control.log
+            build/a35-market-raw.log
             build/a35-budget.json
             build/SOURCE_COMMIT
