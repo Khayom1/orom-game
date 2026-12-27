@@ -338,7 +338,8 @@ func _process(delta: float) -> void:
 	# illustrations can never be composited together. Change the source
 	# exactly once at the midpoint, even when a long frame crosses it.
 	if _slide_fade >= 0.0:
-		_slide_fade = minf(1.0, _slide_fade + delta / 1.05)
+		var fade_seconds := 1.05 if page == "loading" else 1.0
+		_slide_fade = minf(1.0, _slide_fade + delta / fade_seconds)
 		if _slide_fade >= .5 and _slide_index != _pending_slide_index:
 			_slide_index = _pending_slide_index
 			_slide_back.texture = _native_slides[_slide_index]
@@ -357,7 +358,7 @@ func _process(delta: float) -> void:
 			_slide_time = 0.0
 		return
 	_slide_time += delta
-	var interval := 4.8 if page == "loading" else 6.5
+	var interval := 4.8 if page == "loading" else 3.0
 	_art_camera(_slide_back, .12 + .88*minf(1.0,_slide_time/interval), _slide_index)
 	if _slide_time >= interval:
 		_pending_slide_index = _choose_next_slide()

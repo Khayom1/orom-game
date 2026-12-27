@@ -71,24 +71,27 @@ func run() -> void:
 	var start_count := screen.get_child_count()
 	var all_continued := true
 	var bag_seen: Dictionary = {screen._slide_index:true}
-	# 4,800 complete transition intervals correspond to over ten hours of
+	# 4,800 complete four-second intervals correspond to 5 h 20 min of
 	# menu time. This is a deterministic state-duration simulation, not a
 	# claim that the app was physically left open for ten hours.
 	for i in range(4800):
 		var former: int = screen._slide_index
-		screen._process(6.6)
+		screen._process(2.75)
+		if screen._slide_fade >= 0.0 or screen._slide_index != former:all_continued=false
+		screen._process(.25)
+		if screen._slide_fade != 0.0:all_continued=false
 		var expected: int = screen._pending_slide_index
 		if former == expected: all_continued=false
 		if bag_seen.size() == screen._native_slides.size(): bag_seen.clear()
 		if bag_seen.has(expected): all_continued=false
 		bag_seen[expected]=true
-		screen._process(.2625)
+		screen._process(.25)
 		if screen._slide_back.texture != screen._native_slides[former] or not is_equal_approx(screen._slide_back.modulate.r,.5) or screen._slide_back.modulate.a!=1.:all_continued=false
-		screen._process(.2625)
+		screen._process(.25)
 		if screen._slide_index != expected or screen._slide_back.texture != screen._native_slides[expected] or screen._slide_back.modulate!=Color.BLACK:all_continued=false
-		screen._process(.2625)
+		screen._process(.25)
 		if screen._slide_back.texture != screen._native_slides[expected] or not is_equal_approx(screen._slide_back.modulate.r,.5) or screen._slide_back.modulate.a!=1.:all_continued=false
-		screen._process(.2625)
+		screen._process(.25)
 		if screen._slide_index != expected or screen._slide_back.texture != screen._native_slides[expected] or screen._slide_back.modulate != Color.WHITE:
 			all_continued=false
 	ck(all_continued,"4800 native slideshow transition intervals wrap forever")
