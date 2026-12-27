@@ -5,6 +5,8 @@ const DISTRICT_PATH := "res://game/yozgand/yozgand_real.tscn"
 const Session = preload("res://game/yozgand/visit.gd")
 const StartMenu = preload("res://game/yozgand/district_start_menu.gd")
 const PerfReport:=preload("res://game/yozgand/district_perf_report.gd")
+const A35Diagnostic:=preload("res://game/yozgand/a35_diagnostic.gd")
+var a35_diagnostic:Node
 const SpawnPreparation:=preload("res://game/yozgand/solo_spawn_preparation.gd")
 var last_spawn_preparation:Dictionary={}
 const SoloCheckpoint:=preload("res://game/yozgand/district_solo_checkpoint.gd")
@@ -75,6 +77,7 @@ func _ready()->void:
 	menu=StartMenu.new()
 	menu.name="DistrictStartMenu"
 	menu.mobile_startup_profile=mobile_startup_profile
+	menu.diagnostic_mode=A35Diagnostic.enabled()
 	menu.recovering_startup=not recovered_from.is_empty()
 	menu.solo_requested.connect(_solo)
 	if menu.has_signal("continue_requested"):menu.connect("continue_requested",_continue_solo)
@@ -88,8 +91,14 @@ func _ready()->void:
 	menu.lobby_start_requested.connect(_host_start_game)
 	menu.settings_changed.connect(_settings_changed)
 	overlay.add_child(menu)
+	if A35Diagnostic.enabled():menu.set_settings({"quality":3,"ultra_smaa":false})
 	_settings_changed(menu.get_settings())
 	menu.show_home()
+	if A35Diagnostic.enabled():
+		a35_diagnostic=A35Diagnostic.new()
+		a35_diagnostic.name="A35Diagnostic"
+		add_child(a35_diagnostic)
+		a35_diagnostic.setup(self)
 	_refresh_solo_continue()
 	if not recovered_from.is_empty():menu.show_status("Оғози пешина қатъ шуд (%s). Танзимоти графикаат нигоҳ дошта шуд."%recovered_from)
 
@@ -129,7 +138,7 @@ func _start_or_interrupt_perf_window(now:int)->bool:
 		return true
 	return false
 func _process(_delta:float)->void:
-	if _solo_mounted and is_instance_valid(session) and Time.get_ticks_msec()>=_solo_due_ms and not session._app_paused and session._app_focused:
+	if _solo_mounted and not A35Diagnostic.enabled() and is_instance_valid(session) and Time.get_ticks_msec()>=_solo_due_ms and not session._app_paused and session._app_focused:
 		_save_solo()
 	if mount_stage!="ready" or _loading or not is_instance_valid(session) or not session.visible or session._app_paused or not session._app_focused or session.visit_controls.menu_open:
 		_reset_perf_window()
@@ -208,18 +217,23 @@ func _notification(what:int)->void:
 		get_tree().quit()
 
 func _make_network_node()->Node:
+	if A35Diagnostic.enabled():return null
 	var script:=load(LAN_PATH) as Script if ResourceLoader.exists(LAN_PATH,"Script") else null
 	return script.new() if script!=null else null
 
 func _settings_changed(values:Dictionary)->void:
 	quality=clampi(int(values.get("quality",2)),0,3 if mobile_startup_profile else 2)
 	ultra_smaa=values.get("ultra_smaa",false)==true
+	if A35Diagnostic.enabled():
+		quality=3
+		ultra_smaa=false
 	get_viewport().scaling_3d_scale = 1.0
 
 func _has_mic_permission()->bool:
 	return OS.get_name()!="Android" or ANDROID_MIC in OS.get_granted_permissions()
 
 func _friends_selected()->void:
+	if A35Diagnostic.enabled():return
 	# One system prompt, only after the real Friends button was tapped.
 	# No input stream exists in this menu or while a lobby is waiting.
 	_voice_allowed=_has_mic_permission()
@@ -241,7 +255,7 @@ func _mic_result(permission:String,granted:bool)->void:
 func _solo()->void:
 	if _loading or is_instance_valid(session):return
 	# Called after New Game confirmation, never by Continue.
-	var preserved:=SoloCheckpoint.preserve_previous()
+	var preserved:=OK if A35Diagnostic.enabled() else SoloCheckpoint.preserve_previous()
 	if preserved!=OK:
 		menu.show_status("Захираи пешина нигоҳ дошта нашуд. Бозии нав оғоз нашуд.",true)
 		return
@@ -250,6 +264,7 @@ func _solo()->void:
 	_mount(false)
 
 func _continue_solo()->void:
+	if A35Diagnostic.enabled():return
 	if _loading or is_instance_valid(session):return
 	var checkpoint:=SoloCheckpoint.read_save()
 	if checkpoint.is_empty():
@@ -263,9 +278,10 @@ func _continue_solo()->void:
 
 func _refresh_solo_continue()->void:
 	if is_instance_valid(menu) and menu.has_method("set_continue_available"):
-		menu.set_continue_available(SoloCheckpoint.valid_save())
+		menu.set_continue_available(false if A35Diagnostic.enabled() else SoloCheckpoint.valid_save())
 
 func _save_solo()->void:
+	if A35Diagnostic.enabled():return
 	if not _solo_mounted or _loading or not is_instance_valid(session):return
 	_solo_due_ms=Time.get_ticks_msec()+SOLO_SAVE_INTERVAL_MS
 	var value:Dictionary=session.capture_solo_checkpoint(_solo_district)
@@ -433,6 +449,7 @@ func _mount(networked:bool,solo_checkpoint:Dictionary={})->void:
 	menu.hide()
 	_loading=false
 	mount_stage="ready"
+	if is_instance_valid(a35_diagnostic):a35_diagnostic.stage("ready")
 	_solo_mounted=not networked
 	_solo_save_warned=false
 	_save_solo()
@@ -445,6 +462,7 @@ func record_mount_stage(stage:String)->void:
 	# A built district is not a presentable local view yet.
 	if _loading and stage=="ready":stage="world_built"
 	mount_stage=stage
+	if is_instance_valid(a35_diagnostic):a35_diagnostic.stage(stage)
 	print("OROM_STARTUP ",stage)
 	if is_instance_valid(menu) and menu.page=="loading":
 		menu.set_loading_stage(stage,str(STAGE_LABELS.get(stage,"Омодасозии манзара"))+"…")

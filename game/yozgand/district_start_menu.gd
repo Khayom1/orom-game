@@ -58,6 +58,7 @@ var _continue_available := false
 var last_perf_sample := ""
 var mobile_startup_profile := false
 var recovering_startup := false
+var diagnostic_mode:=false
 var _values := {"audio_enabled": true, "master_volume": 1.0, "quality": 2, "solo_handbrake": false, "ultra_smaa": false}
 var _card: PanelContainer
 var _hero: VBoxContainer
@@ -605,7 +606,7 @@ func show_home() -> void:
 		_label(_body,"Ҷойи оғоз",17,SOFT)
 		_spawn_choices()
 		_button("SoloButton","Оғози нав",_request_new_game,true)
-	_button("FriendButton", "Бо дӯст", _friend_pressed)
+	if not diagnostic_mode:_button("FriendButton", "Бо дӯст", _friend_pressed)
 	_button("SettingsButton", "Танзимот", _show_settings)
 	_feedback()
 
@@ -853,8 +854,9 @@ func _show_settings() -> void:
 	)
 	slider.drag_ended.connect(func(_changed: bool): _save())
 	_body.add_child(slider)
-	_button("QualityButton", _quality_caption(), _cycle_quality)
-	if mobile_startup_profile and RenderingServer.get_current_rendering_method()!="gl_compatibility":
+	var quality_button:=_button("QualityButton", _quality_caption(), _cycle_quality)
+	if diagnostic_mode:quality_button.disabled=true
+	if not diagnostic_mode and mobile_startup_profile and RenderingServer.get_current_rendering_method()!="gl_compatibility":
 		_button("UltraAaButton", _aa_caption(), _cycle_aa).visible=int(_values.quality)==3
 	_button("HandbrakeButton", _handbrake_caption(), _toggle_handbrake)
 	if mobile_startup_profile:

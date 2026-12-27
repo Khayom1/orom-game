@@ -210,6 +210,17 @@ const AA4_MAX_PIXELS := 2_592_000
 const AA2_MAX_PIXELS := 3_686_400
 var _native_surface_limit := COMPAT_MAX_TEXTURE_EDGE
 var _native_surface_notice: Label
+var _a35_extent:=Vector2i.ZERO
+
+func request_a35_extent(target:Vector2i)->bool:
+	if not preload("res://game/yozgand/a35_diagnostic.gd").enabled() or not primary or not lan_role.is_empty():return false
+	if target!=Vector2i.ZERO and (target!=Vector2i(3840,2160) or not _native_surface_supported(target)):return false
+	if not is_instance_valid(layer_ui) or not is_instance_valid(viewport):return false
+	var container:=layer_ui.get_node_or_null("VillageSurface") as SubViewportContainer
+	if not is_instance_valid(container):return false
+	_a35_extent=target
+	_fit_native_surface(container)
+	return true
 
 func _native_surface_supported(target: Vector2i) -> bool:
 	return target.x >= 2 and target.y >= 2 and target.x <= _native_surface_limit and target.y <= _native_surface_limit and target.x * target.y <= NATIVE_MAX_PIXELS
@@ -222,7 +233,7 @@ func _native_surface_samples(pixels: int) -> Viewport.MSAA:
 func _fit_native_surface(container: SubViewportContainer) -> void:
 	if not is_instance_valid(layer_ui) or not is_instance_valid(viewport) or not is_instance_valid(container): return
 	var logical := layer_ui.size
-	var target := get_window().size
+	var target := _a35_extent if _a35_extent!=Vector2i.ZERO else get_window().size
 	if logical.x < 2.0 or logical.y < 2.0 or target.x < 2 or target.y < 2:
 		container.hide()
 		return
@@ -254,8 +265,17 @@ func _fit_native_surface(container: SubViewportContainer) -> void:
 	if ultra and _frame_guard != null: _frame_guard.apply_sample_budget()
 	elif viewport.msaa_3d != aa: viewport.msaa_3d = aa
 	if _ultra_visual_policy!=null:_ultra_visual_policy.apply_antialias(viewport)
-	container.scale = logical / Vector2(target)
-	viewport.size_2d_override = Vector2i(logical.round())
+	if _a35_extent!=Vector2i.ZERO:
+		# Diagnostic UHD uses actual 16:9 render pixels, letterboxed onto the native screen.
+		var fit_scale:=minf(logical.x/float(target.x),logical.y/float(target.y))
+		container.scale=Vector2.ONE*fit_scale
+		var shown:=Vector2(target)*fit_scale
+		container.position=(logical-shown)*.5
+		viewport.size_2d_override=Vector2i(shown.round())
+	else:
+		container.position=Vector2.ZERO
+		container.scale = logical / Vector2(target)
+		viewport.size_2d_override = Vector2i(logical.round())
 	viewport.size_2d_override_stretch = true
 	container.show()
 
