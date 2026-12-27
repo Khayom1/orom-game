@@ -32,6 +32,33 @@ func phase(label:String,interior:bool,phone_active:bool=false)->void:
  else:ck(b.tris==a.tris,label+" full LOD triangle parity; extra draws="+str(b.draws-a.draws))
  body.show();front.hide();rear.hide();var again:=await sample();ck(again==a,label+" baseline restored")
  print("PART_PHASE ",label," rear_hidden=",hide_rear," base=",a," split=",b)
+func gpu_block(split:bool,hide:bool)->float:
+ body.visible=not split;front.visible=split;rear.visible=split and not hide
+ var rid:=v.get_viewport_rid()
+ for j in 5:await process_frame;await RenderingServer.frame_post_draw
+ var times:Array[float]=[]
+ for j in 12:
+  await process_frame;await RenderingServer.frame_post_draw
+  times.append(RenderingServer.viewport_get_measured_render_time_gpu(rid))
+ times.sort()
+ return (times[5]+times[6])*.5
+func paired_timing(label:String,hide:bool)->void:
+ body.show();front.hide();rear.hide()
+ var a:=await sample()
+ body.hide();front.show();rear.visible=not hide
+ var b:=await sample()
+ ck(a.hash==b.hash and a.shadow==b.shadow and (b.tris<a.tris if hide else b.tris==a.tris),label+" native image/geometry parity")
+ var gains:Array[float]=[];var old:Array[float]=[];var new:Array[float]=[]
+ for i in 4:
+  var first:=await gpu_block(i%2==1,hide)
+  var second:=await gpu_block(i%2==0,hide)
+  var aa:=first if i%2==0 else second
+  var bb:=second if i%2==0 else first
+  ck(aa>0 and bb>0,label+" positive timing samples")
+  old.append(aa);new.append(bb);gains.append((aa-bb)/maxf(aa,.0001)*100.)
+ print("PART_TIMING ",JSON.stringify({"site":label,"size":[v.size.x,v.size.y],"adapter":RenderingServer.get_video_adapter_name(),"baseline_gpu_ms":old,"candidate_gpu_ms":new,"gain_percent":gains,"baseline_tris":a.tris,"candidate_tris":b.tris,"baseline_draws":a.draws,"candidate_draws":b.draws}))
+ body.show();front.hide();rear.hide()
+ var again:=await sample();ck(a==again,label+" native A/A restored")
 func cockpit(seat:int,yaw:float,look_pitch:float)->void:
  var eye:Vector3=Porsche.DRIVER_VIEW if seat==0 else Porsche.PASSENGER_VIEW
  var pitch:float=Porsche.DRIVER_PITCH if seat==0 else Porsche.PASSENGER_PITCH
@@ -59,15 +86,22 @@ func run()->void:
  if not ck(not p.is_empty() and p.rear_base_triangles>0,"lossless raw split and index validation"):quit(2);return
  print("PART_RAW ",p.source_bytes," => ",p.split_bytes," duplicate_vertices=",p.dup_vertices," candidate rear=",p.rear_base_triangles," exterior draw overhead=",p.extra_outdoor_draws)
  if raw_only:quit(0);return
+ cockpit(0,0.,0.);await sample()
+ var base_memory:=RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_VIDEO_MEM_USED)
  front=splitter.clone_draw(body,p.front,p.fm,p.aabb);rear=splitter.clone_draw(body,p.rear,p.rm,p.aabb)
  if front==null or rear==null:quit(2);return
  for side in [[front,p.fm],[rear,p.rm]]:
   for j in side[1].size():ck(side[0].get_active_material(j)==body.get_active_material(side[1][j]),"same active source material")
  cockpit(0,0.,0.);await phase("neutral driver",true)
+ print("PART_MEM ",JSON.stringify({"global_baseline_bytes":base_memory,"global_coexistent_bytes":RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_VIDEO_MEM_USED),"note":"same neutral viewport; includes retained source and split allocations, not isolated VRAM or physical device"}))
  cockpit(0,1.18,.48);await phase("rear glance",true)
  cockpit(1,0.,0.);await phase("passenger",false)
  cockpit(0,0.,0.);await phase("active phone lens rear",true,true)
  for from:Vector3 in [Vector3(0,1.8,-6),Vector3(0,1.8,6),Vector3(0,4,14),Vector3(0,6,22)]:exterior(from);await phase("outdoor "+str(from),false)
+ v.size=Vector2i(2340,1080);RenderingServer.viewport_set_measure_render_time(v.get_viewport_rid(),true)
+ cockpit(0,0.,0.);await paired_timing("neutral driver",Part.new().rear_behind(cam,body,p.rear_bounds))
+ exterior(Vector3(0,1.8,-6));await paired_timing("outdoor front",false)
+ v.size=Vector2i(640,360)
  body.show();front.queue_free();rear.queue_free();await process_frame
  c.far_visual(true);exterior(Vector3(0,8,50));var far_base:=await sample()
  c.far_visual(false);c.far_visual(true);var far_again:=await sample()
