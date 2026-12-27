@@ -35,7 +35,13 @@ func car_round(owner:String,_seat:int)->void:
 			verify(false,"authored remote wheel grip and actual steering received");return
 		var vis:Node3D=row.visual
 		verify(is_same(vis._cabin_foot_car,car) and vis._cabin_foot_points.size()==2,"same car's authored driver foot points")
-		verify(vis._drive_desired>.99 and vis._drive_weight>.5 and vis._drive_targets.size()==2,"remote wrists use same live solver as Solo")
+		# Network steering may already be visible while the normal wrist blend is
+		# still approaching its target. Keep the driver holding the input and
+		# require the original solver criteria before allowing dismount.
+		var wrists_ready:=await wait(func()->bool:
+			return bool(row.get("wheel_grip",false)) and absf(float(row.get("wheel_target",0.)))>.13 and vis._drive_desired>.99 and vis._drive_weight>.5 and vis._drive_targets.size()==2,6.)
+		if not wrists_ready:printerr("LAN_GRIP_TRACE desired=",vis._drive_desired," weight=",vis._drive_weight," targets=",vis._drive_targets.size()," angle=",row.wheel_target)
+		verify(wrists_ready,"remote wrists use same live solver as Solo")
 		verify(signf(float(row.wheel_target))==signf(float(JSON.parse_string(FileAccess.get_file_as_string(directory.path_join("steer-ready"))))),"remote driver's steering direction matches host")
 		if car._art.has("instruments"):
 			var rim:Node3D=car._art.instruments.Steering
