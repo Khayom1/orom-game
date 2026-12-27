@@ -145,8 +145,9 @@ jobs:
           export OROM_FACADE_SITE="${{ matrix.scene }}"
           mkdir -p "$OROM_FACADE_DIR"
           timeout 3000 xvfb-run -a -s '-screen 0 4096x2304x24' godot --path . --rendering-method mobile --rendering-driver vulkan --audio-driver Dummy --resolution 1280x720 --script res://qa/a35_facade_specialization_ab.gd 2>&1 | tee build/facade-ab.log
-          grep -F "FACADE_EXACT $OROM_FACADE_SITE 4/4" build/facade-ab.log
+          grep -F "FACADE_EXACT $OROM_FACADE_SITE 5/5" build/facade-ab.log
           grep -F 'FACADE_TIMING ' build/facade-ab.log
+          grep -F "FACADE_POSITIVE_VISIBLE $OROM_FACADE_SITE" build/facade-ab.log
           if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/facade-ab.log; then exit 1; fi
       - name: Upload exact facade evidence
         if: always()

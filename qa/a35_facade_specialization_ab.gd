@@ -49,6 +49,24 @@ func pair(a:ShaderMaterial)->Array:
   if control==null or candidate==null:return []
   materials[id]=[a,control,candidate]
  return materials[id]
+func isolate(area:Node)->Node3D:
+ # Only preserve actual mesh instances using the authored shader. The first
+ # full-world A/A was unstable (animated surrounding scene); this fixture
+ # tests the material in isolation, not whole-world rendering performance.
+ var isolated:=Node3D.new();vp.add_child(isolated)
+ var sources:=area.find_children("*","MeshInstance3D",true,false)
+ for n:MeshInstance3D in sources:
+  if not n.is_visible_in_tree() or n.mesh==null:continue
+  var matched:=false
+  for slot:int in n.mesh.get_surface_count():
+   var a:=n.get_active_material(slot) as ShaderMaterial
+   if a!=null and a.shader!=null and a.shader.resource_path==PATH:matched=true;break
+  if not matched:continue
+  var copy:=n.duplicate(0) as MeshInstance3D
+  if copy==null:continue
+  isolated.add_child(copy);copy.global_transform=n.global_transform
+  copy.process_mode=Node.PROCESS_MODE_DISABLED
+ return isolated
 func collect(area:Node)->bool:
  for n:MeshInstance3D in area.find_children("*","MeshInstance3D",true,false):
   if n.mesh==null:continue
@@ -157,14 +175,28 @@ func work()->void:
   camera_pos.y=area.visit_floor_at(camera_pos.x,camera_pos.z)+float(sam[4])
   viewer.camera.global_position=camera_pos;viewer.camera.look_at(ctr+Vector3.UP*1.7);viewer.camera.force_update_transform()
   area.set_visit_focus(camera_pos)
-  for i in 160:await process_frame
-  if (site=="panj" and not is_instance_valid(area.panj_quarter.cells)) or (site=="west" and area.west_neighborhood.active.is_empty()):quit(3);return
+  var deadline:=Time.get_ticks_msec()+180000
+  var waited:=0
+  while Time.get_ticks_msec()<deadline:
+   await process_frame;waited+=1
+   if waited>=160 and (site!="panj" or is_instance_valid(area.panj_quarter.cells)) and (site!="west" or not area.west_neighborhood.active.is_empty()):break
+  if (site=="panj" and not is_instance_valid(area.panj_quarter.cells)) or (site=="west" and area.west_neighborhood.active.is_empty()):printerr("FACADE_SITE_NOT_STREAMED ",site);quit(3);return
+  var isolated:=isolate(area)
   area.process_mode=Node.PROCESS_MODE_DISABLED;light.process_mode=Node.PROCESS_MODE_DISABLED
-  if not collect(area):quit(5);return
+  area.hide()
+  # Fixed color/ambient environment: no moving cloud or vegetation passes.
+  e.background_mode=Environment.BG_COLOR;e.background_color=Color(.36,.49,.66);e.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR;e.ambient_light_color=Color(.92,.95,1.);e.ambient_light_energy=.6;e.ambient_light_sky_contribution=0.
+  sun.rotation_degrees=Vector3(-45.,38.,0.)
+  if not collect(isolated):quit(5);return
   vp.render_target_update_mode=SubViewport.UPDATE_ALWAYS
   RenderingServer.set_render_loop_enabled(true)
   RenderingServer.viewport_set_measure_render_time(vp.get_viewport_rid(),true)
   var original:Image=await capture();var aa:Image=await capture()
+  isolated.hide();var empty:Image=await capture();isolated.show()
+  if original.get_data()==empty.get_data():printerr("FACADE_EMPTY_POSITIVE_CONTROL");quit(1);return
+  print("FACADE_POSITIVE_VISIBLE ",site)
+  var shown:Image=await capture()
+  if not compare(original,shown,site+"-hide-return-AA",folder):quit(1);return
   apply(1);var copied:Image=await capture()
   apply(2);var candidate:Image=await capture()
   apply(-1);var returned:Image=await capture()
@@ -179,5 +211,5 @@ func work()->void:
    gains.append(gain);percents.append(100.*gain/float(a.gpu_p50_ms))
   print("FACADE_TIMING ",JSON.stringify({"site":site,"size":[vp.size.x,vp.size.y],"msaa":int(vp.msaa_3d),"scale":vp.scaling_3d_scale,"paired_gpu_gain_ms":gains,"paired_percent":percents,"adapter":RenderingServer.get_video_adapter_name()}))
   apply(-1);await frames(12)
-  print("FACADE_EXACT ",site," 4/4")
+  print("FACADE_EXACT ",site," 5/5")
  vp.queue_free();ui.queue_free();await process_frame;await process_frame;quit()
