@@ -53,6 +53,34 @@ func phase(label:String)->void:
   if not ck(not first.is_empty() and not second.is_empty() and first.draw==second.draw,label+" stable paired GPU sample"):return
   x.append(first.median if i%2==0 else second.median);y.append(second.median if i%2==0 else first.median)
  print("STREET_DEPTH_TIMING ",JSON.stringify({"label":label,"size":[SIZE.x,SIZE.y],"msaa":int(vp.msaa_3d),"adapter":RenderingServer.get_video_adapter_name(),"base_ms":x,"candidate_ms":y,"metrics":base}))
+# Same-camera 16:9 pixel-work sweep; the 4x MSAA profile does not change.
+func matched_block(size:Vector2i,label:String)->Dictionary:
+ vp.size=size
+ await frames(10)
+ var texture:=vp.get_texture().get_image()
+ if not ck(texture!=null and texture.get_size()==size and vp.size==size and vp.msaa_3d==Viewport.MSAA_4X and vp.scaling_3d_scale==1.,label+" exact extent, same AA/scale"):return {}
+ var h:=HashingContext.new();h.start(HashingContext.HASH_SHA256);h.update(texture.get_data())
+ var digest:=h.finish().hex_encode()
+ var m:=metrics();var times:Array[float]=[]
+ for j in 8:
+  await frames(1)
+  var t:=RenderingServer.viewport_get_measured_render_time_gpu(vp.get_viewport_rid())
+  if not is_finite(t) or t<=0. or metrics()!=m:return {}
+  times.append(t)
+ times.sort()
+ return {"size":[size.x,size.y],"gpu_ms":times,"median":.5*(times[3]+times[4]),"metrics":m,"sha":digest,"aa":int(vp.msaa_3d)}
+func matched_sweep()->void:
+ set_mat(old)
+ var initial_cam:=cam.global_transform
+ var initial_fov:=cam.fov
+ var a:=await matched_block(Vector2i(1920,1080),"1920 A")
+ var b:=await matched_block(Vector2i(3840,2160),"3840 B")
+ var again:=await matched_block(Vector2i(1920,1080),"1920 return A")
+ if not ck(not a.is_empty() and not b.is_empty() and not again.is_empty(),"matched blocks all measured"):return
+ ck(a.sha==again.sha and a.metrics==b.metrics and a.metrics==again.metrics and a.aa==b.aa and a.aa==again.aa and cam.global_transform==initial_cam and cam.fov==initial_fov,"matched 16:9 camera, draw counts, restored pixels")
+ print("MATCHED_GPU_SWEEP ",JSON.stringify({"adapter":RenderingServer.get_video_adapter_name(),"A":a,"B":b,"A_return":again,"scope":"isolated actual surface, not handset FPS"}))
+ vp.size=SIZE
+ await frames(8)
 func run()->void:
  if not ck(Engine.get_version_info().string.begins_with("4.6.3") and RenderingServer.get_current_rendering_method()=="mobile" and DisplayServer.get_name()!="headless","pinned Mobile Vulkan"):quit(2);return
  vp=SubViewport.new();vp.size=SIZE;vp.own_world_3d=true;vp.msaa_3d=Viewport.MSAA_4X;vp.anisotropic_filtering_level=Viewport.ANISOTROPY_16X;vp.scaling_3d_scale=1.;vp.render_target_update_mode=SubViewport.UPDATE_DISABLED;root.add_child(vp)
@@ -101,5 +129,6 @@ func run()->void:
  sun.hide();spot.show();env.ambient_light_energy=.07;env.background_color=Color(.03,.04,.08)
  old.set_shader_parameter("district_pavement_wetness",1.);candidate.set_shader_parameter("district_pavement_wetness",1.)
  await phase("wet headlamp and shadow")
+ await matched_sweep()
  print("STREET_DEPTH_TOTAL ",count-bad,"/",count," failures=",bad)
  vp.queue_free();await process_frame;await process_frame;quit(1 if bad else 0)
