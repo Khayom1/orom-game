@@ -178,56 +178,64 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          room_failures=0
           run_room() {
             local script="$1" room="$2" port="$3" extra="$4"
             shift 4
-            local shared=$(mktemp -d "$RUNNER_TEMP/room.XXXXXXXX") role pid
+            local shared role pid
+            shared=$(mktemp -d "$RUNNER_TEMP/room.XXXXXXXX") || return 1
             local -a pids=() flags=()
             if [[ -n "$extra" ]]; then flags+=("$extra"); fi
             for role in "$@"; do
-              mkdir -p "$shared/$role"
+              mkdir -p "$shared/$role" || return 1
               XDG_DATA_HOME="$shared/$role" timeout 300 godot --headless --path . --script "$script" -- "$role" "$shared" 127.0.0.1 "$port" "${flags[@]}" > "build/$room-$role.log" 2>&1 &
               pids+=("$!")
               sleep 1
             done
             local failure=0
             for pid in "${pids[@]}"; do wait "$pid" || failure=1; done
-            cat build/"$room"-*.log
+            cat build/"$room"-*.log || return 1
+            if grep -Ei 'DISTRICT_LAN_FAIL|SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/"$room"-*.log; then failure=1; fi
             test "$failure" = 0
-            if grep -Ei 'DISTRICT_LAN_FAIL|SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/"$room"-*.log; then exit 1; fi
           }
-          run_room qa/yozgand_remote_phone_peer.gd phone-room 37845 '' host guest1 guest2
-          grep -F 'YOZGAND_THREE_LAN_NATIVE host 10/10' build/phone-room-host.log
-          grep -F 'YOZGAND_THREE_LAN_NATIVE guest1 10/10' build/phone-room-guest1.log
-          grep -F 'YOZGAND_THREE_LAN_NATIVE guest2 4/4' build/phone-room-guest2.log
-          run_room qa/yozgand_lan_gameplay_peer.gd lamps-room 37846 --lan-parity host guest
-          grep -F 'YOZGAND_LAN_GAMEPLAY host 32/32' build/lamps-room-host.log
-          grep -F 'YOZGAND_LAN_GAMEPLAY guest 28/28' build/lamps-room-guest.log
-          run_room qa/yozgand_lan_driver_grip_peer.gd steering-room 37847 '' host guest
-          grep -F 'YOZGAND_PASSENGER_AND_BRAKES host 14/14' build/steering-room-host.log
-          grep -F 'YOZGAND_PASSENGER_AND_BRAKES guest 12/12' build/steering-room-guest.log
-          run_room qa/lan_district_world_parity_peer.gd world-room 37848 '' host guest
-          grep -F 'C9_NATIVE host 18/18' build/world-room-host.log
-          grep -F 'C9_NATIVE guest 17/17' build/world-room-guest.log
-          run_room qa/yozgand_lan_fleet_order_peer.gd order-room 37849 '' host guest
-          grep -F 'YOZGAND_PASSENGER_AND_BRAKES host 25/25' build/order-room-host.log
-          grep -F 'YOZGAND_PASSENGER_AND_BRAKES guest 23/23' build/order-room-guest.log
-          run_room qa/yozgand_three_lan_order_peer.gd all-order 37850 '' host guest1 guest2
-          grep -F 'YOZGAND_THREE_LAN_NATIVE host 19/19' build/all-order-host.log
-          grep -F 'YOZGAND_THREE_LAN_NATIVE guest1 18/18' build/all-order-guest1.log
-          grep -F 'YOZGAND_THREE_LAN_NATIVE guest2 18/18' build/all-order-guest2.log
-          run_room qa/lan_booked_transit_peer.gd shared-transit 37851 '' host guest
-          grep -F 'C9_NATIVE host 12/12' build/shared-transit-host.log
-          grep -F 'C9_NATIVE guest 19/19' build/shared-transit-guest.log
-          run_room qa/yozgand_lan_openings_peer.gd openings-room 37852 '' host guest
-          grep -F 'YOZGAND_PASSENGER_AND_BRAKES host 29/29' build/openings-room-host.log
-          grep -F 'YOZGAND_PASSENGER_AND_BRAKES guest 26/26' build/openings-room-guest.log
-          run_room qa/yozgand_lan_crouch_peer.gd crouch-room 37853 '' host guest
-          grep -F 'YOZGAND_PASSENGER_AND_BRAKES host 16/16' build/crouch-room-host.log
-          grep -F 'YOZGAND_PASSENGER_AND_BRAKES guest 13/13' build/crouch-room-guest.log
-          run_room qa/lan_booked_walkers_peer.gd transit-walkers 37854 '' host guest
-          grep -F 'C9_NATIVE host 12/12' build/transit-walkers-host.log
-          grep -F 'C9_NATIVE guest 9/9' build/transit-walkers-guest.log
+          # Collect every independent scenario outcome, not just the first failure.
+          # A single nonzero exit, error marker or missing exact verdict still
+          # blocks export and release; no failed test is considered accepted.
+          check_room() { run_room "$@" || { echo "Room failed: $2"; room_failures=1; }; }
+          check_marker() { grep -F "$@" || { echo "Missing exact marker: $1"; room_failures=1; }; }
+          check_room qa/yozgand_remote_phone_peer.gd phone-room 37845 '' host guest1 guest2
+          check_marker 'YOZGAND_THREE_LAN_NATIVE host 10/10' build/phone-room-host.log
+          check_marker 'YOZGAND_THREE_LAN_NATIVE guest1 10/10' build/phone-room-guest1.log
+          check_marker 'YOZGAND_THREE_LAN_NATIVE guest2 4/4' build/phone-room-guest2.log
+          check_room qa/yozgand_lan_gameplay_peer.gd lamps-room 37846 --lan-parity host guest
+          check_marker 'YOZGAND_LAN_GAMEPLAY host 32/32' build/lamps-room-host.log
+          check_marker 'YOZGAND_LAN_GAMEPLAY guest 28/28' build/lamps-room-guest.log
+          check_room qa/yozgand_lan_driver_grip_peer.gd steering-room 37847 '' host guest
+          check_marker 'YOZGAND_PASSENGER_AND_BRAKES host 14/14' build/steering-room-host.log
+          check_marker 'YOZGAND_PASSENGER_AND_BRAKES guest 12/12' build/steering-room-guest.log
+          check_room qa/lan_district_world_parity_peer.gd world-room 37848 '' host guest
+          check_marker 'C9_NATIVE host 18/18' build/world-room-host.log
+          check_marker 'C9_NATIVE guest 17/17' build/world-room-guest.log
+          check_room qa/yozgand_lan_fleet_order_peer.gd order-room 37849 '' host guest
+          check_marker 'YOZGAND_PASSENGER_AND_BRAKES host 25/25' build/order-room-host.log
+          check_marker 'YOZGAND_PASSENGER_AND_BRAKES guest 23/23' build/order-room-guest.log
+          check_room qa/yozgand_three_lan_order_peer.gd all-order 37850 '' host guest1 guest2
+          check_marker 'YOZGAND_THREE_LAN_NATIVE host 19/19' build/all-order-host.log
+          check_marker 'YOZGAND_THREE_LAN_NATIVE guest1 18/18' build/all-order-guest1.log
+          check_marker 'YOZGAND_THREE_LAN_NATIVE guest2 18/18' build/all-order-guest2.log
+          check_room qa/lan_booked_transit_peer.gd shared-transit 37851 '' host guest
+          check_marker 'C9_NATIVE host 12/12' build/shared-transit-host.log
+          check_marker 'C9_NATIVE guest 19/19' build/shared-transit-guest.log
+          check_room qa/yozgand_lan_openings_peer.gd openings-room 37852 '' host guest
+          check_marker 'YOZGAND_PASSENGER_AND_BRAKES host 29/29' build/openings-room-host.log
+          check_marker 'YOZGAND_PASSENGER_AND_BRAKES guest 26/26' build/openings-room-guest.log
+          check_room qa/yozgand_lan_crouch_peer.gd crouch-room 37853 '' host guest
+          check_marker 'YOZGAND_PASSENGER_AND_BRAKES host 16/16' build/crouch-room-host.log
+          check_marker 'YOZGAND_PASSENGER_AND_BRAKES guest 13/13' build/crouch-room-guest.log
+          check_room qa/lan_booked_walkers_peer.gd transit-walkers 37854 '' host guest
+          check_marker 'C9_NATIVE host 12/12' build/transit-walkers-host.log
+          check_marker 'C9_NATIVE guest 9/9' build/transit-walkers-guest.log
+          test "$room_failures" = 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
