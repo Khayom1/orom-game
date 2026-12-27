@@ -413,7 +413,7 @@ func _mount(networked:bool,solo_checkpoint:Dictionary={})->void:
 	if networked:
 		var resume:Array=lan.take_resume_checkpoint()
 		var condition:PackedByteArray=lan.take_resume_condition()
-		if not resume.is_empty():await scene.restore_guest_checkpoint(resume,condition)
+		if not resume.is_empty():await scene.restore_guest_checkpoint(resume,condition,lan.resume_room_vehicle_tag)
 		if ticket!=_mount_sequence or not is_instance_valid(scene) or scene!=session or scene.is_queued_for_deletion():return
 		lan.mount_world(scene.world,scene.visitor)
 		if lan.has_method("mount_fleet"):lan.mount_fleet(scene.fleet)

@@ -137,6 +137,8 @@ func make_approaches(placements:Array, height_at:Callable)->bool:
 ## via native CollisionObject3D.DISABLE_MODE_REMOVE. Hysteresis avoids gate-boundary churn.
 ## Call on player spawn and after each ~8m of walking; not inside a physics query callback.
 var _sleeping:Dictionary={}
+# At most two remote players, limited to the four houses with shared moving geometry.
+var room_opening_focus:Array[Vector2]=[]
 func set_collision_focus(x:float,z:float,wake_radius_m:float=86.0,sleep_radius_m:float=104.0)->int:
 	var wake:=maxf(wake_radius_m,35.0)
 	var sleep:=maxf(sleep_radius_m,wake+4.0)
@@ -144,6 +146,9 @@ func set_collision_focus(x:float,z:float,wake_radius_m:float=86.0,sleep_radius_m
 	for address in houses:
 		var n:Node3D=houses[address]
 		var span:=focus.distance_to(Vector2(n.position.x,n.position.z))
+		if address in [121,122,123,130]:
+			for at:Vector2 in room_opening_focus:
+				span=minf(span,at.distance_to(Vector2(n.position.x,n.position.z)))
 		if _sleeping.has(address):
 			if span < wake:
 				n.process_mode = Node.PROCESS_MODE_INHERIT

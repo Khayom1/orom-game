@@ -28,13 +28,17 @@ const CALL_RING_MS := 24000
 const CALL_RETRY_MS := 1100
 const ANDROID_MIC := "android.permission.RECORD_AUDIO"
 
+const PeerSteering := preload("res://game/yozgand/district_peer_steering.gd")
 const Avatar = preload("res://game/character_visual.gd")
 const PhonePose = preload("res://game/phone.gd")
 const PhoneModel = preload("res://game/phone_model.gd")
 const PORT := 27842
 # v11 accepts only bits 0-1 of car flags. Its peers would drop the whole
 # vehicle snapshot whenever a new driver enabled the headlights.
-const VERSION := "orom-panj-yozgand/12"
+const RoomCars=preload("res://game/yozgand/lan_vehicle_catalog.gd")
+const VERSION := "orom-panj-yozgand/13"
+var resume_room_vehicle_tag:=-1
+var _last_room_tag:=-1
 # Same v12 RPC names and baseline field count. Probe the existing optional
 # user-packet side channel; v12 peers ignore an unknown 5-byte feature tag.
 # Only links which reply get the additional seat/rotation arguments.
@@ -47,6 +51,9 @@ var _seat_probe_count:=0
 var _lamp_wire_host:=false
 var _lamp_probe_due:=0
 var _lamp_probe_count:=0
+var _wheel_wire_host:=false
+var _wheel_probe_due:=0
+var _wheel_probe_count:=0
 var _last_car_flags:=-1
 const RTCLink = preload("res://game/yozgand/district_webrtc_room.gd")
 const RoomProtocol = preload("res://game/yozgand/district_room_protocol.gd")
@@ -82,6 +89,11 @@ var _remote_ear_mix:=0.0
 var _public_handset_reader:Callable
 var _public_torch_reader:Callable
 const PUBLIC_TORCH:=256
+# v13: one 4-bit visual weight sampled from the real stance controller.
+const CROUCH_SHIFT:=9
+const CROUCH_MASK:=15<<CROUCH_SHIFT
+
+func supports_crouch()->bool:return true
 var _torch_host:=false
 var _torch_probe_ms:=-1000
 var _torch_probe_count:=0
@@ -303,6 +315,7 @@ func leave() -> void:
 	if role=="host":
 		for id:int in _links:_room_closed.rpc_id(id)
 	_drop_peer()
+	resume_room_vehicle_tag=-1;_last_room_tag=-1
 	_room_ticket="";_reserve_ticket=false;_guest_saved=[];_resume_in=[]
 	_links.clear();_invites.clear();_groups.clear();_car_seq.clear();_seat_requests.clear()
 	local_slot=-1;_group_epoch=0;_next_roster_repair=0;_roster_repairs=0
@@ -335,6 +348,7 @@ func _drop_peer() -> void:
 	_seat_wire_host=false;_seat_probe_due=0;_seat_probe_count=0
 	_torch_host=false;_torch_probe_ms=-1000;_torch_probe_count=0
 	_lamp_wire_host=false;_lamp_probe_due=0;_lamp_probe_count=0;_last_car_flags=-1
+	_wheel_wire_host=false;_wheel_probe_count=0;_wheel_probe_due=0
 	_car_tx_ms=-1; _car_rx_ms=-1; _car_rx_seq=-1; _last_parked=false; received_car_snapshots=0
 	_goal=Vector3.ZERO; _speed=Vector3.ZERO; _facing=0.0; _flags=0
 	for row:Dictionary in _avatars.values():
@@ -396,7 +410,9 @@ func _hello(version:String,ticket:String)->void:
 	if role!="host" or not _links.has(sender) or _links[sender].state!="joining":return
 	var member:Dictionary=_links[sender]
 	if version!=VERSION:
-		_disconnect_link(sender);return
+		# Old clients understand this existing rejection path; do not join a room
+		# that can render one owner slot as two different vehicle models.
+		_welcome.rpc_id(sender,VERSION,"",-1);member.state="refused";member.deadline=Time.get_ticks_msec()+900;return
 	var slot:=-1
 	for idx in [1,2]:
 		if _invites.has(idx) and Resume.token_ok(ticket) and _invites[idx].ticket==ticket:
@@ -454,11 +470,12 @@ func _begin_guest_load(id:int) -> void:
 	if role!="host" or row.state!="lobby":return
 	row.state="loading";row.deadline=Time.get_ticks_msec()+LOAD_MS
 	var data:Dictionary=_invites[row.slot]
-	_start_remote.rpc_id(id,_safe_resume_for_join(row.slot),data.condition)
+	_start_remote.rpc_id(id,_safe_resume_for_join(row.slot),data.condition,int(data.get("car_tag",RoomCars.baseline(row.slot))))
 
 @rpc("authority","call_remote","reliable",0)
-func _start_remote(receipt:Array,condition:PackedByteArray) -> void:
+func _start_remote(receipt:Array,condition:PackedByteArray,tag:=-1) -> void:
 	if role=="guest" and _api.get_remote_sender_id()==1 and phase=="lobby" and _compatible:
+		resume_room_vehicle_tag=tag if RoomCars.valid(tag) else RoomCars.baseline(local_slot)
 		_resume_in=receipt.duplicate() if receipt.size()==Resume.WIDTH else []
 		_resume_condition=condition if not _resume_in.is_empty() and condition.size()<=1200 else PackedByteArray()
 		_start()
@@ -624,6 +641,7 @@ func _present_avatar(slot:int,row:Dictionary,alpha:float,delta:float,now:int)->v
 	var visual:Node3D=row.visual
 	var mounted:=is_instance_valid(car) and anchor.origin.is_finite()
 	var attached:bool=row.get("attached",false)
+	var grip:=false
 	if mounted:
 		if body.get_parent()!=car:
 			body.reparent(car,false)
@@ -634,8 +652,17 @@ func _present_avatar(slot:int,row:Dictionary,alpha:float,delta:float,now:int)->v
 		var seat:int=code&3 if code>=0 else (int(_fleet._friend_passengers.get(slot,{}).get("seat",0)) if (int(row.flags)&16)!=0 else 0)
 		if not attached or int(row.get("foot_seat",-1))!=seat or row.get("foot_car")!=car:
 			var foot_solver=preload("res://game/yozgand/chassis_seat_constraint.gd")
-			visual.set_cabin_feet(car,foot_solver.foot_points(car,seat,_fleet._seat_local(car,seat)),foot_solver.foot_pitch(car,seat),foot_solver.foot_knee_bias(car,seat))
+			visual.set_cabin_feet(car,foot_solver.foot_points(car,seat,_fleet._seat_local(car,seat)),foot_solver.foot_pitch(car,seat),foot_solver.foot_knee_bias(car,seat),foot_solver.torso_bend(car,seat))
 			row.foot_seat=seat;row.foot_car=car
+		if seat==0:
+			var angle:=lerpf(float(row.get("wheel_shown",0.)),float(row.get("wheel_target",0.)),alpha)
+			row.wheel_shown=angle
+			PeerSteering.wheel(car,angle)
+			# A passenger is never rigged to a wheel. A real handheld gesture
+			# takes priority, but looking at the BMW dock leaves palms on the rim.
+			if ((int(row.flags)>>5)&7)==PhonePose.PUBLIC_POCKET and float(row.draw)<.01:
+				PeerSteering.Grip.apply(visual,car,angle)
+				grip=true
 		row.attached=true
 	else:
 		if attached:
@@ -645,6 +672,12 @@ func _present_avatar(slot:int,row:Dictionary,alpha:float,delta:float,now:int)->v
 			visual.rotation=Vector3(0.,float(row.yaw)+PI,0.)
 			body.reset_physics_interpolation();row.attached=false
 		else:body.global_position=body.global_position.lerp(row.goal,alpha)
+	if not grip and bool(row.get("wheel_grip",false)):visual.set_driving_pose(Vector3.ZERO,Vector3.ZERO,0.)
+	row.wheel_grip=grip
+	var crouch_target:=float((int(row.flags)&CROUCH_MASK)>>CROUCH_SHIFT)/15. if not mounted and (int(row.flags)&3)==0 else 0.
+	var crouch:=lerpf(float(row.get("crouch_weight",0.)),crouch_target,alpha)
+	row.crouch_weight=crouch
+	visual.set_crouch_walk_pose(crouch if crouch>.008 else 0.)
 	var motion:Vector3=row.velocity if now-int(row.ms)<400 and not mounted else Vector3.ZERO
 	row.dt=minf(delta,.1)
 	# seat_local_visual_frame already contains the authored +Z art correction.
@@ -737,6 +770,8 @@ func _send_state() -> void:
 	var flags:=int(sitting or in_car) | (int(water)<<1) | (int(_actor.is_on_floor() or in_car)<<2) | (int(in_car)<<3) | (int(passenger)<<4)
 	var handset:=clampi(int(_public_handset_reader.call()),0,PhonePose.PUBLIC_SHUTTER) if _public_handset_reader.is_valid() else 0
 	flags|=handset<<5
+	if not in_car and not sitting and not water and _actor.has_method("crouch_weight"):
+		flags|=clampi(roundi(_actor.crouch_weight()*15.),0,15)<<CROUCH_SHIFT
 	if handset in [PhonePose.PUBLIC_HAND,PhonePose.PUBLIC_AIM,PhonePose.PUBLIC_SHUTTER] and _public_torch_reader.is_valid() and bool(_public_torch_reader.call()):flags|=PUBLIC_TORCH
 	_tx_seq+=1
 	var seat_code:=-1
@@ -756,7 +791,7 @@ func _send_state() -> void:
 			if _seat_probe_count<8 and Time.get_ticks_msec()>=_seat_probe_due:
 				_seat_probe_count+=1;_seat_probe_due=Time.get_ticks_msec()+1000
 				_seat_wire_packet(1,1)
-		if not _departing:_guest_checkpoint.rpc_id(1,_tx_seq,Resume.capture(_actor,_fleet))
+		if not _departing:_guest_checkpoint.rpc_id(1,_tx_seq,Resume.capture(_actor,_fleet),int(car.get("order_tag",RoomCars.baseline(local_slot))))
 	if not car.is_empty(): _send_car(car)
 
 @rpc("any_peer","call_remote","unreliable_ordered",1)
@@ -794,6 +829,9 @@ func _host_pose(slot:int,epoch:int,seq:int,p:Vector3,yaw:float,v:Vector3,flags:i
 	_accept_pose_slot(slot,seq,p,yaw,v,flags,seat_code)
 
 func _pose_valid(p:Vector3,yaw:float,v:Vector3,flags:int,torch_wire:=false)->bool:
+	if (flags&CROUCH_MASK)!=0:
+		if (flags&27)!=0:return false # seated/swimming/driver/passenger
+		flags &= ~CROUCH_MASK
 	if (flags&PUBLIC_TORCH)!=0:
 		if not torch_wire or ((flags>>5)&7) not in [PhonePose.PUBLIC_HAND,PhonePose.PUBLIC_AIM,PhonePose.PUBLIC_SHUTTER]:return false
 		flags &= ~PUBLIC_TORCH
@@ -933,51 +971,71 @@ func _send_car(car:Dictionary) -> void:
 	var rpm:=float(car.get("rpm",0.))
 	var load_value:=float(car.get("load",0.))
 	if not p.is_finite() or not v.is_finite() or not is_finite(yaw) or not is_finite(rpm) or not is_finite(load_value):return
+	var tag:=int(car.get("order_tag",RoomCars.baseline(local_slot)))
+	if not RoomCars.valid(tag):return
 	var flags:=car_flags(car)
 	var parked:bool=(flags&3)==0 and v.length_squared()<0.01
 	var now:=Time.get_ticks_msec()
 	if role=="guest" and not _lamp_wire_host and _lamp_probe_count<8 and now>=_lamp_probe_due:
 		_lamp_probe_count+=1;_lamp_probe_due=now+1000
 		_seat_wire_packet(1,3)
+	if role=="guest" and not _wheel_wire_host and _wheel_probe_count<8 and now>=_wheel_probe_due:
+		_wheel_probe_count+=1;_wheel_probe_due=now+1000
+		_seat_wire_packet(1,9)
 	# Illuminated but stationary cars retain the one-Hz parked cadence.
 	# Send changes to light switch, brakes or ignition immediately.
-	if parked and _last_parked and _last_car_flags==flags and _car_tx_ms>=0 and now-_car_tx_ms<1000:return
-	_last_parked=parked;_last_car_flags=flags;_car_tx_ms=now
+	if parked and _last_parked and tag==_last_room_tag and _last_car_flags==flags and _car_tx_ms>=0 and now-_car_tx_ms<1000:return
+	_last_room_tag=tag;_last_parked=parked;_last_car_flags=flags;_car_tx_ms=now
 	yaw=wrapf(yaw,-PI,PI);rpm=clampf(rpm,0.0,12000.0);load_value=clampf(load_value,0.0,1.0)
 	var q:Quaternion=car.get("orientation",Quaternion(Vector3.UP,yaw))
 	if not _orientation_valid(q):return
-	if role=="host":_relay_car(0,_tx_seq,p,yaw,v,flags,rpm,load_value,q)
+	if (flags&1)!=0 and is_instance_valid(_fleet) and is_instance_valid(_fleet.current):
+		flags=PeerSteering.pack_angle(flags,_fleet.current.get_steering_center_rad())
+	if role=="host":_relay_car(0,_tx_seq,p,yaw,v,flags,rpm,load_value,q,tag)
 	else:
-		var wire_flags:=flags if _lamp_wire_host else legacy_car_flags(flags)
-		if _seat_wire_host:_guest_car.rpc_id(1,_tx_seq,p,yaw,v,wire_flags,rpm,load_value,q)
-		else:_guest_car.rpc_id(1,_tx_seq,p,yaw,v,wire_flags,rpm,load_value)
+		var wire_flags:=PeerSteering.wire_flags(flags,_lamp_wire_host,_wheel_wire_host)
+		if _seat_wire_host:_guest_car.rpc_id(1,_tx_seq,p,yaw,v,wire_flags,rpm,load_value,q,tag)
+		else:_guest_car.rpc_id(1,_tx_seq,p,yaw,v,wire_flags,rpm,load_value,null,tag)
 
-func _relay_car(slot:int,seq:int,p:Vector3,yaw:float,v:Vector3,flags:int,rpm:float,load_value:float,q:Variant=null)->void:
+func _relay_car(slot:int,seq:int,p:Vector3,yaw:float,v:Vector3,flags:int,rpm:float,load_value:float,q:Variant=null,tag:=-1)->void:
 	for id:int in _links:
 		var row:Dictionary=_links[id]
 		if row.state!="live" or row.slot==slot:continue
-		var wire_flags:=flags if bool(row.get("lamp_wire",false)) else legacy_car_flags(flags)
-		if row.get("seat_wire",false) and q!=null:_host_car.rpc_id(id,slot,int(_groups[slot]),seq,p,yaw,v,wire_flags,rpm,load_value,q)
-		else:_host_car.rpc_id(id,slot,int(_groups[slot]),seq,p,yaw,v,wire_flags,rpm,load_value)
+		var wire_flags:=PeerSteering.wire_flags(flags,bool(row.get("lamp_wire",false)),bool(row.get("wheel_wire",false)))
+		if row.get("seat_wire",false) and q!=null:_host_car.rpc_id(id,slot,int(_groups[slot]),seq,p,yaw,v,wire_flags,rpm,load_value,q,tag)
+		else:_host_car.rpc_id(id,slot,int(_groups[slot]),seq,p,yaw,v,wire_flags,rpm,load_value,null,tag)
 
 @rpc("authority","call_remote","unreliable_ordered",2)
-func _host_car(slot:int,epoch:int,seq:int,p:Vector3,yaw:float,v:Vector3,flags:int,rpm:float,load_value:float,q:Variant=null)->void:
-	if role!="guest" or int(_groups.get(slot,0))!=epoch:return
-	if _car_valid(p,yaw,v,flags,rpm,load_value,_lamp_wire_host) and _orientation_valid(q):
-		_accept_car_slot(slot,seq,p,yaw,v,flags,rpm,load_value,q)
+func _host_car(slot:int,epoch:int,seq:int,p:Vector3,yaw:float,v:Vector3,flags:int,rpm:float,load_value:float,q:Variant=null,tag:=-1)->void:
+	if role!="guest" or int(_groups.get(slot,0))!=epoch or slot<0 or slot>2:return
+	if tag==-1:tag=RoomCars.baseline(slot)
+	if not RoomCars.valid(tag):return
+	if _car_valid(p,yaw,v,flags,rpm,load_value,_lamp_wire_host,_wheel_wire_host) and _orientation_valid(q):
+		_accept_car_slot(slot,seq,p,yaw,v,flags,rpm,load_value,q,tag)
 
 @rpc("any_peer","call_remote","unreliable_ordered",2)
-func _guest_car(seq:int,p:Vector3,yaw:float,v:Vector3,flags:int,rpm:float,load_value:float,q:Variant=null)->void:
+func _guest_car(seq:int,p:Vector3,yaw:float,v:Vector3,flags:int,rpm:float,load_value:float,q:Variant=null,tag:=-1)->void:
 	var id:=_api.get_remote_sender_id()
 	var slot:=_active_source(id)
 	if slot<1:return
 	var link:Dictionary=_links[id]
 	var now:=Time.get_ticks_msec()
-	if not _car_valid(p,yaw,v,flags,rpm,load_value,bool(link.get("lamp_wire",false))) or not _orientation_valid(q):return
+	if not _car_valid(p,yaw,v,flags,rpm,load_value,bool(link.get("lamp_wire",false)),bool(link.get("wheel_wire",false))) or not _orientation_valid(q):return
 	if seq<=int(link.car_seq) or seq<=0 or (link.car_ms>=0 and now-link.car_ms<20):return
+	if tag==-1:tag=RoomCars.baseline(slot)
+	if not RoomCars.valid(tag):return
+	var old_tag:=int(_invites[slot].get("car_tag",RoomCars.baseline(slot)))
+	if tag!=old_tag:
+		if now-int(link.get("last_order_ms",-5000))<4000:return
+		for ride:Dictionary in _seat_requests.values():
+			if int(ride.owner)==slot:return
+		link.last_order_ms=now
+		# Never pair a prior model's condition/receipt with the new chassis.
+		_invites[slot].checkpoint=[];_invites[slot].condition=PackedByteArray()
+		_invites[slot].car_tag=tag
 	link.car_seq=seq;link.car_ms=now
-	_accept_car_slot(slot,seq,p,yaw,v,flags,rpm,load_value,q)
-	_relay_car(slot,seq,p,yaw,v,flags,rpm,load_value,q)
+	_accept_car_slot(slot,seq,p,yaw,v,flags,rpm,load_value,q,tag)
+	_relay_car(slot,seq,p,yaw,v,flags,rpm,load_value,q,tag)
 
 func _seat_wire_packet(id:int,kind:int)->void:
 	var data:=PackedByteArray();data.resize(5)
@@ -1011,20 +1069,28 @@ func _seat_capability(id:int,data:PackedByteArray)->void:
 		row.torch_wire=true;row.torch_offer_at=now;_seat_wire_packet(id,6)
 	elif role=="guest" and id==1 and data[4]==6 and _torch_probe_count>0 and _has_host_link():
 		_torch_host=true
+	elif role=="host" and data[4]==9 and _active_source(id)>0:
+		var row:Dictionary=_links[id]
+		var now:=Time.get_ticks_msec()
+		if now-int(row.get("wheel_offer_at",-1000))<500:return
+		row.wheel_wire=true;row.wheel_offer_at=now;_seat_wire_packet(id,10)
+	elif role=="guest" and id==1 and data[4]==10 and _wheel_probe_count>0 and _has_host_link():
+		_wheel_wire_host=true
 
 func _orientation_valid(q:Variant)->bool:
 	return q==null or (q is Quaternion and q.is_finite() and absf(q.length_squared()-1.)<=.015)
 
-func _car_valid(p:Vector3,yaw:float,v:Vector3,flags:int,rpm:float,load_value:float,modern:=false)->bool:
+func _car_valid(p:Vector3,yaw:float,v:Vector3,flags:int,rpm:float,load_value:float,modern:=false,wheel:=false)->bool:
 	if not is_instance_valid(_world) or not p.is_finite() or not v.is_finite() or not is_finite(yaw) or not is_finite(rpm) or not is_finite(load_value):return false
-	if not valid_car_flags(flags,modern) or rpm<0.0 or rpm>12000.0 or load_value<0.0 or load_value>1.0 or v.length_squared()>15625.0:return false
+	if not PeerSteering.valid(flags,modern and wheel) or not valid_car_flags(flags&PeerSteering.BASE,modern) or rpm<0.0 or rpm>12000.0 or load_value<0.0 or load_value>1.0 or v.length_squared()>15625.0:return false
 	if absf(p.x)>20000.0 or absf(p.z)>20000.0 or absf(p.y)>4000.0:return false
 	return not _world.has_method("valid_visit_position") or _world.valid_visit_position(p)
 
-func _accept_car_slot(slot:int,seq:int,p:Vector3,yaw:float,v:Vector3,flags:int,rpm:float,load_value:float,q:Variant=null)->void:
+func _accept_car_slot(slot:int,seq:int,p:Vector3,yaw:float,v:Vector3,flags:int,rpm:float,load_value:float,q:Variant=null,tag:=-1)->void:
 	if slot==local_slot or seq<=int(_car_seq.get(slot,-1)) or not is_instance_valid(_fleet):return
-	var state:={"position":p,"yaw":wrapf(yaw,-PI,PI),"velocity":v,"active":bool(flags&1),"engine":bool(flags&2),"headlights":bool(flags&4),"beam_mode":2 if bool(flags&8) else 1 if bool(flags&4) else 0,"braking":bool(flags&16),"rpm":rpm,"load":load_value}
+	var state:={"order_tag":RoomCars.baseline(slot) if tag==-1 else tag,"position":p,"yaw":wrapf(yaw,-PI,PI),"velocity":v,"active":bool(flags&1),"engine":bool(flags&2),"headlights":bool(flags&4),"beam_mode":2 if bool(flags&8) else 1 if bool(flags&4) else 0,"braking":bool(flags&16),"rpm":rpm,"load":load_value}
 	if q!=null:state.orientation=q.normalized()
+	if _avatars.has(slot):_avatars[slot].wheel_target=PeerSteering.decode_angle(flags)
 	_fleet.apply_peer_car_state(state,slot)
 	_car_seq[slot]=seq;received_car_snapshots+=1
 
@@ -1274,20 +1340,24 @@ func _room_closed()->void:
 	_end("Мизбон ҳуҷраро баст.")
 
 @rpc("any_peer","call_remote","unreliable_ordered",6)
-func _guest_checkpoint(seq:int,receipt:Array)->void:
+func _guest_checkpoint(seq:int,receipt:Array,tag:=-1)->void:
 	var id:=_api.get_remote_sender_id()
-	if _active_source(id)>0:_accept_guest_checkpoint(id,seq,receipt,false)
+	if _active_source(id)>0:_accept_guest_checkpoint(id,seq,receipt,false,tag)
 
 @rpc("any_peer","call_remote","reliable",0)
-func _guest_final_checkpoint(seq:int,receipt:Array,condition:PackedByteArray)->void:
+func _guest_final_checkpoint(seq:int,receipt:Array,condition:PackedByteArray,tag:=-1)->void:
 	var id:=_api.get_remote_sender_id()
 	if _active_source(id)<1:return
-	_accept_guest_checkpoint(id,seq,receipt,true)
+	_accept_guest_checkpoint(id,seq,receipt,true,tag)
 	_accept_guest_condition(id,condition,true)
 	_guest_final_ack.rpc_id(id,seq)
 
-func _accept_guest_checkpoint(id:int,seq:int,receipt:Array,final:bool)->void:
+func _accept_guest_checkpoint(id:int,seq:int,receipt:Array,final:bool,tag:=-1)->void:
 	var row:Dictionary=_links[id]
+	# Checkpoints travel on a different channel. A delayed pre-order receipt
+	# must not restore a new model at the previous model's seat/pose.
+	if tag==-1:tag=RoomCars.baseline(row.slot)
+	if tag!=int(_invites[row.slot].get("car_tag",RoomCars.baseline(row.slot))):return
 	if seq<=int(row.checkpoint_seq) or seq<=0:return
 	var now:=Time.get_ticks_msec()
 	if not final and row.checkpoint_ms>=0 and now-row.checkpoint_ms<40:return
@@ -1300,7 +1370,8 @@ func finish_guest_departure()->bool:
 	if not _has_host_link() or not is_instance_valid(_actor) or _departing:return false
 	_departing=true;_departure_max=Time.get_ticks_msec()+FINAL_ACK_MS
 	_tx_seq+=1
-	_guest_final_checkpoint.rpc_id(1,_tx_seq,Resume.capture(_actor,_fleet),_capture_condition())
+	var car:Dictionary=_fleet.owned_car_state() if is_instance_valid(_fleet) and _fleet.has_method("owned_car_state") else {}
+	_guest_final_checkpoint.rpc_id(1,_tx_seq,Resume.capture(_actor,_fleet),_capture_condition(),int(car.get("order_tag",RoomCars.baseline(local_slot))))
 	return true
 
 @rpc("authority","call_remote","reliable",0)

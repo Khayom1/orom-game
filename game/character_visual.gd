@@ -45,6 +45,7 @@ var _first_person: bool = false
 var _sitting: bool = false
 # Playable cabin foot contacts are measured in chassis-local metres. This
 # leaves the original torso/skin/socket/art intact and follows every roll.
+var _cabin_torso:=Vector2.ZERO
 var _cabin_foot_car: Node3D
 var _cabin_foot_points: Array[Vector3] = []
 var _cabin_toe_pitch:=0.
@@ -716,7 +717,8 @@ func _turn_skin(delta:float, desired:float, allow_pivot:bool) -> void:
 	rotation.y=lerp_angle(rotation.y,desired,1.-exp(-delta*13.))
 
 
-func set_cabin_feet(car:Node3D,points:Array[Vector3],toe_pitch:=0.,knee_bias:=Vector2.ZERO)->void:
+func set_cabin_feet(car:Node3D,points:Array[Vector3],toe_pitch:=0.,knee_bias:=Vector2.ZERO,torso:=Vector2.ZERO)->void:
+	_cabin_torso=torso
 	_cabin_foot_car=car
 	_cabin_toe_pitch=clampf(toe_pitch,-.25,.55)
 	_cabin_knee_bias=knee_bias.clamp(Vector2(-1.,-1.),Vector2(1.,1.))
@@ -724,10 +726,23 @@ func set_cabin_feet(car:Node3D,points:Array[Vector3],toe_pitch:=0.,knee_bias:=Ve
 	if _sitting and ready_for_animation:_apply_cabin_feet()
 
 func clear_cabin_feet()->void:
+	_cabin_torso=Vector2.ZERO
 	_cabin_foot_car=null
 	_cabin_foot_points.clear()
 	_cabin_toe_pitch=0.
 	_cabin_knee_bias=Vector2.ZERO
+
+func _fit_driver_spine(rig:Skeleton3D,bones:Dictionary)->void:
+	if _cabin_torso==Vector2.ZERO or not is_instance_valid(_cabin_foot_car):return
+	# Rotate around the actual back/shoulder joints, in car space. Keep hip,
+	# leg lengths and head/neck scale intact; palms are solved afterwards.
+	var axis:Vector3=(rig.global_basis.inverse()*_cabin_foot_car.global_basis.x).normalized()
+	for i:int in 2:
+		var bone:int=bones.get("Spine" if i==0 else "Spine2",-1)
+		if bone<0:continue
+		var pose:=rig.get_bone_global_pose(bone)
+		pose.basis=Basis(axis,_cabin_torso[i])*pose.basis
+		rig.set_bone_global_pose(bone,pose)
 
 func _apply_cabin_feet()->void:
 	if not is_instance_valid(_cabin_foot_car) or _cabin_foot_points.size()!=2:return
@@ -799,7 +814,9 @@ func set_instant_vehicle_pose(seated: bool, hold_pose := false) -> void:
 	animator.seek(0.0,true)
 	if arms_animator != null:
 		arms_animator.seek(0.0,true)
-	if seated:_apply_cabin_feet()
+	if seated:
+		_fit_driver_spine(skeleton,_bones)
+		_apply_cabin_feet()
 	else:clear_cabin_feet()
 	if hold_pose:
 		animator.pause()
@@ -1022,6 +1039,7 @@ func _apply_additive(rig: Skeleton3D, bones: Dictionary, delta: float,
 			var gaze:=rig.get_bone_global_pose(head)
 			gaze.basis=Basis(Vector3.BACK,_gait_bank.y*.62)*Basis(Vector3.RIGHT,-_gait_bank.x*.46)*gaze.basis
 			rig.set_bone_global_pose(head,gaze)
+	if sitting:_fit_driver_spine(rig,bones)
 	# Free limbs follow the physical stroke first. Explicit held-object and
 	# release poses below retain final authority over the occupied right arm.
 	swim_pose.apply_arms(self,rig,bones)

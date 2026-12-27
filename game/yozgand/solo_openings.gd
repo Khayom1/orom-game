@@ -34,7 +34,7 @@ func setup(host:CanvasLayer)->void:
 		var native:=house.get_node_or_null("Static/"+str(spec[2])) as CollisionShape3D
 		if not mesh or not native or not native.shape is BoxShape3D:continue
 		var is_window:bool=spec[1]=="WindowCasement"
-		var body:AnimatableBody3D=Pane.new() if is_window else AnimatableBody3D.new()
+		var body:AnimatableBody3D=Pane.new() if is_window and _solo_panes() else AnimatableBody3D.new()
 		body.name="Solo"+str(spec[1])+"Hinge"
 		body.sync_to_physics=false
 		body.collision_layer=1
@@ -60,7 +60,7 @@ func setup(host:CanvasLayer)->void:
 			# shrink the neighboring native half or the conservative swing query.
 			var pane:=BoxShape3D.new();pane.size=half.size-Vector3(.068,.068,0)
 			shape.shape=pane
-			body.configure(mesh,shape)
+			if _solo_panes():body.configure(mesh,shape)
 		else:
 			shape=native
 			shape.reparent(body,true)
@@ -88,10 +88,13 @@ func setup(host:CanvasLayer)->void:
 			"blocked_player_foot":Vector3.INF,"retry_closed_opening":false})
 
 	_register_kitchen(homes.houses.get(130) as Node3D)
+	if not _solo_panes():return # Room controller is limited to the five authored household leaves.
 	for row:Dictionary in preload("res://game/yozgand/props/shop_windows.gd").install(host.world):
 		row["blocked_player_foot"]=Vector3.INF
 		row["retry_closed_opening"]=false
 		leaves.append(row)
+
+func _solo_panes()->bool:return true
 
 func _register_kitchen(house:Node3D)->void:
 	# The real #130 asset already owns the front, metal pull and corresponding
@@ -152,6 +155,9 @@ func _nearest()->int:
 	if not _available():return -1
 	var actor:CharacterBody3D=session.visitor
 	var origin:=actor.global_position+Vector3.UP*1.37
+	return _nearest_origin(origin,actor.get_rid())
+
+func _nearest_origin(origin:Vector3,exclude:RID)->int:
 	var best:=REACH*REACH
 	var found:=-1
 	for i in leaves.size():
@@ -168,7 +174,7 @@ func _nearest()->int:
 			var d:=origin.distance_squared_to(point)
 			if d>=best:continue
 			var q:=PhysicsRayQueryParameters3D.create(origin,point+(point-origin).normalized()*.07,1|4|8|16)
-			q.exclude=[actor.get_rid()]
+			if exclude.is_valid():q.exclude=[exclude]
 			var hit:=body.get_world_3d().direct_space_state.intersect_ray(q)
 			if hit.get("collider")!=body:continue
 			found=i;best=d
@@ -207,21 +213,24 @@ func input_action(action:StringName)->bool:
 	if session.visit_controls.context_action!=action:return true
 	var id:=_nearest()
 	if id<0 or id!=candidate:return true
+	_start_native(id)
+	return true
+
+func _start_native(id:int)->void:
 	var row:=leaves[id]
 	# A fully closed leaf can only open. If this player stopped its first
 	# sample, don't waste a tap by asking the leaf to close to its current
 	# pose. Partial swings, closing and all other obstructions still reverse
 	# on tap, so the player can always release an obstructed moving leaf.
-	if row.retry_closed_opening and _player_still_at_block(row):return true
+	if row.retry_closed_opening and _player_still_at_block(row):return
 	if not row.stream_paused and not row.retry_closed_opening:row.goal_open=not bool(row.goal_open)
 	row.stream_paused=false;row.blocked_player_foot=Vector3.INF;row.retry_closed_opening=false
 	row.blocked=false;row.moving=true
 	if not id in _busy:_busy.append(id)
 	_refresh_time=0.;set_physics_process(true)
-	return true
 
 func _physics_process(delta:float)->void:
-	if session.visit_controls.menu_open or session._app_paused or not session._app_focused:return
+	if _pause_motion():return
 	for j in range(_busy.size()-1,-1,-1):
 		var row:=leaves[_busy[j]]
 		var body:AnimatableBody3D=row.body
@@ -256,3 +265,5 @@ func _physics_process(delta:float)->void:
 		if row.blocked or is_equal_approx(body.rotation.y,target):
 			row.moving=false;_busy.remove_at(j)
 	if _busy.is_empty():set_physics_process(false)
+
+func _pause_motion()->bool:return session.visit_controls.menu_open or session._app_paused or not session._app_focused

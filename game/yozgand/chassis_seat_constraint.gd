@@ -9,9 +9,9 @@ var on_foot_basis:=Basis.IDENTITY
 # Cushion/hip registration from the seated capture (metres). Recline the
 # intact skeleton about its hip instead of shrinking the person or moving
 # the feet to world-up. Rear coupe-style roofs need a distinct row fit.
-static func frame(model:String,seat:int,cushion:Vector3)->Transform3D:
+static func frame(model:String,seat:int,cushion:Vector3,playable:=false)->Transform3D:
 	var pitch:=deg_to_rad(20. if seat<2 else -22.)
-	if model=="opel_astra_g" and seat==0:pitch=deg_to_rad(25.)
+	if model=="opel_astra_g" and seat==0:pitch=0. if playable else deg_to_rad(25.)
 	if model=="bmw_m5_cs":pitch=deg_to_rad(14. if seat<2 else -12.)
 	if model=="porsche_911_gt3_rs":pitch=deg_to_rad(31.)
 	if model in ["uaz_452","izh_2715"]:pitch=0.
@@ -19,6 +19,11 @@ static func frame(model:String,seat:int,cushion:Vector3)->Transform3D:
 	var posture:=Basis(Vector3.RIGHT,pitch)
 	var pivot:=Vector3(0,.591,.460)
 	var origin:=cushion+Vector3(0,-.510,-.460)+pivot-posture*pivot
+	# OEM Astra cushion, backrest and headrest are physically present. The
+	# original reclined chair put the player's nape behind the pad. Register
+	# this skin over the lower/front cushion while keeping the seat, headrest,
+	# controls, driving camera, arms' lengths and pedal targets unchanged.
+	if playable and model=="opel_astra_g" and seat==0:origin+=Vector3(0,-.061,-.100)
 	# The rear Corolla seat is under the sloping C-pillar. Occupy the
 	# front of its bench and compress the cushion, not the passenger mesh.
 	if model in ["vaz_2107","mercedes_c_class_w202"]:origin+=Vector3(0,-.078,.02)
@@ -46,7 +51,7 @@ static func foot_points(car:Node3D,seat:int,cushion:Vector3)->Array[Vector3]:
 	var floor_y:=0.
 	var z:=0.
 	match model:
-		"opel_astra_g":floor_y=.255 if fore else .248;z=-.45 if seat==0 else -.48 if fore else .40
+		"opel_astra_g":floor_y=.255 if fore else .248;z=-.47 if seat==0 else -.48 if fore else .40
 		"toyota_corolla_s_2012":floor_y=.365 if fore else .360;z=-.40 if seat==0 else -.48 if fore else .58
 		"bmw_m5_cs":floor_y=.289 if fore else .225;z=-.53 if fore else .43
 		"porsche_911_gt3_rs":floor_y=.29;z=-.52
@@ -80,9 +85,12 @@ static func foot_pitch(car:Node3D,seat:int)->float:
 static func foot_knee_bias(car:Node3D,seat:int)->Vector2:
 	# Native calibrated knee directions: each knee follows its own footwell;
 	# no steering wheel touch while palms retain the original steering IK.
-	if seat==0 and str(car.model_key)=="opel_astra_g":return Vector2(-.45,.50)
+	if seat==0 and str(car.model_key)=="opel_astra_g":return Vector2(-.73,.50)
 	if seat==0 and str(car.model_key)=="toyota_corolla_s_2012":return Vector2(-.55,.35)
 	return Vector2.ZERO
+
+static func torso_bend(car:Node3D,seat:int)->Vector2:
+	return Vector2(deg_to_rad(3.),deg_to_rad(-20.)) if seat==0 and str(car.model_key)=="opel_astra_g" else Vector2.ZERO
 
 func attach(actor:CharacterBody3D,car:Node3D,cushion:Vector3,skin_frame:Transform3D)->void:
 	on_foot_basis=actor.global_basis
@@ -97,7 +105,7 @@ func attach(actor:CharacterBody3D,car:Node3D,cushion:Vector3,skin_frame:Transfor
 		var markers:Array=car.get_meta("district_seat_markers",[])
 		for i:int in markers.size():
 			if (car.get_visual_datum_local_m()+markers[i].position).distance_squared_to(cushion)<.000001:
-				actor.avatar.set_cabin_feet(car,foot_points(car,i,cushion),foot_pitch(car,i),foot_knee_bias(car,i));break
+				actor.avatar.set_cabin_feet(car,foot_points(car,i,cushion),foot_pitch(car,i),foot_knee_bias(car,i),torso_bend(car,i));break
 	socket.remote_path=socket.get_path_to(actor)
 	socket.force_update_cache()
 	actor.reset_physics_interpolation()

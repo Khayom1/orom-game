@@ -1,6 +1,11 @@
 extends RefCounted
 ## Optional bounded service vehicles + passive classroom on the shared clock.
 ## No changes to player cars, player RPCs, seat reservations, or local controls.
+const TRANSIT:="res://game/yozgand/room_transit_service.gd"
+const WalkPacket:=preload("room_transit_walkers.gd")
+const TransitPacket:=preload("room_transit_packet.gd")
+var _available_transit:=false
+var transit:Node
 const WEATHER := "res://game/yozgand/room_weather.gd"
 const FLEET := "res://game/yozgand/room_service_fleet.gd"
 const SCHOOL := "res://game/people/friends_classroom.gd"
@@ -39,6 +44,7 @@ var receipts:=0
 
 func mount(owner: RefCounted, map: Node3D) -> void:
 	w=owner;world=map
+	_available_transit=map.has_method("visit_floor_at") and is_instance_valid(map.get("corridor")) and ResourceLoader.exists(TRANSIT,"Script")
 	weather_available=map.has_method("set_district_weather") and ResourceLoader.exists(WEATHER,"Script")
 	_available_fleet=ResourceLoader.exists(FLEET,"Script")
 	_available_school=ResourceLoader.exists(SCHOOL,"Script")
@@ -55,6 +61,8 @@ func release() -> void:
 	weather=null
 	if _linked_day!=null and is_instance_valid(light):light.release_room_clock(_linked_day,_before_mode,_before_visible)
 	_linked_day=null
+	if is_instance_valid(transit):transit.queue_free()
+	transit=null
 	if is_instance_valid(fleet):fleet.queue_free()
 	if is_instance_valid(folk):folk.queue_free()
 	fleet=null;folk=null;_enabled=false;_caps=-1;_got=-1;_received=-1;_next=0;_seq=0
@@ -93,6 +101,7 @@ func tick(now:int)->void:
 		if weather_available and (caps&32)!=0:weather=attach(WEATHER,"DistrictRoomWeather")
 		if _available_school and (caps&1)!=0:folk=attach(SCHOOL,"SharedSchoolSchedule")
 		if _available_fleet and (caps&2)!=0:fleet=attach(FLEET,"RoomServiceFleet")
+		if _available_transit and (caps&64)!=0:transit=attach(TRANSIT,"RoomBookedTransit")
 	if _linked_day!=null:
 		var display:=posmod(floori(float(w.minutes())),1440)
 		if _display_minute!=display:
@@ -110,6 +119,15 @@ func tick(now:int)->void:
 		if slot<=0 or not w.lan._avatars.has(slot):continue
 		var a:Dictionary=w.lan._avatars[slot]
 		if a.seq>=0 and now-int(a.ms)<1800:observer[id]=a.goal
+	if is_instance_valid(transit):
+		transit.observers(observer.values())
+		var mask:PackedByteArray=transit.lease_mask()
+		for peer:int in observer:
+			var vehicles:Array=transit.rows(observer[peer])
+			var packet:=TransitPacket.make(vehicles,mask,(_seq+1)&65535)
+			if not packet.is_empty():w.api.send_bytes(packet,peer,MultiplayerPeer.TRANSFER_MODE_UNRELIABLE,0)
+			var feet:=WalkPacket.make(transit.walker_rows(observer[peer]),(_seq+1)&65535)
+			if not feet.is_empty():w.api.send_bytes(feet,peer,MultiplayerPeer.TRANSFER_MODE_UNRELIABLE,0)
 	fleet.set_service_observers(observer.values())
 	var rows:Array=fleet.capture_service_frame()
 	if rows.size()>3:return
@@ -148,5 +166,14 @@ func receive(id:int,buf:PackedByteArray,now:int)->void:
 		if not is_row(r) or mask&(1<<int(r[0])):return
 		mask|=1<<int(r[0]);rows.append(r)
 	_received=now;_got=seq;receipts+=1;fleet.apply_service_frame(rows)
+
+func receive_transit(id:int,buf:PackedByteArray)->void:
+	if w==null or w.lan.role!="guest" or id!=1 or not w.lan._has_host_link() or not _enabled or (_caps&64)==0 or not is_instance_valid(transit):return
+	if buf.size()>=8 and buf[4]==WalkPacket.FRAME:
+		var sample:=WalkPacket.read(buf)
+		if not sample.is_empty():transit.apply_walkers(sample.rows,sample.seq)
+		return
+	var data:=TransitPacket.read(buf)
+	if not data.is_empty():transit.apply(data.rows,data.mask,data.seq)
 
 func forget(id:int)->void:_to_send.erase(id)

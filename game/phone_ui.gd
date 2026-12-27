@@ -349,7 +349,7 @@ func _car_order_app()->void:
 		stack.add_child(card)
 		_label(card,order.title(model),Rect2(14,5,400,42),24)
 		var b:=_button(card,"Фармоиш",Rect2(14,62,396,58),func():order.request(model);_car_order_status.text=order.status,Color("d9efe7"),22)
-		b.disabled=not order.enabled() or not order.available(row)
+		b.disabled=not order.can_request() or not order.available(row)
 		if not order.available(row):b.text="Ҳоло дастрас нест"
 	for name:String in order.unavailable_rows():
 		var card:=Panel.new();card.custom_minimum_size=Vector2(424,88)

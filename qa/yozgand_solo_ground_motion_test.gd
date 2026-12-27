@@ -39,6 +39,13 @@ func grade(center:Vector3,code:Key)->float:
 	check(actor.is_on_floor() and actor.get_floor_normal().y<.96,"continuous native slope support")
 	key(code,false);await ticks(26)
 	return pace
+func peak_recovery(anchor:Vector3,height:float)->float:
+	actor.global_position=anchor+Vector3.UP*height;actor.velocity=Vector3.ZERO
+	await ticks(3);var peak:=0.
+	for i in 85:
+		await ticks(1)
+		peak=maxf(peak,float(actor.landing_recovery))
+	return peak
 func run()->void:
 	if FileAccess.file_exists("user://district-start.cfg"):quit(2);return
 	root.size=Vector2i(1280,720);change_scene_to_file(ProjectSettings.get_setting("application/run/main_scene"))
@@ -74,17 +81,15 @@ func run()->void:
 	check(actor.velocity.z<-.6*pre,"opposite input cannot instantly reverse an airborne run")
 	key(KEY_S,false);await ticks(60)
 	check(actor.is_on_floor() and Vector2(actor.velocity.x,actor.velocity.z).length()<.03,"ground brakes bring released actor to rest")
-	actor.global_position=anchor+Vector3.UP*3.;actor.velocity=Vector3.ZERO
-	await ticks(3);var peak:=0.
-	for i in 65:
-		await ticks(1)
-		peak=maxf(peak,float(actor.landing_recovery))
-	check(peak>.05 and actor.landing_recovery==0. and actor.is_on_floor(),"firm landing recovery starts once and decays without input lock")
+	var light:float=await peak_recovery(anchor,3.)
+	check(light>0. and light<.05 and actor.landing_recovery==0. and actor.is_on_floor(),"three-metre light landing recovers and settles")
+	var peak:float=await peak_recovery(anchor,4.)
+	check(peak>.05 and peak>light and actor.landing_recovery==0. and actor.is_on_floor(),"higher firm landing recovery starts and decays without input lock")
 	check(not actor.in_water and not actor.swimming and not is_finite(actor.water_surface_at(anchor.x,anchor.z)),"inland runoff is not swim water")
 	print("GROUND_METRICS paved=",paved," gravel=",loose," uphill=",up," downhill=",down," jump_start=",pre," coast=",coast," recovery_s=",peak)
 	await leave()
 	game.lan.bind_address="127.0.0.1";game.lan.session_port=28979
 	if check(await title_button("FriendButton") and await title_button("HostButton") and await title_button("LobbyStartButton") and await mount(),"stock loopback host boots separately"):
-		check(s.lan_role=="host" and not s.visitor.district_ground_motion and not s.visitor.footing_surface_at.is_valid(),"LAN keeps its existing movement and zero Solo map sampling")
+		check(s.lan_role=="host" and s.visitor.district_ground_motion and s.visitor.footing_surface_at.is_valid(),"room uses the same authored map material and native motion as Solo")
 	print("SOLO_GROUND ",checks-failures,"/",checks)
 	await finish()

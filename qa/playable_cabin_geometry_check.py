@@ -69,4 +69,5 @@ def run(tag):
             row={'case':c['case'],'shoe_vertices':len(feet),'shoe_min_y_m':float(feet[:,1].min()),'shoe_max_y_m':float(feet[:,1].max()),'floor_clearance_min_m':float(min(clear)) if clear else None,'below_floor_vertices':sum(y<-.005 for y in clear),'floor_matches':len(clear),'floor_no_hit':no_floor,'side_clearance_min_m':float(min(sides)) if sides else None,'outside_side_vertices':sum(y<-.005 for y in sides),'side_no_hit':no_side,'skin_lower_face_count':int(use.sum()),'intersections_by_part':dict(crossings),'intersections_by_group':dict(groups),'samples':sample};rows.append(row)
             print(tag,c['case'], 'floor=',round(row['floor_clearance_min_m'],3) if clear else None,'below=',row['below_floor_vertices'], 'side=',round(row['side_clearance_min_m'],3) if sides else None, 'cross=',dict(crossings),dict(groups),flush=True)
     (p/'cabin-spatial.json').write_text(json.dumps(rows,indent=2,default=lambda item:item.item() if isinstance(item,np.generic) else str(item)))
-for tag in sys.argv[1:]:run(tag)
+if __name__ == "__main__":
+    for tag in sys.argv[1:]:run(tag)

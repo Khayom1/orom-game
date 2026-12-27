@@ -26,10 +26,16 @@ func setup(owner:Node)->void:
 	_query.collision_mask=MASK
 	_walker.radius=.27;_walker.height=1.74
 	_walk_query.shape=_walker;_walk_query.collision_mask=1|4|8|16
-	status="Мошинро интихоб кунед." if enabled() else "Дар LAN мошинҳои ҳуҷра бо қоидаи соҳиби худ мемонанд."
+	status="Мошинро интихоб кунед." if enabled() else "Дар шабака ҳар бозингар як мошин дорад. Фармоиш мошини пешинаашро иваз мекунад."
 
 func enabled()->bool:
 	return is_instance_valid(fleet) and fleet.lan_role.is_empty() and bool(fleet.session.primary)
+
+func can_request()->bool:
+	return enabled() or (is_instance_valid(fleet) and fleet.has_method("lan_order_slot") and fleet.lan_order_slot()>=0)
+
+func _order_target(row:Dictionary)->RigidBody3D:
+	return owned(row.instance_id) if enabled() else fleet.cars[fleet.lan_order_slot()]
 
 func rows()->Array[Dictionary]:
 	var options:Array[Dictionary]=[Roster.data.vehicles[0].duplicate(true),Roster.data.vehicles[2].duplicate(true),BMW.ROW.duplicate(true)]
@@ -101,13 +107,13 @@ func _can_move(car:RigidBody3D)->bool:
 	return not is_instance_valid(car) or (car!=fleet.current and not bool(fleet.aboard) and car.freeze and car.linear_velocity.length()<.13 and car.angular_velocity.length()<.15 and car.global_basis.y.dot(Vector3.UP)>.94)
 
 func request(model:String)->void:
-	if not enabled():status="Фармоиш дар LAN ҳоло дастрас нест.";return
+	if not can_request():status="Мошинҳои LAN ҳоло омода нестанд. Каме интизор шавед.";return
 	if not pending.is_empty():status="Ҷойи бехатар ҷустуҷӯ мешавад…";return
 	var wait:=next_request-Time.get_ticks_msec()
 	if wait>0:status="Лутфан %d сония интизор шавед."%ceili(wait/1000.);return
 	var row:=_row_for(model)
 	if row.is_empty() or not available(row):status="Ин мошин барои рондан ҳоло омода нест.";return
-	if not _can_move(owned(row.instance_id)) or bool(fleet.aboard) or not fleet.actor.enabled:
+	if (not enabled() and not fleet.lan_order_unoccupied()) or not _can_move(_order_target(row)) or bool(fleet.aboard) or not fleet.actor.enabled:
 		status="Аввал аз мошин фароед.";return
 	pending=model
 	status="Ҷойи холӣ ҷустуҷӯ мешавад…"
@@ -115,8 +121,9 @@ func request(model:String)->void:
 func tick()->void:
 	if pending.is_empty():return
 	var row:=_row_for(pending);pending=""
-	if row.is_empty() or not available(row) or not enabled():status="Мошин дастрас нест.";return
-	var car:=owned(row.instance_id)
+	if row.is_empty() or not available(row) or not can_request():status="Мошин дастрас нест.";return
+	var car:=_order_target(row)
+	if not enabled() and not fleet.lan_order_unoccupied():status="Аввал мусофирон бояд фароянд.";return
 	if not _can_move(car) or bool(fleet.aboard) or not fleet.actor.enabled or bool(fleet.actor.in_water):
 		status="Аввал дар берун ба замини бехатар бароед.";return
 	next_request=Time.get_ticks_msec()+COOLDOWN_MS
@@ -126,6 +133,10 @@ func tick()->void:
 	var chosen:=find_delivery(foot,yaw,dims,car,row.model_key)
 	if chosen.is_empty():
 		status="Ҷойи бехатар нест. Ба майдони холӣ равед.";return
+	if not enabled():
+		var room_car:RigidBody3D=fleet.deliver_room_order(row,chosen)
+		status=("%s омад · %d м"%[title(row.model_key),roundi(foot.distance_to(room_car.global_position))]) if is_instance_valid(room_car) else "Мошин наомад; мошини пешина нигоҳ дошта шуд."
+		return # LAN never reads or consumes Solo saves.
 	var deferred:Dictionary=fleet.session.pending_solo_car(row.instance_id) if fleet.session.has_method("pending_solo_car") else {}
 	# Validate the detached checkpoint before creating a new authoritative
 	# car; a failed order must leave the old checkpoint unmodified.

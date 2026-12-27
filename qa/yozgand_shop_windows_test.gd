@@ -46,7 +46,15 @@ func ticks(n:int)->void:
 	for _i in n:await physics_frame
 
 func enter()->bool:
-	if not await title_button("SoloButton") or not await mount():return false
+	# Fresh install has a direct Solo button. Returning with a valid checkpoint
+	# must instead navigate New Game and its save-preservation confirmation.
+	var new_game:=game.find_child("NewGameButton",true,false) as BaseButton
+	if is_instance_valid(new_game) and new_game.is_visible_in_tree():
+		if not await title_button("NewGameButton"):return false
+		if not await title_button("SoloButton"):return false
+		if not await title_button("ConfirmNewGame"):return false
+	elif not await title_button("SoloButton"):return false
+	if not await mount():return false
 	actor=s.visitor;controller=s.solo_openings
 	shop=s.world.get_node("CivicDestinations/shop")
 	return true

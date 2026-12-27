@@ -6,6 +6,7 @@ signal occupant_changed(aboard:bool)
 const Vehicle=preload("res://game/yozgand/fleet/runtime/stage/stage_vehicle.gd")
 const Condition=preload("res://game/yozgand/fleet/runtime/condition/vehicle_condition.gd")
 const Catalog=preload("res://game/yozgand/fleet/runtime/chassis/chassis_catalog.gd")
+const RoomCars=preload("res://game/yozgand/lan_vehicle_catalog.gd")
 const Orders=preload("res://game/yozgand/district_car_orders.gd")
 const RecoveryCheckpoint=preload("res://game/yozgand/district_solo_fleet_checkpoint.gd")
 const RecoveryResume=preload("res://game/yozgand/district_resume.gd")
@@ -453,13 +454,17 @@ func _place_row(i:int,slot:Dictionary,row:Dictionary,report_failure:bool,restori
 	if not get_world_3d().direct_space_state.intersect_shape(q,1).is_empty():
 		if report_failure:failures.append(row.instance_id+": blocked parking stall")
 		return false
+	return _spawn_slot_body(i,row,basis,seat_origin,report_failure)
+
+func _spawn_slot_body(i:int,row:Dictionary,basis:Basis,seat_origin:Vector3,report_failure:bool,mass_origin:=false)->bool:
+	var dims:Vector3=Catalog.get_stage_spec(row.model_key).dims
 	var car:=Vehicle.new()
 	if not car.init_stage(row,visual,condition):
 		car.free()
 		if report_failure:failures.append(row.instance_id+": model/trim")
 		return false
 	# Slot is at the authored visual midpoint; the mass datum is not always centred.
-	car.position=seat_origin-basis*car.get_visual_datum_local_m()+basis.y*.016
+	car.position=seat_origin if mass_origin else seat_origin-basis*car.get_visual_datum_local_m()+basis.y*.016
 	car.basis=basis
 	car.collision_layer=16
 	car.collision_mask=WORLD_MASK
@@ -477,8 +482,10 @@ func _place_row(i:int,slot:Dictionary,row:Dictionary,report_failure:bool,restori
 	cars.append(car)
 	car.solo_ceramic_contacts=lan_role.is_empty()
 	car.show_contact_paint=lan_role.is_empty() # Cosmetic; no LAN packet/save changes.
-	# Don't change remote proxies, LAN authority, or archived driving fixtures.
-	if lan_role.is_empty():
+	# Same authored tire surfaces for the local authority in both modes.
+	# Frozen peer proxies never integrate this chassis; keep their world
+	# contact callback unset. Destructive shared scenery remains separate.
+	if lan_role.is_empty() or i==_own_lan_car():
 		if _world_contact==null:_world_contact=WorldContact.for_world(land)
 		car.ground_surface_at=_world_contact.tire_surface_at
 	car.far_visual(true)
@@ -494,6 +501,47 @@ func _place_row(i:int,slot:Dictionary,row:Dictionary,report_failure:bool,restori
 	_sound_by_car[car]=sound
 	if car_sound==null:car_sound=sound
 	return true
+
+# A room still owns exactly three driver slots and one unowned spare.
+# Keep the same roster ID for a slot's original model, including on rejoin.
+func lan_order_slot()->int:
+	return lan_car_slot if lan_role in ["host","guest"] and lan_car_slot in [0,1,2] and parking_ready and cars.size()==FLEET_SLOTS else -1
+
+func lan_order_unoccupied()->bool:
+	return lan_order_slot()>=0 and not aboard and not is_instance_valid(_entry_car) and _friend_passengers.is_empty() and _join_ticket==0
+
+func _replace_room_slot(i:int,model:String,basis:Basis,origin:Vector3,mass_origin:bool)->RigidBody3D:
+	if i<0 or i>=LAN_DRIVER_SLOTS or lan_order_slot()<0 or not RoomCars.MODELS.has(model):return null
+	var old:=cars[i]
+	if not is_instance_valid(old) or (aboard and current==old) or old==_entry_car:return null
+	if old.model_key==model:return old
+	var row:Dictionary=orders._row_for(model)
+	if row.is_empty() or not orders.available(row):return null
+	row=row.duplicate(true)
+	row.instance_id=Roster.data.vehicles[i].instance_id if model==Roster.data.vehicles[i].model_key else "room_%d_%s"%[i,model]
+	# Old slot remains intact until the replacement has a complete chassis/cabin.
+	if not _spawn_slot_body(i,row,basis,origin,false,mass_origin):return null
+	var replacement:RigidBody3D=cars.pop_back()
+	cars[i]=replacement
+	if selected==old:selected=null;selected_seat=-1
+	if car_sound==_sound_by_car.get(old):car_sound=_sound_by_car.get(replacement)
+	_sound_by_car.erase(old);_detail_until.erase(old)
+	condition.discard_unpublished(old.instance_id)
+	old.hide();old.collision_layer=0;old.collision_mask=0;old.queue_free()
+	return replacement
+
+func deliver_room_order(row:Dictionary,delivery:Dictionary)->RigidBody3D:
+	if not lan_order_unoccupied():return null
+	var i:=lan_order_slot()
+	var old:=cars[i]
+	if not orders._can_move(old):return null
+	var tag:=RoomCars.next(int(old.get_meta("room_tag",0)),row.model_key)
+	if not RoomCars.valid(tag):return null
+	var car:=_replace_room_slot(i,row.model_key,delivery.basis,delivery.anchor,false)
+	if car==null:return null
+	if car==old:car=orders._materialize(row,delivery,old)
+	if car!=null:car.set_meta("room_tag",tag)
+	return car
 
 func _panj_driver_stall(index:int)->Dictionary:
 	var corolla:=index==3
@@ -683,7 +731,7 @@ func owned_car_state()->Dictionary:
 	var car:=cars[index]
 	var active:=is_driver() and current==car
 	var readback:Dictionary=car.get_vehicle_audio_state() if active else {}
-	return {"position":car.global_position,"yaw":car.global_rotation.y,"orientation":car.global_basis.orthonormalized().get_rotation_quaternion(),"velocity":car.linear_velocity if active else Vector3.ZERO,
+	return {"order_tag":int(car.get_meta("room_tag",RoomCars.baseline(index))),"position":car.global_position,"yaw":car.global_rotation.y,"orientation":car.global_basis.orthonormalized().get_rotation_quaternion(),"velocity":car.linear_velocity if active else Vector3.ZERO,
 		"active":active,"headlights":_headlights_on(car),"beam_mode":int(car.get_meta(&"beam_mode",0)),"braking":active and bool(car.get_meta(&"service_stops_lit",false)),"rpm":float(readback.get("rpm",0.)),"load":float(readback.get("load",0.)),"engine":bool(readback.get("engine",false))}
 
 func apply_peer_car_state(value:Dictionary,slot:int)->void:
@@ -701,6 +749,15 @@ func apply_peer_car_state(value:Dictionary,slot:int)->void:
 		var orientation:Quaternion=value.orientation
 		if not orientation.is_finite() or absf(orientation.length_squared()-1.)>.015:return
 		basis=Basis(orientation.normalized())
+	var tag:=int(value.get("order_tag",RoomCars.baseline(slot)))
+	if not RoomCars.valid(tag):return
+	if int(proxy.get_meta("room_tag",RoomCars.baseline(slot)))!=tag:
+		if is_friend_passenger() and _passenger_owner_slot==slot:return
+		proxy=_replace_room_slot(slot,RoomCars.MODELS[tag&15],basis,at,true)
+		if not is_instance_valid(proxy):return
+		if _join_owner_slot==slot:_clear_join()
+		proxy.set_meta("room_tag",tag)
+		state={} # A validated delivery is relocation, not interpolated driving.
 	_set_beam_mode(proxy,int(value.get("beam_mode",1 if bool(value.get("headlights",false)) else 0)))
 	_set_stop_lamps(proxy,bool(value.get("active",false)) and bool(value.get("braking",false)))
 	state.target=Transform3D(basis,at)
@@ -738,24 +795,34 @@ func checkpoint_guest_car()->Array:
 	if lan_role!="guest" or not is_instance_valid(car):return []
 	return [seat_index if aboard and current==car else -1,car.global_transform,car.linear_velocity,car.angular_velocity]
 
-func restore_guest_car(receipt:Array)->bool:
+func restore_guest_car(receipt:Array,condition_bytes:=PackedByteArray(),room_tag:=-1)->bool:
 	# Only the assigned guest car may resume; the other two are proxies.
 	var car:=_guest_car(_own_lan_car())
 	if lan_role!="guest" or not is_instance_valid(car) or receipt.size()!=9 or not receipt[6] is Transform3D:return false
 	var t:Transform3D=receipt[6]
 	var at:=t.origin
 	if not land.valid_visit_position(at):return false
-	var hull:Vector3=car.get_meta("hull_dims")
+	var slot:=_own_lan_car()
+	var tag:=RoomCars.baseline(slot) if room_tag==-1 else room_tag
+	if not RoomCars.valid(tag):return false
+	var model:String=RoomCars.MODELS[tag&15]
+	var spec:=Catalog.get_stage_spec(model)
+	var hull:Vector3=spec.dims
 	var box:=BoxShape3D.new()
 	box.size=Vector3(hull.x*.91,maxf(.4,hull.y-.32),hull.z*.93)
 	var query:=PhysicsShapeQueryParameters3D.new()
 	query.shape=box;query.collision_mask=WORLD_MASK
 	query.exclude=[actor.get_rid(),car.get_rid()]
-	query.transform=Transform3D(t.basis,t*car.get_visual_datum_local_m()+t.basis.y*(hull.y*.5+.12))
+	var datum:Vector3=car.get_visual_datum_local_m() if car.model_key==model else Vector3(0.,-float(spec.cg),float(spec.wb)*(float(spec.front_share)-.5))
+	query.transform=Transform3D(t.basis,t*datum+t.basis.y*(hull.y*.5+.12))
 	var space:=land.get_world_3d().direct_space_state
 	if not space.intersect_shape(query,1).is_empty():return false
 	var supports:=PhysicsRayQueryParameters3D.create(at+Vector3.UP*.65,at-Vector3.UP*2.9,LAND_MASK,[actor.get_rid(),car.get_rid()])
 	if space.intersect_ray(supports).is_empty():return false
+	car=_replace_room_slot(slot,model,t.basis,at,true)
+	if car==null:return false
+	car.set_meta("room_tag",tag)
+	if not condition_bytes.is_empty():car.restore_condition_checkpoint(condition_bytes)
 	car.global_transform=t
 	car.resume_after_recovery(at)
 	var seat:int=receipt[5]
@@ -786,7 +853,7 @@ func _seat_local(car:RigidBody3D,seat:int)->Vector3:
 
 ## Shared with guest rendering: visual root, not pelvis. The art faces +Z.
 func seat_local_visual_frame(car:RigidBody3D,seat:int)->Transform3D:
-	return preload("res://game/yozgand/chassis_seat_constraint.gd").frame(car.model_key,seat,_seat_local(car,seat))
+	return preload("res://game/yozgand/chassis_seat_constraint.gd").frame(car.model_key,seat,_seat_local(car,seat),true)
 
 func _side(seat:int)->float:
 	return -1. if seat%2==0 else 1.
@@ -1133,7 +1200,7 @@ func _safe_exit(car:RigidBody3D,seat:int)->Dictionary:
 	var q:=PhysicsShapeQueryParameters3D.new();q.shape=capsule;q.collision_mask=WORLD_MASK;q.exclude=[actor.get_rid()]
 	var space:=get_world_3d().direct_space_state
 	var peer:=_proxy_slot(car)>=0
-	var doors:=preload("res://game/yozgand/district_seat_registry.gd").exit_candidates(car,seat,peer,lan_role.is_empty())
+	var doors:=preload("res://game/yozgand/district_seat_registry.gd").exit_candidates(car,seat,peer,not peer)
 	for door:int in doors:
 		# Each authored door must still have support, a full standing space
 		# and a clear path from the handle. Do not exit through a wall.
@@ -1288,7 +1355,7 @@ func _drive(delta:float)->void:
 		_edge_check_ticks=0;_edge_blocked=false
 	var brake:bool=_paused or controls.menu_open or controls.phone_focus or not here_ok or not valid or fallen
 	if brake:axes=Vector3(0,0,1)
-	var handbrake:float=controls.rear_brake_input() if lan_role.is_empty() and not brake else 0.0
+	var handbrake:float=controls.rear_brake_input() if not brake else 0.0
 	current.request_control(axes.x,axes.z,axes.y,brake,0.,handbrake)
 	_set_stop_lamps(current,axes.z>.04 or current.service_brake_applied())
 	var grounded:int=current.get_grounded_wheel_count()

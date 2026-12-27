@@ -326,27 +326,28 @@ func _open(source: PackedScene) -> void:
 		_ultra_visual_policy=preload("res://game/yozgand/ultra_visual_policy.gd").new()
 		_ultra_visual_policy.setup(viewport,_frame_guard_sun())
 
-	# All fresh/rejoining primary players see the same lower bark contact
-	# before any native ground/capsule spawn probe. No branch or grass shape.
-	if primary and world.has_method("install_trunk_contacts"):
-		world.install_trunk_contacts(lan_role.is_empty())
+	# The static map is identical on every peer. Install its streamed contact
+	# registry once, with utilities, before probing any player or vehicle spawn.
+	if primary:
+		if world.has_method("install_solo_landscape"):world.install_solo_landscape()
+		elif world.has_method("install_trunk_contacts"):world.install_trunk_contacts(true)
 	var spawn := world.get_node("VisitSpawn") as Marker3D
 	var hud := CanvasLayer.new()
 	viewport.add_child(hud)
 	visit_controls = Controls.new()
 	hud.add_child(visit_controls)
 	visit_controls.has_handset=primary
-	if primary and lan_role.is_empty():
-		visit_controls.solo_crouch_enabled=true
+	if primary:
+		visit_controls.solo_crouch_enabled=lan_role.is_empty() or (is_instance_valid(game.get("lan")) and game.lan.has_method("supports_crouch") and game.lan.supports_crouch())
 		visit_controls.solo_handbrake_enabled=game.menu.get_settings().solo_handbrake
 	if not primary:
 		visit_controls.touch_scale = game.controls.touch_scale
 		visit_controls.left_handed = game.controls.left_handed
 	visitor = Player.new()
-	visitor.district_ground_motion = primary and lan_role.is_empty()
+	visitor.district_ground_motion = primary
 	if primary and is_instance_valid(world.get("panj")):
 		# Fixed furniture uses the same authored geometry on either peer.
-		# Preserve Solo-only curb, traction and pedestrian assists.
+		# Curbs and traction are native district geometry, not networked actors.
 		world.panj.matching_public_prop_contacts_enabled=true
 		world.panj.lower_homes_enabled=true
 		world.panj.solo_arrival_contact_enabled=visitor.district_ground_motion
@@ -489,13 +490,12 @@ func _open(source: PackedScene) -> void:
 			district_map.bind_market_invoice(market_life.clock)
 			if is_instance_valid(light_preview): light_preview.bind_district_clock(market_life.clock)
 			market_life.market_docket_changed.connect(market_checkpoint.flush)
+		if is_instance_valid(world.get("family_layer")):
+			solo_openings=preload("res://game/yozgand/solo_openings.gd").new() if lan_role.is_empty() else preload("res://game/yozgand/room_openings.gd").new()
+			solo_openings.name="SoloNativeOpenings" if lan_role.is_empty() else "RoomNativeOpenings"
+			viewport.add_child(solo_openings)
+			solo_openings.setup(self)
 		if lan_role.is_empty():
-			if world.has_method("install_solo_landscape"):world.install_solo_landscape()
-			if is_instance_valid(world.get("family_layer")):
-				solo_openings=preload("res://game/yozgand/solo_openings.gd").new()
-				solo_openings.name="SoloNativeOpenings"
-				viewport.add_child(solo_openings)
-				solo_openings.setup(self)
 			sidearm=preload("res://game/yozgand/district_sidearm.gd").new()
 			sidearm.name="SoloHandheldController"
 			viewport.add_child(sidearm)
@@ -693,7 +693,7 @@ func _restore_nearby_checkpoint_car(now:int,at:Vector3)->void:
 		else:_solo_car_restore_cursor=posmod(i+1,size)
 		return
 
-func restore_guest_checkpoint(receipt:Array,condition:=PackedByteArray())->void:
+func restore_guest_checkpoint(receipt:Array,condition:=PackedByteArray(),room_tag:=-1)->void:
 	if lan_role!="guest" or not is_instance_valid(visitor) or not is_instance_valid(world):return
 	var restored:=Resume.read(world,receipt)
 	if restored.is_empty():return
@@ -718,8 +718,7 @@ func restore_guest_checkpoint(receipt:Array,condition:=PackedByteArray())->void:
 	visitor.reset_motion()
 	visitor.yaw=restored[1]
 	visitor.pitch=restored[2]
-	if is_instance_valid(fleet) and not condition.is_empty():fleet.restore_guest_condition(condition)
-	var in_car:bool=is_instance_valid(fleet) and fleet.restore_guest_car(restored)
+	var in_car:bool=is_instance_valid(fleet) and fleet.restore_guest_car(restored,condition,room_tag)
 	if not in_car:
 		if _resume_foot_clear(foot):
 			visitor.last_safe_position=foot
@@ -1005,7 +1004,7 @@ func _physics_process(_delta: float) -> void:
 	if visit_controls.solo_crouch_enabled:
 		var posture=visitor._crouch
 		visit_controls.set_solo_crouch_hud(visitor.in_water or visitor.sitting or not visitor.enabled or (is_instance_valid(handset) and handset.is_out()),visitor.crouch_active(),posture!=null and posture.stand_blocked)
-	if visitor.swimming and lan_role.is_empty() and is_instance_valid(handset) and handset.is_out():handset.pocket()
+	if visitor.swimming and is_instance_valid(handset) and handset.is_out():handset.pocket()
 	if visitor.swim_motion.dive_enabled:
 		var swimmer=visitor.swim_motion
 		visit_controls.set_solo_swim_hud(visitor.swimming,swimmer.dive_action(),swimmer.dive_air/swimmer.DIVE_AIR_SECONDS)

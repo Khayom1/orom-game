@@ -77,7 +77,8 @@ func _physics_process(dt:float)->void:
   profile.erase("wide_trunk")
  var now:float=float(reg.clock.START)+reg.clock.elapsed
  if setup_minute<0.:setup_minute=now
- tick(dt,now,d.player.global_position)
+ var observer:Vector3=reg.interest_eye(track.point(station),d.player.global_position) if reg.has_method("interest_eye") else d.player.global_position
+ tick(dt,now,observer)
 func _available(id:String)->bool:
  if claimed.has(id):return true
  if d.taxi_claims.has(id) or is_instance_valid(d.room_for(id)) or d.passage.trip.has(id) or d.village_motion.trips.has(id) or d.village_motion.seated.has(id) or d.home_life.live.has(id) or d.street.live.has(id):return false

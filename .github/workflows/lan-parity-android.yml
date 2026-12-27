@@ -1,0 +1,356 @@
+name: VEYLROAD LAN parity isolated Android APK
+on:
+  push:
+    branches: [jarvis/lan-parity-android]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: lan-parity-android
+  cancel-in-progress: true
+jobs:
+  build:
+    if: github.repository == 'Khayom1/orom-game' && github.event.repository.private == false && github.ref == 'refs/heads/jarvis/lan-parity-android'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    env:
+      GODOT_VERSION: '4.6.3'
+      GODOT_RELEASE: '4.6.3-stable'
+    steps:
+      - uses: actions/checkout@v6
+        timeout-minutes: 12
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Toolchain and dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -q
+          sudo apt-get install -y --no-install-recommends blender xvfb xauth mesa-vulkan-drivers libvulkan1 libgl1-mesa-dri ffmpeg
+          python -m pip install 'numpy==2.2.6' 'scipy==1.15.3' 'Pillow==11.3.0'
+          tools/android_sdk.sh
+          mkdir -p "$RUNNER_TEMP/godot" "$HOME/.local/share/godot/export_templates/$GODOT_VERSION.stable" "$HOME/.config/godot" build
+          touch build/.gdignore
+          cd "$RUNNER_TEMP/godot"
+          base="https://github.com/godotengine/godot-builds/releases/download/$GODOT_RELEASE"
+          engine="Godot_v$GODOT_RELEASE"_linux.x86_64.zip
+          templates="Godot_v$GODOT_RELEASE"_export_templates.tpz
+          curl --fail --location --retry 3 --retry-all-errors --retry-max-time 180 --connect-timeout 20 -o "$engine" "$base/$engine"
+          curl --fail --location --retry 3 --retry-all-errors --retry-max-time 180 --connect-timeout 20 -o "$templates" "$base/$templates"
+          curl --fail --location --retry 3 --retry-all-errors --retry-max-time 180 --connect-timeout 20 -o SHA512-SUMS.txt "$base/SHA512-SUMS.txt"
+          grep -F -e "$engine" -e "$templates" SHA512-SUMS.txt > selected-checksums.txt
+          test "$(wc -l < selected-checksums.txt)" -eq 2
+          sha512sum -c selected-checksums.txt
+          unzip -q "$engine"
+          install -m 755 "Godot_v$GODOT_RELEASE"_linux.x86_64 "$RUNNER_TEMP/godot/godot"
+          unzip -q "$templates" 'templates/android_debug.apk' 'templates/android_release.apk' 'templates/android_source.zip' 'templates/version.txt'
+          cp templates/* "$HOME/.local/share/godot/export_templates/$GODOT_VERSION.stable/"
+          echo "$RUNNER_TEMP/godot" >> "$GITHUB_PATH"
+          printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\nexport/android/java_sdk_path = "%s"\nexport/android/android_sdk_path = "%s"\n' "$JAVA_HOME" "$ANDROID_HOME" > "$HOME/.config/godot/editor_settings-4.6.tres"
+          "$RUNNER_TEMP/godot/godot" --version
+          "$RUNNER_TEMP/godot/godot" --version | grep -E '^4\.6\.3\.stable\.'
+      - name: Reuse prepared offline assets
+        id: assets
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            .asset-cache
+            assets/visual
+            assets/audio/lake.ogg
+            assets/audio/ripple.ogg
+            assets/audio/step_*.ogg
+            assets/audio/stone.ogg
+            assets/audio/bird.ogg
+            assets/audio/reflections.ogg
+            assets/audio/foley
+            assets/characters/*.glb
+            assets/characters/textures
+            assets/characters/manifest.json
+            assets/wildlife/sparrow.glb
+            assets/wildlife/source_manifest.json
+          # Authoritative input JSON and license files remain from this checkout.
+          # A cache restore cannot replace those tracked sources with older text.
+          key: orom-assets-v5-${{ runner.os }}-${{ hashFiles('tools/fetch_*.py', 'tools/convert_*.py', 'tools/decode_*.mjs', 'tools/optimize_rock.py', 'tools/tonemap.py', 'tools/generate_audio.py', 'tools/field_audio.py', 'assets/characters/sources.json', 'assets/characters/textures/player_m017_body_color.png.import', 'assets/characters/textures/player_m017_head_color.png.import', 'assets/characters/textures/kamol_m002_body_color.png.import', 'assets/characters/LICENSE-*.md', 'assets/wildlife/LICENSE-*.txt', 'assets/audio/sources.json', 'assets/audio/NATURE-RECORDING-LICENSES.txt') }}
+      - name: Prepare licensed offline assets
+        if: steps.assets.outputs.cache-hit != 'true'
+        run: |
+          python tools/fetch_assets.py
+          python tools/fetch_character.py
+          python tools/fetch_wildlife.py
+          python tools/generate_audio.py
+          python tools/fetch_nature_audio.py
+      - name: Separate package and authorized menu content gate
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git ls-files 'assets/audio/menu_theme.ogg')" = assets/audio/menu_theme.ogg
+          echo '7e94f801cd1d5571b863e5a257a36738cbc0cb17cf43adc8d8b57f00330e0832  assets/audio/menu_theme.ogg' | sha256sum -c -
+          test -z "$(git ls-files '*For-game.mp3')"
+          grep -F 'package/unique_name="com.orom.stillwaters.optimizedworld.lanparity"' export_presets.cfg
+          grep -F 'version/code=38' export_presets.cfg
+          python tools/refresh_district_export.py --check
+      - name: Import project and compress textures
+        shell: bash
+        run: |
+          set -euo pipefail
+          python tools/prepare_orom_webrtc_native.py
+          godot --headless --path . --editor --import 2>&1 | tee build/import.log
+          python tools/configure_imports.py
+          python tools/cabin_quality_assets.py --configure-import
+          godot --headless --path . --editor --import 2>&1 | tee build/reimport.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|Failed to load|ERROR:' build/import.log build/reimport.log; then exit 1; fi
+          python tools/check_texture_cache.py --report build/texture-cache.json
+      - name: Bake deterministic settlement meshes before travel
+        shell: bash
+        run: |
+          set -euo pipefail
+          godot --headless --path . --script res://tools/bake_settlements.gd 2>&1 | tee build/settlement-bake.log
+          grep -F OROM_SETTLEMENT_BAKE_OK build/settlement-bake.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|ERROR:' build/settlement-bake.log; then exit 1; fi
+      - name: Embed exact build source identity
+        shell: bash
+        run: |
+          python - <<'PYBUILD'
+          import json, re, subprocess
+          from pathlib import Path
+          commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+          version = re.search(r'config/version="([^"]+)"', Path('project.godot').read_text()).group(1)
+          Path('assets/build_info.json').write_text(json.dumps({
+              'source_commit': commit, 'version': version, 'build_kind': 'development',
+              'engine': '4.6.3', 'target': 'native Android ARM64; x86_64 export is QA only'}, indent=2) + '\n')
+          Path('build/SOURCE_COMMIT').write_text(commit + '\n')
+          PYBUILD
+      - name: Exact Code38 native regression gates
+        shell: bash
+        run: |
+          set -euo pipefail
+          gate() {
+            local script="$1" marker="$2" logfile="$3"
+            shift 3
+            # Each native scenario starts with a fresh isolated save/settings directory.
+            # In particular, the vehicle-order test must not turn the following
+            # FPS test's fresh SoloButton into Continue/NewGameButton.
+            local qa_data
+            qa_data="$(mktemp -d "$RUNNER_TEMP/code38-qa.XXXXXXXX")"
+            XDG_DATA_HOME="$qa_data" timeout 300 godot --headless --path . --script "$script" "$@" 2>&1 | tee "build/$logfile"
+            grep -F "$marker" "build/$logfile"
+            if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' "build/$logfile"; then exit 1; fi
+          }
+          gate res://qa/code38_opel_lod_shader.gd 'OPEL_LOD_SHADER 20/20' opel-shader.log
+          gate res://qa/code38_reflection_stability.gd 'CODE38_REFLECTION_STABILITY 10/10' reflection.log
+          gate res://qa/veylroad_fleet_live_cabin_test.gd 'VEYLROAD_LIVE_CABIN 162/162' cabins.log
+          gate res://qa/veylroad_fleet_lamp_test.gd 'VEYLROAD_ALL_FLEET_LAMP 147/147' lamps.log
+          gate res://qa/code38_taxi_visuals.gd 'CODE38_TAXI_VISUAL 51/51' taxi-visuals.log
+          SEAT_TAXI_DRIVERS=1 SEAT_MODEL=opel_astra_g gate res://qa/traffic_cabin_pose_audit.gd 'TRAFFIC_CABIN_FINAL 347/347' taxi-seat.log
+          gate res://qa/code38_distant_house_visibility.gd 'CODE38_DISTANT_HOUSE_VISIBILITY 58/58' distant-houses.log
+          gate res://qa/code38_private_lod_retention.gd 'CODE38_PRIVATE_LOD 6/6' private-lod.log
+          gate res://qa/code38_vehicle_order_world.gd 'CODE38_ORDER_WORLD 37/37' order-world.log
+          gate res://qa/panj_ultra_mobile_render_policy.gd 'PANJ_ULTRA_NATIVE 22/22' ultra.log
+          gate res://qa/code38_perf_copy.gd 'CODE38_PERF_COPY 21/21' perf-copy.log
+          gate res://qa/code38_porsche_cockpit.gd 'PORSCHE_COCKPIT 10/10' porsche-cockpit.log
+          gate res://qa/panj_porsche_native_drive.gd 'PANJ_PORSCHE_NATIVE 66/66' porsche-drive.log
+          gate res://qa/code37_bmw_cabin.gd 'CABIN37_TOTAL 28/28' bmw-dock-drive.log
+          gate res://qa/yozgand_district_route_test.gd 'DISTRICT_ROUTE 1133/1133' route-edge.log
+          gate res://qa/yozgand_ultra_profile_test.gd 'ULTRA_PROFILE 45/45' ultra-aa.log -- --android-safe-profile
+          gate res://qa/veylroad_menu_lifetime_test.gd 'VEYLROAD_LIFETIME 37 passed, 0 failed; 4800 transitions; audio imported=true; real model imported=true' menu-music.log
+          gate res://qa/yozgand_lan_steering_codec_test.gd 'LAN_DRIVER_POSE_CODEC 745/745' steering-codec.log
+          gate res://qa/district_people/friends_classroom.gd 'SHARED_SCHOOL_NATIVE 26/26' shared-classroom.log
+          gate res://qa/district_people/classroom_turnover.gd 'CLASS_TURNOVER 266/266' shared-turnover.log
+          gate res://qa/lan_booked_transit_packet.gd 'ROOM_TRANSIT_PACKET 17/17' transit-codec.log
+          gate res://qa/yozgand_solo_ground_motion_test.gd 'SOLO_GROUND 22/22' ground-motion.log
+          gate res://qa/yozgand_solo_openings_test.gd 'SOLO_OPENINGS 50/50' solo-openings.log
+          gate res://qa/yozgand_shop_windows_test.gd 'SHOP_WINDOW_SOLO 33/33' solo-shop-windows.log
+          gate res://qa/cabin_attachment_geometry.gd 'CABIN_ATTACHMENT 121/121' cabin-attachment.log
+          gate res://qa/district_grip_surface.gd 'DISTRICT_GRIP_SURFACE 198/198' driver-grip-surface.log
+          mkdir -p "$RUNNER_TEMP/seat-fit"
+          OROM_SEAT_DUMP="$RUNNER_TEMP/seat-fit" gate res://qa/playable_cabin_geometry_dump.gd 'PLAYABLE_CABIN_DUMP 18 poses' driver-fit-dump.log
+          python qa/opel_driver_fit_check.py "$RUNNER_TEMP/seat-fit" | tee build/opel-driver-fit.json
+      - name: Independent LAN gameplay and phone visibility regression
+        shell: bash
+        run: |
+          set -euo pipefail
+          run_room() {
+            local script="$1" room="$2" port="$3" extra="$4"
+            shift 4
+            local shared=$(mktemp -d "$RUNNER_TEMP/room.XXXXXXXX") role pid
+            local -a pids=() flags=()
+            if [[ -n "$extra" ]]; then flags+=("$extra"); fi
+            for role in "$@"; do
+              mkdir -p "$shared/$role"
+              XDG_DATA_HOME="$shared/$role" timeout 300 godot --headless --path . --script "$script" -- "$role" "$shared" 127.0.0.1 "$port" "${flags[@]}" > "build/$room-$role.log" 2>&1 &
+              pids+=("$!")
+              sleep 1
+            done
+            local failure=0
+            for pid in "${pids[@]}"; do wait "$pid" || failure=1; done
+            cat build/"$room"-*.log
+            test "$failure" = 0
+            if grep -Ei 'DISTRICT_LAN_FAIL|SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/"$room"-*.log; then exit 1; fi
+          }
+          run_room qa/yozgand_remote_phone_peer.gd phone-room 37845 '' host guest1 guest2
+          grep -F 'YOZGAND_THREE_LAN_NATIVE host 10/10' build/phone-room-host.log
+          grep -F 'YOZGAND_THREE_LAN_NATIVE guest1 10/10' build/phone-room-guest1.log
+          grep -F 'YOZGAND_THREE_LAN_NATIVE guest2 4/4' build/phone-room-guest2.log
+          run_room qa/yozgand_lan_gameplay_peer.gd lamps-room 37846 --lan-parity host guest
+          grep -F 'YOZGAND_LAN_GAMEPLAY host 32/32' build/lamps-room-host.log
+          grep -F 'YOZGAND_LAN_GAMEPLAY guest 28/28' build/lamps-room-guest.log
+          run_room qa/yozgand_lan_driver_grip_peer.gd steering-room 37847 '' host guest
+          grep -F 'YOZGAND_PASSENGER_AND_BRAKES host 14/14' build/steering-room-host.log
+          grep -F 'YOZGAND_PASSENGER_AND_BRAKES guest 12/12' build/steering-room-guest.log
+          run_room qa/lan_district_world_parity_peer.gd world-room 37848 '' host guest
+          grep -F 'C9_NATIVE host 18/18' build/world-room-host.log
+          grep -F 'C9_NATIVE guest 17/17' build/world-room-guest.log
+          run_room qa/yozgand_lan_fleet_order_peer.gd order-room 37849 '' host guest
+          grep -F 'YOZGAND_PASSENGER_AND_BRAKES host 25/25' build/order-room-host.log
+          grep -F 'YOZGAND_PASSENGER_AND_BRAKES guest 23/23' build/order-room-guest.log
+          run_room qa/yozgand_three_lan_order_peer.gd all-order 37850 '' host guest1 guest2
+          grep -F 'YOZGAND_THREE_LAN_NATIVE host 19/19' build/all-order-host.log
+          grep -F 'YOZGAND_THREE_LAN_NATIVE guest1 18/18' build/all-order-guest1.log
+          grep -F 'YOZGAND_THREE_LAN_NATIVE guest2 18/18' build/all-order-guest2.log
+          run_room qa/lan_booked_transit_peer.gd shared-transit 37851 '' host guest
+          grep -F 'C9_NATIVE host 12/12' build/shared-transit-host.log
+          grep -F 'C9_NATIVE guest 19/19' build/shared-transit-guest.log
+          run_room qa/yozgand_lan_openings_peer.gd openings-room 37852 '' host guest
+          grep -F 'YOZGAND_PASSENGER_AND_BRAKES host 29/29' build/openings-room-host.log
+          grep -F 'YOZGAND_PASSENGER_AND_BRAKES guest 26/26' build/openings-room-guest.log
+          run_room qa/yozgand_lan_crouch_peer.gd crouch-room 37853 '' host guest
+          grep -F 'YOZGAND_PASSENGER_AND_BRAKES host 16/16' build/crouch-room-host.log
+          grep -F 'YOZGAND_PASSENGER_AND_BRAKES guest 13/13' build/crouch-room-guest.log
+          run_room qa/lan_booked_walkers_peer.gd transit-walkers 37854 '' host guest
+          grep -F 'C9_NATIVE host 12/12' build/transit-walkers-host.log
+          grep -F 'C9_NATIVE guest 9/9' build/transit-walkers-guest.log
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify same source in private WSS room loopback (no deployment)
+        shell: bash
+        env:
+          WRANGLER_SEND_METRICS: 'false'
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/orom-worker" --no-audit --no-fund --save-exact wrangler@4.176.1
+          python tools/test_room_civic_local.py visible --wrangler "$RUNNER_TEMP/orom-worker/node_modules/.bin/wrangler" --timeout 350 --logs build/room-visible | tee build/room-visible-summary.log
+          grep -F 'host 38/38' build/room-visible-summary.log
+          grep -F 'guest 37/37' build/room-visible-summary.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/room-visible/{host,guest}.log; then exit 1; fi
+      - name: Export independently signed test APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          key="$RUNNER_TEMP/code38-preview.keystore"
+          keytool -genkeypair -keystore "$key" -storepass android -keypass android -alias androiddebugkey -dname 'CN=VEYLROAD LAN Parity' -keyalg RSA -keysize 2048 -validity 3650
+          keytool -exportcert -keystore "$key" -storepass android -alias androiddebugkey -file "$RUNNER_TEMP/code38-preview.der"
+          export GODOT_ANDROID_KEYSTORE_DEBUG_PATH="$key"
+          export GODOT_ANDROID_KEYSTORE_DEBUG_USER=androiddebugkey
+          export GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD=android
+          apk="$PWD/build/VEYLROAD-LAN-PARITY-ARM64.apk"
+          # Godot 4.6.3 prebuilt export rewrites both provider authorities to
+          # .fileprovider. Let the matching official Gradle template perform
+          # Android manifest merging and applicationId placeholder expansion.
+          # Mirror the official 4.6.3 template installer: the standalone
+          # headless --quit process exited before installing the archive.
+          mkdir -p android/build
+          unzip -q "$HOME/.local/share/godot/export_templates/$GODOT_VERSION.stable/android_source.zip" -d android/build
+          printf '%s.stable\n' "$GODOT_VERSION" > android/.build_version
+          touch android/build/.gdignore
+          chmod +x android/build/gradlew
+          test -s android/build/build.gradle
+          test -s android/.build_version
+          sed -i 's/^gradle_build\/use_gradle_build=false$/gradle_build\/use_gradle_build=true/' export_presets.cfg
+          grep -Fx 'gradle_build/use_gradle_build=true' export_presets.cfg
+          godot --headless --path . --export-debug Android "$apk" 2>&1 | tee build/export.log
+          test -s "$apk"
+          "$ANDROID_HOME/build-tools/35.0.1/apksigner" verify --verbose --print-certs "$apk" | tee build/signature.txt
+          "$ANDROID_HOME/build-tools/35.0.1/aapt2" dump badging "$apk" | tee build/badging.txt
+          "$ANDROID_HOME/build-tools/35.0.1/aapt2" dump permissions "$apk" | tee build/permissions.txt
+          "$ANDROID_HOME/build-tools/35.0.1/aapt2" dump xmltree "$apk" --file AndroidManifest.xml > build/manifest.txt
+          python tools/check_apk.py "$apk" --require-notices --source-commit "$(git rev-parse HEAD)" --report build/apk.json
+          python tools/verify_code38_test_delivery.py --lan-parity --test-provider-parser
+          python tools/verify_code38_test_delivery.py --lan-parity "$apk" build/badging.txt build/permissions.txt build/manifest.txt build/signature.txt "$RUNNER_TEMP/code38-preview.der" || { cat build/manifest.txt; exit 1; }
+          (cd build && sha256sum VEYLROAD-LAN-PARITY-ARM64.apk > SHA256SUMS)
+      - name: Verified test APK and exact provenance
+        uses: actions/upload-artifact@v6
+        with:
+          name: lan-parity-android-arm64
+          retention-days: 7
+          if-no-files-found: error
+          path: |
+            build/VEYLROAD-LAN-PARITY-ARM64.apk
+            build/SHA256SUMS
+            build/SOURCE_COMMIT
+            build/badging.txt
+            build/signature.txt
+            build/apk.json
+            build/opel-shader.log
+            build/reflection.log
+            build/cabins.log
+            build/lamps.log
+            build/taxi-visuals.log
+            build/taxi-seat.log
+            build/distant-houses.log
+            build/private-lod.log
+            build/order-world.log
+            build/ultra.log
+            build/perf-copy.log
+            build/menu-music.log
+            build/porsche-cockpit.log
+            build/porsche-drive.log
+            build/bmw-dock-drive.log
+            build/route-edge.log
+            build/ultra-aa.log
+            build/phone-room-*.log
+            build/lamps-room-*.log
+            build/steering-room-*.log
+            build/world-room-*.log
+            build/order-room-*.log
+            build/all-order-*.log
+            build/shared-transit-*.log
+            build/openings-room-*.log
+            build/crouch-room-*.log
+            build/transit-walkers-*.log
+            build/ground-motion.log
+            build/solo-openings.log
+            build/solo-shop-windows.log
+            build/transit-codec.log
+            build/cabin-attachment.log
+            build/driver-grip-surface.log
+            build/driver-fit-dump.log
+            build/opel-driver-fit.json
+            build/room-visible/
+            build/room-visible-summary.log
+            build/steering-codec.log
+            build/shared-classroom.log
+            build/shared-turnover.log
+  release:
+    needs: build
+    if: github.repository == 'Khayom1/orom-game' && github.event.repository.private == false && github.ref == 'refs/heads/jarvis/lan-parity-android'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          name: lan-parity-android-arm64
+          path: delivery
+      - name: Publish distinct preview without touching Code36
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd delivery
+          sha256sum -c SHA256SUMS
+          test "$(cat SOURCE_COMMIT)" = "$GITHUB_SHA"
+          tag="orom-lan-parity-${GITHUB_SHA:0:10}"
+          gh release create "$tag" VEYLROAD-LAN-PARITY-ARM64.apk SHA256SUMS SOURCE_COMMIT signature.txt --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "VEYLROAD LAN parity (separate install)" --prerelease --notes "Independent development-signed ARM64 test package. Installs separately from Code36 and the earlier Code38 test; old saves are not migrated or deleted. Build and isolated native multiplayer regressions passed; physical Galaxy A35 performance and separate-device multiplayer are not certified. Both players must install the same preview; no public room service deployment. This temporary preview signing identity is not the original upgrade identity. Includes the owner-authorized original menu theme, converted from the supplied track."

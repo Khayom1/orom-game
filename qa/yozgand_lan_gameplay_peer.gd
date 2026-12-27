@@ -99,6 +99,11 @@ func scenario()->void:
 		var car:RigidBody3D=s.fleet.cars[own]
 		var other_car:RigidBody3D=s.fleet.cars[1-own]
 		verify(other_car.freeze and str(other_car.get_meta("paint_id"))=="gray","friend's gray Opel remains a bounded local proxy")
+		if "--lan-parity" in OS.get_cmdline_user_args():
+			verify(car.ground_surface_at.is_valid(),"local-owned LAN tires use authored terrain surface resolver")
+			verify(not other_car.ground_surface_at.is_valid() and other_car.freeze,"peer proxy remains frozen with no local tire solver callback")
+			var expected:=preload("res://game/yozgand/world_contact.gd").for_world(s.world)
+			verify(car.ground_surface_at.call(car.global_position)==expected.tire_surface_at(car.global_position),"LAN tire contact agrees with Solo world resolver")
 		var approach:Vector3=s.fleet.door_position(car,0)
 		actor.global_position=approach+Vector3.UP*.04
 		actor.last_safe_position=actor.global_position
@@ -125,6 +130,14 @@ func scenario()->void:
 		s.visit_controls._activate(&"reverse")
 		s.visit_controls._activate(&"range_d")
 		verify(car.ignition_requested and car.driver_range==1,"actual engine and D selected")
+		if "--lan-parity" in OS.get_cmdline_user_args():
+			verify(s.visit_controls.action_centers().has(&"handbrake"),"handbrake enabled from normal game setting for LAN owner")
+			s.visit_controls.keyboard_keys[KEY_B]=true
+			await sleep_real(.18)
+			verify(s.visit_controls.rear_brake_input()>.99 and car._rear_brake>.99,"LAN owner rear brake reaches real chassis")
+			s.visit_controls.keyboard_keys.erase(KEY_B)
+			await sleep_real(.18)
+			verify(s.visit_controls.rear_brake_input()==0. and car._rear_brake==0.,"rear brake release is not latched")
 		var before_car:=car.global_position
 		var before_remote:=other_car.global_position
 		s.visit_controls.keyboard_keys[KEY_W]=true
@@ -159,6 +172,7 @@ func run()->void:
 	if game==null or not is_instance_valid(game.get("lan")):quit(3);return
 	game.lan.session_port=int(args[3]) if args.size()>3 else 27847
 	if role=="host":game.lan.bind_address=address
+	if "--lan-parity" in args:game.menu.set_settings({"solo_handbrake":true})
 	await scenario()
 	print("YOZGAND_LAN_GAMEPLAY ",role," ",checks-failures,"/",checks)
 	if is_instance_valid(game):game.queue_free()

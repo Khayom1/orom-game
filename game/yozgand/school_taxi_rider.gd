@@ -47,7 +47,13 @@ func board()->void:
 	_remove();phase="aboard"
 func _cam_watches(q:Vector3)->bool:
 	return d._watched(q)
+func observer(eye:Vector3)->Vector3:
+	if is_instance_valid(d) and d.has_meta(&"room_transit_owner"):
+		var owner:Node=(d.get_meta(&"room_transit_owner") as WeakRef).get_ref() as Node
+		if is_instance_valid(owner):return owner.interest_eye(position,eye)
+	return eye
 func step(dt:float,eye:Vector3)->void:
+	eye=observer(eye)
 	if phase not in ["walking","at_site","queue"]:return
 	if leg>=paths.size():arrived=true;leg=paths.size()-1
 	var flat:=Vector2(eye.x-position.x,eye.z-position.z).length()

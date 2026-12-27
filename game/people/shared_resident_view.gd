@@ -82,6 +82,7 @@ var eye_tick:=0.
 func setup(s:CanvasLayer)->void:
 	session=s;register.clear()
 	for p:Dictionary in Calendar.PEOPLE.data:register[p.id]=p
+	register[Calendar.RECEPTION.id]=Calendar.RECEPTION
 func apply_shared_residents(rows:Array)->void:
 	var keep:={}
 	for record in rows:

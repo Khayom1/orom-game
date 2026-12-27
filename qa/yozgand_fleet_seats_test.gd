@@ -93,7 +93,7 @@ func run()->void:
 		var hip_gap:Vector3=car.to_local(hip)-datum-SEATS[seat]
 		var head_height:float=(car.to_local(head)-datum).y
 		if seat==0:
-			check((car.to_local(hip)-datum).distance_to(Vector3(-.36,.527,.005))<.017,"driver rig matches approved premium-model hip to 17 mm")
+			check((car.to_local(hip)-datum).distance_to(Vector3(-.36,.466,-.095))<.017,"driver hip sits ahead of the unchanged backrest and below the headrest")
 		var rendered:Node3D=car.find_child(["DoorFL","DoorFR","DoorRL","DoorRR"][seat],true,false)
 		var panel_bounds:MeshInstance3D=rendered.get_child(0) if rendered!=null else null
 		var h:Vector3=car.to_global(datum+Vector3((-1. if seat%2==0 else 1.)*(.859356 if seat<2 else .851171),.74539 if seat<2 else .79379,DOOR_Z[seat]))

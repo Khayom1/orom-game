@@ -101,7 +101,9 @@ func _update(dt:float,now:float,eye:Vector3,scan:bool)->void:
 	if scan:_demand(now);_exchange(now)
 	_walks(dt,now,eye,scan)
 	if scan:_offer_adjacent_home_bay(now)
-	for u:Dictionary in units:_run(u,dt,now,eye,scan)
+	for u:Dictionary in units:
+		var observer:Vector3=reg.interest_eye(u.track.point(u.s),eye) if reg.has_method("interest_eye") else eye
+		_run(u,dt,now,observer,scan)
 # Park the service logically only after its last customer reaches the
 # destination and all bodies are outside the player's streaming envelope.
 # No depot geometry or visible disappearance is implied. If a customer,

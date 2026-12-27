@@ -6,8 +6,13 @@ import hashlib
 import re
 import sys
 
-PACKAGE = "com.orom.stillwaters.optimizedworld.code38music"
-LABEL = "VEYLROAD Code38 MUSIC"
+if sys.argv[1:2] == ["--lan-parity"]:
+    del sys.argv[1]
+    PACKAGE = "com.orom.stillwaters.optimizedworld.lanparity"
+    LABEL = "VEYLROAD LAN PARITY"
+else:
+    PACKAGE = "com.orom.stillwaters.optimizedworld.code38music"
+    LABEL = "VEYLROAD Code38 MUSIC"
 def verify_provider_tree(text):
     """Only direct application providers register Android authorities.
 

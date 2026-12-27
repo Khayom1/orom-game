@@ -12,6 +12,7 @@ func step(dt:float,eye:Vector3)->void:
  # actual path; base rider motion has 5× coarse progress. Apply the extra
  # factor only beyond the resident display/physics bubble and never cross
  # its warm boundary in one update. Visible child speed/animation unchanged.
+ eye=observer(eye)
  var gap:=Vector2(eye.x-position.x,eye.z-position.z).length()
  if gap>128. and not _cam_watches(position):
   super.step(minf(dt*12.,maxf(dt,(gap-125.)/6.25)),eye)

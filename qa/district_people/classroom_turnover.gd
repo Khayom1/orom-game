@@ -73,7 +73,7 @@ func run()->void:
 					var value:=[mm.get_instance_id(),mm.mesh.get_instance_id(),mats]
 					if not track.has(key):track[key]=value
 					elif track[key]!=value:missed+=1
-				expect(total==want,"batch visibility and occupancy match")
+				expect(total+c.room.near_seats.size()==want and c.room.near_seats.size()<=2,"one representation per student: batches plus at most two near rigs")
 			tabs+=1
 	expect(missed==0,"identical actual mesh/material instance IDs through every empty/populate")
 	expect(int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT))<=before+2,"no progressive node growth across eight shifts")
